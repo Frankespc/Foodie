@@ -2,100 +2,127 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Mi Cocina</title>
+  <title>Cocina</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <header class="app-header">
+  <header class="ios-header">
+    <span class="ios-date" id="header-subtitle">Despensa y Recetario</span>
     <h1 id="page-title">Inicio</h1>
   </header>
 
   <!-- HOME VIEW -->
   <main id="view-home">
-    <div class="hero-card">
-      <span class="hero-tag">Tu asistente de cocina</span>
-      <h2>¿Qué preparamos hoy?</h2>
-      <p>Cruza tus ingredientes de Recordatorios con tus recetas guardadas localmente.</p>
-      <button onclick="switchTab('cocinar')">Ver recetas disponibles</button>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card" onclick="switchTab('cocinar')">
-        <span class="stat-num" id="home-ready-count">0</span>
-        <span class="stat-label">Listas para cocinar</span>
+    <!-- Resumen compacto -->
+    <div class="summary-strip">
+      <div class="summary-item" onclick="switchTab('cocinar')">
+        <span class="summary-val" id="home-ready-count">0</span>
+        <span class="summary-lbl">Listas hoy</span>
       </div>
-      <div class="stat-card" onclick="switchTab('despensa')">
-        <span class="stat-num" id="home-pantry-count">0</span>
-        <span class="stat-label">En despensa</span>
+      <div class="summary-divider"></div>
+      <div class="summary-item" onclick="switchTab('despensa')">
+        <span class="summary-val" id="home-pantry-count">0</span>
+        <span class="summary-lbl">Ingredientes</span>
       </div>
     </div>
 
-    <div class="card">
-      <div class="section-row">
-        <h2>Sugerencia rápida</h2>
-        <button class="link-btn" onclick="switchTab('agregar')">+ Nueva receta</button>
+    <!-- Sección Sugerencia -->
+    <div class="ios-section-title">Para preparar hoy</div>
+    <div class="ios-group" id="home-highlight"></div>
+
+    <!-- Accesos rápidos -->
+    <div class="ios-section-title">Acciones rápidas</div>
+    <div class="ios-group">
+      <div class="ios-row" onclick="switchTab('agregar')">
+        <div class="row-left">
+          <span class="icon-box blue">+</span>
+          <span>Agregar nueva receta</span>
+        </div>
+        <span class="chevron">›</span>
       </div>
-      <div id="home-highlight"></div>
+      <div class="ios-row" onclick="switchTab('despensa')">
+        <div class="row-left">
+          <span class="icon-box green">✓</span>
+          <span>Revisar mi despensa</span>
+        </div>
+        <span class="chevron">›</span>
+      </div>
     </div>
   </main>
 
-  <!-- VISTA: QUÉ COCINAR -->
+  <!-- VISTA: RECETAS -->
   <main id="view-cocinar" class="hidden">
-    <select id="filter-category" onchange="renderRecipes()">
-      <option value="todas">Todas las categorías</option>
-      <option value="Ensalada">Ensalada</option>
-      <option value="Plato fuerte">Plato fuerte</option>
-      <option value="Postre">Postre</option>
-    </select>
+    <div class="segment-control">
+      <button class="seg-btn active" onclick="setFilter('todas', this)">Todas</button>
+      <button class="seg-btn" onclick="setFilter('Ensalada', this)">Ensalada</button>
+      <button class="seg-btn" onclick="setFilter('Plato fuerte', this)">Fuerte</button>
+      <button class="seg-btn" onclick="setFilter('Postre', this)">Postre</button>
+    </div>
     <div id="recipes-list"></div>
   </main>
 
   <!-- VISTA: AGREGAR RECETA -->
   <main id="view-agregar" class="hidden">
-    <div class="card">
-      <h2>Nueva Receta</h2>
-      <input type="text" id="rec-name" placeholder="Nombre del platillo (ej. Ensalada César)" />
+    <div class="ios-group form-group">
+      <input type="text" id="rec-name" placeholder="Nombre de la receta" />
       <select id="rec-cat">
-        <option value="Ensalada">Ensalada</option>
         <option value="Plato fuerte">Plato fuerte</option>
+        <option value="Ensalada">Ensalada</option>
         <option value="Postre">Postre</option>
       </select>
-      <input type="text" id="rec-ing" placeholder="Ingredientes separados por coma (ej. pollo, lechuga)" />
-      <textarea id="rec-steps" rows="4" placeholder="Pasos de preparación (opcional)"></textarea>
-      <button onclick="saveRecipe()">Guardar en IndexedDB</button>
+      <input type="text" id="rec-ing" placeholder="Ingredientes (ej. pollo, arroz, limón)" />
+      <textarea id="rec-steps" rows="4" placeholder="Preparación (opcional)"></textarea>
     </div>
+    <button class="ios-btn-primary" onclick="saveRecipe()">Guardar receta</button>
   </main>
 
-  <!-- VISTA: DESPENSA Y RESPALDO -->
+  <!-- VISTA: DESPENSA -->
   <main id="view-despensa" class="hidden">
-    <div class="card">
-      <h2>Ingredientes disponibles</h2>
-      <p class="muted-text">Sincronizados desde Recordatorios o agregados manualmente.</p>
+    <div class="ios-section-title">En casa</div>
+    <div class="ios-group pad-group">
       <div id="pantry-pills" class="pills-box"></div>
-      <input type="text" id="manual-ing" placeholder="Agregar ingrediente rápido..." onkeypress="if(event.key==='Enter') addManualPantry()" />
-      <button onclick="addManualPantry()">Agregar a despensa</button>
+      <div class="inline-add">
+        <input type="text" id="manual-ing" placeholder="Añadir ingrediente..." onkeypress="if(event.key==='Enter') addManualPantry()" />
+        <button onclick="addManualPantry()">Añadir</button>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>Respaldo local</h2>
-      <div class="row-btns">
-        <button class="secondary" onclick="exportDB()">Exportar JSON</button>
-        <button class="secondary" onclick="document.getElementById('import-file').click()">Importar JSON</button>
+    <div class="ios-section-title">Datos locales</div>
+    <div class="ios-group">
+      <div class="ios-row" onclick="exportDB()">
+        <span class="text-blue">Exportar respaldo JSON</span>
+        <span class="chevron">›</span>
       </div>
-      <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
+      <div class="ios-row" onclick="document.getElementById('import-file').click()">
+        <span class="text-blue">Importar respaldo JSON</span>
+        <span class="chevron">›</span>
+      </div>
     </div>
+    <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR ESTILO iOS -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">Inicio</button>
-    <button class="nav-item" data-tab="cocinar" onclick="switchTab('cocinar')">Recetas</button>
-    <button class="nav-item" data-tab="agregar" onclick="switchTab('agregar')">+ Crear</button>
-    <button class="nav-item" data-tab="despensa" onclick="switchTab('despensa')">Despensa</button>
+  <!-- TAB BAR NATIVA -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button class="tab-btn" data-tab="cocinar" onclick="switchTab('cocinar')">
+      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>Recetas</span>
+    </button>
+    <button class="tab-btn" data-tab="agregar" onclick="switchTab('agregar')">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <span>Nueva</span>
+    </button>
+    <button class="tab-btn" data-tab="despensa" onclick="switchTab('despensa')">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11L5 8zm4-3h6v3H9V5z"/></svg>
+      <span>Despensa</span>
+    </button>
   </nav>
 
   <script src="app.js"></script>
