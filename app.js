@@ -12,17 +12,24 @@ const TITLES = {
   despensa: 'Despensa'
 };
 
+// 1. Inicializar IndexedDB
 const request = indexedDB.open("RecetarioDB", 1);
+
 request.onupgradeneeded = (e) => {
   db = e.target.result;
   if (!db.objectStoreNames.contains("recetas")) {
     db.createObjectStore("recetas", { keyPath: "id", autoIncrement: true });
   }
 };
+
 request.onsuccess = (e) => {
   db = e.target.result;
   checkUrlIngredients();
   refreshAll();
+};
+
+request.onerror = (e) => {
+  console.error("Error al abrir IndexedDB:", e.target.error);
 };
 
 function refreshAll() {
@@ -31,17 +38,21 @@ function refreshAll() {
   updateHomeStats();
 }
 
-// Lanzar Apple Shortcut desde el botón naranja
+// 2. Lanzar Apple Shortcut desde el botón naranja
 function runShortcutsSync() {
   window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_NAME)}`;
 }
 
-// Leer ingredientes recibidos desde Shortcuts (?items=...)
+// 3. Leer ingredientes recibidos desde Shortcuts (?items=...)
 function checkUrlIngredients() {
   const params = new URLSearchParams(window.location.search);
   const rawItems = params.get('items');
   if (rawItems) {
-    const incoming = rawItems.split(/[\n,]+/).map(i => i.trim().toLowerCase()).filter(Boolean);
+    const incoming = rawItems
+      .split(/[\n,]+/)
+      .map(i => i.trim().toLowerCase())
+      .filter(Boolean);
+
     if (incoming.length > 0) {
       pantry = [...new Set(incoming)];
       localStorage.setItem('my_pantry', JSON.stringify(pantry));
@@ -54,18 +65,21 @@ function hasIngredient(recIng) {
   return pantry.some(p => p.includes(recIng) || recIng.includes(p));
 }
 
+// 4. Actualizar contadores en HomeView
 function updateHomeStats() {
   document.getElementById('card-pan-count').innerText = pantry.length;
+
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
     const recipes = e.target.result;
     const readyCount = recipes.filter(r => r.ingredients.every(i => hasIngredient(i))).length;
+
     document.getElementById('card-rec-count').innerText = recipes.length;
     document.getElementById('home-stats').innerText = `${readyCount} listas · ${pantry.length} ing.`;
   };
 }
 
-// Buscador y chips desde HomeView
+// 5. Buscador y filtros rápidos desde HomeView
 function searchFromHome() {
   const q = document.getElementById('home-search').value.trim();
   document.getElementById('rec-search').value = q;
@@ -102,16 +116,24 @@ function setFilter(cat, btn) {
   renderRecipes();
 }
 
+// 6. Guardar y eliminar recetas en IndexedDB
 function saveRecipe() {
   const name = document.getElementById('rec-name').value.trim();
   const category = document.getElementById('rec-cat').value;
-  const ingredients = document.getElementById('rec-ing').value.split(',').map(i => i.trim().toLowerCase()).filter(Boolean);
+  const ingredients = document.getElementById('rec-ing').value
+    .split(',')
+    .map(i => i.trim().toLowerCase())
+    .filter(Boolean);
   const steps = document.getElementById('rec-steps').value.trim();
 
-  if (!name || ingredients.length === 0) return alert("Escribe el nombre y al menos un ingrediente.");
+  if (!name || ingredients.length === 0) {
+    alert("Escribe el nombre y al menos un ingrediente.");
+    return;
+  }
 
   const tx = db.transaction("recetas", "readwrite");
   tx.objectStore("recetas").add({ name, category, ingredients, steps });
+
   tx.oncomplete = () => {
     document.getElementById('rec-name').value = '';
     document.getElementById('rec-ing').value = '';
@@ -128,6 +150,7 @@ function deleteRecipe(id) {
   tx.oncomplete = () => refreshAll();
 }
 
+// 7. Renderizar lista de recetas y cruzar con despensa
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
@@ -135,7 +158,11 @@ function renderRecipes() {
 
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
     let recipes = e.target.result;
-    if (currentFilter !== 'todas') recipes = recipes.filter(r => r.category === currentFilter);
+
+    if (currentFilter !== 'todas') {
+      recipes = recipes.filter(r => r.category === currentFilter);
+    }
+
     if (query) {
       recipes = recipes.filter(r =>
         r.name.toLowerCase().includes(query) ||
@@ -183,6 +210,7 @@ function renderRecipes() {
   };
 }
 
+// 8. Gestión de Despensa
 function renderPantry() {
   const box = document.getElementById('pantry-pills');
   if (pantry.length === 0) {
@@ -211,6 +239,7 @@ function removePantry(idx) {
   refreshAll();
 }
 
+// 9. Exportar e Importar respaldo JSON
 function exportDB() {
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
@@ -230,12 +259,19 @@ function importDB(event) {
     const items = JSON.parse(e.target.result);
     const tx = db.transaction("recetas", "readwrite");
     const store = tx.objectStore("recetas");
-    items.forEach(item => { delete item.id; store.add(item); });
-    tx.oncomplete = () => { alert("Recetas importadas"); refreshAll(); };
+    items.forEach(item => {
+      delete item.id;
+      store.add(item);
+    });
+    tx.oncomplete = () => {
+      alert("Recetas importadas");
+      refreshAll();
+    };
   };
   reader.readAsText(file);
 }
 
+// 10. Navegación entre vistas con botón de regreso
 function switchTab(tab) {
   ['home', 'cocinar', 'agregar', 'despensa'].forEach(t => {
     document.getElementById('view-' + t).classList.add('hidden');
@@ -243,7 +279,16 @@ function switchTab(tab) {
   document.getElementById('view-' + tab).classList.remove('hidden');
   document.getElementById('page-title').innerText = TITLES[tab];
 
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.tab === tab);
-  });
+  const backBtn = document.getElementById('back-btn');
+  const subtitle = document.getElementById('top-subtitle');
+
+  if (tab === 'home') {
+    backBtn.classList.add('hidden');
+    subtitle.classList.remove('hidden');
+  } else {
+    backBtn.classList.remove('hidden');
+    subtitle.classList.add('hidden');
+  }
+
+  window.scrollTo(0, 0);
 }
