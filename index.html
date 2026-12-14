@@ -5,55 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Mi Cocina & Despensa</title>
-  <style>
-    :root {
-      --bg: #f2f2f7;
-      --card: #ffffff;
-      --text: #1c1c1e;
-      --muted: #8e8e93;
-      --accent: #007aff;
-      --green: #34c759;
-      --orange: #ff9500;
-      --red: #ff3b30;
-      --border: #e5e5ea;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px 16px 80px; }
-    h1 { font-size: 28px; margin: 8px 0 16px; }
-    h2 { font-size: 18px; margin: 0 0 10px; }
-    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; background: #e5e5ea; padding: 4px; border-radius: 10px; }
-    .tab { flex: 1; text-align: center; padding: 8px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; color: var(--muted); }
-    .tab.active { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
-    input, select, textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; margin-bottom: 10px; background: #fafafa; }
-    button { width: 100%; padding: 12px; border: none; border-radius: 10px; font-size: 16px; font-weight: 600; cursor: pointer; background: var(--accent); color: white; }
-    button.secondary { background: #e5e5ea; color: var(--text); margin-top: 8px; }
-    button.danger { background: transparent; color: var(--red); padding: 6px; font-size: 14px; width: auto; }
-    .pill { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 13px; margin: 3px; font-weight: 500; }
-    .pill.have { background: #e8f8ed; color: #1e7e34; }
-    .pill.miss { background: #fff3e0; color: #b25e00; }
-    .pill.neutral { background: #e5e5ea; color: var(--text); }
-    .recipe-header { display: flex; justify-content: space-between; align-items: center; }
-    .badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
-    .badge.ready { background: var(--green); color: white; }
-    .badge.partial { background: var(--orange); color: white; }
-    .hidden { display: none; }
-    .row-btns { display: flex; gap: 8px; }
-  </style>
+  <title>Mi Cocina</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <h1>Mi Cocina</h1>
+  <header class="app-header">
+    <h1 id="page-title">Inicio</h1>
+  </header>
 
-  <div class="tabs">
-    <div class="tab active" onclick="switchTab('cocinar')">Qué cocinar</div>
-    <div class="tab" onclick="switchTab('agregar')">+ Receta</div>
-    <div class="tab" onclick="switchTab('despensa')">Despensa (<span id="count-pantry">0</span>)</div>
-  </div>
+  <!-- HOME VIEW -->
+  <main id="view-home">
+    <div class="hero-card">
+      <span class="hero-tag">Tu asistente de cocina</span>
+      <h2>¿Qué preparamos hoy?</h2>
+      <p>Cruza tus ingredientes de Recordatorios con tus recetas guardadas localmente.</p>
+      <button onclick="switchTab('cocinar')">Ver recetas disponibles</button>
+    </div>
 
-  <!-- VISTA 1: RECETAS Y CRUCE -->
-  <div id="view-cocinar">
+    <div class="stats-grid">
+      <div class="stat-card" onclick="switchTab('cocinar')">
+        <span class="stat-num" id="home-ready-count">0</span>
+        <span class="stat-label">Listas para cocinar</span>
+      </div>
+      <div class="stat-card" onclick="switchTab('despensa')">
+        <span class="stat-num" id="home-pantry-count">0</span>
+        <span class="stat-label">En despensa</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-row">
+        <h2>Sugerencia rápida</h2>
+        <button class="link-btn" onclick="switchTab('agregar')">+ Nueva receta</button>
+      </div>
+      <div id="home-highlight"></div>
+    </div>
+  </main>
+
+  <!-- VISTA: QUÉ COCINAR -->
+  <main id="view-cocinar" class="hidden">
     <select id="filter-category" onchange="renderRecipes()">
       <option value="todas">Todas las categorías</option>
       <option value="Ensalada">Ensalada</option>
@@ -61,234 +52,52 @@
       <option value="Postre">Postre</option>
     </select>
     <div id="recipes-list"></div>
-  </div>
+  </main>
 
-  <!-- VISTA 2: AGREGAR RECETA -->
-  <div id="view-agregar" class="hidden">
+  <!-- VISTA: AGREGAR RECETA -->
+  <main id="view-agregar" class="hidden">
     <div class="card">
-      <h2>Nueva Receta (IndexedDB)</h2>
+      <h2>Nueva Receta</h2>
       <input type="text" id="rec-name" placeholder="Nombre del platillo (ej. Ensalada César)" />
       <select id="rec-cat">
         <option value="Ensalada">Ensalada</option>
         <option value="Plato fuerte">Plato fuerte</option>
         <option value="Postre">Postre</option>
       </select>
-      <input type="text" id="rec-ing" placeholder="Ingredientes separados por coma (ej. pollo, lechuga, limón)" />
+      <input type="text" id="rec-ing" placeholder="Ingredientes separados por coma (ej. pollo, lechuga)" />
       <textarea id="rec-steps" rows="4" placeholder="Pasos de preparación (opcional)"></textarea>
-      <button onclick="saveRecipe()">Guardar Receta</button>
+      <button onclick="saveRecipe()">Guardar en IndexedDB</button>
     </div>
-  </div>
+  </main>
 
-  <!-- VISTA 3: DESPENSA Y RESPALDO -->
-  <div id="view-despensa" class="hidden">
+  <!-- VISTA: DESPENSA Y RESPALDO -->
+  <main id="view-despensa" class="hidden">
     <div class="card">
       <h2>Ingredientes disponibles</h2>
-      <p style="font-size:13px; color:var(--muted); margin-top:0;">Cargados desde Recordatorios o editados manualmente.</p>
-      <div id="pantry-pills" style="margin-bottom:12px;"></div>
+      <p class="muted-text">Sincronizados desde Recordatorios o agregados manualmente.</p>
+      <div id="pantry-pills" class="pills-box"></div>
       <input type="text" id="manual-ing" placeholder="Agregar ingrediente rápido..." onkeypress="if(event.key==='Enter') addManualPantry()" />
       <button onclick="addManualPantry()">Agregar a despensa</button>
     </div>
 
     <div class="card">
-      <h2>Respaldo de IndexedDB</h2>
+      <h2>Respaldo local</h2>
       <div class="row-btns">
         <button class="secondary" onclick="exportDB()">Exportar JSON</button>
         <button class="secondary" onclick="document.getElementById('import-file').click()">Importar JSON</button>
       </div>
       <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
     </div>
-  </div>
+  </main>
 
-  <script>
-    let db;
-    let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
+  <!-- BARRA DE NAVEGACIÓN INFERIOR ESTILO iOS -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home" onclick="switchTab('home')">Inicio</button>
+    <button class="nav-item" data-tab="cocinar" onclick="switchTab('cocinar')">Recetas</button>
+    <button class="nav-item" data-tab="agregar" onclick="switchTab('agregar')">+ Crear</button>
+    <button class="nav-item" data-tab="despensa" onclick="switchTab('despensa')">Despensa</button>
+  </nav>
 
-    // 1. Inicializar IndexedDB
-    const request = indexedDB.open("RecetarioDB", 1);
-    request.onupgradeneeded = (e) => {
-      db = e.target.result;
-      if (!db.objectStoreNames.contains("recetas")) {
-        db.createObjectStore("recetas", { keyPath: "id", autoIncrement: true });
-      }
-    };
-    request.onsuccess = (e) => {
-      db = e.target.result;
-      checkUrlIngredients();
-      renderPantry();
-      renderRecipes();
-    };
-
-    // 2. Leer ingredientes enviados desde Apple Shortcuts (?items=...)
-    function checkUrlIngredients() {
-      const params = new URLSearchParams(window.location.search);
-      const rawItems = params.get('items');
-      if (rawItems) {
-        const incoming = rawItems.split(/[\n,]+/)
-          .map(i => i.trim().toLowerCase())
-          .filter(Boolean);
-        if (incoming.length > 0) {
-          pantry = [...new Set(incoming)];
-          localStorage.setItem('my_pantry', JSON.stringify(pantry));
-          // Limpiar URL para no sobrescribir al recargar
-          window.history.replaceState({}, document.title, window.location.pathname);
-        }
-      }
-    }
-
-    // 3. Guardar receta en IndexedDB
-    function saveRecipe() {
-      const name = document.getElementById('rec-name').value.trim();
-      const category = document.getElementById('rec-cat').value;
-      const ingredients = document.getElementById('rec-ing').value
-        .split(',')
-        .map(i => i.trim().toLowerCase())
-        .filter(Boolean);
-      const steps = document.getElementById('rec-steps').value.trim();
-
-      if (!name || ingredients.length === 0) return alert("Escribe el nombre y al menos un ingrediente.");
-
-      const tx = db.transaction("recetas", "readwrite");
-      tx.objectStore("recetas").add({ name, category, ingredients, steps });
-      tx.oncomplete = () => {
-        document.getElementById('rec-name').value = '';
-        document.getElementById('rec-ing').value = '';
-        document.getElementById('rec-steps').value = '';
-        switchTab('cocinar');
-        renderRecipes();
-      };
-    }
-
-    function deleteRecipe(id) {
-      if (!confirm("¿Eliminar esta receta?")) return;
-      const tx = db.transaction("recetas", "readwrite");
-      tx.objectStore("recetas").delete(id);
-      tx.oncomplete = () => renderRecipes();
-    }
-
-    // 4. Renderizar y cruzar recetas con despensa
-    function renderRecipes() {
-      const container = document.getElementById('recipes-list');
-      const filter = document.getElementById('filter-category').value;
-      const tx = db.transaction("recetas", "readonly");
-      const req = tx.objectStore("recetas").getAll();
-
-      req.onsuccess = () => {
-        let recipes = req.result;
-        if (filter !== 'todas') recipes = recipes.filter(r => r.category === filter);
-
-        if (recipes.length === 0) {
-          container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No hay recetas guardadas en esta categoría.</div>`;
-          return;
-        }
-
-        // Ordenar: primero las que tienen menos ingredientes faltantes
-        recipes.sort((a, b) => {
-          const missA = a.ingredients.filter(i => !hasIngredient(i)).length;
-          const missB = b.ingredients.filter(i => !hasIngredient(i)).length;
-          return missA - missB;
-        });
-
-        container.innerHTML = recipes.map(r => {
-          const have = r.ingredients.filter(i => hasIngredient(i));
-          const miss = r.ingredients.filter(i => !hasIngredient(i));
-          const isReady = miss.length === 0;
-
-          return `
-            <div class="card">
-              <div class="recipe-header">
-                <div>
-                  <span style="font-size:12px; color:var(--muted); text-transform:uppercase;">${r.category}</span>
-                  <h2>${r.name}</h2>
-                </div>
-                <span class="badge ${isReady ? 'ready' : 'partial'}">
-                  ${isReady ? '¡Lista para cocinar!' : `Faltan ${miss.length}`}
-                </span>
-              </div>
-              <div>
-                ${have.map(i => `<span class="pill have">✓ ${i}</span>`).join('')}
-                ${miss.map(i => `<span class="pill miss">+ ${i}</span>`).join('')}
-              </div>
-              ${r.steps ? `<p style="font-size:14px; color:#3a3a3c; white-space:pre-line; margin-top:12px;">${r.steps}</p>` : ''}
-              <div style="text-align:right; margin-top:8px;">
-                <button class="danger" onclick="deleteRecipe(${r.id})">Eliminar</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      };
-    }
-
-    function hasIngredient(recIng) {
-      return pantry.some(p => p.includes(recIng) || recIng.includes(p));
-    }
-
-    // 5. Manejo de Despensa
-    function renderPantry() {
-      document.getElementById('count-pantry').innerText = pantry.length;
-      const box = document.getElementById('pantry-pills');
-      if (pantry.length === 0) {
-        box.innerHTML = `<span style="color:var(--muted); font-size:14px;">Despensa vacía. Ejecuta tu Atajo o agrega aquí.</span>`;
-        return;
-      }
-      box.innerHTML = pantry.map((item, idx) =>
-        `<span class="pill neutral" onclick="removePantry(${idx})">${item} ✕</span>`
-      ).join('');
-    }
-
-    function addManualPantry() {
-      const input = document.getElementById('manual-ing');
-      const val = input.value.trim().toLowerCase();
-      if (val && !pantry.includes(val)) {
-        pantry.push(val);
-        localStorage.setItem('my_pantry', JSON.stringify(pantry));
-        input.value = '';
-        renderPantry();
-        renderRecipes();
-      }
-    }
-
-    function removePantry(idx) {
-      pantry.splice(idx, 1);
-      localStorage.setItem('my_pantry', JSON.stringify(pantry));
-      renderPantry();
-      renderRecipes();
-    }
-
-    // 6. Exportar / Importar IndexedDB
-    function exportDB() {
-      const tx = db.transaction("recetas", "readonly");
-      tx.objectStore("recetas").getAll().onsuccess = (e) => {
-        const blob = new Blob([JSON.stringify(e.target.result, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "respaldo-recetas.json";
-        a.click();
-      };
-    }
-
-    function importDB(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const items = JSON.parse(e.target.result);
-        const tx = db.transaction("recetas", "readwrite");
-        const store = tx.objectStore("recetas");
-        items.forEach(item => { delete item.id; store.add(item); });
-        tx.oncomplete = () => { alert("Recetas importadas"); renderRecipes(); };
-      };
-      reader.readAsText(file);
-    }
-
-    function switchTab(tab) {
-      ['cocinar', 'agregar', 'despensa'].forEach(t => {
-        document.getElementById('view-' + t).classList.add('hidden');
-      });
-      document.getElementById('view-' + tab).classList.remove('hidden');
-      document.querySelectorAll('.tab').forEach((el, i) => {
-        el.classList.toggle('active', ['cocinar', 'agregar', 'despensa'][i] === tab);
-      });
-    }
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
