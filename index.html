@@ -5,57 +5,83 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Cocina</title>
+  <title>Mi Cocina</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <header class="ios-header">
-    <span class="ios-date" id="header-subtitle">Despensa y Recetario</span>
-    <h1 id="page-title">Inicio</h1>
+  <!-- ENCABEZADO ESTILO iOS -->
+  <header class="app-header">
+    <div>
+      <span class="top-tag">MI DESPENSA & RECETARIO</span>
+      <h1 id="page-title">Mi Cocina</h1>
+    </div>
+    <span class="today-pill" onclick="switchTab('home')">Hoy</span>
   </header>
 
   <!-- HOME VIEW -->
   <main id="view-home">
-    <!-- Resumen compacto -->
-    <div class="summary-strip">
-      <div class="summary-item" onclick="switchTab('cocinar')">
-        <span class="summary-val" id="home-ready-count">0</span>
-        <span class="summary-lbl">Listas hoy</span>
+    <!-- Tarjeta Hero Naranja -->
+    <div class="orange-hero">
+      <div class="hero-badge">🛒 RECORDATORIOS + INDEXEDDB</div>
+      <h2>Chef de Despensa</h2>
+      <p>Lee tu lista de compras (Groceries), cruza lo que tienes en casa y guarda tus recetas localmente.</p>
+      <button class="hero-cta" onclick="runShortcutsSync()">▶ Sincronizar Despensa</button>
+    </div>
+
+    <!-- Buscador Rápido -->
+    <div class="section-header">
+      <h2>Buscar en mi Recetario</h2>
+      <span class="section-sub" id="home-stats">0 listas · 0 ing.</span>
+    </div>
+    <div class="white-card">
+      <div class="search-row">
+        <input type="text" id="home-search" placeholder="Ej. pollo, pasta, ensalada..." onkeypress="if(event.key==='Enter') searchFromHome()" />
+        <button class="orange-btn" onclick="searchFromHome()">Buscar</button>
       </div>
-      <div class="summary-divider"></div>
-      <div class="summary-item" onclick="switchTab('despensa')">
-        <span class="summary-val" id="home-pantry-count">0</span>
-        <span class="summary-lbl">Ingredientes</span>
+      <div class="chips-grid">
+        <button class="chip" onclick="quickFilter('pollo')">🍗 Pollo</button>
+        <button class="chip" onclick="quickFilter('pasta')">🍝 Pasta</button>
+        <button class="chip" onclick="quickFilter('carne')">🥩 Carne</button>
+        <button class="chip" onclick="quickFilter('ensalada')">🥗 Ensalada</button>
+        <button class="chip" onclick="surpriseRecipe()">🎲 Sorpréndeme</button>
       </div>
     </div>
 
-    <!-- Sección Sugerencia -->
-    <div class="ios-section-title">Para preparar hoy</div>
-    <div class="ios-group" id="home-highlight"></div>
-
-    <!-- Accesos rápidos -->
-    <div class="ios-section-title">Acciones rápidas</div>
-    <div class="ios-group">
-      <div class="ios-row" onclick="switchTab('agregar')">
-        <div class="row-left">
-          <span class="icon-box blue">+</span>
-          <span>Agregar nueva receta</span>
-        </div>
-        <span class="chevron">›</span>
+    <!-- Accesos Directos -->
+    <div class="section-header">
+      <h2>Accesos Directos</h2>
+      <span class="section-sub">Local & Atajos</span>
+    </div>
+    <div class="shortcuts-grid">
+      <div class="shortcut-card" onclick="switchTab('cocinar')">
+        <div class="shortcut-icon bg-orange-soft">📖</div>
+        <div class="shortcut-title">Mi Recetario</div>
+        <div class="shortcut-sub">Ver todas (<span id="card-rec-count">0</span>)</div>
       </div>
-      <div class="ios-row" onclick="switchTab('despensa')">
-        <div class="row-left">
-          <span class="icon-box green">✓</span>
-          <span>Revisar mi despensa</span>
-        </div>
-        <span class="chevron">›</span>
+      <div class="shortcut-card" onclick="switchTab('agregar')">
+        <div class="shortcut-icon bg-amber-soft">✍️</div>
+        <div class="shortcut-title">Nueva Receta</div>
+        <div class="shortcut-sub">Guardar en local</div>
+      </div>
+      <div class="shortcut-card" onclick="switchTab('despensa')">
+        <div class="shortcut-icon bg-green-soft">🧺</div>
+        <div class="shortcut-title">Mi Despensa</div>
+        <div class="shortcut-sub"><span id="card-pan-count">0</span> ingredientes</div>
+      </div>
+      <div class="shortcut-card" onclick="exportDB()">
+        <div class="shortcut-icon bg-blue-soft">💾</div>
+        <div class="shortcut-title">Respaldo JSON</div>
+        <div class="shortcut-sub">Exportar datos</div>
       </div>
     </div>
   </main>
 
-  <!-- VISTA: RECETAS -->
+  <!-- VISTA: RECETARIO -->
   <main id="view-cocinar" class="hidden">
+    <div class="search-row" style="margin-bottom: 12px;">
+      <input type="text" id="rec-search" placeholder="Filtrar por nombre o ingrediente..." oninput="renderRecipes()" />
+    </div>
     <div class="segment-control">
       <button class="seg-btn active" onclick="setFilter('todas', this)">Todas</button>
       <button class="seg-btn" onclick="setFilter('Ensalada', this)">Ensalada</button>
@@ -67,60 +93,58 @@
 
   <!-- VISTA: AGREGAR RECETA -->
   <main id="view-agregar" class="hidden">
-    <div class="ios-group form-group">
-      <input type="text" id="rec-name" placeholder="Nombre de la receta" />
-      <select id="rec-cat">
+    <div class="white-card">
+      <h2 style="margin-bottom: 12px;">Guardar en IndexedDB</h2>
+      <input type="text" id="rec-name" class="form-input" placeholder="Nombre del platillo (ej. Pollo al limón)" />
+      <select id="rec-cat" class="form-input">
         <option value="Plato fuerte">Plato fuerte</option>
         <option value="Ensalada">Ensalada</option>
         <option value="Postre">Postre</option>
       </select>
-      <input type="text" id="rec-ing" placeholder="Ingredientes (ej. pollo, arroz, limón)" />
-      <textarea id="rec-steps" rows="4" placeholder="Preparación (opcional)"></textarea>
+      <input type="text" id="rec-ing" class="form-input" placeholder="Ingredientes separados por coma" />
+      <textarea id="rec-steps" class="form-input" rows="4" placeholder="Pasos de preparación (opcional)"></textarea>
+      <button class="orange-btn full-btn" onclick="saveRecipe()">Guardar Receta</button>
     </div>
-    <button class="ios-btn-primary" onclick="saveRecipe()">Guardar receta</button>
   </main>
 
   <!-- VISTA: DESPENSA -->
   <main id="view-despensa" class="hidden">
-    <div class="ios-section-title">En casa</div>
-    <div class="ios-group pad-group">
+    <div class="white-card">
+      <h2>Ingredientes en casa</h2>
+      <p class="muted-text">Toca un ingrediente para quitarlo o añade nuevos.</p>
       <div id="pantry-pills" class="pills-box"></div>
-      <div class="inline-add">
+      <div class="search-row" style="margin-top: 12px;">
         <input type="text" id="manual-ing" placeholder="Añadir ingrediente..." onkeypress="if(event.key==='Enter') addManualPantry()" />
-        <button onclick="addManualPantry()">Añadir</button>
+        <button class="orange-btn" onclick="addManualPantry()">Añadir</button>
       </div>
     </div>
 
-    <div class="ios-section-title">Datos locales</div>
-    <div class="ios-group">
-      <div class="ios-row" onclick="exportDB()">
-        <span class="text-blue">Exportar respaldo JSON</span>
-        <span class="chevron">›</span>
+    <div class="white-card">
+      <h2>Gestión de Base de Datos</h2>
+      <div class="row-btns">
+        <button class="chip full-btn" onclick="exportDB()">Exportar JSON</button>
+        <button class="chip full-btn" onclick="document.getElementById('import-file').click()">Importar JSON</button>
       </div>
-      <div class="ios-row" onclick="document.getElementById('import-file').click()">
-        <span class="text-blue">Importar respaldo JSON</span>
-        <span class="chevron">›</span>
-      </div>
+      <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
     </div>
-    <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
   </main>
 
-  <!-- TAB BAR NATIVA -->
+  <!-- BARRA INFERIOR -->
   <nav class="tab-bar">
     <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
       <span>Inicio</span>
     </button>
     <button class="tab-btn" data-tab="cocinar" onclick="switchTab('cocinar')">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
       <span>Recetas</span>
     </button>
     <button class="tab-btn" data-tab="agregar" onclick="switchTab('agregar')">
-      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
       <span>Nueva</span>
     </button>
     <button class="tab-btn" data-tab="despensa" onclick="switchTab('despensa')">
-      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11L5 8zm4-3h6v3H9V5z"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 8h14l-1.5 12h-11L5 8zm4-3h6v3H9V5z"/></svg>
       <span>Despensa</span>
     </button>
   </nav>
