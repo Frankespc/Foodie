@@ -1,0 +1,215 @@
+:root {
+  --bg: #f2f2f7;
+  --card: #ffffff;
+  --text: #1c1c1e;
+  --muted: #8e8e93;
+  --accent: #007aff;
+  --green: #34c759;
+  --orange: #ff9500;
+  --red: #ff3b30;
+  --border: #e5e5ea;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  padding: 16px 16px 90px;
+}
+
+.app-header h1 {
+  font-size: 28px;
+  margin: 4px 0 16px;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* HomeView */
+.hero-card {
+  background: linear-gradient(135deg, #007aff, #34aadc);
+  color: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.hero-tag {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+  font-weight: 600;
+}
+
+.hero-card h2 {
+  font-size: 22px;
+  margin: 6px 0;
+}
+
+.hero-card p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 0 0 16px;
+}
+
+.hero-card button {
+  background: white;
+  color: var(--accent);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.stat-num {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.stat-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.section-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Formularios y botones */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  background: #fafafa;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+}
+
+button.secondary {
+  background: #e5e5ea;
+  color: var(--text);
+}
+
+button.link-btn {
+  background: transparent;
+  color: var(--accent);
+  width: auto;
+  padding: 0;
+  font-size: 14px;
+}
+
+button.danger {
+  background: transparent;
+  color: var(--red);
+  padding: 6px;
+  font-size: 14px;
+  width: auto;
+}
+
+/* Pills y etiquetas */
+.pills-box { margin-bottom: 12px; }
+
+.pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin: 3px;
+  font-weight: 500;
+}
+
+.pill.have { background: #e8f8ed; color: #1e7e34; }
+.pill.miss { background: #fff3e0; color: #b25e00; }
+.pill.neutral { background: #e5e5ea; color: var(--text); cursor: pointer; }
+
+.recipe-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.badge.ready { background: var(--green); color: white; }
+.badge.partial { background: var(--orange); color: white; }
+
+/* Barra inferior */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 0 20px;
+}
+
+.nav-item {
+  flex: 1;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 6px 0;
+  border-radius: 0;
+}
+
+.nav-item.active {
+  color: var(--accent);
+}
+
+.muted-text { font-size: 13px; color: var(--muted); margin-top: 0; }
+.row-btns { display: flex; gap: 8px; }
+.hidden { display: none; }
