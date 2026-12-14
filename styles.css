@@ -371,3 +371,37 @@ body {
 .muted-text { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 .row-btns { display: flex; gap: 8px; }
 .hidden { display: none !important; }
+
+
+/* Transiciones fluidas estilo iOS */
+body {
+  overflow-x: hidden;
+}
+
+main {
+  will-change: transform, opacity;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+main.dragging {
+  transition: none !important;
+}
+
+@keyframes slideInRight {
+  from { opacity: 0.4; transform: translateX(38px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0.4; transform: translateX(-38px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.anim-enter-right {
+  animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anim-enter-left {
+  animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
