@@ -292,3 +292,39 @@ function switchTab(tab) {
 
   window.scrollTo(0, 0);
 }
+
+// 11. Gestos táctiles (Swipes estilo iOS)
+let touchStartX = 0;
+let touchStartY = 0;
+let currentView = 'home';
+
+// Actualizar vista actual dentro de switchTab
+const originalSwitchTab = switchTab;
+switchTab = function(tab) {
+  currentView = tab;
+  originalSwitchTab(tab);
+};
+
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+  touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+document.addEventListener('touchend', (e) => {
+  const touchEndX = e.changedTouches[0].screenX;
+  const touchEndY = e.changedTouches[0].screenY;
+
+  const diffX = touchEndX - touchStartX;
+  const diffY = touchEndY - touchStartY;
+
+  // Verificar que sea un gesto horizontal claro y no un scroll vertical
+  if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
+    if (diffX > 0 && currentView !== 'home') {
+      // Swipe hacia la derecha -> Volver a Inicio
+      switchTab('home');
+    } else if (diffX < 0 && currentView === 'home') {
+      // Swipe hacia la izquierda desde Inicio -> Ir a Recetario
+      switchTab('cocinar');
+    }
+  }
+}, { passive: true });
