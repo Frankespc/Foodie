@@ -1,15 +1,21 @@
 let db;
 let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
 let currentFilter = 'todas';
+let currentView = 'home';
 
-// Cambia este nombre por el nombre exacto de tu Atajo en iPhone
-const SHORTCUT_NAME = "Sincronizar Cocina";
+// Configuración editable de Atajos guardada en localStorage
+let shortcutConfig = JSON.parse(localStorage.getItem('shortcut_config') || JSON.stringify({
+  readName: "Sincronizar Cocina",
+  writeName: "Agregar Groceries",
+  lastSync: null
+}));
 
 const TITLES = {
   home: 'Mi Cocina',
   cocinar: 'Recetario',
   agregar: 'Nueva Receta',
-  despensa: 'Despensa'
+  despensa: 'Despensa',
+  conexiones: 'Conexiones'
 };
 
 // 1. Inicializar IndexedDB
@@ -25,11 +31,8 @@ request.onupgradeneeded = (e) => {
 request.onsuccess = (e) => {
   db = e.target.result;
   checkUrlIngredients();
+  loadConnectionsUI();
   refreshAll();
-};
-
-request.onerror = (e) => {
-  console.error("Error al abrir IndexedDB:", e.target.error);
 };
 
 function refreshAll() {
@@ -38,12 +41,44 @@ function refreshAll() {
   updateHomeStats();
 }
 
-// 2. Lanzar Apple Shortcut desde el botón naranja
-function runShortcutsSync() {
-  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(SHORTCUT_NAME)}`;
+// 2. Conexiones: Lectura y Escritura con Apple Shortcuts
+function loadConnectionsUI() {
+  document.getElementById('cfg-read-shortcut').value = shortcutConfig.readName;
+  document.getElementById('cfg-write-shortcut').value = shortcutConfig.writeName;
+  document.getElementById('app-url-display').innerText = `${window.location.origin}${window.location.pathname}?items=`;
+  if (shortcutConfig.lastSync) {
+    document.getElementById('last-sync-label').innerText = `Última sincronización: ${shortcutConfig.lastSync}`;
+  }
 }
 
-// 3. Leer ingredientes recibidos desde Shortcuts (?items=...)
+function saveShortcutConfig() {
+  const r = document.getElementById('cfg-read-shortcut').value.trim();
+  const w = document.getElementById('cfg-write-shortcut').value.trim();
+  if (r) shortcutConfig.readName = r;
+  if (w) shortcutConfig.writeName = w;
+  localStorage.setItem('shortcut_config', JSON.stringify(shortcutConfig));
+  alert("Configuración de atajos guardada.");
+}
+
+function copyAppUrl() {
+  const url = `${window.location.origin}${window.location.pathname}?items=`;
+  navigator.clipboard.writeText(url);
+  alert("Enlace copiado al portapapeles.");
+}
+
+function runReadShortcut() {
+  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutConfig.readName)}`;
+}
+
+// Enviar ingredientes faltantes a Recordatorios (Groceries)
+function sendMissingToReminders(missingArray) {
+  if (!missingArray || missingArray.length === 0) return;
+  const textPayload = missingArray.join(', ');
+  const url = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutConfig.writeName)}&input=text&text=${encodeURIComponent(textPayload)}`;
+  window.location.href = url;
+}
+
+// Leer ingredientes recibidos desde Shortcuts (?items=...)
 function checkUrlIngredients() {
   const params = new URLSearchParams(window.location.search);
   const rawItems = params.get('items');
@@ -56,6 +91,11 @@ function checkUrlIngredients() {
     if (incoming.length > 0) {
       pantry = [...new Set(incoming)];
       localStorage.setItem('my_pantry', JSON.stringify(pantry));
+
+      const now = new Date().toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+      shortcutConfig.lastSync = `${now} (${pantry.length} ingredientes)`;
+      localStorage.setItem('shortcut_config', JSON.stringify(shortcutConfig));
+
       window.history.replaceState({}, document.title, window.location.pathname);
     }
   }
@@ -65,7 +105,7 @@ function hasIngredient(recIng) {
   return pantry.some(p => p.includes(recIng) || recIng.includes(p));
 }
 
-// 4. Actualizar contadores en HomeView
+// 3. Actualizar contadores en HomeView
 function updateHomeStats() {
   document.getElementById('card-pan-count').innerText = pantry.length;
 
@@ -79,7 +119,7 @@ function updateHomeStats() {
   };
 }
 
-// 5. Buscador y filtros rápidos desde HomeView
+// 4. Buscador y "Sorpréndeme" con detección de faltantes
 function searchFromHome() {
   const q = document.getElementById('home-search').value.trim();
   document.getElementById('rec-search').value = q;
@@ -102,11 +142,58 @@ function surpriseRecipe() {
       switchTab('agregar');
       return;
     }
+
     const random = recipes[Math.floor(Math.random() * recipes.length)];
-    document.getElementById('rec-search').value = random.name;
-    switchTab('cocinar');
-    renderRecipes();
+    const have = random.ingredients.filter(i => hasIngredient(i));
+    const miss = random.ingredients.filter(i => !hasIngredient(i));
+
+    document.getElementById('modal-rec-cat').innerText = random.category;
+    document.getElementById('modal-rec-title').innerText = random.name;
+
+    const statusBox = document.getElementById('modal-rec-status');
+    const actionsBox = document.getElementById('modal-actions');
+
+    if (miss.length === 0) {
+      statusBox.innerHTML = `<div class="alert-ready">¡Tienes todos los ingredientes en casa para prepararlo!</div>`;
+      actionsBox.innerHTML = `
+        <button class="orange-btn full-btn" onclick="openRecipeDetail('${random.name}')">Ver receta</button>
+        <button class="chip full-btn" onclick="surpriseRecipe()">Probar otra sugerencia</button>
+      `;
+    } else {
+      statusBox.innerHTML = `
+        <div class="alert-missing">
+          <strong>Te faltan ${miss.length} ingrediente(s):</strong> ${miss.join(', ')}.
+        </div>
+      `;
+      const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
+      actionsBox.innerHTML = `
+        <button class="orange-btn full-btn" onclick="sendMissingToReminders(${encodedMiss})">
+          Anotar faltantes en Groceries (Recordatorios)
+        </button>
+        <button class="chip full-btn" onclick="surpriseRecipe()">Probar otra sugerencia</button>
+      `;
+    }
+
+    document.getElementById('modal-rec-ings').innerHTML = `
+      ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
+      ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
+    `;
+
+    document.getElementById('surprise-modal').classList.remove('hidden');
   };
+}
+
+function openRecipeDetail(name) {
+  document.getElementById('surprise-modal').classList.add('hidden');
+  document.getElementById('rec-search').value = name;
+  switchTab('cocinar');
+  renderRecipes();
+}
+
+function closeSurpriseModal(e) {
+  if (e.target.id === 'surprise-modal') {
+    document.getElementById('surprise-modal').classList.add('hidden');
+  }
 }
 
 function setFilter(cat, btn) {
@@ -116,7 +203,7 @@ function setFilter(cat, btn) {
   renderRecipes();
 }
 
-// 6. Guardar y eliminar recetas en IndexedDB
+// 5. Guardar y eliminar recetas en IndexedDB
 function saveRecipe() {
   const name = document.getElementById('rec-name').value.trim();
   const category = document.getElementById('rec-cat').value;
@@ -150,7 +237,7 @@ function deleteRecipe(id) {
   tx.oncomplete = () => refreshAll();
 }
 
-// 7. Renderizar lista de recetas y cruzar con despensa
+// 6. Renderizar lista de recetas con botón de mandar faltantes
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
@@ -186,6 +273,7 @@ function renderRecipes() {
       const have = r.ingredients.filter(i => hasIngredient(i));
       const miss = r.ingredients.filter(i => !hasIngredient(i));
       const isReady = miss.length === 0;
+      const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
 
       return `
         <div class="recipe-card">
@@ -203,14 +291,17 @@ function renderRecipes() {
             ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
           </div>
           ${r.steps ? `<p style="font-size:14px; color:#3a3a3c; white-space:pre-line; margin:10px 0 0;">${r.steps}</p>` : ''}
-          <button class="btn-delete" onclick="deleteRecipe(${r.id})">Eliminar receta</button>
+          <div class="recipe-footer">
+            <button class="btn-delete" style="padding:0;" onclick="deleteRecipe(${r.id})">Eliminar</button>
+            ${!isReady ? `<button class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Anotar faltantes en Groceries</button>` : ''}
+          </div>
         </div>
       `;
     }).join('');
   };
 }
 
-// 8. Gestión de Despensa
+// 7. Gestión de Despensa
 function renderPantry() {
   const box = document.getElementById('pantry-pills');
   if (pantry.length === 0) {
@@ -239,7 +330,7 @@ function removePantry(idx) {
   refreshAll();
 }
 
-// 9. Exportar e Importar respaldo JSON
+// 8. Exportar e Importar respaldo JSON
 function exportDB() {
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
@@ -271,13 +362,11 @@ function importDB(event) {
   reader.readAsText(file);
 }
 
-// 10. Navegación fluida entre vistas
-let currentView = 'home';
-
+// 9. Navegación fluida y Swipes interactivos
 function switchTab(tab, direction = 'forward') {
   if (tab === currentView) return;
 
-  const views = ['home', 'cocinar', 'agregar', 'despensa'];
+  const views = ['home', 'cocinar', 'agregar', 'despensa', 'conexiones'];
   views.forEach(t => {
     const el = document.getElementById('view-' + t);
     el.classList.add('hidden');
@@ -307,7 +396,6 @@ function switchTab(tab, direction = 'forward') {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// 11. Gestos táctiles interactivos (siguen el dedo en tiempo real)
 let startX = 0;
 let startY = 0;
 let currentDeltaX = 0;
@@ -324,14 +412,12 @@ document.addEventListener('touchmove', (e) => {
   const dx = e.touches[0].clientX - startX;
   const dy = e.touches[0].clientY - startY;
 
-  // Determinar si el usuario está deslizando horizontalmente o haciendo scroll vertical
   if (!isHorizontalSwipe && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
     isHorizontalSwipe = true;
   }
 
   if (!isHorizontalSwipe) return;
 
-  // Permitir arrastre solo en direcciones válidas (Derecha para volver, Izquierda en Inicio)
   const canSwipeRight = dx > 0 && currentView !== 'home';
   const canSwipeLeft = dx < 0 && currentView === 'home';
 
@@ -339,7 +425,6 @@ document.addEventListener('touchmove', (e) => {
     currentDeltaX = dx;
     const activeEl = document.getElementById('view-' + currentView);
     activeEl.classList.add('dragging');
-    // Resistencia suave (0.65) para sensación táctil natural
     activeEl.style.transform = `translateX(${dx * 0.65}px)`;
     activeEl.style.opacity = `${Math.max(0.45, 1 - Math.abs(dx) / 420)}`;
   }
@@ -351,20 +436,17 @@ document.addEventListener('touchend', () => {
   const activeEl = document.getElementById('view-' + currentView);
   activeEl.classList.remove('dragging');
 
-  const threshold = window.innerWidth * 0.25; // 25% del ancho de pantalla
+  const threshold = window.innerWidth * 0.25;
 
   if (currentDeltaX > threshold && currentView !== 'home') {
-    // Completar salida hacia la derecha y entrar Inicio
     activeEl.style.transform = 'translateX(100%)';
     activeEl.style.opacity = '0';
     setTimeout(() => switchTab('home', 'back'), 160);
   } else if (currentDeltaX < -threshold && currentView === 'home') {
-    // Completar salida hacia la izquierda y entrar Recetario
     activeEl.style.transform = 'translateX(-100%)';
     activeEl.style.opacity = '0';
     setTimeout(() => switchTab('cocinar', 'forward'), 160);
   } else {
-    // Si no pasó el umbral, regresar suavemente a su posición original
     activeEl.style.transform = 'translateX(0)';
     activeEl.style.opacity = '1';
   }
