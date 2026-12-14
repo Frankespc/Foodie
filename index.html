@@ -13,27 +13,26 @@
   <!-- ENCABEZADO DINÁMICO -->
   <header class="app-header">
     <div>
-      <button id="back-btn" class="back-btn hidden" onclick="switchTab('home')">
+      <button id="back-btn" class="back-btn hidden" onclick="switchTab('home', 'back')">
         <svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
         <span>Inicio</span>
       </button>
       <span class="top-tag" id="top-subtitle">MI DESPENSA & RECETARIO</span>
       <h1 id="page-title">Mi Cocina</h1>
     </div>
-    <span class="today-pill" onclick="switchTab('home')">Hoy</span>
+    <span class="today-pill" onclick="switchTab('home', 'back')">Hoy</span>
   </header>
 
   <!-- HOME VIEW -->
   <main id="view-home">
-    <!-- Tarjeta Hero Naranja -->
     <div class="orange-hero">
       <div class="hero-badge">
         <svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
         <span>RECORDATORIOS + INDEXEDDB</span>
       </div>
       <h2>Chef de Despensa</h2>
-      <p>Lee tu lista de compras (Groceries), cruza lo que tienes en casa y guarda tus recetas localmente.</p>
-      <button class="hero-cta" onclick="runShortcutsSync()">
+      <p>Sincroniza tu despensa desde Recordatorios, descubre qué cocinar y manda lo que falta a Groceries.</p>
+      <button class="hero-cta" onclick="runReadShortcut()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         <span>Sincronizar Despensa</span>
       </button>
@@ -103,12 +102,12 @@
         <div class="shortcut-sub"><span id="card-pan-count">0</span> ingredientes</div>
       </div>
 
-      <div class="shortcut-card" onclick="exportDB()">
+      <div class="shortcut-card" onclick="switchTab('conexiones')">
         <div class="shortcut-icon bg-blue-soft text-blue">
-          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
         </div>
-        <div class="shortcut-title">Respaldo JSON</div>
-        <div class="shortcut-sub">Exportar datos</div>
+        <div class="shortcut-title">Conexiones</div>
+        <div class="shortcut-sub">Atajos & Respaldo</div>
       </div>
     </div>
   </main>
@@ -154,9 +153,41 @@
         <button class="orange-btn" onclick="addManualPantry()">Añadir</button>
       </div>
     </div>
+  </main>
+
+  <!-- VISTA: CONEXIONES -->
+  <main id="view-conexiones" class="hidden">
+    <div class="white-card">
+      <div class="section-header" style="margin: 0 0 8px;">
+        <h2>Apple Shortcuts (Ida y Vuelta)</h2>
+      </div>
+      <p class="muted-text" id="last-sync-label">Última sincronización: Aún sin sincronizar</p>
+
+      <label class="field-label">1. Atajo de Lectura (Lee Groceries y abre esta web)</label>
+      <div class="search-row" style="margin-bottom: 14px;">
+        <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Cocina" />
+        <button class="chip" onclick="saveShortcutConfig(); runReadShortcut()">Probar</button>
+      </div>
+
+      <label class="field-label">2. Atajo de Escritura (Anota faltantes en Groceries)</label>
+      <div class="search-row" style="margin-bottom: 14px;">
+        <input type="text" id="cfg-write-shortcut" placeholder="Ej. Agregar Groceries" />
+        <button class="chip" onclick="saveShortcutConfig(); sendMissingToReminders(['prueba ingrediente'])">Probar</button>
+      </div>
+
+      <button class="orange-btn full-btn" onclick="saveShortcutConfig()">Guardar nombres de Atajos</button>
+    </div>
 
     <div class="white-card">
-      <h2>Gestión de Base de Datos</h2>
+      <h2>Enlace de tu Miniapp</h2>
+      <p class="muted-text">Usa esta URL en tu atajo de lectura seguido de <code>?items=</code></p>
+      <div class="url-box" id="app-url-display"></div>
+      <button class="chip full-btn" style="margin-top: 10px;" onclick="copyAppUrl()">Copiar enlace base</button>
+    </div>
+
+    <div class="white-card">
+      <h2>Respaldo Local (IndexedDB)</h2>
+      <p class="muted-text">Exporta o restaura tus recetas en formato JSON.</p>
       <div class="row-btns">
         <button class="chip full-btn" onclick="exportDB()">Exportar JSON</button>
         <button class="chip full-btn" onclick="document.getElementById('import-file').click()">Importar JSON</button>
@@ -164,6 +195,18 @@
       <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
     </div>
   </main>
+
+  <!-- MODAL SORPRÉNDEME -->
+  <div id="surprise-modal" class="modal-backdrop hidden" onclick="closeSurpriseModal(event)">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <span class="recipe-cat" id="modal-rec-cat">SUGERENCIA ALEATORIA</span>
+      <h2 id="modal-rec-title" style="font-size: 22px; margin: 4px 0 10px;">Platillo</h2>
+      <div id="modal-rec-status"></div>
+      <div id="modal-rec-ings" style="margin: 12px 0;"></div>
+      <div id="modal-actions" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;"></div>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
