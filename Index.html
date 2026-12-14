@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Mi Cocina Pro — Safari Web App</title>
+  <style>
+    :root {
+      --bg: #f2f2f7;
+      --card: #ffffff;
+      --text: #1c1c1e;
+      --subtext: #636366;
+      --accent: #ff9500;
+      --accent-blue: #007aff;
+      --accent-green: #34c759;
+      --accent-purple: #af52de;
+      --accent-red: #ff3b30;
+      --border: rgba(0, 0, 0, 0.07);
+      --pill-bg: #e5e5ea;
+      --nav-bg: rgba(242, 242, 247, 0.88);
+      --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --text: #ffffff;
+        --subtext: #98989d;
+        --accent: #ff9f0a;
+        --accent-blue: #0a84ff;
+        --accent-green: #30d158;
+        --accent-purple: #bf5af2;
+        --accent-red: #ff453a;
+        --border: rgba(255, 255, 255, 0.12);
+        --pill-bg: #2c2c2e;
+        --nav-bg: rgba(0, 0, 0, 0.88);
+        --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: calc(env(safe-area-inset-top, 20px) + 14px) 20px calc(env(safe-area-inset-bottom, 20px) + 40px) 20px;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(env(safe-area-inset-top, 12px) + 8px) 16px 10px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 0;
+    }
+
+    /* VISTA 1: HOMEPAGE */
+    header.home-header {
+      padding: 12px 0 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .greeting {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.025em;
+    }
+
+    .status-badge {
+      background: var(--pill-bg);
+      color: var(--subtext);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #ff9500 0%, #ff5e3a 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 14px 28px rgba(255, 149, 0, 0.25);
+      text-decoration: none;
+      display: block;
+      transition: transform 0.18s ease;
+    }
+
+    .hero-card:active { transform: scale(0.98); }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-card h2 { font-size: 1.55rem; margin: 0 0 8px 0; font-weight: 800; }
+    .hero-card p { margin: 0 0 18px 0; font-size: 0.95rem; opacity: 0.94; }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #ff5e3a;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 26px 4px 12px 4px;
+    }
+
+    .section-title { font-size: 1.15rem; font-weight: 700; margin: 0; }
+    .section-hint { font-size: 0.8rem; color: var(--subtext); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .action-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .action-card:active { transform: scale(0.97); }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 14px;
+    }
+
+    .bg-orange { background: rgba(255, 149, 0, 0.15); }
+    .bg-blue   { background: rgba(0, 122, 255, 0.15); }
+    .bg-green  { background: rgba(52, 199, 89, 0.15); }
+    .bg-purple { background: rgba(175, 82, 222, 0.15); }
+
+    .action-card h3 { font-size: 1.05rem; margin: 0 0 4px 0; font-weight: 700; }
+    .action-card span { font-size: 0.82rem; color: var(--subtext); }
+
+    /* Buscador */
+    .search-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .search-input-wrap { display: flex; gap: 10px; }
+
+    .search-input {
+      flex: 1;
+      background: var(--pill-bg);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 1rem;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-btn {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pill-btn {
+      background: var(--pill-bg);
+      border: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    /* Lista agrupada */
+    .category-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      text-decoration: none;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-item:last-child { border-bottom: none; }
+    .cat-left { display: flex; align-items: center; gap: 15px; }
+    .cat-emoji { font-size: 1.5rem; }
+    .cat-info strong { display: block; font-size: 1rem; }
+    .cat-info small { color: var(--subtext); font-size: 0.82rem; }
+    .chevron { color: var(--subtext); font-size: 1.25rem; opacity: 0.6; }
+
+    /* VISTA 2: RESULTADOS */
+    .recipe-grid { display: flex; flex-direction: column; gap: 14px; }
+
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card-thumb {
+      width: 78px;
+      height: 78px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: var(--pill-bg);
+      flex-shrink: 0;
+    }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-cat { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+    .card-title { font-size: 1.06rem; font-weight: 700; margin: 0 0 4px 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-preview { font-size: 0.84rem; color: var(--subtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* VISTA 3: DETALLE INTERACTIVO CON MODO COCINA Y CHECKBOXES */
+    .detail-hero-img {
+      width: 100%;
+      max-height: 270px;
+      object-fit: cover;
+      border-radius: 22px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .detail-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .detail-cat {
+      background: rgba(255, 149, 0, 0.15);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .detail-area {
+      background: rgba(0, 122, 255, 0.15);
+      color: var(--accent-blue);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    .detail-title { font-size: 1.85rem; font-weight: 800; margin: 0 0 16px 0; letter-spacing: -0.02em; }
+
+    /* Barra de herramientas Safari (Voz, Pantalla Activa, Temporizador) */
+    .safari-tools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tool-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .tool-btn.active {
+      background: rgba(255, 149, 0, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tool-icon { font-size: 1.3rem; }
+
+    /* Temporizador flotante de cocina */
+    .timer-banner {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--card-shadow);
+    }
+
+    .timer-display { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .timer-controls { display: flex; gap: 8px; }
+    .t-btn { background: var(--pill-bg); border: none; border-radius: 10px; padding: 6px 12px; font-weight: 700; color: var(--text); cursor: pointer; }
+
+    /* Ingredientes interactivos (Checklist) */
+    .detail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .detail-card h3 { margin: 0 0 14px 0; font-size: 1.1rem; }
+
+    .ing-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.98rem;
+    }
+
+    .ing-row:last-child { border-bottom: none; }
+    .ing-row input { width: 20px; height: 20px; accent-color: var(--accent-green); flex-shrink: 0; }
+    .ing-row.checked span { text-decoration: line-through; color: var(--subtext); }
+
+    .steps-text { font-size: 1rem; line-height: 1.7; white-space: pre-line; }
+
+    .bottom-save-bar { display: flex; gap: 12px; margin-top: 24px; }
+
+    .btn-save-large {
+      flex: 1;
+      background: var(--accent);
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: 15px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(255, 149, 0, 0.25);
+    }
+
+    .btn-discard {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 20px;
+      border-radius: 16px;
+      cursor: pointer;
+    }
+
+    .btn-action-small {
+      background: var(--pill-bg);
+      color: var(--text);
+      border: none;
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-save-top {
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .loader { text-align: center; padding: 40px 20px; color: var(--subtext); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       VISTA 1: HOMEPAGE PRINCIPAL (MI COCINA)
+       ========================================================= -->
+  <div id="homeView" class="container">
+    <header class="home-header">
+      <div>
+        <div class="greeting">Safari Web App</div>
+        <h1>Mi Cocina</h1>
+      </div>
+      <div class="status-badge" id="dateBadge">Hoy</div>
+    </header>
+
+    <!-- Acción Principal: Lee Recordatorios (Groceries) -->
+    <a href="shortcuts://run-shortcut?name=ChefDespensa" class="hero-card">
+      <div class="hero-tag">🛒 RECORDATORIOS + NOTAS</div>
+      <h2>Chef de Despensa</h2>
+      <p>Lee tu lista de compras (Groceries), busca recetas según tus ingredientes y las guarda con foto en Notas.</p>
+      <div class="hero-btn">▶ Ejecutar Atajo Inteligente</div>
+    </a>
+
+    <!-- Buscador Interactivo Directo -->
+    <div class="section-header">
+      <h2 class="section-title">Buscar Recetas Online</h2>
+      <span class="section-hint">TheMealDB API</span>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input type="text" id="homeSearchInput" class="search-input" placeholder="Ej. chicken, pasta, salmon..." onkeypress="if(event.key==='Enter') searchMealsOnline()">
+        <button class="search-btn" onclick="searchMealsOnline()">Buscar</button>
+      </div>
+      <div class="quick-pills">
+        <button class="pill-btn" onclick="searchMealsOnline('chicken')">🍗 Pollo</button>
+        <button class="pill-btn" onclick="searchMealsOnline('pasta')">🍝 Pasta</button>
+        <button class="pill-btn" onclick="searchMealsOnline('beef')">🥩 Carne</button>
+        <button class="pill-btn" onclick="searchMealsOnline('salmon')">🐟 Salmón</button>
+        <button class="pill-btn" onclick="fetchRandomMeal()">🎲 Sorpréndeme</button>
+      </div>
+    </div>
+
+    <!-- Cuadrícula 2x2 de Herramientas -->
+    <div class="section-header">
+      <h2 class="section-title">Accesos Directos</h2>
+      <span class="section-hint">Atajos y Apps</span>
+    </div>
+    <div class="grid">
+      <div class="action-card" onclick="openResultsView()">
+        <div class="icon-box bg-orange">🍽️</div>
+        <div>
+          <h3>Resultados</h3>
+          <span id="savedResultsBadge">Historial en caché</span>
+        </div>
+      </div>
+
+      <a href="shortcuts://run-shortcut?name=MisRecetas" class="action-card">
+        <div class="icon-box bg-blue">📖</div>
+        <div>
+          <h3>Mi Recetario</h3>
+          <span>Leer notas #Recipes</span>
+        </div>
+      </a>
+
+      <a href="x-apple-reminderkit://" class="action-card">
+        <div class="icon-box bg-green">✅</div>
+        <div>
+          <h3>Groceries</h3>
+          <span>Abrir Recordatorios</span>
+        </div>
+      </a>
+
+      <a href="mobilenotes://" class="action-card">
+        <div class="icon-box bg-purple">📝</div>
+        <div>
+          <h3>Apple Notes</h3>
+          <span>Ver notas guardadas</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Lista Agrupada por Tipo de Platillo -->
+    <div class="section-header">
+      <h2 class="section-title">Sugerencias por Tiempo</h2>
+      <span class="section-hint">Desde Groceries</span>
+    </div>
+    <div class="category-list">
+      <a href="shortcuts://run-shortcut?name=ChefDespensa&input=text&text=Side" class="cat-item">
+        <div class="cat-left">
+          <span class="cat-emoji">🥗</span>
+          <div class="cat-info">
+            <strong>Ensaladas y Entradas</strong>
+            <small>Sugerencias ligeras con tus compras</small>
+          </div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+
+      <a href="shortcuts://run-shortcut?name=ChefDespensa&input=text&text=Main" class="cat-item">
+        <div class="cat-left">
+          <span class="cat-emoji">🍝</span>
+          <div class="cat-info">
+            <strong>Plato Fuerte</strong>
+            <small>Comidas principales completas</small>
+          </div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+
+      <a href="shortcuts://run-shortcut?name=ChefDespensa&input=text&text=Dessert" class="cat-item">
+        <div class="cat-left">
+          <span class="cat-emoji">🍰</span>
+          <div class="cat-info">
+            <strong>Postres</strong>
+            <small>Opciones dulces desde tu despensa</small>
+          </div>
+        </div>
+        <span class="chevron">›</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VISTA 2: LISTADO INTERACTIVO DE RESULTADOS
+       ========================================================= -->
+  <div id="resultsView" style="display:none;">
+    <div class="top-nav">
+      <button class="back-btn" onclick="goHome()">‹ Mi Cocina</button>
+      <span style="font-weight:700; font-size:0.95rem;" id="resultsHeaderTitle">Resultados</span>
+      <span style="font-size:0.85rem; color:var(--subtext);" id="recipeCount">0</span>
+    </div>
+
+    <div class="container">
+      <div class="search-box" style="margin-bottom:18px; padding:12px;">
+        <div class="search-input-wrap">
+          <input type="text" id="resultsSearchInput" class="search-input" placeholder="Buscar otro ingrediente..." onkeypress="if(event.key==='Enter') searchMealsOnline(this.value)">
+          <button class="search-btn" onclick="searchMealsOnline(document.getElementById('resultsSearchInput').value)">Buscar</button>
+        </div>
+      </div>
+
+      <div id="loaderBox" class="loader" style="display:none;">⏳ Buscando recetas deliciosas...</div>
+      <div id="recipeContainer" class="recipe-grid"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VISTA 3: DETALLE MODO COCINA + SAFARI APIs
+       ========================================================= -->
+  <div id="detailView" style="display:none;">
+    <div class="top-nav">
+      <button class="back-btn" onclick="backToResults()">‹ Resultados</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-action-small" onclick="shareCurrentRecipe()">Compartir</button>
+        <a href="#" id="topSaveBtn" class="btn-save-top">💾 Guardar</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <img id="detailImg" class="detail-hero-img" src="" alt="Foto del platillo">
+      <div class="detail-meta">
+        <span id="detailCat" class="detail-cat">Categoría</span>
+        <span id="detailArea" class="detail-area">Origen</span>
+      </div>
+      <h2 id="detailTitle" class="detail-title">Título</h2>
+
+      <!-- Herramientas nativas de Safari para cocinar -->
+      <div class="safari-tools">
+        <button class="tool-btn" id="wakeLockBtn" onclick="toggleWakeLock()">
+          <span class="tool-icon">☀️</span>
+          <span id="wakeLockLabel">Pantalla Fija</span>
+        </button>
+        <button class="tool-btn" id="speakBtn" onclick="toggleSpeech()">
+          <span class="tool-icon">🔊</span>
+          <span id="speakLabel">Leer en Voz Alta</span>
+        </button>
+        <button class="tool-btn" onclick="openKitchenTimer()">
+          <span class="tool-icon">⏱️</span>
+          <span>Temporizador</span>
+        </button>
+      </div>
+
+      <!-- Barra de Temporizador de Cocina -->
+      <div class="timer-banner" id="timerBanner">
+        <div>
+          <div style="font-size:0.75rem; font-weight:700; color:var(--subtext);">TEMPORIZADOR</div>
+          <div class="timer-display" id="timerDisplay">10:00</div>
+        </div>
+        <div class="timer-controls">
+          <button class="t-btn" onclick="adjustTimer(-60)">-1m</button>
+          <button class="t-btn" onclick="adjustTimer(60)">+1m</button>
+          <button class="t-btn" id="timerStartBtn" style="background:var(--accent); color:#fff;" onclick="toggleTimer()">Iniciar</button>
+        </div>
+      </div>
+
+      <!-- Checklist interactiva de ingredientes -->
+      <div class="detail-card">
+        <h3>🛒 Ingredientes (toca para marcar)</h3>
+        <div id="detailIngredientsList"></div>
+      </div>
+
+      <!-- Pasos de preparación -->
+      <div class="detail-card">
+        <h3>👨‍🍳 Preparación</h3>
+        <div id="detailSteps" class="steps-text"></div>
+      </div>
+
+      <div class="bottom-save-bar">
+        <button class="btn-discard" onclick="backToResults()">No guardar</button>
+        <a href="#" id="bottomSaveBtn" class="btn-save-large">💾 Guardar en Notas</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let allRecipes = JSON.parse(localStorage.getItem('mi_cocina_cache') || '[]');
+    let currentRecipe = null;
+    let wakeLock = null;
+    let isSpeaking = false;
+    let timerSeconds = 600;
+    let timerInterval = null;
+
+    // Fecha en encabezado
+    const options = { weekday: 'short', day: 'numeric', month: 'short' };
+    const today = new Date().toLocaleDateString('es-ES', options);
+    document.getElementById('dateBadge').textContent = today.charAt(0).toUpperCase() + today.slice(1);
+
+    if (allRecipes.length > 0) {
+      document.getElementById('savedResultsBadge').textContent = `${allRecipes.length} en caché`;
+    }
+
+    function formatMealObject(m) {
+      let ingredients = [];
+      for (let i = 1; i <= 20; i++) {
+        const ing = m[`strIngredient${i}`];
+        const meas = m[`strMeasure${i}`];
+        if (ing && ing.trim() !== '') {
+          ingredients.push(`${meas ? meas.trim() + ' ' : ''}${ing.trim()}`);
+        }
+      }
+      return {
+        titulo: m.strMeal,
+        categoria: m.strCategory || 'Receta',
+        origen: m.strArea || 'Internacional',
+        imagen: m.strMealThumb || '',
+        ingredientes: ingredients,
+        instrucciones: m.strInstructions || ''
+      };
+    }
+
+    async function searchMealsOnline(customQuery) {
+      const inputVal = (customQuery !== undefined ? customQuery : document.getElementById('homeSearchInput').value).trim();
+      const query = inputVal || 'chicken';
+
+      document.getElementById('homeSearchInput').value = query;
+      document.getElementById('resultsSearchInput').value = query;
+      document.getElementById('resultsHeaderTitle').textContent = `Búsqueda: ${query}`;
+
+      openResultsView();
+      const container = document.getElementById('recipeContainer');
+      const loader = document.getElementById('loaderBox');
+      container.innerHTML = '';
+      loader.style.display = 'block';
+
+      try {
+        const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(query)}`);
+        const data = await res.json();
+        loader.style.display = 'none';
+
+        if (!data.meals) {
+          allRecipes = [];
+          document.getElementById('recipeCount').textContent = '0';
+          container.innerHTML = `<div class="loader">No se encontraron recetas para "${query}". Prueba en inglés (ej. chicken, pasta, beef).</div>`;
+          return;
+        }
+
+        allRecipes = data.meals.map(formatMealObject);
+        localStorage.setItem('mi_cocina_cache', JSON.stringify(allRecipes));
+        document.getElementById('savedResultsBadge').textContent = `${allRecipes.length} en caché`;
+        renderResultsList();
+      } catch (err) {
+        loader.style.display = 'none';
+        container.innerHTML = `<div class="loader">Error de conexión. Revisa tu acceso a internet.</div>`;
+      }
+    }
+
+    // Receta aleatoria ("Sorpréndeme")
+    async function fetchRandomMeal() {
+      openResultsView();
+      const container = document.getElementById('recipeContainer');
+      const loader = document.getElementById('loaderBox');
+      document.getElementById('resultsHeaderTitle').textContent = 'Sugerencia Aleatoria';
+      container.innerHTML = '';
+      loader.style.display = 'block';
+
+      try {
+        const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
+        const data = await res.json();
+        loader.style.display = 'none';
+        if (data.meals && data.meals.length > 0) {
+          allRecipes = data.meals.map(formatMealObject);
+          localStorage.setItem('mi_cocina_cache', JSON.stringify(allRecipes));
+          openDetail(0);
+        }
+      } catch (e) {
+        loader.style.display = 'none';
+      }
+    }
+
+    function renderResultsList() {
+      const container = document.getElementById('recipeContainer');
+      document.getElementById('recipeCount').textContent = `${allRecipes.length}`;
+
+      if (allRecipes.length === 0) {
+        container.innerHTML = `<div class="loader">Aún no hay resultados en caché. Usa el buscador de arriba.</div>`;
+        return;
+      }
+
+      container.innerHTML = allRecipes.map((r, idx) => `
+        <div class="recipe-card" onclick="openDetail(${idx})">
+          <img class="card-thumb" src="${r.imagen}" onerror="this.style.display='none'">
+          <div class="card-info">
+            <div class="card-cat">${r.categoria} • ${r.origen}</div>
+            <h3 class="card-title">${r.titulo}</h3>
+            <div class="card-preview">${r.instrucciones.replace(/
+/g, ' ')}</div>
+          </div>
+          <span class="chevron">›</span>
+        </div>
+      `).join('');
+    }
+
+    function openDetail(index) {
+      currentRecipe = allRecipes[index];
+      if (!currentRecipe) return;
+
+      stopSpeech();
+      const imgEl = document.getElementById('detailImg');
+      if (currentRecipe.imagen) {
+        imgEl.src = currentRecipe.imagen;
+        imgEl.style.display = 'block';
+      } else {
+        imgEl.style.display = 'none';
+      }
+
+      document.getElementById('detailCat').textContent = currentRecipe.categoria;
+      document.getElementById('detailArea').textContent = currentRecipe.origen;
+      document.getElementById('detailTitle').textContent = currentRecipe.titulo;
+      document.getElementById('detailSteps').textContent = currentRecipe.instrucciones;
+
+      // Renderizar ingredientes interactivos
+      const ingContainer = document.getElementById('detailIngredientsList');
+      ingContainer.innerHTML = (currentRecipe.ingredientes || []).map(item => `
+        <label class="ing-row" onclick="this.classList.toggle('checked', this.querySelector('input').checked)">
+          <input type="checkbox">
+          <span>${item}</span>
+        </label>
+      `).join('');
+
+      // Enlace para tu atajo GuardarReceta (Foto|||Texto)
+      const ingText = (currentRecipe.ingredientes || []).map(i => `• ${i}`).join('
+');
+      const fullPayloadText = `${currentRecipe.titulo}
+
+Categoría: ${currentRecipe.categoria} (${currentRecipe.origen})
+
+INGREDIENTES:
+${ingText}
+
+PREPARACIÓN:
+${currentRecipe.instrucciones}
+
+#Recipes`;
+      const payload = `${currentRecipe.imagen}|||${fullPayloadText}`;
+      const saveUrl = `shortcuts://run-shortcut?name=GuardarReceta&input=text&text=${encodeURIComponent(payload)}`;
+
+      document.getElementById('topSaveBtn').href = saveUrl;
+      document.getElementById('bottomSaveBtn').href = saveUrl;
+
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('resultsView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    // 1. SAFARI API: Mantener pantalla encendida mientras cocinas (Screen Wake Lock)
+    async function toggleWakeLock() {
+      const btn = document.getElementById('wakeLockBtn');
+      const label = document.getElementById('wakeLockLabel');
+      if (wakeLock) {
+        await wakeLock.release();
+        wakeLock = null;
+        btn.classList.remove('active');
+        label.textContent = 'Pantalla Fija';
+        return;
+      }
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          btn.classList.add('active');
+          label.textContent = 'Pantalla Activa';
+        } else {
+          alert('Tu versión de iOS no soporta Wake Lock en web.');
+        }
+      } catch (err) {}
+    }
+
+    // 2. SAFARI API: Leer receta en voz alta (Web Speech Synthesis)
+    function toggleSpeech() {
+      if (!currentRecipe) return;
+      if (isSpeaking) {
+        stopSpeech();
+        return;
+      }
+      const textToRead = `${currentRecipe.titulo}. Ingredientes: ${(currentRecipe.ingredientes || []).join(', ')}. Preparación: ${currentRecipe.instrucciones}`;
+      const utterance = new SpeechSynthesisUtterance(textToRead);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.95;
+      utterance.onend = () => stopSpeech();
+
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      document.getElementById('speakBtn').classList.add('active');
+      document.getElementById('speakLabel').textContent = 'Detener Voz';
+    }
+
+    function stopSpeech() {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      document.getElementById('speakBtn').classList.remove('active');
+      document.getElementById('speakLabel').textContent = 'Leer en Voz Alta';
+    }
+
+    // 3. SAFARI API: Hoja de Compartir Nativa (Web Share API)
+    async function shareCurrentRecipe() {
+      if (!currentRecipe) return;
+      const ingText = (currentRecipe.ingredientes || []).map(i => `• ${i}`).join('
+');
+      const shareText = `🍳 ${currentRecipe.titulo}
+
+Ingredientes:
+${ingText}
+
+Preparación:
+${currentRecipe.instrucciones}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: currentRecipe.titulo, text: shareText });
+        } catch (e) {}
+      } else {
+        navigator.clipboard.writeText(shareText);
+        alert('Receta copiada al portapapeles.');
+      }
+    }
+
+    // 4. Temporizador de cocina integrado
+    function openKitchenTimer() {
+      const banner = document.getElementById('timerBanner');
+      banner.style.display = banner.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+      const s = (timerSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+    }
+
+    function adjustTimer(sec) {
+      timerSeconds = Math.max(60, timerSeconds + sec);
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timerStartBtn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Reanudar';
+        return;
+      }
+      btn.textContent = 'Pausar';
+      timerInterval = setInterval(() => {
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = 'Iniciar';
+          alert('⏰ ¡Tiempo terminado en la cocina!');
+          return;
+        }
+        timerSeconds--;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function goHome() {
+      stopSpeech();
+      document.getElementById('resultsView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('homeView').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+
+    function openResultsView() {
+      stopSpeech();
+      document.getElementById('homeView').style.display = 'none';
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('resultsView').style.display = 'block';
+      renderResultsList();
+      window.scrollTo(0, 0);
+    }
+
+    function backToResults() {
+      stopSpeech();
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('resultsView').style.display = 'block';
+      window.scrollTo(0, 0);
+    }
+  </script>
+
+</body>
+</html>
