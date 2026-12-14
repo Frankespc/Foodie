@@ -271,12 +271,25 @@ function importDB(event) {
   reader.readAsText(file);
 }
 
-// 10. Navegación entre vistas con botón de regreso
-function switchTab(tab) {
-  ['home', 'cocinar', 'agregar', 'despensa'].forEach(t => {
-    document.getElementById('view-' + t).classList.add('hidden');
+// 10. Navegación fluida entre vistas
+let currentView = 'home';
+
+function switchTab(tab, direction = 'forward') {
+  if (tab === currentView) return;
+
+  const views = ['home', 'cocinar', 'agregar', 'despensa'];
+  views.forEach(t => {
+    const el = document.getElementById('view-' + t);
+    el.classList.add('hidden');
+    el.classList.remove('anim-enter-right', 'anim-enter-left', 'dragging');
+    el.style.transform = '';
+    el.style.opacity = '';
   });
-  document.getElementById('view-' + tab).classList.remove('hidden');
+
+  const nextEl = document.getElementById('view-' + tab);
+  nextEl.classList.remove('hidden');
+  nextEl.classList.add(direction === 'back' ? 'anim-enter-left' : 'anim-enter-right');
+
   document.getElementById('page-title').innerText = TITLES[tab];
 
   const backBtn = document.getElementById('back-btn');
@@ -290,41 +303,72 @@ function switchTab(tab) {
     subtitle.classList.add('hidden');
   }
 
-  window.scrollTo(0, 0);
+  currentView = tab;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// 11. Gestos táctiles (Swipes estilo iOS)
-let touchStartX = 0;
-let touchStartY = 0;
-let currentView = 'home';
-
-// Actualizar vista actual dentro de switchTab
-const originalSwitchTab = switchTab;
-switchTab = function(tab) {
-  currentView = tab;
-  originalSwitchTab(tab);
-};
+// 11. Gestos táctiles interactivos (siguen el dedo en tiempo real)
+let startX = 0;
+let startY = 0;
+let currentDeltaX = 0;
+let isHorizontalSwipe = false;
 
 document.addEventListener('touchstart', (e) => {
-  touchStartX = e.changedTouches[0].screenX;
-  touchStartY = e.changedTouches[0].screenY;
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+  currentDeltaX = 0;
+  isHorizontalSwipe = false;
 }, { passive: true });
 
-document.addEventListener('touchend', (e) => {
-  const touchEndX = e.changedTouches[0].screenX;
-  const touchEndY = e.changedTouches[0].screenY;
+document.addEventListener('touchmove', (e) => {
+  const dx = e.touches[0].clientX - startX;
+  const dy = e.touches[0].clientY - startY;
 
-  const diffX = touchEndX - touchStartX;
-  const diffY = touchEndY - touchStartY;
-
-  // Verificar que sea un gesto horizontal claro y no un scroll vertical
-  if (Math.abs(diffX) > 65 && Math.abs(diffX) > Math.abs(diffY) * 1.5) {
-    if (diffX > 0 && currentView !== 'home') {
-      // Swipe hacia la derecha -> Volver a Inicio
-      switchTab('home');
-    } else if (diffX < 0 && currentView === 'home') {
-      // Swipe hacia la izquierda desde Inicio -> Ir a Recetario
-      switchTab('cocinar');
-    }
+  // Determinar si el usuario está deslizando horizontalmente o haciendo scroll vertical
+  if (!isHorizontalSwipe && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    isHorizontalSwipe = true;
   }
+
+  if (!isHorizontalSwipe) return;
+
+  // Permitir arrastre solo en direcciones válidas (Derecha para volver, Izquierda en Inicio)
+  const canSwipeRight = dx > 0 && currentView !== 'home';
+  const canSwipeLeft = dx < 0 && currentView === 'home';
+
+  if (canSwipeRight || canSwipeLeft) {
+    currentDeltaX = dx;
+    const activeEl = document.getElementById('view-' + currentView);
+    activeEl.classList.add('dragging');
+    // Resistencia suave (0.65) para sensación táctil natural
+    activeEl.style.transform = `translateX(${dx * 0.65}px)`;
+    activeEl.style.opacity = `${Math.max(0.45, 1 - Math.abs(dx) / 420)}`;
+  }
+}, { passive: true });
+
+document.addEventListener('touchend', () => {
+  if (!isHorizontalSwipe) return;
+
+  const activeEl = document.getElementById('view-' + currentView);
+  activeEl.classList.remove('dragging');
+
+  const threshold = window.innerWidth * 0.25; // 25% del ancho de pantalla
+
+  if (currentDeltaX > threshold && currentView !== 'home') {
+    // Completar salida hacia la derecha y entrar Inicio
+    activeEl.style.transform = 'translateX(100%)';
+    activeEl.style.opacity = '0';
+    setTimeout(() => switchTab('home', 'back'), 160);
+  } else if (currentDeltaX < -threshold && currentView === 'home') {
+    // Completar salida hacia la izquierda y entrar Recetario
+    activeEl.style.transform = 'translateX(-100%)';
+    activeEl.style.opacity = '0';
+    setTimeout(() => switchTab('cocinar', 'forward'), 160);
+  } else {
+    // Si no pasó el umbral, regresar suavemente a su posición original
+    activeEl.style.transform = 'translateX(0)';
+    activeEl.style.opacity = '1';
+  }
+
+  isHorizontalSwipe = false;
+  currentDeltaX = 0;
 }, { passive: true });
