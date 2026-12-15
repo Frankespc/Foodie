@@ -23,7 +23,6 @@ const I18N = {
     title_agregar: "Nueva Receta",
     title_despensa: "Groceries",
     title_ajustes: "Ajustes",
-    back: "Inicio",
     hero_badge: "BUSCADOR LOCAL & WEB",
     hero_title: "¿Qué quieres cocinar?",
     hero_desc: "Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.",
@@ -97,7 +96,6 @@ const I18N = {
     title_agregar: "New Recipe",
     title_despensa: "Groceries",
     title_ajustes: "Settings",
-    back: "Home",
     hero_badge: "LOCAL & WEB SEARCH",
     hero_title: "What do you want to cook?",
     hero_desc: "Search by dish or ingredient in your saved cookbook and on the web without leaving the app.",
@@ -577,9 +575,11 @@ function updateHomeStats() {
   };
 }
 
-// 6. Búsqueda y Visor de Artículo
+// 6. Búsqueda (al dar Enter o tocar Buscar) y Visor de Artículo
 function searchFromHome() {
-  const q = document.getElementById('home-search').value.trim();
+  const input = document.getElementById('home-search');
+  const q = input.value.trim();
+  input.blur();
   isIngredientSearch = pantry.some(p => p === q.toLowerCase());
   document.getElementById('rec-search').value = q;
   switchTab('cocinar');
@@ -594,9 +594,11 @@ function quickFilter(term, byIngredient = false) {
   renderRecipes();
 }
 
-function onRecipeSearchInput() {
-  const q = document.getElementById('rec-search').value.trim().toLowerCase();
+function executeRecipeSearch() {
+  const input = document.getElementById('rec-search');
+  const q = input.value.trim().toLowerCase();
   isIngredientSearch = pantry.some(p => p === q);
+  input.blur();
   renderRecipes();
 }
 
@@ -1003,7 +1005,7 @@ function importDB(event) {
   reader.readAsText(file);
 }
 
-// 11. Navegación fluida y Swipes interactivos
+// 11. Navegación fluida (con encabezado en línea) y Swipes interactivos
 function switchTab(tab, direction = 'forward') {
   if (tab === currentView) return;
 
@@ -1025,13 +1027,16 @@ function switchTab(tab, direction = 'forward') {
 
   const backBtn = document.getElementById('back-btn');
   const subtitle = document.getElementById('top-subtitle');
+  const headerLeft = document.getElementById('header-left');
 
   if (tab === 'home') {
     backBtn.classList.add('hidden');
     subtitle.classList.remove('hidden');
+    if (headerLeft) headerLeft.classList.remove('inline-mode');
   } else {
     backBtn.classList.remove('hidden');
     subtitle.classList.add('hidden');
+    if (headerLeft) headerLeft.classList.add('inline-mode');
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
