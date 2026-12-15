@@ -126,6 +126,7 @@ export function goBack() {
 }
 
 export function initEdgeSwipe() {
+  const EDGE_ZONE_PX = 48;
   let touchStartX = 0;
   let touchStartY = 0;
   let touchLastX = 0;
@@ -144,10 +145,13 @@ export function initEdgeSwipe() {
     touchStartTime = performance.now();
     activeStartScroll = window.scrollY;
     isEdgeSwiping = false;
-    swipeRejected = touchStartX > 48;
+    swipeRejected = touchStartX > EDGE_ZONE_PX;
+    // Solo un toque que empieza en el borde escucha el movimiento. El resto del
+    // scroll no tiene que esperar a este listener no pasivo.
+    if (!swipeRejected) document.addEventListener('touchmove', onTouchMove, { passive: false });
   }, { passive: true });
 
-  document.addEventListener('touchmove', (e) => {
+  function onTouchMove(e) {
     if (state.isAnimatingTransition || state.currentView === 'home' || swipeRejected) return;
     if (e.touches.length !== 1) return;
     const touch = e.touches[0];
@@ -157,6 +161,7 @@ export function initEdgeSwipe() {
     if (!isEdgeSwiping) {
       if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
         swipeRejected = true;
+        document.removeEventListener('touchmove', onTouchMove);
         return;
       }
       if (dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
@@ -189,7 +194,7 @@ export function initEdgeSwipe() {
     activeEl.style.transform = `translate3d(${clampedDx}px, 0, 0)`;
     prevEl.style.transform = `translate3d(${-28 * (1 - progress)}%, 0, 0)`;
     prevEl.style.setProperty('--underlay-dim', `${0.18 * (1 - progress)}`);
-  }, { passive: false });
+  }
 
   const finishSwipe = () => {
     if (!isEdgeSwiping) return;
@@ -246,6 +251,11 @@ export function initEdgeSwipe() {
     }
   };
 
-  document.addEventListener('touchend', finishSwipe, { passive: true });
-  document.addEventListener('touchcancel', finishSwipe, { passive: true });
+  const endTouch = () => {
+    document.removeEventListener('touchmove', onTouchMove);
+    finishSwipe();
+  };
+
+  document.addEventListener('touchend', endTouch, { passive: true });
+  document.addEventListener('touchcancel', endTouch, { passive: true });
 }
