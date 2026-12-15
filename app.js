@@ -55,9 +55,20 @@ const I18N = {
     btn_extract: "Extraer",
     form_title: "Guardar en Recetario",
     form_name: "Nombre del platillo (ej. Pollo al limón)",
-    form_ing: "Ingredientes separados por coma",
-    form_steps: "Pasos de preparación",
+    form_intro: "Introducción breve: por qué funciona o perfil de sabor (opcional)",
+    form_servings: "Porciones (ej. 4 pers.)",
+    form_prep: "Prep. (ej. 15 min)",
+    form_cook: "Cocción (ej. 20 min)",
+    form_rest: "Reposo/pasivo (opcional)",
+    form_ing: "Ingredientes en orden de uso, separados por coma",
+    form_steps: "Método: pasos en orden cronológico",
+    form_notes: "Notas, sustituciones o conservación (opcional)",
     btn_save_rec: "Guardar Receta",
+    sec_notes: "Notas y consejos",
+    meta_servings: "Porciones",
+    meta_prep: "Preparación",
+    meta_cook: "Cocción",
+    meta_rest: "Reposo / Pasivo",
     groc_title: "Ingredientes disponibles",
     groc_desc: "Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.",
     groc_placeholder: "Añadir ingrediente...",
@@ -141,9 +152,20 @@ const I18N = {
     btn_extract: "Extract",
     form_title: "Save to Cookbook",
     form_name: "Dish name (e.g. Lemon Garlic Chicken)",
-    form_ing: "Ingredients separated by comma",
-    form_steps: "Preparation steps",
+    form_intro: "Short intro: why it works or flavor profile (optional)",
+    form_servings: "Servings (e.g. 4 servings)",
+    form_prep: "Prep (e.g. 15 min)",
+    form_cook: "Cook (e.g. 20 min)",
+    form_rest: "Rest / passive (optional)",
+    form_ing: "Ingredients in order of use, comma-separated",
+    form_steps: "Method: chronological steps",
+    form_notes: "Notes, swaps, or storage tips (optional)",
     btn_save_rec: "Save Recipe",
+    sec_notes: "Notes & tips",
+    meta_servings: "Servings",
+    meta_prep: "Prep time",
+    meta_cook: "Cook time",
+    meta_rest: "Rest / Passive",
     groc_title: "Available ingredients",
     groc_desc: "Tap an ingredient to remove it or add what you have at home.",
     groc_placeholder: "Add ingredient...",
@@ -276,26 +298,47 @@ const STARTER_RECIPES_ES = [
   {
     name: "Pollo al limón y ajo",
     category: "Plato fuerte",
+    intro: "El ácido del limón equilibra la grasa del aceite y el ajo dorado aporta fondo aromático sin tapar el pollo.",
+    servings: "2 porciones",
+    prepTime: "10 min",
+    cookTime: "12 min",
+    restTime: "3 min reposo",
     ingredients: ["pollo", "limón", "ajo", "aceite de oliva", "sal"],
-    steps: "1. Sazona las pechugas de pollo con ajo picado, jugo de limón y sal.\n2. Cocina a la plancha 6 minutos por lado hasta dorar."
+    steps: "1. Seca bien las pechugas y sazona con ajo picado, jugo de limón y sal.\n2. Calienta el aceite a fuego medio-alto y dora 6 minutos por lado hasta que esté cocido.\n3. Deja reposar 3 minutos antes de cortar para conservar los jugos.",
+    notes: "Si usas muslos deshuesados, suma 2-3 minutos de cocción; el reposo ayuda a redistribuir los jugos."
   },
   {
     name: "Pasta cremosa con ajo",
     category: "Plato fuerte",
+    intro: "Emulsión rápida de mantequilla, ajo y queso parmesano que envuelve la pasta sin necesidad de espesantes.",
+    servings: "3 porciones",
+    prepTime: "8 min",
+    cookTime: "12 min",
     ingredients: ["pasta", "ajo", "mantequilla", "queso parmesano", "crema"],
-    steps: "1. Hierve la pasta al dente.\n2. Derrite mantequilla con ajo, agrega crema y queso, y mezcla con la pasta."
+    steps: "1. Cuece la pasta en agua con sal hasta que esté al dente.\n2. En un sartén a fuego suave, derrite la mantequilla con el ajo sin que se queme.\n3. Agrega la crema y el queso parmesano, incorpora la pasta y mezcla hasta ligar.",
+    notes: "Reserva un poco del agua de cocción por si necesitas soltar la salsa al final."
   },
   {
     name: "Ensalada fresca de pollo",
     category: "Ensalada",
+    intro: "Contraste crujiente entre lechuga y pepino con la acidez del limón y el pollo tierno.",
+    servings: "2 porciones",
+    prepTime: "12 min",
+    cookTime: "10 min",
     ingredients: ["lechuga", "pollo", "tomate", "pepino", "limón"],
-    steps: "1. Corta la lechuga, el tomate y el pepino.\n2. Agrega pollo desmenuzado y adereza con limón y aceite."
+    steps: "1. Lava y corta la lechuga, el tomate y el pepino en trozos parejos.\n2. Cocina y desmenuza el pollo.\n3. Mezcla todo justo antes de servir y adereza con limón y aceite.",
+    notes: "Adereza al momento para que las hojas mantengan su textura crujiente."
   },
   {
     name: "Tacos de carne asada",
     category: "Plato fuerte",
+    intro: "Clásico de asador rápido con cebolla, cilantro y limón para cortar la riqueza de la carne.",
+    servings: "4 porciones",
+    prepTime: "10 min",
+    cookTime: "15 min",
     ingredients: ["carne", "tortillas", "cebolla", "cilantro", "limón"],
-    steps: "1. Asa la carne sazonada al gusto y pícala en trozos.\n2. Sirve en tortillas calientes con cebolla, cilantro y limón."
+    steps: "1. Sazona la carne y ásala a fuego alto hasta lograr buen dorado por fuera.\n2. Reposa un par de minutos y corta en trozos pequeños.\n3. Sirve en tortillas calientes con cebolla, cilantro y limón al gusto.",
+    notes: "Calienta las tortillas directamente sobre el comal o sartén antes de armar."
   }
 ];
 
@@ -303,26 +346,47 @@ const STARTER_RECIPES_EN = [
   {
     name: "Lemon Garlic Chicken",
     category: "Plato fuerte",
+    intro: "Bright lemon juice balances the richness of olive oil and garlic while keeping the chicken juicy.",
+    servings: "2 servings",
+    prepTime: "10 min",
+    cookTime: "12 min",
+    restTime: "3 min rest",
     ingredients: ["chicken", "lemon", "garlic", "olive oil", "salt"],
-    steps: "1. Season chicken breasts with minced garlic, lemon juice, and salt.\n2. Pan-sear for 6 minutes per side until golden."
+    steps: "1. Pat chicken breasts dry and season with minced garlic, lemon juice, and salt.\n2. Pan-sear over medium-high heat for 6 minutes per side until cooked through.\n3. Rest for 3 minutes before slicing so juices redistribute.",
+    notes: "Boneless thighs work well too; add 2-3 minutes of cooking time if needed."
   },
   {
     name: "Creamy Garlic Pasta",
     category: "Plato fuerte",
+    intro: "A quick, comforting sauce built from butter, gentle garlic, cream, and parmesan.",
+    servings: "3 servings",
+    prepTime: "8 min",
+    cookTime: "12 min",
     ingredients: ["pasta", "garlic", "butter", "parmesan cheese", "cream"],
-    steps: "1. Boil pasta until al dente.\n2. Melt butter with garlic, stir in cream and cheese, then toss with pasta."
+    steps: "1. Boil pasta in salted water until al dente.\n2. Melt butter over low heat and cook garlic gently without browning.\n3. Stir in cream and parmesan, then toss with pasta until glossy.",
+    notes: "Save a splash of pasta cooking water to loosen the sauce if it thickens too quickly."
   },
   {
     name: "Fresh Chicken Salad",
     category: "Ensalada",
+    intro: "Crisp greens and cucumber paired with tender chicken and a bright lemon finish.",
+    servings: "2 servings",
+    prepTime: "12 min",
+    cookTime: "10 min",
     ingredients: ["lettuce", "chicken", "tomato", "cucumber", "lemon"],
-    steps: "1. Chop lettuce, tomato, and cucumber.\n2. Top with shredded chicken and dress with lemon and olive oil."
+    steps: "1. Wash and chop lettuce, tomato, and cucumber into bite-sized pieces.\n2. Cook and shred the chicken.\n3. Toss ingredients together and dress with lemon and oil just before serving.",
+    notes: "Dress right before eating so the greens stay crisp."
   },
   {
     name: "Carne Asada Tacos",
     category: "Plato fuerte",
+    intro: "Savory seared beef finished with raw onion, fresh cilantro, and lime.",
+    servings: "4 servings",
+    prepTime: "10 min",
+    cookTime: "15 min",
     ingredients: ["beef", "tortillas", "onion", "cilantro", "lime"],
-    steps: "1. Grill seasoned beef to taste and slice into strips.\n2. Serve on warm tortillas with onion, cilantro, and lime."
+    steps: "1. Season beef and sear over high heat for a deep crust.\n2. Let rest briefly, then chop into bite-sized pieces.\n3. Serve on warm tortillas topped with diced onion, cilantro, and lime.",
+    notes: "Warm tortillas directly on a hot skillet right before serving."
   }
 ];
 
@@ -442,6 +506,17 @@ function formatCatLabel(cat) {
   return cat;
 }
 
+function formatIsoDuration(iso) {
+  if (!iso || typeof iso !== 'string') return '';
+  if (!iso.startsWith('PT')) return iso.trim();
+  const hours = iso.match(/(\d+)H/);
+  const mins = iso.match(/(\d+)M/);
+  const parts = [];
+  if (hours) parts.push(`${hours[1]}h`);
+  if (mins) parts.push(`${mins[1]} min`);
+  return parts.join(' ') || iso;
+}
+
 async function fetchAndOpenMealById(idMeal) {
   try {
     const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${encodeURIComponent(idMeal)}`);
@@ -500,6 +575,19 @@ async function extractRecipeFromUrl(customUrl = null) {
 
     if (recipeData) {
       document.getElementById('rec-name').value = recipeData.name || doc.title;
+
+      const cleanDesc = typeof recipeData.description === 'string'
+        ? recipeData.description.replace(/<[^>]*>/g, '').trim()
+        : '';
+      document.getElementById('rec-intro').value = cleanDesc;
+
+      const yieldVal = Array.isArray(recipeData.recipeYield)
+        ? recipeData.recipeYield[0]
+        : (recipeData.recipeYield || '');
+      document.getElementById('rec-servings').value = String(yieldVal).trim();
+      document.getElementById('rec-prep').value = formatIsoDuration(recipeData.prepTime);
+      document.getElementById('rec-cook').value = formatIsoDuration(recipeData.cookTime);
+
       const rawIngs = Array.isArray(recipeData.recipeIngredient) ? recipeData.recipeIngredient : [];
       document.getElementById('rec-ing').value = rawIngs.map(i => i.replace(/<[^>]*>/g, '').trim()).join(', ');
 
@@ -511,7 +599,8 @@ async function extractRecipeFromUrl(customUrl = null) {
       } else if (typeof recipeData.recipeInstructions === 'string') {
         stepsText = recipeData.recipeInstructions;
       }
-      document.getElementById('rec-steps').value = stepsText.trim();
+      document.getElementById('rec-steps').value = stepsText.replace(/<[^>]*>/g, '').trim();
+
       input.value = '';
       showToast(t('toast_extracted'));
     } else {
@@ -741,6 +830,41 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     : formatCatLabel(recipe.category);
   document.getElementById('detail-rec-title').innerText = recipe.name;
 
+  // Introducción breve
+  const introEl = document.getElementById('detail-rec-intro');
+  if (recipe.intro && recipe.intro.trim()) {
+    introEl.innerText = recipe.intro.trim();
+    introEl.classList.remove('hidden');
+  } else {
+    introEl.innerText = '';
+    introEl.classList.add('hidden');
+  }
+
+  // Porciones y Tiempos (preparación, cocción, reposo/pasivo)
+  const metaGrid = document.getElementById('detail-rec-meta');
+  const metaItems = [
+    { label: t('meta_servings'), value: recipe.servings },
+    { label: t('meta_prep'), value: recipe.prepTime },
+    { label: t('meta_cook'), value: recipe.cookTime },
+    { label: t('meta_rest'), value: recipe.restTime }
+  ].filter(m => m.value && String(m.value).trim());
+
+  if (metaItems.length > 0) {
+    metaGrid.innerHTML = metaItems
+      .map(m => `
+        <div class="meta-pill">
+          <span class="meta-pill-label">${m.label}</span>
+          <span class="meta-pill-value">${m.value}</span>
+        </div>
+      `)
+      .join('');
+    metaGrid.classList.remove('hidden');
+  } else {
+    metaGrid.innerHTML = '';
+    metaGrid.classList.add('hidden');
+  }
+
+  // Disponibilidad en Groceries
   const statusBox = document.getElementById('detail-rec-status');
   if (miss.length === 0) {
     statusBox.innerHTML = `<div class="alert-ready">${currentLang === 'en' ? 'You have all ingredients at home!' : '¡Tienes todos los ingredientes en casa!'}</div>`;
@@ -752,6 +876,7 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     `;
   }
 
+  // Ingredientes en orden de uso
   document.getElementById('detail-rec-ings').innerHTML = `
     <div class="modal-subhead">
       ${currentLang === 'en' ? `Ingredients (${recipe.ingredients.length})` : `Ingredientes (${recipe.ingredients.length})`}
@@ -760,6 +885,7 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     ${miss.map(i => `<span class="ing-tag need" onclick="this.classList.toggle('checked')">+ ${i}</span>`).join('')}
   `;
 
+  // Método / Pasos en orden cronológico
   const stepsCard = document.getElementById('detail-steps-card');
   const stepsBox = document.getElementById('detail-rec-steps');
   const stepsLines = (recipe.steps || '')
@@ -770,13 +896,25 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
   if (stepsLines.length > 0) {
     stepsCard.classList.remove('hidden');
     stepsBox.innerHTML =
-      `<div class="modal-subhead">${currentLang === 'en' ? 'Preparation' : 'Preparación'}</div>` +
+      `<div class="modal-subhead">${currentLang === 'en' ? 'Method' : 'Método'}</div>` +
       stepsLines.map(line => `<div class="step-line" onclick="this.classList.toggle('checked')">${line}</div>`).join('');
   } else {
     stepsCard.classList.add('hidden');
     stepsBox.innerHTML = '';
   }
 
+  // Notas y consejos
+  const notesCard = document.getElementById('detail-notes-card');
+  const notesBox = document.getElementById('detail-rec-notes');
+  if (recipe.notes && recipe.notes.trim()) {
+    notesCard.classList.remove('hidden');
+    notesBox.innerText = recipe.notes.trim();
+  } else {
+    notesCard.classList.add('hidden');
+    notesBox.innerText = '';
+  }
+
+  // Acciones
   const actionsBox = document.getElementById('detail-actions');
   let buttonsHtml = '';
 
@@ -814,24 +952,45 @@ function setFilter(cat, btn) {
 function saveRecipe() {
   const name = document.getElementById('rec-name').value.trim();
   const category = document.getElementById('rec-cat').value;
+  const intro = document.getElementById('rec-intro').value.trim();
+  const servings = document.getElementById('rec-servings').value.trim();
+  const prepTime = document.getElementById('rec-prep').value.trim();
+  const cookTime = document.getElementById('rec-cook').value.trim();
+  const restTime = document.getElementById('rec-rest').value.trim();
   const ingredients = document.getElementById('rec-ing').value
     .split(',')
     .map(i => i.trim().toLowerCase())
     .filter(Boolean);
   const steps = document.getElementById('rec-steps').value.trim();
+  const notes = document.getElementById('rec-notes').value.trim();
 
   if (!name || ingredients.length === 0) {
     showToast(t('toast_missing_fields'));
     return;
   }
 
+  const newRecipe = {
+    name,
+    category,
+    intro,
+    servings,
+    prepTime,
+    cookTime,
+    restTime,
+    ingredients,
+    steps,
+    notes
+  };
+
   const tx = db.transaction("recetas", "readwrite");
-  tx.objectStore("recetas").add({ name, category, ingredients, steps });
+  tx.objectStore("recetas").add(newRecipe);
 
   tx.oncomplete = () => {
-    document.getElementById('rec-name').value = '';
-    document.getElementById('rec-ing').value = '';
-    document.getElementById('rec-steps').value = '';
+    ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes']
+      .forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
     document.getElementById('rec-search').value = '';
     isIngredientSearch = false;
     showToast(t('toast_saved_rec'));
@@ -848,8 +1007,14 @@ function saveWebRecipe(webId) {
   tx.objectStore("recetas").add({
     name: item.name,
     category: item.category,
+    intro: item.intro || "",
+    servings: item.servings || "",
+    prepTime: item.prepTime || "",
+    cookTime: item.cookTime || "",
+    restTime: item.restTime || "",
     ingredients: item.ingredients,
-    steps: item.steps
+    steps: item.steps,
+    notes: item.notes || ""
   });
 
   tx.oncomplete = () => {
@@ -884,6 +1049,7 @@ function parseMealDBItem(meal) {
     webId: `mdb_${meal.idMeal}`,
     name: meal.strMeal,
     category,
+    intro: meal.strArea ? `${meal.strArea} · ${meal.strCategory || ''}`.trim() : "",
     thumb: meal.strMealThumb,
     ingredients: [...new Set(ingredients)],
     steps: meal.strInstructions ? meal.strInstructions.trim() : ""
@@ -899,6 +1065,9 @@ function parseDummyJSONItem(item) {
     webId: `dj_${item.id}`,
     name: item.name,
     category,
+    servings: item.servings ? `${item.servings}` : "",
+    prepTime: item.prepTimeMinutes ? `${item.prepTimeMinutes} min` : "",
+    cookTime: item.cookTimeMinutes ? `${item.cookTimeMinutes} min` : "",
     thumb: item.image,
     ingredients: (item.ingredients || []).map(i => i.toLowerCase()),
     steps: Array.isArray(item.instructions) ? item.instructions.map((s, idx) => `${idx + 1}. ${s}`).join('\n') : ""
