@@ -92,7 +92,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  padding: calc(18px + env(safe-area-inset-top)) 18px calc(44px + env(safe-area-inset-bottom));
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
   max-width: 680px;
@@ -102,10 +102,15 @@ body {
 
 /* Vista tipo póster sin padding superior ni header global */
 body.viewing-recipe-poster {
-  padding-top: 0;
+  padding-top: 0 !important;
 }
 
 body.viewing-recipe-poster #main-header {
+  display: none !important;
+}
+
+/* En Groceries y Recetario se oculta la tuerca superior para mantener la cabecera limpia */
+body.viewing-catalog #settings-header-btn {
   display: none;
 }
 
@@ -142,32 +147,73 @@ body.viewing-recipe-poster #main-header {
   }
 }
 
-/* Transiciones fluidas estilo iOS */
-main {
-  will-change: transform, opacity;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+/* =========================================================
+   NAVEGACIÓN ESTILO iOS (PUSH / POP + EDGE SWIPE)
+   ========================================================= */
+.views-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
 }
 
-main.dragging {
+main.app-view {
+  width: 100%;
+  background: var(--bg);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+main.app-view.view-transitioning {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  z-index: 30;
+  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.22);
+}
+
+main.app-view.recipe-poster-page.view-transitioning {
+  padding: 0;
+}
+
+main.app-view.view-underlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+
+main.app-view.view-underlay::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, var(--underlay-dim, 0));
+  pointer-events: none;
+  transition: background-color 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+main.app-view.dragging,
+main.app-view.view-underlay.dragging,
+main.app-view.view-underlay.dragging::after {
   transition: none !important;
 }
 
-@keyframes slideInRight {
-  from { opacity: 0.4; transform: translateX(38px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0.4; transform: translateX(-38px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.anim-enter-right {
-  animation: slideInRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.anim-enter-left {
-  animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.ios-ease {
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 /* Header y navegación superior alineada */
@@ -182,21 +228,61 @@ main.dragging {
 
 .header-left {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
   min-width: 0;
   flex: 1;
 }
 
-.header-left.inline-mode {
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
+.header-title-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-.header-left.inline-mode > div {
-  min-width: 0;
+/* Cabecera centrada estandarizada para Groceries y Recetario con chevron ‹ a la izquierda */
+body.viewing-catalog .app-header {
+  position: relative;
+  justify-content: center;
+  min-height: 64px;
+  margin-bottom: 14px;
+}
+
+body.viewing-catalog .header-left {
+  width: 100%;
+  justify-content: center;
+}
+
+body.viewing-catalog .back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+body.viewing-catalog .back-btn:active {
+  transform: translateY(-50%) scale(0.92);
+}
+
+body.viewing-catalog .header-title-group {
+  align-items: center;
+  text-align: center;
+}
+
+.header-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--soft-orange-bg);
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 
 .back-btn {
@@ -206,7 +292,7 @@ main.dragging {
   background: none;
   border: none;
   color: var(--orange);
-  padding: 2px 6px 2px 0;
+  padding: 2px 8px 2px 0;
   margin: 0;
   cursor: pointer;
   flex-shrink: 0;
@@ -247,8 +333,8 @@ main.dragging {
   text-overflow: ellipsis;
 }
 
-.header-left.inline-mode h1 {
-  font-size: 24px;
+body.viewing-catalog .app-header h1 {
+  font-size: 28px;
 }
 
 .settings-icon-btn {
@@ -385,10 +471,6 @@ main.dragging {
   margin: 0 0 8px;
 }
 
-.section-spaced {
-  margin-top: 22px;
-}
-
 .section-header h2 {
   font-size: 18px;
   font-weight: 700;
@@ -432,14 +514,6 @@ main.dragging {
   gap: 8px;
 }
 
-.search-row-spaced {
-  margin-bottom: 10px;
-}
-
-.search-row-top {
-  margin-top: 12px;
-}
-
 .search-row-field {
   margin-bottom: 14px;
 }
@@ -465,14 +539,6 @@ main.dragging {
   color: var(--muted);
 }
 
-.toolbar-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
 .orange-btn {
   background: var(--orange-light);
   color: #ffffff;
@@ -488,17 +554,6 @@ main.dragging {
 .orange-btn:active {
   transform: scale(0.97);
   opacity: 0.9;
-}
-
-.orange-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.btn-new-compact {
-  padding: 8px 12px;
-  font-size: 13px;
-  white-space: nowrap;
 }
 
 .full-btn {
@@ -634,7 +689,7 @@ main.dragging {
   color: var(--muted);
 }
 
-/* Recetas y controles segmentados */
+/* Controles segmentados */
 .segment-control {
   display: flex;
   background: var(--segment-bg);
@@ -671,61 +726,208 @@ main.dragging {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
-/* Tarjetas limpias de Cookbook: Foto grande + Nombre + Categoría/Estado */
-.recipe-card {
+/* =========================================================
+   ESTÉTICA UNIFICADA: GROCERIES & RECETARIO
+   ========================================================= */
+.catalog-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px 8px 4px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow);
+}
+
+.catalog-search-icon {
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.catalog-search-box input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 10px 0;
+  font-size: 16px;
+  outline: none;
+}
+
+.catalog-search-box input::placeholder {
+  color: var(--muted);
+}
+
+.catalog-filter-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.catalog-filter-btn:active {
+  transform: scale(0.93);
+  background: var(--pill-bg);
+}
+
+.catalog-cat-bar {
+  margin-bottom: 14px;
+}
+
+.catalog-grouped-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.catalog-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin: 0 0 8px 4px;
+}
+
+.catalog-group-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Fila unificada: sin círculo de check a la derecha */
+.catalog-item-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
   background: var(--card);
   border-radius: 18px;
-  padding: 12px;
-  margin-bottom: 12px;
+  padding: 11px 14px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   cursor: pointer;
   transition: transform 0.16s ease, background-color 0.16s ease;
 }
 
-.recipe-card:active {
+.catalog-item-card:active {
   transform: scale(0.985);
+  background: var(--pill-bg);
 }
 
-.recipe-main-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 14px;
-}
-
-.recipe-thumb {
-  width: 84px;
-  height: 84px;
-  border-radius: 14px;
+.catalog-item-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
   object-fit: cover;
   flex-shrink: 0;
   background: var(--pill-bg);
 }
 
-.recipe-thumb-placeholder {
-  width: 84px;
-  height: 84px;
-  border-radius: 14px;
+.catalog-item-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
   background: var(--soft-orange-bg);
   color: var(--orange);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  font-size: 20px;
 }
 
-.recipe-info {
+.catalog-item-body {
   flex: 1;
   min-width: 0;
 }
 
-.recipe-header-line {
+.catalog-item-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 2px;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-item-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-add-card {
+  margin-top: 16px;
+}
+
+/* Botones flotantes inferiores en Groceries y Recetario */
+.catalog-fab-group {
+  position: fixed;
+  right: max(18px, calc((100vw - 680px) / 2 + 18px));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
+  gap: 10px;
+  z-index: 25;
+}
+
+body.viewing-recipe-poster .catalog-fab-group {
+  display: none;
+}
+
+.catalog-fab-secondary {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--orange-light);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(255, 149, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.catalog-fab-secondary:active {
+  transform: scale(0.93);
+}
+
+.catalog-fab-primary {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: none;
+  background: var(--orange);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255, 107, 0, 0.4);
+  transition: transform 0.15s ease;
+}
+
+.catalog-fab-primary:active {
+  transform: scale(0.93);
 }
 
 .recipe-cat {
@@ -734,18 +936,6 @@ main.dragging {
   color: var(--orange);
   text-transform: uppercase;
   letter-spacing: 0.4px;
-}
-
-.recipe-title-clean {
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.25;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .status-pill {
@@ -765,7 +955,7 @@ main.dragging {
 .recipe-poster-page {
   margin-left: -18px;
   margin-right: -18px;
-  margin-top: calc(-1 * env(safe-area-inset-top));
+  margin-top: 0;
   background: var(--poster-bg);
   color: var(--poster-text);
   min-height: 100vh;
@@ -775,7 +965,7 @@ main.dragging {
 .poster-hero {
   position: relative;
   width: 100%;
-  height: 360px;
+  height: calc(340px + env(safe-area-inset-top));
   overflow: hidden;
   background: var(--poster-bg);
 }
@@ -802,14 +992,13 @@ main.dragging {
   color: var(--orange);
 }
 
-/* Degradado inferior adaptativo al tema claro u oscuro */
 .poster-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.22) 0%,
-    rgba(0, 0, 0, 0.04) 38%,
+    rgba(0, 0, 0, 0.28) 0%,
+    rgba(0, 0, 0, 0.05) 38%,
     var(--poster-fade-mid) 74%,
     var(--poster-fade-end) 100%
   );
@@ -817,30 +1006,25 @@ main.dragging {
   z-index: 2;
 }
 
-/* Botón volver con chevron ‹ bien visible sobre la foto */
 .poster-back-btn {
-  position: fixed;
+  position: absolute;
   top: calc(14px + env(safe-area-inset-top));
   left: 16px;
-  z-index: 50;
+  z-index: 20;
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(24, 24, 27, 0.58);
+  background: rgba(24, 24, 27, 0.62);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   transition: transform 0.15s ease, background-color 0.15s ease;
-}
-
-body:not(.viewing-recipe-poster) .poster-back-btn {
-  display: none;
 }
 
 .poster-back-btn:active {
@@ -855,12 +1039,11 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   transform: translate(-1px, -1px);
 }
 
-/* Título y metadatos centrados sobre la parte baja de la foto */
 .poster-overlay-content {
   position: relative;
   z-index: 3;
   height: 100%;
-  padding: 64px 20px 18px;
+  padding: calc(56px + env(safe-area-inset-top)) 20px 18px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -905,14 +1088,12 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   opacity: 0.45;
 }
 
-/* Cuerpo inferior del póster */
 .poster-body {
   background: var(--poster-bg);
   color: var(--poster-text);
   padding: 8px 18px calc(48px + env(safe-area-inset-bottom));
 }
 
-/* Botón principal sólido adaptativo */
 .poster-cta-btn {
   width: 100%;
   background: var(--poster-cta-bg);
@@ -942,7 +1123,6 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   color: #ffffff;
 }
 
-/* Fila de acciones rápidas (icono arriba + etiqueta abajo) */
 .poster-quick-row {
   display: flex;
   justify-content: space-around;
@@ -1039,14 +1219,6 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
 
 .ing-tag.have { background: var(--pill-bg); color: var(--text); }
 .ing-tag.need { background: var(--status-miss-bg); color: var(--status-miss-text); }
-.ing-tag.pantry {
-  background: var(--pill-bg);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-.ing-tag.pantry:active {
-  transform: scale(0.95);
-}
 
 .ing-tag.checked,
 .step-line.checked {
@@ -1139,15 +1311,6 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   line-height: 1.4;
 }
 
-.alert-ready {
-  background: var(--status-ok-bg);
-  color: var(--status-ok-text);
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .empty-state-card {
   text-align: center;
   padding: 24px 16px;
@@ -1159,9 +1322,8 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
 
 /* Skeleton de carga para búsquedas web */
 .skeleton-card {
-  height: 108px;
+  height: 76px;
   border-radius: 18px;
-  margin-bottom: 12px;
   background: linear-gradient(90deg, var(--card) 25%, var(--pill-bg) 50%, var(--card) 75%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.3s infinite ease-in-out;
