@@ -2,6 +2,7 @@ let db;
 let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
 let currentFilter = 'todas';
 let currentView = 'home';
+let previousView = 'home';
 let isIngredientSearch = false;
 let webRecipesCache = {};
 let wakeLockSentinel = null;
@@ -23,6 +24,7 @@ const I18N = {
     subtitle: "GROCERIES & RECETARIO",
     title_home: "Foodie",
     title_cocinar: "Recetario",
+    title_receta: "Receta",
     title_agregar: "Nueva Receta",
     title_despensa: "Groceries",
     title_ajustes: "Ajustes",
@@ -85,15 +87,11 @@ const I18N = {
     sug_web_btn: "Leer artículo",
     status_ready: "¡Lista!",
     status_missing: "Faltan",
-    btn_read: "Leer receta",
-    btn_read_article: "Leer artículo completo",
-    btn_save: "+ Guardar",
-    btn_delete: "Eliminar",
+    btn_delete_rec: "Eliminar receta",
     web_results: "Resultados en la Web",
-    tap_to_read: "Toca para leer",
+    tap_to_read: "Toca para abrir",
     btn_cooking_mode: "Modo Cocina",
     cooking_on: "Modo Cocina activo · Pantalla encendida",
-    cooking_off: "Modo Cocina desactivado",
     toast_saved_rec: "Receta guardada en el recetario",
     toast_deleted_rec: "Receta eliminada",
     toast_copied: "Enlace copiado al portapapeles",
@@ -112,6 +110,7 @@ const I18N = {
     subtitle: "GROCERIES & COOKBOOK",
     title_home: "Foodie",
     title_cocinar: "Cookbook",
+    title_receta: "Recipe",
     title_agregar: "New Recipe",
     title_despensa: "Groceries",
     title_ajustes: "Settings",
@@ -174,15 +173,11 @@ const I18N = {
     sug_web_btn: "Read article",
     status_ready: "Ready!",
     status_missing: "Missing",
-    btn_read: "Read recipe",
-    btn_read_article: "Read full article",
-    btn_save: "+ Save",
-    btn_delete: "Delete",
+    btn_delete_rec: "Delete recipe",
     web_results: "Web Results",
-    tap_to_read: "Tap to read",
+    tap_to_read: "Tap to open",
     btn_cooking_mode: "Cooking Mode",
     cooking_on: "Cooking Mode on · Screen stays awake",
-    cooking_off: "Cooking Mode off",
     toast_saved_rec: "Recipe saved to Cookbook",
     toast_deleted_rec: "Recipe deleted",
     toast_copied: "Link copied to clipboard",
@@ -246,6 +241,7 @@ function applyTranslations() {
   const titleMap = {
     home: t('title_home'),
     cocinar: t('title_cocinar'),
+    receta: t('title_receta'),
     agregar: t('title_agregar'),
     despensa: t('title_despensa'),
     ajustes: t('title_ajustes')
@@ -377,7 +373,7 @@ function refreshAll() {
   renderProactiveSuggestion();
 }
 
-// 3. Sugerencia Proactiva (solo con ingredientes disponibles en Groceries)
+// 3. Sugerencia Proactiva
 function renderProactiveSuggestion() {
   const box = document.getElementById('proactive-card');
   if (!box || !db) return;
@@ -409,7 +405,7 @@ function renderProactiveSuggestion() {
           </div>
           <div class="card-heading">${top.name}</div>
           <p class="muted-text">${t('sug_ready_desc')} <strong>${top.ingredients.join(', ')}</strong>.</p>
-          <button type="button" class="orange-btn btn-new-compact" onclick="openLocalRecipeModal(${top.id})">${t('sug_ready_btn')}</button>
+          <button type="button" class="orange-btn btn-new-compact" onclick="openLocalRecipePage(${top.id})">${t('sug_ready_btn')}</button>
         </div>
       `;
       return;
@@ -453,7 +449,7 @@ async function fetchAndOpenMealById(idMeal) {
     if (data.meals && data.meals[0]) {
       const parsed = parseMealDBItem(data.meals[0]);
       webRecipesCache[parsed.webId] = parsed;
-      showArticleModal(parsed, true, false);
+      openRecipePage(parsed, true, false);
     }
   } catch (err) {
     showToast(t('toast_load_error'));
@@ -632,7 +628,7 @@ function updateHomeStats() {
   };
 }
 
-// 6. Búsqueda, Modo Cocina y Visor de Artículo
+// 6. Búsqueda, Modo Cocina y Página Completa de Receta
 function searchFromHome() {
   const input = document.getElementById('home-search');
   const q = input.value.trim();
@@ -673,7 +669,7 @@ async function surpriseRecipe() {
         if (data.meals && data.meals[0]) {
           const parsed = parseMealDBItem(data.meals[0]);
           webRecipesCache[parsed.webId] = parsed;
-          showArticleModal(parsed, true, true);
+          openRecipePage(parsed, true, true);
           return;
         }
       } catch (err) {}
@@ -681,29 +677,29 @@ async function surpriseRecipe() {
 
     if (localRecipes.length > 0) {
       const random = localRecipes[Math.floor(Math.random() * localRecipes.length)];
-      showArticleModal(random, false, true);
+      openRecipePage(random, false, true);
     }
   };
 }
 
-function openLocalRecipeModal(id) {
+function openLocalRecipePage(id) {
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").get(id).onsuccess = (e) => {
-    if (e.target.result) showArticleModal(e.target.result, false, false);
+    if (e.target.result) openRecipePage(e.target.result, false, false);
   };
 }
 
-function openWebArticleModal(webId) {
+function openWebRecipePage(webId) {
   const item = webRecipesCache[webId];
-  if (item) showArticleModal(item, true, false);
+  if (item) openRecipePage(item, true, false);
 }
 
 async function setCookingModeState(enable) {
-  const sheet = document.querySelector('#surprise-modal .modal-sheet');
+  const page = document.getElementById('view-receta');
   const btn = document.getElementById('cooking-mode-btn');
   isCookingMode = enable;
 
-  if (sheet) sheet.classList.toggle('cooking-active', enable);
+  if (page) page.classList.toggle('cooking-active', enable);
   if (btn) btn.classList.toggle('active', enable);
 
   if (enable) {
@@ -727,23 +723,25 @@ function toggleCookingMode() {
   setCookingModeState(!isCookingMode);
 }
 
-function showArticleModal(recipe, isFromWeb, allowAnother = false) {
+function openRecipePage(recipe, isFromWeb, allowAnother = false) {
   setCookingModeState(false);
 
   const have = recipe.ingredients.filter(i => hasIngredient(i));
   const miss = recipe.ingredients.filter(i => !hasIngredient(i));
 
-  const imgBox = document.getElementById('modal-rec-img');
-  imgBox.innerHTML = recipe.thumb
-    ? `<img src="${recipe.thumb}" alt="${recipe.name}" class="modal-hero-img" />`
-    : '';
+  const forkIconBig = `<svg width="42" height="42" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
 
-  document.getElementById('modal-rec-cat').innerText = isFromWeb
+  const imgBox = document.getElementById('detail-rec-img');
+  imgBox.innerHTML = recipe.thumb
+    ? `<img src="${recipe.thumb}" alt="${recipe.name}" class="detail-hero-img" />`
+    : `<div class="detail-hero-placeholder">${forkIconBig}</div>`;
+
+  document.getElementById('detail-rec-cat').innerText = isFromWeb
     ? `WEB · ${formatCatLabel(recipe.category)}`
     : formatCatLabel(recipe.category);
-  document.getElementById('modal-rec-title').innerText = recipe.name;
+  document.getElementById('detail-rec-title').innerText = recipe.name;
 
-  const statusBox = document.getElementById('modal-rec-status');
+  const statusBox = document.getElementById('detail-rec-status');
   if (miss.length === 0) {
     statusBox.innerHTML = `<div class="alert-ready">${currentLang === 'en' ? 'You have all ingredients at home!' : '¡Tienes todos los ingredientes en casa!'}</div>`;
   } else {
@@ -754,7 +752,7 @@ function showArticleModal(recipe, isFromWeb, allowAnother = false) {
     `;
   }
 
-  document.getElementById('modal-rec-ings').innerHTML = `
+  document.getElementById('detail-rec-ings').innerHTML = `
     <div class="modal-subhead">
       ${currentLang === 'en' ? `Ingredients (${recipe.ingredients.length})` : `Ingredientes (${recipe.ingredients.length})`}
     </div>
@@ -762,47 +760,46 @@ function showArticleModal(recipe, isFromWeb, allowAnother = false) {
     ${miss.map(i => `<span class="ing-tag need" onclick="this.classList.toggle('checked')">+ ${i}</span>`).join('')}
   `;
 
+  const stepsCard = document.getElementById('detail-steps-card');
+  const stepsBox = document.getElementById('detail-rec-steps');
   const stepsLines = (recipe.steps || '')
     .split('\n')
     .map(s => s.trim())
     .filter(Boolean);
 
-  document.getElementById('modal-rec-steps').innerHTML = stepsLines.length > 0
-    ? `<div class="modal-subhead">${currentLang === 'en' ? 'Preparation' : 'Preparación'}</div>` +
-      stepsLines.map(line => `<div class="step-line" onclick="this.classList.toggle('checked')">${line}</div>`).join('')
-    : '';
+  if (stepsLines.length > 0) {
+    stepsCard.classList.remove('hidden');
+    stepsBox.innerHTML =
+      `<div class="modal-subhead">${currentLang === 'en' ? 'Preparation' : 'Preparación'}</div>` +
+      stepsLines.map(line => `<div class="step-line" onclick="this.classList.toggle('checked')">${line}</div>`).join('');
+  } else {
+    stepsCard.classList.add('hidden');
+    stepsBox.innerHTML = '';
+  }
 
-  const actionsBox = document.getElementById('modal-actions');
+  const actionsBox = document.getElementById('detail-actions');
   let buttonsHtml = '';
 
   if (isFromWeb) {
-    buttonsHtml += `<button type="button" class="orange-btn full-btn" onclick="saveWebRecipe('${recipe.webId}'); hideRecipeModal();">${currentLang === 'en' ? '+ Save to Cookbook' : '+ Guardar en Recetario'}</button>`;
+    buttonsHtml += `<button type="button" class="orange-btn full-btn" onclick="saveWebRecipe('${recipe.webId}')">${currentLang === 'en' ? '+ Save to Cookbook' : '+ Guardar en Recetario'}</button>`;
   }
 
   if (miss.length > 0) {
     const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
-    buttonsHtml += `<button type="button" class="chip full-btn" onclick="sendMissingToReminders(${encodedMiss})">${currentLang === 'en' ? 'Add missing to Groceries' : 'Anotar faltantes en Groceries'}</button>`;
+    buttonsHtml += `<button type="button" class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">${currentLang === 'en' ? 'Add missing to Groceries' : 'Anotar faltantes en Groceries'}</button>`;
   }
 
   if (allowAnother) {
     buttonsHtml += `<button type="button" class="chip full-btn" onclick="surpriseRecipe()">${currentLang === 'en' ? 'Try another suggestion' : 'Probar otra sugerencia'}</button>`;
   }
 
-  buttonsHtml += `<button type="button" class="chip full-btn" onclick="hideRecipeModal()">${currentLang === 'en' ? 'Close' : 'Cerrar lectura'}</button>`;
+  if (!isFromWeb && recipe.id) {
+    buttonsHtml += `<button type="button" class="btn-danger-outline" onclick="deleteRecipe(${recipe.id})">${t('btn_delete_rec')}</button>`;
+  }
+
   actionsBox.innerHTML = buttonsHtml;
 
-  document.getElementById('surprise-modal').classList.remove('hidden');
-}
-
-function hideRecipeModal() {
-  setCookingModeState(false);
-  document.getElementById('surprise-modal').classList.add('hidden');
-}
-
-function closeSurpriseModal(e) {
-  if (e.target.id === 'surprise-modal') {
-    hideRecipeModal();
-  }
+  switchTab('receta', 'forward');
 }
 
 function setFilter(cat, btn) {
@@ -867,6 +864,9 @@ function deleteRecipe(id) {
   tx.oncomplete = () => {
     showToast(t('toast_deleted_rec'));
     refreshAll();
+    if (currentView === 'receta') {
+      goBack();
+    }
   };
 }
 
@@ -905,7 +905,7 @@ function parseDummyJSONItem(item) {
   };
 }
 
-// 8. Renderizar recetas locales + Web con layout limpio (Imagen izquierda + Info derecha)
+// 8. Renderizar Cookbook limpio (Foto + Categoría/Estado + Nombre)
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   if (!container || !db) return;
@@ -913,7 +913,7 @@ function renderRecipes() {
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
   const tx = db.transaction("recetas", "readonly");
 
-  const forkIconSvg = `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
+  const forkIconSvg = `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
 
   tx.objectStore("recetas").getAll().onsuccess = async (e) => {
     let recipes = e.target.result;
@@ -941,19 +941,14 @@ function renderRecipes() {
     let html = recipes.map(r => {
       const miss = r.ingredients.filter(i => !hasIngredient(i));
       const isReady = miss.length === 0;
-      const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
-
-      const summaryText = showMissingBadges && !isReady
-        ? `${r.ingredients.length} ing. · ${currentLang === 'en' ? 'Missing' : 'Faltan'}: ${miss.join(', ')}`
-        : `${r.ingredients.length} ${currentLang === 'en' ? 'ingredients' : 'ingredientes'}: ${r.ingredients.join(', ')}`;
 
       const thumbHtml = r.thumb
         ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
         : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
 
       return `
-        <div class="recipe-card">
-          <div class="recipe-main-row" onclick="openLocalRecipeModal(${r.id})">
+        <div class="recipe-card" onclick="openLocalRecipePage(${r.id})" role="button" tabindex="0">
+          <div class="recipe-main-row">
             ${thumbHtml}
             <div class="recipe-info">
               <div class="recipe-header-line">
@@ -964,16 +959,9 @@ function renderRecipes() {
                   </span>
                 ` : ''}
               </div>
-              <div class="recipe-title-compact">${r.name}</div>
-              <p class="recipe-summary-line">${summaryText}</p>
+              <h3 class="recipe-title-clean">${r.name}</h3>
             </div>
-          </div>
-          <div class="recipe-footer">
-            <button type="button" class="btn-delete" onclick="deleteRecipe(${r.id})">${t('btn_delete')}</button>
-            <div class="recipe-footer-actions">
-              <button type="button" class="chip" onclick="openLocalRecipeModal(${r.id})">${t('btn_read')}</button>
-              ${(showMissingBadges && !isReady) ? `<button type="button" class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Groceries</button>` : ''}
-            </div>
+            <span class="chevron">›</span>
           </div>
         </div>
       `;
@@ -1033,17 +1021,13 @@ function renderRecipes() {
             const miss = r.ingredients.filter(i => !hasIngredient(i));
             const isReady = miss.length === 0;
 
-            const summaryText = showMissingBadges && !isReady
-              ? `${r.ingredients.length} ing. · ${currentLang === 'en' ? 'Missing' : 'Faltan'}: ${miss.join(', ')}`
-              : `${r.ingredients.length} ${currentLang === 'en' ? 'ingredients' : 'ingredientes'}: ${r.ingredients.join(', ')}`;
-
             const thumbHtml = r.thumb
               ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
               : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
 
             return `
-              <div class="recipe-card">
-                <div class="recipe-main-row" onclick="openWebArticleModal('${r.webId}')">
+              <div class="recipe-card" onclick="openWebRecipePage('${r.webId}')" role="button" tabindex="0">
+                <div class="recipe-main-row">
                   ${thumbHtml}
                   <div class="recipe-info">
                     <div class="recipe-header-line">
@@ -1054,13 +1038,9 @@ function renderRecipes() {
                         </span>
                       ` : ''}
                     </div>
-                    <div class="recipe-title-compact">${r.name}</div>
-                    <p class="recipe-summary-line">${summaryText}</p>
+                    <h3 class="recipe-title-clean">${r.name}</h3>
                   </div>
-                </div>
-                <div class="recipe-footer">
-                  <button type="button" class="chip" onclick="openWebArticleModal('${r.webId}')">${t('btn_read_article')}</button>
-                  <button type="button" class="btn-send-missing" onclick="saveWebRecipe('${r.webId}')">${t('btn_save')}</button>
+                  <span class="chevron">›</span>
                 </div>
               </div>
             `;
@@ -1137,13 +1117,22 @@ function importDB(event) {
   reader.readAsText(file);
 }
 
-// 11. Navegación fluida (con encabezado en línea) y Swipes interactivos
+// 11. Navegación fluida entre páginas y Swipes interactivos
 function switchTab(tab, direction = 'forward') {
   if (tab === currentView) return;
 
-  const views = ['home', 'cocinar', 'agregar', 'despensa', 'ajustes'];
-  views.forEach(t => {
-    const el = document.getElementById('view-' + t);
+  if (currentView === 'receta' && tab !== 'receta') {
+    setCookingModeState(false);
+  }
+
+  if (tab === 'receta') {
+    previousView = currentView === 'receta' ? 'cocinar' : currentView;
+  }
+
+  const views = ['home', 'cocinar', 'receta', 'agregar', 'despensa', 'ajustes'];
+  views.forEach(v => {
+    const el = document.getElementById('view-' + v);
+    if (!el) return;
     el.classList.add('hidden');
     el.classList.remove('anim-enter-right', 'anim-enter-left', 'dragging');
     el.style.transform = '';
@@ -1172,6 +1161,14 @@ function switchTab(tab, direction = 'forward') {
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (currentView === 'receta') {
+    switchTab(previousView || 'cocinar', 'back');
+  } else {
+    switchTab('home', 'back');
+  }
 }
 
 let startX = 0;
@@ -1219,7 +1216,7 @@ document.addEventListener('touchend', () => {
   if (currentDeltaX > threshold && currentView !== 'home') {
     activeEl.style.transform = 'translateX(100%)';
     activeEl.style.opacity = '0';
-    setTimeout(() => switchTab('home', 'back'), 160);
+    setTimeout(() => goBack(), 160);
   } else if (currentDeltaX < -threshold && currentView === 'home') {
     activeEl.style.transform = 'translateX(-100%)';
     activeEl.style.opacity = '0';
