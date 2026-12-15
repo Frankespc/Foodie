@@ -28,7 +28,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  padding: 16px 18px 40px;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
   overflow-x: hidden;
 }
 
@@ -97,23 +97,31 @@ main.dragging {
   margin: 0;
 }
 
-.today-pill {
+.settings-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   background: #e5e5ea;
   color: #3a3a3c;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: 20px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  flex-shrink: 0;
+}
+
+.settings-icon-btn:active {
+  background: #d1d1d6;
 }
 
 /* Tarjeta Hero Naranja con buscador unificado */
 .orange-hero {
   background: linear-gradient(135deg, #ff9f0a 0%, #ff5e00 100%);
   border-radius: 22px;
-  padding: 22px;
+  padding: 20px;
   color: white;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   box-shadow: 0 10px 24px rgba(255, 107, 0, 0.25);
 }
 
@@ -127,54 +135,57 @@ main.dragging {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.4px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .orange-hero h2 {
   font-size: 24px;
   font-weight: 800;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 .orange-hero p {
   font-size: 14px;
   line-height: 1.4;
   opacity: 0.95;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
 }
 
 .hero-search-box {
   display: flex;
+  align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.22);
-  padding: 6px;
+  background: rgba(255, 255, 255, 0.24);
+  padding: 5px 5px 5px 12px;
   border-radius: 14px;
   margin-bottom: 12px;
 }
 
 .hero-search-box input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
-  color: white;
-  padding: 8px 10px;
+  color: #ffffff;
+  padding: 8px 0;
   font-size: 15px;
   outline: none;
 }
 
 .hero-search-box input::placeholder {
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .hero-search-btn {
-  background: white;
+  background: #ffffff;
   color: var(--orange);
   border: none;
   border-radius: 10px;
-  padding: 8px 16px;
+  padding: 9px 15px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .hero-chips {
@@ -185,7 +196,7 @@ main.dragging {
 
 .hero-chip {
   background: rgba(255, 255, 255, 0.22);
-  color: white;
+  color: #ffffff;
   border: none;
   border-radius: 20px;
   padding: 6px 12px;
@@ -219,7 +230,7 @@ main.dragging {
   background: var(--card);
   border-radius: 20px;
   padding: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
@@ -230,6 +241,7 @@ main.dragging {
 
 .search-row input {
   flex: 1;
+  min-width: 0;
   background: var(--pill-bg);
   border: none;
   border-radius: 12px;
@@ -273,7 +285,7 @@ main.dragging {
   color: var(--orange);
 }
 
-/* Lista limpia de 3 pilares en Inicio */
+/* Lista limpia en Inicio */
 .pillars-list {
   background: var(--card);
   border-radius: 20px;
@@ -283,9 +295,11 @@ main.dragging {
 
 .pillar-row {
   display: flex;
+  flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 16px;
+  gap: 12px;
+  padding: 14px 16px;
   border-bottom: 0.5px solid var(--border);
   cursor: pointer;
 }
@@ -300,45 +314,46 @@ main.dragging {
 
 .pillar-left {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 14px;
+  flex: 1;
+  min-width: 0;
 }
 
 .chevron {
   color: #c7c7cc;
   font-size: 22px;
   font-weight: 500;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .shortcut-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .bg-orange-soft { background: #fff0e5; }
 .text-orange { color: #ff6b00; }
 
-.bg-amber-soft { background: #fff7e0; }
-.text-amber { color: #f59e0b; }
-
 .bg-green-soft { background: #e8f8ed; }
 .text-green { color: #28a745; }
 
-.bg-blue-soft { background: #e8f2ff; }
-.text-blue { color: #007aff; }
-
 .shortcut-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
+  color: var(--text);
   margin-bottom: 2px;
 }
 
 .shortcut-sub {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -461,7 +476,7 @@ main.dragging {
   cursor: pointer;
 }
 
-/* Estilos para Conexiones */
+/* Estilos para Ajustes / Conexiones */
 .field-label {
   display: block;
   font-size: 12px;
