@@ -7,6 +7,44 @@
   --orange-light: #ff9500;
   --pill-bg: #f2f2f7;
   --border: #e5e5ea;
+  --btn-secondary: #e5e5ea;
+  --btn-secondary-text: #3a3a3c;
+  --segment-bg: #e5e5ea;
+  --status-ok-bg: #e8f8ed;
+  --status-ok-text: #1e7e34;
+  --status-miss-bg: #fff3e0;
+  --status-miss-text: #b25e00;
+  --soft-orange-bg: #fff0e5;
+  --soft-amber-bg: #fff7e0;
+  --soft-green-bg: #e8f8ed;
+  --soft-blue-bg: #e8f2ff;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* Modo Oscuro Automático (según configuración de iOS) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --card: #1c1c1e;
+    --text: #f5f5f7;
+    --muted: #98989d;
+    --orange: #ff7b1c;
+    --orange-light: #ff9f0a;
+    --pill-bg: #2c2c2e;
+    --border: #38383a;
+    --btn-secondary: #2c2c2e;
+    --btn-secondary-text: #f5f5f7;
+    --segment-bg: #2c2c2e;
+    --status-ok-bg: rgba(52, 199, 89, 0.2);
+    --status-ok-text: #32d74b;
+    --status-miss-bg: rgba(255, 159, 10, 0.2);
+    --status-miss-text: #ff9f0a;
+    --soft-orange-bg: rgba(255, 107, 0, 0.2);
+    --soft-amber-bg: rgba(245, 158, 11, 0.2);
+    --soft-green-bg: rgba(40, 167, 69, 0.2);
+    --soft-blue-bg: rgba(0, 122, 255, 0.2);
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
 }
 
 * {
@@ -30,6 +68,7 @@ body {
   color: var(--text);
   padding: calc(18px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 /* Transiciones fluidas estilo iOS */
@@ -60,25 +99,43 @@ main.dragging {
   animation: slideInLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Header y navegación superior */
+/* Header y navegación superior alineada */
 .app-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  min-height: 44px;
   margin-bottom: 18px;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.header-left.inline-mode {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
 }
 
 .back-btn {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  justify-content: center;
   background: none;
   border: none;
   color: var(--orange);
-  font-size: 16px;
-  font-weight: 600;
-  padding: 0 0 6px;
+  padding: 4px 6px 4px 0;
+  margin: 0;
   cursor: pointer;
+}
+
+.back-btn svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2.5;
 }
 
 .top-tag {
@@ -94,15 +151,21 @@ main.dragging {
   font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.6px;
+  color: var(--text);
   margin: 0;
+  line-height: 1.1;
+}
+
+.header-left.inline-mode h1 {
+  font-size: 26px;
 }
 
 .settings-icon-btn {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #e5e5ea;
-  color: #3a3a3c;
+  background: var(--btn-secondary);
+  color: var(--btn-secondary-text);
   border: none;
   display: inline-flex;
   align-items: center;
@@ -112,7 +175,7 @@ main.dragging {
 }
 
 .settings-icon-btn:active {
-  background: #d1d1d6;
+  opacity: 0.75;
 }
 
 /* Tarjeta Hero Naranja con buscador unificado */
@@ -120,7 +183,7 @@ main.dragging {
   background: linear-gradient(135deg, #ff9f0a 0%, #ff5e00 100%);
   border-radius: 22px;
   padding: 20px;
-  color: white;
+  color: #ffffff;
   margin-bottom: 20px;
   box-shadow: 0 10px 24px rgba(255, 107, 0, 0.25);
 }
@@ -178,7 +241,7 @@ main.dragging {
 
 .hero-search-btn {
   background: #ffffff;
-  color: var(--orange);
+  color: #ff6b00;
   border: none;
   border-radius: 10px;
   padding: 9px 15px;
@@ -225,13 +288,13 @@ main.dragging {
   font-weight: 500;
 }
 
-/* Tarjeta Blanca y Buscador interno */
+/* Tarjeta Blanca / Oscura adaptativa */
 .white-card {
   background: var(--card);
   border-radius: 20px;
   padding: 16px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow);
 }
 
 .search-row {
@@ -243,6 +306,7 @@ main.dragging {
   flex: 1;
   min-width: 0;
   background: var(--pill-bg);
+  color: var(--text);
   border: none;
   border-radius: 12px;
   padding: 12px 14px;
@@ -250,9 +314,13 @@ main.dragging {
   outline: none;
 }
 
+.search-row input::placeholder {
+  color: var(--muted);
+}
+
 .orange-btn {
   background: var(--orange-light);
-  color: white;
+  color: #ffffff;
   border: none;
   border-radius: 12px;
   padding: 0 18px;
@@ -285,12 +353,12 @@ main.dragging {
   color: var(--orange);
 }
 
-/* Lista limpia en Inicio */
+/* Lista limpia de pilares en Inicio */
 .pillars-list {
   background: var(--card);
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--shadow);
 }
 
 .pillar-row {
@@ -309,7 +377,7 @@ main.dragging {
 }
 
 .pillar-row:active {
-  background: #fafafa;
+  opacity: 0.8;
 }
 
 .pillar-left {
@@ -322,7 +390,7 @@ main.dragging {
 }
 
 .chevron {
-  color: #c7c7cc;
+  color: var(--muted);
   font-size: 22px;
   font-weight: 500;
   line-height: 1;
@@ -339,11 +407,17 @@ main.dragging {
   flex-shrink: 0;
 }
 
-.bg-orange-soft { background: #fff0e5; }
+.bg-orange-soft { background: var(--soft-orange-bg); }
 .text-orange { color: #ff6b00; }
 
-.bg-green-soft { background: #e8f8ed; }
+.bg-amber-soft { background: var(--soft-amber-bg); }
+.text-amber { color: #f59e0b; }
+
+.bg-green-soft { background: var(--soft-green-bg); }
 .text-green { color: #28a745; }
+
+.bg-blue-soft { background: var(--soft-blue-bg); }
+.text-blue { color: #007aff; }
 
 .shortcut-title {
   font-size: 16px;
@@ -357,10 +431,10 @@ main.dragging {
   color: var(--muted);
 }
 
-/* Recetas y controles */
+/* Recetas y controles segmentados */
 .segment-control {
   display: flex;
-  background: #e5e5ea;
+  background: var(--segment-bg);
   padding: 3px;
   border-radius: 11px;
   margin-bottom: 14px;
@@ -381,7 +455,7 @@ main.dragging {
 .seg-btn.active {
   background: var(--card);
   color: var(--text);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
 }
 
 .recipe-card {
@@ -389,7 +463,7 @@ main.dragging {
   border-radius: 18px;
   padding: 16px;
   margin-bottom: 12px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  box-shadow: var(--shadow);
 }
 
 .recipe-top {
@@ -409,6 +483,7 @@ main.dragging {
 .recipe-title {
   font-size: 18px;
   font-weight: 700;
+  color: var(--text);
   margin-top: 2px;
 }
 
@@ -419,8 +494,8 @@ main.dragging {
   border-radius: 8px;
 }
 
-.status-pill.ok { background: #e8f8ed; color: #1e7e34; }
-.status-pill.miss { background: #fff3e0; color: #b25e00; }
+.status-pill.ok { background: var(--status-ok-bg); color: var(--status-ok-text); }
+.status-pill.miss { background: var(--status-miss-bg); color: var(--status-miss-text); }
 
 .ing-tag {
   display: inline-block;
@@ -432,12 +507,13 @@ main.dragging {
 }
 
 .ing-tag.have { background: var(--pill-bg); color: var(--text); }
-.ing-tag.need { background: #fff3e0; color: #b25e00; }
+.ing-tag.need { background: var(--status-miss-bg); color: var(--status-miss-text); }
 .ing-tag.pantry { background: var(--pill-bg); color: var(--text); cursor: pointer; }
 
 .form-input {
   width: 100%;
   background: var(--pill-bg);
+  color: var(--text);
   border: none;
   border-radius: 12px;
   padding: 13px 14px;
@@ -446,10 +522,14 @@ main.dragging {
   outline: none;
 }
 
+.form-input::placeholder {
+  color: var(--muted);
+}
+
 .btn-delete {
   background: none;
   border: none;
-  color: #ff3b30;
+  color: #ff453a;
   font-size: 13px;
   font-weight: 600;
   padding: 10px 0 0;
@@ -466,7 +546,7 @@ main.dragging {
 }
 
 .btn-send-missing {
-  background: #fff3e0;
+  background: var(--status-miss-bg);
   color: var(--orange);
   border: none;
   border-radius: 10px;
@@ -476,7 +556,7 @@ main.dragging {
   cursor: pointer;
 }
 
-/* Estilos para Ajustes / Conexiones */
+/* Estilos para Conexiones y Ajustes */
 .field-label {
   display: block;
   font-size: 12px;
@@ -499,7 +579,7 @@ main.dragging {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: flex-end;
@@ -508,6 +588,7 @@ main.dragging {
 
 .modal-sheet {
   background: var(--card);
+  color: var(--text);
   width: 100%;
   border-radius: 24px 24px 0 0;
   padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
@@ -522,14 +603,14 @@ main.dragging {
 .modal-handle {
   width: 36px;
   height: 5px;
-  background: #d1d1d6;
+  background: var(--border);
   border-radius: 3px;
   margin: 0 auto 14px;
 }
 
 .alert-missing {
-  background: #fff3e0;
-  color: #b25e00;
+  background: var(--status-miss-bg);
+  color: var(--status-miss-text);
   padding: 12px;
   border-radius: 12px;
   font-size: 14px;
@@ -537,8 +618,8 @@ main.dragging {
 }
 
 .alert-ready {
-  background: #e8f8ed;
-  color: #1e7e34;
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
   padding: 12px;
   border-radius: 12px;
   font-size: 14px;
