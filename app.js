@@ -802,11 +802,13 @@ function parseDummyJSONItem(item) {
   };
 }
 
-// 8. Renderizar recetas locales + Multi-API Web
+// 8. Renderizar recetas locales + Web con layout limpio (Imagen izquierda + Info derecha)
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
   const tx = db.transaction("recetas", "readonly");
+
+  const forkIconSvg = `<svg width="26" height="26" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
 
   tx.objectStore("recetas").getAll().onsuccess = async (e) => {
     let recipes = e.target.result;
@@ -832,27 +834,34 @@ function renderRecipes() {
     const showMissingBadges = !isIngredientSearch;
 
     let html = recipes.map(r => {
-      const have = r.ingredients.filter(i => hasIngredient(i));
       const miss = r.ingredients.filter(i => !hasIngredient(i));
       const isReady = miss.length === 0;
       const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
 
+      const summaryText = showMissingBadges && !isReady
+        ? `${r.ingredients.length} ing. · ${currentLang === 'en' ? 'Missing' : 'Faltan'}: ${miss.join(', ')}`
+        : `${r.ingredients.length} ${currentLang === 'en' ? 'ingredients' : 'ingredientes'}: ${r.ingredients.join(', ')}`;
+
+      const thumbHtml = r.thumb
+        ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
+        : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
+
       return `
         <div class="recipe-card">
-          <div class="recipe-top" onclick="openLocalRecipeModal(${r.id})" style="cursor:pointer;">
-            <div>
-              <span class="recipe-cat">${formatCatLabel(r.category)}</span>
-              <div class="recipe-title">${r.name}</div>
+          <div class="recipe-main-row" onclick="openLocalRecipeModal(${r.id})">
+            ${thumbHtml}
+            <div class="recipe-info">
+              <div class="recipe-header-line">
+                <span class="recipe-cat">${formatCatLabel(r.category)}</span>
+                ${showMissingBadges ? `
+                  <span class="status-pill ${isReady ? 'ok' : 'miss'}">
+                    ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
+                  </span>
+                ` : ''}
+              </div>
+              <div class="recipe-title-compact">${r.name}</div>
+              <p class="recipe-summary-line">${summaryText}</p>
             </div>
-            ${showMissingBadges ? `
-              <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-                ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
-              </span>
-            ` : ''}
-          </div>
-          <div>
-            ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
-            ${miss.map(i => `<span class="ing-tag ${showMissingBadges ? 'need' : 'have'}">${showMissingBadges ? '+ ' : ''}${i}</span>`).join('')}
           </div>
           <div class="recipe-footer">
             <button class="btn-delete" style="padding:0;" onclick="deleteRecipe(${r.id})">${t('btn_delete')}</button>
@@ -905,28 +914,33 @@ function renderRecipes() {
             <span class="section-sub">${t('tap_to_read')}</span>
           </div>
           ${allWeb.map(r => {
-            const have = r.ingredients.filter(i => hasIngredient(i));
             const miss = r.ingredients.filter(i => !hasIngredient(i));
             const isReady = miss.length === 0;
+
+            const summaryText = showMissingBadges && !isReady
+              ? `${r.ingredients.length} ing. · ${currentLang === 'en' ? 'Missing' : 'Faltan'}: ${miss.join(', ')}`
+              : `${r.ingredients.length} ${currentLang === 'en' ? 'ingredients' : 'ingredientes'}: ${r.ingredients.join(', ')}`;
+
+            const thumbHtml = r.thumb
+              ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
+              : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
+
             return `
               <div class="recipe-card">
-                <div class="recipe-top" onclick="openWebArticleModal('${r.webId}')" style="cursor:pointer;">
-                  <div style="display:flex; gap:12px; align-items:center;">
-                    ${r.thumb ? `<img src="${r.thumb}" alt="${r.name}" style="width:54px; height:54px; border-radius:12px; object-fit:cover;" />` : ''}
-                    <div>
+                <div class="recipe-main-row" onclick="openWebArticleModal('${r.webId}')">
+                  ${thumbHtml}
+                  <div class="recipe-info">
+                    <div class="recipe-header-line">
                       <span class="recipe-cat">WEB · ${formatCatLabel(r.category)}</span>
-                      <div class="recipe-title">${r.name}</div>
+                      ${showMissingBadges ? `
+                        <span class="status-pill ${isReady ? 'ok' : 'miss'}">
+                          ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
+                        </span>
+                      ` : ''}
                     </div>
+                    <div class="recipe-title-compact">${r.name}</div>
+                    <p class="recipe-summary-line">${summaryText}</p>
                   </div>
-                  ${showMissingBadges ? `
-                    <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-                      ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
-                    </span>
-                  ` : ''}
-                </div>
-                <div>
-                  ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
-                  ${miss.slice(0, 6).map(i => `<span class="ing-tag ${showMissingBadges ? 'need' : 'have'}">${showMissingBadges ? '+ ' : ''}${i}</span>`).join('')}
                 </div>
                 <div class="recipe-footer">
                   <button class="chip" style="padding:6px 12px; font-size:12px;" onclick="openWebArticleModal('${r.webId}')">${t('btn_read_article')}</button>
@@ -943,6 +957,7 @@ function renderRecipes() {
     }
   };
 }
+
 
 // 9. Gestión de Groceries
 function renderPantry() {
