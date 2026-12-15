@@ -2,8 +2,8 @@ let db;
 let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
 let currentFilter = 'todas';
 let currentView = 'home';
+let webRecipesCache = {};
 
-// Configuración opcional de Atajos
 let shortcutConfig = JSON.parse(localStorage.getItem('shortcut_config') || JSON.stringify({
   readName: "",
   writeName: "",
@@ -18,7 +18,29 @@ const TITLES = {
   conexiones: 'Conexiones'
 };
 
-// Recetas iniciales para que el buscador funcione desde el primer momento
+const ES_TO_EN = {
+  pollo: 'chicken',
+  carne: 'beef',
+  res: 'beef',
+  cerdo: 'pork',
+  pescado: 'fish',
+  camaron: 'shrimp',
+  camarones: 'shrimp',
+  arroz: 'rice',
+  pasta: 'pasta',
+  ensalada: 'salad',
+  huevo: 'egg',
+  huevos: 'egg',
+  papa: 'potato',
+  papas: 'potato',
+  tomate: 'tomato',
+  queso: 'cheese',
+  chocolate: 'chocolate',
+  postre: 'cake',
+  tacos: 'tacos',
+  sopa: 'soup'
+};
+
 const STARTER_RECIPES = [
   {
     name: "Pollo al limón y ajo",
@@ -47,20 +69,28 @@ const STARTER_RECIPES = [
 ];
 
 // 1. Inicializar IndexedDB
-const request = indexedDB.open("RecetarioDB", 1);
+const request = indexedDB.open("RecetarioDB", 3);
 
 request.onupgradeneeded = (e) => {
   db = e.target.result;
+  let store;
   if (!db.objectStoreNames.contains("recetas")) {
-    const store = db.createObjectStore("recetas", { keyPath: "id", autoIncrement: true });
-    // Cargar recetas iniciales la primera vez
+    store = db.createObjectStore("recetas", { keyPath: "id", autoIncrement: true });
     STARTER_RECIPES.forEach(r => store.add(r));
+  } else {
+    store = e.currentTarget.transaction.objectStore("recetas");
+    store.count().onsuccess = (ev) => {
+      if (ev.target.result === 0) {
+        STARTER_RECIPES.forEach(r => store.add(r));
+      }
+    };
   }
 };
 
 request.onsuccess = (e) => {
   db = e.target.result;
   checkUrlIngredients();
+  checkImportUrlParam();
   loadConnectionsUI();
   refreshAll();
 };
@@ -69,9 +99,147 @@ function refreshAll() {
   renderPantry();
   renderRecipes();
   updateHomeStats();
+  renderProactiveSuggestion();
 }
 
-// 2. Conexiones opcionales con Apple Shortcuts
+// 2. Sugerencia Proactiva en Inicio
+function renderProactiveSuggestion() {
+  const homeView = document.getElementById('view-home');
+  let box = document.getElementById('proactive-card');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'proactive-card';
+    const hero = homeView.querySelector('.orange-hero');
+    hero.insertAdjacentElement('afterend', box);
+  }
+
+  const tx = db.transaction("recetas", "readonly");
+  tx.objectStore("recetas").getAll().onsuccess = (e) => {
+    const recipes = e.target.result;
+    if (recipes.length === 0) return;
+
+    const ranked = [...recipes].sort((a, b) => {
+      const missA = a.ingredients.filter(i => !hasIngredient(i)).length;
+      const missB = b.ingredients.filter(i => !hasIngredient(i)).length;
+      return missA - missB;
+    });
+
+    const top = ranked[0];
+    const miss = top.ingredients.filter(i => !hasIngredient(i));
+    const badgeText = miss.length === 0
+      ? '✨ LISTA PARA COCINAR HOY'
+      : `💡 SUGERENCIA · TE FALTAN ${miss.length}`;
+
+    box.innerHTML = `
+      <div class="white-card" style="border-left: 4px solid var(--orange); margin-bottom: 22px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:11px; font-weight:800; color:var(--orange); letter-spacing:0.4px;">${badgeText}</span>
+          <span style="font-size:12px; color:var(--muted);">${top.category}</span>
+        </div>
+        <div style="font-size:18px; font-weight:700; margin-bottom:6px;">${top.name}</div>
+        <p class="muted-text" style="margin-bottom:12px;">
+          ${miss.length === 0
+            ? 'Tienes todos los ingredientes en tu despensa.'
+            : `Ingredientes por conseguir: <strong>${miss.join(', ')}</strong>.`}
+        </p>
+        <div style="display:flex; gap:8px;">
+          <button class="orange-btn" style="padding:10px 14px; font-size:13px;" onclick="openLocalRecipeModal(${top.id})">Leer preparación</button>
+          <button class="chip" onclick="fetchOnlineByPantry()">Explorar más en la web</button>
+        </div>
+      </div>
+    `;
+  };
+}
+
+function fetchOnlineByPantry() {
+  const ingredient = pantry.length > 0 ? pantry[0] : 'pollo';
+  document.getElementById('rec-search').value = ingredient;
+  switchTab('cocinar');
+  renderRecipes();
+}
+
+// 3. Extractor de artículos web por URL (100% dentro de la app)
+async function extractRecipeFromUrl(customUrl = null) {
+  const input = document.getElementById('import-recipe-url');
+  const url = (customUrl || input.value).trim();
+
+  if (!url || !url.startsWith('http')) {
+    alert("Pega un enlace válido que empiece con http:// o https://");
+    return;
+  }
+
+  const btn = input.nextElementSibling;
+  const originalText = btn.innerText;
+  btn.innerText = "Leyendo...";
+  btn.disabled = true;
+
+  try {
+    const proxyUrl = `https://allorigins.win{encodeURIComponent(url)}`;
+    const response = await fetch(proxyUrl);
+    const data = await response.json();
+
+    if (!data.contents) throw new Error("Sin contenido");
+
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(data.contents, 'text/html');
+    const scripts = [...doc.querySelectorAll('script[type="application/ld+json"]')];
+    let recipeData = null;
+
+    for (const s of scripts) {
+      try {
+        const json = JSON.parse(s.textContent);
+        const items = Array.isArray(json) ? json : (json['@graph'] || [json]);
+        const found = items.find(i =>
+          i['@type'] === 'Recipe' ||
+          (Array.isArray(i['@type']) && i['@type'].includes('Recipe'))
+        );
+        if (found) {
+          recipeData = found;
+          break;
+        }
+      } catch (e) {}
+    }
+
+    if (recipeData) {
+      document.getElementById('rec-name').value = recipeData.name || doc.title;
+      const rawIngs = Array.isArray(recipeData.recipeIngredient) ? recipeData.recipeIngredient : [];
+      document.getElementById('rec-ing').value = rawIngs.map(i => i.replace(/<[^>]*>/g, '').trim()).join(', ');
+
+      let stepsText = "";
+      if (Array.isArray(recipeData.recipeInstructions)) {
+        stepsText = recipeData.recipeInstructions
+          .map((step, idx) => `${idx + 1}. ${typeof step === 'string' ? step : (step.text || '')}`)
+          .join('\n');
+      } else if (typeof recipeData.recipeInstructions === 'string') {
+        stepsText = recipeData.recipeInstructions;
+      }
+      document.getElementById('rec-steps').value = stepsText.trim();
+      input.value = '';
+      alert("¡Artículo extraído! Revisa los campos abajo y toca Guardar Receta.");
+    } else {
+      document.getElementById('rec-name').value = doc.querySelector('h1')?.innerText.trim() || doc.title;
+      alert("Se extrajo el título del artículo, completa los ingredientes abajo.");
+    }
+  } catch (err) {
+    alert("Este sitio bloqueó la lectura automática.");
+  } finally {
+    btn.innerText = originalText;
+    btn.disabled = false;
+  }
+}
+
+function checkImportUrlParam() {
+  const params = new URLSearchParams(window.location.search);
+  const importUrl = params.get('importUrl');
+  if (importUrl) {
+    window.history.replaceState({}, document.title, window.location.pathname);
+    switchTab('agregar');
+    document.getElementById('import-recipe-url').value = importUrl;
+    extractRecipeFromUrl(importUrl);
+  }
+}
+
+// 4. Conexiones opcionales con Apple Shortcuts
 function loadConnectionsUI() {
   const readInput = document.getElementById('cfg-read-shortcut');
   const writeInput = document.getElementById('cfg-write-shortcut');
@@ -87,10 +255,8 @@ function loadConnectionsUI() {
 }
 
 function saveShortcutConfig() {
-  const r = document.getElementById('cfg-read-shortcut').value.trim();
-  const w = document.getElementById('cfg-write-shortcut').value.trim();
-  shortcutConfig.readName = r;
-  shortcutConfig.writeName = w;
+  shortcutConfig.readName = document.getElementById('cfg-read-shortcut').value.trim();
+  shortcutConfig.writeName = document.getElementById('cfg-write-shortcut').value.trim();
   localStorage.setItem('shortcut_config', JSON.stringify(shortcutConfig));
   alert("Configuración guardada.");
 }
@@ -103,20 +269,16 @@ function copyAppUrl() {
 
 function runReadShortcut() {
   if (!shortcutConfig.readName) {
-    alert("Aún no has configurado un Atajo de lectura. Puedes usar la app manualmente o configurar el nombre en Conexiones.");
     switchTab('conexiones');
     return;
   }
   window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutConfig.readName)}`;
 }
 
-// Alias por compatibilidad
-const runShortcutsSync = runReadShortcut;
-
 function sendMissingToReminders(missingArray) {
   if (!missingArray || missingArray.length === 0) return;
   if (!shortcutConfig.writeName) {
-    alert(`Te faltan: ${missingArray.join(', ')}.\n\nSi quieres que se anoten solos en Recordatorios, configura el nombre de tu Atajo en la sección Conexiones.`);
+    alert(`Ingredientes faltantes:\n• ${missingArray.join('\n• ')}\n\nConfigura tu Atajo de escritura en Conexiones si deseas enviarlos directo a Recordatorios.`);
     return;
   }
   const textPayload = missingArray.join(', ');
@@ -124,7 +286,6 @@ function sendMissingToReminders(missingArray) {
   window.location.href = url;
 }
 
-// Leer ingredientes recibidos desde Shortcuts (?items=...)
 function checkUrlIngredients() {
   const params = new URLSearchParams(window.location.search);
   const rawItems = params.get('items');
@@ -151,7 +312,6 @@ function hasIngredient(recIng) {
   return pantry.some(p => p.includes(recIng) || recIng.includes(p));
 }
 
-// 3. Actualizar contadores en HomeView
 function updateHomeStats() {
   document.getElementById('card-pan-count').innerText = pantry.length;
 
@@ -165,7 +325,7 @@ function updateHomeStats() {
   };
 }
 
-// 4. Buscador y "Sorpréndeme"
+// 5. Buscador y Visor de Artículo Completo dentro de la App
 function searchFromHome() {
   const q = document.getElementById('home-search').value.trim();
   document.getElementById('rec-search').value = q;
@@ -179,61 +339,98 @@ function quickFilter(term) {
   renderRecipes();
 }
 
-function surpriseRecipe() {
+async function surpriseRecipe() {
   const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = (e) => {
-    const recipes = e.target.result;
-    if (recipes.length === 0) {
-      alert("Aún no tienes recetas guardadas. ¡Agrega tu primera receta!");
-      switchTab('agregar');
-      return;
+  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
+    const localRecipes = e.target.result;
+    const useWeb = localRecipes.length === 0 || Math.random() > 0.4;
+
+    if (useWeb) {
+      try {
+        const res = await fetch('https://themealdb.com');
+        const data = await res.json();
+        if (data.meals && data.meals[0]) {
+          const parsed = parseMealDBItem(data.meals[0]);
+          webRecipesCache[parsed.webId] = parsed;
+          showArticleModal(parsed, true, true);
+          return;
+        }
+      } catch (err) {}
     }
 
-    const random = recipes[Math.floor(Math.random() * recipes.length)];
-    const have = random.ingredients.filter(i => hasIngredient(i));
-    const miss = random.ingredients.filter(i => !hasIngredient(i));
-
-    document.getElementById('modal-rec-cat').innerText = random.category;
-    document.getElementById('modal-rec-title').innerText = random.name;
-
-    const statusBox = document.getElementById('modal-rec-status');
-    const actionsBox = document.getElementById('modal-actions');
-
-    if (miss.length === 0) {
-      statusBox.innerHTML = `<div class="alert-ready">¡Tienes todos los ingredientes en casa para prepararlo!</div>`;
-      actionsBox.innerHTML = `
-        <button class="orange-btn full-btn" onclick="openRecipeDetail('${random.name}')">Ver receta</button>
-        <button class="chip full-btn" onclick="surpriseRecipe()">Probar otra sugerencia</button>
-      `;
-    } else {
-      statusBox.innerHTML = `
-        <div class="alert-missing">
-          <strong>Te faltan ${miss.length} ingrediente(s):</strong> ${miss.join(', ')}.
-        </div>
-      `;
-      const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
-      actionsBox.innerHTML = `
-        <button class="orange-btn full-btn" onclick="sendMissingToReminders(${encodedMiss})">
-          Anotar faltantes en Groceries
-        </button>
-        <button class="chip full-btn" onclick="surpriseRecipe()">Probar otra sugerencia</button>
-      `;
+    if (localRecipes.length > 0) {
+      const random = localRecipes[Math.floor(Math.random() * localRecipes.length)];
+      showArticleModal(random, false, true);
     }
-
-    document.getElementById('modal-rec-ings').innerHTML = `
-      ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
-      ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
-    `;
-
-    document.getElementById('surprise-modal').classList.remove('hidden');
   };
 }
 
-function openRecipeDetail(name) {
-  document.getElementById('surprise-modal').classList.add('hidden');
-  document.getElementById('rec-search').value = name;
-  switchTab('cocinar');
-  renderRecipes();
+function openLocalRecipeModal(id) {
+  const tx = db.transaction("recetas", "readonly");
+  tx.objectStore("recetas").get(id).onsuccess = (e) => {
+    if (e.target.result) showArticleModal(e.target.result, false, false);
+  };
+}
+
+function openWebArticleModal(webId) {
+  const item = webRecipesCache[webId];
+  if (item) showArticleModal(item, true, false);
+}
+
+// Visor de lectura completa dentro de la app (para artículos web y recetas locales)
+function showArticleModal(recipe, isFromWeb, allowAnother = false) {
+  const have = recipe.ingredients.filter(i => hasIngredient(i));
+  const miss = recipe.ingredients.filter(i => !hasIngredient(i));
+
+  const imgBox = document.getElementById('modal-rec-img');
+  imgBox.innerHTML = recipe.thumb
+    ? `<img src="${recipe.thumb}" alt="${recipe.name}" style="width:100%; height:180px; object-fit:cover; border-radius:16px; margin-bottom:12px;" />`
+    : '';
+
+  document.getElementById('modal-rec-cat').innerText = isFromWeb ? `🌐 ARTÍCULO WEB · ${recipe.category}` : recipe.category;
+  document.getElementById('modal-rec-title').innerText = recipe.name;
+
+  const statusBox = document.getElementById('modal-rec-status');
+  if (miss.length === 0) {
+    statusBox.innerHTML = `<div class="alert-ready">¡Tienes todos los ingredientes en casa para prepararlo!</div>`;
+  } else {
+    statusBox.innerHTML = `
+      <div class="alert-missing">
+        <strong>Te faltan ${miss.length} ingrediente(s):</strong> ${miss.join(', ')}.
+      </div>
+    `;
+  }
+
+  document.getElementById('modal-rec-ings').innerHTML = `
+    <div style="font-weight:700; font-size:14px; margin-bottom:6px;">Ingredientes (${recipe.ingredients.length})</div>
+    ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
+    ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
+  `;
+
+  document.getElementById('modal-rec-steps').innerHTML = recipe.steps
+    ? `<div style="font-weight:700; font-size:14px; color:var(--text); margin-bottom:6px;">Preparación</div>${recipe.steps}`
+    : '';
+
+  const actionsBox = document.getElementById('modal-actions');
+  let buttonsHtml = '';
+
+  if (isFromWeb) {
+    buttonsHtml += `<button class="orange-btn full-btn" onclick="saveWebRecipe('${recipe.webId}'); document.getElementById('surprise-modal').classList.add('hidden');">+ Guardar en mi Recetario</button>`;
+  }
+
+  if (miss.length > 0) {
+    const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
+    buttonsHtml += `<button class="chip full-btn" onclick="sendMissingToReminders(${encodedMiss})">Anotar faltantes en Groceries</button>`;
+  }
+
+  if (allowAnother) {
+    buttonsHtml += `<button class="chip full-btn" onclick="surpriseRecipe()">Probar otra sugerencia</button>`;
+  }
+
+  buttonsHtml += `<button class="chip full-btn" onclick="document.getElementById('surprise-modal').classList.add('hidden')">Cerrar lectura</button>`;
+  actionsBox.innerHTML = buttonsHtml;
+
+  document.getElementById('surprise-modal').classList.remove('hidden');
 }
 
 function closeSurpriseModal(e) {
@@ -249,7 +446,7 @@ function setFilter(cat, btn) {
   renderRecipes();
 }
 
-// 5. Guardar y eliminar recetas en IndexedDB
+// 6. Guardar y eliminar recetas en IndexedDB
 function saveRecipe() {
   const name = document.getElementById('rec-name').value.trim();
   const category = document.getElementById('rec-cat').value;
@@ -277,6 +474,24 @@ function saveRecipe() {
   };
 }
 
+function saveWebRecipe(webId) {
+  const item = webRecipesCache[webId];
+  if (!item) return;
+
+  const tx = db.transaction("recetas", "readwrite");
+  tx.objectStore("recetas").add({
+    name: item.name,
+    category: item.category,
+    ingredients: item.ingredients,
+    steps: item.steps
+  });
+
+  tx.oncomplete = () => {
+    alert(`"${item.name}" guardada en tu recetario local.`);
+    refreshAll();
+  };
+}
+
 function deleteRecipe(id) {
   if (!confirm("¿Eliminar esta receta?")) return;
   const tx = db.transaction("recetas", "readwrite");
@@ -284,13 +499,49 @@ function deleteRecipe(id) {
   tx.oncomplete = () => refreshAll();
 }
 
-// 6. Renderizar lista de recetas
+// Normalizadores de APIs abiertas
+function parseMealDBItem(meal) {
+  const ingredients = [];
+  for (let i = 1; i <= 20; i++) {
+    const ing = meal[`strIngredient${i}`];
+    if (ing && ing.trim()) ingredients.push(ing.trim().toLowerCase());
+  }
+  let category = "Plato fuerte";
+  if (meal.strCategory === "Dessert") category = "Postre";
+  if (meal.strCategory === "Side" || meal.strCategory === "Starter" || meal.strCategory === "Vegetarian") category = "Ensalada";
+
+  return {
+    webId: `mdb_${meal.idMeal}`,
+    name: meal.strMeal,
+    category,
+    thumb: meal.strMealThumb,
+    ingredients: [...new Set(ingredients)],
+    steps: meal.strInstructions ? meal.strInstructions.trim() : ""
+  };
+}
+
+function parseDummyJSONItem(item) {
+  let category = "Plato fuerte";
+  if (item.mealType?.includes("Dessert") || item.tags?.includes("Dessert")) category = "Postre";
+  if (item.tags?.includes("Salad")) category = "Ensalada";
+
+  return {
+    webId: `dj_${item.id}`,
+    name: item.name,
+    category,
+    thumb: item.image,
+    ingredients: (item.ingredients || []).map(i => i.toLowerCase()),
+    steps: Array.isArray(item.instructions) ? item.instructions.map((s, idx) => `${idx + 1}. ${s}`).join('\n') : ""
+  };
+}
+
+// 7. Renderizar recetas locales + Multi-API Web dentro de la app
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
   const tx = db.transaction("recetas", "readonly");
 
-  tx.objectStore("recetas").getAll().onsuccess = (e) => {
+  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
     let recipes = e.target.result;
 
     if (currentFilter !== 'todas') {
@@ -305,22 +556,13 @@ function renderRecipes() {
       );
     }
 
-    if (recipes.length === 0) {
-      container.innerHTML = `
-        <div class="white-card" style="text-align:center;">
-          <p class="muted-text" style="margin-bottom:12px;">No se encontraron recetas con ese filtro.</p>
-          <button class="orange-btn full-btn" onclick="switchTab('agregar')">+ Crear nueva receta</button>
-        </div>`;
-      return;
-    }
-
     recipes.sort((a, b) => {
       const missA = a.ingredients.filter(i => !hasIngredient(i)).length;
       const missB = b.ingredients.filter(i => !hasIngredient(i)).length;
       return missA - missB;
     });
 
-    container.innerHTML = recipes.map(r => {
+    let html = recipes.map(r => {
       const have = r.ingredients.filter(i => hasIngredient(i));
       const miss = r.ingredients.filter(i => !hasIngredient(i));
       const isReady = miss.length === 0;
@@ -328,7 +570,7 @@ function renderRecipes() {
 
       return `
         <div class="recipe-card">
-          <div class="recipe-top">
+          <div class="recipe-top" onclick="openLocalRecipeModal(${r.id})" style="cursor:pointer;">
             <div>
               <span class="recipe-cat">${r.category}</span>
               <div class="recipe-title">${r.name}</div>
@@ -341,18 +583,96 @@ function renderRecipes() {
             ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
             ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
           </div>
-          ${r.steps ? `<p style="font-size:14px; color:#3a3a3c; white-space:pre-line; margin:10px 0 0;">${r.steps}</p>` : ''}
           <div class="recipe-footer">
             <button class="btn-delete" style="padding:0;" onclick="deleteRecipe(${r.id})">Eliminar</button>
-            ${!isReady ? `<button class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Anotar faltantes en Groceries</button>` : ''}
+            <div style="display:flex; gap:6px;">
+              <button class="chip" style="padding:6px 12px; font-size:12px;" onclick="openLocalRecipeModal(${r.id})">Leer receta</button>
+              ${!isReady ? `<button class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Groceries</button>` : ''}
+            </div>
           </div>
         </div>
       `;
     }).join('');
+
+    if (recipes.length === 0 && !query) {
+      html = `
+        <div class="white-card" style="text-align:center;">
+          <p class="muted-text" style="margin-bottom:12px;">No hay recetas en esta categoría.</p>
+          <button class="orange-btn full-btn" onclick="switchTab('agregar')">+ Crear nueva receta</button>
+        </div>`;
+    }
+
+    container.innerHTML = html + (query ? `<div id="web-search-results"><p class="muted-text" style="text-align:center; padding:14px;">Buscando artículos de recetas...</p></div>` : '');
+
+    if (query) {
+      const apiTerm = ES_TO_EN[query] || query;
+      try {
+        // Consultar dos fuentes abiertas en paralelo sin salir de la app
+        const [resMealDB, resDummy] = await Promise.all([
+          fetch(`https://themealdb.com{encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({})),
+          fetch(`https://dummyjson.com{encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({}))
+        ]);
+
+        const webBox = document.getElementById('web-search-results');
+        if (!webBox) return;
+
+        const itemsMeal = (resMealDB.meals || []).slice(0, 6).map(parseMealDBItem);
+        const itemsDummy = (resDummy.recipes || []).slice(0, 4).map(parseDummyJSONItem);
+        const allWeb = [...itemsMeal, ...itemsDummy];
+
+        if (allWeb.length === 0) {
+          webBox.innerHTML = recipes.length === 0
+            ? `<div class="white-card" style="text-align:center;"><p class="muted-text">No encontramos "${query}". ¡Créala o pégala desde un enlace!</p><button class="orange-btn full-btn" onclick="switchTab('agregar')">+ Agregar receta</button></div>`
+            : '';
+          return;
+        }
+
+        allWeb.forEach(item => { webRecipesCache[item.webId] = item; });
+
+        webBox.innerHTML = `
+          <div class="section-header" style="margin-top:20px;">
+            <h2>Resultados encontrados (${allWeb.length})</h2>
+            <span class="section-sub">Toca para leer</span>
+          </div>
+          ${allWeb.map(r => {
+            const have = r.ingredients.filter(i => hasIngredient(i));
+            const miss = r.ingredients.filter(i => !hasIngredient(i));
+            const isReady = miss.length === 0;
+            return `
+              <div class="recipe-card">
+                <div class="recipe-top" onclick="openWebArticleModal('${r.webId}')" style="cursor:pointer;">
+                  <div style="display:flex; gap:12px; align-items:center;">
+                    ${r.thumb ? `<img src="${r.thumb}" alt="${r.name}" style="width:54px; height:54px; border-radius:12px; object-fit:cover;" />` : ''}
+                    <div>
+                      <span class="recipe-cat">🌐 WEB · ${r.category}</span>
+                      <div class="recipe-title">${r.name}</div>
+                    </div>
+                  </div>
+                  <span class="status-pill ${isReady ? 'ok' : 'miss'}">
+                    ${isReady ? '¡Lista!' : `Faltan ${miss.length}`}
+                  </span>
+                </div>
+                <div>
+                  ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
+                  ${miss.slice(0, 6).map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
+                </div>
+                <div class="recipe-footer">
+                  <button class="chip" style="padding:6px 12px; font-size:12px;" onclick="openWebArticleModal('${r.webId}')">Leer artículo completo</button>
+                  <button class="btn-send-missing" onclick="saveWebRecipe('${r.webId}')">+ Guardar</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } catch (err) {
+        const webBox = document.getElementById('web-search-results');
+        if (webBox) webBox.innerHTML = '';
+      }
+    }
   };
 }
 
-// 7. Gestión de Despensa
+// 8. Gestión de Despensa
 function renderPantry() {
   const box = document.getElementById('pantry-pills');
   if (pantry.length === 0) {
@@ -381,7 +701,7 @@ function removePantry(idx) {
   refreshAll();
 }
 
-// 8. Exportar e Importar respaldo JSON
+// 9. Exportar e Importar respaldo JSON
 function exportDB() {
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
@@ -413,7 +733,7 @@ function importDB(event) {
   reader.readAsText(file);
 }
 
-// 9. Navegación fluida y Swipes interactivos
+// 10. Navegación fluida y Swipes interactivos
 function switchTab(tab, direction = 'forward') {
   if (tab === currentView) return;
 
