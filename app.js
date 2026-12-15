@@ -1,251 +1,308 @@
-let db;
-let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
+/* =========================================================
+   1. ESTADO GLOBAL & INTERNACIONALIZACIÓN (ES / EN)
+   ========================================================= */
+let pantry = JSON.parse(localStorage.getItem('my_pantry')) || [];
 let currentFilter = 'todas';
 let currentView = 'home';
-let previousView = 'home';
-let isIngredientSearch = false;
-let webRecipesCache = {};
-let wakeLockSentinel = null;
+let currentDetailRecipe = null;
 let isCookingMode = false;
-let toastTimer = null;
+let webSearchResults = [];
+let webSearchQuery = '';
+let isSearchingWeb = false;
+let searchDebounceTimer = null;
 
-let shortcutConfig = JSON.parse(localStorage.getItem('shortcut_config') || JSON.stringify({
-  readName: "",
-  writeName: "",
-  lastSync: null
-}));
+function detectInitialLanguage() {
+  const saved = localStorage.getItem('foodie_lang');
+  if (saved === 'es' || saved === 'en') return saved;
+  const sysLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
+  return sysLang.startsWith('en') ? 'en' : 'es';
+}
 
-// 1. Sistema de Idioma Automático + Manual (ES / EN)
-const browserLang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
-let currentLang = localStorage.getItem('foodie_lang') || browserLang;
+let currentLang = detectInitialLanguage();
 
 const I18N = {
   es: {
-    subtitle: "GROCERIES & RECETARIO",
-    title_home: "Foodie",
-    title_cocinar: "Recetario",
-    title_receta: "Receta",
-    title_agregar: "Nueva Receta",
-    title_despensa: "Groceries",
-    title_ajustes: "Ajustes",
-    hero_badge: "BUSCADOR LOCAL & WEB",
-    hero_title: "¿Qué quieres cocinar?",
-    hero_desc: "Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.",
-    hero_placeholder: "Ej. pollo, pasta, tacos, ensalada...",
-    btn_search: "Buscar",
-    chip_chicken: "Pollo",
-    chip_pasta: "Pasta",
-    chip_beef: "Carne",
-    chip_salad: "Ensalada",
-    chip_surprise: "Sorpréndeme",
-    sec_explore: "Explorar",
-    nav_recipes: "Recetario",
-    nav_recipes_sub: "Explorar guardadas y agregar nuevas",
-    nav_groceries: "Groceries",
-    nav_groceries_sub: "ingredientes disponibles en casa",
-    rec_placeholder: "Buscar platillo o ingrediente...",
-    cat_all: "Todas",
-    cat_salad: "Ensalada",
-    cat_main: "Fuerte",
-    cat_dessert: "Postre",
-    btn_new: "+ Nueva",
-    ext_tag: "EXTRACTOR DE ARTÍCULO WEB",
-    ext_title: "Importar desde enlace",
-    ext_desc: "Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.",
-    btn_extract: "Extraer",
-    form_title: "Guardar en Recetario",
-    form_name: "Nombre del platillo (ej. Pollo al limón)",
-    form_intro: "Introducción breve: por qué funciona o perfil de sabor (opcional)",
-    form_servings: "Porciones (ej. 4 pers.)",
-    form_prep: "Prep. (ej. 15 min)",
-    form_cook: "Cocción (ej. 20 min)",
-    form_rest: "Reposo/pasivo (opcional)",
-    form_ing: "Ingredientes en orden de uso, separados por coma",
-    form_steps: "Método: pasos en orden cronológico",
-    form_notes: "Notas, sustituciones o conservación (opcional)",
-    btn_save_rec: "Guardar Receta",
-    sec_notes: "Notas y consejos",
-    meta_servings: "Porciones",
-    meta_prep: "Prep",
-    meta_cook: "Cocción",
-    meta_rest: "Reposo",
-    meta_ings: "ingredientes",
-    groc_title: "Ingredientes disponibles",
-    groc_desc: "Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.",
-    groc_placeholder: "Añadir ingrediente...",
-    btn_add: "Añadir",
-    set_lang_title: "Idioma / Language",
-    set_lang_desc: "Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.",
-    set_conn_title: "Conexiones · Apple Shortcuts",
-    set_read_lbl: "1. Atajo de Lectura (Lee Groceries y abre Foodie)",
-    set_write_lbl: "2. Atajo de Escritura (Anota faltantes en Groceries)",
-    btn_test: "Probar",
-    btn_save_shortcuts: "Guardar nombres de Atajos",
-    set_url_title: "Enlace de Conexión",
-    set_url_desc: "Usa esta URL en tu atajo de lectura seguido de ?items=",
-    btn_copy_url: "Copiar enlace base",
-    set_backup_title: "Datos y Respaldo Local",
-    set_backup_desc: "Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.",
-    btn_export: "Exportar JSON",
-    btn_import: "Importar JSON",
-    sug_empty_tag: "SUGERENCIA INTELIGENTE",
-    sug_empty_title: "Agrega tus ingredientes en casa",
-    sug_empty_desc: "Cuando registres lo que tienes en Groceries, te sugeriré automáticamente platillos que puedas preparar al 100%.",
-    sug_empty_btn: "+ Añadir ingredientes a Groceries",
-    sug_ready_tag: "✓ PUEDES PREPARAR HOY CON GROCERIES",
-    sug_ready_desc: "Tienes todos los ingredientes:",
-    sug_ready_btn: "Ver receta completa",
-    sug_web_tag: "💡 IDEA CON TU INGREDIENTE:",
-    sug_web_btn: "Leer artículo",
-    status_ready: "¡Lista!",
-    status_missing: "Faltan",
-    btn_delete_rec: "Eliminar receta",
-    web_results: "Resultados en la Web",
-    tap_to_read: "Toca para abrir",
-    btn_cooking_mode: "Modo Cocina",
-    cooking_on: "Modo Cocina activo · Pantalla encendida",
-    quick_groceries: "Groceries",
-    quick_save: "Guardar",
-    quick_saved: "Guardada",
-    quick_share: "Compartir",
-    toast_saved_rec: "Receta guardada en el recetario",
-    toast_deleted_rec: "Receta eliminada",
-    toast_copied: "Enlace copiado al portapapeles",
-    toast_shared: "Receta copiada para compartir",
-    toast_saved_cfg: "Configuración guardada",
-    toast_imported: "Recetas importadas correctamente",
-    toast_exported: "Respaldo JSON descargado",
-    toast_invalid_url: "Pega un enlace válido con http:// o https://",
-    toast_extracted: "¡Artículo extraído! Revisa y guarda",
-    toast_partial_extracted: "Título extraído. Completa los ingredientes",
-    toast_extract_blocked: "Este sitio bloqueó la lectura automática",
-    toast_load_error: "No se pudo cargar la receta",
-    toast_missing_fields: "Escribe el nombre y al menos un ingrediente",
-    toast_missing_hint: "Configura tu Atajo de escritura en Ajustes para enviar faltantes a Groceries"
+    subtitle: 'GROCERIES & RECETARIO',
+    hero_badge: 'BUSCADOR LOCAL & WEB',
+    hero_title: '¿Qué quieres cocinar?',
+    hero_desc: 'Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.',
+    hero_placeholder: 'Ej. pollo, pasta, tacos, ensalada...',
+    btn_search: 'Buscar',
+    chip_chicken: 'Pollo',
+    chip_pasta: 'Pasta',
+    chip_beef: 'Carne',
+    chip_salad: 'Ensalada',
+    chip_surprise: 'Sorpréndeme',
+    sec_explore: 'Explorar',
+    nav_recipes: 'Recetario',
+    nav_recipes_sub: 'Explorar guardadas y agregar nuevas',
+    nav_groceries: 'Groceries',
+    nav_groceries_sub: 'ingredientes disponibles en casa',
+    rec_placeholder: 'Buscar platillo o ingrediente...',
+    groc_search_placeholder: 'Buscar ingrediente...',
+    cat_all: 'Todas',
+    cat_main: 'Fuerte',
+    cat_salad: 'Ensalada',
+    cat_dessert: 'Postre',
+    btn_new: '+ Nueva',
+    btn_cooking_mode: 'MODO COCINA',
+    btn_cooking_active: 'MODO COCINA ACTIVO',
+    sec_notes: 'Notas y consejos',
+    ext_tag: 'EXTRACTOR DE ARTÍCULO WEB',
+    ext_title: 'Importar desde enlace',
+    ext_desc: 'Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.',
+    btn_extract: 'Extraer',
+    form_title: 'Guardar en Recetario',
+    form_name: 'Nombre del platillo (ej. Pollo al limón)',
+    form_intro: 'Introducción breve: por qué funciona o perfil de sabor (opcional)',
+    form_servings: 'Porciones (ej. 4 pers.)',
+    form_prep: 'Prep. (ej. 15 min)',
+    form_cook: 'Cocción (ej. 20 min)',
+    form_rest: 'Reposo/pasivo (opcional)',
+    form_ing: 'Ingredientes en orden de uso, separados por coma',
+    form_steps: 'Método: pasos en orden cronológico',
+    form_notes: 'Notas, sustituciones o conservación (opcional)',
+    btn_save_rec: 'Guardar Receta',
+    groc_desc: 'Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.',
+    groc_placeholder: 'Añadir ingrediente...',
+    btn_add: 'Añadir',
+    set_lang_title: 'Idioma / Language',
+    set_lang_desc: 'Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.',
+    set_conn_title: 'Conexiones · Apple Shortcuts',
+    set_read_lbl: '1. Atajo de Lectura (Lee Groceries y abre Foodie)',
+    set_write_lbl: '2. Atajo de Escritura (Anota faltantes en Groceries)',
+    btn_test: 'Probar',
+    btn_save_shortcuts: 'Guardar nombres de Atajos',
+    set_url_title: 'Enlace de Conexión',
+    set_url_desc: 'Usa esta URL en tu atajo de lectura seguido de ?items=',
+    btn_copy_url: 'Copiar enlace base',
+    set_backup_title: 'Datos y Respaldo Local',
+    set_backup_desc: 'Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.',
+    btn_export: 'Exportar JSON',
+    btn_import: 'Importar JSON',
+    titles: {
+      home: 'Foodie',
+      cocinar: 'Recetario',
+      receta: 'Receta',
+      agregar: 'Nueva Receta',
+      despensa: 'Groceries',
+      ajustes: 'Ajustes'
+    },
+    pill_recipes: (n) => `${n} ${n === 1 ? 'receta guardada' : 'recetas guardadas'}`,
+    pill_groceries: (n) => `${n} ${n === 1 ? 'ingrediente' : 'ingredientes'}`,
+    stats_fmt: (r, p) => `${r} ${r === 1 ? 'receta' : 'recetas'} · ${p} ing.`,
+    proactive_ready_tag: 'LISTA PARA COCINAR CON TUS GROCERIES',
+    proactive_ready_btn: 'Ver receta completa ›',
+    proactive_web_tag: 'SUGERENCIA EN INTERNET CON TUS GROCERIES',
+    proactive_web_desc: 'Tienes ingredientes disponibles en casa para preparar esta receta.',
+    proactive_web_btn: 'Abrir sugerencia ›',
+    proactive_empty_tag: 'SUGERENCIA DEL DÍA',
+    proactive_empty_title: 'Sincroniza o añade tus Groceries',
+    proactive_empty_desc: 'Agrega lo que tienes en casa o busca un platillo arriba para encontrar recetas al instante.',
+    proactive_empty_btn: 'Ir a Groceries ›',
+    status_ready: 'Listo para cocinar',
+    status_missing: (n) => `Falta ${n} ing.`,
+    web_badge: 'SUGERENCIA WEB',
+    group_main: 'PLATOS FUERTES',
+    group_salad: 'ENSALADAS',
+    group_dessert: 'POSTRES',
+    group_web: 'SUGERENCIAS EN INTERNET',
+    pantry_group_fresh: 'PROTEÍNAS Y LÁCTEOS',
+    pantry_group_produce: 'VERDURAS Y FRUTAS',
+    pantry_group_dry: 'DESPENSA Y OTROS',
+    pantry_tap_remove: 'Toca para quitar de Groceries',
+    no_recipes_title: 'No se encontraron recetas',
+    no_recipes_desc: 'Prueba buscando otro platillo o ingrediente arriba, o guarda una receta nueva.',
+    no_pantry_title: 'Sin ingredientes en Groceries',
+    no_pantry_desc: 'Añade ingredientes abajo o sincroniza con tu atajo de Apple Shortcuts.',
+    web_loading: 'Buscando recetas en Internet...',
+    web_search_cta: (q) => `Buscar "${q}" en Internet`,
+    detail_ready: '¡Tienes todos los ingredientes en Groceries!',
+    detail_missing: (list) => `Faltan en Groceries: ${list}`,
+    detail_ings: 'Ingredientes',
+    detail_steps: 'Preparación',
+    detail_servings: (s) => `${s} porciones`,
+    detail_prep: (t) => `Prep. ${t}`,
+    detail_cook: (t) => `Cocción ${t}`,
+    detail_rest: (t) => `Reposo ${t}`,
+    qa_save: 'Guardar',
+    qa_saved: 'Guardada',
+    qa_groceries: 'Faltantes',
+    qa_share: 'Compartir',
+    btn_send_missing: (n) => `Anotar ${n} faltante(s) en Groceries`,
+    btn_save_from_web: 'Guardar en mi Recetario',
+    btn_another_idea: 'Otra sugerencia aleatoria',
+    btn_delete_rec: 'Eliminar receta del recetario',
+    toast_saved: 'Receta guardada en tu recetario',
+    toast_deleted: 'Receta eliminada',
+    toast_pantry_added: (item) => `Añadido: ${item}`,
+    toast_pantry_removed: (item) => `Quitado: ${item}`,
+    toast_copied: 'Enlace copiado al portapapeles',
+    toast_shortcuts_saved: 'Nombres de atajos guardados',
+    toast_imported: (n) => `${n} recetas importadas`,
+    toast_extracting: 'Extrayendo receta del enlace...',
+    toast_extract_ok: 'Receta extraída. Revisa y guarda.',
+    toast_extract_fail: 'No se pudo leer ese enlace automáticamente. Puedes pegarla manualmente.',
+    toast_shared: 'Receta lista para compartir',
+    confirm_delete: '¿Eliminar esta receta de tu recetario?',
+    sync_never: 'Última sincronización: Aún sin sincronizar',
+    sync_last: (d) => `Última sincronización: ${d}`
   },
   en: {
-    subtitle: "GROCERIES & COOKBOOK",
-    title_home: "Foodie",
-    title_cocinar: "Cookbook",
-    title_receta: "Recipe",
-    title_agregar: "New Recipe",
-    title_despensa: "Groceries",
-    title_ajustes: "Settings",
-    hero_badge: "LOCAL & WEB SEARCH",
-    hero_title: "What do you want to cook?",
-    hero_desc: "Search by dish or ingredient in your saved cookbook and on the web without leaving the app.",
-    hero_placeholder: "E.g. chicken, pasta, tacos, salad...",
-    btn_search: "Search",
-    chip_chicken: "Chicken",
-    chip_pasta: "Pasta",
-    chip_beef: "Beef",
-    chip_salad: "Salad",
-    chip_surprise: "Surprise me",
-    sec_explore: "Explore",
-    nav_recipes: "Cookbook",
-    nav_recipes_sub: "Browse saved and add new ones",
-    nav_groceries: "Groceries",
-    nav_groceries_sub: "available ingredients at home",
-    rec_placeholder: "Search dish or ingredient...",
-    cat_all: "All",
-    cat_salad: "Salad",
-    cat_main: "Main",
-    cat_dessert: "Dessert",
-    btn_new: "+ New",
-    ext_tag: "WEB ARTICLE EXTRACTOR",
-    ext_title: "Import from link",
-    ext_desc: "Paste any cooking blog link to extract ingredients and steps right inside the app.",
-    btn_extract: "Extract",
-    form_title: "Save to Cookbook",
-    form_name: "Dish name (e.g. Lemon Garlic Chicken)",
-    form_intro: "Short intro: why it works or flavor profile (optional)",
-    form_servings: "Servings (e.g. 4 servings)",
-    form_prep: "Prep (e.g. 15 min)",
-    form_cook: "Cook (e.g. 20 min)",
-    form_rest: "Rest / passive (optional)",
-    form_ing: "Ingredients in order of use, comma-separated",
-    form_steps: "Method: chronological steps",
-    form_notes: "Notes, swaps, or storage tips (optional)",
-    btn_save_rec: "Save Recipe",
-    sec_notes: "Notes & tips",
-    meta_servings: "Servings",
-    meta_prep: "Prep",
-    meta_cook: "Cook",
-    meta_rest: "Rest",
-    meta_ings: "ingredients",
-    groc_title: "Available ingredients",
-    groc_desc: "Tap an ingredient to remove it or add what you have at home.",
-    groc_placeholder: "Add ingredient...",
-    btn_add: "Add",
-    set_lang_title: "Language / Idioma",
-    set_lang_desc: "Automatically detected from your device, or switch manually below.",
-    set_conn_title: "Connections · Apple Shortcuts",
-    set_read_lbl: "1. Read Shortcut (Reads Groceries & opens Foodie)",
-    set_write_lbl: "2. Write Shortcut (Adds missing items to Groceries)",
-    btn_test: "Test",
-    btn_save_shortcuts: "Save Shortcut Names",
-    set_url_title: "Connection Link",
-    set_url_desc: "Use this URL in your read shortcut followed by ?items=",
-    btn_copy_url: "Copy base link",
-    set_backup_title: "Local Data & Backup",
-    set_backup_desc: "Export or restore your locally saved recipes in JSON format.",
-    btn_export: "Export JSON",
-    btn_import: "Import JSON",
-    sug_empty_tag: "SMART SUGGESTION",
-    sug_empty_title: "Add your ingredients at home",
-    sug_empty_desc: "Once you add items to Groceries, I will proactively suggest dishes you can cook 100%.",
-    sug_empty_btn: "+ Add ingredients to Groceries",
-    sug_ready_tag: "✓ READY TO COOK TODAY",
-    sug_ready_desc: "You have all ingredients:",
-    sug_ready_btn: "Read full recipe",
-    sug_web_tag: "💡 IDEA WITH YOUR INGREDIENT:",
-    sug_web_btn: "Read article",
-    status_ready: "Ready!",
-    status_missing: "Missing",
-    btn_delete_rec: "Delete recipe",
-    web_results: "Web Results",
-    tap_to_read: "Tap to open",
-    btn_cooking_mode: "Cooking Mode",
-    cooking_on: "Cooking Mode on · Screen stays awake",
-    quick_groceries: "Groceries",
-    quick_save: "Save",
-    quick_saved: "Saved",
-    quick_share: "Share",
-    toast_saved_rec: "Recipe saved to Cookbook",
-    toast_deleted_rec: "Recipe deleted",
-    toast_copied: "Link copied to clipboard",
-    toast_shared: "Recipe copied to share",
-    toast_saved_cfg: "Settings saved",
-    toast_imported: "Recipes imported successfully",
-    toast_exported: "JSON backup downloaded",
-    toast_invalid_url: "Paste a valid URL starting with http:// or https://",
-    toast_extracted: "Article extracted! Review and save",
-    toast_partial_extracted: "Title extracted. Please complete ingredients",
-    toast_extract_blocked: "This site blocked automatic reading",
-    toast_load_error: "Could not load recipe",
-    toast_missing_fields: "Enter dish name and at least one ingredient",
-    toast_missing_hint: "Set up your Write Shortcut in Settings to send missing items to Groceries"
+    subtitle: 'GROCERIES & COOKBOOK',
+    hero_badge: 'LOCAL & WEB SEARCH',
+    hero_title: 'What do you want to cook?',
+    hero_desc: 'Search by dish or ingredient across your saved cookbook and the web without leaving the app.',
+    hero_placeholder: 'E.g. chicken, pasta, tacos, salad...',
+    btn_search: 'Search',
+    chip_chicken: 'Chicken',
+    chip_pasta: 'Pasta',
+    chip_beef: 'Beef',
+    chip_salad: 'Salad',
+    chip_surprise: 'Surprise me',
+    sec_explore: 'Explore',
+    nav_recipes: 'Cookbook',
+    nav_recipes_sub: 'Browse saved and add new',
+    nav_groceries: 'Groceries',
+    nav_groceries_sub: 'ingredients available at home',
+    rec_placeholder: 'Search dishes or ingredients...',
+    groc_search_placeholder: 'Search ingredients...',
+    cat_all: 'All',
+    cat_main: 'Mains',
+    cat_salad: 'Salads',
+    cat_dessert: 'Desserts',
+    btn_new: '+ New',
+    btn_cooking_mode: 'COOKING MODE',
+    btn_cooking_active: 'COOKING MODE ACTIVE',
+    sec_notes: 'Notes & tips',
+    ext_tag: 'WEB RECIPE EXTRACTOR',
+    ext_title: 'Import from link',
+    ext_desc: 'Paste any cooking blog URL to extract ingredients and steps right inside the app.',
+    btn_extract: 'Extract',
+    form_title: 'Save to Cookbook',
+    form_name: 'Dish name (e.g. Lemon Garlic Chicken)',
+    form_intro: 'Short intro: why it works or flavor profile (optional)',
+    form_servings: 'Servings (e.g. 4 servings)',
+    form_prep: 'Prep (e.g. 15 min)',
+    form_cook: 'Cook (e.g. 20 min)',
+    form_rest: 'Rest/passive (optional)',
+    form_ing: 'Ingredients in order of use, comma-separated',
+    form_steps: 'Method: chronological steps',
+    form_notes: 'Notes, swaps, or storage (optional)',
+    btn_save_rec: 'Save Recipe',
+    groc_desc: 'Tap an ingredient to remove it or add what you have at home.',
+    groc_placeholder: 'Add ingredient...',
+    btn_add: 'Add',
+    set_lang_title: 'Language / Idioma',
+    set_lang_desc: 'Detected automatically from your device, or switch manually below.',
+    set_conn_title: 'Connections · Apple Shortcuts',
+    set_read_lbl: '1. Read Shortcut (Reads Groceries and opens Foodie)',
+    set_write_lbl: '2. Write Shortcut (Adds missing items to Groceries)',
+    btn_test: 'Test',
+    btn_save_shortcuts: 'Save Shortcut names',
+    set_url_title: 'Connection URL',
+    set_url_desc: 'Use this URL in your read shortcut followed by ?items=',
+    btn_copy_url: 'Copy base URL',
+    set_backup_title: 'Data & Local Backup',
+    set_backup_desc: 'Export or restore saved recipes on your device in JSON format.',
+    btn_export: 'Export JSON',
+    btn_import: 'Import JSON',
+    titles: {
+      home: 'Foodie',
+      cocinar: 'Cookbook',
+      receta: 'Recipe',
+      agregar: 'New Recipe',
+      despensa: 'Groceries',
+      ajustes: 'Settings'
+    },
+    pill_recipes: (n) => `${n} ${n === 1 ? 'saved recipe' : 'saved recipes'}`,
+    pill_groceries: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
+    stats_fmt: (r, p) => `${r} ${r === 1 ? 'recipe' : 'recipes'} · ${p} ing.`,
+    proactive_ready_tag: 'READY TO COOK FROM GROCERIES',
+    proactive_ready_btn: 'View full recipe ›',
+    proactive_web_tag: 'WEB IDEA WITH YOUR GROCERIES',
+    proactive_web_desc: 'You have matching ingredients at home to make this dish.',
+    proactive_web_btn: 'Open idea ›',
+    proactive_empty_tag: 'DAILY SUGGESTION',
+    proactive_empty_title: 'Sync or add your Groceries',
+    proactive_empty_desc: 'Add what you have at home or search any dish above to find recipes right away.',
+    proactive_empty_btn: 'Open Groceries ›',
+    status_ready: 'Ready to cook',
+    status_missing: (n) => `Missing ${n}`,
+    web_badge: 'WEB SUGGESTION',
+    group_main: 'MAINS',
+    group_salad: 'SALADS',
+    group_dessert: 'DESSERTS',
+    group_web: 'WEB SUGGESTIONS',
+    pantry_group_fresh: 'PROTEINS & DAIRY',
+    pantry_group_produce: 'VEGETABLES & FRUITS',
+    pantry_group_dry: 'PANTRY & OTHERS',
+    pantry_tap_remove: 'Tap to remove from Groceries',
+    no_recipes_title: 'No recipes found',
+    no_recipes_desc: 'Try searching another dish or ingredient above, or add a new recipe.',
+    no_pantry_title: 'No items in Groceries',
+    no_pantry_desc: 'Add ingredients below or sync with your Apple Shortcut.',
+    web_loading: 'Searching recipes on the web...',
+    web_search_cta: (q) => `Search "${q}" on the web`,
+    detail_ready: 'You have all ingredients in Groceries!',
+    detail_missing: (list) => `Missing in Groceries: ${list}`,
+    detail_ings: 'Ingredients',
+    detail_steps: 'Preparation',
+    detail_servings: (s) => `${s} servings`,
+    detail_prep: (t) => `Prep ${t}`,
+    detail_cook: (t) => `Cook ${t}`,
+    detail_rest: (t) => `Rest ${t}`,
+    qa_save: 'Save',
+    qa_saved: 'Saved',
+    qa_groceries: 'Missing',
+    qa_share: 'Share',
+    btn_send_missing: (n) => `Add ${n} missing item(s) to Groceries`,
+    btn_save_from_web: 'Save to my Cookbook',
+    btn_another_idea: 'Another random suggestion',
+    btn_delete_rec: 'Delete recipe from cookbook',
+    toast_saved: 'Recipe saved to your cookbook',
+    toast_deleted: 'Recipe deleted',
+    toast_pantry_added: (item) => `Added: ${item}`,
+    toast_pantry_removed: (item) => `Removed: ${item}`,
+    toast_copied: 'Link copied to clipboard',
+    toast_shortcuts_saved: 'Shortcut names saved',
+    toast_imported: (n) => `${n} recipes imported`,
+    toast_extracting: 'Extracting recipe from link...',
+    toast_extract_ok: 'Recipe extracted. Review and save.',
+    toast_extract_fail: 'Could not auto-extract that link. You can paste it manually.',
+    toast_shared: 'Recipe ready to share',
+    confirm_delete: 'Delete this recipe from your cookbook?',
+    sync_never: 'Last sync: Not synced yet',
+    sync_last: (d) => `Last sync: ${d}`
   }
 };
 
-function t(key) {
-  return I18N[currentLang]?.[key] || I18N.es[key] || key;
+function t(key, ...args) {
+  const dict = I18N[currentLang] || I18N.es;
+  const val = dict[key];
+  return typeof val === 'function' ? val(...args) : (val || key);
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function showToast(message) {
-  const toast = document.getElementById('toast');
-  if (!toast) return;
-
-  clearTimeout(toastTimer);
-  toast.innerText = message;
-  toast.classList.remove('hidden');
-
-  toastTimer = setTimeout(() => {
-    toast.classList.add('hidden');
-  }, 2600);
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = message;
+  el.classList.remove('hidden');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add('hidden'), 2600);
 }
 
 function setLanguage(lang) {
+  if (lang !== 'es' && lang !== 'en') return;
   currentLang = lang;
   localStorage.setItem('foodie_lang', lang);
   applyTranslations();
@@ -255,580 +312,731 @@ function setLanguage(lang) {
 function applyTranslations() {
   document.documentElement.lang = currentLang;
 
-  document.querySelectorAll('[data-i18n]').forEach(el => {
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
-    if (I18N[currentLang][key]) el.innerText = I18N[currentLang][key];
+    if (key) el.textContent = t(key);
   });
 
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     const key = el.getAttribute('data-i18n-placeholder');
-    if (I18N[currentLang][key]) el.placeholder = I18N[currentLang][key];
+    if (key) el.setAttribute('placeholder', t(key));
   });
 
-  const btnEs = document.getElementById('lang-es');
-  const btnEn = document.getElementById('lang-en');
-  if (btnEs && btnEn) {
-    btnEs.classList.toggle('active', currentLang === 'es');
-    btnEn.classList.toggle('active', currentLang === 'en');
+  const titleEl = document.getElementById('page-title');
+  const dict = I18N[currentLang] || I18N.es;
+  if (titleEl && dict.titles[currentView]) {
+    titleEl.textContent = dict.titles[currentView];
   }
 
-  const titleMap = {
-    home: t('title_home'),
-    cocinar: t('title_cocinar'),
-    receta: t('title_receta'),
-    agregar: t('title_agregar'),
-    despensa: t('title_despensa'),
-    ajustes: t('title_ajustes')
-  };
-  document.getElementById('page-title').innerText = titleMap[currentView] || 'Foodie';
+  document.getElementById('lang-es')?.classList.toggle('active', currentLang === 'es');
+  document.getElementById('lang-en')?.classList.toggle('active', currentLang === 'en');
+
+  updateSyncLabel();
+  updateCatalogCountPill();
 }
 
-const ES_TO_EN = {
-  pollo: 'chicken',
-  carne: 'beef',
-  res: 'beef',
-  cerdo: 'pork',
-  pescado: 'fish',
-  camaron: 'shrimp',
-  camarones: 'shrimp',
-  arroz: 'rice',
-  pasta: 'pasta',
-  ensalada: 'salad',
-  huevo: 'egg',
-  huevos: 'egg',
-  papa: 'potato',
-  papas: 'potato',
-  tomate: 'tomato',
-  queso: 'cheese',
-  chocolate: 'chocolate',
-  postre: 'cake',
-  tacos: 'tacos',
-  sopa: 'soup'
-};
+/* =========================================================
+   2. BASE DE DATOS LOCAL (INDEXEDDB)
+   ========================================================= */
+const DB_NAME = 'RecetarioDB';
+const DB_VERSION = 1;
+const STORE_NAME = 'recetas';
+let dbInstance = null;
 
-const STARTER_RECIPES_ES = [
-  {
-    name: "Pollo al limón y ajo",
-    category: "Plato fuerte",
-    intro: "El ácido del limón equilibra la grasa del aceite y el ajo dorado aporta fondo aromático sin tapar el pollo.",
-    servings: "2 porciones",
-    prepTime: "10 min",
-    cookTime: "12 min",
-    restTime: "3 min reposo",
-    ingredients: ["pollo", "limón", "ajo", "aceite de oliva", "sal"],
-    steps: "1. Seca bien las pechugas y sazona con ajo picado, jugo de limón y sal.\n2. Calienta el aceite a fuego medio-alto y dora 6 minutos por lado hasta que esté cocido.\n3. Deja reposar 3 minutos antes de cortar para conservar los jugos.",
-    notes: "Si usas muslos deshuesados, suma 2-3 minutos de cocción; el reposo ayuda a redistribuir los jugos."
-  },
-  {
-    name: "Pasta cremosa con ajo",
-    category: "Plato fuerte",
-    intro: "Emulsión rápida de mantequilla, ajo y queso parmesano que envuelve la pasta sin necesidad de espesantes.",
-    servings: "3 porciones",
-    prepTime: "8 min",
-    cookTime: "12 min",
-    ingredients: ["pasta", "ajo", "mantequilla", "queso parmesano", "crema"],
-    steps: "1. Cuece la pasta en agua con sal hasta que esté al dente.\n2. En un sartén a fuego suave, derrite la mantequilla con el ajo sin que se queme.\n3. Agrega la crema y el queso parmesano, incorpora la pasta y mezcla hasta ligar.",
-    notes: "Reserva un poco del agua de cocción por si necesitas soltar la salsa al final."
-  },
-  {
-    name: "Ensalada fresca de pollo",
-    category: "Ensalada",
-    intro: "Contraste crujiente entre lechuga y pepino con la acidez del limón y el pollo tierno.",
-    servings: "2 porciones",
-    prepTime: "12 min",
-    cookTime: "10 min",
-    ingredients: ["lechuga", "pollo", "tomate", "pepino", "limón"],
-    steps: "1. Lava y corta la lechuga, el tomate y el pepino en trozos parejos.\n2. Cocina y desmenuza el pollo.\n3. Mezcla todo justo antes de servir y adereza con limón y aceite.",
-    notes: "Adereza al momento para que las hojas mantengan su textura crujiente."
-  },
-  {
-    name: "Tacos de carne asada",
-    category: "Plato fuerte",
-    intro: "Clásico de asador rápido con cebolla, cilantro y limón para cortar la riqueza de la carne.",
-    servings: "4 porciones",
-    prepTime: "10 min",
-    cookTime: "15 min",
-    ingredients: ["carne", "tortillas", "cebolla", "cilantro", "limón"],
-    steps: "1. Sazona la carne y ásala a fuego alto hasta lograr buen dorado por fuera.\n2. Reposa un par de minutos y corta en trozos pequeños.\n3. Sirve en tortillas calientes con cebolla, cilantro y limón al gusto.",
-    notes: "Calienta las tortillas directamente sobre el comal o sartén antes de armar."
-  }
-];
-
-const STARTER_RECIPES_EN = [
-  {
-    name: "Lemon Garlic Chicken",
-    category: "Plato fuerte",
-    intro: "Bright lemon juice balances the richness of olive oil and garlic while keeping the chicken juicy.",
-    servings: "2 servings",
-    prepTime: "10 min",
-    cookTime: "12 min",
-    restTime: "3 min rest",
-    ingredients: ["chicken", "lemon", "garlic", "olive oil", "salt"],
-    steps: "1. Pat chicken breasts dry and season with minced garlic, lemon juice, and salt.\n2. Pan-sear over medium-high heat for 6 minutes per side until cooked through.\n3. Rest for 3 minutes before slicing so juices redistribute.",
-    notes: "Boneless thighs work well too; add 2-3 minutes of cooking time if needed."
-  },
-  {
-    name: "Creamy Garlic Pasta",
-    category: "Plato fuerte",
-    intro: "A quick, comforting sauce built from butter, gentle garlic, cream, and parmesan.",
-    servings: "3 servings",
-    prepTime: "8 min",
-    cookTime: "12 min",
-    ingredients: ["pasta", "garlic", "butter", "parmesan cheese", "cream"],
-    steps: "1. Boil pasta in salted water until al dente.\n2. Melt butter over low heat and cook garlic gently without browning.\n3. Stir in cream and parmesan, then toss with pasta until glossy.",
-    notes: "Save a splash of pasta cooking water to loosen the sauce if it thickens too quickly."
-  },
-  {
-    name: "Fresh Chicken Salad",
-    category: "Ensalada",
-    intro: "Crisp greens and cucumber paired with tender chicken and a bright lemon finish.",
-    servings: "2 servings",
-    prepTime: "12 min",
-    cookTime: "10 min",
-    ingredients: ["lettuce", "chicken", "tomato", "cucumber", "lemon"],
-    steps: "1. Wash and chop lettuce, tomato, and cucumber into bite-sized pieces.\n2. Cook and shred the chicken.\n3. Toss ingredients together and dress with lemon and oil just before serving.",
-    notes: "Dress right before eating so the greens stay crisp."
-  },
-  {
-    name: "Carne Asada Tacos",
-    category: "Plato fuerte",
-    intro: "Savory seared beef finished with raw onion, fresh cilantro, and lime.",
-    servings: "4 servings",
-    prepTime: "10 min",
-    cookTime: "15 min",
-    ingredients: ["beef", "tortillas", "onion", "cilantro", "lime"],
-    steps: "1. Season beef and sear over high heat for a deep crust.\n2. Let rest briefly, then chop into bite-sized pieces.\n3. Serve on warm tortillas topped with diced onion, cilantro, and lime.",
-    notes: "Warm tortillas directly on a hot skillet right before serving."
-  }
-];
-
-// 2. Inicializar IndexedDB
-const request = indexedDB.open("RecetarioDB", 4);
-
-request.onupgradeneeded = (e) => {
-  db = e.target.result;
-  const starters = currentLang === 'en' ? STARTER_RECIPES_EN : STARTER_RECIPES_ES;
-  if (!db.objectStoreNames.contains("recetas")) {
-    const store = db.createObjectStore("recetas", { keyPath: "id", autoIncrement: true });
-    starters.forEach(r => store.add(r));
-  } else {
-    const store = e.currentTarget.transaction.objectStore("recetas");
-    store.count().onsuccess = (ev) => {
-      if (ev.target.result === 0) {
-        starters.forEach(r => store.add(r));
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (dbInstance) return resolve(dbInstance);
+    const req = indexedDB.open(DB_NAME, DB_VERSION);
+    req.onupgradeneeded = (e) => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
       }
     };
-  }
-};
-
-request.onsuccess = (e) => {
-  db = e.target.result;
-  bindKeyboardAccessibility();
-  applyTranslations();
-  checkUrlIngredients();
-  checkImportUrlParam();
-  loadConnectionsUI();
-  refreshAll();
-};
-
-function bindKeyboardAccessibility() {
-  document.querySelectorAll('.pillar-row[role="button"]').forEach(row => {
-    row.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        row.click();
-      }
-    });
+    req.onsuccess = (e) => {
+      dbInstance = e.target.result;
+      resolve(dbInstance);
+    };
+    req.onerror = (e) => reject(e.target.error);
   });
 }
 
-function refreshAll() {
-  renderPantry();
-  renderRecipes();
-  updateHomeStats();
-  renderProactiveSuggestion();
+async function getAllRecipes() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
 }
 
-// 3. Sugerencia Proactiva
-function renderProactiveSuggestion() {
-  const box = document.getElementById('proactive-card');
-  if (!box || !db) return;
+async function getRecipeById(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readonly');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.get(Number(id));
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
 
-  if (pantry.length === 0) {
-    box.innerHTML = `
-      <div class="white-card">
-        <span class="recipe-cat">${t('sug_empty_tag')}</span>
-        <div class="card-heading">${t('sug_empty_title')}</div>
-        <p class="muted-text">${t('sug_empty_desc')}</p>
-        <button type="button" class="chip" onclick="switchTab('despensa')">${t('sug_empty_btn')}</button>
+async function addRecipeToDB(recipe) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.add(recipe);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function deleteRecipeFromDB(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    const req = store.delete(Number(id));
+    req.onsuccess = () => resolve();
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/* =========================================================
+   3. NORMALIZACIÓN Y COINCIDENCIA DE INGREDIENTES
+   ========================================================= */
+function normalizeText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function hasIngredient(recIng) {
+  const target = normalizeText(recIng);
+  if (!target) return false;
+  return pantry.some((pItem) => {
+    const p = normalizeText(pItem);
+    return p && (p.includes(target) || target.includes(p));
+  });
+}
+
+function getMissingIngredients(ingredients = []) {
+  return ingredients.filter((ing) => !hasIngredient(ing));
+}
+
+function splitStepsIntoLines(stepsText) {
+  if (!stepsText) return [];
+  const byNewline = String(stepsText)
+    .split(/\r?\n+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (byNewline.length > 1) return byNewline;
+  return String(stepsText)
+    .split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/* =========================================================
+   4. APIS WEB (THEMEALDB + EXTRACTOR DE ENLACES)
+   ========================================================= */
+function mapMealDbToRecipe(meal) {
+  const ingredients = [];
+  for (let i = 1; i <= 20; i++) {
+    const ing = (meal[`strIngredient${i}`] || '').trim();
+    const meas = (meal[`strMeasure${i}`] || '').trim();
+    if (ing) {
+      ingredients.push(meas ? `${meas} ${ing}` : ing);
+    }
+  }
+  const catRaw = (meal.strCategory || '').toLowerCase();
+  let categoria = 'Plato fuerte';
+  if (catRaw.includes('dessert')) categoria = 'Postre';
+  else if (catRaw.includes('side') || catRaw.includes('starter') || catRaw.includes('vegan') || catRaw.includes('vegetarian')) {
+    categoria = 'Ensalada';
+  }
+
+  return {
+    id: `web-${meal.idMeal}`,
+    isWeb: true,
+    nombre: meal.strMeal,
+    categoria,
+    imagen: meal.strMealThumb || '',
+    intro: meal.strArea ? `${meal.strArea} · ${meal.strCategory || ''}`.trim() : '',
+    ingredientes: ingredients,
+    pasos: meal.strInstructions || '',
+    notas: meal.strSource ? `Fuente: ${meal.strSource}` : ''
+  };
+}
+
+async function searchWebRecipes(query) {
+  const q = (query || '').trim();
+  if (!q) return [];
+  try {
+    const [byNameRes, byIngRes] = await Promise.all([
+      fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(q)}`),
+      fetch(`https://www.themealdb.com/api/json/v1/1/filter.php?i=${encodeURIComponent(q)}`)
+    ]);
+    const byNameData = byNameRes.ok ? await byNameRes.json() : { meals: null };
+    const byIngData = byIngRes.ok ? await byIngRes.json() : { meals: null };
+
+    const seen = new Set();
+    const results = [];
+
+    (byNameData.meals || []).slice(0, 8).forEach((m) => {
+      if (!seen.has(m.idMeal)) {
+        seen.add(m.idMeal);
+        results.push(mapMealDbToRecipe(m));
+      }
+    });
+
+    const extraIds = (byIngData.meals || [])
+      .map((m) => m.idMeal)
+      .filter((id) => !seen.has(id))
+      .slice(0, 4);
+
+    if (extraIds.length > 0) {
+      const details = await Promise.all(
+        extraIds.map((id) =>
+          fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`)
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null)
+        )
+      );
+      details.forEach((d) => {
+        if (d?.meals?.[0]) {
+          results.push(mapMealDbToRecipe(d.meals[0]));
+        }
+      });
+    }
+
+    return results;
+  } catch {
+    return [];
+  }
+}
+
+async function getRandomWebRecipe() {
+  try {
+    const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
+    if (!res.ok) return null;
+    const data = await res.json();
+    return data?.meals?.[0] ? mapMealDbToRecipe(data.meals[0]) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function extractRecipeFromUrl() {
+  const input = document.getElementById('import-recipe-url');
+  const url = (input?.value || '').trim();
+  if (!url) return;
+
+  showToast(t('toast_extracting'));
+  try {
+    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
+    const res = await fetch(proxyUrl);
+    if (!res.ok) throw new Error('Network');
+    const payload = await res.json();
+    const html = payload.contents || '';
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+    let recipeObj = null;
+    doc.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
+      if (recipeObj) return;
+      try {
+        const parsed = JSON.parse(script.textContent);
+        const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+        const found = list.find((item) => {
+          const type = item?.['@type'];
+          return type === 'Recipe' || (Array.isArray(type) && type.includes('Recipe'));
+        });
+        if (found) recipeObj = found;
+      } catch {
+        // Ignorar bloques JSON-LD malformados
+      }
+    });
+
+    if (!recipeObj) throw new Error('No recipe schema');
+
+    document.getElementById('rec-name').value = recipeObj.name || '';
+    document.getElementById('rec-intro').value = recipeObj.description || '';
+    document.getElementById('rec-servings').value = Array.isArray(recipeObj.recipeYield)
+      ? recipeObj.recipeYield[0]
+      : (recipeObj.recipeYield || '');
+    document.getElementById('rec-ing').value = (recipeObj.recipeIngredient || []).join(', ');
+
+    const inst = recipeObj.recipeInstructions || [];
+    const stepsText = Array.isArray(inst)
+      ? inst.map((s) => (typeof s === 'string' ? s : (s.text || ''))).filter(Boolean).join('\n')
+      : String(inst);
+    document.getElementById('rec-steps').value = stepsText;
+    document.getElementById('rec-notes').value = url;
+
+    showToast(t('toast_extract_ok'));
+  } catch {
+    showToast(t('toast_extract_fail'));
+  }
+}
+
+/* =========================================================
+   5. APPLE SHORTCUTS & SINCRONIZACIÓN
+   ========================================================= */
+function getShortcutConfig() {
+  try {
+    return JSON.parse(localStorage.getItem('shortcut_config')) || {
+      read: 'Sincronizar Foodie',
+      write: 'Agregar Groceries'
+    };
+  } catch {
+    return { read: 'Sincronizar Foodie', write: 'Agregar Groceries' };
+  }
+}
+
+function loadShortcutConfigUI() {
+  const cfg = getShortcutConfig();
+  const readEl = document.getElementById('cfg-read-shortcut');
+  const writeEl = document.getElementById('cfg-write-shortcut');
+  const urlEl = document.getElementById('app-url-display');
+  if (readEl) readEl.value = cfg.read || '';
+  if (writeEl) writeEl.value = cfg.write || '';
+  if (urlEl) urlEl.textContent = window.location.origin + window.location.pathname;
+  updateSyncLabel();
+}
+
+function saveShortcutConfig() {
+  const read = (document.getElementById('cfg-read-shortcut')?.value || '').trim();
+  const write = (document.getElementById('cfg-write-shortcut')?.value || '').trim();
+  localStorage.setItem('shortcut_config', JSON.stringify({ read, write }));
+  showToast(t('toast_shortcuts_saved'));
+}
+
+function updateSyncLabel() {
+  const el = document.getElementById('last-sync-label');
+  if (!el) return;
+  const last = localStorage.getItem('foodie_last_sync');
+  el.textContent = last ? t('sync_last', last) : t('sync_never');
+}
+
+function runReadShortcut() {
+  const cfg = getShortcutConfig();
+  if (!cfg.read) {
+    switchTab('ajustes');
+    return;
+  }
+  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(cfg.read)}`;
+}
+
+function sendMissingToReminders(items) {
+  if (!items || !items.length) return;
+  const cfg = getShortcutConfig();
+  if (!cfg.write) {
+    switchTab('ajustes');
+    return;
+  }
+  const text = items.join('\n');
+  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(cfg.write)}&input=text&text=${encodeURIComponent(text)}`;
+}
+
+function copyAppUrl() {
+  const base = window.location.origin + window.location.pathname;
+  navigator.clipboard?.writeText(base);
+  showToast(t('toast_copied'));
+}
+
+function parseIncomingUrlParams() {
+  const params = new URLSearchParams(window.location.search);
+  const itemsParam = params.get('items');
+  if (itemsParam) {
+    const incoming = itemsParam
+      .split(/[\n,]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (incoming.length > 0) {
+      pantry = Array.from(new Set(incoming));
+      localStorage.setItem('my_pantry', JSON.stringify(pantry));
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem('foodie_last_sync', now);
+      updateSyncLabel();
+    }
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
+}
+
+/* =========================================================
+   6. RENDERIZADO DE HOME, RECETARIO Y GROCERIES UNIFICADOS
+   ========================================================= */
+function updateCatalogCountPill(countOverride = null) {
+  const pill = document.getElementById('header-count-pill');
+  if (!pill) return;
+
+  if (currentView === 'cocinar') {
+    const count = countOverride !== null ? countOverride : Number(pill.dataset.recCount || 0);
+    pill.textContent = t('pill_recipes', count);
+    pill.classList.remove('hidden');
+  } else if (currentView === 'despensa') {
+    pill.textContent = t('pill_groceries', pantry.length);
+    pill.classList.remove('hidden');
+  } else {
+    pill.classList.add('hidden');
+  }
+}
+
+async function renderProactiveHomeCard(recipes) {
+  const container = document.getElementById('proactive-card');
+  if (!container) return;
+
+  if (recipes.length > 0 && pantry.length > 0) {
+    const readyRec = recipes.find((r) => getMissingIngredients(r.ingredientes).length === 0);
+    if (readyRec) {
+      container.innerHTML = `
+        <div class="white-card card-accent-orange" onclick="openRecipeDetail(${readyRec.id})" role="button" tabindex="0">
+          <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
+          <h3 class="card-heading">${escapeHtml(readyRec.nombre)}</h3>
+          <p class="muted-text">${escapeHtml((readyRec.ingredientes || []).slice(0, 5).join(', '))}</p>
+          <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
+        </div>
+      `;
+      return;
+    }
+  }
+
+  if (pantry.length > 0) {
+    const seed = pantry[0];
+    const webMatches = await searchWebRecipes(seed);
+    if (webMatches.length > 0) {
+      const idea = webMatches[0];
+      window._homeProactiveWebIdea = idea;
+      container.innerHTML = `
+        <div class="white-card card-accent-orange" onclick="openRecipeDetailObject(window._homeProactiveWebIdea)" role="button" tabindex="0">
+          <span class="recipe-cat">${escapeHtml(t('proactive_web_tag'))}</span>
+          <h3 class="card-heading">${escapeHtml(idea.nombre)}</h3>
+          <p class="muted-text">${escapeHtml(t('proactive_web_desc'))}</p>
+          <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
+        </div>
+      `;
+      return;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="white-card card-accent-orange" onclick="switchTab('despensa')" role="button" tabindex="0">
+      <span class="recipe-cat">${escapeHtml(t('proactive_empty_tag'))}</span>
+      <h3 class="card-heading">${escapeHtml(t('proactive_empty_title'))}</h3>
+      <p class="muted-text">${escapeHtml(t('proactive_empty_desc'))}</p>
+      <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
+    </div>
+  `;
+}
+
+function getCategoryGroupLabel(cat) {
+  if (cat === 'Ensalada') return t('group_salad');
+  if (cat === 'Postre') return t('group_dessert');
+  return t('group_main');
+}
+
+function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1) {
+  const missing = getMissingIngredients(rec.ingredientes || []);
+  const metaParts = [];
+  if (rec.prepTime) metaParts.push(rec.prepTime);
+  else if (rec.cookTime) metaParts.push(rec.cookTime);
+  if (rec.servings) metaParts.push(rec.servings);
+
+  const statusText = rec.isWeb
+    ? t('web_badge')
+    : (missing.length === 0 ? t('status_ready') : t('status_missing', missing.length));
+
+  const subLine = [metaParts.join(' · '), statusText].filter(Boolean).join(' · ');
+
+  const mediaHtml = rec.imagen
+    ? `<img class="catalog-item-thumb" src="${escapeHtml(rec.imagen)}" alt="${escapeHtml(rec.nombre)}" loading="lazy" />`
+    : `<div class="catalog-item-badge" aria-hidden="true">🍽️</div>`;
+
+  const clickAttr = rec.isWeb
+    ? `onclick="openRecipeDetailObject(webSearchResults[${indexInWeb}])"`
+    : `onclick="openRecipeDetail(${rec.id})"`;
+
+  return `
+    <div class="catalog-item-card" ${clickAttr} role="button" tabindex="0">
+      ${mediaHtml}
+      <div class="catalog-item-body">
+        <div class="catalog-item-title">${escapeHtml(rec.nombre)}</div>
+        <div class="catalog-item-sub">${escapeHtml(subLine)}</div>
+      </div>
+    </div>
+  `;
+}
+
+async function renderRecipes() {
+  const listEl = document.getElementById('recipes-list');
+  if (!listEl) return;
+
+  const allRecipes = await getAllRecipes();
+  const pill = document.getElementById('header-count-pill');
+  if (pill) {
+    pill.dataset.recCount = String(allRecipes.length);
+    if (currentView === 'cocinar') updateCatalogCountPill(allRecipes.length);
+  }
+
+  const query = normalizeText(document.getElementById('rec-search')?.value || '');
+
+  const filtered = allRecipes.filter((rec) => {
+    const catMatch = currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === currentFilter;
+    if (!catMatch) return false;
+    if (!query) return true;
+    const inName = normalizeText(rec.nombre).includes(query);
+    const inIngs = (rec.ingredientes || []).some((i) => normalizeText(i).includes(query));
+    return inName || inIngs;
+  });
+
+  const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre'];
+  const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [] };
+
+  filtered.forEach((rec) => {
+    const key = groupsOrder.includes(rec.categoria) ? rec.categoria : 'Plato fuerte';
+    grouped[key].push(rec);
+  });
+
+  let html = '';
+  groupsOrder.forEach((catKey) => {
+    const items = grouped[catKey];
+    if (items.length > 0) {
+      html += `
+        <section>
+          <div class="catalog-group-title">${escapeHtml(getCategoryGroupLabel(catKey))}</div>
+          <div class="catalog-group-items">
+            ${items.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
+          </div>
+        </section>
+      `;
+    }
+  });
+
+  if (isSearchingWeb) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
+        <div class="catalog-group-items">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+    `;
+  } else if (webSearchResults.length > 0) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
+        <div class="catalog-group-items">
+          ${webSearchResults.map((r, idx) => buildUnifiedRecipeRowHtml(r, idx)).join('')}
+        </div>
+      </section>
+    `;
+  } else if (query && query !== webSearchQuery) {
+    html += `
+      <button type="button" class="chip full-btn" onclick="executeRecipeSearch()">
+        ${escapeHtml(t('web_search_cta', document.getElementById('rec-search')?.value || ''))}
+      </button>
+    `;
+  }
+
+  if (!html) {
+    html = `
+      <div class="white-card empty-state-card">
+        <h3 class="card-heading">${escapeHtml(t('no_recipes_title'))}</h3>
+        <p class="muted-text">${escapeHtml(t('no_recipes_desc'))}</p>
+      </div>
+    `;
+  }
+
+  listEl.innerHTML = html;
+}
+
+function classifyPantryItem(item) {
+  const n = normalizeText(item);
+  if (/(pollo|chicken|carne|beef|res|cerdo|pork|pescado|fish|salmon|atun|tuna|huevo|egg|queso|cheese|leche|milk|yogur|yogurt|crema|mantequilla|butter|jamon|tocino|bacon)/.test(n)) {
+    return { group: 'fresh', emoji: '🥩' };
+  }
+  if (/(tomate|tomato|jitomate|cebolla|onion|ajo|garlic|papa|potato|zanahoria|carrot|pepino|cucumber|lechuga|lettuce|espinaca|spinach|limon|lemon|lime|manzana|apple|platano|banana|aguacate|avocado|chile|pepper|brocoli|broccoli)/.test(n)) {
+    return { group: 'produce', emoji: '🥬' };
+  }
+  return { group: 'dry', emoji: '🧺' };
+}
+
+function renderPantry() {
+  const container = document.getElementById('pantry-grouped-list');
+  if (!container) return;
+
+  if (currentView === 'despensa') {
+    updateCatalogCountPill();
+  }
+
+  const query = normalizeText(document.getElementById('pantry-search')?.value || '');
+  const filtered = pantry
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => !query || normalizeText(item).includes(query));
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="white-card empty-state-card">
+        <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
+        <p class="muted-text">${escapeHtml(t('no_pantry_desc'))}</p>
       </div>
     `;
     return;
   }
 
-  const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
-    const recipes = e.target.result;
-    const readyLocal = recipes.filter(r => r.ingredients.every(i => hasIngredient(i)));
+  const groups = {
+    fresh: { label: t('pantry_group_fresh'), items: [] },
+    produce: { label: t('pantry_group_produce'), items: [] },
+    dry: { label: t('pantry_group_dry'), items: [] }
+  };
 
-    if (readyLocal.length > 0) {
-      const top = readyLocal[0];
-      box.innerHTML = `
-        <div class="white-card">
-          <div class="modal-meta-row">
-            <span class="status-pill ok">${t('sug_ready_tag')}</span>
-            <span class="section-sub">${formatCatLabel(top.category)}</span>
+  filtered.forEach(({ item, idx }) => {
+    const info = classifyPantryItem(item);
+    groups[info.group].items.push({ item, idx, emoji: info.emoji });
+  });
+
+  let html = '';
+  ['fresh', 'produce', 'dry'].forEach((gKey) => {
+    const g = groups[gKey];
+    if (g.items.length > 0) {
+      html += `
+        <section>
+          <div class="catalog-group-title">${escapeHtml(g.label)}</div>
+          <div class="catalog-group-items">
+            ${g.items.map(({ item, idx, emoji }) => `
+              <div class="catalog-item-card" onclick="removePantry(${idx})" role="button" tabindex="0">
+                <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
+                <div class="catalog-item-body">
+                  <div class="catalog-item-title">${escapeHtml(item)}</div>
+                  <div class="catalog-item-sub">${escapeHtml(t('pantry_tap_remove'))}</div>
+                </div>
+              </div>
+            `).join('')}
           </div>
-          <div class="card-heading">${top.name}</div>
-          <p class="muted-text">${t('sug_ready_desc')} <strong>${top.ingredients.join(', ')}</strong>.</p>
-          <button type="button" class="orange-btn btn-new-compact" onclick="openLocalRecipePage(${top.id})">${t('sug_ready_btn')}</button>
-        </div>
+        </section>
       `;
-      return;
     }
+  });
 
-    const mainIng = pantry[0];
-    const apiTerm = ES_TO_EN[mainIng] || mainIng;
-    try {
-      const res = await fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(apiTerm)}`);
-      const data = await res.json();
-      if (data.meals && data.meals.length > 0) {
-        const meal = data.meals[0];
-        box.innerHTML = `
-          <div class="white-card card-accent-orange">
-            <span class="recipe-cat">${t('sug_web_tag')} ${mainIng.toUpperCase()}</span>
-            <div class="card-heading">${meal.strMeal}</div>
-            <button type="button" class="orange-btn btn-new-compact btn-top-space" onclick="fetchAndOpenMealById('${meal.idMeal}')">${t('sug_web_btn')}</button>
-          </div>
-        `;
-        return;
-      }
-    } catch (err) {}
-
-    box.innerHTML = '';
-  };
+  container.innerHTML = html;
 }
 
-function formatCatLabel(cat) {
-  if (currentLang === 'en') {
-    if (cat === 'Plato fuerte') return 'Main';
-    if (cat === 'Ensalada') return 'Salad';
-    if (cat === 'Postre') return 'Dessert';
+function focusManualPantry() {
+  const input = document.getElementById('manual-ing');
+  if (!input) return;
+  input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => input.focus(), 220);
+}
+
+function addManualPantry() {
+  const input = document.getElementById('manual-ing');
+  const val = (input?.value || '').trim();
+  if (!val) return;
+  if (!pantry.some((p) => normalizeText(p) === normalizeText(val))) {
+    pantry.unshift(val);
+    localStorage.setItem('my_pantry', JSON.stringify(pantry));
   }
-  return cat;
+  input.value = '';
+  showToast(t('toast_pantry_added', val));
+  refreshAll();
 }
 
-function formatIsoDuration(iso) {
-  if (!iso || typeof iso !== 'string') return '';
-  if (!iso.startsWith('PT')) return iso.trim();
-  const hours = iso.match(/(\d+)H/);
-  const mins = iso.match(/(\d+)M/);
-  const parts = [];
-  if (hours) parts.push(`${hours[1]}h`);
-  if (mins) parts.push(`${mins[1]} min`);
-  return parts.join(' ') || iso;
+function removePantry(index) {
+  const removed = pantry[index];
+  if (removed === undefined) return;
+  pantry.splice(index, 1);
+  localStorage.setItem('my_pantry', JSON.stringify(pantry));
+  showToast(t('toast_pantry_removed', removed));
+  refreshAll();
 }
 
-function splitStepsIntoLines(rawSteps) {
-  const text = (rawSteps || '').trim();
-  if (!text) return [];
-  if (text.includes('\n')) {
-    return text.split('\n').map(s => s.trim()).filter(Boolean);
+/* =========================================================
+   7. BÚSQUEDA Y FILTROS EN RECETARIO Y HOME
+   ========================================================= */
+function setFilter(cat, btnEl) {
+  currentFilter = cat;
+  document.querySelectorAll('#view-cocinar .seg-btn').forEach((b) => b.classList.remove('active'));
+  if (btnEl) {
+    btnEl.classList.add('active');
+  } else {
+    const target = document.querySelector(`#view-cocinar .seg-btn[data-cat="${cat}"]`);
+    target?.classList.add('active');
   }
-  return text
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
-    .map(s => s.trim())
-    .filter(Boolean);
+  renderRecipes();
 }
 
-async function fetchAndOpenMealById(idMeal) {
-  try {
-    const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${encodeURIComponent(idMeal)}`);
-    const data = await res.json();
-    if (data.meals && data.meals[0]) {
-      const parsed = parseMealDBItem(data.meals[0]);
-      webRecipesCache[parsed.webId] = parsed;
-      openRecipePage(parsed, true, false);
-    }
-  } catch (err) {
-    showToast(t('toast_load_error'));
-  }
+function cycleCategoryFilter() {
+  const order = ['todas', 'Plato fuerte', 'Ensalada', 'Postre'];
+  const nextIdx = (order.indexOf(currentFilter) + 1) % order.length;
+  setFilter(order[nextIdx]);
 }
 
-// 4. Extractor de artículos web por URL
-async function extractRecipeFromUrl(customUrl = null) {
-  const input = document.getElementById('import-recipe-url');
-  const url = (customUrl || input.value).trim();
-
-  if (!url || !/^https?:\/\//i.test(url)) {
-    showToast(t('toast_invalid_url'));
+async function executeRecipeSearch() {
+  const rawQuery = (document.getElementById('rec-search')?.value || '').trim();
+  if (!rawQuery) {
+    webSearchResults = [];
+    webSearchQuery = '';
+    renderRecipes();
     return;
   }
 
-  const btn = input.nextElementSibling;
-  const originalText = btn.innerText;
-  btn.innerText = "...";
-  btn.disabled = true;
+  webSearchQuery = normalizeText(rawQuery);
+  isSearchingWeb = true;
+  renderRecipes();
 
-  try {
-    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-    const response = await fetch(proxyUrl);
-    const data = await response.json();
-
-    if (!data.contents) throw new Error("No content");
-
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(data.contents, 'text/html');
-    const scripts = [...doc.querySelectorAll('script[type="application/ld+json"]')];
-    let recipeData = null;
-
-    for (const s of scripts) {
-      try {
-        const json = JSON.parse(s.textContent);
-        const items = Array.isArray(json) ? json : (json['@graph'] || [json]);
-        const found = items.find(i =>
-          i['@type'] === 'Recipe' ||
-          (Array.isArray(i['@type']) && i['@type'].includes('Recipe'))
-        );
-        if (found) {
-          recipeData = found;
-          break;
-        }
-      } catch (e) {}
-    }
-
-    if (recipeData) {
-      document.getElementById('rec-name').value = recipeData.name || doc.title;
-
-      const cleanDesc = typeof recipeData.description === 'string'
-        ? recipeData.description.replace(/<[^>]*>/g, '').trim()
-        : '';
-      document.getElementById('rec-intro').value = cleanDesc;
-
-      const yieldVal = Array.isArray(recipeData.recipeYield)
-        ? recipeData.recipeYield[0]
-        : (recipeData.recipeYield || '');
-      document.getElementById('rec-servings').value = String(yieldVal).trim();
-      document.getElementById('rec-prep').value = formatIsoDuration(recipeData.prepTime);
-      document.getElementById('rec-cook').value = formatIsoDuration(recipeData.cookTime);
-
-      const rawIngs = Array.isArray(recipeData.recipeIngredient) ? recipeData.recipeIngredient : [];
-      document.getElementById('rec-ing').value = rawIngs.map(i => i.replace(/<[^>]*>/g, '').trim()).join(', ');
-
-      let stepsText = "";
-      if (Array.isArray(recipeData.recipeInstructions)) {
-        stepsText = recipeData.recipeInstructions
-          .map((step, idx) => `${idx + 1}. ${typeof step === 'string' ? step : (step.text || '')}`)
-          .join('\n');
-      } else if (typeof recipeData.recipeInstructions === 'string') {
-        stepsText = recipeData.recipeInstructions;
-      }
-      document.getElementById('rec-steps').value = stepsText.replace(/<[^>]*>/g, '').trim();
-
-      input.value = '';
-      showToast(t('toast_extracted'));
-    } else {
-      document.getElementById('rec-name').value = doc.querySelector('h1')?.innerText.trim() || doc.title;
-      showToast(t('toast_partial_extracted'));
-    }
-  } catch (err) {
-    showToast(t('toast_extract_blocked'));
-  } finally {
-    btn.innerText = originalText;
-    btn.disabled = false;
-  }
+  webSearchResults = await searchWebRecipes(rawQuery);
+  isSearchingWeb = false;
+  renderRecipes();
 }
 
-function checkImportUrlParam() {
-  const params = new URLSearchParams(window.location.search);
-  const importUrl = params.get('importUrl');
-  if (importUrl) {
-    window.history.replaceState({}, document.title, window.location.pathname);
-    switchTab('agregar');
-    document.getElementById('import-recipe-url').value = importUrl;
-    extractRecipeFromUrl(importUrl);
-  }
-}
-
-// 5. Conexiones con Apple Shortcuts
-function loadConnectionsUI() {
-  const readInput = document.getElementById('cfg-read-shortcut');
-  const writeInput = document.getElementById('cfg-write-shortcut');
-  const urlDisplay = document.getElementById('app-url-display');
-  const syncLabel = document.getElementById('last-sync-label');
-
-  if (readInput) readInput.value = shortcutConfig.readName || "";
-  if (writeInput) writeInput.value = shortcutConfig.writeName || "";
-  if (urlDisplay) urlDisplay.innerText = `${window.location.origin}${window.location.pathname}?items=`;
-  if (syncLabel && shortcutConfig.lastSync) {
-    syncLabel.innerText = `${currentLang === 'en' ? 'Last sync' : 'Última sincronización'}: ${shortcutConfig.lastSync}`;
-  }
-}
-
-function saveShortcutConfig() {
-  shortcutConfig.readName = document.getElementById('cfg-read-shortcut').value.trim();
-  shortcutConfig.writeName = document.getElementById('cfg-write-shortcut').value.trim();
-  localStorage.setItem('shortcut_config', JSON.stringify(shortcutConfig));
-  showToast(t('toast_saved_cfg'));
-}
-
-function copyAppUrl() {
-  const url = `${window.location.origin}${window.location.pathname}?items=`;
-  navigator.clipboard.writeText(url);
-  showToast(t('toast_copied'));
-}
-
-function runReadShortcut() {
-  if (!shortcutConfig.readName) {
-    switchTab('ajustes');
-    return;
-  }
-  window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutConfig.readName)}`;
-}
-
-function sendMissingToReminders(missingArray) {
-  if (!missingArray || missingArray.length === 0) return;
-  if (!shortcutConfig.writeName) {
-    showToast(t('toast_missing_hint'));
-    return;
-  }
-  const textPayload = missingArray.join(', ');
-  const url = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutConfig.writeName)}&input=text&text=${encodeURIComponent(textPayload)}`;
-  window.location.href = url;
-}
-
-function checkUrlIngredients() {
-  const params = new URLSearchParams(window.location.search);
-  const rawItems = params.get('items');
-  if (rawItems) {
-    const incoming = rawItems
-      .split(/[\n,]+/)
-      .map(i => i.trim().toLowerCase())
-      .filter(Boolean);
-
-    if (incoming.length > 0) {
-      pantry = [...new Set(incoming)];
-      localStorage.setItem('my_pantry', JSON.stringify(pantry));
-
-      const now = new Date().toLocaleString(currentLang === 'en' ? 'en-US' : 'es-MX', {
-        dateStyle: 'short',
-        timeStyle: 'short'
-      });
-      shortcutConfig.lastSync = `${now} (${pantry.length})`;
-      localStorage.setItem('shortcut_config', JSON.stringify(shortcutConfig));
-
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
-  }
-}
-
-function hasIngredient(recIng) {
-  return pantry.some(p => p.includes(recIng) || recIng.includes(p));
-}
-
-function updateHomeStats() {
-  document.getElementById('card-pan-count').innerText = pantry.length;
-  if (!db) return;
-
-  const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = (e) => {
-    const recipes = e.target.result;
-    document.getElementById('card-rec-count').innerText = recipes.length;
-    document.getElementById('home-stats').innerText =
-      currentLang === 'en'
-        ? `${recipes.length} recipes · ${pantry.length} items`
-        : `${recipes.length} recetas · ${pantry.length} ing.`;
-  };
-}
-
-// 6. Búsqueda, Modo Cocina y Vista Póster de Receta
 function searchFromHome() {
-  const input = document.getElementById('home-search');
-  const q = input.value.trim();
-  input.blur();
-  isIngredientSearch = pantry.some(p => p === q.toLowerCase());
-  document.getElementById('rec-search').value = q;
+  const q = (document.getElementById('home-search')?.value || '').trim();
+  const recInput = document.getElementById('rec-search');
+  if (recInput) recInput.value = q;
   switchTab('cocinar');
-  renderRecipes();
+  if (q) executeRecipeSearch();
 }
 
-function quickFilter(term, byIngredient = false) {
-  isIngredientSearch = byIngredient;
-  const searchVal = currentLang === 'en' ? (ES_TO_EN[term] || term) : term;
-  document.getElementById('rec-search').value = searchVal;
-  switchTab('cocinar');
-  renderRecipes();
-}
-
-function executeRecipeSearch() {
-  const input = document.getElementById('rec-search');
-  const q = input.value.trim().toLowerCase();
-  isIngredientSearch = pantry.some(p => p === q);
-  input.blur();
-  renderRecipes();
+function quickFilter(term, goToRecipes = false) {
+  const recInput = document.getElementById('rec-search');
+  if (recInput) recInput.value = term;
+  if (goToRecipes) switchTab('cocinar');
+  executeRecipeSearch();
 }
 
 async function surpriseRecipe() {
-  if (!db) return;
-  const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
-    const localRecipes = e.target.result;
-    const useWeb = localRecipes.length === 0 || Math.random() > 0.4;
-
-    if (useWeb) {
-      try {
-        const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
-        const data = await res.json();
-        if (data.meals && data.meals[0]) {
-          const parsed = parseMealDBItem(data.meals[0]);
-          webRecipesCache[parsed.webId] = parsed;
-          openRecipePage(parsed, true, true);
-          return;
-        }
-      } catch (err) {}
-    }
-
-    if (localRecipes.length > 0) {
-      const random = localRecipes[Math.floor(Math.random() * localRecipes.length)];
-      openRecipePage(random, false, true);
-    }
-  };
+  const localRecipes = await getAllRecipes();
+  const webIdea = await getRandomWebRecipe();
+  if (webIdea) {
+    openRecipeDetailObject(webIdea);
+    return;
+  }
+  if (localRecipes.length > 0) {
+    const pick = localRecipes[Math.floor(Math.random() * localRecipes.length)];
+    openRecipeDetail(pick.id);
+  }
 }
 
-function openLocalRecipePage(id) {
-  const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").get(id).onsuccess = (e) => {
-    if (e.target.result) openRecipePage(e.target.result, false, false);
-  };
-}
-
-function openWebRecipePage(webId) {
-  const item = webRecipesCache[webId];
-  if (item) openRecipePage(item, true, false);
-}
-
-async function setCookingModeState(enable) {
+/* =========================================================
+   8. VISTA PÓSTER DE RECETA & MODO COCINA
+   ========================================================= */
+function setCookingModeState(active) {
+  isCookingMode = Boolean(active);
   const page = document.getElementById('view-receta');
   const btn = document.getElementById('cooking-mode-btn');
-  isCookingMode = enable;
-
-  if (page) page.classList.toggle('cooking-active', enable);
-  if (btn) btn.classList.toggle('active', enable);
-
-  if (enable) {
-    try {
-      if ('wakeLock' in navigator) {
-        wakeLockSentinel = await navigator.wakeLock.request('screen');
-      }
-    } catch (err) {}
-    showToast(t('cooking_on'));
-  } else {
-    if (wakeLockSentinel) {
-      try {
-        await wakeLockSentinel.release();
-      } catch (err) {}
-      wakeLockSentinel = null;
-    }
+  page?.classList.toggle('cooking-active', isCookingMode);
+  btn?.classList.toggle('active', isCookingMode);
+  if (btn) {
+    const span = btn.querySelector('span');
+    if (span) span.textContent = isCookingMode ? t('btn_cooking_active') : t('btn_cooking_mode');
   }
 }
 
@@ -836,619 +1044,472 @@ function toggleCookingMode() {
   setCookingModeState(!isCookingMode);
 }
 
-function shareRecipeText(recipe) {
-  const parts = [recipe.name];
-  if (recipe.intro) parts.push(recipe.intro);
-  if (recipe.ingredients?.length) {
-    parts.push(`${currentLang === 'en' ? 'Ingredients' : 'Ingredientes'}: ${recipe.ingredients.join(', ')}`);
+async function openRecipeDetail(id) {
+  const rec = await getRecipeById(id);
+  if (rec) openRecipeDetailObject(rec);
+}
+
+function openRecipeDetailObject(rec) {
+  if (!rec) return;
+  currentDetailRecipe = rec;
+  setCookingModeState(false);
+
+  const imgBox = document.getElementById('detail-rec-img');
+  if (imgBox) {
+    imgBox.innerHTML = rec.imagen
+      ? `<img class="poster-hero-img" src="${escapeHtml(rec.imagen)}" alt="${escapeHtml(rec.nombre)}" />`
+      : `<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>`;
   }
-  if (recipe.steps) {
-    parts.push(`${currentLang === 'en' ? 'Method' : 'Método'}:\n${recipe.steps}`);
+
+  document.getElementById('detail-rec-cat').textContent = rec.isWeb
+    ? t('web_badge')
+    : (rec.categoria || 'RECETA').toUpperCase();
+  document.getElementById('detail-rec-title').textContent = rec.nombre || '';
+
+  const metaItems = [];
+  if (rec.servings) metaItems.push(t('detail_servings', rec.servings));
+  if (rec.prepTime) metaItems.push(t('detail_prep', rec.prepTime));
+  if (rec.cookTime) metaItems.push(t('detail_cook', rec.cookTime));
+  if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
+
+  const metaEl = document.getElementById('detail-rec-meta-line');
+  if (metaEl) {
+    metaEl.innerHTML = metaItems
+      .map((m) => `<span>${escapeHtml(m)}</span>`)
+      .join('<span class="poster-meta-sep">•</span>');
   }
-  const text = parts.join('\n\n');
+
+  const missing = getMissingIngredients(rec.ingredientes || []);
+  const quickRow = document.getElementById('detail-quick-actions');
+  if (quickRow) {
+    quickRow.innerHTML = `
+      ${rec.isWeb ? `
+        <button type="button" class="poster-quick-btn" onclick="saveCurrentWebRecipe()">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>${escapeHtml(t('qa_save'))}</span>
+        </button>
+      ` : ''}
+      ${missing.length > 0 ? `
+        <button type="button" class="poster-quick-btn" onclick="sendMissingToReminders(getMissingIngredients(currentDetailRecipe.ingredientes))">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>
+          <span>${escapeHtml(t('qa_groceries'))} (${missing.length})</span>
+        </button>
+      ` : ''}
+      <button type="button" class="poster-quick-btn" onclick="shareCurrentRecipe()">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span>${escapeHtml(t('qa_share'))}</span>
+      </button>
+    `;
+  }
+
+  const statusEl = document.getElementById('detail-rec-status');
+  if (statusEl) {
+    statusEl.innerHTML = missing.length === 0
+      ? `<div class="status-pill ok" style="display:inline-block;margin-bottom:10px;">${escapeHtml(t('detail_ready'))}</div>`
+      : `<div class="alert-missing" style="margin-bottom:12px;">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>`;
+  }
+
+  const introEl = document.getElementById('detail-rec-intro');
+  if (introEl) {
+    if (rec.intro) {
+      introEl.textContent = rec.intro;
+      introEl.classList.remove('hidden');
+    } else {
+      introEl.classList.add('hidden');
+    }
+  }
+
+  const ingsEl = document.getElementById('detail-rec-ings');
+  if (ingsEl) {
+    const tags = (rec.ingredientes || []).map((ing) => {
+      const ok = hasIngredient(ing);
+      return `<span class="ing-tag ${ok ? 'have' : 'need'}" onclick="this.classList.toggle('checked')">${escapeHtml(ing)}</span>`;
+    }).join('');
+    ingsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div><div>${tags}</div>`;
+  }
+
+  const stepsEl = document.getElementById('detail-rec-steps');
+  if (stepsEl) {
+    const lines = splitStepsIntoLines(rec.pasos);
+    const stepsHtml = lines
+      .map((line, i) => `<div class="step-line" onclick="this.classList.toggle('checked')"><strong>${i + 1}.</strong> ${escapeHtml(line.replace(/^\d+[\.\)]\s*/, ''))}</div>`)
+      .join('');
+    stepsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_steps'))}</div>${stepsHtml}`;
+  }
+
+  const notesCard = document.getElementById('detail-notes-card');
+  const notesText = document.getElementById('detail-rec-notes');
+  if (notesCard && notesText) {
+    if (rec.notas) {
+      notesText.textContent = rec.notas;
+      notesCard.classList.remove('hidden');
+    } else {
+      notesCard.classList.add('hidden');
+    }
+  }
+
+  const actionsEl = document.getElementById('detail-actions');
+  if (actionsEl) {
+    let actHtml = '';
+    if (missing.length > 0) {
+      actHtml += `<button type="button" class="btn-send-missing" onclick="sendMissingToReminders(getMissingIngredients(currentDetailRecipe.ingredientes))">${escapeHtml(t('btn_send_missing', missing.length))}</button>`;
+    }
+    if (rec.isWeb) {
+      actHtml += `<button type="button" class="orange-btn full-btn" onclick="saveCurrentWebRecipe()">${escapeHtml(t('btn_save_from_web'))}</button>`;
+      actHtml += `<button type="button" class="chip full-btn" onclick="surpriseRecipe()">${escapeHtml(t('btn_another_idea'))}</button>`;
+    } else {
+      actHtml += `<button type="button" class="btn-danger-outline" onclick="deleteCurrentRecipe()">${escapeHtml(t('btn_delete_rec'))}</button>`;
+    }
+    actionsEl.innerHTML = actHtml;
+  }
+
+  switchTab('receta');
+}
+
+async function saveCurrentWebRecipe() {
+  if (!currentDetailRecipe) return;
+  const copy = { ...currentDetailRecipe };
+  delete copy.id;
+  delete copy.isWeb;
+  const newId = await addRecipeToDB(copy);
+  showToast(t('toast_saved'));
+  await refreshAll();
+  openRecipeDetail(newId);
+}
+
+async function deleteCurrentRecipe() {
+  if (!currentDetailRecipe || currentDetailRecipe.isWeb) return;
+  if (!confirm(t('confirm_delete'))) return;
+  await deleteRecipeFromDB(currentDetailRecipe.id);
+  showToast(t('toast_deleted'));
+  await refreshAll();
+  goBack();
+}
+
+function shareCurrentRecipe() {
+  if (!currentDetailRecipe) return;
+  const text = `${currentDetailRecipe.nombre}\n\n${(currentDetailRecipe.ingredientes || []).join(', ')}\n\n${currentDetailRecipe.pasos || ''}`;
   if (navigator.share) {
-    navigator.share({ title: recipe.name, text }).catch(() => {});
-  } else if (navigator.clipboard) {
-    navigator.clipboard.writeText(text);
+    navigator.share({ title: currentDetailRecipe.nombre, text }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(text);
     showToast(t('toast_shared'));
   }
 }
 
-function openRecipePage(recipe, isFromWeb, allowAnother = false) {
-  setCookingModeState(false);
+/* =========================================================
+   9. GUARDAR RECETA MANUAL Y RESPALDOS JSON
+   ========================================================= */
+async function saveRecipe() {
+  const nombre = (document.getElementById('rec-name')?.value || '').trim();
+  if (!nombre) return;
 
-  const have = recipe.ingredients.filter(i => hasIngredient(i));
-  const miss = recipe.ingredients.filter(i => !hasIngredient(i));
-
-  const forkIconBig = `<svg width="56" height="56" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
-
-  const imgBox = document.getElementById('detail-rec-img');
-  imgBox.innerHTML = recipe.thumb
-    ? `<img src="${recipe.thumb}" alt="${recipe.name}" class="poster-hero-img" />`
-    : `<div class="poster-hero-placeholder">${forkIconBig}</div>`;
-
-  document.getElementById('detail-rec-cat').innerText = isFromWeb
-    ? `WEB · ${formatCatLabel(recipe.category)}`
-    : formatCatLabel(recipe.category);
-  document.getElementById('detail-rec-title').innerText = recipe.name;
-
-  // Línea de metadatos centrada bajo el título
-  const metaChunks = [
-    recipe.servings ? `${t('meta_servings')}: ${recipe.servings}` : '',
-    recipe.prepTime ? `${t('meta_prep')}: ${recipe.prepTime}` : '',
-    recipe.cookTime ? `${t('meta_cook')}: ${recipe.cookTime}` : '',
-    recipe.restTime ? `${t('meta_rest')}: ${recipe.restTime}` : '',
-    recipe.ingredients?.length ? `${recipe.ingredients.length} ${t('meta_ings')}` : ''
-  ].filter(Boolean);
-
-  const metaLineEl = document.getElementById('detail-rec-meta-line');
-  metaLineEl.innerHTML = metaChunks.join('<span class="poster-meta-sep">|</span>');
-
-  // Acciones rápidas (Groceries, Guardar/Guardada, Compartir)
-  const quickRow = document.getElementById('detail-quick-actions');
-  const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
-  const groceriesAction = miss.length > 0
-    ? `onclick="sendMissingToReminders(${encodedMiss})"`
-    : `onclick="switchTab('despensa')"`;
-
-  const saveActionBtn = isFromWeb
-    ? `<button type="button" class="poster-quick-btn" onclick="saveWebRecipe('${recipe.webId}')">
-         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-         <span>${t('quick_save')}</span>
-       </button>`
-    : `<button type="button" class="poster-quick-btn" onclick="showToast('${t('quick_saved')}')">
-         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-         <span>${t('quick_saved')}</span>
-       </button>`;
-
-  const sharePayload = encodeURIComponent(JSON.stringify(recipe));
-  quickRow.innerHTML = `
-    <button type="button" class="poster-quick-btn" ${groceriesAction}>
-      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <span>${t('quick_groceries')}</span>
-    </button>
-    ${saveActionBtn}
-    <button type="button" class="poster-quick-btn" onclick="shareRecipeText(JSON.parse(decodeURIComponent('${sharePayload}')))">
-      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-      <span>${t('quick_share')}</span>
-    </button>
-  `;
-
-  // Estado en Groceries
-  const statusBox = document.getElementById('detail-rec-status');
-  if (miss.length === 0) {
-    statusBox.innerHTML = `<div class="alert-ready">${currentLang === 'en' ? 'You have all ingredients at home!' : '¡Tienes todos los ingredientes en casa!'}</div>`;
-  } else {
-    statusBox.innerHTML = `
-      <div class="alert-missing">
-        <strong>${currentLang === 'en' ? `Missing ${miss.length} ingredient(s):` : `Te faltan ${miss.length} ingrediente(s):`}</strong> ${miss.join(', ')}.
-      </div>
-    `;
-  }
-
-  // Introducción
-  const introEl = document.getElementById('detail-rec-intro');
-  if (recipe.intro && recipe.intro.trim()) {
-    introEl.innerText = recipe.intro.trim();
-    introEl.classList.remove('hidden');
-  } else {
-    introEl.innerText = '';
-    introEl.classList.add('hidden');
-  }
-
-  // Ingredientes en orden de uso
-  document.getElementById('detail-rec-ings').innerHTML = `
-    <div class="modal-subhead">
-      ${currentLang === 'en' ? `Ingredients (${recipe.ingredients.length})` : `Ingredientes (${recipe.ingredients.length})`}
-    </div>
-    ${have.map(i => `<span class="ing-tag have" onclick="this.classList.toggle('checked')">✓ ${i}</span>`).join('')}
-    ${miss.map(i => `<span class="ing-tag need" onclick="this.classList.toggle('checked')">+ ${i}</span>`).join('')}
-  `;
-
-  // Preparación / Método
-  const stepsCard = document.getElementById('detail-steps-card');
-  const stepsBox = document.getElementById('detail-rec-steps');
-  const stepsLines = splitStepsIntoLines(recipe.steps);
-
-  if (stepsLines.length > 0) {
-    stepsCard.classList.remove('hidden');
-    stepsBox.innerHTML =
-      `<div class="modal-subhead">${currentLang === 'en' ? 'Method' : 'Método'}</div>` +
-      stepsLines.map(line => `<div class="step-line" onclick="this.classList.toggle('checked')">${line}</div>`).join('');
-  } else {
-    stepsCard.classList.add('hidden');
-    stepsBox.innerHTML = '';
-  }
-
-  // Notas y consejos
-  const notesCard = document.getElementById('detail-notes-card');
-  const notesBox = document.getElementById('detail-rec-notes');
-  if (recipe.notes && recipe.notes.trim()) {
-    notesCard.classList.remove('hidden');
-    notesBox.innerText = recipe.notes.trim();
-  } else {
-    notesCard.classList.add('hidden');
-    notesBox.innerText = '';
-  }
-
-  // Acciones secundarias
-  const actionsBox = document.getElementById('detail-actions');
-  let buttonsHtml = '';
-
-  if (miss.length > 0) {
-    buttonsHtml += `<button type="button" class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">${currentLang === 'en' ? 'Add missing to Groceries' : 'Anotar faltantes en Groceries'}</button>`;
-  }
-
-  if (allowAnother) {
-    buttonsHtml += `<button type="button" class="chip full-btn" onclick="surpriseRecipe()">${currentLang === 'en' ? 'Try another suggestion' : 'Probar otra sugerencia'}</button>`;
-  }
-
-  if (!isFromWeb && recipe.id) {
-    buttonsHtml += `<button type="button" class="btn-danger-outline" onclick="deleteRecipe(${recipe.id})">${t('btn_delete_rec')}</button>`;
-  }
-
-  actionsBox.innerHTML = buttonsHtml;
-
-  switchTab('receta', 'forward');
-}
-
-function setFilter(cat, btn) {
-  isIngredientSearch = false;
-  currentFilter = cat;
-  document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderRecipes();
-}
-
-// 7. Guardar y eliminar recetas en IndexedDB
-function saveRecipe() {
-  const name = document.getElementById('rec-name').value.trim();
-  const category = document.getElementById('rec-cat').value;
-  const intro = document.getElementById('rec-intro').value.trim();
-  const servings = document.getElementById('rec-servings').value.trim();
-  const prepTime = document.getElementById('rec-prep').value.trim();
-  const cookTime = document.getElementById('rec-cook').value.trim();
-  const restTime = document.getElementById('rec-rest').value.trim();
-  const ingredients = document.getElementById('rec-ing').value
-    .split(',')
-    .map(i => i.trim().toLowerCase())
-    .filter(Boolean);
-  const steps = document.getElementById('rec-steps').value.trim();
-  const notes = document.getElementById('rec-notes').value.trim();
-
-  if (!name || ingredients.length === 0) {
-    showToast(t('toast_missing_fields'));
-    return;
-  }
-
-  const newRecipe = {
-    name,
-    category,
-    intro,
-    servings,
-    prepTime,
-    cookTime,
-    restTime,
-    ingredients,
-    steps,
-    notes
+  const nueva = {
+    nombre,
+    categoria: document.getElementById('rec-cat')?.value || 'Plato fuerte',
+    intro: (document.getElementById('rec-intro')?.value || '').trim(),
+    servings: (document.getElementById('rec-servings')?.value || '').trim(),
+    prepTime: (document.getElementById('rec-prep')?.value || '').trim(),
+    cookTime: (document.getElementById('rec-cook')?.value || '').trim(),
+    restTime: (document.getElementById('rec-rest')?.value || '').trim(),
+    ingredientes: (document.getElementById('rec-ing')?.value || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    pasos: (document.getElementById('rec-steps')?.value || '').trim(),
+    notas: (document.getElementById('rec-notes')?.value || '').trim(),
+    imagen: ''
   };
 
-  const tx = db.transaction("recetas", "readwrite");
-  tx.objectStore("recetas").add(newRecipe);
+  await addRecipeToDB(nueva);
 
-  tx.oncomplete = () => {
-    ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes']
-      .forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.value = '';
-      });
-    document.getElementById('rec-search').value = '';
-    isIngredientSearch = false;
-    showToast(t('toast_saved_rec'));
-    switchTab('cocinar');
-    refreshAll();
-  };
-}
-
-function saveWebRecipe(webId) {
-  const item = webRecipesCache[webId];
-  if (!item) return;
-
-  const tx = db.transaction("recetas", "readwrite");
-  tx.objectStore("recetas").add({
-    name: item.name,
-    category: item.category,
-    intro: item.intro || "",
-    servings: item.servings || "",
-    prepTime: item.prepTime || "",
-    cookTime: item.cookTime || "",
-    restTime: item.restTime || "",
-    ingredients: item.ingredients,
-    steps: item.steps,
-    notes: item.notes || ""
-  });
-
-  tx.oncomplete = () => {
-    showToast(currentLang === 'en' ? `"${item.name}" saved` : `"${item.name}" guardada`);
-    refreshAll();
-  };
-}
-
-function deleteRecipe(id) {
-  const tx = db.transaction("recetas", "readwrite");
-  tx.objectStore("recetas").delete(id);
-  tx.oncomplete = () => {
-    showToast(t('toast_deleted_rec'));
-    refreshAll();
-    if (currentView === 'receta') {
-      goBack();
-    }
-  };
-}
-
-function parseMealDBItem(meal) {
-  const ingredients = [];
-  for (let i = 1; i <= 20; i++) {
-    const ing = meal[`strIngredient${i}`];
-    if (ing && ing.trim()) ingredients.push(ing.trim().toLowerCase());
-  }
-  let category = "Plato fuerte";
-  if (meal.strCategory === "Dessert") category = "Postre";
-  if (meal.strCategory === "Side" || meal.strCategory === "Starter" || meal.strCategory === "Vegetarian") category = "Ensalada";
-
-  return {
-    webId: `mdb_${meal.idMeal}`,
-    name: meal.strMeal,
-    category,
-    intro: meal.strArea ? `${meal.strArea} · ${meal.strCategory || ''}`.trim() : "",
-    thumb: meal.strMealThumb,
-    ingredients: [...new Set(ingredients)],
-    steps: meal.strInstructions ? meal.strInstructions.trim() : ""
-  };
-}
-
-function parseDummyJSONItem(item) {
-  let category = "Plato fuerte";
-  if (item.mealType?.includes("Dessert") || item.tags?.includes("Dessert")) category = "Postre";
-  if (item.tags?.includes("Salad")) category = "Ensalada";
-
-  return {
-    webId: `dj_${item.id}`,
-    name: item.name,
-    category,
-    servings: item.servings ? `${item.servings}` : "",
-    prepTime: item.prepTimeMinutes ? `${item.prepTimeMinutes} min` : "",
-    cookTime: item.cookTimeMinutes ? `${item.cookTimeMinutes} min` : "",
-    thumb: item.image,
-    ingredients: (item.ingredients || []).map(i => i.toLowerCase()),
-    steps: Array.isArray(item.instructions) ? item.instructions.map((s, idx) => `${idx + 1}. ${s}`).join('\n') : ""
-  };
-}
-
-// 8. Renderizar Cookbook limpio (Foto + Categoría/Estado + Nombre)
-function renderRecipes() {
-  const container = document.getElementById('recipes-list');
-  if (!container || !db) return;
-
-  const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
-  const tx = db.transaction("recetas", "readonly");
-
-  const forkIconSvg = `<svg width="28" height="28" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
-
-  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
-    let recipes = e.target.result;
-
-    if (currentFilter !== 'todas') {
-      recipes = recipes.filter(r => r.category === currentFilter);
-    }
-
-    if (query) {
-      recipes = recipes.filter(r =>
-        r.name.toLowerCase().includes(query) ||
-        r.category.toLowerCase().includes(query) ||
-        r.ingredients.some(i => i.includes(query))
-      );
-    }
-
-    recipes.sort((a, b) => {
-      const missA = a.ingredients.filter(i => !hasIngredient(i)).length;
-      const missB = b.ingredients.filter(i => !hasIngredient(i)).length;
-      return missA - missB;
+  ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes', 'import-recipe-url']
+    .forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
     });
 
-    const showMissingBadges = !isIngredientSearch;
-
-    let html = recipes.map(r => {
-      const miss = r.ingredients.filter(i => !hasIngredient(i));
-      const isReady = miss.length === 0;
-
-      const thumbHtml = r.thumb
-        ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
-        : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
-
-      return `
-        <div class="recipe-card" onclick="openLocalRecipePage(${r.id})" role="button" tabindex="0">
-          <div class="recipe-main-row">
-            ${thumbHtml}
-            <div class="recipe-info">
-              <div class="recipe-header-line">
-                <span class="recipe-cat">${formatCatLabel(r.category)}</span>
-                ${showMissingBadges ? `
-                  <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-                    ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
-                  </span>
-                ` : ''}
-              </div>
-              <h3 class="recipe-title-clean">${r.name}</h3>
-            </div>
-            <span class="chevron">›</span>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    if (recipes.length === 0 && !query) {
-      html = `
-        <div class="white-card empty-state-card">
-          <p class="muted-text">${currentLang === 'en' ? 'No recipes in this category.' : 'No hay recetas en esta categoría.'}</p>
-          <button type="button" class="orange-btn full-btn" onclick="switchTab('agregar')">${t('btn_new')}</button>
-        </div>`;
-    }
-
-    const skeletonHtml = `
-      <div id="web-search-results">
-        <div class="section-header section-spaced">
-          <h2>${t('web_results')}</h2>
-          <span class="section-sub">${currentLang === 'en' ? 'Searching...' : 'Buscando...'}</span>
-        </div>
-        <div class="skeleton-card"></div>
-        <div class="skeleton-card"></div>
-      </div>
-    `;
-
-    container.innerHTML = html + (query ? skeletonHtml : '');
-
-    if (query) {
-      const apiTerm = ES_TO_EN[query] || query;
-      try {
-        const [resMealDB, resDummy] = await Promise.all([
-          fetch(`https://www.themealdb.com/api/json/v1/1/search.php?s=${encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({})),
-          fetch(`https://dummyjson.com/recipes/search?q=${encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({}))
-        ]);
-
-        const webBox = document.getElementById('web-search-results');
-        if (!webBox) return;
-
-        const itemsMeal = (resMealDB.meals || []).slice(0, 6).map(parseMealDBItem);
-        const itemsDummy = (resDummy.recipes || []).slice(0, 4).map(parseDummyJSONItem);
-        const allWeb = [...itemsMeal, ...itemsDummy];
-
-        if (allWeb.length === 0) {
-          webBox.innerHTML = recipes.length === 0
-            ? `<div class="white-card empty-state-card"><p class="muted-text">${currentLang === 'en' ? `No results for "${query}".` : `No encontramos "${query}".`}</p><button type="button" class="orange-btn full-btn" onclick="switchTab('agregar')">${t('btn_new')}</button></div>`
-            : '';
-          return;
-        }
-
-        allWeb.forEach(item => { webRecipesCache[item.webId] = item; });
-
-        webBox.innerHTML = `
-          <div class="section-header section-spaced">
-            <h2>${t('web_results')} (${allWeb.length})</h2>
-            <span class="section-sub">${t('tap_to_read')}</span>
-          </div>
-          ${allWeb.map(r => {
-            const miss = r.ingredients.filter(i => !hasIngredient(i));
-            const isReady = miss.length === 0;
-
-            const thumbHtml = r.thumb
-              ? `<img src="${r.thumb}" alt="${r.name}" class="recipe-thumb" />`
-              : `<div class="recipe-thumb-placeholder">${forkIconSvg}</div>`;
-
-            return `
-              <div class="recipe-card" onclick="openWebRecipePage('${r.webId}')" role="button" tabindex="0">
-                <div class="recipe-main-row">
-                  ${thumbHtml}
-                  <div class="recipe-info">
-                    <div class="recipe-header-line">
-                      <span class="recipe-cat">WEB · ${formatCatLabel(r.category)}</span>
-                      ${showMissingBadges ? `
-                        <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-                          ${isReady ? t('status_ready') : `${t('status_missing')} ${miss.length}`}
-                        </span>
-                      ` : ''}
-                    </div>
-                    <h3 class="recipe-title-clean">${r.name}</h3>
-                  </div>
-                  <span class="chevron">›</span>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        `;
-      } catch (err) {
-        const webBox = document.getElementById('web-search-results');
-        if (webBox) webBox.innerHTML = '';
-      }
-    }
-  };
+  showToast(t('toast_saved'));
+  await refreshAll();
+  switchTab('cocinar');
 }
 
-// 9. Gestión de Groceries
-function renderPantry() {
-  const box = document.getElementById('pantry-pills');
-  if (!box) return;
-  if (pantry.length === 0) {
-    box.innerHTML = `<p class="muted-text">${currentLang === 'en' ? 'No ingredients in Groceries yet. Add what you have at home to activate smart suggestions.' : 'Aún no hay ingredientes en Groceries. Agrega los que tienes en casa para activar las sugerencias proactivas.'}</p>`;
-    return;
-  }
-  box.innerHTML = pantry.map((item, idx) =>
-    `<span class="ing-tag pantry" onclick="removePantry(${idx})">${item} ✕</span>`
-  ).join('');
+async function exportDB() {
+  const recipes = await getAllRecipes();
+  const blob = new Blob([JSON.stringify(recipes, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `foodie-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
 }
 
-function addManualPantry() {
-  const input = document.getElementById('manual-ing');
-  const val = input.value.trim().toLowerCase();
-  if (val && !pantry.includes(val)) {
-    pantry.push(val);
-    localStorage.setItem('my_pantry', JSON.stringify(pantry));
-    input.value = '';
-    refreshAll();
-  }
-}
-
-function removePantry(idx) {
-  pantry.splice(idx, 1);
-  localStorage.setItem('my_pantry', JSON.stringify(pantry));
-  refreshAll();
-}
-
-// 10. Exportar e Importar respaldo JSON
-function exportDB() {
-  const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = (e) => {
-    const blob = new Blob([JSON.stringify(e.target.result, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "foodie-backup.json";
-    a.click();
-    showToast(t('toast_exported'));
-  };
-}
-
-function importDB(event) {
-  const file = event.target.files[0];
+async function importDB(event) {
+  const file = event.target?.files?.[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    const items = JSON.parse(e.target.result);
-    const tx = db.transaction("recetas", "readwrite");
-    const store = tx.objectStore("recetas");
-    items.forEach(item => {
-      delete item.id;
-      store.add(item);
-    });
-    tx.oncomplete = () => {
-      showToast(t('toast_imported'));
-      refreshAll();
-    };
-  };
-  reader.readAsText(file);
+  try {
+    const text = await file.text();
+    const list = JSON.parse(text);
+    if (!Array.isArray(list)) return;
+    for (const item of list) {
+      const copy = { ...item };
+      delete copy.id;
+      await addRecipeToDB(copy);
+    }
+    showToast(t('toast_imported', list.length));
+    refreshAll();
+  } catch {
+    // Archivo JSON inválido
+  } finally {
+    event.target.value = '';
+  }
 }
 
-// 11. Navegación fluida entre páginas y Swipes interactivos
+/* =========================================================
+   10. NAVEGACIÓN NATIVA ESTILO iOS (PUSH / POP + EDGE SWIPE)
+   ========================================================= */
+const viewStack = ['home'];
+const scrollPositions = {};
+let isAnimatingTransition = false;
+
+function getPreviousView() {
+  return viewStack.length > 1 ? viewStack[viewStack.length - 2] : 'home';
+}
+
+function updateHeaderForView(tab) {
+  const backBtn = document.getElementById('back-btn');
+  const subtitle = document.getElementById('top-subtitle');
+  const isCatalog = tab === 'cocinar' || tab === 'despensa';
+
+  document.body.classList.toggle('viewing-recipe-poster', tab === 'receta');
+  document.body.classList.toggle('viewing-catalog', isCatalog);
+
+  if (tab === 'home') {
+    backBtn?.classList.add('hidden');
+    subtitle?.classList.remove('hidden');
+  } else {
+    backBtn?.classList.remove('hidden');
+    subtitle?.classList.add('hidden');
+  }
+
+  updateCatalogCountPill();
+}
+
+function cleanupTransitionClasses(el) {
+  if (!el) return;
+  el.classList.remove('view-transitioning', 'view-underlay', 'ios-ease', 'dragging');
+  el.style.transform = '';
+  el.style.opacity = '';
+  el.style.removeProperty('--underlay-dim');
+}
+
 function switchTab(tab, direction = 'forward') {
-  if (tab === currentView) return;
+  if (tab === currentView || isAnimatingTransition) return;
 
   if (currentView === 'receta' && tab !== 'receta') {
     setCookingModeState(false);
   }
 
-  if (tab === 'receta') {
-    previousView = currentView === 'receta' ? 'cocinar' : currentView;
+  const fromView = currentView;
+  const fromEl = document.getElementById('view-' + fromView);
+  const toEl = document.getElementById('view-' + tab);
+  if (!fromEl || !toEl) return;
+
+  scrollPositions[fromView] = window.scrollY;
+
+  if (direction === 'back') {
+    if (viewStack.length > 1) viewStack.pop();
+  } else {
+    if (tab === 'home') {
+      viewStack.length = 0;
+      viewStack.push('home');
+    } else if (viewStack[viewStack.length - 1] !== tab) {
+      viewStack.push(tab);
+    }
   }
 
-  const views = ['home', 'cocinar', 'receta', 'agregar', 'despensa', 'ajustes'];
-  views.forEach(v => {
-    const el = document.getElementById('view-' + v);
-    if (!el) return;
-    el.classList.add('hidden');
-    el.classList.remove('anim-enter-right', 'anim-enter-left', 'dragging');
-    el.style.transform = '';
-    el.style.opacity = '';
-  });
-
-  const nextEl = document.getElementById('view-' + tab);
-  nextEl.classList.remove('hidden');
-  nextEl.classList.add(direction === 'back' ? 'anim-enter-left' : 'anim-enter-right');
-
-  document.body.classList.toggle('viewing-recipe-poster', tab === 'receta');
-
+  isAnimatingTransition = true;
   currentView = tab;
   applyTranslations();
+  updateHeaderForView(tab);
 
-  const backBtn = document.getElementById('back-btn');
-  const subtitle = document.getElementById('top-subtitle');
-  const headerLeft = document.getElementById('header-left');
+  const targetScroll = direction === 'back' ? (scrollPositions[tab] || 0) : 0;
 
-  if (tab === 'home') {
-    backBtn.classList.add('hidden');
-    subtitle.classList.remove('hidden');
-    if (headerLeft) headerLeft.classList.remove('inline-mode');
+  if (direction === 'forward') {
+    fromEl.classList.add('view-underlay');
+    fromEl.style.transform = 'translate3d(0, 0, 0)';
+    fromEl.style.setProperty('--underlay-dim', '0');
+
+    toEl.classList.remove('hidden');
+    toEl.classList.add('view-transitioning');
+    toEl.style.transform = 'translate3d(100%, 0, 0)';
+
+    toEl.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      fromEl.classList.add('ios-ease');
+      toEl.classList.add('ios-ease');
+      fromEl.style.transform = 'translate3d(-28%, 0, 0)';
+      fromEl.style.setProperty('--underlay-dim', '0.18');
+      toEl.style.transform = 'translate3d(0, 0, 0)';
+    });
   } else {
-    backBtn.classList.remove('hidden');
-    subtitle.classList.add('hidden');
-    if (headerLeft) headerLeft.classList.add('inline-mode');
+    toEl.classList.remove('hidden');
+    toEl.classList.add('view-underlay');
+    toEl.style.transform = 'translate3d(-28%, 0, 0)';
+    toEl.style.setProperty('--underlay-dim', '0.18');
+
+    fromEl.classList.add('view-transitioning');
+    fromEl.style.transform = 'translate3d(0, 0, 0)';
+
+    fromEl.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      fromEl.classList.add('ios-ease');
+      toEl.classList.add('ios-ease');
+      fromEl.style.transform = 'translate3d(100%, 0, 0)';
+      toEl.style.transform = 'translate3d(0, 0, 0)';
+      toEl.style.setProperty('--underlay-dim', '0');
+    });
   }
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    fromEl.classList.add('hidden');
+    cleanupTransitionClasses(fromEl);
+    cleanupTransitionClasses(toEl);
+    window.scrollTo({ top: targetScroll, behavior: 'instant' });
+    isAnimatingTransition = false;
+  }, 390);
 }
 
 function goBack() {
-  if (currentView === 'receta') {
-    switchTab(previousView || 'cocinar', 'back');
-  } else {
-    switchTab('home', 'back');
-  }
+  const target = getPreviousView();
+  switchTab(target, 'back');
 }
 
-let startX = 0;
-let startY = 0;
-let currentDeltaX = 0;
-let isHorizontalSwipe = false;
+/* Gesto interactivo Edge Swipe */
+let touchStartX = 0;
+let touchStartY = 0;
+let touchLastX = 0;
+let touchStartTime = 0;
+let isEdgeSwiping = false;
 
 document.addEventListener('touchstart', (e) => {
-  startX = e.touches[0].clientX;
-  startY = e.touches[0].clientY;
-  currentDeltaX = 0;
-  isHorizontalSwipe = false;
+  if (isAnimatingTransition || currentView === 'home') return;
+  const touch = e.touches[0];
+  touchStartX = touch.clientX;
+  touchStartY = touch.clientY;
+  touchLastX = touchStartX;
+  touchStartTime = performance.now();
+  isEdgeSwiping = false;
 }, { passive: true });
 
 document.addEventListener('touchmove', (e) => {
-  const dx = e.touches[0].clientX - startX;
-  const dy = e.touches[0].clientY - startY;
+  if (isAnimatingTransition || currentView === 'home') return;
+  const touch = e.touches[0];
+  const dx = touch.clientX - touchStartX;
+  const dy = touch.clientY - touchStartY;
 
-  if (!isHorizontalSwipe && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-    isHorizontalSwipe = true;
+  if (!isEdgeSwiping) {
+    if (touchStartX <= 48 && dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      isEdgeSwiping = true;
+      const prevTab = getPreviousView();
+      const activeEl = document.getElementById('view-' + currentView);
+      const prevEl = document.getElementById('view-' + prevTab);
+
+      prevEl.classList.remove('hidden');
+      prevEl.classList.add('view-underlay', 'dragging');
+      activeEl.classList.add('view-transitioning', 'dragging');
+    } else {
+      return;
+    }
   }
 
-  if (!isHorizontalSwipe) return;
+  touchLastX = touch.clientX;
+  const progress = Math.min(1, Math.max(0, dx / window.innerWidth));
+  const prevTab = getPreviousView();
+  const activeEl = document.getElementById('view-' + currentView);
+  const prevEl = document.getElementById('view-' + prevTab);
 
-  const canSwipeRight = dx > 0 && currentView !== 'home';
-  const canSwipeLeft = dx < 0 && currentView === 'home';
-
-  if (canSwipeRight || canSwipeLeft) {
-    currentDeltaX = dx;
-    const activeEl = document.getElementById('view-' + currentView);
-    activeEl.classList.add('dragging');
-    activeEl.style.transform = `translateX(${dx * 0.65}px)`;
-    activeEl.style.opacity = `${Math.max(0.45, 1 - Math.abs(dx) / 420)}`;
-  }
+  activeEl.style.transform = `translate3d(${Math.max(0, dx)}px, 0, 0)`;
+  prevEl.style.transform = `translate3d(${-28 * (1 - progress)}%, 0, 0)`;
+  prevEl.style.setProperty('--underlay-dim', `${0.18 * (1 - progress)}`);
 }, { passive: true });
 
 document.addEventListener('touchend', () => {
-  if (!isHorizontalSwipe) return;
+  if (!isEdgeSwiping) return;
+  isEdgeSwiping = false;
 
+  const dx = touchLastX - touchStartX;
+  const elapsed = Math.max(1, performance.now() - touchStartTime);
+  const velocity = dx / elapsed;
+  const shouldComplete = dx > window.innerWidth * 0.35 || velocity > 0.45;
+
+  const prevTab = getPreviousView();
   const activeEl = document.getElementById('view-' + currentView);
+  const prevEl = document.getElementById('view-' + prevTab);
+
+  isAnimatingTransition = true;
   activeEl.classList.remove('dragging');
+  prevEl.classList.remove('dragging');
+  activeEl.classList.add('ios-ease');
+  prevEl.classList.add('ios-ease');
 
-  const threshold = window.innerWidth * 0.25;
+  if (shouldComplete) {
+    if (currentView === 'receta') setCookingModeState(false);
+    if (viewStack.length > 1) viewStack.pop();
+    const targetScroll = scrollPositions[prevTab] || 0;
 
-  if (currentDeltaX > threshold && currentView !== 'home') {
-    activeEl.style.transform = 'translateX(100%)';
-    activeEl.style.opacity = '0';
-    setTimeout(() => goBack(), 160);
-  } else if (currentDeltaX < -threshold && currentView === 'home') {
-    activeEl.style.transform = 'translateX(-100%)';
-    activeEl.style.opacity = '0';
-    setTimeout(() => switchTab('cocinar', 'forward'), 160);
+    currentView = prevTab;
+    applyTranslations();
+    updateHeaderForView(prevTab);
+
+    activeEl.style.transform = 'translate3d(100%, 0, 0)';
+    prevEl.style.transform = 'translate3d(0, 0, 0)';
+    prevEl.style.setProperty('--underlay-dim', '0');
+
+    setTimeout(() => {
+      activeEl.classList.add('hidden');
+      cleanupTransitionClasses(activeEl);
+      cleanupTransitionClasses(prevEl);
+      window.scrollTo({ top: targetScroll, behavior: 'instant' });
+      isAnimatingTransition = false;
+    }, 390);
   } else {
-    activeEl.style.transform = 'translateX(0)';
-    activeEl.style.opacity = '1';
-  }
+    activeEl.style.transform = 'translate3d(0, 0, 0)';
+    prevEl.style.transform = 'translate3d(-28%, 0, 0)';
+    prevEl.style.setProperty('--underlay-dim', '0.18');
 
-  isHorizontalSwipe = false;
-  currentDeltaX = 0;
+    setTimeout(() => {
+      prevEl.classList.add('hidden');
+      cleanupTransitionClasses(activeEl);
+      cleanupTransitionClasses(prevEl);
+      isAnimatingTransition = false;
+    }, 390);
+  }
 }, { passive: true });
+
+/* =========================================================
+   11. REFRESCO GENERAL & ARRANQUE
+   ========================================================= */
+async function refreshAll() {
+  const recipes = await getAllRecipes();
+  const recCountEl = document.getElementById('card-rec-count');
+  const panCountEl = document.getElementById('card-pan-count');
+  const statsEl = document.getElementById('home-stats');
+
+  if (recCountEl) recCountEl.textContent = recipes.length;
+  if (panCountEl) panCountEl.textContent = pantry.length;
+  if (statsEl) statsEl.textContent = t('stats_fmt', recipes.length, pantry.length);
+
+  renderPantry();
+  await renderRecipes();
+  await renderProactiveHomeCard(recipes);
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  parseIncomingUrlParams();
+  loadShortcutConfigUI();
+  applyTranslations();
+  updateHeaderForView(currentView);
+  await refreshAll();
+});
