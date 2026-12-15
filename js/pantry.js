@@ -3,17 +3,91 @@ import { t } from './i18n.js';
 import { escapeHtml, normalizeText, showToast } from './utils.js';
 import { updateCatalogCountPill } from './navigation.js';
 
+const INGREDIENT_SYNONYM_GROUPS = [
+  ['pollo', 'chicken', 'pechuga', 'muslo'],
+  ['carne', 'beef', 'res', 'bistec', 'molida'],
+  ['cerdo', 'pork', 'chuleta', 'tocino', 'bacon', 'jamon', 'ham'],
+  ['pescado', 'fish', 'salmon', 'atun', 'tuna', 'camaron', 'shrimp'],
+  ['huevo', 'huevos', 'egg', 'eggs'],
+  ['queso', 'cheese', 'parmesano', 'parmesan', 'mozzarella', 'cheddar'],
+  ['leche', 'milk', 'crema', 'cream', 'yogur', 'yogurt'],
+  ['mantequilla', 'butter'],
+  ['tomate', 'jitomate', 'tomato', 'tomatoes'],
+  ['cebolla', 'onion', 'onions'],
+  ['ajo', 'garlic'],
+  ['papa', 'papas', 'patata', 'potato', 'potatoes'],
+  ['zanahoria', 'zanahorias', 'carrot', 'carrots'],
+  ['limon', 'lima', 'lemon', 'lime'],
+  ['chile', 'chiles', 'jalapeno', 'pepper', 'peppers', 'pimiento'],
+  ['aguacate', 'avocado'],
+  ['lechuga', 'lettuce'],
+  ['espinaca', 'espinacas', 'spinach'],
+  ['pepino', 'cucumber'],
+  ['brocoli', 'broccoli'],
+  ['manzana', 'apple', 'apples'],
+  ['platano', 'banana', 'bananas'],
+  ['arroz', 'rice'],
+  ['pasta', 'espagueti', 'spaghetti', 'penne', 'macaroni', 'noodles'],
+  ['pan', 'bread', 'tortilla', 'tortillas'],
+  ['frijol', 'frijoles', 'beans', 'lenteja', 'lentils'],
+  ['aceite', 'oil', 'olive oil', 'aceite de oliva'],
+  ['sal', 'salt'],
+  ['pimienta', 'black pepper'],
+  ['azucar', 'sugar'],
+  ['harina', 'flour']
+];
+
+function containsWholeTerm(haystack, term) {
+  if (!haystack || !term) return false;
+  if (haystack === term) return true;
+  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack);
+}
+
+function expandTerms(normalizedStr) {
+  const terms = new Set([normalizedStr]);
+  for (const group of INGREDIENT_SYNONYM_GROUPS) {
+    if (group.some((term) => containsWholeTerm(normalizedStr, term))) {
+      group.forEach((term) => terms.add(term));
+    }
+  }
+  return Array.from(terms);
+}
+
+export function toEnglishQueryTerm(item) {
+  const norm = normalizeText(item);
+  for (const group of INGREDIENT_SYNONYM_GROUPS) {
+    if (group.some((term) => containsWholeTerm(norm, term))) {
+      const englishCandidate = group.find((term) => /^[a-z ]+$/.test(term) && ['chicken', 'beef', 'pork', 'fish', 'salmon', 'tuna', 'shrimp', 'egg', 'cheese', 'milk', 'butter', 'tomato', 'onion', 'garlic', 'potato', 'carrot', 'lemon', 'pepper', 'avocado', 'lettuce', 'spinach', 'cucumber', 'broccoli', 'apple', 'banana', 'rice', 'pasta', 'bread', 'beans', 'olive oil', 'salt', 'black pepper', 'sugar', 'flour'].includes(term));
+      if (englishCandidate) return englishCandidate;
+    }
+  }
+  return item;
+}
+
 export function hasIngredient(recIng) {
   const target = normalizeText(recIng);
   if (!target) return false;
+  const targetTerms = expandTerms(target);
+
   return state.pantry.some((pItem) => {
     const p = normalizeText(pItem);
-    return p && (p.includes(target) || target.includes(p));
+    if (!p) return false;
+    if (p.includes(target) || target.includes(p)) return true;
+    return targetTerms.some((term) => containsWholeTerm(p, term) || containsWholeTerm(target, term) && expandTerms(p).includes(term));
   });
 }
 
 export function getMissingIngredients(ingredients = []) {
   return ingredients.filter((ing) => !hasIngredient(ing));
+}
+
+export function scoreRecipeAgainstPantry(ingredients = []) {
+  const total = ingredients.length;
+  const missing = getMissingIngredients(ingredients);
+  const matched = total - missing.length;
+  const ratio = total > 0 ? matched / total : 0;
+  return { total, matched, missing, ratio };
 }
 
 export function classifyPantryItem(item) {
@@ -31,9 +105,7 @@ export function renderPantry() {
   const container = document.getElementById('pantry-grouped-list');
   if (!container) return;
 
-  if (state.currentView === 'despensa') {
-    updateCatalogCountPill();
-  }
+  updateCatalogCountPill();
 
   const query = normalizeText(document.getElementById('pantry-search')?.value || '');
   const filtered = state.pantry

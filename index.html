@@ -11,99 +11,103 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
 
   <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- ENCABEZADO DINÁMICO ALINEADO (VISTAS ESTÁNDAR) -->
-  <header class="app-header" id="main-header">
-    <div class="header-left" id="header-left">
-      <button id="back-btn" type="button" class="back-btn hidden" aria-label="Volver">
-        <span class="nav-chevron">‹</span>
-      </button>
-      <div class="header-title-group" id="header-title-group">
-        <span class="top-tag" id="top-subtitle" data-i18n="subtitle">GROCERIES & RECETARIO</span>
-        <h1 id="page-title">Foodie</h1>
-        <span class="header-count-pill hidden" id="header-count-pill"></span>
-      </div>
-    </div>
-
-    <button id="settings-header-btn" type="button" class="settings-icon-btn" aria-label="Ajustes">
-      <svg width="20" height="20" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="3"/>
-        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-      </svg>
-    </button>
-  </header>
-
   <div class="views-stage" id="views-stage">
 
     <!-- HOME VIEW -->
     <main id="view-home" class="app-view">
-      <div class="orange-hero">
-        <div class="hero-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-          <span data-i18n="hero_badge">BUSCADOR LOCAL & WEB</span>
+      <header class="app-header home-header">
+        <div class="header-left">
+          <div class="header-title-group">
+            <h1 data-i18n="title_home">Foodie</h1>
+          </div>
         </div>
-        <h2 data-i18n="hero_title">¿Qué quieres cocinar?</h2>
-        <p data-i18n="hero_desc">Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.</p>
 
-        <form id="home-search-form" class="hero-search-box">
-          <input type="search" id="home-search" data-i18n-placeholder="hero_placeholder" placeholder="Ej. pollo, pasta, tacos, ensalada..." enterkeyhint="search" />
-          <button type="submit" class="hero-search-btn" data-i18n="btn_search">Buscar</button>
-        </form>
+        <button id="settings-header-btn" type="button" class="settings-icon-btn" aria-label="Ajustes">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </header>
 
-        <div class="hero-chips">
-          <button type="button" class="hero-chip" data-quick-term="pollo" data-i18n="chip_chicken">Pollo</button>
-          <button type="button" class="hero-chip" data-quick-term="pasta" data-i18n="chip_pasta">Pasta</button>
-          <button type="button" class="hero-chip" data-quick-term="carne" data-i18n="chip_beef">Carne</button>
-          <button type="button" class="hero-chip" data-quick-term="ensalada" data-i18n="chip_salad">Ensalada</button>
-          <button type="button" class="hero-chip" data-action="surprise" data-i18n="chip_surprise">Sorpréndeme</button>
-        </div>
+      <!-- BUSCADOR UNIFICADO + CHIPS RÁPIDOS -->
+      <form id="home-search-form" class="catalog-search-box home-search-box">
+        <input type="search" id="home-search" data-i18n-placeholder="hero_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" />
+        <button type="submit" class="catalog-filter-btn hero-search-icon-btn" aria-label="Buscar">
+          <svg width="18" height="18" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="home-chips-row">
+        <button type="button" class="home-chip" data-quick-term="pollo" data-i18n="chip_chicken">Pollo</button>
+        <button type="button" class="home-chip" data-quick-term="pasta" data-i18n="chip_pasta">Pasta</button>
+        <button type="button" class="home-chip" data-quick-term="carne" data-i18n="chip_beef">Carne</button>
+        <button type="button" class="home-chip" data-quick-term="ensalada" data-i18n="chip_salad">Ensalada</button>
+        <button type="button" class="home-chip home-chip-accent" data-action="surprise" data-i18n="chip_surprise">Sorpréndeme</button>
       </div>
 
-      <!-- SUGERENCIA PROACTIVA -->
-      <div id="proactive-card"></div>
-
-      <!-- SECCIONES PRINCIPALES -->
-      <div class="section-header">
-        <h2 data-i18n="sec_explore">Explorar</h2>
-        <span class="section-sub" id="home-stats">0 recetas · 0 ing.</span>
-      </div>
-      <div class="pillars-list">
-        <div class="pillar-row" data-tab="cocinar" role="button" tabindex="0">
-          <div class="pillar-left">
-            <div class="shortcut-icon bg-orange-soft text-orange">
+      <!-- ACCESOS PRINCIPALES EN 2 COLUMNAS -->
+      <div class="home-pillars-grid">
+        <div class="home-pillar-card" data-tab="cocinar" role="button" tabindex="0">
+          <div class="home-pillar-top">
+            <div class="home-pillar-icon bg-orange-soft text-orange">
               <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </div>
-            <div>
-              <div class="shortcut-title" data-i18n="nav_recipes">Recetario</div>
-              <div class="shortcut-sub"><span data-i18n="nav_recipes_sub">Explorar guardadas y agregar nuevas</span> (<span id="card-rec-count">0</span>)</div>
-            </div>
+            <span class="chevron">›</span>
           </div>
-          <span class="chevron">›</span>
+          <div class="home-pillar-title" data-i18n="nav_recipes">Recetario</div>
+          <div class="home-pillar-sub"><span id="card-rec-count">0</span> <span data-i18n="home_rec_unit">recetas</span></div>
         </div>
 
-        <div class="pillar-row" data-tab="despensa" role="button" tabindex="0">
-          <div class="pillar-left">
-            <div class="shortcut-icon bg-green-soft text-green">
+        <div class="home-pillar-card" data-tab="despensa" role="button" tabindex="0">
+          <div class="home-pillar-top">
+            <div class="home-pillar-icon bg-green-soft text-green">
               <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
             </div>
-            <div>
-              <div class="shortcut-title" data-i18n="nav_groceries">Groceries</div>
-              <div class="shortcut-sub"><span id="card-pan-count">0</span> <span data-i18n="nav_groceries_sub">ingredientes disponibles en casa</span></div>
-            </div>
+            <span class="chevron">›</span>
           </div>
-          <span class="chevron">›</span>
+          <div class="home-pillar-title" data-i18n="nav_groceries">Groceries</div>
+          <div class="home-pillar-sub"><span id="card-pan-count">0</span> <span data-i18n="home_groc_unit">ingredientes</span></div>
         </div>
       </div>
+
+      <!-- SUGERENCIAS PROACTIVAS Y DINÁMICAS -->
+      <section class="proactive-section" id="proactive-section">
+        <div class="proactive-header-row">
+          <div class="catalog-group-title proactive-section-title" id="proactive-context-title">PARA TI AHORA</div>
+          <button type="button" id="proactive-refresh-btn" class="proactive-refresh-btn" aria-label="Rotar sugerencias" title="Nuevas ideas">
+            <svg width="15" height="15" viewBox="0 0 24 24">
+              <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+            </svg>
+          </button>
+        </div>
+        <div id="proactive-card"></div>
+      </section>
     </main>
 
-    <!-- VISTA: RECETARIO (ESTÉTICA UNIFICADA CON GROCERIES) -->
-    <main id="view-cocinar" class="app-view hidden unified-catalog-view">
+    <!-- VISTA: RECETARIO -->
+    <main id="view-cocinar" class="app-view hidden unified-catalog-view has-sticky-header">
+      <header class="app-header subview-header">
+        <button type="button" class="back-btn" data-action="go-back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <div class="header-title-group">
+          <h1 data-i18n="title_cocinar">Recetario</h1>
+          <span class="header-count-pill" id="rec-count-pill">0 recetas guardadas</span>
+        </div>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
       <form id="rec-search-form" class="catalog-search-box">
         <svg class="catalog-search-icon" width="18" height="18" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -127,6 +131,7 @@
 
       <div id="recipes-list" class="catalog-grouped-list"></div>
 
+      <div class="catalog-bottom-fade" aria-hidden="true"></div>
       <div class="catalog-fab-group">
         <button id="rec-fab-add" type="button" class="catalog-fab-secondary" aria-label="Nueva receta">
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -140,7 +145,7 @@
     <!-- VISTA: PÁGINA COMPLETA DE RECETA (FOTO ARRIBA + TÍTULO CENTRADO) -->
     <main id="view-receta" class="app-view hidden recipe-poster-page">
       <div class="poster-hero">
-        <button id="poster-back-btn" type="button" class="poster-back-btn" aria-label="Volver">
+        <button id="poster-back-btn" type="button" class="poster-back-btn" data-action="go-back" aria-label="Volver">
           <span class="poster-chevron" aria-hidden="true">‹</span>
         </button>
 
@@ -192,9 +197,19 @@
     </main>
 
     <!-- VISTA: NUEVA RECETA -->
-    <main id="view-agregar" class="app-view hidden">
+    <main id="view-agregar" class="app-view hidden has-sticky-header">
+      <header class="app-header subview-header">
+        <button type="button" class="back-btn" data-action="go-back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <div class="header-title-group">
+          <h1 data-i18n="title_agregar">Nueva Receta</h1>
+        </div>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
+      <div class="catalog-group-title" data-i18n="ext_tag">EXTRACTOR DE ARTÍCULO WEB</div>
       <div class="white-card card-accent-orange">
-        <span class="recipe-cat" data-i18n="ext_tag">EXTRACTOR DE ARTÍCULO WEB</span>
         <h2 class="card-heading" data-i18n="ext_title">Importar desde enlace</h2>
         <p class="muted-text" data-i18n="ext_desc">Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.</p>
         <div class="search-row">
@@ -203,8 +218,8 @@
         </div>
       </div>
 
+      <div class="catalog-group-title" data-i18n="form_title">Guardar en Recetario</div>
       <div class="white-card">
-        <h2 class="card-heading-lg" data-i18n="form_title">Guardar en Recetario</h2>
         <input type="text" id="rec-name" class="form-input" data-i18n-placeholder="form_name" placeholder="Nombre del platillo (ej. Pollo al limón)" />
         <select id="rec-cat" class="form-input">
           <option value="Plato fuerte" data-i18n="cat_main">Fuerte</option>
@@ -228,8 +243,19 @@
       </div>
     </main>
 
-    <!-- VISTA: GROCERIES (ESTÉTICA UNIFICADA CON RECETARIO) -->
-    <main id="view-despensa" class="app-view hidden unified-catalog-view">
+    <!-- VISTA: GROCERIES -->
+    <main id="view-despensa" class="app-view hidden unified-catalog-view has-sticky-header">
+      <header class="app-header subview-header">
+        <button type="button" class="back-btn" data-action="go-back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <div class="header-title-group">
+          <h1 data-i18n="title_despensa">Groceries</h1>
+          <span class="header-count-pill" id="pantry-count-pill">0 ingredientes</span>
+        </div>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
       <form id="pantry-search-form" class="catalog-search-box">
         <svg class="catalog-search-icon" width="18" height="18" viewBox="0 0 24 24">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -242,6 +268,7 @@
 
       <div id="pantry-grouped-list" class="catalog-grouped-list"></div>
 
+      <div class="catalog-bottom-fade" aria-hidden="true"></div>
       <div class="catalog-fab-group">
         <button id="pantry-sync-fab" type="button" class="catalog-fab-primary" aria-label="Sincronizar Groceries">
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -250,7 +277,17 @@
     </main>
 
     <!-- VISTA: AJUSTES -->
-    <main id="view-ajustes" class="app-view hidden">
+    <main id="view-ajustes" class="app-view hidden has-sticky-header">
+      <header class="app-header subview-header">
+        <button type="button" class="back-btn" data-action="go-back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <div class="header-title-group">
+          <h1 data-i18n="title_ajustes">Ajustes</h1>
+        </div>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+
       <div class="white-card">
         <h2 class="card-heading" data-i18n="set_lang_title">Idioma / Language</h2>
         <p class="muted-text" data-i18n="set_lang_desc">Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.</p>
@@ -301,6 +338,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=18"></script>
+  <script type="module" src="js/main.js?v=21"></script>
 </body>
 </html>
