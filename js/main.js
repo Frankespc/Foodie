@@ -68,11 +68,11 @@ function bindEvents() {
     searchFromHome();
   });
 
-  document.querySelectorAll('#view-home .hero-chip[data-quick-term]').forEach((btn) => {
+  document.querySelectorAll('#view-home .home-chip[data-quick-term]').forEach((btn) => {
     btn.addEventListener('click', () => quickFilter(btn.dataset.quickTerm, true));
   });
 
-  document.querySelector('#view-home .hero-chip[data-action="surprise"]')?.addEventListener('click', surpriseRecipe);
+  document.querySelector('#view-home .home-chip[data-action="surprise"]')?.addEventListener('click', surpriseRecipe);
 
   document.getElementById('proactive-card')?.addEventListener('click', (e) => {
     const card = e.target.closest('[data-action]');
@@ -83,7 +83,7 @@ function bindEvents() {
     else if (action === 'switch-tab') switchTab(card.dataset.tab);
   });
 
-  document.querySelectorAll('#view-home .catalog-item-card[data-tab]').forEach((row) => {
+  document.querySelectorAll('#view-home .home-pillar-card[data-tab]').forEach((row) => {
     row.addEventListener('click', () => switchTab(row.dataset.tab));
   });
 
