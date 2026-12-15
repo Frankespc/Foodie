@@ -420,36 +420,6 @@ main.app-view.view-underlay .catalog-fab-group {
   margin-bottom: 16px;
 }
 
-.proactive-header-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-
-.proactive-section-title {
-  margin-bottom: 0;
-}
-
-.proactive-refresh-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--orange);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.proactive-refresh-btn:active {
-  transform: scale(0.92) rotate(-30deg);
-  opacity: 0.8;
-}
-
 /* =========================================================
    SUBVISTAS: CABECERA FIJA (‹ título espacio)
    ========================================================= */
