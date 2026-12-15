@@ -313,3 +313,170 @@ main.app-view.view-underlay .catalog-fab-group {
 
 .status-pill.ok { background: var(--status-ok-bg); color: var(--status-ok-text); }
 .status-pill.miss { background: var(--status-miss-bg); color: var(--status-miss-text); }
+
+/* =========================================================
+   HOME: BUSCADOR, CHIPS, TARJETAS PRINCIPALES Y SUGERENCIAS
+   ========================================================= */
+.home-search-box {
+  margin-bottom: 12px;
+}
+
+.home-chips-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 0 -18px 20px;
+  padding: 2px 18px;
+  scrollbar-width: none;
+}
+
+.home-chips-row::-webkit-scrollbar {
+  display: none;
+}
+
+.home-chip {
+  flex-shrink: 0;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.home-chip:active {
+  transform: scale(0.95);
+  background: var(--pill-bg);
+}
+
+.home-chip-accent {
+  background: var(--orange);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.home-chip-accent:active {
+  background: var(--orange-light);
+}
+
+.home-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.home-pillar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.home-pillar-card:active {
+  transform: scale(0.97);
+  background: var(--pill-bg);
+}
+
+.home-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.home-pillar-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-pillar-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.home-pillar-sub {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.proactive-section {
+  margin-bottom: 16px;
+}
+
+.proactive-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.proactive-section-title {
+  margin-bottom: 0;
+}
+
+.proactive-refresh-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.proactive-refresh-btn:active {
+  transform: scale(0.92) rotate(-30deg);
+  opacity: 0.8;
+}
+
+/* =========================================================
+   SUBVISTAS: CABECERA FIJA (‹ título espacio)
+   ========================================================= */
+.has-sticky-header > .subview-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  justify-content: space-between;
+  margin: calc(-18px - env(safe-area-inset-top)) -18px 16px;
+  padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+}
+
+.has-sticky-header > .subview-header .back-btn {
+  position: static;
+  transform: none;
+}
+
+.has-sticky-header > .subview-header .back-btn:active {
+  transform: scale(0.92);
+}
+
+.header-spacer {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
