@@ -43,27 +43,45 @@ const INGREDIENT_SYNONYM_GROUPS = [
   { en: 'flour', terms: ['harina', 'flour'] }
 ];
 
-function containsWholeTerm(haystack, term) {
-  if (!haystack || !term) return false;
-  if (haystack === term) return true;
-  const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack);
-}
-
-// Devuelve los grupos de sinónimos que describen el texto. Si un término está
-// contenido en otro término más largo que también coincide ("pepper" dentro de
-// "black pepper" o "green pepper"), solo cuenta el más largo.
-function matchGroups(normalizedStr) {
-  const hits = [];
-  INGREDIENT_SYNONYM_GROUPS.forEach((group, groupIndex) => {
-    group.terms.forEach((term) => {
-      if (containsWholeTerm(normalizedStr, term)) hits.push({ term, groupIndex });
-    });
+// Índice término → grupo, construido una sola vez.
+const TERM_TO_GROUP = new Map();
+let MAX_TERM_WORDS = 1;
+INGREDIENT_SYNONYM_GROUPS.forEach((group, groupIndex) => {
+  group.terms.forEach((term) => {
+    TERM_TO_GROUP.set(term, groupIndex);
+    MAX_TERM_WORDS = Math.max(MAX_TERM_WORDS, term.split(' ').length);
   });
-  const kept = hits.filter((hit) => !hits.some((other) =>
-    other.term.length > hit.term.length && containsWholeTerm(other.term, hit.term)
-  ));
-  return new Set(kept.map((hit) => hit.groupIndex));
+});
+
+// Caché: los mismos textos (ingredientes, Groceries) se comparan muchas veces.
+const groupsCache = new Map();
+
+// Devuelve los grupos de sinónimos que describen el texto (ya normalizado).
+// Recorre las palabras y en cada posición toma el término más largo que
+// coincide, así "black pepper" o "green pepper" no cuentan como "pepper".
+function matchGroups(normalizedStr) {
+  const cached = groupsCache.get(normalizedStr);
+  if (cached) return cached;
+
+  const groups = new Set();
+  const words = normalizedStr ? normalizedStr.split(' ') : [];
+  let i = 0;
+  while (i < words.length) {
+    let matchedLen = 0;
+    for (let len = Math.min(MAX_TERM_WORDS, words.length - i); len >= 1; len--) {
+      const groupIndex = TERM_TO_GROUP.get(words.slice(i, i + len).join(' '));
+      if (groupIndex !== undefined) {
+        groups.add(groupIndex);
+        matchedLen = len;
+        break;
+      }
+    }
+    i += matchedLen || 1;
+  }
+
+  if (groupsCache.size > 2000) groupsCache.clear();
+  groupsCache.set(normalizedStr, groups);
+  return groups;
 }
 
 export function toEnglishQueryTerm(item) {
@@ -72,16 +90,29 @@ export function toEnglishQueryTerm(item) {
   return first !== undefined ? INGREDIENT_SYNONYM_GROUPS[first].en : item;
 }
 
+// Groceries ya normalizado; se recalcula solo cuando cambia la lista.
+let preparedPantryKey = null;
+let preparedPantry = [];
+
+function getPreparedPantry() {
+  const key = state.pantry.join('\n');
+  if (key !== preparedPantryKey) {
+    preparedPantryKey = key;
+    preparedPantry = state.pantry
+      .map((item) => normalizeText(item))
+      .filter(Boolean)
+      .map((p) => ({ p, groups: matchGroups(p) }));
+  }
+  return preparedPantry;
+}
+
 export function hasIngredient(recIng) {
   const target = normalizeText(recIng);
   if (!target) return false;
   const targetGroups = matchGroups(target);
 
-  return state.pantry.some((pItem) => {
-    const p = normalizeText(pItem);
-    if (!p) return false;
+  return getPreparedPantry().some(({ p, groups: pantryGroups }) => {
     if (p === target) return true;
-    const pantryGroups = matchGroups(p);
     // Si ambos se reconocen como ingredientes conocidos, decide el grupo.
     if (targetGroups.size > 0 && pantryGroups.size > 0) {
       return [...pantryGroups].some((g) => targetGroups.has(g));
