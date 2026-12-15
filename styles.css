@@ -21,6 +21,17 @@
   --toast-bg: rgba(28, 28, 30, 0.92);
   --toast-text: #ffffff;
   --shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+
+  /* Variables adaptativas para Vista Póster en Modo Claro */
+  --poster-bg: #f5f5f7;
+  --poster-text: #1c1c1e;
+  --poster-fade-mid: rgba(245, 245, 247, 0.82);
+  --poster-fade-end: #f5f5f7;
+  --poster-title-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
+  --poster-meta-color: rgba(28, 28, 30, 0.78);
+  --poster-cta-bg: #1c1c1e;
+  --poster-cta-text: #ffffff;
+  --poster-placeholder-bg: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.2), rgba(245, 245, 247, 0.96));
 }
 
 /* Modo Oscuro Automático (según configuración de iOS) */
@@ -48,6 +59,17 @@
     --toast-bg: rgba(44, 44, 46, 0.95);
     --toast-text: #f5f5f7;
     --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+    /* Variables adaptativas para Vista Póster en Modo Oscuro */
+    --poster-bg: #000000;
+    --poster-text: #f5f5f7;
+    --poster-fade-mid: rgba(0, 0, 0, 0.78);
+    --poster-fade-end: #000000;
+    --poster-title-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+    --poster-meta-color: rgba(255, 255, 255, 0.85);
+    --poster-cta-bg: #ffffff;
+    --poster-cta-text: #111113;
+    --poster-placeholder-bg: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.35), rgba(18, 18, 20, 0.96));
   }
 }
 
@@ -102,7 +124,7 @@ body.viewing-recipe-poster #main-header {
   font-size: 13px;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--border);
   z-index: 999;
   max-width: calc(100vw - 36px);
   text-align: center;
@@ -738,22 +760,16 @@ main.dragging {
 .status-pill.miss { background: var(--status-miss-bg); color: var(--status-miss-text); }
 
 /* =========================================================
-   VISTA PÓSTER DE RECETA (#view-receta) — FOTO ARRIBA + CENTRO
+   VISTA PÓSTER DE RECETA (#view-receta) — CLARO / OSCURO
    ========================================================= */
 .recipe-poster-page {
   margin-left: -18px;
   margin-right: -18px;
   margin-top: calc(-1 * env(safe-area-inset-top));
-  background: #0c0c0e;
-  color: #f5f5f7;
+  background: var(--poster-bg);
+  color: var(--poster-text);
   min-height: 100vh;
-}
-
-@media (prefers-color-scheme: light) {
-  .recipe-poster-page {
-    background: var(--bg);
-    color: var(--text);
-  }
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .poster-hero {
@@ -761,7 +777,7 @@ main.dragging {
   width: 100%;
   height: 360px;
   overflow: hidden;
-  background: linear-gradient(135deg, #2b1a10 0%, #141416 100%);
+  background: var(--poster-bg);
 }
 
 .poster-media {
@@ -782,20 +798,20 @@ main.dragging {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.35), rgba(20, 20, 22, 0.96));
-  color: #ff9f0a;
+  background: var(--poster-placeholder-bg);
+  color: var(--orange);
 }
 
-/* Degradado inferior para dar contraste al título centrado */
+/* Degradado inferior adaptativo al tema claro u oscuro */
 .poster-scrim {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.38) 0%,
-    rgba(0, 0, 0, 0.14) 38%,
-    rgba(12, 12, 14, 0.76) 72%,
-    rgba(12, 12, 14, 0.99) 100%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.04) 38%,
+    var(--poster-fade-mid) 74%,
+    var(--poster-fade-end) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -810,16 +826,16 @@ main.dragging {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(24, 24, 27, 0.65);
+  background: rgba(24, 24, 27, 0.58);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
@@ -857,7 +873,7 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: #ff9f0a;
+  color: var(--orange);
   margin-bottom: 6px;
 }
 
@@ -866,10 +882,10 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   font-size: 28px;
   line-height: 1.12;
   font-weight: 900;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  color: var(--poster-text);
+  text-shadow: var(--poster-title-shadow);
   max-width: 94%;
 }
 
@@ -881,7 +897,7 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   gap: 8px;
   font-size: 12px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--poster-meta-color);
   min-height: 16px;
 }
 
@@ -891,23 +907,16 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
 
 /* Cuerpo inferior del póster */
 .poster-body {
-  background: #0c0c0e;
-  color: #f5f5f7;
+  background: var(--poster-bg);
+  color: var(--poster-text);
   padding: 8px 18px calc(48px + env(safe-area-inset-bottom));
 }
 
-@media (prefers-color-scheme: light) {
-  .poster-body {
-    background: var(--bg);
-    color: var(--text);
-  }
-}
-
-/* Botón principal sólido estilo referencia */
+/* Botón principal sólido adaptativo */
 .poster-cta-btn {
   width: 100%;
-  background: #ffffff;
-  color: #111113;
+  background: var(--poster-cta-bg);
+  color: var(--poster-cta-text);
   border: none;
   border-radius: 12px;
   padding: 13px 16px;
@@ -920,15 +929,8 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
   transition: transform 0.15s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-@media (prefers-color-scheme: light) {
-  .poster-cta-btn {
-    background: var(--text);
-    color: var(--card);
-  }
 }
 
 .poster-cta-btn:active {
@@ -947,20 +949,14 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   align-items: center;
   gap: 10px;
   padding: 16px 4px 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--border);
   margin-bottom: 16px;
-}
-
-@media (prefers-color-scheme: light) {
-  .poster-quick-row {
-    border-bottom-color: var(--border);
-  }
 }
 
 .poster-quick-btn {
   background: none;
   border: none;
-  color: inherit;
+  color: var(--poster-text);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -969,7 +965,7 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
-  opacity: 0.88;
+  opacity: 0.86;
   cursor: pointer;
   padding: 4px 10px;
   border-radius: 10px;
@@ -991,13 +987,7 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
 .poster-section {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.09);
-}
-
-@media (prefers-color-scheme: light) {
-  .poster-section {
-    border-top-color: var(--border);
-  }
+  border-top: 1px solid var(--border);
 }
 
 .modal-subhead {
@@ -1066,15 +1056,9 @@ body:not(.viewing-recipe-poster) .poster-back-btn {
 
 .step-line {
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border);
   cursor: pointer;
   transition: opacity 0.15s ease;
-}
-
-@media (prefers-color-scheme: light) {
-  .step-line {
-    border-bottom-color: var(--border);
-  }
 }
 
 .step-line:last-child {
