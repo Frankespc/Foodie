@@ -423,12 +423,20 @@ main.app-view.view-underlay .catalog-fab-group {
 /* =========================================================
    SUBVISTAS: CABECERA FIJA (‹ título espacio)
    ========================================================= */
+/* Sin relleno superior en la vista: lo lleva la cabecera. Durante la
+   animación la vista es un contenedor con scroll propio, y ahí una cabecera
+   sticky no puede subir por encima del relleno (bajaba 18 px + barra de
+   estado, tapaba el buscador y luego saltaba al terminar la animación). */
+main.app-view.has-sticky-header {
+  padding-top: 0;
+}
+
 .has-sticky-header > .subview-header {
   position: sticky;
   top: 0;
   z-index: 15;
   justify-content: space-between;
-  margin: calc(-18px - env(safe-area-inset-top)) -18px 16px;
+  margin: 0 -18px 16px;
   padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
   background: var(--bg);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
