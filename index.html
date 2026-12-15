@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Foodie" />
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <!-- Ícono vectorial naranja para Home Screen de iPhone -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9f0a'/%3E%3Cstop offset='100%25' stop-color='%23ff5e00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M62 42v36a14 14 0 0 0 28 0V42M76 42v96'/%3E%3Cpath d='M118 42v96M118 42c14 0 20 14 20 28s-6 24-20 24'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
-  <!-- ENCABEZADO EN LÍNEA ESTILO iOS -->
+  <!-- ENCABEZADO DINÁMICO ALINEADO -->
   <header class="app-header">
-    <div class="header-left">
+    <div class="header-left" id="header-left">
       <button id="back-btn" class="back-btn hidden" onclick="switchTab('home', 'back')" aria-label="Volver">
-        <svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div>
         <span class="top-tag" id="top-subtitle" data-i18n="subtitle">GROCERIES & RECETARIO</span>
@@ -46,7 +46,7 @@
       <p data-i18n="hero_desc">Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.</p>
 
       <form class="hero-search-box" onsubmit="event.preventDefault(); searchFromHome();">
-        <input type="search" id="home-search" enterkeyhint="search" data-i18n-placeholder="hero_placeholder" placeholder="Ej. pollo, pasta, tacos, ensalada..." />
+        <input type="search" id="home-search" data-i18n-placeholder="hero_placeholder" placeholder="Ej. pollo, pasta, tacos, ensalada..." />
         <button type="submit" class="hero-search-btn" data-i18n="btn_search">Buscar</button>
       </form>
 
@@ -70,7 +70,7 @@
     <div class="pillars-list">
       <div class="pillar-row" onclick="switchTab('cocinar')">
         <div class="pillar-left">
-          <div class="shortcut-icon bg-orange-soft text-orange">
+          <div class="shortcut-icon bg-orange-soft text-orange" style="margin:0;">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
           <div>
@@ -83,7 +83,7 @@
 
       <div class="pillar-row" onclick="switchTab('despensa')">
         <div class="pillar-left">
-          <div class="shortcut-icon bg-green-soft text-green">
+          <div class="shortcut-icon bg-green-soft text-green" style="margin:0;">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
           <div>
@@ -96,10 +96,10 @@
     </div>
   </main>
 
-  <!-- VISTA: RECETARIO (BUSCA AL DAR ENTER) -->
+  <!-- VISTA: RECETARIO -->
   <main id="view-cocinar" class="hidden">
     <form class="search-row" style="margin-bottom: 10px;" onsubmit="event.preventDefault(); executeRecipeSearch();">
-      <input type="search" id="rec-search" enterkeyhint="search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." oninput="handleRecipeClear()" />
+      <input type="search" id="rec-search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." />
       <button type="submit" class="orange-btn" data-i18n="btn_search">Buscar</button>
     </form>
 
@@ -122,19 +122,19 @@
       <span class="recipe-cat" data-i18n="ext_tag">EXTRACTOR DE ARTÍCULO WEB</span>
       <h2 style="margin: 4px 0 8px;" data-i18n="ext_title">Importar desde enlace</h2>
       <p class="muted-text" data-i18n="ext_desc">Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.</p>
-      <form class="search-row" onsubmit="event.preventDefault(); extractRecipeFromUrl();">
+      <div class="search-row">
         <input type="url" id="import-recipe-url" placeholder="https://..." />
-        <button type="submit" class="orange-btn" data-i18n="btn_extract">Extraer</button>
-      </form>
+        <button class="orange-btn" onclick="extractRecipeFromUrl()" data-i18n="btn_extract">Extraer</button>
+      </div>
     </div>
 
     <div class="white-card">
       <h2 style="margin-bottom: 12px;" data-i18n="form_title">Guardar en Recetario</h2>
       <input type="text" id="rec-name" class="form-input" data-i18n-placeholder="form_name" placeholder="Nombre del platillo (ej. Pollo al limón)" />
       <select id="rec-cat" class="form-input">
-        <option value="Plato fuerte">Plato fuerte / Main</option>
-        <option value="Ensalada">Ensalada / Salad</option>
-        <option value="Postre">Postre / Dessert</option>
+        <option value="Plato fuerte" data-i18n="cat_main">Fuerte</option>
+        <option value="Ensalada" data-i18n="cat_salad">Ensalada</option>
+        <option value="Postre" data-i18n="cat_dessert">Postre</option>
       </select>
       <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="form_ing" placeholder="Ingredientes separados por coma" />
       <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="form_steps" placeholder="Pasos de preparación"></textarea>
@@ -148,21 +148,21 @@
       <h2 data-i18n="groc_title">Ingredientes disponibles</h2>
       <p class="muted-text" data-i18n="groc_desc">Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.</p>
       <div id="pantry-pills" class="pills-box"></div>
-      <form class="search-row" style="margin-top: 12px;" onsubmit="event.preventDefault(); addManualPantry();">
-        <input type="text" id="manual-ing" data-i18n-placeholder="groc_placeholder" placeholder="Añadir ingrediente..." />
-        <button type="submit" class="orange-btn" data-i18n="btn_add">Añadir</button>
-      </form>
+      <div class="search-row" style="margin-top: 12px;">
+        <input type="text" id="manual-ing" data-i18n-placeholder="groc_placeholder" placeholder="Añadir ingrediente..." onkeypress="if(event.key==='Enter') addManualPantry()" />
+        <button class="orange-btn" onclick="addManualPantry()" data-i18n="btn_add">Añadir</button>
+      </div>
     </div>
   </main>
 
   <!-- VISTA: AJUSTES -->
   <main id="view-ajustes" class="hidden">
     <div class="white-card">
-      <h2 style="margin-bottom: 6px;" data-i18n="set_lang_title">Idioma / Language</h2>
+      <h2 data-i18n="set_lang_title">Idioma / Language</h2>
       <p class="muted-text" data-i18n="set_lang_desc">Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.</p>
       <div class="segment-control" style="margin-bottom: 0;">
-        <button class="seg-btn" id="lang-es" onclick="setLanguage('es')">Español</button>
-        <button class="seg-btn" id="lang-en" onclick="setLanguage('en')">English</button>
+        <button id="lang-es" class="seg-btn" onclick="setLanguage('es')">Español</button>
+        <button id="lang-en" class="seg-btn" onclick="setLanguage('en')">English</button>
       </div>
     </div>
 
@@ -170,11 +170,11 @@
       <div class="section-header" style="margin: 0 0 8px;">
         <h2 data-i18n="set_conn_title">Conexiones · Apple Shortcuts</h2>
       </div>
-      <p class="muted-text" id="last-sync-label">Última sincronización: —</p>
+      <p class="muted-text" id="last-sync-label">Última sincronización: Aún sin sincronizar</p>
 
       <label class="field-label" data-i18n="set_read_lbl">1. Atajo de Lectura (Lee Groceries y abre Foodie)</label>
       <div class="search-row" style="margin-bottom: 14px;">
-        <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Cocina" />
+        <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Foodie" />
         <button class="chip" onclick="saveShortcutConfig(); runReadShortcut()" data-i18n="btn_test">Probar</button>
       </div>
 
