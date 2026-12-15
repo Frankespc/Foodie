@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Mi Cocina</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
@@ -28,24 +28,24 @@
     <div class="orange-hero">
       <div class="hero-badge">
         <svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>RECETARIO LOCAL · INDEXEDDB</span>
+        <span>RECETARIO LOCAL & BÚSQUEDA INTEGRADA</span>
       </div>
       <h2>Chef de Despensa</h2>
-      <p>Busca en tus recetas guardadas, filtra por ingrediente o agrega nuevos platillos directo en tu teléfono.</p>
+      <p>Busca platillos, lee recetas completas sin salir de la app y guárdalas en tu teléfono.</p>
       <button class="hero-cta" onclick="switchTab('cocinar')">
         <svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <span>Explorar mi Recetario</span>
+        <span>Explorar y Buscar Recetas</span>
       </button>
     </div>
 
     <!-- Buscador Rápido -->
     <div class="section-header">
-      <h2>Buscar en mi Recetario</h2>
+      <h2>Buscar Platillo o Ingrediente</h2>
       <span class="section-sub" id="home-stats">0 listas · 0 ing.</span>
     </div>
     <div class="white-card">
       <div class="search-row">
-        <input type="text" id="home-search" placeholder="Ej. pollo, pasta, ensalada..." onkeypress="if(event.key==='Enter') searchFromHome()" />
+        <input type="text" id="home-search" placeholder="Ej. pollo, pasta, tacos, ensalada..." onkeypress="if(event.key==='Enter') searchFromHome()" />
         <button class="orange-btn" onclick="searchFromHome()">Buscar</button>
       </div>
       <div class="chips-grid">
@@ -91,7 +91,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         </div>
         <div class="shortcut-title">Nueva Receta</div>
-        <div class="shortcut-sub">Guardar en local</div>
+        <div class="shortcut-sub">Manual o por enlace</div>
       </div>
 
       <div class="shortcut-card" onclick="switchTab('despensa')">
@@ -112,10 +112,10 @@
     </div>
   </main>
 
-  <!-- VISTA: RECETARIO -->
+  <!-- VISTA: RECETARIO Y BUSCADOR INTEGRADO -->
   <main id="view-cocinar" class="hidden">
     <div class="search-row" style="margin-bottom: 12px;">
-      <input type="text" id="rec-search" placeholder="Filtrar por nombre o ingrediente..." oninput="renderRecipes()" />
+      <input type="text" id="rec-search" placeholder="Buscar local y en la web..." oninput="renderRecipes()" />
     </div>
     <div class="segment-control">
       <button class="seg-btn active" onclick="setFilter('todas', this)">Todas</button>
@@ -126,8 +126,18 @@
     <div id="recipes-list"></div>
   </main>
 
-  <!-- VISTA: AGREGAR RECETA -->
+  <!-- VISTA: AGREGAR RECETA (CON EXTRACTOR DE ARTÍCULO) -->
   <main id="view-agregar" class="hidden">
+    <div class="white-card" style="border-left: 4px solid var(--orange);">
+      <span class="recipe-cat">EXTRACTOR DE ARTÍCULO WEB</span>
+      <h2 style="margin: 4px 0 8px;">Importar desde enlace</h2>
+      <p class="muted-text">Si copiaste el enlace de un blog de cocina, pégalo aquí para extraer ingredientes y pasos dentro de la app.</p>
+      <div class="search-row">
+        <input type="url" id="import-recipe-url" placeholder="https://..." />
+        <button class="orange-btn" onclick="extractRecipeFromUrl()">Extraer</button>
+      </div>
+    </div>
+
     <div class="white-card">
       <h2 style="margin-bottom: 12px;">Guardar en IndexedDB</h2>
       <input type="text" id="rec-name" class="form-input" placeholder="Nombre del platillo (ej. Pollo al limón)" />
@@ -137,7 +147,7 @@
         <option value="Postre">Postre</option>
       </select>
       <input type="text" id="rec-ing" class="form-input" placeholder="Ingredientes separados por coma" />
-      <textarea id="rec-steps" class="form-input" rows="4" placeholder="Pasos de preparación (opcional)"></textarea>
+      <textarea id="rec-steps" class="form-input" rows="5" placeholder="Pasos de preparación"></textarea>
       <button class="orange-btn full-btn" onclick="saveRecipe()">Guardar Receta</button>
     </div>
   </main>
@@ -159,7 +169,7 @@
   <main id="view-conexiones" class="hidden">
     <div class="white-card">
       <div class="section-header" style="margin: 0 0 8px;">
-        <h2>Apple Shortcuts (Ida y Vuelta)</h2>
+        <h2>Apple Shortcuts (Opcional)</h2>
       </div>
       <p class="muted-text" id="last-sync-label">Última sincronización: Aún sin sincronizar</p>
 
@@ -196,18 +206,20 @@
     </div>
   </main>
 
-  <!-- MODAL SORPRÉNDEME -->
+  <!-- VISOR DE ARTÍCULO / RECETA COMPLETA DENTRO DE LA APP -->
   <div id="surprise-modal" class="modal-backdrop hidden" onclick="closeSurpriseModal(event)">
-    <div class="modal-sheet">
+    <div class="modal-sheet" style="max-height: 86vh; overflow-y: auto;">
       <div class="modal-handle"></div>
-      <span class="recipe-cat" id="modal-rec-cat">SUGERENCIA ALEATORIA</span>
+      <div id="modal-rec-img"></div>
+      <span class="recipe-cat" id="modal-rec-cat">RECETA</span>
       <h2 id="modal-rec-title" style="font-size: 22px; margin: 4px 0 10px;">Platillo</h2>
       <div id="modal-rec-status"></div>
       <div id="modal-rec-ings" style="margin: 12px 0;"></div>
+      <div id="modal-rec-steps" style="font-size: 14px; color: #3a3a3c; line-height: 1.5; white-space: pre-line; margin-top: 12px;"></div>
       <div id="modal-actions" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
