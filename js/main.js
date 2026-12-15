@@ -56,8 +56,10 @@ function setLanguage(lang) {
 }
 
 function bindEvents() {
-  // Header global
-  document.getElementById('back-btn')?.addEventListener('click', goBack);
+  // Header global (tuerca solo en Home y botones back de subvistas)
+  document.querySelectorAll('[data-action="go-back"]').forEach((btn) => {
+    btn.addEventListener('click', goBack);
+  });
   document.getElementById('settings-header-btn')?.addEventListener('click', () => switchTab('ajustes'));
 
   // Home
@@ -81,7 +83,7 @@ function bindEvents() {
     else if (action === 'switch-tab') switchTab(card.dataset.tab);
   });
 
-  document.querySelectorAll('#view-home .pillar-row[data-tab]').forEach((row) => {
+  document.querySelectorAll('#view-home .catalog-item-card[data-tab]').forEach((row) => {
     row.addEventListener('click', () => switchTab(row.dataset.tab));
   });
 
@@ -116,7 +118,6 @@ function bindEvents() {
   document.getElementById('rec-fab-surprise')?.addEventListener('click', surpriseRecipe);
 
   // Vista póster de receta
-  document.getElementById('poster-back-btn')?.addEventListener('click', goBack);
   document.getElementById('cooking-mode-btn')?.addEventListener('click', toggleCookingMode);
 
   const handleDetailAction = (e) => {

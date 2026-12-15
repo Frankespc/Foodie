@@ -60,6 +60,11 @@ export const I18N = {
     set_backup_desc: 'Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.',
     btn_export: 'Exportar JSON',
     btn_import: 'Importar JSON',
+    title_home: 'Foodie',
+    title_cocinar: 'Recetario',
+    title_agregar: 'Nueva Receta',
+    title_despensa: 'Groceries',
+    title_ajustes: 'Ajustes',
     titles: {
       home: 'Foodie',
       cocinar: 'Recetario',
@@ -73,9 +78,13 @@ export const I18N = {
     stats_fmt: (r, p) => `${r} ${r === 1 ? 'receta' : 'recetas'} · ${p} ing.`,
     proactive_ready_tag: 'LISTA PARA COCINAR CON TUS GROCERIES',
     proactive_ready_btn: 'Ver receta completa ›',
+    proactive_match_all: (matched, total) => `Tienes todos los ingredientes (${matched}/${total})`,
+    proactive_match_partial: (matched, total, miss) => `Tienes ${matched} de ${total} ingredientes · Faltan ${miss}`,
     proactive_web_tag: 'SUGERENCIA EN INTERNET CON TUS GROCERIES',
-    proactive_web_desc: 'Tienes ingredientes disponibles en casa para preparar esta receta.',
     proactive_web_btn: 'Abrir sugerencia ›',
+    proactive_few_tag: 'POCOS INGREDIENTES EN GROCERIES',
+    proactive_few_title: (n) => `Tienes ${n} ${n === 1 ? 'ingrediente' : 'ingredientes'} registrado(s)`,
+    proactive_few_desc: 'Añade algunos ingredientes más para darte mejores sugerencias personalizadas.',
     proactive_empty_tag: 'SUGERENCIA DEL DÍA',
     proactive_empty_title: 'Sincroniza o añade tus Groceries',
     proactive_empty_desc: 'Agrega lo que tienes en casa o busca un platillo arriba para encontrar recetas al instante.',
@@ -187,6 +196,11 @@ export const I18N = {
     set_backup_desc: 'Export or restore saved recipes on your device in JSON format.',
     btn_export: 'Export JSON',
     btn_import: 'Import JSON',
+    title_home: 'Foodie',
+    title_cocinar: 'Cookbook',
+    title_agregar: 'New Recipe',
+    title_despensa: 'Groceries',
+    title_ajustes: 'Settings',
     titles: {
       home: 'Foodie',
       cocinar: 'Cookbook',
@@ -200,9 +214,13 @@ export const I18N = {
     stats_fmt: (r, p) => `${r} ${r === 1 ? 'recipe' : 'recipes'} · ${p} ing.`,
     proactive_ready_tag: 'READY TO COOK FROM GROCERIES',
     proactive_ready_btn: 'View full recipe ›',
+    proactive_match_all: (matched, total) => `You have all ingredients (${matched}/${total})`,
+    proactive_match_partial: (matched, total, miss) => `You have ${matched} of ${total} ingredients · Missing ${miss}`,
     proactive_web_tag: 'WEB IDEA WITH YOUR GROCERIES',
-    proactive_web_desc: 'You have matching ingredients at home to make this dish.',
     proactive_web_btn: 'Open idea ›',
+    proactive_few_tag: 'FEW ITEMS IN GROCERIES',
+    proactive_few_title: (n) => `You have ${n} ${n === 1 ? 'ingredient' : 'ingredients'} added`,
+    proactive_few_desc: 'Add a few more ingredients to get stronger recipe suggestions.',
     proactive_empty_tag: 'DAILY SUGGESTION',
     proactive_empty_title: 'Sync or add your Groceries',
     proactive_empty_desc: 'Add what you have at home or search any dish above to find recipes right away.',
@@ -275,12 +293,6 @@ export function applyTranslations() {
     const key = el.getAttribute('data-i18n-placeholder');
     if (key) el.setAttribute('placeholder', t(key));
   });
-
-  const titleEl = document.getElementById('page-title');
-  const dict = I18N[state.currentLang] || I18N.es;
-  if (titleEl && dict.titles[state.currentView]) {
-    titleEl.textContent = dict.titles[state.currentView];
-  }
 
   document.getElementById('lang-es')?.classList.toggle('active', state.currentLang === 'es');
   document.getElementById('lang-en')?.classList.toggle('active', state.currentLang === 'en');

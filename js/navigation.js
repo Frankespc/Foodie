@@ -12,37 +12,19 @@ export function getPreviousView() {
 }
 
 export function updateCatalogCountPill(countOverride = null) {
-  const pill = document.getElementById('header-count-pill');
-  if (!pill) return;
+  const recPill = document.getElementById('rec-count-pill');
+  if (recPill) {
+    const count = countOverride !== null ? countOverride : Number(recPill.dataset.recCount || 0);
+    recPill.textContent = t('pill_recipes', count);
+  }
 
-  if (state.currentView === 'cocinar') {
-    const count = countOverride !== null ? countOverride : Number(pill.dataset.recCount || 0);
-    pill.textContent = t('pill_recipes', count);
-    pill.classList.remove('hidden');
-  } else if (state.currentView === 'despensa') {
-    pill.textContent = t('pill_groceries', state.pantry.length);
-    pill.classList.remove('hidden');
-  } else {
-    pill.classList.add('hidden');
+  const pantryPill = document.getElementById('pantry-count-pill');
+  if (pantryPill) {
+    pantryPill.textContent = t('pill_groceries', state.pantry.length);
   }
 }
 
-export function updateHeaderForView(tab) {
-  const backBtn = document.getElementById('back-btn');
-  const subtitle = document.getElementById('top-subtitle');
-  const isCatalog = tab === 'cocinar' || tab === 'despensa';
-
-  document.body.classList.toggle('viewing-recipe-poster', tab === 'receta');
-  document.body.classList.toggle('viewing-catalog', isCatalog);
-
-  if (tab === 'home') {
-    backBtn?.classList.add('hidden');
-    subtitle?.classList.remove('hidden');
-  } else {
-    backBtn?.classList.remove('hidden');
-    subtitle?.classList.add('hidden');
-  }
-
+export function updateHeaderForView() {
   updateCatalogCountPill();
 }
 
@@ -52,6 +34,7 @@ function cleanupTransitionClasses(el) {
   el.style.transform = '';
   el.style.opacity = '';
   el.style.removeProperty('--underlay-dim');
+  el.scrollTop = 0;
 }
 
 export function switchTab(tab, direction = 'forward') {
@@ -64,7 +47,8 @@ export function switchTab(tab, direction = 'forward') {
   const toEl = document.getElementById('view-' + tab);
   if (!fromEl || !toEl) return;
 
-  state.scrollPositions[fromView] = window.scrollY;
+  const currentScroll = window.scrollY;
+  state.scrollPositions[fromView] = currentScroll;
 
   if (direction === 'back') {
     if (state.viewStack.length > 1) state.viewStack.pop();
@@ -86,11 +70,13 @@ export function switchTab(tab, direction = 'forward') {
 
   if (direction === 'forward') {
     fromEl.classList.add('view-underlay');
+    fromEl.scrollTop = currentScroll;
     fromEl.style.transform = 'translate3d(0, 0, 0)';
     fromEl.style.setProperty('--underlay-dim', '0');
 
     toEl.classList.remove('hidden');
     toEl.classList.add('view-transitioning');
+    toEl.scrollTop = 0;
     toEl.style.transform = 'translate3d(100%, 0, 0)';
 
     toEl.getBoundingClientRect();
@@ -105,10 +91,12 @@ export function switchTab(tab, direction = 'forward') {
   } else {
     toEl.classList.remove('hidden');
     toEl.classList.add('view-underlay');
+    toEl.scrollTop = targetScroll;
     toEl.style.transform = 'translate3d(-28%, 0, 0)';
     toEl.style.setProperty('--underlay-dim', '0.18');
 
     fromEl.classList.add('view-transitioning');
+    fromEl.scrollTop = currentScroll;
     fromEl.style.transform = 'translate3d(0, 0, 0)';
 
     fromEl.getBoundingClientRect();
@@ -128,10 +116,11 @@ export function switchTab(tab, direction = 'forward') {
     cleanupTransitionClasses(toEl);
     window.scrollTo({ top: targetScroll, behavior: 'instant' });
     state.isAnimatingTransition = false;
-  }, 390);
+  }, 400);
 }
 
 export function goBack() {
+  if (state.currentView === 'home') return;
   const target = getPreviousView();
   switchTab(target, 'back');
 }
@@ -141,26 +130,36 @@ export function initEdgeSwipe() {
   let touchStartY = 0;
   let touchLastX = 0;
   let touchStartTime = 0;
+  let activeStartScroll = 0;
   let isEdgeSwiping = false;
+  let swipeRejected = false;
 
   document.addEventListener('touchstart', (e) => {
     if (state.isAnimatingTransition || state.currentView === 'home') return;
+    if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     touchStartX = touch.clientX;
     touchStartY = touch.clientY;
     touchLastX = touchStartX;
     touchStartTime = performance.now();
+    activeStartScroll = window.scrollY;
     isEdgeSwiping = false;
+    swipeRejected = touchStartX > 48;
   }, { passive: true });
 
   document.addEventListener('touchmove', (e) => {
-    if (state.isAnimatingTransition || state.currentView === 'home') return;
+    if (state.isAnimatingTransition || state.currentView === 'home' || swipeRejected) return;
+    if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     const dx = touch.clientX - touchStartX;
     const dy = touch.clientY - touchStartY;
 
     if (!isEdgeSwiping) {
-      if (touchStartX <= 48 && dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+        swipeRejected = true;
+        return;
+      }
+      if (dx > 10 && Math.abs(dx) > Math.abs(dy) * 1.3) {
         isEdgeSwiping = true;
         const prevTab = getPreviousView();
         const activeEl = document.getElementById('view-' + state.currentView);
@@ -168,35 +167,43 @@ export function initEdgeSwipe() {
 
         prevEl.classList.remove('hidden');
         prevEl.classList.add('view-underlay', 'dragging');
+        prevEl.scrollTop = state.scrollPositions[prevTab] || 0;
+
         activeEl.classList.add('view-transitioning', 'dragging');
+        activeEl.scrollTop = activeStartScroll;
       } else {
         return;
       }
     }
 
+    if (e.cancelable) e.preventDefault();
+
     touchLastX = touch.clientX;
-    const progress = Math.min(1, Math.max(0, dx / window.innerWidth));
     const prevTab = getPreviousView();
     const activeEl = document.getElementById('view-' + state.currentView);
     const prevEl = document.getElementById('view-' + prevTab);
+    const width = activeEl.offsetWidth || window.innerWidth;
+    const clampedDx = Math.max(0, dx);
+    const progress = Math.min(1, clampedDx / width);
 
-    activeEl.style.transform = `translate3d(${Math.max(0, dx)}px, 0, 0)`;
+    activeEl.style.transform = `translate3d(${clampedDx}px, 0, 0)`;
     prevEl.style.transform = `translate3d(${-28 * (1 - progress)}%, 0, 0)`;
     prevEl.style.setProperty('--underlay-dim', `${0.18 * (1 - progress)}`);
-  }, { passive: true });
+  }, { passive: false });
 
-  document.addEventListener('touchend', () => {
+  const finishSwipe = () => {
     if (!isEdgeSwiping) return;
     isEdgeSwiping = false;
+
+    const prevTab = getPreviousView();
+    const activeEl = document.getElementById('view-' + state.currentView);
+    const prevEl = document.getElementById('view-' + prevTab);
+    const width = activeEl.offsetWidth || window.innerWidth;
 
     const dx = touchLastX - touchStartX;
     const elapsed = Math.max(1, performance.now() - touchStartTime);
     const velocity = dx / elapsed;
-    const shouldComplete = dx > window.innerWidth * 0.35 || velocity > 0.45;
-
-    const prevTab = getPreviousView();
-    const activeEl = document.getElementById('view-' + state.currentView);
-    const prevEl = document.getElementById('view-' + prevTab);
+    const shouldComplete = dx > width * 0.32 || velocity > 0.42;
 
     state.isAnimatingTransition = true;
     activeEl.classList.remove('dragging');
@@ -223,7 +230,7 @@ export function initEdgeSwipe() {
         cleanupTransitionClasses(prevEl);
         window.scrollTo({ top: targetScroll, behavior: 'instant' });
         state.isAnimatingTransition = false;
-      }, 390);
+      }, 400);
     } else {
       activeEl.style.transform = 'translate3d(0, 0, 0)';
       prevEl.style.transform = 'translate3d(-28%, 0, 0)';
@@ -233,8 +240,12 @@ export function initEdgeSwipe() {
         prevEl.classList.add('hidden');
         cleanupTransitionClasses(activeEl);
         cleanupTransitionClasses(prevEl);
+        window.scrollTo({ top: activeStartScroll, behavior: 'instant' });
         state.isAnimatingTransition = false;
-      }, 390);
+      }, 400);
     }
-  }, { passive: true });
+  };
+
+  document.addEventListener('touchend', finishSwipe, { passive: true });
+  document.addEventListener('touchcancel', finishSwipe, { passive: true });
 }

@@ -3,52 +3,113 @@ import { t } from './i18n.js';
 import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js';
 import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js';
 import { searchWebRecipes, getRandomWebRecipe } from './api.js';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js';
+import { hasIngredient, getMissingIngredients, scoreRecipeAgainstPantry, classifyPantryItem, renderPantry } from './pantry.js';
 import { switchTab, goBack, updateCatalogCountPill } from './navigation.js';
+
+function compareScoredRecipes(a, b) {
+  const aReady = a.score.missing.length === 0 && a.score.matched > 0;
+  const bReady = b.score.missing.length === 0 && b.score.matched > 0;
+  if (aReady !== bReady) return aReady ? -1 : 1;
+  if (b.score.matched !== a.score.matched) return b.score.matched - a.score.matched;
+  if (b.score.ratio !== a.score.ratio) return b.score.ratio - a.score.ratio;
+  return a.score.missing.length - b.score.missing.length;
+}
+
+function getPrioritizedPantrySeeds(limit = 3) {
+  const weight = { fresh: 0, produce: 1, dry: 2 };
+  return [...state.pantry]
+    .sort((a, b) => weight[classifyPantryItem(a).group] - weight[classifyPantryItem(b).group])
+    .slice(0, limit);
+}
 
 export async function renderProactiveHomeCard(recipes) {
   const container = document.getElementById('proactive-card');
   if (!container) return;
 
-  if (recipes.length > 0 && state.pantry.length > 0) {
-    const readyRec = recipes.find((r) => getMissingIngredients(r.ingredientes).length === 0);
-    if (readyRec) {
-      container.innerHTML = `
-        <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${readyRec.id}" role="button" tabindex="0">
-          <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
-          <h3 class="card-heading">${escapeHtml(readyRec.nombre)}</h3>
-          <p class="muted-text">${escapeHtml((readyRec.ingredientes || []).slice(0, 5).join(', '))}</p>
-          <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
-        </div>
-      `;
-      return;
-    }
+  const pantryCount = state.pantry.length;
+  if (pantryCount === 0) {
+    container.innerHTML = `
+      <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
+        <span class="recipe-cat">${escapeHtml(t('proactive_empty_tag'))}</span>
+        <h3 class="card-heading">${escapeHtml(t('proactive_empty_title'))}</h3>
+        <p class="muted-text">${escapeHtml(t('proactive_empty_desc'))}</p>
+        <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
+      </div>
+    `;
+    return;
   }
 
-  if (state.pantry.length > 0) {
-    const seed = state.pantry[0];
-    const webMatches = await searchWebRecipes(seed);
-    if (webMatches.length > 0) {
-      const idea = webMatches[0];
-      state.homeProactiveWebIdea = idea;
-      container.innerHTML = `
-        <div class="white-card card-accent-orange" data-action="open-proactive-web" role="button" tabindex="0">
-          <span class="recipe-cat">${escapeHtml(t('proactive_web_tag'))}</span>
-          <h3 class="card-heading">${escapeHtml(idea.nombre)}</h3>
-          <p class="muted-text">${escapeHtml(t('proactive_web_desc'))}</p>
-          <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
-        </div>
-      `;
-      return;
-    }
+  const scoredLocal = recipes
+    .map((recipe) => ({ recipe, score: scoreRecipeAgainstPantry(recipe.ingredientes || []) }))
+    .filter((entry) => entry.score.matched > 0)
+    .sort(compareScoredRecipes);
+
+  const readyLocal = scoredLocal.find((entry) => entry.score.missing.length === 0);
+  if (readyLocal) {
+    const { recipe, score } = readyLocal;
+    container.innerHTML = `
+      <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${recipe.id}" role="button" tabindex="0">
+        <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
+        <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
+        <p class="muted-text">${escapeHtml(t('proactive_match_all', score.matched, score.total))}</p>
+        <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
+      </div>
+    `;
+    return;
   }
 
+  const seeds = getPrioritizedPantrySeeds(3);
+  const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed)));
+  const seenWebIds = new Set();
+  const scoredWeb = [];
+  webBatches.flat().forEach((recipe) => {
+    if (!seenWebIds.has(recipe.id)) {
+      seenWebIds.add(recipe.id);
+      const score = scoreRecipeAgainstPantry(recipe.ingredientes || []);
+      if (score.matched > 0) scoredWeb.push({ recipe, score });
+    }
+  });
+
+  const bestCandidates = [...scoredLocal, ...scoredWeb].sort(compareScoredRecipes);
+  const best = bestCandidates[0];
+  const tooFewIngredients = pantryCount < 2 && (!best || (best.score.ratio < 0.2 && best.score.missing.length > 5));
+
+  if (!best || tooFewIngredients) {
+    container.innerHTML = `
+      <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
+        <span class="recipe-cat">${escapeHtml(t('proactive_few_tag'))}</span>
+        <h3 class="card-heading">${escapeHtml(t('proactive_few_title', pantryCount))}</h3>
+        <p class="muted-text">${escapeHtml(t('proactive_few_desc'))}</p>
+        <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
+      </div>
+    `;
+    return;
+  }
+
+  const { recipe, score } = best;
+  const matchSummary = score.missing.length === 0
+    ? t('proactive_match_all', score.matched, score.total)
+    : t('proactive_match_partial', score.matched, score.total, score.missing.length);
+
+  if (!recipe.isWeb) {
+    container.innerHTML = `
+      <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${recipe.id}" role="button" tabindex="0">
+        <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
+        <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
+        <p class="muted-text">${escapeHtml(matchSummary)}</p>
+        <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
+      </div>
+    `;
+    return;
+  }
+
+  state.homeProactiveWebIdea = recipe;
   container.innerHTML = `
-    <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
-      <span class="recipe-cat">${escapeHtml(t('proactive_empty_tag'))}</span>
-      <h3 class="card-heading">${escapeHtml(t('proactive_empty_title'))}</h3>
-      <p class="muted-text">${escapeHtml(t('proactive_empty_desc'))}</p>
-      <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
+    <div class="white-card card-accent-orange" data-action="open-proactive-web" role="button" tabindex="0">
+      <span class="recipe-cat">${escapeHtml(t('proactive_web_tag'))}</span>
+      <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
+      <p class="muted-text">${escapeHtml(matchSummary)}</p>
+      <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
     </div>
   `;
 }
@@ -96,10 +157,10 @@ export async function renderRecipes() {
   if (!listEl) return;
 
   const allRecipes = await getAllRecipes();
-  const pill = document.getElementById('header-count-pill');
+  const pill = document.getElementById('rec-count-pill');
   if (pill) {
     pill.dataset.recCount = String(allRecipes.length);
-    if (state.currentView === 'cocinar') updateCatalogCountPill(allRecipes.length);
+    updateCatalogCountPill(allRecipes.length);
   }
 
   const query = normalizeText(document.getElementById('rec-search')?.value || '');
@@ -381,11 +442,9 @@ export async function refreshAll() {
   const recipes = await getAllRecipes();
   const recCountEl = document.getElementById('card-rec-count');
   const panCountEl = document.getElementById('card-pan-count');
-  const statsEl = document.getElementById('home-stats');
 
   if (recCountEl) recCountEl.textContent = recipes.length;
   if (panCountEl) panCountEl.textContent = state.pantry.length;
-  if (statsEl) statsEl.textContent = t('stats_fmt', recipes.length, state.pantry.length);
 
   renderPantry();
   await renderRecipes();

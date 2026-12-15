@@ -17,26 +17,10 @@ body {
   margin: 0 auto;
   background: var(--bg);
   color: var(--text);
-  padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+  padding: 0;
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
   max-width: 680px;
-}
-
-/* Vista póster sin padding superior ni header global, perfectamente centrada */
-body.viewing-recipe-poster {
-  padding-top: 0 !important;
-  padding-left: 18px !important;
-  padding-right: 18px !important;
-}
-
-body.viewing-recipe-poster #main-header {
-  display: none !important;
-}
-
-/* En Groceries y Recetario se oculta la tuerca superior para mantener la cabecera limpia */
-body.viewing-catalog #settings-header-btn {
-  display: none;
 }
 
 /* Notificación flotante (Toast) */
@@ -78,48 +62,55 @@ body.viewing-catalog #settings-header-btn {
 .views-stage {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 100dvh;
   overflow-x: clip;
 }
 
 main.app-view {
   width: 100%;
+  min-height: 100dvh;
   margin-left: 0;
   margin-right: 0;
+  padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   background: var(--bg);
   will-change: transform, opacity;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+main.app-view.recipe-poster-page {
+  padding: 0 18px calc(48px + env(safe-area-inset-bottom));
+}
+
 main.app-view.view-transitioning {
   position: fixed;
   top: 0;
-  left: 50%;
-  transform: translate3d(-50%, 0, 0);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   width: min(100%, 680px);
   height: 100dvh;
-  padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow-y: auto;
   z-index: 30;
   box-shadow: -12px 0 32px rgba(0, 0, 0, 0.22);
 }
 
-main.app-view.recipe-poster-page.view-transitioning {
-  padding: 0 18px calc(48px + env(safe-area-inset-bottom));
-}
-
 main.app-view.view-underlay {
   position: fixed;
   top: 0;
-  left: 50%;
-  transform: translate3d(-50%, 0, 0);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
   width: min(100%, 680px);
   height: 100dvh;
-  padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
-  overflow: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
   z-index: 10;
   pointer-events: none;
+}
+
+main.app-view.view-underlay::-webkit-scrollbar {
+  display: none;
 }
 
 main.app-view.view-underlay::after {
@@ -141,7 +132,9 @@ main.app-view.view-underlay.dragging::after {
   transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Header y navegación superior alineada */
+/* =========================================================
+   HEADERS ESTANDARIZADOS (HOME + SUBVISTAS)
+   ========================================================= */
 .app-header {
   display: flex;
   justify-content: space-between;
@@ -167,33 +160,29 @@ main.app-view.view-underlay.dragging::after {
   min-width: 0;
 }
 
-/* Cabecera centrada estandarizada para Groceries y Recetario con chevron ‹ a la izquierda */
-body.viewing-catalog .app-header {
+/* Cabecera estándar para todas las subvistas: título centrado + chevron ‹ a la izquierda */
+.subview-header {
   position: relative;
   justify-content: center;
-  min-height: 64px;
-  margin-bottom: 14px;
+  min-height: 52px;
+  margin-bottom: 16px;
 }
 
-body.viewing-catalog .header-left {
-  width: 100%;
-  justify-content: center;
+.subview-header .header-title-group {
+  align-items: center;
+  text-align: center;
+  max-width: calc(100% - 96px);
 }
 
-body.viewing-catalog .back-btn {
+.subview-header .back-btn {
   position: absolute;
   left: 0;
   top: 50%;
   transform: translateY(-50%);
 }
 
-body.viewing-catalog .back-btn:active {
+.subview-header .back-btn:active {
   transform: translateY(-50%) scale(0.92);
-}
-
-body.viewing-catalog .header-title-group {
-  align-items: center;
-  text-align: center;
 }
 
 .header-count-pill {
@@ -211,13 +200,16 @@ body.viewing-catalog .header-title-group {
 }
 
 .back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: none;
-  border: none;
+  background: var(--btn-secondary);
+  border: 1px solid var(--border);
   color: var(--orange);
-  padding: 2px 8px 2px 0;
+  padding: 0;
   margin: 0;
   cursor: pointer;
   flex-shrink: 0;
@@ -226,15 +218,15 @@ body.viewing-catalog .header-title-group {
 
 .back-btn:active {
   transform: scale(0.92);
-  opacity: 0.7;
+  opacity: 0.75;
 }
 
 .nav-chevron {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 400;
   line-height: 1;
   display: inline-block;
-  transform: translateY(-1px);
+  transform: translate(-1px, -1px);
 }
 
 .top-tag {
@@ -258,8 +250,9 @@ body.viewing-catalog .header-title-group {
   text-overflow: ellipsis;
 }
 
-body.viewing-catalog .app-header h1 {
-  font-size: 28px;
+.subview-header h1 {
+  font-size: 26px;
+  letter-spacing: -0.4px;
 }
 
 .settings-icon-btn {
@@ -300,6 +293,12 @@ body.viewing-catalog .app-header h1 {
   margin: 0;
 }
 
+.section-header h2.section-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+}
+
 .section-sub {
   font-size: 13px;
   color: var(--muted);
@@ -309,7 +308,7 @@ body.viewing-catalog .app-header h1 {
 /* Tarjeta Blanca / Oscura adaptativa */
 .white-card {
   background: var(--card);
-  border-radius: 20px;
+  border-radius: 18px;
   padding: 16px;
   margin-bottom: 16px;
   border: 1px solid var(--border);
@@ -431,61 +430,12 @@ body.viewing-catalog .app-header h1 {
   opacity: 0.85;
 }
 
-/* Lista limpia de pilares en Inicio */
-.pillars-list {
-  background: var(--card);
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-}
-
-.pillar-row {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.pillar-row:last-child {
-  border-bottom: none;
-}
-
-.pillar-row:active {
-  background-color: var(--pill-bg);
-}
-
-.pillar-left {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 0;
-}
-
 .chevron {
   color: var(--muted);
   font-size: 22px;
   font-weight: 500;
   line-height: 1;
   flex-shrink: 0;
-}
-
-.shortcut-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin: 0;
 }
 
 .bg-orange-soft { background: var(--soft-orange-bg); }
@@ -499,18 +449,6 @@ body.viewing-catalog .app-header h1 {
 
 .bg-blue-soft { background: var(--soft-blue-bg); }
 .text-blue { color: #007aff; }
-
-.shortcut-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 2px;
-}
-
-.shortcut-sub {
-  font-size: 13px;
-  color: var(--muted);
-}
 
 /* Controles segmentados */
 .segment-control {
