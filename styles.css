@@ -25,9 +25,9 @@
   /* Variables adaptativas para Vista Póster en Modo Claro */
   --poster-bg: #f5f5f7;
   --poster-text: #1c1c1e;
-  --poster-fade-mid: rgba(245, 245, 247, 0.82);
+  --poster-fade-mid: rgba(245, 245, 247, 0.85);
   --poster-fade-end: #f5f5f7;
-  --poster-title-shadow: 0 2px 12px rgba(255, 255, 255, 0.7);
+  --poster-title-shadow: 0 2px 12px rgba(255, 255, 255, 0.75);
   --poster-meta-color: rgba(28, 28, 30, 0.78);
   --poster-cta-bg: #1c1c1e;
   --poster-cta-text: #ffffff;
@@ -63,7 +63,7 @@
     /* Variables adaptativas para Vista Póster en Modo Oscuro */
     --poster-bg: #000000;
     --poster-text: #f5f5f7;
-    --poster-fade-mid: rgba(0, 0, 0, 0.78);
+    --poster-fade-mid: rgba(0, 0, 0, 0.82);
     --poster-fade-end: #000000;
     --poster-title-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
     --poster-meta-color: rgba(255, 255, 255, 0.85);
@@ -89,20 +89,20 @@ svg {
 }
 
 body {
-  margin: 0;
+  margin: 0 auto;
   background: var(--bg);
   color: var(--text);
   padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow-x: hidden;
   transition: background-color 0.25s ease, color 0.25s ease;
   max-width: 680px;
-  margin-left: auto;
-  margin-right: auto;
 }
 
-/* Vista tipo póster sin padding superior ni header global */
+/* Vista póster sin padding superior ni header global, perfectamente centrada */
 body.viewing-recipe-poster {
   padding-top: 0 !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
 }
 
 body.viewing-recipe-poster #main-header {
@@ -159,6 +159,8 @@ body.viewing-catalog #settings-header-btn {
 
 main.app-view {
   width: 100%;
+  margin-left: 0;
+  margin-right: 0;
   background: var(--bg);
   will-change: transform, opacity;
   backface-visibility: hidden;
@@ -168,11 +170,10 @@ main.app-view {
 main.app-view.view-transitioning {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 680px;
-  margin: 0 auto;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(100%, 680px);
+  height: 100dvh;
   padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow-y: auto;
   z-index: 30;
@@ -180,17 +181,16 @@ main.app-view.view-transitioning {
 }
 
 main.app-view.recipe-poster-page.view-transitioning {
-  padding: 0;
+  padding: 0 18px calc(48px + env(safe-area-inset-bottom));
 }
 
 main.app-view.view-underlay {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  max-width: 680px;
-  margin: 0 auto;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: min(100%, 680px);
+  height: 100dvh;
   padding: calc(74px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   overflow: hidden;
   z-index: 10;
@@ -873,10 +873,6 @@ body.viewing-catalog .app-header h1 {
   text-overflow: ellipsis;
 }
 
-.catalog-add-card {
-  margin-top: 16px;
-}
-
 /* Botones flotantes inferiores en Groceries y Recetario */
 .catalog-fab-group {
   position: fixed;
@@ -950,11 +946,12 @@ body.viewing-recipe-poster .catalog-fab-group {
 .status-pill.miss { background: var(--status-miss-bg); color: var(--status-miss-text); }
 
 /* =========================================================
-   VISTA PÓSTER DE RECETA (#view-receta) — CLARO / OSCURO
+   VISTA PÓSTER DE RECETA (#view-receta) — CENTRADA + CHEVRON ‹
    ========================================================= */
 .recipe-poster-page {
-  margin-left: -18px;
-  margin-right: -18px;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
   margin-top: 0;
   background: var(--poster-bg);
   color: var(--poster-text);
@@ -966,6 +963,7 @@ body.viewing-recipe-poster .catalog-fab-group {
   position: relative;
   width: 100%;
   height: calc(340px + env(safe-area-inset-top));
+  border-radius: 24px;
   overflow: hidden;
   background: var(--poster-bg);
 }
@@ -997,8 +995,8 @@ body.viewing-recipe-poster .catalog-fab-group {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.28) 0%,
-    rgba(0, 0, 0, 0.05) 38%,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.04) 38%,
     var(--poster-fade-mid) 74%,
     var(--poster-fade-end) 100%
   );
@@ -1009,7 +1007,7 @@ body.viewing-recipe-poster .catalog-fab-group {
 .poster-back-btn {
   position: absolute;
   top: calc(14px + env(safe-area-inset-top));
-  left: 16px;
+  left: 14px;
   z-index: 20;
   width: 38px;
   height: 38px;
@@ -1036,6 +1034,7 @@ body.viewing-recipe-poster .catalog-fab-group {
   font-size: 28px;
   font-weight: 400;
   line-height: 1;
+  display: inline-block;
   transform: translate(-1px, -1px);
 }
 
@@ -1089,9 +1088,10 @@ body.viewing-recipe-poster .catalog-fab-group {
 }
 
 .poster-body {
+  width: 100%;
   background: var(--poster-bg);
   color: var(--poster-text);
-  padding: 8px 18px calc(48px + env(safe-area-inset-bottom));
+  padding: 12px 0 calc(48px + env(safe-area-inset-bottom));
 }
 
 .poster-cta-btn {
