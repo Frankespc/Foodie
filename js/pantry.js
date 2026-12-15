@@ -3,38 +3,44 @@ import { t } from './i18n.js';
 import { escapeHtml, normalizeText, showToast } from './utils.js';
 import { updateCatalogCountPill } from './navigation.js';
 
+// `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
-  ['pollo', 'chicken', 'pechuga', 'muslo'],
-  ['carne', 'beef', 'res', 'bistec', 'molida'],
-  ['cerdo', 'pork', 'chuleta', 'tocino', 'bacon', 'jamon', 'ham'],
-  ['pescado', 'fish', 'salmon', 'atun', 'tuna', 'camaron', 'shrimp'],
-  ['huevo', 'huevos', 'egg', 'eggs'],
-  ['queso', 'cheese', 'parmesano', 'parmesan', 'mozzarella', 'cheddar'],
-  ['leche', 'milk', 'crema', 'cream', 'yogur', 'yogurt'],
-  ['mantequilla', 'butter'],
-  ['tomate', 'jitomate', 'tomato', 'tomatoes'],
-  ['cebolla', 'onion', 'onions'],
-  ['ajo', 'garlic'],
-  ['papa', 'papas', 'patata', 'potato', 'potatoes'],
-  ['zanahoria', 'zanahorias', 'carrot', 'carrots'],
-  ['limon', 'lima', 'lemon', 'lime'],
-  ['chile', 'chiles', 'jalapeno', 'pepper', 'peppers', 'pimiento'],
-  ['aguacate', 'avocado'],
-  ['lechuga', 'lettuce'],
-  ['espinaca', 'espinacas', 'spinach'],
-  ['pepino', 'cucumber'],
-  ['brocoli', 'broccoli'],
-  ['manzana', 'apple', 'apples'],
-  ['platano', 'banana', 'bananas'],
-  ['arroz', 'rice'],
-  ['pasta', 'espagueti', 'spaghetti', 'penne', 'macaroni', 'noodles'],
-  ['pan', 'bread', 'tortilla', 'tortillas'],
-  ['frijol', 'frijoles', 'beans', 'lenteja', 'lentils'],
-  ['aceite', 'oil', 'olive oil', 'aceite de oliva'],
-  ['sal', 'salt'],
-  ['pimienta', 'black pepper'],
-  ['azucar', 'sugar'],
-  ['harina', 'flour']
+  { en: 'chicken', terms: ['pollo', 'chicken', 'pechuga', 'muslo'] },
+  { en: 'beef', terms: ['carne', 'beef', 'res', 'bistec', 'molida'] },
+  { en: 'pork', terms: ['cerdo', 'pork', 'chuleta', 'tocino', 'bacon', 'jamon', 'ham'] },
+  { en: 'fish', terms: ['pescado', 'fish', 'salmon', 'atun', 'tuna', 'camaron', 'shrimp'] },
+  { en: 'egg', terms: ['huevo', 'huevos', 'egg', 'eggs'] },
+  { en: 'cheese', terms: ['queso', 'cheese', 'parmesano', 'parmesan', 'mozzarella', 'cheddar'] },
+  { en: 'milk', terms: ['leche', 'milk', 'crema', 'cream', 'yogur', 'yogurt'] },
+  { en: 'butter', terms: ['mantequilla', 'butter'] },
+  { en: 'tomato', terms: ['tomate', 'jitomate', 'tomato', 'tomatoes'] },
+  { en: 'onion', terms: ['cebolla', 'onion', 'onions'] },
+  { en: 'garlic', terms: ['ajo', 'garlic'] },
+  { en: 'potato', terms: ['papa', 'papas', 'patata', 'potato', 'potatoes'] },
+  { en: 'carrot', terms: ['zanahoria', 'zanahorias', 'carrot', 'carrots'] },
+  { en: 'lemon', terms: ['limon', 'lima', 'lemon', 'lime'] },
+  // Chiles y pimientos (no la especia). "pepper" a secas es pimienta negra.
+  {
+    en: 'chilli',
+    terms: ['chile', 'chiles', 'chili', 'chilli', 'jalapeno', 'jalapenos', 'pimiento', 'pimientos',
+      'bell pepper', 'green pepper', 'red pepper', 'yellow pepper', 'chili pepper', 'chilli pepper', 'peppers']
+  },
+  { en: 'avocado', terms: ['aguacate', 'avocado'] },
+  { en: 'lettuce', terms: ['lechuga', 'lettuce'] },
+  { en: 'spinach', terms: ['espinaca', 'espinacas', 'spinach'] },
+  { en: 'cucumber', terms: ['pepino', 'cucumber'] },
+  { en: 'broccoli', terms: ['brocoli', 'broccoli'] },
+  { en: 'apple', terms: ['manzana', 'apple', 'apples'] },
+  { en: 'banana', terms: ['platano', 'banana', 'bananas'] },
+  { en: 'rice', terms: ['arroz', 'rice'] },
+  { en: 'pasta', terms: ['pasta', 'espagueti', 'spaghetti', 'penne', 'macaroni', 'noodles'] },
+  { en: 'bread', terms: ['pan', 'bread', 'tortilla', 'tortillas'] },
+  { en: 'beans', terms: ['frijol', 'frijoles', 'beans', 'lenteja', 'lentils'] },
+  { en: 'olive oil', terms: ['aceite', 'oil', 'olive oil', 'aceite de oliva'] },
+  { en: 'salt', terms: ['sal', 'salt'] },
+  { en: 'black pepper', terms: ['pimienta', 'pimienta negra', 'pepper', 'black pepper'] },
+  { en: 'sugar', terms: ['azucar', 'sugar'] },
+  { en: 'flour', terms: ['harina', 'flour'] }
 ];
 
 function containsWholeTerm(haystack, term) {
@@ -44,37 +50,43 @@ function containsWholeTerm(haystack, term) {
   return new RegExp(`(?:^|\\s)${escaped}(?:$|\\s)`).test(haystack);
 }
 
-function expandTerms(normalizedStr) {
-  const terms = new Set([normalizedStr]);
-  for (const group of INGREDIENT_SYNONYM_GROUPS) {
-    if (group.some((term) => containsWholeTerm(normalizedStr, term))) {
-      group.forEach((term) => terms.add(term));
-    }
-  }
-  return Array.from(terms);
+// Devuelve los grupos de sinónimos que describen el texto. Si un término está
+// contenido en otro término más largo que también coincide ("pepper" dentro de
+// "black pepper" o "green pepper"), solo cuenta el más largo.
+function matchGroups(normalizedStr) {
+  const hits = [];
+  INGREDIENT_SYNONYM_GROUPS.forEach((group, groupIndex) => {
+    group.terms.forEach((term) => {
+      if (containsWholeTerm(normalizedStr, term)) hits.push({ term, groupIndex });
+    });
+  });
+  const kept = hits.filter((hit) => !hits.some((other) =>
+    other.term.length > hit.term.length && containsWholeTerm(other.term, hit.term)
+  ));
+  return new Set(kept.map((hit) => hit.groupIndex));
 }
 
 export function toEnglishQueryTerm(item) {
-  const norm = normalizeText(item);
-  for (const group of INGREDIENT_SYNONYM_GROUPS) {
-    if (group.some((term) => containsWholeTerm(norm, term))) {
-      const englishCandidate = group.find((term) => /^[a-z ]+$/.test(term) && ['chicken', 'beef', 'pork', 'fish', 'salmon', 'tuna', 'shrimp', 'egg', 'cheese', 'milk', 'butter', 'tomato', 'onion', 'garlic', 'potato', 'carrot', 'lemon', 'pepper', 'avocado', 'lettuce', 'spinach', 'cucumber', 'broccoli', 'apple', 'banana', 'rice', 'pasta', 'bread', 'beans', 'olive oil', 'salt', 'black pepper', 'sugar', 'flour'].includes(term));
-      if (englishCandidate) return englishCandidate;
-    }
-  }
-  return item;
+  const groups = matchGroups(normalizeText(item));
+  const [first] = groups;
+  return first !== undefined ? INGREDIENT_SYNONYM_GROUPS[first].en : item;
 }
 
 export function hasIngredient(recIng) {
   const target = normalizeText(recIng);
   if (!target) return false;
-  const targetTerms = expandTerms(target);
+  const targetGroups = matchGroups(target);
 
   return state.pantry.some((pItem) => {
     const p = normalizeText(pItem);
     if (!p) return false;
-    if (p.includes(target) || target.includes(p)) return true;
-    return targetTerms.some((term) => containsWholeTerm(p, term) || containsWholeTerm(target, term) && expandTerms(p).includes(term));
+    if (p === target) return true;
+    const pantryGroups = matchGroups(p);
+    // Si ambos se reconocen como ingredientes conocidos, decide el grupo.
+    if (targetGroups.size > 0 && pantryGroups.size > 0) {
+      return [...pantryGroups].some((g) => targetGroups.has(g));
+    }
+    return p.includes(target) || target.includes(p);
   });
 }
 

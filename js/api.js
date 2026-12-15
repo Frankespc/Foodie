@@ -31,11 +31,32 @@ export function mapMealDbToRecipe(meal) {
   };
 }
 
-export async function searchWebRecipes(query) {
+// Caché en memoria (por sesión) de búsquedas: guarda la promesa para que
+// varias llamadas simultáneas con el mismo término compartan las peticiones.
+const SEARCH_CACHE_TTL_MS = 10 * 60 * 1000;
+const searchCache = new Map();
+
+export function searchWebRecipes(query, { maxLookups = 4 } = {}) {
   const raw = (query || '').trim();
-  if (!raw) return [];
+  if (!raw) return Promise.resolve([]);
+
+  const key = `${normalizeText(raw)}|${maxLookups}`;
+  const cached = searchCache.get(key);
+  if (cached && Date.now() - cached.time < SEARCH_CACHE_TTL_MS) return cached.promise;
+
+  const promise = fetchWebRecipes(raw, maxLookups).then((results) => {
+    // No guardar búsquedas vacías (puede haber sido un fallo de red).
+    if (results.length === 0) searchCache.delete(key);
+    return results;
+  });
+  searchCache.set(key, { time: Date.now(), promise });
+  return promise;
+}
+
+async function fetchWebRecipes(raw, maxLookups) {
   const englishAlt = toEnglishQueryTerm(raw);
-  const queries = normalizeText(englishAlt) !== normalizeText(raw) ? [raw, englishAlt] : [raw];
+  // TheMealDB está en inglés: se prueba primero la traducción.
+  const queries = normalizeText(englishAlt) !== normalizeText(raw) ? [englishAlt, raw] : [raw];
 
   try {
     const seen = new Set();
@@ -59,7 +80,7 @@ export async function searchWebRecipes(query) {
       const extraIds = (byIngData.meals || [])
         .map((m) => m.idMeal)
         .filter((id) => !seen.has(id))
-        .slice(0, 4);
+        .slice(0, maxLookups);
 
       if (extraIds.length > 0) {
         const details = await Promise.all(

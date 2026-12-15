@@ -58,8 +58,9 @@ export async function renderProactiveHomeCard(recipes) {
     return;
   }
 
-  const seeds = getPrioritizedPantrySeeds(3);
-  const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed)));
+  // Búsqueda ligera para Home: 2 ingredientes y como mucho 2 detalles extra por cada uno.
+  const seeds = getPrioritizedPantrySeeds(2);
+  const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed, { maxLookups: 2 })));
   const seenWebIds = new Set();
   const scoredWeb = [];
   webBatches.flat().forEach((recipe) => {
