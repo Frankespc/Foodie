@@ -69,6 +69,7 @@ const I18N = {
     meta_prep: "Prep",
     meta_cook: "Cocción",
     meta_rest: "Reposo",
+    meta_ings: "ingredientes",
     groc_title: "Ingredientes disponibles",
     groc_desc: "Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.",
     groc_placeholder: "Añadir ingrediente...",
@@ -171,6 +172,7 @@ const I18N = {
     meta_prep: "Prep",
     meta_cook: "Cook",
     meta_rest: "Rest",
+    meta_ings: "ingredients",
     groc_title: "Available ingredients",
     groc_desc: "Tap an ingredient to remove it or add what you have at home.",
     groc_placeholder: "Add ingredient...",
@@ -527,6 +529,18 @@ function formatIsoDuration(iso) {
   return parts.join(' ') || iso;
 }
 
+function splitStepsIntoLines(rawSteps) {
+  const text = (rawSteps || '').trim();
+  if (!text) return [];
+  if (text.includes('\n')) {
+    return text.split('\n').map(s => s.trim()).filter(Boolean);
+  }
+  return text
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9])/)
+    .map(s => s.trim())
+    .filter(Boolean);
+}
+
 async function fetchAndOpenMealById(idMeal) {
   try {
     const res = await fetch(`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${encodeURIComponent(idMeal)}`);
@@ -863,7 +877,8 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     recipe.servings ? `${t('meta_servings')}: ${recipe.servings}` : '',
     recipe.prepTime ? `${t('meta_prep')}: ${recipe.prepTime}` : '',
     recipe.cookTime ? `${t('meta_cook')}: ${recipe.cookTime}` : '',
-    recipe.restTime ? `${t('meta_rest')}: ${recipe.restTime}` : ''
+    recipe.restTime ? `${t('meta_rest')}: ${recipe.restTime}` : '',
+    recipe.ingredients?.length ? `${recipe.ingredients.length} ${t('meta_ings')}` : ''
   ].filter(Boolean);
 
   const metaLineEl = document.getElementById('detail-rec-meta-line');
@@ -933,10 +948,7 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
   // Preparación / Método
   const stepsCard = document.getElementById('detail-steps-card');
   const stepsBox = document.getElementById('detail-rec-steps');
-  const stepsLines = (recipe.steps || '')
-    .split('\n')
-    .map(s => s.trim())
-    .filter(Boolean);
+  const stepsLines = splitStepsIntoLines(recipe.steps);
 
   if (stepsLines.length > 0) {
     stepsCard.classList.remove('hidden');
