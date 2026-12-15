@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
@@ -21,7 +21,7 @@
   <!-- ENCABEZADO DINÁMICO ALINEADO -->
   <header class="app-header">
     <div class="header-left" id="header-left">
-      <button id="back-btn" class="back-btn hidden" onclick="switchTab('home', 'back')" aria-label="Volver">
+      <button id="back-btn" class="back-btn hidden" onclick="goBack()" aria-label="Volver">
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div>
@@ -99,7 +99,7 @@
     </div>
   </main>
 
-  <!-- VISTA: RECETARIO -->
+  <!-- VISTA: RECETARIO (SOLO FOTO + NOMBRE + ESTADO) -->
   <main id="view-cocinar" class="hidden">
     <form class="search-row search-row-spaced" onsubmit="event.preventDefault(); executeRecipeSearch();">
       <input type="search" id="rec-search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" />
@@ -117,6 +117,33 @@
     </div>
 
     <div id="recipes-list"></div>
+  </main>
+
+  <!-- VISTA: PÁGINA COMPLETA DE RECETA -->
+  <main id="view-receta" class="hidden">
+    <div id="detail-rec-img"></div>
+
+    <div class="white-card detail-main-card">
+      <div class="modal-meta-row">
+        <span class="recipe-cat" id="detail-rec-cat">RECETA</span>
+        <button type="button" id="cooking-mode-btn" class="cooking-mode-btn" onclick="toggleCookingMode()">
+          <span data-i18n="btn_cooking_mode">Modo Cocina</span>
+        </button>
+      </div>
+
+      <h2 id="detail-rec-title" class="detail-title">Platillo</h2>
+      <div id="detail-rec-status"></div>
+    </div>
+
+    <div class="white-card detail-section-card" id="detail-ings-card">
+      <div id="detail-rec-ings"></div>
+    </div>
+
+    <div class="white-card detail-section-card" id="detail-steps-card">
+      <div id="detail-rec-steps" class="detail-steps"></div>
+    </div>
+
+    <div id="detail-actions" class="detail-actions"></div>
   </main>
 
   <!-- VISTA: NUEVA RECETA -->
@@ -208,25 +235,6 @@
     </div>
   </main>
 
-  <!-- VISOR DE ARTÍCULO / RECETA COMPLETA -->
-  <div id="surprise-modal" class="modal-backdrop hidden" onclick="closeSurpriseModal(event)">
-    <div class="modal-sheet">
-      <div class="modal-handle"></div>
-      <div id="modal-rec-img"></div>
-      <div class="modal-meta-row">
-        <span class="recipe-cat" id="modal-rec-cat">RECETA</span>
-        <button type="button" id="cooking-mode-btn" class="cooking-mode-btn" onclick="toggleCookingMode()">
-          <span data-i18n="btn_cooking_mode">Modo Cocina</span>
-        </button>
-      </div>
-      <h2 id="modal-rec-title" class="modal-title">Platillo</h2>
-      <div id="modal-rec-status"></div>
-      <div id="modal-rec-ings" class="modal-ings"></div>
-      <div id="modal-rec-steps" class="modal-steps"></div>
-      <div id="modal-actions" class="modal-actions"></div>
-    </div>
-  </div>
-
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
