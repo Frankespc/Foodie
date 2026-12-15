@@ -629,3 +629,66 @@ main.dragging {
 .muted-text { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 .row-btns { display: flex; gap: 8px; }
 .hidden { display: none !important; }
+
+/* Tarjetas de Cookbook ordenadas (Imagen izquierda + Info derecha) */
+.recipe-main-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.recipe-thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--pill-bg);
+}
+
+.recipe-thumb-placeholder {
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background: var(--soft-orange-bg);
+  color: var(--orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recipe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recipe-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.recipe-title-compact {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recipe-summary-line {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+}
+
