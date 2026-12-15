@@ -107,13 +107,13 @@ main.dragging {
   cursor: pointer;
 }
 
-/* Tarjeta Hero Naranja */
+/* Tarjeta Hero Naranja con buscador unificado */
 .orange-hero {
   background: linear-gradient(135deg, #ff9f0a 0%, #ff5e00 100%);
   border-radius: 22px;
   padding: 22px;
   color: white;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   box-shadow: 0 10px 24px rgba(255, 107, 0, 0.25);
 }
 
@@ -140,24 +140,58 @@ main.dragging {
   font-size: 14px;
   line-height: 1.4;
   opacity: 0.95;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
-.hero-cta {
-  width: 100%;
+.hero-search-box {
+  display: flex;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  padding: 6px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.hero-search-box input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 8px 10px;
+  font-size: 15px;
+  outline: none;
+}
+
+.hero-search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-search-btn {
   background: white;
   color: var(--orange);
   border: none;
-  border-radius: 14px;
-  padding: 14px;
-  font-size: 15px;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 14px;
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.hero-chip {
+  background: rgba(255, 255, 255, 0.22);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* Encabezados de sección */
@@ -180,12 +214,12 @@ main.dragging {
   font-weight: 500;
 }
 
-/* Tarjeta Blanca y Buscador */
+/* Tarjeta Blanca y Buscador interno */
 .white-card {
   background: var(--card);
   border-radius: 20px;
   padding: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
@@ -221,13 +255,6 @@ main.dragging {
   justify-content: center;
 }
 
-.chips-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
 .chip {
   background: var(--pill-bg);
   color: var(--text);
@@ -246,23 +273,41 @@ main.dragging {
   color: var(--orange);
 }
 
-/* Grid de Accesos Directos */
-.shortcuts-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.shortcut-card {
+/* Lista limpia de 3 pilares en Inicio */
+.pillars-list {
   background: var(--card);
-  border-radius: 18px;
-  padding: 16px;
-  cursor: pointer;
+  border-radius: 20px;
+  overflow: hidden;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
 }
 
-.shortcut-card:active {
-  transform: scale(0.98);
+.pillar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 16px;
+  border-bottom: 0.5px solid var(--border);
+  cursor: pointer;
+}
+
+.pillar-row:last-child {
+  border-bottom: none;
+}
+
+.pillar-row:active {
+  background: #fafafa;
+}
+
+.pillar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chevron {
+  color: #c7c7cc;
+  font-size: 22px;
+  font-weight: 500;
 }
 
 .shortcut-icon {
@@ -272,7 +317,6 @@ main.dragging {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 10px;
 }
 
 .bg-orange-soft { background: #fff0e5; }
@@ -436,7 +480,7 @@ main.dragging {
   font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Modal Sorpréndeme */
+/* Visor Modal de Artículo / Sorpréndeme */
 .modal-backdrop {
   position: fixed;
   inset: 0;
