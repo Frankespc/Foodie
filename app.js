@@ -2,6 +2,7 @@ let db;
 let pantry = JSON.parse(localStorage.getItem('my_pantry') || '[]');
 let currentFilter = 'todas';
 let currentView = 'home';
+let isIngredientSearch = false;
 let webRecipesCache = {};
 
 let shortcutConfig = JSON.parse(localStorage.getItem('shortcut_config') || JSON.stringify({
@@ -12,7 +13,7 @@ let shortcutConfig = JSON.parse(localStorage.getItem('shortcut_config') || JSON.
 
 const TITLES = {
   home: 'Mi Cocina',
-  cocinar: 'Recetario',
+  cocinar: 'Mi Recetario',
   agregar: 'Nueva Receta',
   despensa: 'Despensa',
   conexiones: 'Conexiones'
@@ -102,63 +103,92 @@ function refreshAll() {
   renderProactiveSuggestion();
 }
 
-// 2. Sugerencia Proactiva en Inicio
+// 2. Sugerencia Proactiva: SOLO recomienda lo que se puede hacer con los ingredientes disponibles
 function renderProactiveSuggestion() {
-  const homeView = document.getElementById('view-home');
-  let box = document.getElementById('proactive-card');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'proactive-card';
-    const hero = homeView.querySelector('.orange-hero');
-    hero.insertAdjacentElement('afterend', box);
+  const box = document.getElementById('proactive-card');
+  if (!box) return;
+
+  if (pantry.length === 0) {
+    box.innerHTML = `
+      <div class="white-card" style="margin-bottom: 22px;">
+        <span style="font-size:11px; font-weight:800; color:var(--muted); letter-spacing:0.4px;">SUGERENCIA INTELIGENTE</span>
+        <div style="font-size:16px; font-weight:700; margin:4px 0;">Agrega tus ingredientes en casa</div>
+        <p class="muted-text" style="margin-bottom:12px;">Cuando registres lo que tienes en tu despensa, te sugeriré automáticamente platillos que puedas preparar al 100%.</p>
+        <button class="chip" onclick="switchTab('despensa')">+ Añadir ingredientes a Despensa</button>
+      </div>
+    `;
+    return;
   }
 
   const tx = db.transaction("recetas", "readonly");
-  tx.objectStore("recetas").getAll().onsuccess = (e) => {
+  tx.objectStore("recetas").getAll().onsuccess = async (e) => {
     const recipes = e.target.result;
-    if (recipes.length === 0) return;
 
-    const ranked = [...recipes].sort((a, b) => {
-      const missA = a.ingredients.filter(i => !hasIngredient(i)).length;
-      const missB = b.ingredients.filter(i => !hasIngredient(i)).length;
-      return missA - missB;
-    });
+    // Filtrar recetas locales donde tenemos TODOS los ingredientes
+    const readyLocal = recipes.filter(r => r.ingredients.every(i => hasIngredient(i)));
 
-    const top = ranked[0];
-    const miss = top.ingredients.filter(i => !hasIngredient(i));
-    const badgeText = miss.length === 0
-      ? '✨ LISTA PARA COCINAR HOY'
-      : `💡 SUGERENCIA · TE FALTAN ${miss.length}`;
+    if (readyLocal.length > 0) {
+      const top = readyLocal[0];
+      box.innerHTML = `
+        <div class="white-card" style="border-left: 4px solid #34c759; margin-bottom: 22px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span style="font-size:11px; font-weight:800; color:#1e7e34; letter-spacing:0.4px;">✓ PUEDES PREPARAR HOY CON TU DESPENSA</span>
+            <span style="font-size:12px; color:var(--muted);">${top.category}</span>
+          </div>
+          <div style="font-size:18px; font-weight:700; margin-bottom:6px;">${top.name}</div>
+          <p class="muted-text" style="margin-bottom:12px;">Tienes todos los ingredientes: <strong>${top.ingredients.join(', ')}</strong>.</p>
+          <button class="orange-btn" style="padding:10px 16px; font-size:13px;" onclick="openLocalRecipeModal(${top.id})">Ver receta completa</button>
+        </div>
+      `;
+      return;
+    }
+
+    // Si no hay receta local completa, buscar proactivamente en la web usando su ingrediente principal
+    const mainIng = pantry[0];
+    const apiTerm = ES_TO_EN[mainIng] || mainIng;
+    try {
+      const res = await fetch(`https://themealdb.com{encodeURIComponent(apiTerm)}`);
+      const data = await res.json();
+      if (data.meals && data.meals.length > 0) {
+        const meal = data.meals[0];
+        box.innerHTML = `
+          <div class="white-card" style="border-left: 4px solid var(--orange); margin-bottom: 22px;">
+            <span style="font-size:11px; font-weight:800; color:var(--orange); letter-spacing:0.4px;">💡 IDEA CON TU INGREDIENTE: ${mainIng.toUpperCase()}</span>
+            <div style="font-size:17px; font-weight:700; margin:6px 0;">${meal.strMeal}</div>
+            <p class="muted-text" style="margin-bottom:12px;">Encontramos esta opción usando <strong>${mainIng}</strong> de tu despensa.</p>
+            <button class="orange-btn" style="padding:10px 16px; font-size:13px;" onclick="fetchAndOpenMealById('${meal.idMeal}')">Leer artículo</button>
+          </div>
+        `;
+        return;
+      }
+    } catch (err) {}
 
     box.innerHTML = `
-      <div class="white-card" style="border-left: 4px solid var(--orange); margin-bottom: 22px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-          <span style="font-size:11px; font-weight:800; color:var(--orange); letter-spacing:0.4px;">${badgeText}</span>
-          <span style="font-size:12px; color:var(--muted);">${top.category}</span>
-        </div>
-        <div style="font-size:18px; font-weight:700; margin-bottom:6px;">${top.name}</div>
-        <p class="muted-text" style="margin-bottom:12px;">
-          ${miss.length === 0
-            ? 'Tienes todos los ingredientes en tu despensa.'
-            : `Ingredientes por conseguir: <strong>${miss.join(', ')}</strong>.`}
-        </p>
-        <div style="display:flex; gap:8px;">
-          <button class="orange-btn" style="padding:10px 14px; font-size:13px;" onclick="openLocalRecipeModal(${top.id})">Leer preparación</button>
-          <button class="chip" onclick="fetchOnlineByPantry()">Explorar más en la web</button>
-        </div>
+      <div class="white-card" style="margin-bottom: 22px;">
+        <span style="font-size:11px; font-weight:800; color:var(--orange); letter-spacing:0.4px;">TU DESPENSA ACTIVA</span>
+        <div style="font-size:16px; font-weight:700; margin:4px 0;">Tienes ${pantry.length} ingrediente(s) listos</div>
+        <p class="muted-text" style="margin-bottom:12px;">Explora el recetario para ver qué platillos aprovechan mejor tus ingredientes.</p>
+        <button class="chip" onclick="switchTab('cocinar')">Explorar recetario</button>
       </div>
     `;
   };
 }
 
-function fetchOnlineByPantry() {
-  const ingredient = pantry.length > 0 ? pantry[0] : 'pollo';
-  document.getElementById('rec-search').value = ingredient;
-  switchTab('cocinar');
-  renderRecipes();
+async function fetchAndOpenMealById(idMeal) {
+  try {
+    const res = await fetch(`https://themealdb.com{idMeal}`);
+    const data = await res.json();
+    if (data.meals && data.meals[0]) {
+      const parsed = parseMealDBItem(data.meals[0]);
+      webRecipesCache[parsed.webId] = parsed;
+      showArticleModal(parsed, true, false);
+    }
+  } catch (err) {
+    alert("No se pudo cargar la receta.");
+  }
 }
 
-// 3. Extractor de artículos web por URL (100% dentro de la app)
+// 3. Extractor de artículos web por URL
 async function extractRecipeFromUrl(customUrl = null) {
   const input = document.getElementById('import-recipe-url');
   const url = (customUrl || input.value).trim();
@@ -318,24 +348,31 @@ function updateHomeStats() {
   const tx = db.transaction("recetas", "readonly");
   tx.objectStore("recetas").getAll().onsuccess = (e) => {
     const recipes = e.target.result;
-    const readyCount = recipes.filter(r => r.ingredients.every(i => hasIngredient(i))).length;
-
     document.getElementById('card-rec-count').innerText = recipes.length;
-    document.getElementById('home-stats').innerText = `${readyCount} listas · ${pantry.length} ing.`;
+    document.getElementById('home-stats').innerText = `${recipes.length} recetas · ${pantry.length} ing.`;
   };
 }
 
-// 5. Buscador y Visor de Artículo Completo dentro de la App
+// 5. Búsqueda y Visor de Artículo
 function searchFromHome() {
   const q = document.getElementById('home-search').value.trim();
+  // Detectar si el usuario busca por uno de sus ingredientes o está explorando un platillo
+  isIngredientSearch = pantry.some(p => p === q.toLowerCase());
   document.getElementById('rec-search').value = q;
   switchTab('cocinar');
   renderRecipes();
 }
 
-function quickFilter(term) {
+function quickFilter(term, byIngredient = false) {
+  isIngredientSearch = byIngredient;
   document.getElementById('rec-search').value = term;
   switchTab('cocinar');
+  renderRecipes();
+}
+
+function onRecipeSearchInput() {
+  const q = document.getElementById('rec-search').value.trim().toLowerCase();
+  isIngredientSearch = pantry.some(p => p === q);
   renderRecipes();
 }
 
@@ -377,7 +414,6 @@ function openWebArticleModal(webId) {
   if (item) showArticleModal(item, true, false);
 }
 
-// Visor de lectura completa dentro de la app (para artículos web y recetas locales)
 function showArticleModal(recipe, isFromWeb, allowAnother = false) {
   const have = recipe.ingredients.filter(i => hasIngredient(i));
   const miss = recipe.ingredients.filter(i => !hasIngredient(i));
@@ -440,6 +476,7 @@ function closeSurpriseModal(e) {
 }
 
 function setFilter(cat, btn) {
+  isIngredientSearch = false;
   currentFilter = cat;
   document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
@@ -469,6 +506,7 @@ function saveRecipe() {
     document.getElementById('rec-ing').value = '';
     document.getElementById('rec-steps').value = '';
     document.getElementById('rec-search').value = '';
+    isIngredientSearch = false;
     switchTab('cocinar');
     refreshAll();
   };
@@ -535,7 +573,7 @@ function parseDummyJSONItem(item) {
   };
 }
 
-// 7. Renderizar recetas locales + Multi-API Web dentro de la app
+// 7. Renderizar recetas (Oculta alertas de faltantes si busca por ingrediente, las muestra al explorar)
 function renderRecipes() {
   const container = document.getElementById('recipes-list');
   const query = (document.getElementById('rec-search')?.value || '').trim().toLowerCase();
@@ -562,6 +600,8 @@ function renderRecipes() {
       return missA - missB;
     });
 
+    const showMissingBadges = !isIngredientSearch;
+
     let html = recipes.map(r => {
       const have = r.ingredients.filter(i => hasIngredient(i));
       const miss = r.ingredients.filter(i => !hasIngredient(i));
@@ -575,19 +615,21 @@ function renderRecipes() {
               <span class="recipe-cat">${r.category}</span>
               <div class="recipe-title">${r.name}</div>
             </div>
-            <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-              ${isReady ? '¡Lista!' : `Faltan ${miss.length}`}
-            </span>
+            ${showMissingBadges ? `
+              <span class="status-pill ${isReady ? 'ok' : 'miss'}">
+                ${isReady ? '¡Lista!' : `Faltan ${miss.length}`}
+              </span>
+            ` : ''}
           </div>
           <div>
             ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
-            ${miss.map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
+            ${miss.map(i => `<span class="ing-tag ${showMissingBadges ? 'need' : 'have'}">${showMissingBadges ? '+ ' : ''}${i}</span>`).join('')}
           </div>
           <div class="recipe-footer">
             <button class="btn-delete" style="padding:0;" onclick="deleteRecipe(${r.id})">Eliminar</button>
             <div style="display:flex; gap:6px;">
               <button class="chip" style="padding:6px 12px; font-size:12px;" onclick="openLocalRecipeModal(${r.id})">Leer receta</button>
-              ${!isReady ? `<button class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Groceries</button>` : ''}
+              ${(showMissingBadges && !isReady) ? `<button class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">+ Groceries</button>` : ''}
             </div>
           </div>
         </div>
@@ -607,7 +649,6 @@ function renderRecipes() {
     if (query) {
       const apiTerm = ES_TO_EN[query] || query;
       try {
-        // Consultar dos fuentes abiertas en paralelo sin salir de la app
         const [resMealDB, resDummy] = await Promise.all([
           fetch(`https://themealdb.com{encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({})),
           fetch(`https://dummyjson.com{encodeURIComponent(apiTerm)}`).then(r => r.json()).catch(() => ({}))
@@ -631,7 +672,7 @@ function renderRecipes() {
 
         webBox.innerHTML = `
           <div class="section-header" style="margin-top:20px;">
-            <h2>Resultados encontrados (${allWeb.length})</h2>
+            <h2>Resultados en la Web (${allWeb.length})</h2>
             <span class="section-sub">Toca para leer</span>
           </div>
           ${allWeb.map(r => {
@@ -648,13 +689,15 @@ function renderRecipes() {
                       <div class="recipe-title">${r.name}</div>
                     </div>
                   </div>
-                  <span class="status-pill ${isReady ? 'ok' : 'miss'}">
-                    ${isReady ? '¡Lista!' : `Faltan ${miss.length}`}
-                  </span>
+                  ${showMissingBadges ? `
+                    <span class="status-pill ${isReady ? 'ok' : 'miss'}">
+                      ${isReady ? '¡Lista!' : `Faltan ${miss.length}`}
+                    </span>
+                  ` : ''}
                 </div>
                 <div>
                   ${have.map(i => `<span class="ing-tag have">✓ ${i}</span>`).join('')}
-                  ${miss.slice(0, 6).map(i => `<span class="ing-tag need">+ ${i}</span>`).join('')}
+                  ${miss.slice(0, 6).map(i => `<span class="ing-tag ${showMissingBadges ? 'need' : 'have'}">${showMissingBadges ? '+ ' : ''}${i}</span>`).join('')}
                 </div>
                 <div class="recipe-footer">
                   <button class="chip" style="padding:6px 12px; font-size:12px;" onclick="openWebArticleModal('${r.webId}')">Leer artículo completo</button>
@@ -676,7 +719,7 @@ function renderRecipes() {
 function renderPantry() {
   const box = document.getElementById('pantry-pills');
   if (pantry.length === 0) {
-    box.innerHTML = `<p class="muted-text">Aún no hay ingredientes en despensa. Agrega algunos aquí abajo o sincroniza desde Conexiones.</p>`;
+    box.innerHTML = `<p class="muted-text">Aún no hay ingredientes en despensa. Agrega los que tienes en casa para activar las sugerencias proactivas.</p>`;
     return;
   }
   box.innerHTML = pantry.map((item, idx) =>
