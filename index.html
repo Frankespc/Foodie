@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
 
@@ -119,10 +119,11 @@
     <div id="recipes-list"></div>
   </main>
 
-  <!-- VISTA: PÁGINA COMPLETA DE RECETA -->
+  <!-- VISTA: PÁGINA COMPLETA DE RECETA (ESTRUCTURA CULINARIA) -->
   <main id="view-receta" class="hidden">
     <div id="detail-rec-img"></div>
 
+    <!-- 1. TÍTULO, INTRODUCCIÓN, TIEMPOS, RENDIMIENTO Y DISPONIBILIDAD -->
     <div class="white-card detail-main-card">
       <div class="modal-meta-row">
         <span class="recipe-cat" id="detail-rec-cat">RECETA</span>
@@ -132,17 +133,31 @@
       </div>
 
       <h2 id="detail-rec-title" class="detail-title">Platillo</h2>
+      <p id="detail-rec-intro" class="detail-intro hidden"></p>
+
+      <!-- PILLS DE RENDIMIENTO Y TIEMPOS (PREP, COCCIÓN, REPOSO) -->
+      <div id="detail-rec-meta" class="recipe-meta-grid hidden"></div>
+
       <div id="detail-rec-status"></div>
     </div>
 
+    <!-- 2. INGREDIENTES (EN ORDEN DE USO) -->
     <div class="white-card detail-section-card" id="detail-ings-card">
       <div id="detail-rec-ings"></div>
     </div>
 
+    <!-- 3. MÉTODO / PREPARACIÓN PASO A PASO -->
     <div class="white-card detail-section-card" id="detail-steps-card">
       <div id="detail-rec-steps" class="detail-steps"></div>
     </div>
 
+    <!-- 4. NOTAS / CONSEJOS Y SUSTITUCIONES -->
+    <div class="white-card detail-notes-card hidden" id="detail-notes-card">
+      <div class="modal-subhead" data-i18n="sec_notes">Notas y consejos</div>
+      <p id="detail-rec-notes" class="detail-notes-text"></p>
+    </div>
+
+    <!-- ACCIONES -->
     <div id="detail-actions" class="detail-actions"></div>
   </main>
 
@@ -166,8 +181,19 @@
         <option value="Ensalada" data-i18n="cat_salad">Ensalada</option>
         <option value="Postre" data-i18n="cat_dessert">Postre</option>
       </select>
-      <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="form_ing" placeholder="Ingredientes separados por coma" />
-      <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="form_steps" placeholder="Pasos de preparación"></textarea>
+      <textarea id="rec-intro" class="form-input" rows="2" data-i18n-placeholder="form_intro" placeholder="Introducción breve: por qué funciona o perfil de sabor (opcional)"></textarea>
+
+      <div class="form-grid-2">
+        <input type="text" id="rec-servings" class="form-input" data-i18n-placeholder="form_servings" placeholder="Porciones (ej. 4 pers.)" />
+        <input type="text" id="rec-prep" class="form-input" data-i18n-placeholder="form_prep" placeholder="Prep. (ej. 15 min)" />
+        <input type="text" id="rec-cook" class="form-input" data-i18n-placeholder="form_cook" placeholder="Cocción (ej. 20 min)" />
+        <input type="text" id="rec-rest" class="form-input" data-i18n-placeholder="form_rest" placeholder="Reposo/pasivo (opcional)" />
+      </div>
+
+      <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="form_ing" placeholder="Ingredientes en orden de uso, separados por coma" />
+      <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="form_steps" placeholder="Método: pasos en orden cronológico"></textarea>
+      <textarea id="rec-notes" class="form-input" rows="2" data-i18n-placeholder="form_notes" placeholder="Notas, sustituciones o conservación (opcional)"></textarea>
+
       <button type="button" class="orange-btn full-btn" onclick="saveRecipe()" data-i18n="btn_save_rec">Guardar Receta</button>
     </div>
   </main>
@@ -235,6 +261,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
