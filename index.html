@@ -6,69 +6,28 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Foodie" />
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <title>Foodie</title>
-
-  <!-- Favicon SVG -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9f0a'/%3E%3Cstop offset='100%25' stop-color='%23ff5e00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M24 52a26 26 0 0 0 52 0H24zm12 28h28' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M42 36c0-5 4-6 4-11M56 36c0-5 4-6 4-11' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
-
-  <!-- Generador instantáneo de Apple Touch Icon (180x180 PNG) para iPhone Home Screen -->
-  <link rel="apple-touch-icon" id="apple-touch-icon" href="" />
-  <script>
-    (function() {
-      const c = document.createElement('canvas');
-      c.width = 180;
-      c.height = 180;
-      const ctx = c.getContext('2d');
-
-      const grad = ctx.createLinearGradient(0, 0, 180, 180);
-      grad.addColorStop(0, '#ff9f0a');
-      grad.addColorStop(1, '#ff5e00');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 180, 180);
-
-      ctx.strokeStyle = '#ffffff';
-      ctx.fillStyle = '#ffffff';
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-
-      ctx.beginPath();
-      ctx.arc(90, 96, 44, 0, Math.PI, false);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.lineWidth = 10;
-      ctx.beginPath();
-      ctx.moveTo(64, 150);
-      ctx.lineTo(116, 150);
-      ctx.stroke();
-
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.moveTo(76, 74);
-      ctx.quadraticCurveTo(68, 60, 78, 48);
-      ctx.moveTo(104, 74);
-      ctx.quadraticCurveTo(96, 60, 106, 48);
-      ctx.stroke();
-
-      document.getElementById('apple-touch-icon').href = c.toDataURL('image/png');
-    })();
-  </script>
-
+  <!-- Ícono vectorial naranja para Home Screen de iPhone -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff9f0a'/%3E%3Cstop offset='100%25' stop-color='%23ff5e00'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M62 42v36a14 14 0 0 0 28 0V42M76 42v96'/%3E%3Cpath d='M118 42v96M118 42c14 0 20 14 20 28s-6 24-20 24'/%3E%3C/g%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
-  <!-- ENCABEZADO DINÁMICO -->
+  <!-- ENCABEZADO EN LÍNEA ESTILO iOS -->
   <header class="app-header">
-    <div>
-      <button id="back-btn" class="back-btn hidden" onclick="switchTab('home', 'back')">
-        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-        <span data-i18n="backHome">Inicio</span>
+    <div class="header-left">
+      <button id="back-btn" class="back-btn hidden" onclick="switchTab('home', 'back')" aria-label="Volver">
+        <svg width="26" height="26" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
       </button>
-      <span class="top-tag" id="top-subtitle" data-i18n="topTag">GROCERIES & RECETARIO</span>
-      <h1 id="page-title">Foodie</h1>
+      <div>
+        <span class="top-tag" id="top-subtitle" data-i18n="subtitle">GROCERIES & RECETARIO</span>
+        <h1 id="page-title">Foodie</h1>
+      </div>
     </div>
-    <button class="settings-icon-btn" onclick="switchTab('ajustes')" aria-label="Settings">
+
+    <button class="settings-icon-btn" onclick="switchTab('ajustes')" aria-label="Ajustes">
       <svg width="20" height="20" viewBox="0 0 24 24">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -81,22 +40,22 @@
     <div class="orange-hero">
       <div class="hero-badge">
         <svg width="14" height="14" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <span data-i18n="heroBadge">BUSCADOR LOCAL & WEB</span>
+        <span data-i18n="hero_badge">BUSCADOR LOCAL & WEB</span>
       </div>
-      <h2 data-i18n="heroTitle">¿Qué quieres cocinar?</h2>
-      <p data-i18n="heroDesc">Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.</p>
+      <h2 data-i18n="hero_title">¿Qué quieres cocinar?</h2>
+      <p data-i18n="hero_desc">Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.</p>
 
-      <div class="hero-search-box">
-        <input type="text" id="home-search" data-i18n-placeholder="homeSearchPh" placeholder="Ej. pollo, pasta, tacos, ensalada..." onkeypress="if(event.key==='Enter') searchFromHome()" />
-        <button class="hero-search-btn" onclick="searchFromHome()" data-i18n="searchBtn">Buscar</button>
-      </div>
+      <form class="hero-search-box" onsubmit="event.preventDefault(); searchFromHome();">
+        <input type="search" id="home-search" enterkeyhint="search" data-i18n-placeholder="hero_placeholder" placeholder="Ej. pollo, pasta, tacos, ensalada..." />
+        <button type="submit" class="hero-search-btn" data-i18n="btn_search">Buscar</button>
+      </form>
 
       <div class="hero-chips">
-        <button class="hero-chip" onclick="quickFilter('pollo', true)" data-i18n="chipChicken">Pollo</button>
-        <button class="hero-chip" onclick="quickFilter('pasta', true)" data-i18n="chipPasta">Pasta</button>
-        <button class="hero-chip" onclick="quickFilter('carne', true)" data-i18n="chipBeef">Carne</button>
-        <button class="hero-chip" onclick="quickFilter('ensalada', true)" data-i18n="chipSalad">Ensalada</button>
-        <button class="hero-chip" onclick="surpriseRecipe()" data-i18n="chipSurprise">Sorpréndeme</button>
+        <button class="hero-chip" onclick="quickFilter('pollo', true)" data-i18n="chip_chicken">Pollo</button>
+        <button class="hero-chip" onclick="quickFilter('pasta', true)" data-i18n="chip_pasta">Pasta</button>
+        <button class="hero-chip" onclick="quickFilter('carne', true)" data-i18n="chip_beef">Carne</button>
+        <button class="hero-chip" onclick="quickFilter('ensalada', true)" data-i18n="chip_salad">Ensalada</button>
+        <button class="hero-chip" onclick="surpriseRecipe()" data-i18n="chip_surprise">Sorpréndeme</button>
       </div>
     </div>
 
@@ -105,18 +64,18 @@
 
     <!-- SECCIONES PRINCIPALES -->
     <div class="section-header">
-      <h2 data-i18n="exploreTitle">Explorar</h2>
+      <h2 data-i18n="sec_explore">Explorar</h2>
       <span class="section-sub" id="home-stats">0 recetas · 0 ing.</span>
     </div>
     <div class="pillars-list">
       <div class="pillar-row" onclick="switchTab('cocinar')">
         <div class="pillar-left">
-          <div class="shortcut-icon bg-orange-soft text-orange" style="margin:0;">
+          <div class="shortcut-icon bg-orange-soft text-orange">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
           </div>
           <div>
-            <div class="shortcut-title" data-i18n="recipesTitle">Recetario</div>
-            <div class="shortcut-sub" id="recipes-sub">Explorar guardadas y agregar nuevas (0)</div>
+            <div class="shortcut-title" data-i18n="nav_recipes">Recetario</div>
+            <div class="shortcut-sub"><span data-i18n="nav_recipes_sub">Explorar guardadas y agregar nuevas</span> (<span id="card-rec-count">0</span>)</div>
           </div>
         </div>
         <span class="chevron">›</span>
@@ -124,12 +83,12 @@
 
       <div class="pillar-row" onclick="switchTab('despensa')">
         <div class="pillar-left">
-          <div class="shortcut-icon bg-green-soft text-green" style="margin:0;">
+          <div class="shortcut-icon bg-green-soft text-green">
             <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           </div>
           <div>
-            <div class="shortcut-title">Groceries</div>
-            <div class="shortcut-sub" id="groceries-sub">0 ingredientes disponibles en casa</div>
+            <div class="shortcut-title" data-i18n="nav_groceries">Groceries</div>
+            <div class="shortcut-sub"><span id="card-pan-count">0</span> <span data-i18n="nav_groceries_sub">ingredientes disponibles en casa</span></div>
           </div>
         </div>
         <span class="chevron">›</span>
@@ -137,21 +96,21 @@
     </div>
   </main>
 
-  <!-- VISTA: RECETARIO -->
+  <!-- VISTA: RECETARIO (BUSCA AL DAR ENTER) -->
   <main id="view-cocinar" class="hidden">
-    <div class="search-row" style="margin-bottom: 10px;">
-      <input type="text" id="rec-search" data-i18n-placeholder="recSearchPh" placeholder="Buscar platillo o ingrediente..." oninput="onRecipeSearchInput()" onkeypress="if(event.key==='Enter') renderRecipes()" />
-      <button class="orange-btn" onclick="renderRecipes()" data-i18n="searchBtn">Buscar</button>
-    </div>
+    <form class="search-row" style="margin-bottom: 10px;" onsubmit="event.preventDefault(); executeRecipeSearch();">
+      <input type="search" id="rec-search" enterkeyhint="search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." oninput="handleRecipeClear()" />
+      <button type="submit" class="orange-btn" data-i18n="btn_search">Buscar</button>
+    </form>
 
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
       <div class="segment-control" style="flex:1; margin-bottom:0; margin-right:8px;">
-        <button class="seg-btn active" onclick="setFilter('todas', this)" data-i18n="filterAll">Todas</button>
-        <button class="seg-btn" onclick="setFilter('Ensalada', this)" data-i18n="filterSalad">Ensalada</button>
-        <button class="seg-btn" onclick="setFilter('Plato fuerte', this)" data-i18n="filterMain">Fuerte</button>
-        <button class="seg-btn" onclick="setFilter('Postre', this)" data-i18n="filterDessert">Postre</button>
+        <button class="seg-btn active" onclick="setFilter('todas', this)" data-i18n="cat_all">Todas</button>
+        <button class="seg-btn" onclick="setFilter('Ensalada', this)" data-i18n="cat_salad">Ensalada</button>
+        <button class="seg-btn" onclick="setFilter('Plato fuerte', this)" data-i18n="cat_main">Fuerte</button>
+        <button class="seg-btn" onclick="setFilter('Postre', this)" data-i18n="cat_dessert">Postre</button>
       </div>
-      <button class="orange-btn" style="padding: 8px 12px; font-size: 13px; white-space: nowrap;" onclick="switchTab('agregar')" data-i18n="newBtn">+ Nueva</button>
+      <button class="orange-btn" style="padding: 8px 12px; font-size: 13px; white-space: nowrap;" onclick="switchTab('agregar')" data-i18n="btn_new">+ Nueva</button>
     </div>
 
     <div id="recipes-list"></div>
@@ -160,94 +119,87 @@
   <!-- VISTA: NUEVA RECETA -->
   <main id="view-agregar" class="hidden">
     <div class="white-card" style="border-left: 4px solid var(--orange);">
-      <span class="recipe-cat" data-i18n="extractorTag">EXTRACTOR DE ARTÍCULO WEB</span>
-      <h2 style="margin: 4px 0 8px;" data-i18n="importUrlTitle">Importar desde enlace</h2>
-      <p class="muted-text" data-i18n="importUrlDesc">Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.</p>
-      <div class="search-row">
+      <span class="recipe-cat" data-i18n="ext_tag">EXTRACTOR DE ARTÍCULO WEB</span>
+      <h2 style="margin: 4px 0 8px;" data-i18n="ext_title">Importar desde enlace</h2>
+      <p class="muted-text" data-i18n="ext_desc">Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.</p>
+      <form class="search-row" onsubmit="event.preventDefault(); extractRecipeFromUrl();">
         <input type="url" id="import-recipe-url" placeholder="https://..." />
-        <button class="orange-btn" id="btn-extract" onclick="extractRecipeFromUrl()" data-i18n="extractBtn">Extraer</button>
-      </div>
+        <button type="submit" class="orange-btn" data-i18n="btn_extract">Extraer</button>
+      </form>
     </div>
 
     <div class="white-card">
-      <h2 style="margin-bottom: 12px;" data-i18n="saveLocalTitle">Guardar en Recetario</h2>
-      <input type="text" id="rec-name" class="form-input" data-i18n-placeholder="recNamePh" placeholder="Nombre del platillo (ej. Pollo al limón)" />
+      <h2 style="margin-bottom: 12px;" data-i18n="form_title">Guardar en Recetario</h2>
+      <input type="text" id="rec-name" class="form-input" data-i18n-placeholder="form_name" placeholder="Nombre del platillo (ej. Pollo al limón)" />
       <select id="rec-cat" class="form-input">
-        <option value="Plato fuerte" data-i18n="catMain">Plato fuerte</option>
-        <option value="Ensalada" data-i18n="catSalad">Ensalada</option>
-        <option value="Postre" data-i18n="catDessert">Postre</option>
+        <option value="Plato fuerte">Plato fuerte / Main</option>
+        <option value="Ensalada">Ensalada / Salad</option>
+        <option value="Postre">Postre / Dessert</option>
       </select>
-      <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="recIngPh" placeholder="Ingredientes separados por coma" />
-      <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="recStepsPh" placeholder="Pasos de preparación"></textarea>
-      <button class="orange-btn full-btn" onclick="saveRecipe()" data-i18n="saveRecipeBtn">Guardar Receta</button>
+      <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="form_ing" placeholder="Ingredientes separados por coma" />
+      <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="form_steps" placeholder="Pasos de preparación"></textarea>
+      <button class="orange-btn full-btn" onclick="saveRecipe()" data-i18n="btn_save_rec">Guardar Receta</button>
     </div>
   </main>
 
   <!-- VISTA: GROCERIES -->
   <main id="view-despensa" class="hidden">
     <div class="white-card">
-      <h2 data-i18n="availableIngTitle">Ingredientes disponibles</h2>
-      <p class="muted-text" data-i18n="availableIngDesc">Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.</p>
+      <h2 data-i18n="groc_title">Ingredientes disponibles</h2>
+      <p class="muted-text" data-i18n="groc_desc">Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.</p>
       <div id="pantry-pills" class="pills-box"></div>
-      <div class="search-row" style="margin-top: 12px;">
-        <input type="text" id="manual-ing" data-i18n-placeholder="addIngPh" placeholder="Añadir ingrediente..." onkeypress="if(event.key==='Enter') addManualPantry()" />
-        <button class="orange-btn" onclick="addManualPantry()" data-i18n="addBtn">Añadir</button>
-      </div>
+      <form class="search-row" style="margin-top: 12px;" onsubmit="event.preventDefault(); addManualPantry();">
+        <input type="text" id="manual-ing" data-i18n-placeholder="groc_placeholder" placeholder="Añadir ingrediente..." />
+        <button type="submit" class="orange-btn" data-i18n="btn_add">Añadir</button>
+      </form>
     </div>
   </main>
 
-  <!-- VISTA: AJUSTES (IDIOMA, CONEXIONES Y RESPALDO) -->
+  <!-- VISTA: AJUSTES -->
   <main id="view-ajustes" class="hidden">
-    <!-- Selector de Idioma -->
     <div class="white-card">
-      <div class="section-header" style="margin: 0 0 6px;">
-        <h2 data-i18n="langTitle">Idioma · Language</h2>
-      </div>
-      <p class="muted-text" data-i18n="langDesc">Se detecta automáticamente según tu dispositivo, o puedes elegirlo manualmente.</p>
+      <h2 style="margin-bottom: 6px;" data-i18n="set_lang_title">Idioma / Language</h2>
+      <p class="muted-text" data-i18n="set_lang_desc">Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.</p>
       <div class="segment-control" style="margin-bottom: 0;">
-        <button class="seg-btn" id="lang-auto" onclick="setLanguage('auto')" data-i18n="langAuto">Automático</button>
         <button class="seg-btn" id="lang-es" onclick="setLanguage('es')">Español</button>
         <button class="seg-btn" id="lang-en" onclick="setLanguage('en')">English</button>
       </div>
     </div>
 
-    <!-- Conexiones -->
     <div class="white-card">
       <div class="section-header" style="margin: 0 0 8px;">
-        <h2 data-i18n="connTitle">Conexiones · Apple Shortcuts</h2>
+        <h2 data-i18n="set_conn_title">Conexiones · Apple Shortcuts</h2>
       </div>
-      <p class="muted-text" id="last-sync-label">Última sincronización: Aún sin sincronizar</p>
+      <p class="muted-text" id="last-sync-label">Última sincronización: —</p>
 
-      <label class="field-label" data-i18n="readShortcutLbl">1. Atajo de Lectura (Lee Groceries y abre Foodie)</label>
+      <label class="field-label" data-i18n="set_read_lbl">1. Atajo de Lectura (Lee Groceries y abre Foodie)</label>
       <div class="search-row" style="margin-bottom: 14px;">
-        <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Foodie" />
-        <button class="chip" onclick="saveShortcutConfig(); runReadShortcut()" data-i18n="testBtn">Probar</button>
+        <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Cocina" />
+        <button class="chip" onclick="saveShortcutConfig(); runReadShortcut()" data-i18n="btn_test">Probar</button>
       </div>
 
-      <label class="field-label" data-i18n="writeShortcutLbl">2. Atajo de Escritura (Anota faltantes en Groceries)</label>
+      <label class="field-label" data-i18n="set_write_lbl">2. Atajo de Escritura (Anota faltantes en Groceries)</label>
       <div class="search-row" style="margin-bottom: 14px;">
         <input type="text" id="cfg-write-shortcut" placeholder="Ej. Agregar Groceries" />
-        <button class="chip" onclick="saveShortcutConfig(); sendMissingToReminders(['test'])" data-i18n="testBtn">Probar</button>
+        <button class="chip" onclick="saveShortcutConfig(); sendMissingToReminders(['prueba'])" data-i18n="btn_test">Probar</button>
       </div>
 
-      <button class="orange-btn full-btn" onclick="saveShortcutConfig()" data-i18n="saveShortcutsBtn">Guardar nombres de Atajos</button>
+      <button class="orange-btn full-btn" onclick="saveShortcutConfig()" data-i18n="btn_save_shortcuts">Guardar nombres de Atajos</button>
     </div>
 
-    <!-- Enlace Base -->
     <div class="white-card">
-      <h2 data-i18n="connUrlTitle">Enlace de Conexión</h2>
-      <p class="muted-text" data-i18n="connUrlDesc">Usa esta URL en tu atajo de lectura seguido de <code>?items=</code></p>
+      <h2 data-i18n="set_url_title">Enlace de Conexión</h2>
+      <p class="muted-text" data-i18n="set_url_desc">Usa esta URL en tu atajo de lectura seguido de ?items=</p>
       <div class="url-box" id="app-url-display"></div>
-      <button class="chip full-btn" style="margin-top: 10px;" onclick="copyAppUrl()" data-i18n="copyUrlBtn">Copiar enlace base</button>
+      <button class="chip full-btn" style="margin-top: 10px;" onclick="copyAppUrl()" data-i18n="btn_copy_url">Copiar enlace base</button>
     </div>
 
-    <!-- Respaldo JSON -->
     <div class="white-card">
-      <h2 data-i18n="backupTitle">Datos y Respaldo Local</h2>
-      <p class="muted-text" data-i18n="backupDesc">Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.</p>
+      <h2 data-i18n="set_backup_title">Datos y Respaldo Local</h2>
+      <p class="muted-text" data-i18n="set_backup_desc">Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.</p>
       <div class="row-btns">
-        <button class="chip full-btn" onclick="exportDB()" data-i18n="exportBtn">Exportar JSON</button>
-        <button class="chip full-btn" onclick="document.getElementById('import-file').click()" data-i18n="importBtn">Importar JSON</button>
+        <button class="chip full-btn" onclick="exportDB()" data-i18n="btn_export">Exportar JSON</button>
+        <button class="chip full-btn" onclick="document.getElementById('import-file').click()" data-i18n="btn_import">Importar JSON</button>
       </div>
       <input type="file" id="import-file" class="hidden" accept=".json" onchange="importDB(event)" />
     </div>
@@ -262,7 +214,7 @@
       <h2 id="modal-rec-title" style="font-size: 22px; margin: 4px 0 10px;">Platillo</h2>
       <div id="modal-rec-status"></div>
       <div id="modal-rec-ings" style="margin: 12px 0;"></div>
-      <div id="modal-rec-steps" style="font-size: 14px; color: #3a3a3c; line-height: 1.5; white-space: pre-line; margin-top: 12px;"></div>
+      <div id="modal-rec-steps" style="font-size: 14px; line-height: 1.5; white-space: pre-line; margin-top: 12px;"></div>
       <div id="modal-actions" style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px;"></div>
     </div>
   </div>
