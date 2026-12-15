@@ -66,9 +66,9 @@ const I18N = {
     btn_save_rec: "Guardar Receta",
     sec_notes: "Notas y consejos",
     meta_servings: "Porciones",
-    meta_prep: "Preparación",
+    meta_prep: "Prep",
     meta_cook: "Cocción",
-    meta_rest: "Reposo / Pasivo",
+    meta_rest: "Reposo",
     groc_title: "Ingredientes disponibles",
     groc_desc: "Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.",
     groc_placeholder: "Añadir ingrediente...",
@@ -103,9 +103,14 @@ const I18N = {
     tap_to_read: "Toca para abrir",
     btn_cooking_mode: "Modo Cocina",
     cooking_on: "Modo Cocina activo · Pantalla encendida",
+    quick_groceries: "Groceries",
+    quick_save: "Guardar",
+    quick_saved: "Guardada",
+    quick_share: "Compartir",
     toast_saved_rec: "Receta guardada en el recetario",
     toast_deleted_rec: "Receta eliminada",
     toast_copied: "Enlace copiado al portapapeles",
+    toast_shared: "Receta copiada para compartir",
     toast_saved_cfg: "Configuración guardada",
     toast_imported: "Recetas importadas correctamente",
     toast_exported: "Respaldo JSON descargado",
@@ -163,9 +168,9 @@ const I18N = {
     btn_save_rec: "Save Recipe",
     sec_notes: "Notes & tips",
     meta_servings: "Servings",
-    meta_prep: "Prep time",
-    meta_cook: "Cook time",
-    meta_rest: "Rest / Passive",
+    meta_prep: "Prep",
+    meta_cook: "Cook",
+    meta_rest: "Rest",
     groc_title: "Available ingredients",
     groc_desc: "Tap an ingredient to remove it or add what you have at home.",
     groc_placeholder: "Add ingredient...",
@@ -200,9 +205,14 @@ const I18N = {
     tap_to_read: "Tap to open",
     btn_cooking_mode: "Cooking Mode",
     cooking_on: "Cooking Mode on · Screen stays awake",
+    quick_groceries: "Groceries",
+    quick_save: "Save",
+    quick_saved: "Saved",
+    quick_share: "Share",
     toast_saved_rec: "Recipe saved to Cookbook",
     toast_deleted_rec: "Recipe deleted",
     toast_copied: "Link copied to clipboard",
+    toast_shared: "Recipe copied to share",
     toast_saved_cfg: "Settings saved",
     toast_imported: "Recipes imported successfully",
     toast_exported: "JSON backup downloaded",
@@ -717,7 +727,7 @@ function updateHomeStats() {
   };
 }
 
-// 6. Búsqueda, Modo Cocina y Página Completa de Receta
+// 6. Búsqueda, Modo Cocina y Vista Póster de Receta
 function searchFromHome() {
   const input = document.getElementById('home-search');
   const q = input.value.trim();
@@ -812,59 +822,84 @@ function toggleCookingMode() {
   setCookingModeState(!isCookingMode);
 }
 
+function shareRecipeText(recipe) {
+  const parts = [recipe.name];
+  if (recipe.intro) parts.push(recipe.intro);
+  if (recipe.ingredients?.length) {
+    parts.push(`${currentLang === 'en' ? 'Ingredients' : 'Ingredientes'}: ${recipe.ingredients.join(', ')}`);
+  }
+  if (recipe.steps) {
+    parts.push(`${currentLang === 'en' ? 'Method' : 'Método'}:\n${recipe.steps}`);
+  }
+  const text = parts.join('\n\n');
+  if (navigator.share) {
+    navigator.share({ title: recipe.name, text }).catch(() => {});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(text);
+    showToast(t('toast_shared'));
+  }
+}
+
 function openRecipePage(recipe, isFromWeb, allowAnother = false) {
   setCookingModeState(false);
 
   const have = recipe.ingredients.filter(i => hasIngredient(i));
   const miss = recipe.ingredients.filter(i => !hasIngredient(i));
 
-  const forkIconBig = `<svg width="42" height="42" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
+  const forkIconBig = `<svg width="56" height="56" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>`;
 
   const imgBox = document.getElementById('detail-rec-img');
   imgBox.innerHTML = recipe.thumb
-    ? `<img src="${recipe.thumb}" alt="${recipe.name}" class="detail-hero-img" />`
-    : `<div class="detail-hero-placeholder">${forkIconBig}</div>`;
+    ? `<img src="${recipe.thumb}" alt="${recipe.name}" class="poster-hero-img" />`
+    : `<div class="poster-hero-placeholder">${forkIconBig}</div>`;
 
   document.getElementById('detail-rec-cat').innerText = isFromWeb
     ? `WEB · ${formatCatLabel(recipe.category)}`
     : formatCatLabel(recipe.category);
   document.getElementById('detail-rec-title').innerText = recipe.name;
 
-  // Introducción breve
-  const introEl = document.getElementById('detail-rec-intro');
-  if (recipe.intro && recipe.intro.trim()) {
-    introEl.innerText = recipe.intro.trim();
-    introEl.classList.remove('hidden');
-  } else {
-    introEl.innerText = '';
-    introEl.classList.add('hidden');
-  }
+  // Línea de metadatos centrada bajo el título
+  const metaChunks = [
+    recipe.servings ? `${t('meta_servings')}: ${recipe.servings}` : '',
+    recipe.prepTime ? `${t('meta_prep')}: ${recipe.prepTime}` : '',
+    recipe.cookTime ? `${t('meta_cook')}: ${recipe.cookTime}` : '',
+    recipe.restTime ? `${t('meta_rest')}: ${recipe.restTime}` : ''
+  ].filter(Boolean);
 
-  // Porciones y Tiempos (preparación, cocción, reposo/pasivo)
-  const metaGrid = document.getElementById('detail-rec-meta');
-  const metaItems = [
-    { label: t('meta_servings'), value: recipe.servings },
-    { label: t('meta_prep'), value: recipe.prepTime },
-    { label: t('meta_cook'), value: recipe.cookTime },
-    { label: t('meta_rest'), value: recipe.restTime }
-  ].filter(m => m.value && String(m.value).trim());
+  const metaLineEl = document.getElementById('detail-rec-meta-line');
+  metaLineEl.innerHTML = metaChunks.join('<span class="poster-meta-sep">|</span>');
 
-  if (metaItems.length > 0) {
-    metaGrid.innerHTML = metaItems
-      .map(m => `
-        <div class="meta-pill">
-          <span class="meta-pill-label">${m.label}</span>
-          <span class="meta-pill-value">${m.value}</span>
-        </div>
-      `)
-      .join('');
-    metaGrid.classList.remove('hidden');
-  } else {
-    metaGrid.innerHTML = '';
-    metaGrid.classList.add('hidden');
-  }
+  // Acciones rápidas (Groceries, Guardar/Guardada, Compartir)
+  const quickRow = document.getElementById('detail-quick-actions');
+  const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
+  const groceriesAction = miss.length > 0
+    ? `onclick="sendMissingToReminders(${encodedMiss})"`
+    : `onclick="switchTab('despensa')"`;
 
-  // Disponibilidad en Groceries
+  const saveActionBtn = isFromWeb
+    ? `<button type="button" class="poster-quick-btn" onclick="saveWebRecipe('${recipe.webId}')">
+         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+         <span>${t('quick_save')}</span>
+       </button>`
+    : `<button type="button" class="poster-quick-btn" onclick="showToast('${t('quick_saved')}')">
+         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+         <span>${t('quick_saved')}</span>
+       </button>`;
+
+  const sharePayload = encodeURIComponent(JSON.stringify(recipe));
+  quickRow.innerHTML = `
+    <button type="button" class="poster-quick-btn" ${groceriesAction}>
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>${t('quick_groceries')}</span>
+    </button>
+    ${saveActionBtn}
+    <button type="button" class="poster-quick-btn" onclick="shareRecipeText(JSON.parse(decodeURIComponent('${sharePayload}')))">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+      <span>${t('quick_share')}</span>
+    </button>
+  `;
+
+  // Estado en Groceries
   const statusBox = document.getElementById('detail-rec-status');
   if (miss.length === 0) {
     statusBox.innerHTML = `<div class="alert-ready">${currentLang === 'en' ? 'You have all ingredients at home!' : '¡Tienes todos los ingredientes en casa!'}</div>`;
@@ -876,6 +911,16 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     `;
   }
 
+  // Introducción
+  const introEl = document.getElementById('detail-rec-intro');
+  if (recipe.intro && recipe.intro.trim()) {
+    introEl.innerText = recipe.intro.trim();
+    introEl.classList.remove('hidden');
+  } else {
+    introEl.innerText = '';
+    introEl.classList.add('hidden');
+  }
+
   // Ingredientes en orden de uso
   document.getElementById('detail-rec-ings').innerHTML = `
     <div class="modal-subhead">
@@ -885,7 +930,7 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     ${miss.map(i => `<span class="ing-tag need" onclick="this.classList.toggle('checked')">+ ${i}</span>`).join('')}
   `;
 
-  // Método / Pasos en orden cronológico
+  // Preparación / Método
   const stepsCard = document.getElementById('detail-steps-card');
   const stepsBox = document.getElementById('detail-rec-steps');
   const stepsLines = (recipe.steps || '')
@@ -914,16 +959,11 @@ function openRecipePage(recipe, isFromWeb, allowAnother = false) {
     notesBox.innerText = '';
   }
 
-  // Acciones
+  // Acciones secundarias
   const actionsBox = document.getElementById('detail-actions');
   let buttonsHtml = '';
 
-  if (isFromWeb) {
-    buttonsHtml += `<button type="button" class="orange-btn full-btn" onclick="saveWebRecipe('${recipe.webId}')">${currentLang === 'en' ? '+ Save to Cookbook' : '+ Guardar en Recetario'}</button>`;
-  }
-
   if (miss.length > 0) {
-    const encodedMiss = JSON.stringify(miss).replace(/"/g, '&quot;');
     buttonsHtml += `<button type="button" class="btn-send-missing" onclick="sendMissingToReminders(${encodedMiss})">${currentLang === 'en' ? 'Add missing to Groceries' : 'Anotar faltantes en Groceries'}</button>`;
   }
 
@@ -1311,6 +1351,8 @@ function switchTab(tab, direction = 'forward') {
   const nextEl = document.getElementById('view-' + tab);
   nextEl.classList.remove('hidden');
   nextEl.classList.add(direction === 'back' ? 'anim-enter-left' : 'anim-enter-right');
+
+  document.body.classList.toggle('viewing-recipe-poster', tab === 'receta');
 
   currentView = tab;
   applyTranslations();
