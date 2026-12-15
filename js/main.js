@@ -1,0 +1,205 @@
+import { state } from './state.js';
+import { applyTranslations } from './i18n.js';
+import { exportDB, importDB } from './db.js';
+import { extractRecipeFromUrl } from './api.js';
+import {
+  registerBeforeLeaveHook,
+  updateHeaderForView,
+  updateCatalogCountPill,
+  switchTab,
+  goBack,
+  initEdgeSwipe
+} from './navigation.js';
+import {
+  loadShortcutConfigUI,
+  saveShortcutConfig,
+  updateSyncLabel,
+  runReadShortcut,
+  sendMissingToReminders,
+  copyAppUrl,
+  parseIncomingUrlParams
+} from './shortcuts.js';
+import {
+  getMissingIngredients,
+  renderPantry,
+  addFromGrocerySearch,
+  addFromGrocerySearchOrFilter,
+  removePantry
+} from './pantry.js';
+import {
+  renderRecipes,
+  setFilter,
+  cycleCategoryFilter,
+  executeRecipeSearch,
+  searchFromHome,
+  quickFilter,
+  surpriseRecipe,
+  setCookingModeState,
+  toggleCookingMode,
+  openRecipeDetail,
+  openRecipeDetailObject,
+  saveCurrentWebRecipe,
+  deleteCurrentRecipe,
+  shareCurrentRecipe,
+  saveRecipe,
+  refreshAll
+} from './recipes.js';
+
+function setLanguage(lang) {
+  if (lang !== 'es' && lang !== 'en') return;
+  state.currentLang = lang;
+  localStorage.setItem('foodie_lang', lang);
+  applyTranslations();
+  updateSyncLabel();
+  updateCatalogCountPill();
+  refreshAll();
+}
+
+function bindEvents() {
+  // Header global
+  document.getElementById('back-btn')?.addEventListener('click', goBack);
+  document.getElementById('settings-header-btn')?.addEventListener('click', () => switchTab('ajustes'));
+
+  // Home
+  document.getElementById('home-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    searchFromHome();
+  });
+
+  document.querySelectorAll('#view-home .hero-chip[data-quick-term]').forEach((btn) => {
+    btn.addEventListener('click', () => quickFilter(btn.dataset.quickTerm, true));
+  });
+
+  document.querySelector('#view-home .hero-chip[data-action="surprise"]')?.addEventListener('click', surpriseRecipe);
+
+  document.getElementById('proactive-card')?.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-action]');
+    if (!card) return;
+    const action = card.dataset.action;
+    if (action === 'open-local-recipe') openRecipeDetail(card.dataset.id);
+    else if (action === 'open-proactive-web') openRecipeDetailObject(state.homeProactiveWebIdea);
+    else if (action === 'switch-tab') switchTab(card.dataset.tab);
+  });
+
+  document.querySelectorAll('#view-home .pillar-row[data-tab]').forEach((row) => {
+    row.addEventListener('click', () => switchTab(row.dataset.tab));
+  });
+
+  // Recetario
+  document.getElementById('rec-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    executeRecipeSearch();
+  });
+  document.getElementById('rec-search')?.addEventListener('input', renderRecipes);
+  document.getElementById('rec-filter-cycle-btn')?.addEventListener('click', cycleCategoryFilter);
+
+  document.querySelectorAll('#view-cocinar .seg-btn[data-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => setFilter(btn.dataset.cat, btn));
+  });
+
+  document.getElementById('recipes-list')?.addEventListener('click', (e) => {
+    const webBtn = e.target.closest('[data-action="execute-recipe-search"]');
+    if (webBtn) {
+      executeRecipeSearch();
+      return;
+    }
+    const card = e.target.closest('.catalog-item-card');
+    if (!card) return;
+    if (card.dataset.recipeId) {
+      openRecipeDetail(card.dataset.recipeId);
+    } else if (card.dataset.webIndex !== undefined) {
+      openRecipeDetailObject(state.webSearchResults[Number(card.dataset.webIndex)]);
+    }
+  });
+
+  document.getElementById('rec-fab-add')?.addEventListener('click', () => switchTab('agregar'));
+  document.getElementById('rec-fab-surprise')?.addEventListener('click', surpriseRecipe);
+
+  // Vista póster de receta
+  document.getElementById('poster-back-btn')?.addEventListener('click', goBack);
+  document.getElementById('cooking-mode-btn')?.addEventListener('click', toggleCookingMode);
+
+  const handleDetailAction = (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    if (action === 'save-web-recipe') saveCurrentWebRecipe();
+    else if (action === 'send-missing') sendMissingToReminders(getMissingIngredients(state.currentDetailRecipe?.ingredientes || []));
+    else if (action === 'share-recipe') shareCurrentRecipe();
+    else if (action === 'surprise-recipe') surpriseRecipe();
+    else if (action === 'delete-recipe') deleteCurrentRecipe();
+  };
+
+  document.getElementById('detail-quick-actions')?.addEventListener('click', handleDetailAction);
+  document.getElementById('detail-actions')?.addEventListener('click', handleDetailAction);
+
+  document.getElementById('detail-rec-ings')?.addEventListener('click', (e) => {
+    const tag = e.target.closest('.ing-tag');
+    if (tag) tag.classList.toggle('checked');
+  });
+
+  document.getElementById('detail-rec-steps')?.addEventListener('click', (e) => {
+    const step = e.target.closest('.step-line');
+    if (step) step.classList.toggle('checked');
+  });
+
+  // Nueva receta
+  document.getElementById('extract-url-btn')?.addEventListener('click', extractRecipeFromUrl);
+  document.getElementById('save-recipe-btn')?.addEventListener('click', saveRecipe);
+
+  // Groceries
+  document.getElementById('pantry-search-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    addFromGrocerySearchOrFilter(refreshAll);
+  });
+  document.getElementById('pantry-search')?.addEventListener('input', renderPantry);
+  document.getElementById('pantry-add-btn')?.addEventListener('click', () => addFromGrocerySearch(refreshAll));
+
+  document.getElementById('pantry-grouped-list')?.addEventListener('click', (e) => {
+    const card = e.target.closest('[data-pantry-index]');
+    if (!card) return;
+    removePantry(Number(card.dataset.pantryIndex), refreshAll);
+  });
+
+  document.getElementById('pantry-sync-fab')?.addEventListener('click', runReadShortcut);
+
+  // Ajustes
+  document.getElementById('lang-es')?.addEventListener('click', () => setLanguage('es'));
+  document.getElementById('lang-en')?.addEventListener('click', () => setLanguage('en'));
+
+  document.getElementById('test-read-shortcut-btn')?.addEventListener('click', () => {
+    saveShortcutConfig();
+    runReadShortcut();
+  });
+  document.getElementById('test-write-shortcut-btn')?.addEventListener('click', () => {
+    saveShortcutConfig();
+    sendMissingToReminders(['prueba']);
+  });
+  document.getElementById('save-shortcuts-btn')?.addEventListener('click', saveShortcutConfig);
+  document.getElementById('copy-url-btn')?.addEventListener('click', copyAppUrl);
+  document.getElementById('export-db-btn')?.addEventListener('click', exportDB);
+  document.getElementById('import-db-btn')?.addEventListener('click', () => {
+    document.getElementById('import-file')?.click();
+  });
+  document.getElementById('import-file')?.addEventListener('change', async (e) => {
+    const count = await importDB(e);
+    if (count > 0) await refreshAll();
+  });
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
+  registerBeforeLeaveHook((fromView, toView) => {
+    if (fromView === 'receta' && toView !== 'receta') {
+      setCookingModeState(false);
+    }
+  });
+
+  bindEvents();
+  initEdgeSwipe();
+  parseIncomingUrlParams();
+  loadShortcutConfigUI();
+  applyTranslations();
+  updateSyncLabel();
+  updateHeaderForView(state.currentView);
+  await refreshAll();
+});

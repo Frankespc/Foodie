@@ -1,0 +1,458 @@
+import { state } from './state.js';
+import { t } from './i18n.js';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js';
+
+export async function renderProactiveHomeCard(recipes) {
+  const container = document.getElementById('proactive-card');
+  if (!container) return;
+
+  if (recipes.length > 0 && state.pantry.length > 0) {
+    const readyRec = recipes.find((r) => getMissingIngredients(r.ingredientes).length === 0);
+    if (readyRec) {
+      container.innerHTML = `
+        <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${readyRec.id}" role="button" tabindex="0">
+          <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
+          <h3 class="card-heading">${escapeHtml(readyRec.nombre)}</h3>
+          <p class="muted-text">${escapeHtml((readyRec.ingredientes || []).slice(0, 5).join(', '))}</p>
+          <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
+        </div>
+      `;
+      return;
+    }
+  }
+
+  if (state.pantry.length > 0) {
+    const seed = state.pantry[0];
+    const webMatches = await searchWebRecipes(seed);
+    if (webMatches.length > 0) {
+      const idea = webMatches[0];
+      state.homeProactiveWebIdea = idea;
+      container.innerHTML = `
+        <div class="white-card card-accent-orange" data-action="open-proactive-web" role="button" tabindex="0">
+          <span class="recipe-cat">${escapeHtml(t('proactive_web_tag'))}</span>
+          <h3 class="card-heading">${escapeHtml(idea.nombre)}</h3>
+          <p class="muted-text">${escapeHtml(t('proactive_web_desc'))}</p>
+          <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
+        </div>
+      `;
+      return;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
+      <span class="recipe-cat">${escapeHtml(t('proactive_empty_tag'))}</span>
+      <h3 class="card-heading">${escapeHtml(t('proactive_empty_title'))}</h3>
+      <p class="muted-text">${escapeHtml(t('proactive_empty_desc'))}</p>
+      <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
+    </div>
+  `;
+}
+
+function getCategoryGroupLabel(cat) {
+  if (cat === 'Ensalada') return t('group_salad');
+  if (cat === 'Postre') return t('group_dessert');
+  return t('group_main');
+}
+
+function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1) {
+  const missing = getMissingIngredients(rec.ingredientes || []);
+  const metaParts = [];
+  if (rec.prepTime) metaParts.push(rec.prepTime);
+  else if (rec.cookTime) metaParts.push(rec.cookTime);
+  if (rec.servings) metaParts.push(rec.servings);
+
+  const statusText = rec.isWeb
+    ? t('web_badge')
+    : (missing.length === 0 ? t('status_ready') : t('status_missing', missing.length));
+
+  const subLine = [metaParts.join(' · '), statusText].filter(Boolean).join(' · ');
+
+  const mediaHtml = rec.imagen
+    ? `<img class="catalog-item-thumb" src="${escapeHtml(rec.imagen)}" alt="${escapeHtml(rec.nombre)}" loading="lazy" />`
+    : `<div class="catalog-item-badge" aria-hidden="true">🍽️</div>`;
+
+  const dataAttr = rec.isWeb
+    ? `data-web-index="${indexInWeb}"`
+    : `data-recipe-id="${rec.id}"`;
+
+  return `
+    <div class="catalog-item-card" ${dataAttr} role="button" tabindex="0">
+      ${mediaHtml}
+      <div class="catalog-item-body">
+        <div class="catalog-item-title">${escapeHtml(rec.nombre)}</div>
+        <div class="catalog-item-sub">${escapeHtml(subLine)}</div>
+      </div>
+    </div>
+  `;
+}
+
+export async function renderRecipes() {
+  const listEl = document.getElementById('recipes-list');
+  if (!listEl) return;
+
+  const allRecipes = await getAllRecipes();
+  const pill = document.getElementById('header-count-pill');
+  if (pill) {
+    pill.dataset.recCount = String(allRecipes.length);
+    if (state.currentView === 'cocinar') updateCatalogCountPill(allRecipes.length);
+  }
+
+  const query = normalizeText(document.getElementById('rec-search')?.value || '');
+
+  const filtered = allRecipes.filter((rec) => {
+    const catMatch = state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter;
+    if (!catMatch) return false;
+    if (!query) return true;
+    const inName = normalizeText(rec.nombre).includes(query);
+    const inIngs = (rec.ingredientes || []).some((i) => normalizeText(i).includes(query));
+    return inName || inIngs;
+  });
+
+  const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre'];
+  const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [] };
+
+  filtered.forEach((rec) => {
+    const key = groupsOrder.includes(rec.categoria) ? rec.categoria : 'Plato fuerte';
+    grouped[key].push(rec);
+  });
+
+  let html = '';
+  groupsOrder.forEach((catKey) => {
+    const items = grouped[catKey];
+    if (items.length > 0) {
+      html += `
+        <section>
+          <div class="catalog-group-title">${escapeHtml(getCategoryGroupLabel(catKey))}</div>
+          <div class="catalog-group-items">
+            ${items.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
+          </div>
+        </section>
+      `;
+    }
+  });
+
+  if (state.isSearchingWeb) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
+        <div class="catalog-group-items">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+    `;
+  } else if (state.webSearchResults.length > 0) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
+        <div class="catalog-group-items">
+          ${state.webSearchResults.map((r, idx) => buildUnifiedRecipeRowHtml(r, idx)).join('')}
+        </div>
+      </section>
+    `;
+  } else if (query && query !== state.webSearchQuery) {
+    html += `
+      <button type="button" class="chip full-btn" data-action="execute-recipe-search">
+        ${escapeHtml(t('web_search_cta', document.getElementById('rec-search')?.value || ''))}
+      </button>
+    `;
+  }
+
+  if (!html) {
+    html = `
+      <div class="white-card empty-state-card">
+        <h3 class="card-heading">${escapeHtml(t('no_recipes_title'))}</h3>
+        <p class="muted-text">${escapeHtml(t('no_recipes_desc'))}</p>
+      </div>
+    `;
+  }
+
+  listEl.innerHTML = html;
+}
+
+export function setFilter(cat, btnEl) {
+  state.currentFilter = cat;
+  document.querySelectorAll('#view-cocinar .seg-btn').forEach((b) => b.classList.remove('active'));
+  if (btnEl) {
+    btnEl.classList.add('active');
+  } else {
+    const target = document.querySelector(`#view-cocinar .seg-btn[data-cat="${cat}"]`);
+    target?.classList.add('active');
+  }
+  renderRecipes();
+}
+
+export function cycleCategoryFilter() {
+  const order = ['todas', 'Plato fuerte', 'Ensalada', 'Postre'];
+  const nextIdx = (order.indexOf(state.currentFilter) + 1) % order.length;
+  setFilter(order[nextIdx]);
+}
+
+export async function executeRecipeSearch() {
+  const rawQuery = (document.getElementById('rec-search')?.value || '').trim();
+  if (!rawQuery) {
+    state.webSearchResults = [];
+    state.webSearchQuery = '';
+    renderRecipes();
+    return;
+  }
+
+  state.webSearchQuery = normalizeText(rawQuery);
+  state.isSearchingWeb = true;
+  renderRecipes();
+
+  state.webSearchResults = await searchWebRecipes(rawQuery);
+  state.isSearchingWeb = false;
+  renderRecipes();
+}
+
+export function searchFromHome() {
+  const q = (document.getElementById('home-search')?.value || '').trim();
+  const recInput = document.getElementById('rec-search');
+  if (recInput) recInput.value = q;
+  switchTab('cocinar');
+  if (q) executeRecipeSearch();
+}
+
+export function quickFilter(term, goToRecipes = false) {
+  const recInput = document.getElementById('rec-search');
+  if (recInput) recInput.value = term;
+  if (goToRecipes) switchTab('cocinar');
+  executeRecipeSearch();
+}
+
+export async function surpriseRecipe() {
+  const localRecipes = await getAllRecipes();
+  const webIdea = await getRandomWebRecipe();
+  if (webIdea) {
+    openRecipeDetailObject(webIdea);
+    return;
+  }
+  if (localRecipes.length > 0) {
+    const pick = localRecipes[Math.floor(Math.random() * localRecipes.length)];
+    openRecipeDetail(pick.id);
+  }
+}
+
+export function setCookingModeState(active) {
+  state.isCookingMode = Boolean(active);
+  const page = document.getElementById('view-receta');
+  const btn = document.getElementById('cooking-mode-btn');
+  page?.classList.toggle('cooking-active', state.isCookingMode);
+  btn?.classList.toggle('active', state.isCookingMode);
+  if (btn) {
+    const span = btn.querySelector('span');
+    if (span) span.textContent = state.isCookingMode ? t('btn_cooking_active') : t('btn_cooking_mode');
+  }
+}
+
+export function toggleCookingMode() {
+  setCookingModeState(!state.isCookingMode);
+}
+
+export async function openRecipeDetail(id) {
+  const rec = await getRecipeById(id);
+  if (rec) openRecipeDetailObject(rec);
+}
+
+export function openRecipeDetailObject(rec) {
+  if (!rec) return;
+  state.currentDetailRecipe = rec;
+  setCookingModeState(false);
+
+  const imgBox = document.getElementById('detail-rec-img');
+  if (imgBox) {
+    imgBox.innerHTML = rec.imagen
+      ? `<img class="poster-hero-img" src="${escapeHtml(rec.imagen)}" alt="${escapeHtml(rec.nombre)}" />`
+      : `<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>`;
+  }
+
+  document.getElementById('detail-rec-cat').textContent = rec.isWeb
+    ? t('web_badge')
+    : (rec.categoria || 'RECETA').toUpperCase();
+  document.getElementById('detail-rec-title').textContent = rec.nombre || '';
+
+  const metaItems = [];
+  if (rec.servings) metaItems.push(t('detail_servings', rec.servings));
+  if (rec.prepTime) metaItems.push(t('detail_prep', rec.prepTime));
+  if (rec.cookTime) metaItems.push(t('detail_cook', rec.cookTime));
+  if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
+
+  const metaEl = document.getElementById('detail-rec-meta-line');
+  if (metaEl) {
+    metaEl.innerHTML = metaItems
+      .map((m) => `<span>${escapeHtml(m)}</span>`)
+      .join('<span class="poster-meta-sep">•</span>');
+  }
+
+  const missing = getMissingIngredients(rec.ingredientes || []);
+  const quickRow = document.getElementById('detail-quick-actions');
+  if (quickRow) {
+    quickRow.innerHTML = `
+      ${rec.isWeb ? `
+        <button type="button" class="poster-quick-btn" data-action="save-web-recipe">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>${escapeHtml(t('qa_save'))}</span>
+        </button>
+      ` : ''}
+      ${missing.length > 0 ? `
+        <button type="button" class="poster-quick-btn" data-action="send-missing">
+          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>
+          <span>${escapeHtml(t('qa_groceries'))} (${missing.length})</span>
+        </button>
+      ` : ''}
+      <button type="button" class="poster-quick-btn" data-action="share-recipe">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+        <span>${escapeHtml(t('qa_share'))}</span>
+      </button>
+    `;
+  }
+
+  const statusEl = document.getElementById('detail-rec-status');
+  if (statusEl) {
+    statusEl.innerHTML = missing.length === 0
+      ? `<div class="status-pill ok" style="display:inline-block;margin-bottom:10px;">${escapeHtml(t('detail_ready'))}</div>`
+      : `<div class="alert-missing" style="margin-bottom:12px;">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>`;
+  }
+
+  const introEl = document.getElementById('detail-rec-intro');
+  if (introEl) {
+    if (rec.intro) {
+      introEl.textContent = rec.intro;
+      introEl.classList.remove('hidden');
+    } else {
+      introEl.classList.add('hidden');
+    }
+  }
+
+  const ingsEl = document.getElementById('detail-rec-ings');
+  if (ingsEl) {
+    const tags = (rec.ingredientes || []).map((ing) => {
+      const ok = hasIngredient(ing);
+      return `<span class="ing-tag ${ok ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
+    }).join('');
+    ingsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div><div>${tags}</div>`;
+  }
+
+  const stepsEl = document.getElementById('detail-rec-steps');
+  if (stepsEl) {
+    const lines = splitStepsIntoLines(rec.pasos);
+    const stepsHtml = lines
+      .map((line, i) => `<div class="step-line"><strong>${i + 1}.</strong> ${escapeHtml(line.replace(/^\d+[\.\)]\s*/, ''))}</div>`)
+      .join('');
+    stepsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_steps'))}</div>${stepsHtml}`;
+  }
+
+  const notesCard = document.getElementById('detail-notes-card');
+  const notesText = document.getElementById('detail-rec-notes');
+  if (notesCard && notesText) {
+    if (rec.notas) {
+      notesText.textContent = rec.notas;
+      notesCard.classList.remove('hidden');
+    } else {
+      notesCard.classList.add('hidden');
+    }
+  }
+
+  const actionsEl = document.getElementById('detail-actions');
+  if (actionsEl) {
+    let actHtml = '';
+    if (missing.length > 0) {
+      actHtml += `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>`;
+    }
+    if (rec.isWeb) {
+      actHtml += `<button type="button" class="orange-btn full-btn" data-action="save-web-recipe">${escapeHtml(t('btn_save_from_web'))}</button>`;
+      actHtml += `<button type="button" class="chip full-btn" data-action="surprise-recipe">${escapeHtml(t('btn_another_idea'))}</button>`;
+    } else {
+      actHtml += `<button type="button" class="btn-danger-outline" data-action="delete-recipe">${escapeHtml(t('btn_delete_rec'))}</button>`;
+    }
+    actionsEl.innerHTML = actHtml;
+  }
+
+  switchTab('receta');
+}
+
+export async function refreshAll() {
+  const recipes = await getAllRecipes();
+  const recCountEl = document.getElementById('card-rec-count');
+  const panCountEl = document.getElementById('card-pan-count');
+  const statsEl = document.getElementById('home-stats');
+
+  if (recCountEl) recCountEl.textContent = recipes.length;
+  if (panCountEl) panCountEl.textContent = state.pantry.length;
+  if (statsEl) statsEl.textContent = t('stats_fmt', recipes.length, state.pantry.length);
+
+  renderPantry();
+  await renderRecipes();
+  await renderProactiveHomeCard(recipes);
+}
+
+export async function saveCurrentWebRecipe() {
+  if (!state.currentDetailRecipe) return;
+  const copy = { ...state.currentDetailRecipe };
+  delete copy.id;
+  delete copy.isWeb;
+  const newId = await addRecipeToDB(copy);
+  showToast(t('toast_saved'));
+  await refreshAll();
+  openRecipeDetail(newId);
+}
+
+export async function deleteCurrentRecipe() {
+  if (!state.currentDetailRecipe || state.currentDetailRecipe.isWeb) return;
+  if (!confirm(t('confirm_delete'))) return;
+  await deleteRecipeFromDB(state.currentDetailRecipe.id);
+  showToast(t('toast_deleted'));
+  await refreshAll();
+  goBack();
+}
+
+export function shareCurrentRecipe() {
+  if (!state.currentDetailRecipe) return;
+  const text = `${state.currentDetailRecipe.nombre}\n\n${(state.currentDetailRecipe.ingredientes || []).join(', ')}\n\n${state.currentDetailRecipe.pasos || ''}`;
+  if (navigator.share) {
+    navigator.share({ title: state.currentDetailRecipe.nombre, text }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(text);
+    showToast(t('toast_shared'));
+  }
+}
+
+export async function saveRecipe() {
+  const nombre = (document.getElementById('rec-name')?.value || '').trim();
+  if (!nombre) return;
+
+  const nueva = {
+    nombre,
+    categoria: document.getElementById('rec-cat')?.value || 'Plato fuerte',
+    intro: (document.getElementById('rec-intro')?.value || '').trim(),
+    servings: (document.getElementById('rec-servings')?.value || '').trim(),
+    prepTime: (document.getElementById('rec-prep')?.value || '').trim(),
+    cookTime: (document.getElementById('rec-cook')?.value || '').trim(),
+    restTime: (document.getElementById('rec-rest')?.value || '').trim(),
+    ingredientes: (document.getElementById('rec-ing')?.value || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean),
+    pasos: (document.getElementById('rec-steps')?.value || '').trim(),
+    notas: (document.getElementById('rec-notes')?.value || '').trim(),
+    imagen: ''
+  };
+
+  await addRecipeToDB(nueva);
+
+  ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes', 'import-recipe-url']
+    .forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+
+  showToast(t('toast_saved'));
+  await refreshAll();
+  switchTab('cocinar');
+}
