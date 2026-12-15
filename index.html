@@ -11,18 +11,18 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
-<body>
+<body class="has-poster-mode">
 
   <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- ENCABEZADO DINÁMICO ALINEADO -->
-  <header class="app-header">
+  <!-- ENCABEZADO DINÁMICO ALINEADO (VISTAS ESTÁNDAR) -->
+  <header class="app-header" id="main-header">
     <div class="header-left" id="header-left">
       <button id="back-btn" class="back-btn hidden" onclick="goBack()" aria-label="Volver">
-        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        <span class="nav-chevron">‹</span>
       </button>
       <div>
         <span class="top-tag" id="top-subtitle" data-i18n="subtitle">GROCERIES & RECETARIO</span>
@@ -119,46 +119,58 @@
     <div id="recipes-list"></div>
   </main>
 
-  <!-- VISTA: PÁGINA COMPLETA DE RECETA (ESTRUCTURA CULINARIA) -->
-  <main id="view-receta" class="hidden">
-    <div id="detail-rec-img"></div>
+  <!-- VISTA: PÁGINA COMPLETA DE RECETA (FOTO ARRIBA + TÍTULO CENTRADO) -->
+  <main id="view-receta" class="hidden recipe-poster-page">
+    <section class="poster-hero">
+      <div id="detail-rec-img" class="poster-media"></div>
+      <div class="poster-scrim"></div>
 
-    <!-- 1. TÍTULO, INTRODUCCIÓN, TIEMPOS, RENDIMIENTO Y DISPONIBILIDAD -->
-    <div class="white-card detail-main-card">
-      <div class="modal-meta-row">
-        <span class="recipe-cat" id="detail-rec-cat">RECETA</span>
-        <button type="button" id="cooking-mode-btn" class="cooking-mode-btn" onclick="toggleCookingMode()">
-          <span data-i18n="btn_cooking_mode">Modo Cocina</span>
-        </button>
+      <button type="button" class="poster-back-btn" onclick="goBack()" aria-label="Volver">
+        <span class="poster-chevron">‹</span>
+      </button>
+
+      <div class="poster-overlay-content">
+        <span class="poster-cat-pill" id="detail-rec-cat">RECETA</span>
+        <h2 id="detail-rec-title" class="poster-title">Platillo</h2>
+        <div id="detail-rec-meta-line" class="poster-meta-line"></div>
       </div>
+    </section>
 
-      <h2 id="detail-rec-title" class="detail-title">Platillo</h2>
-      <p id="detail-rec-intro" class="detail-intro hidden"></p>
+    <div class="poster-body">
+      <!-- CTA PRINCIPAL: MODO COCINA -->
+      <button type="button" id="cooking-mode-btn" class="poster-cta-btn" onclick="toggleCookingMode()">
+        <svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>
+        <span data-i18n="btn_cooking_mode">MODO COCINA</span>
+      </button>
 
-      <!-- PILLS DE RENDIMIENTO Y TIEMPOS (PREP, COCCIÓN, REPOSO) -->
-      <div id="detail-rec-meta" class="recipe-meta-grid hidden"></div>
+      <!-- ACCIONES RÁPIDAS TIPO ICONO + ETIQUETA -->
+      <div id="detail-quick-actions" class="poster-quick-row"></div>
 
+      <!-- ESTADO EN GROCERIES -->
       <div id="detail-rec-status"></div>
-    </div>
 
-    <!-- 2. INGREDIENTES (EN ORDEN DE USO) -->
-    <div class="white-card detail-section-card" id="detail-ings-card">
-      <div id="detail-rec-ings"></div>
-    </div>
+      <!-- INTRODUCCIÓN -->
+      <p id="detail-rec-intro" class="poster-intro hidden"></p>
 
-    <!-- 3. MÉTODO / PREPARACIÓN PASO A PASO -->
-    <div class="white-card detail-section-card" id="detail-steps-card">
-      <div id="detail-rec-steps" class="detail-steps"></div>
-    </div>
+      <!-- INGREDIENTES -->
+      <section class="poster-section" id="detail-ings-card">
+        <div id="detail-rec-ings"></div>
+      </section>
 
-    <!-- 4. NOTAS / CONSEJOS Y SUSTITUCIONES -->
-    <div class="white-card detail-notes-card hidden" id="detail-notes-card">
-      <div class="modal-subhead" data-i18n="sec_notes">Notas y consejos</div>
-      <p id="detail-rec-notes" class="detail-notes-text"></p>
-    </div>
+      <!-- PREPARACIÓN -->
+      <section class="poster-section" id="detail-steps-card">
+        <div id="detail-rec-steps" class="detail-steps"></div>
+      </section>
 
-    <!-- ACCIONES -->
-    <div id="detail-actions" class="detail-actions"></div>
+      <!-- NOTAS Y CONSEJOS -->
+      <section class="poster-section hidden" id="detail-notes-card">
+        <div class="modal-subhead" data-i18n="sec_notes">Notas y consejos</div>
+        <p id="detail-rec-notes" class="detail-notes-text"></p>
+      </section>
+
+      <!-- ACCIÓN SECUNDARIA (ELIMINAR / OTRA SUGERENCIA) -->
+      <div id="detail-actions" class="detail-actions"></div>
+    </div>
   </main>
 
   <!-- VISTA: NUEVA RECETA -->
@@ -261,6 +273,6 @@
     </div>
   </main>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
