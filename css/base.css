@@ -608,3 +608,154 @@ html.no-apple .apple-only {
   margin: -2px 0 8px;
   font-size: 12px;
 }
+
+/* =========================================================
+   AJUSTES — LISTAS AGRUPADAS ESTILO IPHONE
+   ========================================================= */
+.settings-group-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin: 22px 16px 7px;
+}
+
+.settings-group-title:first-of-type {
+  margin-top: 8px;
+}
+
+.settings-group {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 10px 14px;
+  position: relative;
+  color: var(--text);
+}
+
+/* Separador entre filas, empezando después del icono (como en iOS) */
+.settings-group > .settings-row + .settings-row::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 56px;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.settings-row-button {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.settings-row-button:active,
+.settings-disclosure > summary:active {
+  background: var(--pill-bg);
+}
+
+.settings-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.settings-icon-blue { background: #007aff; }
+.settings-icon-orange { background: #ff9500; }
+.settings-icon-green { background: #34c759; }
+
+.settings-label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.settings-label-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.settings-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.settings-row > .settings-label {
+  flex: 1;
+}
+
+.settings-chevron {
+  color: var(--muted);
+  opacity: 0.6;
+  margin-left: auto;
+  transition: transform 0.2s ease;
+}
+
+/* Control de idioma dentro de la fila */
+.settings-segment {
+  margin: 0 0 0 auto;
+  width: 168px;
+  flex-shrink: 0;
+}
+
+.settings-segment .seg-btn.active {
+  background: var(--settings-seg-active);
+}
+
+/* Fila desplegable (Atajos de Apple) */
+.settings-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.settings-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.settings-disclosure[open] .settings-chevron {
+  transform: rotate(90deg);
+}
+
+.settings-disclosure-body {
+  padding: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.settings-disclosure-body .search-row-field:last-of-type {
+  margin-bottom: 16px;
+}
+
+.settings-footnote {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 7px 16px 0;
+  line-height: 1.4;
+}
+
+.settings-version {
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.8;
+  margin: 32px 0 0;
+}

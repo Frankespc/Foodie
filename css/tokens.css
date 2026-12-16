@@ -36,6 +36,8 @@
   --poster-scrim-top: rgba(0, 0, 0, 0);
   /* Ingredientes que ya tienes: tiene que destacar sobre el fondo gris claro */
   --ing-have-bg: #e5e5ea;
+  /* Opción elegida del control de idioma en Ajustes (estilo iPhone) */
+  --settings-seg-active: #ffffff;
 }
 
 /* Modo Oscuro Automático (según configuración de iOS) */
@@ -76,5 +78,6 @@
     --poster-placeholder-bg: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.35), rgba(18, 18, 20, 0.96));
     --poster-scrim-top: rgba(0, 0, 0, 0.22);
     --ing-have-bg: #2c2c2e;
+    --settings-seg-active: #636366;
   }
 }

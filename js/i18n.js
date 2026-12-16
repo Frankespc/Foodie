@@ -1,4 +1,4 @@
-import { state } from './state.js?v=40';
+import { state } from './state.js?v=41';
 
 export const I18N = {
   es: {
@@ -47,8 +47,11 @@ export const I18N = {
     groc_desc: 'Toca un ingrediente para quitarlo o añade lo que tienes disponible en casa.',
     groc_placeholder: 'Añadir ingrediente...',
     btn_add: 'Añadir',
-    set_lang_title: 'Idioma / Language',
-    set_lang_desc: 'Detectado automáticamente desde tu dispositivo, pero puedes cambiarlo manualmente.',
+    set_group_general: 'General',
+    set_group_conn: 'Conexiones',
+    set_lang_row: 'Idioma',
+    set_import_note: 'Al importar no se duplican las recetas que ya tienes.',
+    app_version: (v) => `Foodie · versión ${v}`,
     set_conn_title: 'Atajos de Apple',
     set_read_lbl: '1. Atajo de lectura (lee Groceries y abre Foodie)',
     set_write_lbl: '2. Atajo de escritura (anota faltantes en Groceries)',
@@ -57,7 +60,6 @@ export const I18N = {
     set_url_desc: 'Úsalo en tu atajo de lectura seguido de ?items=',
     btn_copy_url: 'Copiar enlace base',
     set_backup_title: 'Copia de seguridad',
-    set_backup_desc: 'Guarda tus recetas en un archivo o restáuralas desde una copia. Al importar no se duplican las que ya tienes.',
     btn_export: 'Exportar recetas',
     btn_import: 'Importar copia',
     title_home: 'Foodie',
@@ -179,8 +181,11 @@ export const I18N = {
     groc_desc: 'Tap an ingredient to remove it or add what you have at home.',
     groc_placeholder: 'Add ingredient...',
     btn_add: 'Add',
-    set_lang_title: 'Language / Idioma',
-    set_lang_desc: 'Detected automatically from your device, or switch manually below.',
+    set_group_general: 'General',
+    set_group_conn: 'Connections',
+    set_lang_row: 'Language',
+    set_import_note: 'Importing never duplicates recipes you already have.',
+    app_version: (v) => `Foodie · version ${v}`,
     set_conn_title: 'Apple Shortcuts',
     set_read_lbl: '1. Read shortcut (reads Groceries and opens Foodie)',
     set_write_lbl: '2. Write shortcut (adds missing items to Groceries)',
@@ -189,7 +194,6 @@ export const I18N = {
     set_url_desc: 'Use it in your read shortcut followed by ?items=',
     btn_copy_url: 'Copy base URL',
     set_backup_title: 'Backup',
-    set_backup_desc: 'Save your recipes to a file or restore them from a backup. Importing never duplicates recipes you already have.',
     btn_export: 'Export recipes',
     btn_import: 'Import backup',
     title_home: 'Foodie',
@@ -288,4 +292,10 @@ export function applyTranslations() {
 
   document.getElementById('lang-es')?.classList.toggle('active', state.currentLang === 'es');
   document.getElementById('lang-en')?.classList.toggle('active', state.currentLang === 'en');
+
+  // Versión al pie de Ajustes: es el mismo ?v=N con el que se cargó este archivo,
+  // así sirve para comprobar que el iPhone ya tiene la última versión.
+  const versionEl = document.getElementById('app-version-label');
+  const version = new URL(import.meta.url).searchParams.get('v');
+  if (versionEl) versionEl.textContent = version ? t('app_version', version) : '';
 }
