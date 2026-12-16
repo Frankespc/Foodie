@@ -458,3 +458,84 @@ main.app-view.has-sticky-header {
   height: 38px;
   flex-shrink: 0;
 }
+
+/* =========================================================
+   ESTADOS DE INTERACCIÓN
+   ========================================================= */
+/* Aviso con acción (p. ej. "Deshacer") */
+.toast.toast-has-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 16px;
+  text-align: left;
+}
+
+.toast-action {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: var(--orange);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toast-action:active {
+  opacity: 0.8;
+}
+
+/* Ingrediente que ya estaba en Groceries */
+.catalog-item-card.flash-highlight {
+  animation: flashHighlight 1.4s ease;
+}
+
+@keyframes flashHighlight {
+  0%, 35% {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px var(--soft-orange-bg);
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Botones "Sorpréndeme" mientras carga */
+.is-loading {
+  pointer-events: none;
+  animation: loadingPulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes loadingPulse {
+  from { opacity: 1; }
+  to { opacity: 0.45; }
+}
+
+/* Tarjeta de carga de "Para ti ahora" (misma altura que la sugerencia) */
+.skeleton-card.proactive-skeleton {
+  height: 131px;
+  margin-bottom: 16px;
+}
+
+/* Barras de búsqueda sin botón a la derecha (Cookbook y Groceries) */
+.catalog-search-box:not(:has(button)) {
+  padding-right: 14px;
+}
+
+/* Tarjeta "Añadir «…»" en Groceries mientras se escribe */
+.pantry-add-card {
+  border: 1.5px dashed var(--orange);
+  background: var(--soft-orange-bg);
+}
+
+.pantry-add-card .catalog-item-badge {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.pantry-add-card .catalog-item-sub {
+  color: var(--orange);
+}

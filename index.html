@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
 
@@ -84,7 +84,7 @@
       <!-- SUGERENCIAS PROACTIVAS Y DINÁMICAS -->
       <section class="proactive-section" id="proactive-section">
         <div class="catalog-group-title" id="proactive-context-title">PARA TI AHORA</div>
-        <div id="proactive-card"></div>
+        <div id="proactive-card"><div class="skeleton-card proactive-skeleton" aria-hidden="true"></div></div>
       </section>
     </main>
 
@@ -106,13 +106,6 @@
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
         <input type="search" id="rec-search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" />
-        <button id="rec-filter-cycle-btn" type="button" class="catalog-filter-btn" aria-label="Filtrar categoría" title="Categoría">
-          <svg width="18" height="18" viewBox="0 0 24 24">
-            <line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/>
-            <line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/>
-            <line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2"/>
-          </svg>
-        </button>
       </form>
 
       <div class="segment-control segment-control-compact catalog-cat-bar">
@@ -254,9 +247,6 @@
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
         <input type="search" id="pantry-search" data-i18n-placeholder="groc_search_placeholder" placeholder="Buscar o añadir ingrediente..." enterkeyhint="done" />
-        <button id="pantry-add-btn" type="button" class="catalog-filter-btn" aria-label="Añadir ingrediente" title="Añadir">
-          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        </button>
       </form>
 
       <div id="pantry-grouped-list" class="catalog-grouped-list"></div>
@@ -331,6 +321,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=26"></script>
+  <script type="module" src="js/main.js?v=28"></script>
 </body>
 </html>
