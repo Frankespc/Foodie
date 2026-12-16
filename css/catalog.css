@@ -573,3 +573,35 @@ main.app-view.has-sticky-header {
   transform: scale(0.92);
   background: var(--soft-orange-bg);
 }
+
+/* =========================================================
+   MISMA CABECERA EN TODAS LAS PANTALLAS
+   Una fila de 44px que empieza 10px por debajo de la barra de estado; el
+   título y los botones (‹ o ⋯) se centran en esa fila. El contador de
+   Recetario y Groceries va debajo de la fila, sin desplazarla.
+   ========================================================= */
+.app-header h1 {
+  line-height: 44px;
+}
+
+main#view-home {
+  padding-top: calc(10px + env(safe-area-inset-top));
+}
+
+/* Mismo espacio hasta el contenido que en las subvistas (10px + 16px) */
+#view-home > .home-header {
+  margin-bottom: 26px;
+}
+
+.has-sticky-header > .subview-header {
+  align-items: flex-start;
+}
+
+.has-sticky-header > .subview-header .back-btn,
+.has-sticky-header > .subview-header .header-spacer {
+  margin-top: 3px;
+}
+
+.has-sticky-header > .subview-header .header-count-pill {
+  margin-top: 0;
+}
