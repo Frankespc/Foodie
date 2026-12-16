@@ -23,6 +23,8 @@ export const state = {
   isCookingMode: false,
   webSearchResults: [],
   webSearchQuery: '',
+  // búsqueda para la que se tocó "Más ideas en internet"
+  moreIdeasQuery: '',
   isSearchingWeb: false,
   currentLang: detectInitialLanguage(),
   viewStack: ['home'],

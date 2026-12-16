@@ -1,12 +1,12 @@
-import { state } from './state.js?v=56';
-import { t } from './i18n.js?v=56';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=56';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=56';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=56';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=56';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=56';
-import { searchRecipes } from './search.js?v=56';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=56';
+import { state } from './state.js?v=57';
+import { t } from './i18n.js?v=57';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=57';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=57';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=57';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=57';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=57';
+import { searchRecipes } from './search.js?v=57';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=57';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -177,13 +177,27 @@ export async function renderRecipes() {
     }
   });
 
-  // Internet solo si no está en el Recetario. Los resultados solo se muestran
-  // si son de lo que hay escrito: al cambiar el texto desaparecen.
+  // Internet solo si no está en el Recetario, o si se pidieron "más ideas".
+  // Los resultados solo se muestran si son de lo que hay escrito: al cambiar
+  // el texto desaparecen.
   const webMatchesQuery = Boolean(query) && query === state.webSearchQuery;
-  const wantsWeb = Boolean(query) && !foundLocally && query.length >= MIN_WEB_QUERY_LENGTH;
+  const longEnough = query.length >= MIN_WEB_QUERY_LENGTH;
+  const askedForMore = foundLocally && state.moreIdeasQuery === query;
+  const wantsWeb = Boolean(query) && longEnough && (!foundLocally || askedForMore);
   const webPending = wantsWeb && !webMatchesQuery;
-  if (webPending) scheduleWebSearch(query);
+  // La búsqueda automática es solo para lo que no está en el Recetario.
+  if (webPending && !foundLocally) scheduleWebSearch(query);
   else cancelScheduledWebSearch();
+
+  // Ya tienes recetas de esto: un toque para ver otras formas de hacerlo.
+  if (foundLocally && longEnough && !askedForMore) {
+    html += `
+      <button type="button" class="more-web-ideas" data-action="more-web-ideas">
+        <span>${escapeHtml(t('more_web_ideas', rawQuery.trim()))}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    `;
+  }
 
   if (wantsWeb && (webPending || state.isSearchingWeb)) {
     html += `
@@ -252,8 +266,9 @@ function cancelScheduledWebSearch() {
 }
 
 // Intro, Home y la búsqueda automática. Si lo escrito está en el Recetario,
-// solo se muestran tus recetas; si no, se busca en internet.
-export async function executeRecipeSearch() {
+// solo se muestran tus recetas; si no, se busca en internet. Con
+// moreIdeas (fila "Más ideas de … en internet") se busca igualmente.
+export async function executeRecipeSearch({ moreIdeas = false } = {}) {
   cancelScheduledWebSearch();
   const rawQuery = (document.getElementById('rec-search')?.value || '').trim();
   if (!rawQuery) {
@@ -265,13 +280,17 @@ export async function executeRecipeSearch() {
 
   const inCategory = (await getAllRecipes()).filter((rec) =>
     state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter);
-  const local = searchRecipes(inCategory, rawQuery);
-  if (local.results.length > 0 && (local.mode === 'exact' || local.mode === 'typos')) {
-    renderRecipes();
-    return;
+  const searchedQuery = normalizeText(rawQuery);
+  if (moreIdeas) {
+    state.moreIdeasQuery = searchedQuery;
+  } else {
+    const local = searchRecipes(inCategory, rawQuery);
+    if (local.results.length > 0 && (local.mode === 'exact' || local.mode === 'typos')) {
+      renderRecipes();
+      return;
+    }
   }
 
-  const searchedQuery = normalizeText(rawQuery);
   if (searchedQuery.length < MIN_WEB_QUERY_LENGTH) {
     renderRecipes();
     return;
