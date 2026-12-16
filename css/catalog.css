@@ -544,3 +544,22 @@ main.app-view.has-sticky-header {
 #pantry-grouped-list [data-pantry-index] .catalog-item-title::first-letter {
   text-transform: uppercase;
 }
+
+/* Página de receta: estado de Groceries */
+.detail-status-ready {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+.detail-missing-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Campo obligatorio vacío (nombre de la receta) */
+.form-input.field-error {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--soft-orange-bg);
+}

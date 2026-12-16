@@ -124,7 +124,6 @@ export const I18N = {
     qa_share: 'Compartir',
     btn_send_missing: (n) => `Anotar ${n} faltante(s) en Groceries`,
     btn_save_from_web: 'Guardar en mi Recetario',
-    btn_another_idea: 'Otra sugerencia aleatoria',
     btn_delete_rec: 'Eliminar receta del recetario',
     toast_saved: 'Receta guardada en tu recetario',
     toast_deleted: 'Receta eliminada',
@@ -140,7 +139,8 @@ export const I18N = {
     toast_extract_ok: 'Receta extraída. Revisa y guarda.',
     toast_extract_fail: 'No se pudo leer ese enlace automáticamente. Puedes pegarla manualmente.',
     toast_shared: 'Receta lista para compartir',
-    confirm_delete: '¿Eliminar esta receta de tu recetario?',
+    toast_already_saved: 'Esta receta ya está en tu recetario',
+    toast_name_required: 'Ponle un nombre a la receta para guardarla',
     sync_never: 'Última sincronización: Aún sin sincronizar',
     sync_last: (d) => `Última sincronización: ${d}`
   },
@@ -267,7 +267,6 @@ export const I18N = {
     qa_share: 'Share',
     btn_send_missing: (n) => `Add ${n} missing item(s) to Groceries`,
     btn_save_from_web: 'Save to my Cookbook',
-    btn_another_idea: 'Another random suggestion',
     btn_delete_rec: 'Delete recipe from cookbook',
     toast_saved: 'Recipe saved to your cookbook',
     toast_deleted: 'Recipe deleted',
@@ -283,7 +282,8 @@ export const I18N = {
     toast_extract_ok: 'Recipe extracted. Review and save.',
     toast_extract_fail: 'Could not auto-extract that link. You can paste it manually.',
     toast_shared: 'Recipe ready to share',
-    confirm_delete: 'Delete this recipe from your cookbook?',
+    toast_already_saved: 'This recipe is already in your cookbook',
+    toast_name_required: 'Give the recipe a name to save it',
     sync_never: 'Last sync: Not synced yet',
     sync_last: (d) => `Last sync: ${d}`
   }

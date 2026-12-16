@@ -343,7 +343,7 @@ let isLoadingSurprise = false;
 
 function setSurpriseLoading(loading) {
   isLoadingSurprise = loading;
-  document.querySelectorAll('[data-action="surprise"], [data-action="surprise-recipe"], #rec-fab-surprise').forEach((btn) => {
+  document.querySelectorAll('[data-action="surprise"], #rec-fab-surprise').forEach((btn) => {
     btn.classList.toggle('is-loading', loading);
     btn.disabled = loading;
     btn.setAttribute('aria-busy', String(loading));
@@ -371,6 +371,30 @@ export async function surpriseRecipe() {
   }
 }
 
+// Modo cocina: mantener la pantalla encendida (Screen Wake Lock, iOS 16.4+).
+// Si el navegador no lo admite, el modo cocina funciona igual sin ello.
+let screenWakeLock = null;
+
+async function updateScreenWakeLock() {
+  if (!('wakeLock' in navigator)) return;
+  try {
+    if (state.isCookingMode && document.visibilityState === 'visible') {
+      if (!screenWakeLock) {
+        screenWakeLock = await navigator.wakeLock.request('screen');
+        screenWakeLock.addEventListener('release', () => { screenWakeLock = null; });
+      }
+    } else if (screenWakeLock) {
+      await screenWakeLock.release();
+      screenWakeLock = null;
+    }
+  } catch {
+    screenWakeLock = null;
+  }
+}
+
+// El sistema suelta el bloqueo al salir de la app: se pide otra vez al volver.
+document.addEventListener('visibilitychange', updateScreenWakeLock);
+
 export function setCookingModeState(active) {
   state.isCookingMode = Boolean(active);
   const page = document.getElementById('view-receta');
@@ -381,6 +405,7 @@ export function setCookingModeState(active) {
     const span = btn.querySelector('span');
     if (span) span.textContent = state.isCookingMode ? t('btn_cooking_active') : t('btn_cooking_mode');
   }
+  updateScreenWakeLock();
 }
 
 export function toggleCookingMode() {
@@ -432,12 +457,6 @@ export function openRecipeDetailObject(rec) {
           <span>${escapeHtml(t('qa_save'))}</span>
         </button>
       ` : ''}
-      ${missing.length > 0 ? `
-        <button type="button" class="poster-quick-btn" data-action="send-missing">
-          <svg width="20" height="20" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/></svg>
-          <span>${escapeHtml(t('qa_groceries'))} (${missing.length})</span>
-        </button>
-      ` : ''}
       <button type="button" class="poster-quick-btn" data-action="share-recipe">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
         <span>${escapeHtml(t('qa_share'))}</span>
@@ -447,9 +466,15 @@ export function openRecipeDetailObject(rec) {
 
   const statusEl = document.getElementById('detail-rec-status');
   if (statusEl) {
+    // Faltantes en un solo sitio: el recuadro con la lista y su botón debajo.
     statusEl.innerHTML = missing.length === 0
-      ? `<div class="status-pill ok" style="display:inline-block;margin-bottom:10px;">${escapeHtml(t('detail_ready'))}</div>`
-      : `<div class="alert-missing" style="margin-bottom:12px;">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>`;
+      ? `<div class="status-pill ok detail-status-ready">${escapeHtml(t('detail_ready'))}</div>`
+      : `
+        <div class="detail-missing-block">
+          <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
+          <button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>
+        </div>
+      `;
   }
 
   const introEl = document.getElementById('detail-rec-intro');
@@ -494,12 +519,8 @@ export function openRecipeDetailObject(rec) {
   const actionsEl = document.getElementById('detail-actions');
   if (actionsEl) {
     let actHtml = '';
-    if (missing.length > 0) {
-      actHtml += `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>`;
-    }
     if (rec.isWeb) {
       actHtml += `<button type="button" class="orange-btn full-btn" data-action="save-web-recipe">${escapeHtml(t('btn_save_from_web'))}</button>`;
-      actHtml += `<button type="button" class="chip full-btn" data-action="surprise-recipe">${escapeHtml(t('btn_another_idea'))}</button>`;
     } else {
       actHtml += `<button type="button" class="btn-danger-outline" data-action="delete-recipe">${escapeHtml(t('btn_delete_rec'))}</button>`;
     }
@@ -522,24 +543,50 @@ export async function refreshAll() {
   await renderProactiveHomeCard(recipes);
 }
 
+let isSavingWebRecipe = false;
+
 export async function saveCurrentWebRecipe() {
-  if (!state.currentDetailRecipe) return;
-  const copy = { ...state.currentDetailRecipe };
-  delete copy.id;
-  delete copy.isWeb;
-  const newId = await addRecipeToDB(copy);
-  showToast(t('toast_saved'));
-  await refreshAll();
-  openRecipeDetail(newId);
+  const webRecipe = state.currentDetailRecipe;
+  if (!webRecipe || !webRecipe.isWeb || isSavingWebRecipe) return;
+  isSavingWebRecipe = true;
+  try {
+    // ¿Ya está guardada? Por su id de origen o, en recetas guardadas antes de
+    // tener ese dato, por el nombre.
+    const saved = await getAllRecipes();
+    const existing = saved.find((r) => r.sourceId === webRecipe.id)
+      || saved.find((r) => normalizeText(r.nombre) === normalizeText(webRecipe.nombre));
+    if (existing) {
+      showToast(t('toast_already_saved'));
+      openRecipeDetail(existing.id);
+      return;
+    }
+
+    const copy = { ...webRecipe, sourceId: webRecipe.id };
+    delete copy.id;
+    delete copy.isWeb;
+    const newId = await addRecipeToDB(copy);
+    showToast(t('toast_saved'));
+    await refreshAll();
+    openRecipeDetail(newId);
+  } finally {
+    isSavingWebRecipe = false;
+  }
 }
 
+// Sin diálogo de confirmación: se elimina y el aviso ofrece Deshacer.
 export async function deleteCurrentRecipe() {
-  if (!state.currentDetailRecipe || state.currentDetailRecipe.isWeb) return;
-  if (!confirm(t('confirm_delete'))) return;
-  await deleteRecipeFromDB(state.currentDetailRecipe.id);
-  showToast(t('toast_deleted'));
-  await refreshAll();
+  const recipe = state.currentDetailRecipe;
+  if (!recipe || recipe.isWeb) return;
+  await deleteRecipeFromDB(recipe.id);
   goBack();
+  showToast(t('toast_deleted'), {
+    label: t('toast_undo'),
+    onClick: async () => {
+      await addRecipeToDB({ ...recipe });
+      await refreshAll();
+    }
+  });
+  await refreshAll();
 }
 
 export function shareCurrentRecipe() {
@@ -554,8 +601,16 @@ export function shareCurrentRecipe() {
 }
 
 export async function saveRecipe() {
-  const nombre = (document.getElementById('rec-name')?.value || '').trim();
-  if (!nombre) return;
+  const nameInput = document.getElementById('rec-name');
+  const nombre = (nameInput?.value || '').trim();
+  if (!nombre) {
+    // Marcar el campo y avisar; la marca se quita al empezar a escribir.
+    nameInput?.classList.add('field-error');
+    nameInput?.addEventListener('input', () => nameInput.classList.remove('field-error'), { once: true });
+    nameInput?.focus();
+    showToast(t('toast_name_required'));
+    return;
+  }
 
   const nueva = {
     nombre,
