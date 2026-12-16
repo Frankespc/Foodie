@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=38';
-import { showToast, normalizeText } from './utils.js?v=38';
-import { toEnglishQueryTerm } from './pantry.js?v=38';
+import { t } from './i18n.js?v=39';
+import { showToast, normalizeText } from './utils.js?v=39';
+import { toEnglishQueryTerm } from './pantry.js?v=39';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
