@@ -107,12 +107,12 @@ icons/            Iconos de la pantalla de inicio
 
 ## Publicar un cambio: subir la versión
 
-Cada archivo CSS y JS se carga con un número de versión (`?v=61`). **En cada
+Cada archivo CSS y JS se carga con un número de versión (`?v=63`). **En cada
 cambio hay que subir ese número en todos los archivos a la vez**, con el mismo
 valor:
 
 ```sh
-sed -i 's/?v=61/?v=62/g' styles.css index.html js/*.js
+sed -i 's/?v=63/?v=64/g' styles.css index.html js/*.js
 grep -ohE "\?v=[0-9]+" index.html styles.css js/*.js | sort | uniq -c   # todas iguales
 ```
 
@@ -121,7 +121,7 @@ dispositivo según su dirección. Si un archivo cambia pero su `?v=` no, el
 iPhone seguirá usando la copia vieja indefinidamente. La página (`index.html`)
 siempre se pide primero a internet, así que basta con subir el número para que
 el cambio llegue. Al final de Ajustes se ve la versión cargada
-("Foodie · versión 61"), útil para comprobarlo en el iPhone.
+("Foodie · versión 63"), útil para comprobarlo en el iPhone.
 
 `sw.js` no lleva versión y no hace falta tocarlo. Los iconos tampoco llevan
 `?v=`: para cambiar uno, usa un nombre de archivo nuevo.

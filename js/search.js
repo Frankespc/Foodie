@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=61';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=61';
+import { normalizeText } from './utils.js?v=63';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=63';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([

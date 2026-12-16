@@ -326,31 +326,7 @@ main.app-view.view-underlay .catalog-fab-group {
    animación la vista es un contenedor con scroll propio, y ahí una cabecera
    sticky no puede subir por encima del relleno (bajaba 18 px + barra de
    estado, tapaba el buscador y luego saltaba al terminar la animación). */
-main.app-view.has-sticky-header {
-  padding-top: 0;
-}
 
-.has-sticky-header > .subview-header {
-  position: sticky;
-  top: 0;
-  z-index: 15;
-  justify-content: space-between;
-  margin: 0 -18px 16px;
-  padding: calc(10px + env(safe-area-inset-top)) 18px 10px;
-  background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
-}
-
-.has-sticky-header > .subview-header .back-btn {
-  position: relative;
-  transform: none;
-}
-
-.has-sticky-header > .subview-header .back-btn:active {
-  transform: scale(0.92);
-}
 
 .header-spacer {
   width: 38px;
@@ -481,31 +457,7 @@ main.app-view.has-sticky-header {
    título y los botones (‹ o ⋯) se centran en esa fila. El contador de
    Recetario y Groceries va debajo de la fila, sin desplazarla.
    ========================================================= */
-.app-header h1 {
-  line-height: 44px;
-}
 
-main#view-home {
-  padding-top: calc(10px + env(safe-area-inset-top));
-}
-
-/* Mismo espacio hasta el contenido que en las subvistas (10px + 16px) */
-#view-home > .home-header {
-  margin-bottom: 26px;
-}
-
-.has-sticky-header > .subview-header {
-  align-items: flex-start;
-}
-
-.has-sticky-header > .subview-header .back-btn,
-.has-sticky-header > .subview-header .header-spacer {
-  margin-top: 3px;
-}
-
-.has-sticky-header > .subview-header .header-count-pill {
-  margin-top: 0;
-}
 
 /* =========================================================
    CHIPS DE HOME: SE NOTA QUE SE DESLIZAN Y RESPONDEN AL TOCAR
@@ -613,8 +565,7 @@ main#view-home {
 .settings-icon-btn::after,
 .catalog-search-btn::after,
 .cook-close::after,
-.rec-photo-remove::after,
-.poster-back-btn::after {
+.rec-photo-remove::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -881,4 +832,112 @@ main#view-home {
 
 .home-empty-card {
   margin-top: 4px;
+}
+
+/* =========================================================
+   BARRA DE NAVEGACIÓN ÚNICA (todas las pantallas)
+   - Fija arriba, con el mismo alto, el mismo ‹ y el mismo fondo.
+   - Arriba del todo es transparente y el título va en grande debajo.
+   - Al hacer scroll, la barra se vuelve translúcida en cuanto algo pasa por
+     debajo (.nav-under) y muestra el título pequeño centrado cuando el grande
+     queda tapado (.nav-scrolled). Ver updateNavBar en navigation.js.
+   - En la receta empieza transparente sobre la foto y, al bajar, muestra el
+     nombre de la receta.
+   ========================================================= */
+:root {
+  --nav-bar-h: calc(54px + env(safe-area-inset-top));
+}
+
+.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-sizing: border-box;
+  height: var(--nav-bar-h);
+  margin: 0 -18px;
+  padding: calc(5px + env(safe-area-inset-top)) 18px 5px;
+  background: transparent;
+  border-bottom: 0.5px solid transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-under > .nav-bar {
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  border-bottom-color: var(--border);
+}
+
+.nav-bar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.nav-scrolled > .nav-bar .nav-bar-title {
+  opacity: 1;
+  transform: none;
+}
+
+/* Título grande, a la izquierda, bajo la barra */
+.large-title {
+  margin: 0 2px 16px;
+}
+
+.large-title h1 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+  line-height: 1.1;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.large-title .header-count-pill {
+  margin-top: 8px;
+}
+
+/* --- Receta: la barra empieza sobre la foto --- */
+.recipe-poster-page > .poster-hero {
+  margin-top: calc(-1 * var(--nav-bar-h));
+}
+
+.recipe-poster-page.nav-under > .nav-bar {
+  background: var(--poster-bg);
+  background: color-mix(in srgb, var(--poster-bg) 82%, transparent);
+}
+
+.recipe-poster-page > .nav-bar .nav-bar-title {
+  color: var(--poster-text);
+}
+
+/* Mismo botón ‹ que en las demás pantallas; sobre la foto, oscuro y
+   translúcido para que se vea sobre cualquier imagen */
+.nav-bar .back-btn {
+  transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.recipe-poster-page:not(.nav-scrolled) > .nav-bar .back-btn {
+  background: rgba(24, 24, 27, 0.5);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
 }

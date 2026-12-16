@@ -79,7 +79,8 @@ main.app-view {
   min-height: 100dvh;
   margin-left: 0;
   margin-right: 0;
-  padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
+  /* arriba sin relleno: lo pone la barra de navegación (.nav-bar) */
+  padding: 0 18px calc(96px + env(safe-area-inset-bottom));
   background: var(--bg);
   /* Ni will-change ni backface-visibility aquí:
      - will-change convierte la vista en el contenedor de sus elementos
@@ -151,57 +152,9 @@ main.app-view.view-underlay.dragging::after {
 }
 
 /* =========================================================
-   HEADERS ESTANDARIZADOS (HOME + SUBVISTAS)
+   BOTONES DE LA BARRA (‹ y ⋯) Y CONTADOR BAJO EL TÍTULO
    ========================================================= */
-.app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 44px;
-  margin-bottom: 18px;
-  gap: 10px;
-}
 
-.header-left {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  min-width: 0;
-  flex: 1;
-}
-
-.header-title-group {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-}
-
-/* Cabecera estándar para todas las subvistas: título centrado + chevron ‹ a la izquierda */
-.subview-header {
-  position: relative;
-  justify-content: center;
-  min-height: 52px;
-  margin-bottom: 16px;
-}
-
-.subview-header .header-title-group {
-  align-items: center;
-  text-align: center;
-  max-width: calc(100% - 96px);
-}
-
-.subview-header .back-btn {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.subview-header .back-btn:active {
-  transform: translateY(-50%) scale(0.92);
-}
 
 .header-count-pill {
   display: inline-flex;
@@ -245,23 +198,6 @@ main.app-view.view-underlay.dragging::after {
   line-height: 1;
   display: inline-block;
   transform: translate(-1px, -1px);
-}
-
-.app-header h1 {
-  font-size: 32px;
-  font-weight: 800;
-  letter-spacing: -0.6px;
-  color: var(--text);
-  margin: 0;
-  line-height: 1.1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.subview-header h1 {
-  font-size: 26px;
-  letter-spacing: -0.4px;
 }
 
 .settings-icon-btn {
