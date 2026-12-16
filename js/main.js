@@ -1,8 +1,8 @@
-import { state } from './state.js?v=50';
-import { applyTranslations } from './i18n.js?v=50';
-import { exportDB, importDB } from './db.js?v=50';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=50';
-import { IS_APPLE_DEVICE } from './utils.js?v=50';
+import { state } from './state.js?v=51';
+import { applyTranslations } from './i18n.js?v=51';
+import { exportDB, importDB } from './db.js?v=51';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=51';
+import { IS_APPLE_DEVICE } from './utils.js?v=51';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=50';
+} from './navigation.js?v=51';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=50';
+} from './shortcuts.js?v=51';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=50';
+} from './pantry.js?v=51';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=50';
+} from './recipes.js?v=51';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;

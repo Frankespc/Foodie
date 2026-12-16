@@ -247,15 +247,6 @@ main.app-view.view-underlay.dragging::after {
   transform: translate(-1px, -1px);
 }
 
-.top-tag {
-  display: block;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--orange-light);
-  letter-spacing: 0.6px;
-  margin-bottom: 2px;
-}
-
 .app-header h1 {
   font-size: 32px;
   font-weight: 800;
@@ -293,36 +284,6 @@ main.app-view.view-underlay.dragging::after {
   opacity: 0.75;
 }
 
-/* Encabezados de sección */
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin: 0 4px 10px;
-}
-
-.section-header-flush {
-  margin: 0 0 8px;
-}
-
-.section-header h2 {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.section-header h2.section-group-title {
-  font-size: 12px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.section-sub {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
 /* Tarjeta Blanca / Oscura adaptativa */
 .white-card {
   background: var(--card);
@@ -341,12 +302,6 @@ main.app-view.view-underlay.dragging::after {
   font-size: 18px;
   font-weight: 700;
   margin: 4px 0 8px;
-}
-
-.card-heading-lg {
-  font-size: 18px;
-  font-weight: 700;
-  margin: 0 0 12px;
 }
 
 .search-row {
@@ -459,14 +414,8 @@ main.app-view.view-underlay.dragging::after {
 .bg-orange-soft { background: var(--soft-orange-bg); }
 .text-orange { color: #ff6b00; }
 
-.bg-amber-soft { background: var(--soft-amber-bg); }
-.text-amber { color: #f59e0b; }
-
 .bg-green-soft { background: var(--soft-green-bg); }
 .text-green { color: #28a745; }
-
-.bg-blue-soft { background: var(--soft-blue-bg); }
-.text-blue { color: #007aff; }
 
 /* Controles segmentados */
 .segment-control {
@@ -479,10 +428,6 @@ main.app-view.view-underlay.dragging::after {
 
 .segment-control-compact {
   flex: 1;
-  margin-bottom: 0;
-}
-
-.segment-control-flush {
   margin-bottom: 0;
 }
 
@@ -585,7 +530,6 @@ main.app-view.view-underlay.dragging::after {
 }
 
 .muted-text { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
-.row-btns { display: flex; gap: 8px; }
 .hidden { display: none !important; }
 
 /* Skeleton de carga para búsquedas web */
