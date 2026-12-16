@@ -1,5 +1,5 @@
-import { state } from './state.js?v=46';
-import { applyTranslations, t } from './i18n.js?v=46';
+import { state } from './state.js?v=47';
+import { applyTranslations, t } from './i18n.js?v=47';
 
 let beforeLeaveViewHook = null;
 
@@ -63,6 +63,7 @@ export function switchTab(tab, direction = 'forward') {
 
   state.isAnimatingTransition = true;
   state.currentView = tab;
+  document.documentElement.dataset.view = tab;
   applyTranslations();
   updateHeaderForView(tab);
 
@@ -223,6 +224,7 @@ export function initEdgeSwipe() {
       const targetScroll = state.scrollPositions[prevTab] || 0;
 
       state.currentView = prevTab;
+      document.documentElement.dataset.view = prevTab;
       applyTranslations();
       updateHeaderForView(prevTab);
 

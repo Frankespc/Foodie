@@ -1,4 +1,4 @@
-import { state } from './state.js?v=46';
+import { state } from './state.js?v=47';
 
 export const I18N = {
   es: {
@@ -12,6 +12,9 @@ export const I18N = {
     chip_beef: 'Carne',
     chip_salad: 'Ensalada',
     chip_surprise: 'Sorpréndeme',
+    aria_back: 'Volver',
+    aria_search: 'Buscar',
+    aria_add_ingredient: 'Añadir ingrediente',
     sec_explore: 'Explorar',
     nav_recipes: 'Recetario',
     nav_recipes_sub: 'Explorar guardadas y agregar nuevas',
@@ -154,6 +157,9 @@ export const I18N = {
     chip_beef: 'Beef',
     chip_salad: 'Salad',
     chip_surprise: 'Surprise me',
+    aria_back: 'Back',
+    aria_search: 'Search',
+    aria_add_ingredient: 'Add ingredient',
     sec_explore: 'Explore',
     nav_recipes: 'Cookbook',
     nav_recipes_sub: 'Browse saved and add new',

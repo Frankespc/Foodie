@@ -1,8 +1,8 @@
-import { state } from './state.js?v=46';
-import { applyTranslations } from './i18n.js?v=46';
-import { exportDB, importDB } from './db.js?v=46';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=46';
-import { IS_APPLE_DEVICE } from './utils.js?v=46';
+import { state } from './state.js?v=47';
+import { applyTranslations } from './i18n.js?v=47';
+import { exportDB, importDB } from './db.js?v=47';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=47';
+import { IS_APPLE_DEVICE } from './utils.js?v=47';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=46';
+} from './navigation.js?v=47';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=46';
+} from './shortcuts.js?v=47';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=46';
+} from './pantry.js?v=47';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=46';
+} from './recipes.js?v=47';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -216,6 +216,22 @@ function bindEvents() {
   });
 }
 
+// Guarda los archivos de la app en el dispositivo para que abra sin internet
+// (ver sw.js). Tras registrarlo se le pasan los archivos que ya se cargaron.
+function registerOfflineSupport() {
+  if (!('serviceWorker' in navigator)) return;
+  if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+  navigator.serviceWorker.register('./sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then((reg) => {
+      const urls = performance.getEntriesByType('resource')
+        .map((entry) => entry.name)
+        .filter((u) => u.startsWith(location.origin));
+      reg.active?.postMessage({ type: 'cache-urls', urls });
+    })
+    .catch(() => {});
+}
+
 // Se limpia cuando la pantalla ya terminó de salir (la animación dura ~0,4 s),
 // para que la lista no cambie mientras se desliza.
 function clearSearchAfterLeaving(view) {
@@ -237,6 +253,8 @@ function clearSearchAfterLeaving(view) {
 window.addEventListener('DOMContentLoaded', async () => {
   // Fuera de Apple se ocultan las opciones de Atajos (ver .apple-only).
   document.documentElement.classList.toggle('no-apple', !IS_APPLE_DEVICE);
+  document.documentElement.dataset.view = 'home';
+  registerOfflineSupport();
 
   registerBeforeLeaveHook((fromView, toView) => {
     if (fromView === 'receta' && toView !== 'receta') {
