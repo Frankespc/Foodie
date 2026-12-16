@@ -43,7 +43,7 @@
   align-items: center;
   justify-content: center;
   background: var(--poster-placeholder-bg);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 .poster-scrim {
@@ -111,7 +111,7 @@
   font-weight: 800;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--orange);
+  color: var(--orange-text);
   margin-bottom: 6px;
 }
 
