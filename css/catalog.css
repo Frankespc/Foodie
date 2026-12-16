@@ -18,7 +18,7 @@
 
 /* Barra activa mientras se escribe */
 .catalog-search-box:focus-within {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   box-shadow: 0 0 0 3px var(--soft-orange-bg);
 }
 
@@ -50,7 +50,7 @@
 .catalog-group-title {
   font-size: 12px;
   font-weight: 700;
-  color: var(--orange);
+  color: var(--orange-text);
   text-transform: uppercase;
   letter-spacing: 0.6px;
   margin: 0 0 8px 4px;
@@ -104,7 +104,7 @@
 
 :where(.catalog-item-badge) {
   background: var(--soft-orange-bg);
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 .catalog-item-body {
@@ -227,8 +227,9 @@ main.app-view.view-underlay .catalog-fab-group {
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  margin: 0 -18px 20px;
-  padding: 2px 18px;
+  /* 5 px extra arriba y abajo para la zona de toque de los chips */
+  margin: -5px -18px 15px;
+  padding: 7px 18px;
   scrollbar-width: none;
 }
 
@@ -257,13 +258,13 @@ main.app-view.view-underlay .catalog-fab-group {
 }
 
 .home-chip-accent {
-  background: var(--orange);
+  background: var(--orange-accent);
   border-color: transparent;
   color: #ffffff;
 }
 
 .home-chip-accent:active {
-  background: var(--orange-light);
+  filter: brightness(0.9);
 }
 
 .home-pillars-grid {
@@ -343,7 +344,7 @@ main.app-view.has-sticky-header {
 }
 
 .has-sticky-header > .subview-header .back-btn {
-  position: static;
+  position: relative;
   transform: none;
 }
 
@@ -392,7 +393,7 @@ main.app-view.has-sticky-header {
 
 @keyframes flashHighlight {
   0%, 35% {
-    border-color: var(--orange);
+    border-color: var(--orange-text);
     box-shadow: 0 0 0 3px var(--soft-orange-bg);
     transform: scale(1.02);
   }
@@ -424,7 +425,7 @@ main.app-view.has-sticky-header {
 }
 
 .pantry-add-card .catalog-item-sub {
-  color: var(--orange);
+  color: var(--orange-text);
 }
 
 /* Ingredientes de Groceries siempre con mayúscula inicial (también los que
@@ -448,7 +449,7 @@ main.app-view.has-sticky-header {
 
 /* Campo obligatorio vacío (nombre de la receta) */
 .form-input.field-error {
-  border-color: var(--orange);
+  border-color: var(--orange-text);
   box-shadow: 0 0 0 3px var(--soft-orange-bg);
 }
 
@@ -460,7 +461,7 @@ main.app-view.has-sticky-header {
   border: none;
   border-radius: 11px;
   background: transparent;
-  color: var(--orange);
+  color: var(--orange-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -530,12 +531,12 @@ main#view-home {
 .home-chip:active {
   transform: scale(0.95);
   background: var(--soft-orange-bg);
-  color: var(--orange);
+  color: var(--orange-text);
   border-color: color-mix(in srgb, var(--orange) 45%, transparent);
 }
 
 .home-chip-accent:active {
-  background: var(--orange);
+  background: var(--orange-accent);
   color: #ffffff;
   filter: brightness(0.9);
 }
@@ -591,4 +592,47 @@ main#view-home {
 
 #rec-ing {
   resize: vertical;
+}
+
+
+/* =========================================================
+   ZONAS DE TOQUE DE AL MENOS 44 × 44 (recomendación de Apple)
+   El dibujo de cada botón no cambia: un pseudo-elemento invisible
+   amplía la zona que responde al dedo.
+   ========================================================= */
+.settings-icon-btn,
+.catalog-search-btn,
+.cook-close,
+.seg-btn,
+.cook-segment button,
+.home-chip {
+  position: relative;
+}
+
+.back-btn::after,
+.settings-icon-btn::after,
+.catalog-search-btn::after,
+.cook-close::after,
+.rec-photo-remove::after,
+.poster-back-btn::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+
+/* Chips y segmentos están pegados entre sí: solo se amplían en vertical */
+.home-chip::after,
+.seg-btn::after,
+.cook-segment button::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: max(100%, 44px);
+  transform: translateY(-50%);
 }
