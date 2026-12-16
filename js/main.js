@@ -1,8 +1,8 @@
-import { state } from './state.js?v=39';
-import { applyTranslations } from './i18n.js?v=39';
-import { exportDB, importDB } from './db.js?v=39';
-import { extractRecipeFromUrl } from './api.js?v=39';
-import { IS_APPLE_DEVICE } from './utils.js?v=39';
+import { state } from './state.js?v=40';
+import { applyTranslations } from './i18n.js?v=40';
+import { exportDB, importDB } from './db.js?v=40';
+import { extractRecipeFromUrl } from './api.js?v=40';
+import { IS_APPLE_DEVICE } from './utils.js?v=40';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=39';
+} from './navigation.js?v=40';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,14 +19,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=39';
+} from './shortcuts.js?v=40';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=39';
+} from './pantry.js?v=40';
 import {
   renderRecipes,
   setFilter,
@@ -43,7 +43,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=39';
+} from './recipes.js?v=40';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -178,15 +178,18 @@ function bindEvents() {
   document.getElementById('lang-es')?.addEventListener('click', () => setLanguage('es'));
   document.getElementById('lang-en')?.addEventListener('click', () => setLanguage('en'));
 
+  // Los nombres de los atajos se guardan solos al terminar de escribir.
+  ['cfg-read-shortcut', 'cfg-write-shortcut'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('change', () => saveShortcutConfig());
+  });
   document.getElementById('test-read-shortcut-btn')?.addEventListener('click', () => {
-    saveShortcutConfig();
+    saveShortcutConfig({ silent: true });
     runReadShortcut();
   });
   document.getElementById('test-write-shortcut-btn')?.addEventListener('click', () => {
-    saveShortcutConfig();
+    saveShortcutConfig({ silent: true });
     sendMissingToReminders(['prueba']);
   });
-  document.getElementById('save-shortcuts-btn')?.addEventListener('click', saveShortcutConfig);
   document.getElementById('copy-url-btn')?.addEventListener('click', copyAppUrl);
   document.getElementById('export-db-btn')?.addEventListener('click', exportDB);
   document.getElementById('import-db-btn')?.addEventListener('click', () => {
