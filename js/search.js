@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=54';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=54';
+import { normalizeText } from './utils.js?v=55';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=55';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -137,12 +137,63 @@ function typoAllowance(w) {
   return 0;
 }
 
+// Sinónimos exactos: palabras intercambiables de verdad (no solo del mismo
+// grupo: leche y crema son lácteos, pero no son lo mismo). Sirven para no
+// duplicar ingredientes en Groceries y para buscar.
+const EXACT_SYNONYMS = [
+  ['tomate', 'jitomate', 'tomato'],
+  ['papa', 'patata', 'potato'],
+  ['aguacate', 'palta', 'avocado'],
+  ['frijol', 'poroto', 'judia', 'bean'],
+  ['elote', 'maiz', 'choclo', 'corn', 'sweetcorn'],
+  ['chile', 'aji', 'chili', 'chilli'],
+  ['platano', 'banana', 'banano'],
+  ['durazno', 'melocoton', 'peach'],
+  ['camaron', 'gamba', 'shrimp', 'prawn'],
+  ['cerdo', 'puerco', 'pork'],
+  ['res', 'beef'],
+  ['pollo', 'chicken'],
+  ['huevo', 'egg'],
+  ['queso', 'cheese'],
+  ['leche', 'milk'],
+  ['mantequilla', 'manteca', 'butter'],
+  ['cebolla', 'onion'],
+  ['ajo', 'garlic'],
+  ['zanahoria', 'carrot'],
+  ['limon', 'lemon'],
+  ['arroz', 'rice'],
+  ['harina', 'flour'],
+  ['azucar', 'sugar'],
+  ['sal', 'salt'],
+  ['manzana', 'apple'],
+  ['fresa', 'frutilla', 'strawberry'],
+  ['lechuga', 'lettuce'],
+  ['espinaca', 'spinach'],
+  ['pepino', 'cucumber'],
+  ['champinon', 'hongo', 'seta', 'mushroom'],
+  ['cilantro', 'coriander'],
+  ['salmon'],
+  ['atun', 'tuna']
+];
+const SYNONYM_CANON = new Map();
+EXACT_SYNONYMS.forEach((set) => set.forEach((w) => SYNONYM_CANON.set(w, set[0])));
+
+function synonymCanonOf(forms) {
+  for (const f of forms) {
+    const c = SYNONYM_CANON.get(f);
+    if (c) return c;
+  }
+  return undefined;
+}
+
 // Una palabra de la búsqueda, preparada una vez.
 function prepareQueryWord(w, isLast) {
   const en = englishOf(w);
+  const forms = wordForms(w);
   return {
     w,
-    forms: wordForms(w),
+    forms,
+    syn: synonymCanonOf(forms),
     group: groupOfWord(w),
     // la traducción puede tener varias palabras ("ice cream", "olive oil")
     enWords: en ? normalizeText(en).split(' ') : [],
@@ -153,12 +204,15 @@ function prepareQueryWord(w, isLast) {
 }
 
 // Puntuación de una palabra de la búsqueda contra una palabra del texto.
-function matchWord(q, word, allowTypos) {
+// Con broad=false (Groceries) no se usan los grupos amplios ni traducciones
+// sueltas: solo formas, sinónimos exactos, prefijo y erratas.
+function matchWord(q, word, allowTypos, broad = true) {
   const wf = word.forms;
   if (q.forms.some((f) => wf.includes(f))) return 1;
+  if (q.syn && q.syn === word.syn) return 0.95;
   if (q.prefix && word.w.startsWith(q.w)) return 0.9;
-  if (q.group !== undefined && q.group === word.group) return 0.85;
-  if (q.enWords.length && q.enWords.some((e) => wf.includes(e))) return 0.85;
+  if (broad && q.group !== undefined && q.group === word.group) return 0.85;
+  if (broad && q.enWords.length && q.enWords.some((e) => wf.includes(e))) return 0.85;
   if (allowTypos && q.typos && word.w.length >= 4 && editDistance(q.w, word.w, q.typos) <= q.typos) return 0.6;
   return 0;
 }
@@ -167,9 +221,19 @@ function matchWord(q, word, allowTypos) {
 const FIELD_WEIGHTS = { name: 10, ings: 6, meta: 3, steps: 1 };
 const indexCache = new Map();
 
+// Palabras de un texto, normalizadas, guardando cómo estaban escritas
+// (con acentos) para poder mostrarlas.
 function prepareWords(text) {
-  return [...new Set(normalizeText(text).split(' ').filter(Boolean))]
-    .map((w) => ({ w, forms: wordForms(w), group: groupOfWord(w) }));
+  const byNorm = new Map();
+  for (const token of String(text || '').split(/[^\p{L}\p{N}]+/u)) {
+    for (const w of normalizeText(token).split(' ')) {
+      if (w && !byNorm.has(w)) byNorm.set(w, token);
+    }
+  }
+  return [...byNorm].map(([w, orig]) => {
+    const forms = wordForms(w);
+    return { w, orig, forms, syn: synonymCanonOf(forms), group: groupOfWord(w) };
+  });
 }
 
 function getRecipeIndex(rec) {
@@ -190,16 +254,18 @@ function getRecipeIndex(rec) {
   return idx;
 }
 
-// Mejor puntuación de una palabra de la búsqueda dentro de la receta.
-function scoreWord(q, idx, allowTypos) {
-  let best = 0;
+// Mejor coincidencia de una palabra de la búsqueda dentro de la receta:
+// { score, field, word, kind }.
+function bestWordMatch(q, idx, allowTypos) {
+  let best = { score: 0 };
   for (const field of ['name', 'ings', 'meta', 'steps']) {
     // las erratas solo cuentan en nombre e ingredientes (en los pasos dan ruido)
     const typos = allowTypos && (field === 'name' || field === 'ings');
     for (const word of idx[field]) {
       const m = matchWord(q, word, typos);
-      if (m) best = Math.max(best, m * FIELD_WEIGHTS[field]);
-      if (best >= FIELD_WEIGHTS[field] && field === 'name') return best;
+      const score = m * FIELD_WEIGHTS[field];
+      if (score > best.score) best = { score, field, word, kind: m };
+      if (best.score >= FIELD_WEIGHTS.name) return best;
     }
   }
   return best;
@@ -209,49 +275,104 @@ function scoreRecipe(rec, words, queryNorm, allowTypos) {
   const idx = getRecipeIndex(rec);
   let total = 0;
   let matched = 0;
+  const hints = [];
   for (const q of words) {
-    const s = scoreWord(q, idx, allowTypos);
-    if (s > 0) matched++;
-    total += s;
+    const m = bestWordMatch(q, idx, allowTypos);
+    if (m.score > 0) {
+      matched++;
+      // Se explica la coincidencia salvo que sea la palabra tal cual en el
+      // nombre (ahí ya se ve).
+      if (!(m.field === 'name' && m.kind === 1) && !hints.includes(m.word.orig)) hints.push(m.word.orig);
+    }
+    total += m.score;
   }
   // la frase tal cual en el nombre pesa mucho
   if (queryNorm && idx.nameNorm.includes(queryNorm)) total += 15;
   if (queryNorm && idx.nameNorm.startsWith(queryNorm)) total += 5;
-  return { total, matched };
+  return { total, matched, hints };
 }
 
-// Busca en las recetas. Devuelve { results, mode } con mode:
-// 'exact' (todas las palabras), 'typos' (con erratas) o 'partial'.
-export function searchRecipes(recipes, rawQuery) {
+function queryWordsOf(rawQuery) {
   const queryNorm = normalizeText(rawQuery);
   let tokens = tokenize(rawQuery);
   if (!tokens.length && queryNorm) tokens = queryNorm.split(' ');
-  if (!tokens.length) return { results: recipes, mode: 'all' };
+  return { queryNorm, words: tokens.map((w, i) => prepareQueryWord(w, i === tokens.length - 1)) };
+}
 
-  const words = tokens.map((w, i) => prepareQueryWord(w, i === tokens.length - 1));
-  const sortByScore = (list) => list
-    .sort((a, b) => b.score - a.score || (b.rec.id || 0) - (a.rec.id || 0))
-    .map((x) => x.rec);
+// Busca en las recetas. Devuelve { results, mode, hints } con mode:
+// 'exact' (todas las palabras), 'typos' (con erratas) o 'partial'.
+// hints: Map receta → palabras que explican por qué salió.
+export function searchRecipes(recipes, rawQuery) {
+  const { queryNorm, words } = queryWordsOf(rawQuery);
+  if (!words.length) return { results: recipes, mode: 'all', hints: new Map() };
+
+  const finish = (hits, mode) => {
+    hits.sort((a, b) => b.score - a.score || (b.rec.id || 0) - (a.rec.id || 0));
+    return { results: hits.map((x) => x.rec), mode, hints: new Map(hits.map((x) => [x.rec, x.hints.slice(0, 3)])) };
+  };
 
   for (const allowTypos of [false, true]) {
     const hits = [];
     for (const rec of recipes) {
-      const { total, matched } = scoreRecipe(rec, words, queryNorm, allowTypos);
-      if (matched === words.length) hits.push({ rec, score: total });
+      const { total, matched, hints } = scoreRecipe(rec, words, queryNorm, allowTypos);
+      if (matched === words.length) hits.push({ rec, score: total, hints });
     }
-    if (hits.length) return { results: sortByScore(hits), mode: allowTypos ? 'typos' : 'exact' };
+    if (hits.length) return finish(hits, allowTypos ? 'typos' : 'exact');
   }
 
   if (words.length >= 2) {
     const need = Math.ceil(words.length / 2);
     const hits = [];
     for (const rec of recipes) {
-      const { total, matched } = scoreRecipe(rec, words, queryNorm, true);
-      if (matched >= need) hits.push({ rec, score: total + matched * 20 });
+      const { total, matched, hints } = scoreRecipe(rec, words, queryNorm, true);
+      if (matched >= need) hits.push({ rec, score: total + matched * 20, hints });
     }
-    if (hits.length) return { results: sortByScore(hits), mode: 'partial' };
+    if (hits.length) return finish(hits, 'partial');
   }
-  return { results: [], mode: 'none' };
+  return { results: [], mode: 'none', hints: new Map() };
+}
+
+// Groceries: índices de los textos que coinciden con la búsqueda, con la
+// misma cascada (exactas → con erratas) pero sin grupos amplios: buscar
+// "leche" no debe mostrar "Crema".
+export function searchTexts(texts, rawQuery) {
+  const { words } = queryWordsOf(rawQuery);
+  if (!words.length) return texts.map((_, i) => i);
+  const prepared = texts.map((text) => prepareWords(text));
+  for (const allowTypos of [false, true]) {
+    const hits = [];
+    prepared.forEach((itemWords, i) => {
+      const all = words.every((q) => itemWords.some((word) => matchWord(q, word, allowTypos, false)));
+      if (all) hits.push(i);
+    });
+    if (hits.length) return hits;
+  }
+  return [];
+}
+
+// ¿Es el mismo ingrediente? Mismas palabras salvo plurales y sinónimos
+// exactos: "tomates" = "Tomate" = "jitomate"; "aceite de oliva" = "Aceite oliva".
+// Devuelve el índice del que ya existe, o -1.
+export function findSameItem(texts, value) {
+  const keyOf = (text) => {
+    const words = tokenize(text);
+    return words.length ? words : normalizeText(text).split(' ').filter(Boolean);
+  };
+  const same = (a, b) => {
+    const fa = wordForms(a);
+    const fb = wordForms(b);
+    if (fa.some((f) => fb.includes(f))) return true;
+    const ca = synonymCanonOf(fa);
+    return Boolean(ca) && ca === synonymCanonOf(fb);
+  };
+  const target = keyOf(value);
+  if (!target.length) return -1;
+  return texts.findIndex((text) => {
+    const words = keyOf(text);
+    return words.length === target.length
+      && target.every((t) => words.some((w) => same(t, w)))
+      && words.every((w) => target.some((t) => same(t, w)));
+  });
 }
 
 // Plan de búsqueda en TheMealDB a partir del texto del usuario.

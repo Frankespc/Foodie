@@ -636,3 +636,18 @@ main#view-home {
   height: max(100%, 44px);
   transform: translateY(-50%);
 }
+
+/* Buscador: por qué salió una receta ("Coincide con jitomate") */
+.catalog-item-match {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.catalog-item-match strong {
+  color: var(--orange-text);
+  font-weight: 600;
+}

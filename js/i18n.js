@@ -1,4 +1,4 @@
-import { state } from './state.js?v=54';
+import { state } from './state.js?v=55';
 
 export const I18N = {
   es: {
@@ -80,6 +80,7 @@ export const I18N = {
     group_dessert: 'POSTRES',
     group_web: 'SUGERENCIAS EN INTERNET',
     group_results: 'EN TU RECETARIO',
+    search_match: 'Coincide con',
     group_partial: (q) => `PARECIDAS A «${q.toUpperCase()}»`,
     pantry_group_fresh: 'PROTEÍNAS Y LÁCTEOS',
     pantry_group_produce: 'VERDURAS Y FRUTAS',
@@ -212,6 +213,7 @@ export const I18N = {
     group_dessert: 'DESSERTS',
     group_web: 'WEB SUGGESTIONS',
     group_results: 'IN YOUR COOKBOOK',
+    search_match: 'Matches',
     group_partial: (q) => `SIMILAR TO "${q.toUpperCase()}"`,
     pantry_group_fresh: 'PROTEINS & DAIRY',
     pantry_group_produce: 'VEGETABLES & FRUITS',

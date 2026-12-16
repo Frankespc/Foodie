@@ -1,12 +1,12 @@
-import { state } from './state.js?v=54';
-import { t } from './i18n.js?v=54';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=54';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=54';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=54';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=54';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=54';
-import { searchRecipes } from './search.js?v=54';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=54';
+import { state } from './state.js?v=55';
+import { t } from './i18n.js?v=55';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=55';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=55';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=55';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=55';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=55';
+import { searchRecipes } from './search.js?v=55';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=55';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -83,7 +83,7 @@ function displayIntro(intro) {
     .join(' · ') || intro;
 }
 
-function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1) {
+function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = []) {
   const missing = getMissingIngredients(rec.ingredientes || []);
   const metaParts = [];
   if (rec.prepTime) metaParts.push(rec.prepTime);
@@ -110,6 +110,7 @@ function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1) {
       <div class="catalog-item-body">
         <div class="catalog-item-title">${escapeHtml(rec.nombre)}</div>
         <div class="catalog-item-sub">${escapeHtml(subLine)}</div>
+        ${matchHints.length ? `<div class="catalog-item-match">${escapeHtml(t('search_match'))} ${matchHints.map((h) => `<strong>${escapeHtml(h)}</strong>`).join(', ')}</div>` : ''}
       </div>
     </div>
   `;
@@ -136,14 +137,14 @@ export async function renderRecipes() {
   let html = '';
   if (query) {
     // Con búsqueda: una sola lista, de la más relevante a la menos (ver search.js).
-    const { results, mode } = searchRecipes(inCategory, rawQuery);
+    const { results, mode, hints } = searchRecipes(inCategory, rawQuery);
     if (results.length > 0) {
       const title = mode === 'partial' ? t('group_partial', rawQuery.trim()) : t('group_results');
       html += `
         <section>
           <div class="catalog-group-title">${escapeHtml(title)}</div>
           <div class="catalog-group-items">
-            ${results.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
+            ${results.map((r) => buildUnifiedRecipeRowHtml(r, -1, hints.get(r) || [])).join('')}
           </div>
         </section>
       `;
