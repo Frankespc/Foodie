@@ -128,12 +128,12 @@ function bindEvents() {
     if (action === 'save-web-recipe') saveCurrentWebRecipe();
     else if (action === 'send-missing') sendMissingToReminders(getMissingIngredients(state.currentDetailRecipe?.ingredientes || []));
     else if (action === 'share-recipe') shareCurrentRecipe();
-    else if (action === 'surprise-recipe') surpriseRecipe();
     else if (action === 'delete-recipe') deleteCurrentRecipe();
   };
 
   document.getElementById('detail-quick-actions')?.addEventListener('click', handleDetailAction);
   document.getElementById('detail-actions')?.addEventListener('click', handleDetailAction);
+  document.getElementById('detail-rec-status')?.addEventListener('click', handleDetailAction);
 
   document.getElementById('detail-rec-ings')?.addEventListener('click', (e) => {
     const tag = e.target.closest('.ing-tag');
