@@ -1,10 +1,10 @@
-import { state } from './state.js?v=35';
-import { t } from './i18n.js?v=35';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=35';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=35';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=35';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=35';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=35';
+import { state } from './state.js?v=36';
+import { t } from './i18n.js?v=36';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=36';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=36';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=36';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=36';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=36';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
@@ -362,15 +362,11 @@ export function openRecipeDetailObject(rec) {
     }
   }
 
+  // Guardar (recetas de internet) está en la fila de iconos de arriba; abajo
+  // solo queda Eliminar para las recetas propias.
   const actionsEl = document.getElementById('detail-actions');
   if (actionsEl) {
-    let actHtml = '';
-    if (rec.isWeb) {
-      actHtml += `<button type="button" class="orange-btn full-btn" data-action="save-web-recipe">${escapeHtml(t('btn_save_from_web'))}</button>`;
-    } else {
-      actHtml += `<button type="button" class="btn-danger-outline" data-action="delete-recipe">${escapeHtml(t('btn_delete_rec'))}</button>`;
-    }
-    actionsEl.innerHTML = actHtml;
+    actionsEl.innerHTML = rec.isWeb ? '' : `<button type="button" class="btn-danger-outline" data-action="delete-recipe">${escapeHtml(t('btn_delete_rec'))}</button>`;
   }
 
   switchTab('receta');
