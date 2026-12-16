@@ -1,4 +1,4 @@
-import { state } from './state.js?v=57';
+import { state } from './state.js?v=58';
 
 export const I18N = {
   es: {
@@ -75,6 +75,7 @@ export const I18N = {
     share_notes: 'Notas',
     share_source: 'Receta original',
     web_badge: 'SUGERENCIA WEB',
+    web_label: 'Internet',
     group_main: 'PLATOS FUERTES',
     group_salad: 'ENSALADAS',
     group_dessert: 'POSTRES',
@@ -208,6 +209,7 @@ export const I18N = {
     share_notes: 'Notes',
     share_source: 'Original recipe',
     web_badge: 'WEB SUGGESTION',
+    web_label: 'Web',
     group_main: 'MAINS',
     group_salad: 'SALADS',
     group_dessert: 'DESSERTS',
