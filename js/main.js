@@ -1,8 +1,8 @@
-import { state } from './state.js?v=45';
-import { applyTranslations } from './i18n.js?v=45';
-import { exportDB, importDB } from './db.js?v=45';
-import { extractRecipeFromUrl } from './api.js?v=45';
-import { IS_APPLE_DEVICE } from './utils.js?v=45';
+import { state } from './state.js?v=46';
+import { applyTranslations } from './i18n.js?v=46';
+import { exportDB, importDB } from './db.js?v=46';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=46';
+import { IS_APPLE_DEVICE } from './utils.js?v=46';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=45';
+} from './navigation.js?v=46';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=45';
+} from './shortcuts.js?v=46';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=45';
+} from './pantry.js?v=46';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=45';
+} from './recipes.js?v=46';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -159,6 +159,15 @@ function bindEvents() {
 
   // Nueva receta
   document.getElementById('extract-url-btn')?.addEventListener('click', extractRecipeFromUrl);
+  document.getElementById('import-recipe-url')?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      extractRecipeFromUrl();
+    }
+  });
+  document.getElementById('rec-photo-remove')?.addEventListener('click', () => setDraftRecipeImage(''));
+  // Si la foto del blog no carga, no se guarda una imagen rota.
+  document.querySelector('#rec-photo-preview img')?.addEventListener('error', () => setDraftRecipeImage(''));
   document.getElementById('save-recipe-btn')?.addEventListener('click', saveRecipe);
 
   // Groceries

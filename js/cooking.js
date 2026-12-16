@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=45';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=45';
-import { hasIngredient } from './pantry.js?v=45';
+import { t } from './i18n.js?v=46';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=46';
+import { hasIngredient } from './pantry.js?v=46';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -19,6 +19,22 @@ function withQuantities(text) {
 }
 
 const CHEF_HAT_SVG = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>';
+
+// Color de la zona de la barra de estado mientras el modo cocina está abierto
+// (el tono de arriba del fondo cálido). Al cerrar se restaura el de siempre.
+const COOK_THEME_COLOR = '#9a4a08';
+
+function setWarmThemeColor(on) {
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    if (on) {
+      if (meta.dataset.original === undefined) meta.dataset.original = meta.getAttribute('content') || '';
+      meta.setAttribute('content', COOK_THEME_COLOR);
+    } else if (meta.dataset.original !== undefined) {
+      meta.setAttribute('content', meta.dataset.original);
+      delete meta.dataset.original;
+    }
+  });
+}
 
 let overlay = null;
 let stepsEl = null;
@@ -169,6 +185,7 @@ export function openCookingOverlay(rec, onClose) {
   stepsEl.scrollTop = 0;
   ingsEl.scrollTop = 0;
   document.documentElement.classList.add('cook-open');
+  setWarmThemeColor(true);
   requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add('open')));
 }
 
@@ -176,6 +193,7 @@ export function closeCookingOverlay() {
   if (!overlay || overlay.classList.contains('hidden')) return;
   overlay.classList.remove('open');
   document.documentElement.classList.remove('cook-open');
+  setWarmThemeColor(false);
   clearTimeout(hideTimer);
   hideTimer = setTimeout(() => {
     if (!overlay.classList.contains('open')) overlay.classList.add('hidden');

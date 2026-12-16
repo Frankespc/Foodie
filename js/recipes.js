@@ -1,11 +1,11 @@
-import { state } from './state.js?v=45';
-import { t } from './i18n.js?v=45';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=45';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=45';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=45';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=45';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=45';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=45';
+import { state } from './state.js?v=46';
+import { t } from './i18n.js?v=46';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=46';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=46';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=46';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=46';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=46';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=46';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
@@ -441,6 +441,14 @@ export function shareCurrentRecipe() {
   }
 }
 
+// Un ingrediente por línea. Si todo está en una sola línea, se separa por
+// comas (como antes), así ambas formas funcionan.
+function parseIngredientList(text) {
+  const raw = String(text || '').trim();
+  const parts = raw.includes('\n') ? raw.split(/\r?\n/) : raw.split(',');
+  return parts.map((s) => s.replace(/^[-•*·]\s*/, '').trim()).filter(Boolean);
+}
+
 export async function saveRecipe() {
   const nameInput = document.getElementById('rec-name');
   const nombre = (nameInput?.value || '').trim();
@@ -461,13 +469,10 @@ export async function saveRecipe() {
     prepTime: (document.getElementById('rec-prep')?.value || '').trim(),
     cookTime: (document.getElementById('rec-cook')?.value || '').trim(),
     restTime: (document.getElementById('rec-rest')?.value || '').trim(),
-    ingredientes: (document.getElementById('rec-ing')?.value || '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    ingredientes: parseIngredientList(document.getElementById('rec-ing')?.value),
     pasos: (document.getElementById('rec-steps')?.value || '').trim(),
     notas: (document.getElementById('rec-notes')?.value || '').trim(),
-    imagen: ''
+    imagen: state.draftImage || ''
   };
 
   await addRecipeToDB(nueva);
@@ -477,6 +482,7 @@ export async function saveRecipe() {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
+  setDraftRecipeImage('');
 
   showToast(t('toast_saved'));
   await refreshAll();

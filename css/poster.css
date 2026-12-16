@@ -295,6 +295,8 @@
 html.cook-open,
 html.cook-open body {
   overflow: hidden;
+  /* Lo que asome por arriba (barra de estado, rebote) también es cálido */
+  background-color: #9a4a08;
 }
 
 .cook-overlay {
