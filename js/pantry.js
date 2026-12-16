@@ -1,7 +1,7 @@
-import { state } from './state.js?v=53';
-import { t } from './i18n.js?v=53';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=53';
-import { updateCatalogCountPill } from './navigation.js?v=53';
+import { state } from './state.js?v=54';
+import { t } from './i18n.js?v=54';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=54';
+import { updateCatalogCountPill } from './navigation.js?v=54';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -84,10 +84,14 @@ function matchGroups(normalizedStr) {
   return groups;
 }
 
-export function toEnglishQueryTerm(item) {
-  const groups = matchGroups(normalizeText(item));
-  const [first] = groups;
-  return first !== undefined ? INGREDIENT_SYNONYM_GROUPS[first].en : item;
+// Para el buscador: grupo de sinónimos de una palabra (o frase corta) ya
+// normalizada, y su término en inglés para TheMealDB.
+export function synonymGroupOf(term) {
+  return TERM_TO_GROUP.get(term);
+}
+
+export function synonymEnglishOf(groupIndex) {
+  return INGREDIENT_SYNONYM_GROUPS[groupIndex]?.en;
 }
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
