@@ -1,7 +1,7 @@
-import { state } from './state.js?v=33';
-import { applyTranslations } from './i18n.js?v=33';
-import { exportDB, importDB } from './db.js?v=33';
-import { extractRecipeFromUrl } from './api.js?v=33';
+import { state } from './state.js?v=34';
+import { applyTranslations } from './i18n.js?v=34';
+import { exportDB, importDB } from './db.js?v=34';
+import { extractRecipeFromUrl } from './api.js?v=34';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -9,7 +9,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=33';
+} from './navigation.js?v=34';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -18,14 +18,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=33';
+} from './shortcuts.js?v=34';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=33';
+} from './pantry.js?v=34';
 import {
   renderRecipes,
   setFilter,
@@ -42,7 +42,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=33';
+} from './recipes.js?v=34';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -172,7 +172,6 @@ function bindEvents() {
     removePantry(Number(card.dataset.pantryIndex), refreshAll);
   });
 
-  document.getElementById('pantry-sync-fab')?.addEventListener('click', runReadShortcut);
 
   // Ajustes
   document.getElementById('lang-es')?.addEventListener('click', () => setLanguage('es'));
