@@ -1,8 +1,8 @@
-import { state } from './state.js?v=70';
-import { t } from './i18n.js?v=70';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=70';
-import { updateCatalogCountPill } from './navigation.js?v=70';
-import { searchTexts, findSameItem } from './search.js?v=70';
+import { state } from './state.js?v=71';
+import { t } from './i18n.js?v=71';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=71';
+import { updateCatalogCountPill } from './navigation.js?v=71';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=71';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -111,9 +111,26 @@ function getPreparedPantry() {
     preparedPantry = state.pantry
       .map((item) => normalizeText(item))
       .filter(Boolean)
-      .map((p) => ({ p, groups: matchGroups(p) }));
+      .map((p) => ({ p, groups: matchGroups(p), words: wordsOf(p) }));
   }
   return preparedPantry;
+}
+
+// Palabras de un texto ya normalizado, cada una con sus formas (singular).
+function wordsOf(normalizedStr) {
+  return normalizedStr.split(' ').map(wordForms);
+}
+
+// ¿Aparecen las palabras de `needle`, seguidas y en orden, dentro de `hay`?
+function containsWords(hay, needle) {
+  for (let i = 0; i + needle.length <= hay.length; i++) {
+    let all = true;
+    for (let j = 0; j < needle.length && all; j++) {
+      all = needle[j].some((f) => hay[i + j].includes(f));
+    }
+    if (all) return true;
+  }
+  return false;
 }
 
 function hasPrepared(prepared, recIng) {
@@ -121,14 +138,19 @@ function hasPrepared(prepared, recIng) {
   if (have !== undefined) return have;
   const target = normalizeText(recIng);
   const targetGroups = target ? matchGroups(target) : null;
-  have = Boolean(target) && prepared.some(({ p, groups: pantryGroups }) => {
+  let targetWords = null;
+  have = Boolean(target) && prepared.some(({ p, groups: pantryGroups, words: pantryWords }) => {
     if (p === target) return true;
     // Si ambos se reconocen como ingredientes conocidos, decide el grupo.
     if (targetGroups.size > 0 && pantryGroups.size > 0) {
       for (const g of pantryGroups) if (targetGroups.has(g)) return true;
       return false;
     }
-    return p.includes(target) || target.includes(p);
+    // Si no, palabras completas (también en plural), no trozos de texto:
+    // "ajo" no es "ajonjolí" ni "pan" es "panceta"; "pollo" sí está en
+    // "500 g de pollos".
+    if (!targetWords) targetWords = wordsOf(target);
+    return containsWords(targetWords, pantryWords) || containsWords(pantryWords, targetWords);
   });
   if (haveCache.size > 5000) haveCache.clear();
   haveCache.set(recIng, have);

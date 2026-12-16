@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=70';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=70';
+import { normalizeText } from './utils.js?v=71';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=71';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -84,7 +84,7 @@ export function tokenize(text) {
 
 // Formas de una palabra: tal cual y en singular ("papas" → "papa",
 // "limones" → "limon").
-function wordForms(w) {
+export function wordForms(w) {
   const forms = [w];
   if (w.length > 4 && w.endsWith('es')) forms.push(w.slice(0, -2));
   if (w.length > 3 && w.endsWith('s')) forms.push(w.slice(0, -1));
