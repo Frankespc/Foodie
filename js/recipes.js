@@ -1,10 +1,10 @@
-import { state } from './state.js?v=36';
-import { t } from './i18n.js?v=36';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=36';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=36';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=36';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=36';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=36';
+import { state } from './state.js?v=37';
+import { t } from './i18n.js?v=37';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=37';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=37';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=37';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=37';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=37';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
