@@ -252,16 +252,6 @@
   margin-top: 24px;
 }
 
-.recipe-poster-page.cooking-active .detail-steps {
-  font-size: 17px;
-  line-height: 1.8;
-}
-
-.recipe-poster-page.cooking-active .ing-tag {
-  font-size: 15px;
-  padding: 7px 13px;
-}
-
 .ing-tag {
   display: inline-block;
   font-size: 13px;
@@ -295,5 +285,309 @@
 }
 
 .detail-actions:empty {
+  display: none;
+}
+
+/* =========================================================
+   MODO COCINA (pantalla completa, ver js/cooking.js)
+   Igual en modo claro y oscuro: texto claro sobre fondo cálido.
+   ========================================================= */
+html.cook-open,
+html.cook-open body {
+  overflow: hidden;
+}
+
+.cook-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+  background: #3a1c04;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.cook-overlay.open {
+  opacity: 1;
+  transform: none;
+}
+
+.cook-overlay.hidden {
+  display: none;
+}
+
+/* Sin foto: degradado naranja-marrón */
+.cook-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(160deg, #a5520a 0%, #5a2a04 55%, #8a4506 100%);
+  background-size: cover;
+  background-position: center;
+}
+
+/* Con foto: la foto desenfocada y teñida de naranja */
+.cook-overlay.has-photo .cook-bg {
+  inset: -60px;
+  filter: blur(42px) saturate(1.3);
+}
+
+.cook-overlay.has-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(165deg, rgba(150, 70, 6, 0.78) 0%, rgba(70, 32, 4, 0.86) 55%, rgba(120, 58, 6, 0.8) 100%);
+}
+
+.cook-header,
+.cook-segment,
+.cook-panel {
+  position: relative;
+  z-index: 1;
+}
+
+.cook-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) 18px 12px;
+}
+
+.cook-thumb {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.cook-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cook-thumb svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cook-title-stack {
+  flex: 1;
+  min-width: 0;
+}
+
+.cook-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cook-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-top: 2px;
+}
+
+.cook-close {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+
+.cook-close svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.cook-close:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cook-segment {
+  align-self: center;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin: 4px 0 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cook-segment button {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cook-segment button.active {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.cook-panel {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 18px 24px calc(24px + env(safe-area-inset-bottom));
+}
+
+.cook-panel.hidden {
+  display: none;
+}
+
+/* Pasos: uno debajo de otro, el siguiente encaja arriba al deslizar */
+.cook-steps {
+  position: relative;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 18px;
+}
+
+.cook-step {
+  scroll-snap-align: start;
+  padding-bottom: 34px;
+  opacity: 0.34;
+  transition: opacity 0.25s ease;
+  cursor: pointer;
+}
+
+.cook-step.active {
+  opacity: 1;
+}
+
+.cook-step-label {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc77d;
+  margin-bottom: 8px;
+}
+
+.cook-step-text {
+  font-size: clamp(22px, 6.6vw, 28px);
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.cook-step-text strong,
+.cook-ing-text strong {
+  font-weight: 800;
+}
+
+/* Espacio al final para que el último paso también pueda subir arriba */
+.cook-steps-end {
+  height: 62vh;
+}
+
+/* Ingredientes: lista grande; tocar uno lo tacha */
+.cook-ing {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #ffffff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.cook-check {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.cook-check svg {
+  fill: none;
+  stroke: #4a2203;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.cook-ing-text {
+  flex: 1;
+  font-size: 20px;
+  line-height: 1.3;
+  transition: opacity 0.2s ease;
+}
+
+.cook-ing-miss {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #ffc77d;
+  background: rgba(255, 199, 125, 0.16);
+}
+
+.cook-ing.done .cook-check {
+  background: #ffc77d;
+  border-color: #ffc77d;
+}
+
+.cook-ing.done .cook-check svg {
+  opacity: 1;
+}
+
+.cook-ing.done .cook-ing-text {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.cook-empty {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  margin-top: 40px;
+}
+
+.cook-panel::-webkit-scrollbar {
   display: none;
 }

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=44';
+import { state } from './state.js?v=45';
 
 export const I18N = {
   es: {
@@ -27,7 +27,14 @@ export const I18N = {
     cat_dessert: 'Postre',
     btn_new: '+ Nueva',
     btn_cooking_mode: 'MODO COCINA',
-    btn_cooking_active: 'MODO COCINA ACTIVO',
+    cook_tab_ings: 'Ingredientes',
+    cook_tab_steps: 'Pasos',
+    cook_step_label: (i, n) => `Paso ${i} de ${n}`,
+    cook_summary: (s, i) => `${s} ${s === 1 ? 'paso' : 'pasos'} · ${i} ${i === 1 ? 'ingrediente' : 'ingredientes'}`,
+    cook_close: 'Salir del modo cocina',
+    cook_no_steps: 'Esta receta no tiene pasos.',
+    cook_no_ings: 'Esta receta no tiene ingredientes.',
+    cook_missing: 'Falta',
     sec_notes: 'Notas y consejos',
     ext_tag: 'EXTRACTOR DE ARTÍCULO WEB',
     ext_title: 'Importar desde enlace',
@@ -161,7 +168,14 @@ export const I18N = {
     cat_dessert: 'Desserts',
     btn_new: '+ New',
     btn_cooking_mode: 'COOKING MODE',
-    btn_cooking_active: 'COOKING MODE ACTIVE',
+    cook_tab_ings: 'Ingredients',
+    cook_tab_steps: 'Steps',
+    cook_step_label: (i, n) => `Step ${i} of ${n}`,
+    cook_summary: (s, i) => `${s} ${s === 1 ? 'step' : 'steps'} · ${i} ${i === 1 ? 'ingredient' : 'ingredients'}`,
+    cook_close: 'Exit cooking mode',
+    cook_no_steps: 'This recipe has no steps.',
+    cook_no_ings: 'This recipe has no ingredients.',
+    cook_missing: 'Missing',
     sec_notes: 'Notes & tips',
     ext_tag: 'WEB RECIPE EXTRACTOR',
     ext_title: 'Import from link',
