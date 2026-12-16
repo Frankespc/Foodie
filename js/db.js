@@ -1,5 +1,5 @@
-import { t } from './i18n.js?v=69';
-import { showToast, normalizeText } from './utils.js?v=69';
+import { t } from './i18n.js?v=70';
+import { showToast, normalizeText } from './utils.js?v=70';
 
 const DB_NAME = 'RecetarioDB';
 const DB_VERSION = 1;
@@ -24,7 +24,7 @@ export function openDB() {
   });
 }
 
-export async function getAllRecipes() {
+async function readAllRecipes() {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, 'readonly');
@@ -33,6 +33,28 @@ export async function getAllRecipes() {
     req.onsuccess = () => resolve(req.result || []);
     req.onerror = () => reject(req.error);
   });
+}
+
+// Copia en memoria de todas las recetas: el buscador las pide con cada letra
+// y leer IndexedDB cada vez es lo más lento. Toda escritura pasa por este
+// archivo y la descarta, así que nunca queda desactualizada.
+let recipesCache = null;
+
+function invalidateRecipesCache() {
+  recipesCache = null;
+}
+
+export async function getAllRecipes() {
+  if (!recipesCache) {
+    const pending = readAllRecipes();
+    recipesCache = pending;
+    // Si la lectura falla, la próxima vez se vuelve a intentar.
+    pending.catch(() => {
+      if (recipesCache === pending) recipesCache = null;
+    });
+  }
+  // Copia de la lista: quien la ordene o filtre no cambia la caché.
+  return (await recipesCache).slice();
 }
 
 export async function getRecipeById(id) {
@@ -54,7 +76,7 @@ export async function addRecipeToDB(recipe) {
     const req = store.add(recipe);
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
-  });
+  }).finally(invalidateRecipesCache);
 }
 
 export async function deleteRecipeFromDB(id) {
@@ -65,7 +87,7 @@ export async function deleteRecipeFromDB(id) {
     const req = store.delete(Number(id));
     req.onsuccess = () => resolve();
     req.onerror = () => reject(req.error);
-  });
+  }).finally(invalidateRecipesCache);
 }
 
 // En iPhone/iPad (y Android) se usa la hoja de compartir: desde ahí se puede

@@ -1,12 +1,12 @@
-import { state } from './state.js?v=69';
-import { t } from './i18n.js?v=69';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=69';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=69';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=69';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=69';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=69';
-import { searchRecipes } from './search.js?v=69';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=69';
+import { state } from './state.js?v=70';
+import { t } from './i18n.js?v=70';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=70';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=70';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=70';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=70';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=70';
+import { searchRecipes } from './search.js?v=70';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=70';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -125,12 +125,18 @@ function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = []) {
   `;
 }
 
+// Cada pintado tiene un número: si mientras espera las recetas empieza otro
+// (se escribió otra letra), este se descarta y solo pinta el último.
+let renderRecipesTurn = 0;
+
 export async function renderRecipes() {
   const listEl = document.getElementById('recipes-list');
   if (!listEl) return;
+  const turn = ++renderRecipesTurn;
 
   // Las más recientes primero: al guardar una receta se ve arriba de su grupo.
   const allRecipes = (await getAllRecipes()).sort((a, b) => (b.id || 0) - (a.id || 0));
+  if (turn !== renderRecipesTurn) return;
   const pill = document.getElementById('rec-count-pill');
   if (pill) {
     pill.dataset.recCount = String(allRecipes.length);

@@ -1,8 +1,8 @@
-import { state } from './state.js?v=69';
-import { t } from './i18n.js?v=69';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=69';
-import { updateCatalogCountPill } from './navigation.js?v=69';
-import { searchTexts, findSameItem } from './search.js?v=69';
+import { state } from './state.js?v=70';
+import { t } from './i18n.js?v=70';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=70';
+import { updateCatalogCountPill } from './navigation.js?v=70';
+import { searchTexts, findSameItem } from './search.js?v=70';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
