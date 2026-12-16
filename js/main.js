@@ -1,8 +1,8 @@
-import { state } from './state.js?v=59';
-import { applyTranslations } from './i18n.js?v=59';
-import { exportDB, importDB } from './db.js?v=59';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=59';
-import { IS_APPLE_DEVICE } from './utils.js?v=59';
+import { state } from './state.js?v=61';
+import { applyTranslations } from './i18n.js?v=61';
+import { exportDB, importDB } from './db.js?v=61';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=61';
+import { IS_APPLE_DEVICE } from './utils.js?v=61';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=59';
+} from './navigation.js?v=61';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=59';
+} from './shortcuts.js?v=61';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=59';
+} from './pantry.js?v=61';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=59';
+} from './recipes.js?v=61';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -141,6 +141,8 @@ function bindEvents() {
     if (btn) {
       if (btn.dataset.action === 'new-recipe') switchTab('agregar');
       else if (btn.dataset.action === 'surprise') surpriseRecipe();
+      // "Cocinar": abre la receta directamente en modo cocina
+      else if (btn.dataset.action === 'cook-now') openRecipeDetail(btn.dataset.recipeId).then(() => setCookingModeState(true));
       return;
     }
     const card = e.target.closest('[data-recipe-id]');

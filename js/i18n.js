@@ -1,4 +1,4 @@
-import { state } from './state.js?v=59';
+import { state } from './state.js?v=61';
 
 export const I18N = {
   es: {
@@ -89,6 +89,7 @@ export const I18N = {
     home_cook_now: 'Con lo que tienes',
     home_your_recipes: 'Tus recetas',
     home_recent: 'Recientes',
+    home_cook_btn: 'Cocinar',
     home_empty_title: 'Empieza tu recetario',
     home_empty_desc: 'Guarda tu primera receta o deja que te sorprendamos con una idea.',
     more_web_ideas: (q) => `Más ideas de «${q}» en internet`,
@@ -232,6 +233,7 @@ export const I18N = {
     home_cook_now: 'With what you have',
     home_your_recipes: 'Your recipes',
     home_recent: 'Recent',
+    home_cook_btn: 'Cook',
     home_empty_title: 'Start your cookbook',
     home_empty_desc: 'Save your first recipe or let us surprise you with an idea.',
     more_web_ideas: (q) => `More “${q}” ideas on the web`,

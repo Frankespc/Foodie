@@ -1,12 +1,12 @@
-import { state } from './state.js?v=59';
-import { t } from './i18n.js?v=59';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=59';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=59';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=59';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=59';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=59';
-import { searchRecipes } from './search.js?v=59';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=59';
+import { state } from './state.js?v=61';
+import { t } from './i18n.js?v=61';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=61';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=61';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=61';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=61';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=61';
+import { searchRecipes } from './search.js?v=61';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=61';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -21,12 +21,16 @@ document.addEventListener('error', (e) => {
     badge.setAttribute('aria-hidden', 'true');
     badge.textContent = '🍽️';
     img.replaceWith(badge);
-  } else if (img.classList.contains('home-cook-img')) {
+  } else if (img.classList.contains('home-cook-img') || img.classList.contains('home-cook-blur')) {
+    const card = img.closest('.home-cook-card');
+    if (!card || card.querySelector('.home-cook-placeholder')) return;
+    card.querySelectorAll('.home-cook-img, .home-cook-blur').forEach((el) => el.remove());
+    card.classList.remove('has-photo');
     const ph = document.createElement('div');
     ph.className = 'home-cook-placeholder';
     ph.setAttribute('aria-hidden', 'true');
     ph.textContent = '🍽️';
-    img.replaceWith(ph);
+    card.prepend(ph);
   } else if (img.classList.contains('poster-hero-img')) {
     img.parentElement.innerHTML = POSTER_PLACEHOLDER_HTML;
   }
@@ -736,21 +740,44 @@ function greetingKey(date = new Date()) {
   return 'greet_evening';
 }
 
+// "500 g de pollo" → "Pollo": para la descripción de las tarjetas de Home.
+const QTY_PREFIX_RE = /^[\d\s.,/½¼¾⅓⅔-]*(?:(?:kg|g|gr|mg|ml|l|lt|oz|lb|lbs|tazas?|cups?|cdas?|cditas?|cucharadas?|cucharaditas?|tbsp|tsp|piezas?|pzas?|dientes?|latas?|pizcas?|ramitas?|hojas?|rebanadas?|unidades?|filetes?|rodajas?|trozos?|puñados?|manojos?|sobres?|paquetes?|botes?|vasos?|cloves?|slices?|pieces?|cans?)\b\.?)?\s*(?:de\s+|of\s+)?/i;
+
+function shortIngredient(text) {
+  const clean = String(text || '').replace(QTY_PREFIX_RE, '').split(/[,(]/)[0].trim();
+  return clean ? clean.charAt(0).toLocaleUpperCase() + clean.slice(1) : '';
+}
+
+function homeCardDescription(rec) {
+  const names = (rec.ingredientes || []).map(shortIngredient).filter(Boolean);
+  const unique = [...new Set(names)].slice(0, 4);
+  return unique.join(', ');
+}
+
+// Tarjeta grande con foto (carrusel "Con lo que tienes"): foto a sangre, la
+// parte de abajo se funde con un desenfoque de la propia foto, título grande,
+// ingredientes y botón "Cocinar" (abre el modo cocina).
 function buildHomeCookCardHtml(rec) {
   const missing = getMissingIngredients(rec.ingredientes || []).length;
-  const media = rec.imagen
-    ? `<img class="home-cook-img" src="${escapeHtml(rec.imagen)}" alt="" loading="lazy" />`
+  const src = rec.imagen ? escapeHtml(rec.imagen) : '';
+  const media = src
+    ? `<img class="home-cook-img" src="${src}" alt="" loading="lazy" />
+       <img class="home-cook-blur" src="${src}" alt="" loading="lazy" aria-hidden="true" />`
     : '<div class="home-cook-placeholder" aria-hidden="true">🍽️</div>';
+  const desc = homeCardDescription(rec);
   return `
-    <button type="button" class="home-cook-card" data-recipe-id="${rec.id}">
-      <div class="home-cook-media">${media}</div>
-      <div class="home-cook-body">
+    <div class="home-cook-card ${src ? 'has-photo' : ''}" data-recipe-id="${rec.id}" role="button" tabindex="0">
+      ${media}
+      <div class="home-cook-shade" aria-hidden="true"></div>
+      <span class="home-cook-pill ${missing === 0 ? 'is-ready' : ''}">
+        ${escapeHtml(missing === 0 ? t('status_ready') : t('status_missing', missing))}
+      </span>
+      <div class="home-cook-content">
         <div class="home-cook-title">${escapeHtml(rec.nombre)}</div>
-        <div class="home-cook-status ${missing === 0 ? 'is-ready' : ''}">
-          ${escapeHtml(missing === 0 ? t('status_ready') : t('status_missing', missing))}
-        </div>
+        ${desc ? `<div class="home-cook-desc">${escapeHtml(desc)}</div>` : ''}
+        <button type="button" class="home-cook-btn" data-action="cook-now" data-recipe-id="${rec.id}">${escapeHtml(t('home_cook_btn'))}</button>
       </div>
-    </button>
+    </div>
   `;
 }
 
