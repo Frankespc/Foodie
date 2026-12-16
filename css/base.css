@@ -76,9 +76,16 @@ main.app-view {
   margin-right: 0;
   padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   background: var(--bg);
-  will-change: transform, opacity;
+  /* Sin will-change aquí: convierte la vista en el contenedor de sus
+     elementos position: fixed y los botones flotantes se desplazaban con la
+     lista. Solo se activa durante las animaciones (ver abajo). */
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+main.app-view.view-transitioning,
+main.app-view.view-underlay {
+  will-change: transform;
 }
 
 main.app-view.recipe-poster-page {
