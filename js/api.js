@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=68';
-import { state } from './state.js?v=68';
-import { showToast, normalizeText } from './utils.js?v=68';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=68';
+import { t } from './i18n.js?v=69';
+import { state } from './state.js?v=69';
+import { showToast, normalizeText } from './utils.js?v=69';
+import { buildWebPlan, countPlanIngredients } from './search.js?v=69';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -126,10 +126,10 @@ async function fetchWebRecipes(raw) {
       (await searchByName(phrase)).slice(0, WEB_MAX_RESULTS).forEach((m) => add(m, 2));
     }
 
+    // Se cuenta una vez por receta, no en cada comparación del orden.
     return [...found.values()]
-      .sort((a, b) => a.tier - b.tier
-        || countPlanIngredients(plan, b.recipe) - countPlanIngredients(plan, a.recipe)
-        || a.order - b.order)
+      .map((x) => ({ ...x, hits: countPlanIngredients(plan, x.recipe) }))
+      .sort((a, b) => a.tier - b.tier || b.hits - a.hits || a.order - b.order)
       .slice(0, WEB_MAX_RESULTS)
       .map((x) => x.recipe);
   } catch {

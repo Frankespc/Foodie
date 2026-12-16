@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=68';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=68';
+import { normalizeText } from './utils.js?v=69';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=69';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -115,18 +115,32 @@ function englishOf(w) {
 }
 
 // Distancia de edición con corte: devuelve max+1 en cuanto se pasa.
+// Usa dos filas que se reaprovechan entre llamadas: se llama miles de veces
+// al buscar con erratas.
+let distPrev = new Uint16Array(32);
+let distCur = new Uint16Array(32);
 function editDistance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  if (distPrev.length <= b.length) {
+    distPrev = new Uint16Array(b.length + 1);
+    distCur = new Uint16Array(b.length + 1);
+  }
+  let prev = distPrev;
+  let cur = distCur;
+  for (let j = 0; j <= b.length; j++) prev[j] = j;
   for (let i = 1; i <= a.length; i++) {
-    const cur = [i];
+    cur[0] = i;
     let rowMin = i;
+    const ca = a.charCodeAt(i - 1);
     for (let j = 1; j <= b.length; j++) {
-      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      rowMin = Math.min(rowMin, cur[j]);
+      const v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca === b.charCodeAt(j - 1) ? 0 : 1));
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
     }
     if (rowMin > max) return max + 1;
+    const swap = prev;
     prev = cur;
+    cur = swap;
   }
   return prev[b.length];
 }
@@ -236,6 +250,19 @@ function prepareWords(text) {
   });
 }
 
+// Palabras preparadas de cada producto de Groceries, en caché: la lista
+// cambia poco y se filtra con cada letra que se escribe.
+const wordsCache = new Map();
+function preparedWordsOf(text) {
+  let words = wordsCache.get(text);
+  if (!words) {
+    words = prepareWords(text);
+    if (wordsCache.size > 1000) wordsCache.clear();
+    wordsCache.set(text, words);
+  }
+  return words;
+}
+
 function getRecipeIndex(rec) {
   const ings = rec.ingredientes || [];
   const key = `${rec.id}|${rec.nombre}|${ings.length}|${(rec.pasos || '').length}|${rec.categoria}|${rec.intro}`;
@@ -311,22 +338,24 @@ export function searchRecipes(recipes, rawQuery) {
     return { results: hits.map((x) => x.rec), mode, hints: new Map(hits.map((x) => [x.rec, x.hints.slice(0, 3)])) };
   };
 
+  // Las puntuaciones con erratas sirven también para el paso de "parecidas":
+  // se guardan para no volver a recorrer todas las recetas.
+  const withTypos = [];
   for (const allowTypos of [false, true]) {
     const hits = [];
     for (const rec of recipes) {
-      const { total, matched, hints } = scoreRecipe(rec, words, queryNorm, allowTypos);
-      if (matched === words.length) hits.push({ rec, score: total, hints });
+      const s = scoreRecipe(rec, words, queryNorm, allowTypos);
+      if (allowTypos && words.length >= 2) withTypos.push({ rec, ...s });
+      if (s.matched === words.length) hits.push({ rec, score: s.total, hints: s.hints });
     }
     if (hits.length) return finish(hits, allowTypos ? 'typos' : 'exact');
   }
 
   if (words.length >= 2) {
     const need = Math.ceil(words.length / 2);
-    const hits = [];
-    for (const rec of recipes) {
-      const { total, matched, hints } = scoreRecipe(rec, words, queryNorm, true);
-      if (matched >= need) hits.push({ rec, score: total + matched * 20, hints });
-    }
+    const hits = withTypos
+      .filter((x) => x.matched >= need)
+      .map(({ rec, total, matched, hints }) => ({ rec, score: total + matched * 20, hints }));
     if (hits.length) return finish(hits, 'partial');
   }
   return { results: [], mode: 'none', hints: new Map() };
@@ -338,7 +367,7 @@ export function searchRecipes(recipes, rawQuery) {
 export function searchTexts(texts, rawQuery) {
   const { words } = queryWordsOf(rawQuery);
   if (!words.length) return texts.map((_, i) => i);
-  const prepared = texts.map((text) => prepareWords(text));
+  const prepared = texts.map((text) => preparedWordsOf(text));
   for (const allowTypos of [false, true]) {
     const hits = [];
     prepared.forEach((itemWords, i) => {
