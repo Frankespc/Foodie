@@ -1,4 +1,4 @@
-import { state } from './state.js?v=45';
+import { state } from './state.js?v=46';
 
 export const I18N = {
   es: {
@@ -36,18 +36,20 @@ export const I18N = {
     cook_no_ings: 'Esta receta no tiene ingredientes.',
     cook_missing: 'Falta',
     sec_notes: 'Notas y consejos',
-    ext_tag: 'EXTRACTOR DE ARTÍCULO WEB',
+    ext_tag: 'Desde un enlace',
     ext_title: 'Importar desde enlace',
-    ext_desc: 'Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.',
+    ext_desc: 'Pega el enlace de una receta y la app rellena el formulario con sus ingredientes, pasos, tiempos y foto.',
     btn_extract: 'Extraer',
-    form_title: 'Guardar en Recetario',
+    btn_extracting: 'Extrayendo…',
+    rec_photo_remove: 'Quitar foto',
+    form_title: 'Escribir receta',
     form_name: 'Nombre del platillo (ej. Pollo al limón)',
     form_intro: 'Introducción breve: por qué funciona o perfil de sabor (opcional)',
     form_servings: 'Porciones (ej. 4 pers.)',
     form_prep: 'Prep. (ej. 15 min)',
     form_cook: 'Cocción (ej. 20 min)',
     form_rest: 'Reposo/pasivo (opcional)',
-    form_ing: 'Ingredientes en orden de uso, separados por coma',
+    form_ing: 'Ingredientes en orden de uso, uno por línea',
     form_steps: 'Método: pasos en orden cronológico',
     form_notes: 'Notas, sustituciones o conservación (opcional)',
     btn_save_rec: 'Guardar Receta',
@@ -131,7 +133,6 @@ export const I18N = {
     toast_imported: (added, skipped) => added === 0 ? `Ninguna nueva: las ${skipped} ya estaban` : `Importadas ${added}${skipped ? ` · ${skipped} ya estaban` : ''}`,
     toast_import_invalid: 'Ese archivo no es una copia de Foodie',
     toast_exported: 'Copia descargada',
-    toast_extracting: 'Extrayendo receta del enlace...',
     toast_extract_ok: 'Receta extraída. Revisa y guarda.',
     toast_extract_fail: 'No se pudo leer ese enlace automáticamente. Puedes pegarla manualmente.',
     toast_shared: 'Receta lista para compartir',
@@ -177,18 +178,20 @@ export const I18N = {
     cook_no_ings: 'This recipe has no ingredients.',
     cook_missing: 'Missing',
     sec_notes: 'Notes & tips',
-    ext_tag: 'WEB RECIPE EXTRACTOR',
+    ext_tag: 'From a link',
     ext_title: 'Import from link',
-    ext_desc: 'Paste any cooking blog URL to extract ingredients and steps right inside the app.',
+    ext_desc: 'Paste a recipe link and the app fills in the form with its ingredients, steps, times and photo.',
     btn_extract: 'Extract',
-    form_title: 'Save to Cookbook',
+    btn_extracting: 'Extracting…',
+    rec_photo_remove: 'Remove photo',
+    form_title: 'Write a recipe',
     form_name: 'Dish name (e.g. Lemon Garlic Chicken)',
     form_intro: 'Short intro: why it works or flavor profile (optional)',
     form_servings: 'Servings (e.g. 4 servings)',
     form_prep: 'Prep (e.g. 15 min)',
     form_cook: 'Cook (e.g. 20 min)',
     form_rest: 'Rest/passive (optional)',
-    form_ing: 'Ingredients in order of use, comma-separated',
+    form_ing: 'Ingredients in order of use, one per line',
     form_steps: 'Method: chronological steps',
     form_notes: 'Notes, swaps, or storage (optional)',
     btn_save_rec: 'Save Recipe',
@@ -272,7 +275,6 @@ export const I18N = {
     toast_imported: (added, skipped) => added === 0 ? `Nothing new: all ${skipped} were already here` : `Imported ${added}${skipped ? ` · ${skipped} already here` : ''}`,
     toast_import_invalid: 'That file is not a Foodie backup',
     toast_exported: 'Backup downloaded',
-    toast_extracting: 'Extracting recipe from link...',
     toast_extract_ok: 'Recipe extracted. Review and save.',
     toast_extract_fail: 'Could not auto-extract that link. You can paste it manually.',
     toast_shared: 'Recipe ready to share',
@@ -299,6 +301,9 @@ export function applyTranslations() {
     if (key) el.textContent = t(key);
   });
 
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+  });
   document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
     const key = el.getAttribute('data-i18n-placeholder');
     if (key) el.setAttribute('placeholder', t(key));

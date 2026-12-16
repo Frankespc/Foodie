@@ -1,6 +1,7 @@
-import { t } from './i18n.js?v=45';
-import { showToast, normalizeText } from './utils.js?v=45';
-import { toEnglishQueryTerm } from './pantry.js?v=45';
+import { t } from './i18n.js?v=46';
+import { state } from './state.js?v=46';
+import { showToast, normalizeText } from './utils.js?v=46';
+import { toEnglishQueryTerm } from './pantry.js?v=46';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -118,12 +119,85 @@ export async function getRandomWebRecipe() {
   }
 }
 
-export async function extractRecipeFromUrl() {
-  const input = document.getElementById('import-recipe-url');
-  const url = (input?.value || '').trim();
-  if (!url) return;
+// ----- Importar desde un enlace (datos schema.org/Recipe del blog) -----
 
-  showToast(t('toast_extracting'));
+// Texto limpio: sin etiquetas HTML y con las entidades (&amp;, &#39;...) resueltas.
+function cleanText(value) {
+  const doc = new DOMParser().parseFromString(String(value ?? ''), 'text/html');
+  return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+// "PT1H20M" -> "1 h 20 min"; "PT15M" -> "15 min".
+function formatIsoDuration(value) {
+  const m = /^P(?:(\d+)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:\d+(?:\.\d+)?S)?)?$/i.exec(String(value || '').trim());
+  if (!m) return '';
+  const total = (Number(m[1]) || 0) * 1440 + Math.round((Number(m[2]) || 0) * 60 + (Number(m[3]) || 0));
+  if (!total) return '';
+  const h = Math.floor(total / 60);
+  const min = total % 60;
+  if (!h) return `${min} min`;
+  return min ? `${h} h ${min} min` : `${h} h`;
+}
+
+function pickImageUrl(image, pageUrl) {
+  if (!image) return '';
+  if (Array.isArray(image)) return pickImageUrl(image[0], pageUrl);
+  const raw = typeof image === 'string' ? image : (image.url || image.contentUrl || '');
+  try {
+    const abs = new URL(raw, pageUrl);
+    return /^https?:$/.test(abs.protocol) ? abs.href : '';
+  } catch {
+    return '';
+  }
+}
+
+// Los pasos pueden venir como texto, lista o secciones (HowToSection).
+function flattenInstructions(inst) {
+  if (!inst) return [];
+  if (typeof inst === 'string') return [inst];
+  if (Array.isArray(inst)) return inst.flatMap(flattenInstructions);
+  if (inst.itemListElement) return flattenInstructions(inst.itemListElement);
+  return [inst.text || inst.name || ''];
+}
+
+// Foto que acompaña al formulario de Nueva receta hasta que se guarda.
+export function setDraftRecipeImage(url) {
+  state.draftImage = url || '';
+  const box = document.getElementById('rec-photo-preview');
+  if (!box) return;
+  const img = box.querySelector('img');
+  if (state.draftImage) {
+    img.src = state.draftImage;
+    box.classList.remove('hidden');
+  } else {
+    img.removeAttribute('src');
+    box.classList.add('hidden');
+  }
+}
+
+let isExtracting = false;
+
+function setExtractLoading(loading) {
+  isExtracting = loading;
+  const btn = document.getElementById('extract-url-btn');
+  if (!btn) return;
+  btn.disabled = loading;
+  btn.classList.toggle('is-loading', loading);
+  btn.textContent = t(loading ? 'btn_extracting' : 'btn_extract');
+}
+
+export async function extractRecipeFromUrl() {
+  if (isExtracting) return;
+  const input = document.getElementById('import-recipe-url');
+  let url = (input?.value || '').trim();
+  if (!url) {
+    input?.focus();
+    return;
+  }
+  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+  input?.blur();
+
+  setExtractLoading(true);
   try {
     const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
     const res = await fetch(proxyUrl);
@@ -150,22 +224,30 @@ export async function extractRecipeFromUrl() {
 
     if (!recipeObj) throw new Error('No recipe schema');
 
-    document.getElementById('rec-name').value = recipeObj.name || '';
-    document.getElementById('rec-intro').value = recipeObj.description || '';
-    document.getElementById('rec-servings').value = Array.isArray(recipeObj.recipeYield)
-      ? recipeObj.recipeYield[0]
-      : (recipeObj.recipeYield || '');
-    document.getElementById('rec-ing').value = (recipeObj.recipeIngredient || []).join(', ');
-
-    const inst = recipeObj.recipeInstructions || [];
-    const stepsText = Array.isArray(inst)
-      ? inst.map((s) => (typeof s === 'string' ? s : (s.text || ''))).filter(Boolean).join('\n')
-      : String(inst);
-    document.getElementById('rec-steps').value = stepsText;
+    const yieldValue = Array.isArray(recipeObj.recipeYield) ? recipeObj.recipeYield[0] : recipeObj.recipeYield;
+    document.getElementById('rec-name').value = cleanText(recipeObj.name);
+    document.getElementById('rec-intro').value = cleanText(recipeObj.description);
+    document.getElementById('rec-servings').value = cleanText(yieldValue);
+    document.getElementById('rec-prep').value = formatIsoDuration(recipeObj.prepTime);
+    document.getElementById('rec-cook').value = formatIsoDuration(recipeObj.cookTime);
+    // Un ingrediente por línea: así los que llevan coma no se parten.
+    document.getElementById('rec-ing').value = (recipeObj.recipeIngredient || [])
+      .map(cleanText)
+      .filter(Boolean)
+      .join('\n');
+    document.getElementById('rec-steps').value = flattenInstructions(recipeObj.recipeInstructions)
+      .map(cleanText)
+      .filter(Boolean)
+      .join('\n');
     document.getElementById('rec-notes').value = url;
+    setDraftRecipeImage(pickImageUrl(recipeObj.image, url));
+    document.getElementById('rec-name')?.removeAttribute('aria-invalid');
+    document.getElementById('rec-name')?.classList.remove('field-error');
 
     showToast(t('toast_extract_ok'));
   } catch {
     showToast(t('toast_extract_fail'));
+  } finally {
+    setExtractLoading(false);
   }
 }

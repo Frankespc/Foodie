@@ -8,10 +8,11 @@
   <meta name="apple-mobile-web-app-title" content="Foodie" />
   <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body>
 
@@ -186,18 +187,24 @@
         <span class="header-spacer" aria-hidden="true"></span>
       </header>
 
-      <div class="catalog-group-title" data-i18n="ext_tag">EXTRACTOR DE ARTÍCULO WEB</div>
+      <div class="catalog-group-title" data-i18n="ext_tag">Desde un enlace</div>
       <div class="white-card card-accent-orange">
         <h2 class="card-heading" data-i18n="ext_title">Importar desde enlace</h2>
-        <p class="muted-text" data-i18n="ext_desc">Pega el enlace de cualquier blog de cocina para extraer ingredientes y pasos dentro de la app.</p>
+        <p class="muted-text" data-i18n="ext_desc">Pega el enlace de una receta y la app rellena el formulario con sus ingredientes, pasos, tiempos y foto.</p>
         <div class="search-row">
-          <input type="url" id="import-recipe-url" placeholder="https://..." inputmode="url" />
+          <input type="url" id="import-recipe-url" placeholder="https://..." inputmode="url" enterkeyhint="go" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
           <button id="extract-url-btn" type="button" class="orange-btn" data-i18n="btn_extract">Extraer</button>
         </div>
       </div>
 
-      <div class="catalog-group-title" data-i18n="form_title">Guardar en Recetario</div>
+      <div class="catalog-group-title" data-i18n="form_title">Escribir receta</div>
       <div class="white-card">
+        <div id="rec-photo-preview" class="rec-photo-preview hidden">
+          <img alt="" />
+          <button type="button" id="rec-photo-remove" class="rec-photo-remove" data-i18n-aria="rec_photo_remove" aria-label="Quitar foto">
+            <svg width="14" height="14" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+          </button>
+        </div>
         <input type="text" id="rec-name" class="form-input" data-i18n-placeholder="form_name" placeholder="Nombre del platillo (ej. Pollo al limón)" />
         <select id="rec-cat" class="form-input">
           <option value="Plato fuerte" data-i18n="cat_main">Fuerte</option>
@@ -213,7 +220,7 @@
           <input type="text" id="rec-rest" class="form-input" data-i18n-placeholder="form_rest" placeholder="Reposo/pasivo (opcional)" />
         </div>
 
-        <input type="text" id="rec-ing" class="form-input" data-i18n-placeholder="form_ing" placeholder="Ingredientes en orden de uso, separados por coma" />
+        <textarea id="rec-ing" class="form-input" rows="5" data-i18n-placeholder="form_ing" placeholder="Ingredientes en orden de uso, uno por línea"></textarea>
         <textarea id="rec-steps" class="form-input" rows="5" data-i18n-placeholder="form_steps" placeholder="Método: pasos en orden cronológico"></textarea>
         <textarea id="rec-notes" class="form-input" rows="2" data-i18n-placeholder="form_notes" placeholder="Notas, sustituciones o conservación (opcional)"></textarea>
 
@@ -332,6 +339,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=45"></script>
+  <script type="module" src="js/main.js?v=46"></script>
 </body>
 </html>

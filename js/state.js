@@ -19,6 +19,7 @@ export const state = {
   currentFilter: 'todas',
   currentView: 'home',
   currentDetailRecipe: null,
+  draftImage: '',
   isCookingMode: false,
   webSearchResults: [],
   webSearchQuery: '',

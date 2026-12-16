@@ -639,3 +639,56 @@ main#view-home {
   color: #ffffff;
   filter: brightness(0.9);
 }
+
+/* =========================================================
+   NUEVA RECETA: FOTO IMPORTADA DESDE UN ENLACE
+   ========================================================= */
+.rec-photo-preview {
+  position: relative;
+  height: 170px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--pill-bg);
+}
+
+.rec-photo-preview.hidden {
+  display: none;
+}
+
+.rec-photo-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.rec-photo-remove {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+}
+
+.rec-photo-remove svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+#extract-url-btn:disabled {
+  opacity: 1;
+}
+
+#rec-ing {
+  resize: vertical;
+}
