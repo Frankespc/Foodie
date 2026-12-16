@@ -24,7 +24,6 @@ export const state = {
   webSearchQuery: '',
   isSearchingWeb: false,
   currentLang: detectInitialLanguage(),
-  homeProactiveWebIdea: null,
   viewStack: ['home'],
   scrollPositions: {},
   isAnimatingTransition: false

@@ -415,9 +415,6 @@ main.app-view.view-underlay .catalog-fab-group {
   color: var(--muted);
 }
 
-.proactive-section {
-  margin-bottom: 16px;
-}
 
 /* =========================================================
    SUBVISTAS: CABECERA FIJA (‹ título espacio)
@@ -513,11 +510,6 @@ main.app-view.has-sticky-header {
   to { opacity: 0.45; }
 }
 
-/* Tarjeta de carga de "Para ti ahora" (misma altura que la sugerencia) */
-.skeleton-card.proactive-skeleton {
-  height: 131px;
-  margin-bottom: 16px;
-}
 
 /* Barras de búsqueda sin botón a la derecha (Cookbook y Groceries) */
 .catalog-search-box:not(:has(button)) {

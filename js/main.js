@@ -1,7 +1,7 @@
-import { state } from './state.js?v=31';
-import { applyTranslations } from './i18n.js?v=31';
-import { exportDB, importDB } from './db.js?v=31';
-import { extractRecipeFromUrl } from './api.js?v=31';
+import { state } from './state.js?v=32';
+import { applyTranslations } from './i18n.js?v=32';
+import { exportDB, importDB } from './db.js?v=32';
+import { extractRecipeFromUrl } from './api.js?v=32';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -9,7 +9,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=31';
+} from './navigation.js?v=32';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -18,14 +18,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=31';
+} from './shortcuts.js?v=32';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=31';
+} from './pantry.js?v=32';
 import {
   renderRecipes,
   setFilter,
@@ -42,7 +42,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=31';
+} from './recipes.js?v=32';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -74,15 +74,6 @@ function bindEvents() {
   });
 
   document.querySelector('#view-home .home-chip[data-action="surprise"]')?.addEventListener('click', surpriseRecipe);
-
-  document.getElementById('proactive-card')?.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-action]');
-    if (!card) return;
-    const action = card.dataset.action;
-    if (action === 'open-local-recipe') openRecipeDetail(card.dataset.id);
-    else if (action === 'open-proactive-web') openRecipeDetailObject(state.homeProactiveWebIdea);
-    else if (action === 'switch-tab') switchTab(card.dataset.tab);
-  });
 
   document.querySelectorAll('#view-home .home-pillar-card[data-tab]').forEach((row) => {
     row.addEventListener('click', () => switchTab(row.dataset.tab));
@@ -207,5 +198,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   applyTranslations();
   updateSyncLabel();
   updateHeaderForView(state.currentView);
+  // Limpieza: sugerencia guardada por la antigua sección "Para ti ahora".
+  localStorage.removeItem('foodie_proactive_cache');
   await refreshAll();
 });

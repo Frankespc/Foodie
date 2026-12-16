@@ -1,164 +1,10 @@
-import { state } from './state.js?v=31';
-import { t } from './i18n.js?v=31';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js?v=31';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=31';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=31';
-import { hasIngredient, getMissingIngredients, scoreRecipeAgainstPantry, classifyPantryItem, renderPantry } from './pantry.js?v=31';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=31';
-
-function compareScoredRecipes(a, b) {
-  const aReady = a.score.missing.length === 0 && a.score.matched > 0;
-  const bReady = b.score.missing.length === 0 && b.score.matched > 0;
-  if (aReady !== bReady) return aReady ? -1 : 1;
-  if (b.score.matched !== a.score.matched) return b.score.matched - a.score.matched;
-  if (b.score.ratio !== a.score.ratio) return b.score.ratio - a.score.ratio;
-  return a.score.missing.length - b.score.missing.length;
-}
-
-function getPrioritizedPantrySeeds(limit = 3) {
-  const weight = { fresh: 0, produce: 1, dry: 2 };
-  return [...state.pantry]
-    .sort((a, b) => weight[classifyPantryItem(a).group] - weight[classifyPantryItem(b).group])
-    .slice(0, limit);
-}
-
-const PROACTIVE_SKELETON_HTML = '<div class="skeleton-card proactive-skeleton" aria-hidden="true"></div>';
-// Cada render tiene un número: si llega la respuesta de uno antiguo (por
-// ejemplo tras añadir varios ingredientes seguidos), se descarta.
-let proactiveRenderId = 0;
-
-export async function renderProactiveHomeCard(recipes) {
-  const container = document.getElementById('proactive-card');
-  if (!container) return;
-  const renderId = ++proactiveRenderId;
-
-  const pantryCount = state.pantry.length;
-  if (pantryCount === 0) {
-    container.innerHTML = `
-      <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
-        <span class="recipe-cat">${escapeHtml(t('proactive_empty_tag'))}</span>
-        <h3 class="card-heading">${escapeHtml(t('proactive_empty_title'))}</h3>
-        <p class="muted-text">${escapeHtml(t('proactive_empty_desc'))}</p>
-        <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
-      </div>
-    `;
-    return;
-  }
-
-  const scoredLocal = recipes
-    .map((recipe) => ({ recipe, score: scoreRecipeAgainstPantry(recipe.ingredientes || []) }))
-    .filter((entry) => entry.score.matched > 0)
-    .sort(compareScoredRecipes);
-
-  const readyLocal = scoredLocal.find((entry) => entry.score.missing.length === 0);
-  if (readyLocal) {
-    const { recipe, score } = readyLocal;
-    container.innerHTML = `
-      <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${recipe.id}" role="button" tabindex="0">
-        <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
-        <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
-        <p class="muted-text">${escapeHtml(t('proactive_match_all', score.matched, score.total))}</p>
-        <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
-      </div>
-    `;
-    return;
-  }
-
-  // Búsqueda ligera para Home: 2 ingredientes y como mucho 2 detalles extra por cada uno.
-  // Mientras llega la respuesta se mantiene la sugerencia visible; si no hay,
-  // se muestra la última guardada (mismos Groceries e idioma) o, si no, la
-  // tarjeta de carga del mismo tamaño.
-  const cacheKey = `${state.currentLang}|${state.pantry.join('\n')}|${recipes.map((r) => r.id).join(',')}`;
-  if (!container.querySelector('.white-card')) {
-    const cached = readProactiveCache(cacheKey);
-    if (cached) {
-      container.innerHTML = cached.html;
-      state.homeProactiveWebIdea = cached.webIdea;
-    } else {
-      container.innerHTML = PROACTIVE_SKELETON_HTML;
-    }
-  }
-
-  const seeds = getPrioritizedPantrySeeds(2);
-  const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed, { maxLookups: 2 })));
-  if (renderId !== proactiveRenderId) return;
-  const seenWebIds = new Set();
-  const scoredWeb = [];
-  webBatches.flat().forEach((recipe) => {
-    if (!seenWebIds.has(recipe.id)) {
-      seenWebIds.add(recipe.id);
-      const score = scoreRecipeAgainstPantry(recipe.ingredientes || []);
-      if (score.matched > 0) scoredWeb.push({ recipe, score });
-    }
-  });
-
-  const bestCandidates = [...scoredLocal, ...scoredWeb].sort(compareScoredRecipes);
-  const best = bestCandidates[0];
-  const tooFewIngredients = pantryCount < 2 && (!best || (best.score.ratio < 0.2 && best.score.missing.length > 5));
-
-  if (!best || tooFewIngredients) {
-    container.innerHTML = `
-      <div class="white-card card-accent-orange" data-action="switch-tab" data-tab="despensa" role="button" tabindex="0">
-        <span class="recipe-cat">${escapeHtml(t('proactive_few_tag'))}</span>
-        <h3 class="card-heading">${escapeHtml(t('proactive_few_title', pantryCount))}</h3>
-        <p class="muted-text">${escapeHtml(t('proactive_few_desc'))}</p>
-        <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
-      </div>
-    `;
-    saveProactiveCache(cacheKey, container.innerHTML, null);
-    return;
-  }
-
-  const { recipe, score } = best;
-  const matchSummary = score.missing.length === 0
-    ? t('proactive_match_all', score.matched, score.total)
-    : t('proactive_match_partial', score.matched, score.total, score.missing.length);
-
-  if (!recipe.isWeb) {
-    container.innerHTML = `
-      <div class="white-card card-accent-orange" data-action="open-local-recipe" data-id="${recipe.id}" role="button" tabindex="0">
-        <span class="recipe-cat">${escapeHtml(t('proactive_ready_tag'))}</span>
-        <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
-        <p class="muted-text">${escapeHtml(matchSummary)}</p>
-        <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
-      </div>
-    `;
-    saveProactiveCache(cacheKey, container.innerHTML, null);
-    return;
-  }
-
-  state.homeProactiveWebIdea = recipe;
-  container.innerHTML = `
-    <div class="white-card card-accent-orange" data-action="open-proactive-web" role="button" tabindex="0">
-      <span class="recipe-cat">${escapeHtml(t('proactive_web_tag'))}</span>
-      <h3 class="card-heading">${escapeHtml(recipe.nombre)}</h3>
-      <p class="muted-text">${escapeHtml(matchSummary)}</p>
-      <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
-    </div>
-  `;
-  saveProactiveCache(cacheKey, container.innerHTML, recipe);
-}
-
-// Última sugerencia que dependía de internet, para mostrarla al instante en la
-// próxima apertura mientras llega la nueva.
-const PROACTIVE_CACHE_KEY = 'foodie_proactive_cache';
-
-function readProactiveCache(key) {
-  try {
-    const cached = JSON.parse(localStorage.getItem(PROACTIVE_CACHE_KEY));
-    return cached && cached.key === key && typeof cached.html === 'string' ? cached : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveProactiveCache(key, html, webIdea) {
-  try {
-    localStorage.setItem(PROACTIVE_CACHE_KEY, JSON.stringify({ key, html, webIdea }));
-  } catch {
-    // Sin espacio o almacenamiento bloqueado: no pasa nada, solo no se guarda.
-  }
-}
+import { state } from './state.js?v=32';
+import { t } from './i18n.js?v=32';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js?v=32';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=32';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=32';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=32';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=32';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
@@ -540,7 +386,6 @@ export async function refreshAll() {
 
   renderPantry();
   await renderRecipes();
-  await renderProactiveHomeCard(recipes);
 }
 
 let isSavingWebRecipe = false;
