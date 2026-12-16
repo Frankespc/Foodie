@@ -1,7 +1,7 @@
-import { state } from './state.js?v=32';
-import { applyTranslations } from './i18n.js?v=32';
-import { exportDB, importDB } from './db.js?v=32';
-import { extractRecipeFromUrl } from './api.js?v=32';
+import { state } from './state.js?v=33';
+import { applyTranslations } from './i18n.js?v=33';
+import { exportDB, importDB } from './db.js?v=33';
+import { extractRecipeFromUrl } from './api.js?v=33';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -9,7 +9,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=32';
+} from './navigation.js?v=33';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -18,14 +18,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=32';
+} from './shortcuts.js?v=33';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=32';
+} from './pantry.js?v=33';
 import {
   renderRecipes,
   setFilter,
@@ -42,7 +42,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=32';
+} from './recipes.js?v=33';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -60,6 +60,20 @@ function bindEvents() {
     btn.addEventListener('click', goBack);
   });
   document.getElementById('settings-header-btn')?.addEventListener('click', () => switchTab('ajustes'));
+
+  // Lupa a la derecha de las barras: con texto hace lo mismo que Intro (envía
+  // el formulario); vacía, solo pone el cursor en la barra.
+  document.querySelectorAll('.catalog-search-btn').forEach((btn) => {
+    const input = btn.closest('form')?.querySelector('input');
+    // Que tocar la lupa no quite el foco del campo (el teclado no se cierra).
+    btn.addEventListener('pointerdown', (e) => e.preventDefault());
+    btn.addEventListener('click', (e) => {
+      if (!input?.value.trim()) {
+        e.preventDefault();
+        input?.focus();
+      }
+    });
+  });
 
   // Home
   // Al buscar se cierra el teclado del iPhone para que no tape los resultados.
