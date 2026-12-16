@@ -19,7 +19,8 @@ servidor, y la app abre también sin internet.
   - el buscador encuentra todas las palabras en cualquier orden, entiende
     sinónimos (jitomate = tomate, chicken = pollo), plurales y erratas, y ordena
     por relevancia;
-  - también busca en internet ([TheMealDB](https://www.themealdb.com/)),
+  - si no está en tu Recetario, busca solo en internet
+    ([TheMealDB](https://www.themealdb.com/)),
     traduciendo ingredientes, tipos de plato y cocinas ("sopa de pollo" →
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
@@ -103,12 +104,12 @@ icons/            Iconos de la pantalla de inicio
 
 ## Publicar un cambio: subir la versión
 
-Cada archivo CSS y JS se carga con un número de versión (`?v=55`). **En cada
+Cada archivo CSS y JS se carga con un número de versión (`?v=56`). **En cada
 cambio hay que subir ese número en todos los archivos a la vez**, con el mismo
 valor:
 
 ```sh
-sed -i 's/?v=55/?v=56/g' styles.css index.html js/*.js
+sed -i 's/?v=56/?v=57/g' styles.css index.html js/*.js
 grep -ohE "\?v=[0-9]+" index.html styles.css js/*.js | sort | uniq -c   # todas iguales
 ```
 
@@ -117,7 +118,7 @@ dispositivo según su dirección. Si un archivo cambia pero su `?v=` no, el
 iPhone seguirá usando la copia vieja indefinidamente. La página (`index.html`)
 siempre se pide primero a internet, así que basta con subir el número para que
 el cambio llegue. Al final de Ajustes se ve la versión cargada
-("Foodie · versión 55"), útil para comprobarlo en el iPhone.
+("Foodie · versión 56"), útil para comprobarlo en el iPhone.
 
 `sw.js` no lleva versión y no hace falta tocarlo. Los iconos tampoco llevan
 `?v=`: para cambiar uno, usa un nombre de archivo nuevo.

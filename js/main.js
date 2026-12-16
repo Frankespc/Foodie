@@ -1,8 +1,8 @@
-import { state } from './state.js?v=55';
-import { applyTranslations } from './i18n.js?v=55';
-import { exportDB, importDB } from './db.js?v=55';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=55';
-import { IS_APPLE_DEVICE } from './utils.js?v=55';
+import { state } from './state.js?v=56';
+import { applyTranslations } from './i18n.js?v=56';
+import { exportDB, importDB } from './db.js?v=56';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=56';
+import { IS_APPLE_DEVICE } from './utils.js?v=56';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=55';
+} from './navigation.js?v=56';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=55';
+} from './shortcuts.js?v=56';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=55';
+} from './pantry.js?v=56';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=55';
+} from './recipes.js?v=56';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -113,11 +113,6 @@ function bindEvents() {
   });
 
   document.getElementById('recipes-list')?.addEventListener('click', (e) => {
-    const webBtn = e.target.closest('[data-action="execute-recipe-search"]');
-    if (webBtn) {
-      executeRecipeSearch();
-      return;
-    }
     // Botones de los estados vacíos
     const emptyBtn = e.target.closest('.empty-state-actions [data-action]');
     if (emptyBtn) {

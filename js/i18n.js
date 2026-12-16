@@ -1,4 +1,4 @@
-import { state } from './state.js?v=55';
+import { state } from './state.js?v=56';
 
 export const I18N = {
   es: {
@@ -99,7 +99,6 @@ export const I18N = {
     no_pantry_title: 'Sin ingredientes en Groceries',
     no_pantry_desc: 'Añade ingredientes arriba o sincroniza con tu atajo de Apple Shortcuts.',
     no_pantry_desc_generic: 'Añade ingredientes con la barra de arriba.',
-    web_search_cta: (q) => `Buscar "${q}" en Internet`,
     detail_ready: '¡Tienes todos los ingredientes en Groceries!',
     detail_missing: (list) => `Faltan en Groceries: ${list}`,
     detail_ings: 'Ingredientes',
@@ -232,7 +231,6 @@ export const I18N = {
     no_pantry_title: 'No items in Groceries',
     no_pantry_desc: 'Add ingredients above or sync with your Apple Shortcut.',
     no_pantry_desc_generic: 'Add ingredients using the bar above.',
-    web_search_cta: (q) => `Search "${q}" on the web`,
     detail_ready: 'You have all ingredients in Groceries!',
     detail_missing: (list) => `Missing in Groceries: ${list}`,
     detail_ings: 'Ingredients',
