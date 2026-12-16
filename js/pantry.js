@@ -1,7 +1,7 @@
-import { state } from './state.js?v=48';
-import { t } from './i18n.js?v=48';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=48';
-import { updateCatalogCountPill } from './navigation.js?v=48';
+import { state } from './state.js?v=50';
+import { t } from './i18n.js?v=50';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=50';
+import { updateCatalogCountPill } from './navigation.js?v=50';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -125,15 +125,114 @@ export function getMissingIngredients(ingredients = []) {
   return ingredients.filter((ing) => !hasIngredient(ing));
 }
 
+// ----- Grupos e iconos de Groceries -----
+// Se comparan palabras completas (también en plural), no trozos: antes
+// "fresas" caía en proteínas porque contiene "res".
+// fresh = proteínas y lácteos, produce = verduras y frutas, dry = despensa.
+const PANTRY_DICTIONARY = [
+  ['fresh', '🍗', 'pollo chicken pechuga muslo pierna alitas pavo turkey'],
+  ['fresh', '🥩', 'carne res beef bistec steak cerdo pork chuleta molida cordero lamb ternera filete lomo costilla arrachera'],
+  ['fresh', '🥓', 'tocino bacon jamon ham chorizo salchicha sausage salami pepperoni'],
+  ['fresh', '🐟', 'pescado fish salmon atun tuna tilapia bacalao cod sardina'],
+  ['fresh', '🦐', 'camaron shrimp mariscos seafood pulpo calamar'],
+  ['fresh', '🥚', 'huevo egg'],
+  ['fresh', '🥛', 'leche milk crema cream nata yogur yogurt yoghurt'],
+  ['fresh', '🧀', 'queso cheese parmesano mozzarella cheddar requeson'],
+  ['fresh', '🧈', 'mantequilla butter margarina'],
+  ['fresh', '🥩', 'tofu'],
+  ['produce', '🍅', 'tomate jitomate tomato'],
+  ['produce', '🧅', 'cebolla onion cebollin chalote shallot'],
+  ['produce', '🧄', 'ajo garlic'],
+  ['produce', '🥔', 'papa patata potato'],
+  ['produce', '🍠', 'camote boniato'],
+  ['produce', '🥕', 'zanahoria carrot'],
+  ['produce', '🥒', 'pepino cucumber calabacita calabacin zucchini'],
+  ['produce', '🥬', 'lechuga lettuce espinaca spinach acelga kale col repollo cabbage apio celery'],
+  ['produce', '🥦', 'brocoli broccoli coliflor cauliflower'],
+  ['produce', '🌶️', 'chile chili jalapeno serrano poblano chipotle habanero'],
+  ['produce', '🫑', 'pimiento morron pepper'],
+  ['produce', '🌽', 'elote maiz corn'],
+  ['produce', '🍄', 'champinon hongo mushroom seta'],
+  ['produce', '🎃', 'calabaza pumpkin squash'],
+  ['produce', '🌿', 'cilantro perejil parsley albahaca basil hierbabuena menta mint romero rosemary tomillo thyme'],
+  ['produce', '🫚', 'jengibre ginger'],
+  ['produce', '🫛', 'ejote chicharo peas'],
+  ['produce', '🍋', 'limon lemon lima lime'],
+  ['produce', '🍊', 'naranja orange mandarina'],
+  ['produce', '🍎', 'manzana apple'],
+  ['produce', '🍐', 'pera pear'],
+  ['produce', '🍌', 'platano banana'],
+  ['produce', '🍓', 'fresa strawberry frambuesa raspberry mora blueberry arandano'],
+  ['produce', '🍇', 'uva grape'],
+  ['produce', '🥭', 'mango'],
+  ['produce', '🍍', 'pina pineapple'],
+  ['produce', '🍑', 'durazno melocoton peach'],
+  ['produce', '🍉', 'sandia watermelon'],
+  ['produce', '🍈', 'melon papaya'],
+  ['produce', '🍒', 'cereza cherry'],
+  ['produce', '🥝', 'kiwi'],
+  ['produce', '🥥', 'coco coconut'],
+  ['produce', '🥑', 'aguacate avocado'],
+  ['dry', '🍚', 'arroz rice'],
+  ['dry', '🍝', 'pasta espagueti spaghetti fideo macarron'],
+  ['dry', '🍞', 'pan bread'],
+  ['dry', '🫓', 'tortilla tostada'],
+  ['dry', '🌾', 'harina flour avena oats'],
+  ['dry', '🫘', 'frijol bean lenteja lentil garbanzo chickpea'],
+  ['dry', '🧂', 'sal salt pimienta comino cumin canela cinnamon oregano paprika pimenton especias'],
+  ['dry', '🫒', 'aceite oil oliva olive aceituna'],
+  ['dry', '🍯', 'azucar sugar miel honey'],
+  ['dry', '🥫', 'salsa sauce caldo broth stock consome lata pure'],
+  ['dry', '🥜', 'cacahuate mani peanut nuez walnut almendra almond'],
+  ['dry', '🍫', 'chocolate cacao'],
+  ['dry', '☕', 'cafe coffee'],
+  ['dry', '🫙', 'vinagre vinegar mostaza mustard mayonesa mayo ketchup'],
+  ['dry', '🥣', 'cereal granola'],
+  ['dry', '🍪', 'galleta cookie'],
+  ['dry', '🧃', 'jugo juice'],
+  ['dry', '🍷', 'vino wine'],
+  ['dry', '🍺', 'cerveza beer']
+];
+
+// Frases que, palabra por palabra, caerían en el grupo equivocado.
+const PANTRY_PHRASES = [
+  ['dry', '🧂', ['pimienta negra', 'black pepper', 'chile en polvo', 'chili powder', 'ajo en polvo', 'garlic powder', 'cebolla en polvo', 'onion powder']],
+  ['dry', '🥜', ['crema de cacahuate', 'mantequilla de mani', 'mantequilla de cacahuate', 'peanut butter']],
+  ['dry', '🥥', ['leche de coco', 'coconut milk']],
+  ['dry', '🥫', ['leche condensada', 'leche evaporada', 'condensed milk', 'evaporated milk', 'salsa de tomate', 'pure de tomate', 'tomato sauce', 'tomato paste']]
+];
+
+const PANTRY_GROUP_DEFAULTS = { fresh: '🥩', produce: '🥬', dry: '🧺' };
+
+const PANTRY_WORDS = new Map();
+PANTRY_DICTIONARY.forEach(([group, emoji, words]) => {
+  words.split(' ').forEach((w) => {
+    if (!PANTRY_WORDS.has(w)) PANTRY_WORDS.set(w, { group, emoji });
+  });
+});
+
+// Palabra exacta o su singular: limones -> limon, nueces -> nuez, uvas -> uva.
+function lookupPantryWord(token) {
+  if (PANTRY_WORDS.has(token)) return PANTRY_WORDS.get(token);
+  if (token.endsWith('ces') && PANTRY_WORDS.has(token.slice(0, -3) + 'z')) return PANTRY_WORDS.get(token.slice(0, -3) + 'z');
+  if (token.endsWith('es') && PANTRY_WORDS.has(token.slice(0, -2))) return PANTRY_WORDS.get(token.slice(0, -2));
+  if (token.endsWith('s') && PANTRY_WORDS.has(token.slice(0, -1))) return PANTRY_WORDS.get(token.slice(0, -1));
+  return null;
+}
+
 export function classifyPantryItem(item) {
   const n = normalizeText(item);
-  if (/(pollo|chicken|carne|beef|res|cerdo|pork|pescado|fish|salmon|atun|tuna|huevo|egg|queso|cheese|leche|milk|yogur|yogurt|crema|mantequilla|butter|jamon|tocino|bacon)/.test(n)) {
-    return { group: 'fresh', emoji: '🥩' };
+  const padded = ` ${n} `;
+  for (const [group, emoji, phrases] of PANTRY_PHRASES) {
+    if (phrases.some((p) => padded.includes(` ${p} `) || padded.includes(` ${p}s `))) return { group, emoji };
   }
-  if (/(tomate|tomato|jitomate|cebolla|onion|ajo|garlic|papa|potato|zanahoria|carrot|pepino|cucumber|lechuga|lettuce|espinaca|spinach|limon|lemon|lime|manzana|apple|platano|banana|aguacate|avocado|chile|pepper|brocoli|broccoli)/.test(n)) {
-    return { group: 'produce', emoji: '🥬' };
-  }
-  return { group: 'dry', emoji: '🧺' };
+  // "pechuga de pollo": manda lo que va antes de "de" (la primera palabra
+  // conocida). "chicken breast", "tomato sauce": en inglés manda la última.
+  const head = n.split(/ (?:de|del|con|para|en|al) /)[0];
+  const matches = head.split(' ').map(lookupPantryWord).filter(Boolean);
+  const hit = head !== n ? matches[0] : matches[matches.length - 1];
+  if (hit) return { group: hit.group, emoji: hit.emoji };
+  return { group: 'dry', emoji: PANTRY_GROUP_DEFAULTS.dry };
 }
 
 // Chips de Home: salen de lo que hay en Groceries (proteínas primero, luego

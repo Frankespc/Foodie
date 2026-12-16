@@ -1,4 +1,4 @@
-import { state } from './state.js?v=48';
+import { state } from './state.js?v=50';
 
 export const I18N = {
   es: {
@@ -92,7 +92,9 @@ export const I18N = {
     pill_groceries: (n) => `${n} ${n === 1 ? 'ingrediente' : 'ingredientes'}`,
     stats_fmt: (r, p) => `${r} ${r === 1 ? 'receta' : 'recetas'} · ${p} ing.`,
     status_ready: 'Listo para cocinar',
-    status_missing: (n) => `Falta ${n} ing.`,
+    status_missing: (n) => (n === 1 ? 'Falta 1 ingrediente' : `Faltan ${n} ingredientes`),
+    share_notes: 'Notas',
+    share_source: 'Receta original',
     web_badge: 'SUGERENCIA WEB',
     group_main: 'PLATOS FUERTES',
     group_salad: 'ENSALADAS',
@@ -244,7 +246,9 @@ export const I18N = {
     pill_groceries: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
     stats_fmt: (r, p) => `${r} ${r === 1 ? 'recipe' : 'recipes'} · ${p} ing.`,
     status_ready: 'Ready to cook',
-    status_missing: (n) => `Missing ${n}`,
+    status_missing: (n) => (n === 1 ? 'Missing 1 ingredient' : `Missing ${n} ingredients`),
+    share_notes: 'Notes',
+    share_source: 'Original recipe',
     web_badge: 'WEB SUGGESTION',
     group_main: 'MAINS',
     group_salad: 'SALADS',
