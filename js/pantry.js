@@ -1,8 +1,8 @@
-import { state } from './state.js?v=68';
-import { t } from './i18n.js?v=68';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=68';
-import { updateCatalogCountPill } from './navigation.js?v=68';
-import { searchTexts, findSameItem } from './search.js?v=68';
+import { state } from './state.js?v=69';
+import { t } from './i18n.js?v=69';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=69';
+import { updateCatalogCountPill } from './navigation.js?v=69';
+import { searchTexts, findSameItem } from './search.js?v=69';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -99,10 +99,15 @@ export function synonymEnglishOf(groupIndex) {
 let preparedPantryKey = null;
 let preparedPantry = [];
 
+// Respuestas ya calculadas de hasIngredient para este Groceries: el mismo
+// ingrediente se pregunta varias veces al pintar (fila, orden, tarjeta…).
+let haveCache = new Map();
+
 function getPreparedPantry() {
   const key = state.pantry.join('\n');
   if (key !== preparedPantryKey) {
     preparedPantryKey = key;
+    haveCache = new Map();
     preparedPantry = state.pantry
       .map((item) => normalizeText(item))
       .filter(Boolean)
@@ -111,23 +116,33 @@ function getPreparedPantry() {
   return preparedPantry;
 }
 
-export function hasIngredient(recIng) {
+function hasPrepared(prepared, recIng) {
+  let have = haveCache.get(recIng);
+  if (have !== undefined) return have;
   const target = normalizeText(recIng);
-  if (!target) return false;
-  const targetGroups = matchGroups(target);
-
-  return getPreparedPantry().some(({ p, groups: pantryGroups }) => {
+  const targetGroups = target ? matchGroups(target) : null;
+  have = Boolean(target) && prepared.some(({ p, groups: pantryGroups }) => {
     if (p === target) return true;
     // Si ambos se reconocen como ingredientes conocidos, decide el grupo.
     if (targetGroups.size > 0 && pantryGroups.size > 0) {
-      return [...pantryGroups].some((g) => targetGroups.has(g));
+      for (const g of pantryGroups) if (targetGroups.has(g)) return true;
+      return false;
     }
     return p.includes(target) || target.includes(p);
   });
+  if (haveCache.size > 5000) haveCache.clear();
+  haveCache.set(recIng, have);
+  return have;
+}
+
+export function hasIngredient(recIng) {
+  return hasPrepared(getPreparedPantry(), recIng);
 }
 
 export function getMissingIngredients(ingredients = []) {
-  return ingredients.filter((ing) => !hasIngredient(ing));
+  // Groceries se prepara una vez por receta, no una vez por ingrediente.
+  const prepared = getPreparedPantry();
+  return ingredients.filter((ing) => !hasPrepared(prepared, ing));
 }
 
 // ----- Grupos e iconos de Groceries -----
@@ -264,7 +279,8 @@ export function renderHomeChips() {
       seen.add(key);
       return true;
     })
-    .sort((a, b) => (order[classifyPantryItem(a.item).group] - order[classifyPantryItem(b.item).group]) || (a.index - b.index))
+    .map((x) => ({ ...x, rank: order[classifyPantryItem(x.item).group] }))
+    .sort((a, b) => (a.rank - b.rank) || (a.index - b.index))
     .slice(0, HOME_CHIP_LIMIT)
     .map(({ item }) => ({ term: item, label: item }));
   const chips = fromPantry.length ? fromPantry : DEFAULT_HOME_CHIPS.map((c) => ({ term: c.term, label: t(c.key) }));
