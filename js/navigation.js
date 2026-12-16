@@ -1,5 +1,5 @@
-import { state } from './state.js?v=61';
-import { applyTranslations, t } from './i18n.js?v=61';
+import { state } from './state.js?v=63';
+import { applyTranslations, t } from './i18n.js?v=63';
 
 let beforeLeaveViewHook = null;
 
@@ -26,6 +26,53 @@ export function updateCatalogCountPill(countOverride = null) {
 
 export function updateHeaderForView() {
   updateCatalogCountPill();
+}
+
+// Barra de navegación: con la clase .nav-scrolled en la vista, la barra se
+// vuelve translúcida y muestra el título pequeño. Ocurre cuando el título
+// grande (o, en la receta, el título sobre la foto) pasa por debajo de ella.
+// Se mide con posiciones en pantalla, así sirve tanto con el scroll de la
+// página como durante las animaciones, cuando la vista tiene scroll propio.
+export function updateNavBar(viewEl = document.getElementById('view-' + state.currentView)) {
+  if (!viewEl || viewEl.classList.contains('hidden')) return;
+  const bar = viewEl.querySelector(':scope > .nav-bar');
+  if (!bar) return;
+  const barBottom = bar.getBoundingClientRect().bottom;
+  let under;
+  let scrolled;
+  if (viewEl.classList.contains('recipe-poster-page')) {
+    // Receta: en cuanto el título de la foto llega a la barra, la barra toma
+    // su fondo y muestra el nombre (si no, se superpondrían).
+    const title = viewEl.querySelector('.poster-title');
+    if (!title) return;
+    under = scrolled = title.getBoundingClientRect().top < barBottom;
+  } else {
+    // Resto: fondo en cuanto algo pasa por debajo; título pequeño cuando el
+    // grande ya quedó tapado.
+    const block = viewEl.querySelector(':scope > .large-title');
+    const h1 = block?.querySelector('h1');
+    if (!h1) return;
+    under = block.getBoundingClientRect().top < barBottom - 1;
+    scrolled = h1.getBoundingClientRect().bottom <= barBottom + 1;
+  }
+  viewEl.classList.toggle('nav-under', under);
+  viewEl.classList.toggle('nav-scrolled', scrolled);
+}
+
+let navBarFrame = 0;
+export function initNavBars() {
+  const onScroll = (e) => {
+    const target = e.target;
+    const viewEl = target === document || target === document.documentElement
+      ? undefined
+      : target.classList?.contains('app-view') ? target : null;
+    if (viewEl === null) return;
+    cancelAnimationFrame(navBarFrame);
+    navBarFrame = requestAnimationFrame(() => updateNavBar(viewEl));
+  };
+  document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  window.addEventListener('resize', () => updateNavBar(), { passive: true });
+  updateNavBar();
 }
 
 function cleanupTransitionClasses(el) {
@@ -79,6 +126,7 @@ export function switchTab(tab, direction = 'forward') {
     toEl.classList.add('view-transitioning');
     toEl.scrollTop = 0;
     toEl.style.transform = 'translate3d(100%, 0, 0)';
+    updateNavBar(toEl);
 
     toEl.getBoundingClientRect();
 
@@ -94,6 +142,7 @@ export function switchTab(tab, direction = 'forward') {
     toEl.classList.add('view-underlay');
     toEl.scrollTop = targetScroll;
     toEl.style.transform = 'translate3d(-28%, 0, 0)';
+    updateNavBar(toEl);
     toEl.style.setProperty('--underlay-dim', '0.18');
 
     fromEl.classList.add('view-transitioning');
@@ -117,6 +166,7 @@ export function switchTab(tab, direction = 'forward') {
     cleanupTransitionClasses(toEl);
     window.scrollTo({ top: targetScroll, behavior: 'instant' });
     state.isAnimatingTransition = false;
+    updateNavBar(toEl);
   }, 400);
 }
 
@@ -175,6 +225,7 @@ export function initEdgeSwipe() {
         prevEl.classList.remove('hidden');
         prevEl.classList.add('view-underlay', 'dragging');
         prevEl.scrollTop = state.scrollPositions[prevTab] || 0;
+        updateNavBar(prevEl);
 
         activeEl.classList.add('view-transitioning', 'dragging');
         activeEl.scrollTop = activeStartScroll;

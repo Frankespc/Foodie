@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=61" />
+  <link rel="stylesheet" href="styles.css?v=63" />
 </head>
 <body>
 
@@ -23,13 +23,11 @@
 
     <!-- HOME VIEW -->
     <main id="view-home" class="app-view">
-      <header class="app-header home-header">
-        <div class="header-left">
-          <div class="header-title-group">
-            <h1 data-i18n="title_home">Foodie</h1>
-          </div>
-        </div>
-
+      <!-- Barra de navegación (igual en todas las pantallas): el título
+           pequeño aparece al hacer scroll, cuando el grande ya no se ve -->
+      <header class="nav-bar">
+        <span class="header-spacer" aria-hidden="true"></span>
+        <span class="nav-bar-title" data-i18n="title_home" aria-hidden="true">Foodie</span>
         <button id="settings-header-btn" type="button" class="settings-icon-btn" data-i18n-aria="title_ajustes" aria-label="Ajustes">
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="5" cy="12" r="1.7" fill="currentColor" stroke="none"/>
@@ -38,6 +36,9 @@
           </svg>
         </button>
       </header>
+      <div class="large-title">
+        <h1 data-i18n="title_home">Foodie</h1>
+      </div>
 
       <!-- SALUDO -->
       <div class="home-greeting-block">
@@ -91,17 +92,18 @@
     </main>
 
     <!-- VISTA: RECETARIO -->
-    <main id="view-cocinar" class="app-view hidden unified-catalog-view has-sticky-header">
-      <header class="app-header subview-header">
+    <main id="view-cocinar" class="app-view hidden unified-catalog-view">
+      <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
           <span class="nav-chevron">‹</span>
         </button>
-        <div class="header-title-group">
-          <h1 data-i18n="title_cocinar">Recetario</h1>
-          <span class="header-count-pill" id="rec-count-pill">0 recetas guardadas</span>
-        </div>
+        <span class="nav-bar-title" data-i18n="title_cocinar" aria-hidden="true">Recetario</span>
         <span class="header-spacer" aria-hidden="true"></span>
       </header>
+      <div class="large-title">
+        <h1 data-i18n="title_cocinar">Recetario</h1>
+        <span class="header-count-pill" id="rec-count-pill">0 recetas guardadas</span>
+      </div>
 
       <form id="rec-search-form" class="catalog-search-box">
         <input type="search" id="rec-search" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" />
@@ -132,10 +134,16 @@
 
     <!-- VISTA: PÁGINA COMPLETA DE RECETA (FOTO ARRIBA + TÍTULO CENTRADO) -->
     <main id="view-receta" class="app-view hidden recipe-poster-page">
-      <div class="poster-hero">
-        <button id="poster-back-btn" type="button" class="poster-back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
-          <span class="poster-chevron" aria-hidden="true">‹</span>
+      <!-- Barra de navegación: transparente sobre la foto; al bajar pasa a ser
+           la barra normal con el nombre de la receta -->
+      <header class="nav-bar">
+        <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
         </button>
+        <span class="nav-bar-title" id="detail-nav-title" aria-hidden="true"></span>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="poster-hero">
 
         <div id="detail-rec-img" class="poster-media"></div>
         <div class="poster-scrim"></div>
@@ -185,16 +193,17 @@
     </main>
 
     <!-- VISTA: NUEVA RECETA -->
-    <main id="view-agregar" class="app-view hidden has-sticky-header">
-      <header class="app-header subview-header">
+    <main id="view-agregar" class="app-view hidden">
+      <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
           <span class="nav-chevron">‹</span>
         </button>
-        <div class="header-title-group">
-          <h1 data-i18n="title_agregar">Nueva Receta</h1>
-        </div>
+        <span class="nav-bar-title" data-i18n="title_agregar" aria-hidden="true">Nueva Receta</span>
         <span class="header-spacer" aria-hidden="true"></span>
       </header>
+      <div class="large-title">
+        <h1 data-i18n="title_agregar">Nueva Receta</h1>
+      </div>
 
       <div class="catalog-group-title" data-i18n="ext_tag">Desde un enlace</div>
       <div class="white-card card-accent-orange">
@@ -238,17 +247,18 @@
     </main>
 
     <!-- VISTA: GROCERIES -->
-    <main id="view-despensa" class="app-view hidden unified-catalog-view has-sticky-header">
-      <header class="app-header subview-header">
+    <main id="view-despensa" class="app-view hidden unified-catalog-view">
+      <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
           <span class="nav-chevron">‹</span>
         </button>
-        <div class="header-title-group">
-          <h1 data-i18n="title_despensa">Groceries</h1>
-          <span class="header-count-pill" id="pantry-count-pill">0 ingredientes</span>
-        </div>
+        <span class="nav-bar-title" data-i18n="title_despensa" aria-hidden="true">Groceries</span>
         <span class="header-spacer" aria-hidden="true"></span>
       </header>
+      <div class="large-title">
+        <h1 data-i18n="title_despensa">Groceries</h1>
+        <span class="header-count-pill" id="pantry-count-pill">0 ingredientes</span>
+      </div>
 
       <form id="pantry-search-form" class="catalog-search-box">
         <input type="search" id="pantry-search" data-i18n-placeholder="groc_search_placeholder" placeholder="Buscar o añadir ingrediente..." enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" />
@@ -261,16 +271,17 @@
     </main>
 
     <!-- VISTA: AJUSTES -->
-    <main id="view-ajustes" class="app-view hidden has-sticky-header">
-      <header class="app-header subview-header">
+    <main id="view-ajustes" class="app-view hidden">
+      <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
           <span class="nav-chevron">‹</span>
         </button>
-        <div class="header-title-group">
-          <h1 data-i18n="title_ajustes">Ajustes</h1>
-        </div>
+        <span class="nav-bar-title" data-i18n="title_ajustes" aria-hidden="true">Ajustes</span>
         <span class="header-spacer" aria-hidden="true"></span>
       </header>
+      <div class="large-title">
+        <h1 data-i18n="title_ajustes">Ajustes</h1>
+      </div>
 
       <!-- GENERAL -->
       <div class="settings-group-title" data-i18n="set_group_general">General</div>
@@ -348,6 +359,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=61"></script>
+  <script type="module" src="js/main.js?v=63"></script>
 </body>
 </html>
