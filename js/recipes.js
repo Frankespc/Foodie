@@ -1,12 +1,12 @@
-import { state } from './state.js?v=58';
-import { t } from './i18n.js?v=58';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=58';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=58';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=58';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=58';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=58';
-import { searchRecipes } from './search.js?v=58';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=58';
+import { state } from './state.js?v=59';
+import { t } from './i18n.js?v=59';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=59';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=59';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=59';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=59';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=59';
+import { searchRecipes } from './search.js?v=59';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=59';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -21,6 +21,12 @@ document.addEventListener('error', (e) => {
     badge.setAttribute('aria-hidden', 'true');
     badge.textContent = '🍽️';
     img.replaceWith(badge);
+  } else if (img.classList.contains('home-cook-img')) {
+    const ph = document.createElement('div');
+    ph.className = 'home-cook-placeholder';
+    ph.setAttribute('aria-hidden', 'true');
+    ph.textContent = '🍽️';
+    img.replaceWith(ph);
   } else if (img.classList.contains('poster-hero-img')) {
     img.parentElement.innerHTML = POSTER_PLACEHOLDER_HTML;
   }
@@ -421,6 +427,10 @@ export async function openRecipeDetail(id) {
 export function openRecipeDetailObject(rec) {
   if (!rec) return;
   state.currentDetailRecipe = rec;
+  if (!rec.isWeb && rec.id !== undefined) {
+    rememberRecent(rec.id);
+    renderHomeSections();
+  }
   setCookingModeState(false);
 
   const imgBox = document.getElementById('detail-rec-img');
@@ -537,6 +547,7 @@ export async function refreshAll() {
 
   renderPantry();
   await renderRecipes();
+  await renderHomeSections(recipes);
 }
 
 let isSavingWebRecipe = false;
@@ -693,3 +704,116 @@ function highlightRecipeCard(id) {
     card.addEventListener('animationend', () => card.classList.remove('flash-highlight'), { once: true });
   }, 450);
 }
+
+// =========================================================
+// HOME: saludo, "Con lo que tienes" y "Recientes"
+// Todo sale de tus recetas y Groceries: sin internet, al instante.
+// =========================================================
+const RECENT_KEY = 'foodie_recent';
+const RECENT_MAX = 5;
+const HOME_RECENT_SHOWN = 3;
+const HOME_CAROUSEL_MAX = 8;
+
+function getRecentIds() {
+  try {
+    return (JSON.parse(localStorage.getItem(RECENT_KEY)) || []).map(String);
+  } catch {
+    return [];
+  }
+}
+
+// Recetas propias abiertas hace poco (para "Recientes").
+function rememberRecent(id) {
+  if (id === undefined || id === null) return;
+  const ids = [String(id), ...getRecentIds().filter((x) => x !== String(id))].slice(0, RECENT_MAX);
+  localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+}
+
+function greetingKey(date = new Date()) {
+  const h = date.getHours();
+  if (h >= 5 && h < 12) return 'greet_morning';
+  if (h >= 12 && h < 19) return 'greet_afternoon';
+  return 'greet_evening';
+}
+
+function buildHomeCookCardHtml(rec) {
+  const missing = getMissingIngredients(rec.ingredientes || []).length;
+  const media = rec.imagen
+    ? `<img class="home-cook-img" src="${escapeHtml(rec.imagen)}" alt="" loading="lazy" />`
+    : '<div class="home-cook-placeholder" aria-hidden="true">🍽️</div>';
+  return `
+    <button type="button" class="home-cook-card" data-recipe-id="${rec.id}">
+      <div class="home-cook-media">${media}</div>
+      <div class="home-cook-body">
+        <div class="home-cook-title">${escapeHtml(rec.nombre)}</div>
+        <div class="home-cook-status ${missing === 0 ? 'is-ready' : ''}">
+          ${escapeHtml(missing === 0 ? t('status_ready') : t('status_missing', missing))}
+        </div>
+      </div>
+    </button>
+  `;
+}
+
+export async function renderHomeSections(recipes) {
+  const greetingEl = document.getElementById('home-greeting');
+  if (greetingEl) greetingEl.textContent = t(greetingKey());
+
+  const container = document.getElementById('home-sections');
+  if (!container) return;
+  const all = recipes || await getAllRecipes();
+
+  if (all.length === 0) {
+    container.innerHTML = `
+      <div class="white-card empty-state-card home-empty-card">
+        <h3 class="card-heading">${escapeHtml(t('home_empty_title'))}</h3>
+        <p class="muted-text">${escapeHtml(t('home_empty_desc'))}</p>
+        <div class="empty-state-actions">
+          <button type="button" class="orange-btn" data-action="new-recipe">${escapeHtml(t('title_agregar'))}</button>
+          <button type="button" class="chip" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  // Con lo que tienes: las que menos ingredientes necesitan primero; a
+  // igualdad, las más nuevas.
+  const byMissing = all
+    .map((rec) => ({ rec, missing: getMissingIngredients(rec.ingredientes || []).length }))
+    .sort((a, b) => a.missing - b.missing || (b.rec.id || 0) - (a.rec.id || 0))
+    .slice(0, HOME_CAROUSEL_MAX)
+    .map((x) => x.rec);
+
+  // Recientes: las abiertas hace poco y, si faltan, las últimas guardadas.
+  const byId = new Map(all.map((r) => [String(r.id), r]));
+  const recent = getRecentIds().map((id) => byId.get(id)).filter(Boolean);
+  const newest = [...all].sort((a, b) => (b.id || 0) - (a.id || 0));
+  for (const rec of newest) {
+    if (recent.length >= HOME_RECENT_SHOWN) break;
+    if (!recent.includes(rec)) recent.push(rec);
+  }
+
+  const cookTitle = state.pantry.length > 0 ? t('home_cook_now') : t('home_your_recipes');
+  container.innerHTML = `
+    <section class="home-section">
+      <div class="catalog-group-title">${escapeHtml(cookTitle)}</div>
+      <div class="home-cook-row">
+        ${byMissing.map(buildHomeCookCardHtml).join('')}
+      </div>
+    </section>
+    <section class="home-section">
+      <div class="catalog-group-title">${escapeHtml(t('home_recent'))}</div>
+      <div class="catalog-group-items">
+        ${recent.slice(0, HOME_RECENT_SHOWN).map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
+      </div>
+    </section>
+  `;
+}
+
+// Al volver a la app, el saludo se pone al día ("Buenas noches"…).
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') {
+    const greetingEl = document.getElementById('home-greeting');
+    if (greetingEl) greetingEl.textContent = t(greetingKey());
+  }
+});

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=58';
+import { state } from './state.js?v=59';
 
 export const I18N = {
   es: {
@@ -82,6 +82,15 @@ export const I18N = {
     group_web: 'SUGERENCIAS EN INTERNET',
     group_results: 'EN TU RECETARIO',
     search_match: 'Coincide con',
+    greet_morning: 'Buenos días',
+    greet_afternoon: 'Buenas tardes',
+    greet_evening: 'Buenas noches',
+    greet_question: '¿Qué cocinamos hoy?',
+    home_cook_now: 'Con lo que tienes',
+    home_your_recipes: 'Tus recetas',
+    home_recent: 'Recientes',
+    home_empty_title: 'Empieza tu recetario',
+    home_empty_desc: 'Guarda tu primera receta o deja que te sorprendamos con una idea.',
     more_web_ideas: (q) => `Más ideas de «${q}» en internet`,
     group_partial: (q) => `PARECIDAS A «${q.toUpperCase()}»`,
     pantry_group_fresh: 'PROTEÍNAS Y LÁCTEOS',
@@ -216,6 +225,15 @@ export const I18N = {
     group_web: 'WEB SUGGESTIONS',
     group_results: 'IN YOUR COOKBOOK',
     search_match: 'Matches',
+    greet_morning: 'Good morning',
+    greet_afternoon: 'Good afternoon',
+    greet_evening: 'Good evening',
+    greet_question: 'What are we cooking today?',
+    home_cook_now: 'With what you have',
+    home_your_recipes: 'Your recipes',
+    home_recent: 'Recent',
+    home_empty_title: 'Start your cookbook',
+    home_empty_desc: 'Save your first recipe or let us surprise you with an idea.',
     more_web_ideas: (q) => `More “${q}” ideas on the web`,
     group_partial: (q) => `SIMILAR TO "${q.toUpperCase()}"`,
     pantry_group_fresh: 'PROTEINS & DAIRY',
