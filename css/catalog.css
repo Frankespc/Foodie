@@ -605,3 +605,37 @@ main#view-home {
 .has-sticky-header > .subview-header .header-count-pill {
   margin-top: 0;
 }
+
+/* =========================================================
+   CHIPS DE HOME: SE NOTA QUE SE DESLIZAN Y RESPONDEN AL TOCAR
+   ========================================================= */
+.home-chips-row {
+  --fade-left: 0px;
+  --fade-right: 0px;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 18px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
+}
+
+/* Degradado solo hacia el lado donde quedan más chips */
+.home-chips-row.can-scroll-left { --fade-left: 28px; }
+.home-chips-row.can-scroll-right { --fade-right: 40px; }
+
+.home-chip {
+  scroll-snap-align: start;
+}
+
+/* Al tocar, el chip se ilumina en naranja */
+.home-chip:active {
+  transform: scale(0.95);
+  background: var(--soft-orange-bg);
+  color: var(--orange);
+  border-color: color-mix(in srgb, var(--orange) 45%, transparent);
+}
+
+.home-chip-accent:active {
+  background: var(--orange);
+  color: #ffffff;
+  filter: brightness(0.9);
+}
