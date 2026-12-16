@@ -1,5 +1,5 @@
-import { state } from './state.js?v=44';
-import { applyTranslations, t } from './i18n.js?v=44';
+import { state } from './state.js?v=45';
+import { applyTranslations, t } from './i18n.js?v=45';
 
 let beforeLeaveViewHook = null;
 
@@ -136,7 +136,8 @@ export function initEdgeSwipe() {
   let swipeRejected = false;
 
   document.addEventListener('touchstart', (e) => {
-    if (state.isAnimatingTransition || state.currentView === 'home') return;
+    // Con el modo cocina abierto no se vuelve atrás deslizando desde el borde.
+    if (state.isAnimatingTransition || state.currentView === 'home' || state.isCookingMode) return;
     if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     touchStartX = touch.clientX;

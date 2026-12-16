@@ -1,10 +1,11 @@
-import { state } from './state.js?v=44';
-import { t } from './i18n.js?v=44';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=44';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=44';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=44';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=44';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=44';
+import { state } from './state.js?v=45';
+import { t } from './i18n.js?v=45';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=45';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=45';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=45';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=45';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=45';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=45';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
@@ -241,15 +242,14 @@ async function updateScreenWakeLock() {
 // El sistema suelta el bloqueo al salir de la app: se pide otra vez al volver.
 document.addEventListener('visibilitychange', updateScreenWakeLock);
 
+// El modo cocina se abre a pantalla completa encima de la receta (cooking.js)
+// y mantiene la pantalla encendida mientras está abierto.
 export function setCookingModeState(active) {
-  state.isCookingMode = Boolean(active);
-  const page = document.getElementById('view-receta');
-  const btn = document.getElementById('cooking-mode-btn');
-  page?.classList.toggle('cooking-active', state.isCookingMode);
-  btn?.classList.toggle('active', state.isCookingMode);
-  if (btn) {
-    const span = btn.querySelector('span');
-    if (span) span.textContent = state.isCookingMode ? t('btn_cooking_active') : t('btn_cooking_mode');
+  state.isCookingMode = Boolean(active) && Boolean(state.currentDetailRecipe);
+  if (state.isCookingMode) {
+    openCookingOverlay(state.currentDetailRecipe, () => setCookingModeState(false));
+  } else {
+    closeCookingOverlay();
   }
   updateScreenWakeLock();
 }
