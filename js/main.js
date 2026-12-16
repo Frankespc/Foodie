@@ -1,8 +1,8 @@
-import { state } from './state.js?v=47';
-import { applyTranslations } from './i18n.js?v=47';
-import { exportDB, importDB } from './db.js?v=47';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=47';
-import { IS_APPLE_DEVICE } from './utils.js?v=47';
+import { state } from './state.js?v=48';
+import { applyTranslations } from './i18n.js?v=48';
+import { exportDB, importDB } from './db.js?v=48';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=48';
+import { IS_APPLE_DEVICE } from './utils.js?v=48';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=47';
+} from './navigation.js?v=48';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,7 +19,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=47';
+} from './shortcuts.js?v=48';
 import {
   getMissingIngredients,
   renderPantry,
@@ -27,7 +27,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=47';
+} from './pantry.js?v=48';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=47';
+} from './recipes.js?v=48';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -116,6 +116,15 @@ function bindEvents() {
     const webBtn = e.target.closest('[data-action="execute-recipe-search"]');
     if (webBtn) {
       executeRecipeSearch();
+      return;
+    }
+    // Botones de los estados vacíos
+    const emptyBtn = e.target.closest('.empty-state-actions [data-action]');
+    if (emptyBtn) {
+      const action = emptyBtn.dataset.action;
+      if (action === 'new-recipe') switchTab('agregar');
+      else if (action === 'surprise') surpriseRecipe();
+      else if (action === 'show-all') setFilter('todas');
       return;
     }
     const card = e.target.closest('.catalog-item-card');

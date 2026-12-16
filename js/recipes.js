@@ -1,11 +1,11 @@
-import { state } from './state.js?v=47';
-import { t } from './i18n.js?v=47';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=47';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=47';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=47';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=47';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=47';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=47';
+import { state } from './state.js?v=48';
+import { t } from './i18n.js?v=48';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=48';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=48';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=48';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=48';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=48';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=48';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -29,6 +29,57 @@ function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
   if (cat === 'Postre') return t('group_dessert');
   return t('group_main');
+}
+
+// Estado vacío según el caso: recetario sin recetas, categoría sin recetas o
+// búsqueda sin resultados.
+function buildEmptyStateHtml(totalRecipes, query) {
+  const card = (title, desc, actions = '') => `
+    <div class="white-card empty-state-card">
+      <h3 class="card-heading">${escapeHtml(title)}</h3>
+      ${desc ? `<p class="muted-text">${escapeHtml(desc)}</p>` : ''}
+      ${actions ? `<div class="empty-state-actions">${actions}</div>` : ''}
+    </div>
+  `;
+  if (!query && totalRecipes === 0) {
+    return card(t('empty_cookbook_title'), t('empty_cookbook_desc'), `
+      <button type="button" class="orange-btn" data-action="new-recipe">${escapeHtml(t('title_agregar'))}</button>
+      <button type="button" class="chip" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>
+    `);
+  }
+  if (!query && state.currentFilter !== 'todas') {
+    const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert' }[state.currentFilter] || 'no_recipes_title';
+    return card(t(key), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
+  }
+  return card(t('no_recipes_title'), t('no_recipes_desc'));
+}
+
+// TheMealDB da el país y la categoría en inglés ("Mexican · Dessert"). Se
+// traducen al mostrarlos, así sirve también para recetas ya guardadas.
+const MEALDB_AREA_ES = {
+  American: 'Estadounidense', Argentinian: 'Argentina', Australian: 'Australiana', British: 'Británica',
+  Canadian: 'Canadiense', Chinese: 'China', Croatian: 'Croata', Dutch: 'Neerlandesa', Egyptian: 'Egipcia',
+  Filipino: 'Filipina', French: 'Francesa', Greek: 'Griega', Indian: 'India', Irish: 'Irlandesa',
+  Italian: 'Italiana', Jamaican: 'Jamaicana', Japanese: 'Japonesa', Kenyan: 'Keniana', Malaysian: 'Malasia',
+  Mexican: 'Mexicana', Moroccan: 'Marroquí', Norwegian: 'Noruega', Polish: 'Polaca', Portuguese: 'Portuguesa',
+  Russian: 'Rusa', 'Saudi Arabian': 'Saudí', Slovakian: 'Eslovaca', Spanish: 'Española', Syrian: 'Siria',
+  Thai: 'Tailandesa', Tunisian: 'Tunecina', Turkish: 'Turca', Ukrainian: 'Ucraniana', Uruguayan: 'Uruguaya',
+  Venezulan: 'Venezolana', Venezuelan: 'Venezolana', Vietnamese: 'Vietnamita', Algerian: 'Argelina'
+};
+const MEALDB_CATEGORY_ES = {
+  Beef: 'Res', Breakfast: 'Desayuno', Chicken: 'Pollo', Dessert: 'Postre', Goat: 'Cabra', Lamb: 'Cordero',
+  Miscellaneous: 'Variado', Pasta: 'Pasta', Pork: 'Cerdo', Seafood: 'Mariscos', Side: 'Guarnición',
+  Starter: 'Entrante', Vegan: 'Vegana', Vegetarian: 'Vegetariana'
+};
+
+function displayIntro(intro) {
+  if (state.currentLang !== 'es') return intro;
+  const parts = String(intro).split(' · ');
+  if (parts.length > 2 || !parts.every((p) => MEALDB_AREA_ES[p] || MEALDB_CATEGORY_ES[p] || p === 'Unknown')) return intro;
+  return parts
+    .map((p) => MEALDB_AREA_ES[p] || MEALDB_CATEGORY_ES[p] || '')
+    .filter(Boolean)
+    .join(' · ') || intro;
 }
 
 function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1) {
@@ -141,12 +192,7 @@ export async function renderRecipes() {
   }
 
   if (!html) {
-    html = `
-      <div class="white-card empty-state-card">
-        <h3 class="card-heading">${escapeHtml(t('no_recipes_title'))}</h3>
-        <p class="muted-text">${escapeHtml(t('no_recipes_desc'))}</p>
-      </div>
-    `;
+    html = buildEmptyStateHtml(allRecipes.length, query);
   }
 
   listEl.innerHTML = html;
@@ -345,7 +391,7 @@ export function openRecipeDetailObject(rec) {
   const introEl = document.getElementById('detail-rec-intro');
   if (introEl) {
     if (rec.intro) {
-      introEl.textContent = rec.intro;
+      introEl.textContent = displayIntro(rec.intro);
       introEl.classList.remove('hidden');
     } else {
       introEl.classList.add('hidden');
@@ -494,7 +540,7 @@ export async function saveRecipe() {
     imagen: state.draftImage || ''
   };
 
-  await addRecipeToDB(nueva);
+  const newId = await addRecipeToDB(nueva);
 
   ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes', 'import-recipe-url']
     .forEach((id) => {
@@ -504,6 +550,24 @@ export async function saveRecipe() {
   setDraftRecipeImage('');
 
   showToast(t('toast_saved'));
+  // Que la receta nueva se vea: sin filtro de otra categoría ni búsqueda.
+  if (state.currentFilter !== 'todas' && state.currentFilter !== nueva.categoria) setFilter('todas');
+  const recSearch = document.getElementById('rec-search');
+  if (recSearch) recSearch.value = '';
   await refreshAll();
   switchTab('cocinar');
+  highlightRecipeCard(newId);
+}
+
+// Resalta un momento la tarjeta de una receta (cuando la pantalla ya entró).
+function highlightRecipeCard(id) {
+  setTimeout(() => {
+    const card = document.querySelector(`#recipes-list [data-recipe-id="${id}"]`);
+    if (!card) return;
+    card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    card.classList.remove('flash-highlight');
+    void card.offsetWidth;
+    card.classList.add('flash-highlight');
+    card.addEventListener('animationend', () => card.classList.remove('flash-highlight'), { once: true });
+  }, 450);
 }

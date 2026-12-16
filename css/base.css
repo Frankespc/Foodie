@@ -764,3 +764,21 @@ html.no-apple .apple-only {
   opacity: 0.8;
   margin: 32px 0 0;
 }
+
+/* Botones de los estados vacíos (Recetario) */
+.empty-state-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.empty-state-actions .orange-btn {
+  height: 40px;
+}
+
+.empty-state-actions .chip {
+  height: 40px;
+  padding: 0 16px;
+}
