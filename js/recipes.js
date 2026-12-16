@@ -65,9 +65,19 @@ export async function renderProactiveHomeCard(recipes) {
   }
 
   // Búsqueda ligera para Home: 2 ingredientes y como mucho 2 detalles extra por cada uno.
-  // Mientras llega la respuesta: tarjeta de carga del mismo tamaño, salvo que
-  // ya haya una sugerencia visible (se mantiene para no parpadear).
-  if (!container.querySelector('.white-card')) container.innerHTML = PROACTIVE_SKELETON_HTML;
+  // Mientras llega la respuesta se mantiene la sugerencia visible; si no hay,
+  // se muestra la última guardada (mismos Groceries e idioma) o, si no, la
+  // tarjeta de carga del mismo tamaño.
+  const cacheKey = `${state.currentLang}|${state.pantry.join('\n')}|${recipes.map((r) => r.id).join(',')}`;
+  if (!container.querySelector('.white-card')) {
+    const cached = readProactiveCache(cacheKey);
+    if (cached) {
+      container.innerHTML = cached.html;
+      state.homeProactiveWebIdea = cached.webIdea;
+    } else {
+      container.innerHTML = PROACTIVE_SKELETON_HTML;
+    }
+  }
 
   const seeds = getPrioritizedPantrySeeds(2);
   const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed, { maxLookups: 2 })));
@@ -95,6 +105,7 @@ export async function renderProactiveHomeCard(recipes) {
         <span class="recipe-cat">${escapeHtml(t('proactive_empty_btn'))}</span>
       </div>
     `;
+    saveProactiveCache(cacheKey, container.innerHTML, null);
     return;
   }
 
@@ -112,6 +123,7 @@ export async function renderProactiveHomeCard(recipes) {
         <span class="recipe-cat">${escapeHtml(t('proactive_ready_btn'))}</span>
       </div>
     `;
+    saveProactiveCache(cacheKey, container.innerHTML, null);
     return;
   }
 
@@ -124,6 +136,28 @@ export async function renderProactiveHomeCard(recipes) {
       <span class="recipe-cat">${escapeHtml(t('proactive_web_btn'))}</span>
     </div>
   `;
+  saveProactiveCache(cacheKey, container.innerHTML, recipe);
+}
+
+// Última sugerencia que dependía de internet, para mostrarla al instante en la
+// próxima apertura mientras llega la nueva.
+const PROACTIVE_CACHE_KEY = 'foodie_proactive_cache';
+
+function readProactiveCache(key) {
+  try {
+    const cached = JSON.parse(localStorage.getItem(PROACTIVE_CACHE_KEY));
+    return cached && cached.key === key && typeof cached.html === 'string' ? cached : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveProactiveCache(key, html, webIdea) {
+  try {
+    localStorage.setItem(PROACTIVE_CACHE_KEY, JSON.stringify({ key, html, webIdea }));
+  } catch {
+    // Sin espacio o almacenamiento bloqueado: no pasa nada, solo no se guarda.
+  }
 }
 
 function getCategoryGroupLabel(cat) {
@@ -260,11 +294,6 @@ export function setFilter(cat, btnEl) {
   renderRecipes();
 }
 
-export function cycleCategoryFilter() {
-  const order = ['todas', 'Plato fuerte', 'Ensalada', 'Postre'];
-  const nextIdx = (order.indexOf(state.currentFilter) + 1) % order.length;
-  setFilter(order[nextIdx]);
-}
 
 export async function executeRecipeSearch() {
   const rawQuery = (document.getElementById('rec-search')?.value || '').trim();

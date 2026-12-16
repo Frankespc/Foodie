@@ -29,7 +29,6 @@ import {
 import {
   renderRecipes,
   setFilter,
-  cycleCategoryFilter,
   executeRecipeSearch,
   searchFromHome,
   quickFilter,
@@ -96,7 +95,6 @@ function bindEvents() {
     executeRecipeSearch();
   });
   document.getElementById('rec-search')?.addEventListener('input', renderRecipes);
-  document.getElementById('rec-filter-cycle-btn')?.addEventListener('click', cycleCategoryFilter);
 
   document.querySelectorAll('#view-cocinar .seg-btn[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => setFilter(btn.dataset.cat, btn));
@@ -157,9 +155,13 @@ function bindEvents() {
     addFromGrocerySearchOrFilter(refreshAll);
   });
   document.getElementById('pantry-search')?.addEventListener('input', renderPantry);
-  document.getElementById('pantry-add-btn')?.addEventListener('click', () => addFromGrocerySearch(refreshAll));
 
   document.getElementById('pantry-grouped-list')?.addEventListener('click', (e) => {
+    // Tarjeta "Añadir «…»" que aparece cuando lo escrito no está en la lista.
+    if (e.target.closest('[data-action="add-from-search"]')) {
+      addFromGrocerySearch(refreshAll);
+      return;
+    }
     const card = e.target.closest('[data-pantry-index]');
     if (!card) return;
     removePantry(Number(card.dataset.pantryIndex), refreshAll);

@@ -150,13 +150,29 @@ export function renderPantry() {
 
   updateCatalogCountPill();
 
-  const query = normalizeText(document.getElementById('pantry-search')?.value || '');
+  const rawQuery = (document.getElementById('pantry-search')?.value || '').trim();
+  const query = normalizeText(rawQuery);
   const filtered = state.pantry
     .map((item, idx) => ({ item, idx }))
     .filter(({ item }) => !query || normalizeText(item).includes(query));
 
+  // Mientras se escribe algo que no está en la lista: tarjeta "Añadir «…»"
+  // (lo mismo que hace Intro) en lugar de "Sin ingredientes".
+  const exactExists = query && state.pantry.some((item) => normalizeText(item) === query);
+  const addCardHtml = query && !exactExists ? `
+    <div class="catalog-item-card pantry-add-card" data-action="add-from-search" role="button" tabindex="0">
+      <div class="catalog-item-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      </div>
+      <div class="catalog-item-body">
+        <div class="catalog-item-title">${escapeHtml(t('pantry_add_title', rawQuery))}</div>
+        <div class="catalog-item-sub">${escapeHtml(t('pantry_add_sub'))}</div>
+      </div>
+    </div>
+  ` : '';
+
   if (filtered.length === 0) {
-    container.innerHTML = `
+    container.innerHTML = addCardHtml || `
       <div class="white-card empty-state-card">
         <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
         <p class="muted-text">${escapeHtml(t('no_pantry_desc'))}</p>
@@ -176,7 +192,7 @@ export function renderPantry() {
     groups[info.group].items.push({ item, idx, emoji: info.emoji });
   });
 
-  let html = '';
+  let html = addCardHtml;
   ['fresh', 'produce', 'dry'].forEach((gKey) => {
     const g = groups[gKey];
     if (g.items.length > 0) {

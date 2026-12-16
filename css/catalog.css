@@ -519,3 +519,23 @@ main.app-view.has-sticky-header {
   height: 131px;
   margin-bottom: 16px;
 }
+
+/* Barras de búsqueda sin botón a la derecha (Cookbook y Groceries) */
+.catalog-search-box:not(:has(button)) {
+  padding-right: 14px;
+}
+
+/* Tarjeta "Añadir «…»" en Groceries mientras se escribe */
+.pantry-add-card {
+  border: 1.5px dashed var(--orange);
+  background: var(--soft-orange-bg);
+}
+
+.pantry-add-card .catalog-item-badge {
+  background: var(--orange);
+  color: #ffffff;
+}
+
+.pantry-add-card .catalog-item-sub {
+  color: var(--orange);
+}
