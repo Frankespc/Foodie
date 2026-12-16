@@ -1,1 +1,127 @@
 # Foodie
+
+Recetario y lista de Groceries para el iPhone. Es una app web (HTML, CSS y
+JavaScript, sin dependencias ni paso de compilación) publicada con GitHub Pages
+en **https://frankespc.github.io/Foodie/** y pensada para usarse instalada en la
+pantalla de inicio.
+
+Las recetas y Groceries se guardan en el propio dispositivo, sin cuentas ni
+servidor, y la app abre también sin internet.
+
+## Qué hace
+
+- **Home:** buscador de recetas, chips con los ingredientes que tienes en
+  Groceries (o sugerencias si está vacío), "Sorpréndeme" y accesos a Recetario
+  y Groceries.
+- **Recetario:**
+  - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres),
+    con las más recientes primero;
+  - la búsqueda mira también en internet ([TheMealDB](https://www.themealdb.com/));
+  - cada receta indica cuántos ingredientes te faltan según Groceries.
+- **Nueva receta:**
+  - escribirla a mano;
+  - o pegar el enlace de un blog de cocina, y la app rellena nombre,
+    ingredientes, pasos, tiempos, foto y categoría (lee los datos
+    `schema.org/Recipe` de la página).
+- **Página de la receta:**
+  - ingredientes que tienes y que te faltan;
+  - compartir con un texto con formato;
+  - eliminar, con opción de deshacer.
+- **Modo cocina:**
+  - pantalla completa con fondo cálido y pasos grandes, uno debajo de otro, con
+    las cantidades en negrita;
+  - lista de ingredientes que puedes ir tachando;
+  - la pantalla no se apaga mientras está abierto.
+- **Groceries:**
+  - ingredientes agrupados (proteínas y lácteos, verduras y frutas, despensa),
+    cada uno con su icono;
+  - se añaden con Intro y se quitan con un toque, con opción de deshacer.
+- **Ajustes:**
+  - idioma (español / inglés);
+  - Atajos de Apple;
+  - copia de seguridad: exportar e importar las recetas en un archivo JSON.
+
+## Instalar en el iPhone
+
+1. Abre https://frankespc.github.io/Foodie/ en **Safari**.
+2. Pulsa **Compartir** → **Añadir a pantalla de inicio**.
+3. Abre Foodie desde el icono una vez con internet: a partir de ahí también
+   funciona sin conexión.
+
+Las recetas y Groceries se guardan en Safari. Si borras la app o los datos de
+Safari se pierden, así que de vez en cuando conviene hacer una copia en
+**Ajustes → Exportar recetas**.
+
+## Atajos de Apple (opcional)
+
+Sirven para sincronizar Groceries con una lista de Recordatorios. Solo aparecen
+en iPhone, iPad y Mac. Se configuran en **Ajustes → Atajos de Apple**.
+
+- **Leer Groceries** (por defecto "Sincronizar Foodie"): un atajo que lee tu
+  lista de Recordatorios y abre la app con los ingredientes en la dirección:
+
+  ```
+  https://frankespc.github.io/Foodie/?items=Pollo,Tomate,Arroz
+  ```
+
+  Admite separarlos con comas o saltos de línea. La lista que llega reemplaza
+  la de Groceries. La dirección base se puede copiar desde Ajustes ("Enlace de
+  conexión").
+- **Anotar faltantes** (por defecto "Agregar Groceries"): un atajo que recibe
+  texto, un ingrediente por línea, y lo añade a Recordatorios. La app lo usa
+  desde el botón "Anotar faltantes en Groceries" de una receta.
+
+Los nombres en Ajustes tienen que coincidir exactamente con los de la app
+Atajos.
+
+## Estructura
+
+```
+index.html        Todas las pantallas (Home, Recetario, Receta, Nueva receta, Groceries, Ajustes)
+styles.css        Importa los CSS de css/
+css/              tokens.css (colores claro/oscuro), base.css, catalog.css, poster.css
+js/main.js        Arranque y eventos
+js/navigation.js  Cambio de pantalla, animaciones y volver deslizando desde el borde
+js/recipes.js     Recetario, página de la receta y guardado
+js/cooking.js     Modo cocina
+js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de ingredientes
+js/api.js         TheMealDB e importación desde un enlace
+js/db.js          IndexedDB (recetas) y copia de seguridad
+js/shortcuts.js   Atajos de Apple
+js/i18n.js        Textos en español e inglés
+js/state.js       Estado compartido
+js/utils.js       Utilidades (avisos, normalizar texto...)
+sw.js             Service worker: guarda la app para usarla sin internet
+icons/            Iconos de la pantalla de inicio
+```
+
+## Publicar un cambio: subir la versión
+
+Cada archivo CSS y JS se carga con un número de versión (`?v=51`). **En cada
+cambio hay que subir ese número en todos los archivos a la vez**, con el mismo
+valor:
+
+```sh
+sed -i 's/?v=51/?v=52/g' styles.css index.html js/*.js
+grep -ohE "\?v=[0-9]+" index.html styles.css js/*.js | sort | uniq -c   # todas iguales
+```
+
+El motivo: el service worker (`sw.js`) sirve los CSS y JS guardados en el
+dispositivo según su dirección. Si un archivo cambia pero su `?v=` no, el
+iPhone seguirá usando la copia vieja indefinidamente. La página (`index.html`)
+siempre se pide primero a internet, así que basta con subir el número para que
+el cambio llegue. Al final de Ajustes se ve la versión cargada
+("Foodie · versión 51"), útil para comprobarlo en el iPhone.
+
+`sw.js` no lleva versión y no hace falta tocarlo. Los iconos tampoco llevan
+`?v=`: para cambiar uno, usa un nombre de archivo nuevo.
+
+## Probar en local
+
+Basta con servir la carpeta con cualquier servidor estático, por ejemplo:
+
+```sh
+python -m http.server 8000
+```
+
+y abrir http://localhost:8000/. El service worker funciona en `localhost`.

@@ -1,5 +1,5 @@
-import { t } from './i18n.js?v=50';
-import { showToast, normalizeText } from './utils.js?v=50';
+import { t } from './i18n.js?v=51';
+import { showToast, normalizeText } from './utils.js?v=51';
 
 const DB_NAME = 'RecetarioDB';
 const DB_VERSION = 1;
