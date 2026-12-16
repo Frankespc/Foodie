@@ -1,8 +1,8 @@
-import { state } from './state.js?v=43';
-import { applyTranslations } from './i18n.js?v=43';
-import { exportDB, importDB } from './db.js?v=43';
-import { extractRecipeFromUrl } from './api.js?v=43';
-import { IS_APPLE_DEVICE } from './utils.js?v=43';
+import { state } from './state.js?v=44';
+import { applyTranslations } from './i18n.js?v=44';
+import { exportDB, importDB } from './db.js?v=44';
+import { extractRecipeFromUrl } from './api.js?v=44';
+import { IS_APPLE_DEVICE } from './utils.js?v=44';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=43';
+} from './navigation.js?v=44';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,14 +19,15 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=43';
+} from './shortcuts.js?v=44';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
-  removePantry
-} from './pantry.js?v=43';
+  removePantry,
+  updateHomeChipsFade
+} from './pantry.js?v=44';
 import {
   renderRecipes,
   setFilter,
@@ -43,7 +44,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=43';
+} from './recipes.js?v=44';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -84,11 +85,16 @@ function bindEvents() {
     searchFromHome();
   });
 
-  document.querySelectorAll('#view-home .home-chip[data-quick-term]').forEach((btn) => {
-    btn.addEventListener('click', () => quickFilter(btn.dataset.quickTerm, true));
+  // Los chips se vuelven a crear cuando cambia Groceries: se escucha en la fila.
+  const chipsRow = document.querySelector('#view-home .home-chips-row');
+  chipsRow?.addEventListener('click', (e) => {
+    const chip = e.target.closest('.home-chip');
+    if (!chip) return;
+    if (chip.dataset.action === 'surprise') surpriseRecipe();
+    else if (chip.dataset.quickTerm) quickFilter(chip.dataset.quickTerm, true);
   });
-
-  document.querySelector('#view-home .home-chip[data-action="surprise"]')?.addEventListener('click', surpriseRecipe);
+  chipsRow?.addEventListener('scroll', () => updateHomeChipsFade(chipsRow), { passive: true });
+  window.addEventListener('resize', () => updateHomeChipsFade(chipsRow));
 
   document.querySelectorAll('#view-home .home-pillar-card[data-tab]').forEach((row) => {
     row.addEventListener('click', () => switchTab(row.dataset.tab));

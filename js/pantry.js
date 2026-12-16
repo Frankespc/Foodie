@@ -1,7 +1,7 @@
-import { state } from './state.js?v=43';
-import { t } from './i18n.js?v=43';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=43';
-import { updateCatalogCountPill } from './navigation.js?v=43';
+import { state } from './state.js?v=44';
+import { t } from './i18n.js?v=44';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=44';
+import { updateCatalogCountPill } from './navigation.js?v=44';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -136,7 +136,51 @@ export function classifyPantryItem(item) {
   return { group: 'dry', emoji: '🧺' };
 }
 
+// Chips de Home: salen de lo que hay en Groceries (proteínas primero, luego
+// frutas y verduras, luego el resto; máximo 6). Sin ingredientes, se muestran
+// los chips de siempre. "Sorpréndeme" va siempre al final.
+const HOME_CHIP_LIMIT = 6;
+const DEFAULT_HOME_CHIPS = [
+  { term: 'pollo', key: 'chip_chicken' },
+  { term: 'pasta', key: 'chip_pasta' },
+  { term: 'carne', key: 'chip_beef' },
+  { term: 'ensalada', key: 'chip_salad' }
+];
+
+export function renderHomeChips() {
+  const row = document.querySelector('#view-home .home-chips-row');
+  if (!row) return;
+  const order = { fresh: 0, produce: 1, dry: 2 };
+  const seen = new Set();
+  const fromPantry = state.pantry
+    .map((item, index) => ({ item: capitalizeFirst(String(item).trim()), index }))
+    .filter(({ item }) => {
+      const key = normalizeText(item);
+      if (!key || seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
+    .sort((a, b) => (order[classifyPantryItem(a.item).group] - order[classifyPantryItem(b.item).group]) || (a.index - b.index))
+    .slice(0, HOME_CHIP_LIMIT)
+    .map(({ item }) => ({ term: item, label: item }));
+  const chips = fromPantry.length ? fromPantry : DEFAULT_HOME_CHIPS.map((c) => ({ term: c.term, label: t(c.key) }));
+  row.innerHTML = chips
+    .map((c) => `<button type="button" class="home-chip" data-quick-term="${escapeHtml(c.term)}">${escapeHtml(c.label)}</button>`)
+    .join('') + `<button type="button" class="home-chip home-chip-accent" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>`;
+  row.scrollLeft = 0;
+  updateHomeChipsFade(row);
+}
+
+// Degradado en los bordes solo cuando hay más chips hacia ese lado.
+export function updateHomeChipsFade(row = document.querySelector('#view-home .home-chips-row')) {
+  if (!row) return;
+  const max = row.scrollWidth - row.clientWidth;
+  row.classList.toggle('can-scroll-left', row.scrollLeft > 4);
+  row.classList.toggle('can-scroll-right', row.scrollLeft < max - 4);
+}
+
 export function renderPantry() {
+  renderHomeChips();
   const container = document.getElementById('pantry-grouped-list');
   if (!container) return;
 
