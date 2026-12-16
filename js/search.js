@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=69';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=69';
+import { normalizeText } from './utils.js?v=70';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=70';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -213,14 +213,30 @@ function prepareQueryWord(w, isLast) {
     enWords: en ? normalizeText(en).split(' ') : [],
     // la última palabra puede estar a medio escribir: se acepta como prefijo
     prefix: isLast && w.length >= 3,
-    typos: typoAllowance(w)
+    typos: typoAllowance(w),
+    // Puntuaciones ya calculadas contra cada palabra del texto: las mismas
+    // ("de", "pollo", "sal"…) salen en muchas recetas y se calculan una vez.
+    // Una tabla por combinación de broad y erratas.
+    memo: [new Map(), new Map(), new Map(), new Map()]
   };
 }
 
 // Puntuación de una palabra de la búsqueda contra una palabra del texto.
 // Con broad=false (Groceries) no se usan los grupos amplios ni traducciones
 // sueltas: solo formas, sinónimos exactos, prefijo y erratas.
+// Todo lo que mira de la palabra del texto (formas, sinónimo, grupo) sale de
+// word.w, así que el resultado se puede guardar por word.w.
 function matchWord(q, word, allowTypos, broad = true) {
+  const memo = q.memo[(broad ? 2 : 0) + (allowTypos ? 1 : 0)];
+  let score = memo.get(word.w);
+  if (score === undefined) {
+    score = computeMatchWord(q, word, allowTypos, broad);
+    memo.set(word.w, score);
+  }
+  return score;
+}
+
+function computeMatchWord(q, word, allowTypos, broad) {
   const wf = word.forms;
   if (q.forms.some((f) => wf.includes(f))) return 1;
   if (q.syn && q.syn === word.syn) return 0.95;

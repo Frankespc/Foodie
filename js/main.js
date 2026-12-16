@@ -1,8 +1,8 @@
-import { state } from './state.js?v=69';
-import { applyTranslations } from './i18n.js?v=69';
-import { exportDB, importDB } from './db.js?v=69';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=69';
-import { IS_APPLE_DEVICE } from './utils.js?v=69';
+import { state } from './state.js?v=70';
+import { applyTranslations } from './i18n.js?v=70';
+import { exportDB, importDB } from './db.js?v=70';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=70';
+import { IS_APPLE_DEVICE } from './utils.js?v=70';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -11,7 +11,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=69';
+} from './navigation.js?v=70';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -20,7 +20,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=69';
+} from './shortcuts.js?v=70';
 import {
   getMissingIngredients,
   renderPantry,
@@ -28,7 +28,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=69';
+} from './pantry.js?v=70';
 import {
   renderRecipes,
   setFilter,
@@ -45,7 +45,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=69';
+} from './recipes.js?v=70';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -55,6 +55,20 @@ function setLanguage(lang) {
   updateSyncLabel();
   updateCatalogCountPill();
   refreshAll();
+}
+
+// Varias letras en el mismo fotograma (escribir rápido, pegar, dictado):
+// se pinta una sola vez, con el texto final.
+function oncePerFrame(fn) {
+  let queued = false;
+  return () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      fn();
+    });
+  };
 }
 
 function bindEvents() {
@@ -107,7 +121,7 @@ function bindEvents() {
     document.getElementById('rec-search')?.blur();
     executeRecipeSearch();
   });
-  document.getElementById('rec-search')?.addEventListener('input', renderRecipes);
+  document.getElementById('rec-search')?.addEventListener('input', oncePerFrame(renderRecipes));
 
   document.querySelectorAll('#view-cocinar .seg-btn[data-cat]').forEach((btn) => {
     btn.addEventListener('click', () => setFilter(btn.dataset.cat, btn));
@@ -198,7 +212,7 @@ function bindEvents() {
     e.preventDefault();
     addFromGrocerySearchOrFilter(refreshAll);
   });
-  document.getElementById('pantry-search')?.addEventListener('input', renderPantry);
+  document.getElementById('pantry-search')?.addEventListener('input', oncePerFrame(renderPantry));
 
   document.getElementById('pantry-grouped-list')?.addEventListener('click', (e) => {
     // Tarjeta "Añadir «…»" que aparece cuando lo escrito no está en la lista.
