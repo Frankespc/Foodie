@@ -1,7 +1,7 @@
-import { state } from './state.js';
-import { applyTranslations } from './i18n.js';
-import { exportDB, importDB } from './db.js';
-import { extractRecipeFromUrl } from './api.js';
+import { state } from './state.js?v=31';
+import { applyTranslations } from './i18n.js?v=31';
+import { exportDB, importDB } from './db.js?v=31';
+import { extractRecipeFromUrl } from './api.js?v=31';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -9,7 +9,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js';
+} from './navigation.js?v=31';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -18,14 +18,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js';
+} from './shortcuts.js?v=31';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js';
+} from './pantry.js?v=31';
 import {
   renderRecipes,
   setFilter,
@@ -42,7 +42,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js';
+} from './recipes.js?v=31';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;

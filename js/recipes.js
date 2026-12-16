@@ -1,10 +1,10 @@
-import { state } from './state.js';
-import { t } from './i18n.js';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js';
-import { hasIngredient, getMissingIngredients, scoreRecipeAgainstPantry, classifyPantryItem, renderPantry } from './pantry.js';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js';
+import { state } from './state.js?v=31';
+import { t } from './i18n.js?v=31';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js?v=31';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=31';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=31';
+import { hasIngredient, getMissingIngredients, scoreRecipeAgainstPantry, classifyPantryItem, renderPantry } from './pantry.js?v=31';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=31';
 
 function compareScoredRecipes(a, b) {
   const aReady = a.score.missing.length === 0 && a.score.matched > 0;
