@@ -726,7 +726,9 @@ main#view-home {
   gap: 12px;
   overflow-x: auto;
   margin: 0 -18px;
-  padding: 2px 18px 6px;
+  /* espacio abajo para que no se corte la sombra de las tarjetas */
+  padding: 4px 18px 20px;
+  margin-bottom: -14px;
   scroll-snap-type: x proximity;
   scroll-padding-inline: 18px;
   scrollbar-width: none;
@@ -737,71 +739,144 @@ main#view-home {
 }
 
 .home-cook-card {
-  flex: 0 0 150px;
-  display: flex;
-  flex-direction: column;
-  padding: 0;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--card);
-  color: var(--text);
-  font: inherit;
-  text-align: left;
+  position: relative;
+  flex: 0 0 236px;
+  height: 312px;
+  border-radius: 26px;
   overflow: hidden;
+  isolation: isolate;
+  color: #ffffff;
   cursor: pointer;
   scroll-snap-align: start;
+  /* sin foto: el mismo degradado cálido del modo cocina */
+  background: linear-gradient(160deg, #c2620e 0%, #7a3605 60%, #a5520a 100%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
   transition: transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .home-cook-card:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
-.home-cook-media {
-  height: 104px;
-  background: var(--soft-orange-bg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
+/* Foto a sangre */
 .home-cook-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  z-index: 0;
+}
+
+/* La misma foto desenfocada se funde en la parte de abajo: da el tono de
+   color de cada plato detrás del texto */
+.home-cook-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  filter: blur(22px) saturate(1.4) brightness(0.72);
+  transform: scale(1.2);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 38%, #000 66%);
+  mask-image: linear-gradient(to bottom, transparent 38%, #000 66%);
+}
+
+.home-cook-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, transparent 22%, transparent 45%, rgba(0, 0, 0, 0.4) 100%);
+}
+
+.home-cook-card:not(.has-photo) .home-cook-shade {
+  background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 .home-cook-placeholder {
-  font-size: 34px;
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 64px;
+  z-index: 1;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
 }
 
-.home-cook-body {
-  padding: 10px 12px 12px;
+/* Etiqueta arriba a la izquierda */
+.home-cook-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1px;
+}
+
+.home-cook-pill.is-ready {
+  background: rgba(255, 255, 255, 0.92);
+  color: #1c1c1e;
+}
+
+.home-cook-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .home-cook-title {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.4px;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 35px;
 }
 
-.home-cook-status {
-  font-size: 12px;
-  color: var(--muted);
+.home-cook-desc {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.86);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.home-cook-status.is-ready {
-  color: var(--orange-text);
-  font-weight: 600;
+.home-cook-btn {
+  margin-top: 6px;
+  height: 42px;
+  border: none;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c1c1e;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.home-cook-btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.92);
 }
 
 .home-empty-card {
