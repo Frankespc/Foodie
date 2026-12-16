@@ -40,14 +40,6 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
-.hero-search-icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: var(--soft-orange-bg);
-  color: var(--orange);
-}
-
 .hero-chips {
   display: flex;
   flex-wrap: wrap;
@@ -84,6 +76,13 @@
   padding: 4px 8px 4px 14px;
   margin-bottom: 12px;
   box-shadow: var(--shadow);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Barra activa mientras se escribe */
+.catalog-search-box:focus-within {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--soft-orange-bg);
 }
 
 .catalog-search-icon {
@@ -538,4 +537,10 @@ main.app-view.has-sticky-header {
 
 .pantry-add-card .catalog-item-sub {
   color: var(--orange);
+}
+
+/* Ingredientes de Groceries siempre con mayúscula inicial (también los que
+   llegan en minúscula desde Atajos) */
+#pantry-grouped-list [data-pantry-index] .catalog-item-title::first-letter {
+  text-transform: uppercase;
 }
