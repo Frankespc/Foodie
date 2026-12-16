@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ff9f0a'/><stop offset='100%' stop-color='%23ff5e00'/></linearGradient></defs><rect width='180' height='180' rx='40' fill='url(%23g)'/><path d='M64 46v36c0 9 7 16 16 16v36m0-88v36M96 46v36c0 9-7 16-16 16M118 46c0 0 12 14 12 36h-12v52' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=39" />
+  <link rel="stylesheet" href="styles.css?v=40" />
 </head>
 <body>
 
@@ -267,38 +267,34 @@
 
       <div class="white-card apple-only">
         <div class="section-header section-header-flush">
-          <h2 data-i18n="set_conn_title">Conexiones · Apple Shortcuts</h2>
+          <h2 data-i18n="set_conn_title">Atajos de Apple</h2>
         </div>
         <p class="muted-text" id="last-sync-label">Última sincronización: Aún sin sincronizar</p>
 
-        <label class="field-label" for="cfg-read-shortcut" data-i18n="set_read_lbl">1. Atajo de Lectura (Lee Groceries y abre Foodie)</label>
+        <label class="field-label" for="cfg-read-shortcut" data-i18n="set_read_lbl">1. Atajo de lectura (lee Groceries y abre Foodie)</label>
         <div class="search-row search-row-field">
           <input type="text" id="cfg-read-shortcut" placeholder="Ej. Sincronizar Foodie" />
           <button id="test-read-shortcut-btn" type="button" class="chip" data-i18n="btn_test">Probar</button>
         </div>
 
-        <label class="field-label" for="cfg-write-shortcut" data-i18n="set_write_lbl">2. Atajo de Escritura (Anota faltantes en Groceries)</label>
+        <label class="field-label" for="cfg-write-shortcut" data-i18n="set_write_lbl">2. Atajo de escritura (anota faltantes en Groceries)</label>
         <div class="search-row search-row-field">
           <input type="text" id="cfg-write-shortcut" placeholder="Ej. Agregar Groceries" />
           <button id="test-write-shortcut-btn" type="button" class="chip" data-i18n="btn_test">Probar</button>
         </div>
 
-        <button id="save-shortcuts-btn" type="button" class="orange-btn full-btn" data-i18n="btn_save_shortcuts">Guardar nombres de Atajos</button>
-      </div>
-
-      <div class="white-card apple-only">
-        <h2 class="card-heading" data-i18n="set_url_title">Enlace de Conexión</h2>
-        <p class="muted-text" data-i18n="set_url_desc">Usa esta URL en tu atajo de lectura seguido de ?items=</p>
+        <div class="field-label" data-i18n="set_url_title">3. Enlace de conexión</div>
+        <p class="muted-text settings-field-hint" data-i18n="set_url_desc">Úsalo en tu atajo de lectura seguido de ?items=</p>
         <div class="url-box" id="app-url-display"></div>
         <button id="copy-url-btn" type="button" class="chip full-btn btn-top-space" data-i18n="btn_copy_url">Copiar enlace base</button>
       </div>
 
       <div class="white-card">
-        <h2 class="card-heading" data-i18n="set_backup_title">Datos y Respaldo Local</h2>
-        <p class="muted-text" data-i18n="set_backup_desc">Exporta o restaura las recetas guardadas en tu dispositivo en formato JSON.</p>
+        <h2 class="card-heading" data-i18n="set_backup_title">Copia de seguridad</h2>
+        <p class="muted-text" data-i18n="set_backup_desc">Guarda tus recetas en un archivo o restáuralas desde una copia. Al importar no se duplican las que ya tienes.</p>
         <div class="row-btns">
-          <button id="export-db-btn" type="button" class="chip full-btn" data-i18n="btn_export">Exportar JSON</button>
-          <button id="import-db-btn" type="button" class="chip full-btn" data-i18n="btn_import">Importar JSON</button>
+          <button id="export-db-btn" type="button" class="chip full-btn" data-i18n="btn_export">Exportar recetas</button>
+          <button id="import-db-btn" type="button" class="chip full-btn" data-i18n="btn_import">Importar copia</button>
         </div>
         <input type="file" id="import-file" class="hidden" accept=".json" />
       </div>
@@ -306,6 +302,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=39"></script>
+  <script type="module" src="js/main.js?v=40"></script>
 </body>
 </html>

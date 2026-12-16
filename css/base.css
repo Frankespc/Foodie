@@ -602,3 +602,9 @@ main.app-view.view-underlay.dragging::after {
 html.no-apple .apple-only {
   display: none !important;
 }
+
+/* Ajustes: texto de ayuda bajo una etiqueta de campo */
+.settings-field-hint {
+  margin: -2px 0 8px;
+  font-size: 12px;
+}
