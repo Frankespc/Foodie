@@ -1,8 +1,8 @@
-import { state } from './state.js?v=42';
-import { applyTranslations } from './i18n.js?v=42';
-import { exportDB, importDB } from './db.js?v=42';
-import { extractRecipeFromUrl } from './api.js?v=42';
-import { IS_APPLE_DEVICE } from './utils.js?v=42';
+import { state } from './state.js?v=43';
+import { applyTranslations } from './i18n.js?v=43';
+import { exportDB, importDB } from './db.js?v=43';
+import { extractRecipeFromUrl } from './api.js?v=43';
+import { IS_APPLE_DEVICE } from './utils.js?v=43';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -10,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=42';
+} from './navigation.js?v=43';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -19,14 +19,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=42';
+} from './shortcuts.js?v=43';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=42';
+} from './pantry.js?v=43';
 import {
   renderRecipes,
   setFilter,
@@ -43,7 +43,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=42';
+} from './recipes.js?v=43';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -201,6 +201,24 @@ function bindEvents() {
   });
 }
 
+// Se limpia cuando la pantalla ya terminó de salir (la animación dura ~0,4 s),
+// para que la lista no cambie mientras se desliza.
+function clearSearchAfterLeaving(view) {
+  const input = document.getElementById(view === 'cocinar' ? 'rec-search' : 'pantry-search');
+  input?.blur();
+  setTimeout(() => {
+    if (state.currentView === view || !input?.value) return;
+    input.value = '';
+    if (view === 'cocinar') {
+      state.webSearchResults = [];
+      state.webSearchQuery = '';
+      renderRecipes();
+    } else {
+      renderPantry();
+    }
+  }, 450);
+}
+
 window.addEventListener('DOMContentLoaded', async () => {
   // Fuera de Apple se ocultan las opciones de Atajos (ver .apple-only).
   document.documentElement.classList.toggle('no-apple', !IS_APPLE_DEVICE);
@@ -208,6 +226,11 @@ window.addEventListener('DOMContentLoaded', async () => {
   registerBeforeLeaveHook((fromView, toView) => {
     if (fromView === 'receta' && toView !== 'receta') {
       setCookingModeState(false);
+    }
+    // Al volver a Home se limpian los buscadores de Recetario y Groceries.
+    // Abrir una receta de los resultados y volver mantiene la búsqueda.
+    if (toView === 'home' && (fromView === 'cocinar' || fromView === 'despensa')) {
+      clearSearchAfterLeaving(fromView);
     }
   });
 
