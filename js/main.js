@@ -1,7 +1,8 @@
-import { state } from './state.js?v=34';
-import { applyTranslations } from './i18n.js?v=34';
-import { exportDB, importDB } from './db.js?v=34';
-import { extractRecipeFromUrl } from './api.js?v=34';
+import { state } from './state.js?v=35';
+import { applyTranslations } from './i18n.js?v=35';
+import { exportDB, importDB } from './db.js?v=35';
+import { extractRecipeFromUrl } from './api.js?v=35';
+import { IS_APPLE_DEVICE } from './utils.js?v=35';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -9,7 +10,7 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe
-} from './navigation.js?v=34';
+} from './navigation.js?v=35';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -18,14 +19,14 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=34';
+} from './shortcuts.js?v=35';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry
-} from './pantry.js?v=34';
+} from './pantry.js?v=35';
 import {
   renderRecipes,
   setFilter,
@@ -42,7 +43,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=34';
+} from './recipes.js?v=35';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -198,6 +199,9 @@ function bindEvents() {
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
+  // Fuera de Apple se ocultan las opciones de Atajos (ver .apple-only).
+  document.documentElement.classList.toggle('no-apple', !IS_APPLE_DEVICE);
+
   registerBeforeLeaveHook((fromView, toView) => {
     if (fromView === 'receta' && toView !== 'receta') {
       setCookingModeState(false);

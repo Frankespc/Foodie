@@ -594,3 +594,8 @@ main.app-view.view-underlay.dragging::after {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
+
+/* Fuera de iPhone, iPad y Mac no se muestran las opciones de Atajos */
+html.no-apple .apple-only {
+  display: none !important;
+}

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=34';
+import { state } from './state.js?v=35';
 
 export const I18N = {
   es: {
@@ -94,6 +94,7 @@ export const I18N = {
     pantry_add_sub: 'Pulsa Intro o toca aquí',
     no_pantry_title: 'Sin ingredientes en Groceries',
     no_pantry_desc: 'Añade ingredientes arriba o sincroniza con tu atajo de Apple Shortcuts.',
+    no_pantry_desc_generic: 'Añade ingredientes con la barra de arriba.',
     web_loading: 'Buscando recetas en Internet...',
     web_search_cta: (q) => `Buscar "${q}" en Internet`,
     detail_ready: '¡Tienes todos los ingredientes en Groceries!',
@@ -223,6 +224,7 @@ export const I18N = {
     pantry_add_sub: 'Press Enter or tap here',
     no_pantry_title: 'No items in Groceries',
     no_pantry_desc: 'Add ingredients above or sync with your Apple Shortcut.',
+    no_pantry_desc_generic: 'Add ingredients using the bar above.',
     web_loading: 'Searching recipes on the web...',
     web_search_cta: (q) => `Search "${q}" on the web`,
     detail_ready: 'You have all ingredients in Groceries!',

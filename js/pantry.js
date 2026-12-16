@@ -1,7 +1,7 @@
-import { state } from './state.js?v=34';
-import { t } from './i18n.js?v=34';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=34';
-import { updateCatalogCountPill } from './navigation.js?v=34';
+import { state } from './state.js?v=35';
+import { t } from './i18n.js?v=35';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=35';
+import { updateCatalogCountPill } from './navigation.js?v=35';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -167,7 +167,7 @@ export function renderPantry() {
     container.innerHTML = addCardHtml || `
       <div class="white-card empty-state-card">
         <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
-        <p class="muted-text">${escapeHtml(t('no_pantry_desc'))}</p>
+        <p class="muted-text">${escapeHtml(t(IS_APPLE_DEVICE ? 'no_pantry_desc' : 'no_pantry_desc_generic'))}</p>
       </div>
     `;
     return;
