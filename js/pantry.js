@@ -233,11 +233,16 @@ function highlightPantryItem(index) {
   card.addEventListener('animationend', () => card.classList.remove('flash-highlight'), { once: true });
 }
 
-// Botón + e Intro del buscador de Groceries: si el ingrediente ya está en la
-// lista lo resalta (sin duplicarlo); si no, lo añade.
+// "tomate" → "Tomate": misma presentación sin depender del teclado.
+function capitalizeFirst(text) {
+  return text ? text.charAt(0).toLocaleUpperCase() + text.slice(1) : text;
+}
+
+// Intro y tarjeta "Añadir" del buscador de Groceries: si el ingrediente ya
+// está en la lista lo resalta (sin duplicarlo); si no, lo añade.
 export async function addFromGrocerySearch(onChange) {
   const input = document.getElementById('pantry-search');
-  const val = (input?.value || '').trim();
+  const val = capitalizeFirst((input?.value || '').trim().replace(/\s+/g, ' '));
   if (!val) {
     input?.focus();
     return;
@@ -248,7 +253,7 @@ export async function addFromGrocerySearch(onChange) {
   if (existingIndex !== -1) {
     renderPantry();
     highlightPantryItem(existingIndex);
-    showToast(t('toast_pantry_exists', state.pantry[existingIndex]));
+    showToast(t('toast_pantry_exists', capitalizeFirst(state.pantry[existingIndex])));
     return;
   }
 
@@ -269,7 +274,7 @@ export async function removePantry(index, onChange) {
   if (removed === undefined) return;
   state.pantry.splice(index, 1);
   savePantry();
-  showToast(t('toast_pantry_removed', removed), {
+  showToast(t('toast_pantry_removed', capitalizeFirst(removed)), {
     label: t('toast_undo'),
     onClick: async () => {
       // Volver a ponerlo en su sitio, salvo que se haya añadido de nuevo.

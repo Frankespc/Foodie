@@ -243,7 +243,11 @@ export async function renderRecipes() {
     }
   });
 
-  if (state.isSearchingWeb) {
+  // Los resultados de internet solo se muestran si son de lo que hay escrito:
+  // al vaciar la barra o cambiar el texto desaparecen.
+  const webMatchesQuery = Boolean(query) && query === state.webSearchQuery;
+
+  if (state.isSearchingWeb && webMatchesQuery) {
     html += `
       <section>
         <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
@@ -253,7 +257,7 @@ export async function renderRecipes() {
         </div>
       </section>
     `;
-  } else if (state.webSearchResults.length > 0) {
+  } else if (state.webSearchResults.length > 0 && webMatchesQuery) {
     html += `
       <section>
         <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
@@ -304,17 +308,24 @@ export async function executeRecipeSearch() {
     return;
   }
 
-  state.webSearchQuery = normalizeText(rawQuery);
+  const searchedQuery = normalizeText(rawQuery);
+  state.webSearchQuery = searchedQuery;
   state.isSearchingWeb = true;
   renderRecipes();
 
-  state.webSearchResults = await searchWebRecipes(rawQuery);
+  const results = await searchWebRecipes(rawQuery);
+  // Si mientras tanto se lanzó otra búsqueda, esta respuesta ya no sirve.
+  if (state.webSearchQuery !== searchedQuery) return;
+  state.webSearchResults = results;
   state.isSearchingWeb = false;
   renderRecipes();
 }
 
 export function searchFromHome() {
-  const q = (document.getElementById('home-search')?.value || '').trim();
+  const homeInput = document.getElementById('home-search');
+  const q = (homeInput?.value || '').trim();
+  // La búsqueda pasa a Cookbook: Home queda limpia para la próxima vez.
+  if (homeInput) homeInput.value = '';
   const recInput = document.getElementById('rec-search');
   if (recInput) recInput.value = q;
   switchTab('cocinar');
