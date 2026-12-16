@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=47';
-import { state } from './state.js?v=47';
-import { showToast, normalizeText } from './utils.js?v=47';
-import { toEnglishQueryTerm } from './pantry.js?v=47';
+import { t } from './i18n.js?v=48';
+import { state } from './state.js?v=48';
+import { showToast, normalizeText } from './utils.js?v=48';
+import { toEnglishQueryTerm } from './pantry.js?v=48';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -160,6 +160,14 @@ function flattenInstructions(inst) {
   return [inst.text || inst.name || ''];
 }
 
+// Categoría a partir de lo que indica el blog (recipeCategory) y el nombre.
+function guessCategory(recipeObj) {
+  const text = normalizeText([recipeObj.recipeCategory, recipeObj.name].flat().filter(Boolean).join(' '));
+  if (/(postre|dessert|pastel|tarta|cake|galleta|cookie|helado|brownie|flan|pie\b)/.test(text)) return 'Postre';
+  if (/(ensalada|salad)/.test(text)) return 'Ensalada';
+  return 'Plato fuerte';
+}
+
 // Foto que acompaña al formulario de Nueva receta hasta que se guarda.
 export function setDraftRecipeImage(url) {
   state.draftImage = url || '';
@@ -230,6 +238,7 @@ export async function extractRecipeFromUrl() {
     document.getElementById('rec-servings').value = cleanText(yieldValue);
     document.getElementById('rec-prep').value = formatIsoDuration(recipeObj.prepTime);
     document.getElementById('rec-cook').value = formatIsoDuration(recipeObj.cookTime);
+    document.getElementById('rec-cat').value = guessCategory(recipeObj);
     // Un ingrediente por línea: así los que llevan coma no se parten.
     document.getElementById('rec-ing').value = (recipeObj.recipeIngredient || [])
       .map(cleanText)

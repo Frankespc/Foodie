@@ -1,4 +1,4 @@
-import { state } from './state.js?v=47';
+import { state } from './state.js?v=48';
 
 export const I18N = {
   es: {
@@ -25,7 +25,8 @@ export const I18N = {
     rec_placeholder: 'Buscar platillo o ingrediente...',
     groc_search_placeholder: 'Buscar o añadir ingrediente...',
     cat_all: 'Todas',
-    cat_main: 'Fuerte',
+    cat_main: 'Plato fuerte',
+    filter_main: 'Platos',
     cat_salad: 'Ensalada',
     cat_dessert: 'Postre',
     btn_new: '+ Nueva',
@@ -102,6 +103,12 @@ export const I18N = {
     pantry_group_dry: 'DESPENSA Y OTROS',
     pantry_tap_remove: 'Toca para quitar de Groceries',
     no_recipes_title: 'No se encontraron recetas',
+    empty_cookbook_title: 'Tu recetario está vacío',
+    empty_cookbook_desc: 'Guarda recetas que encuentres en internet o escribe las tuyas.',
+    empty_cat_main: 'Aún no tienes platos fuertes guardados',
+    empty_cat_salad: 'Aún no tienes ensaladas guardadas',
+    empty_cat_dessert: 'Aún no tienes postres guardados',
+    btn_see_all: 'Ver todas',
     no_recipes_desc: 'Prueba buscando otro platillo o ingrediente arriba, o guarda una receta nueva.',
     pantry_add_title: (item) => `Añadir «${item}»`,
     pantry_add_sub: 'Pulsa Intro o toca aquí',
@@ -170,7 +177,8 @@ export const I18N = {
     rec_placeholder: 'Search dishes or ingredients...',
     groc_search_placeholder: 'Search or add ingredient...',
     cat_all: 'All',
-    cat_main: 'Mains',
+    cat_main: 'Main dish',
+    filter_main: 'Mains',
     cat_salad: 'Salads',
     cat_dessert: 'Desserts',
     btn_new: '+ New',
@@ -247,6 +255,12 @@ export const I18N = {
     pantry_group_dry: 'PANTRY & OTHERS',
     pantry_tap_remove: 'Tap to remove from Groceries',
     no_recipes_title: 'No recipes found',
+    empty_cookbook_title: 'Your cookbook is empty',
+    empty_cookbook_desc: 'Save recipes you find online or write your own.',
+    empty_cat_main: 'No mains saved yet',
+    empty_cat_salad: 'No salads saved yet',
+    empty_cat_dessert: 'No desserts saved yet',
+    btn_see_all: 'See all',
     no_recipes_desc: 'Try searching another dish or ingredient above, or add a new recipe.',
     pantry_add_title: (item) => `Add “${item}”`,
     pantry_add_sub: 'Press Enter or tap here',
