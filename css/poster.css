@@ -12,11 +12,14 @@
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* La foto ocupa todo el ancho (anula el padding lateral de 18px de la vista)
+   y sube por detrás de la barra de estado; abajo se funde con el fondo. */
 .poster-hero {
   position: relative;
-  width: 100%;
+  width: auto;
+  margin: 0 -18px;
   height: calc(340px + env(safe-area-inset-top));
-  border-radius: 24px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--poster-bg);
 }
