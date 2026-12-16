@@ -76,16 +76,19 @@ main.app-view {
   margin-right: 0;
   padding: calc(18px + env(safe-area-inset-top)) 18px calc(96px + env(safe-area-inset-bottom));
   background: var(--bg);
-  /* Sin will-change aquí: convierte la vista en el contenedor de sus
-     elementos position: fixed y los botones flotantes se desplazaban con la
-     lista. Solo se activa durante las animaciones (ver abajo). */
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  /* Ni will-change ni backface-visibility aquí:
+     - will-change convierte la vista en el contenedor de sus elementos
+       position: fixed y los botones flotantes se desplazaban con la lista.
+     - backface-visibility: hidden sin will-change hacía que, al terminar la
+       animación, el contenido no se dibujara hasta hacer scroll.
+     Ambos se aplican solo mientras dura la animación (ver abajo). */
 }
 
 main.app-view.view-transitioning,
 main.app-view.view-underlay {
   will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 main.app-view.recipe-poster-page {
