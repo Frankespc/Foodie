@@ -1,10 +1,10 @@
-import { state } from './state.js?v=34';
-import { t } from './i18n.js?v=34';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast } from './utils.js?v=34';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=34';
-import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=34';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=34';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=34';
+import { state } from './state.js?v=35';
+import { t } from './i18n.js?v=35';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=35';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=35';
+import { searchWebRecipes, getRandomWebRecipe } from './api.js?v=35';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=35';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=35';
 
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
@@ -318,7 +318,7 @@ export function openRecipeDetailObject(rec) {
       : `
         <div class="detail-missing-block">
           <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
-          <button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>
+          ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
         </div>
       `;
   }

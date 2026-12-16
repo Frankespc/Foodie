@@ -58,3 +58,7 @@ export function showToast(message, action = null) {
   clearTimeout(el._timer);
   el._timer = setTimeout(() => el.classList.add('hidden'), action ? 4500 : 2600);
 }
+
+// Los Atajos (Apple Shortcuts) solo existen en iPhone, iPad y Mac.
+// El iPad con iPadOS se presenta como "Macintosh", así que también entra.
+export const IS_APPLE_DEVICE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
