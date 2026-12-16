@@ -1,12 +1,12 @@
-import { state } from './state.js?v=55';
-import { t } from './i18n.js?v=55';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=55';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=55';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=55';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=55';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=55';
-import { searchRecipes } from './search.js?v=55';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=55';
+import { state } from './state.js?v=56';
+import { t } from './i18n.js?v=56';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=56';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=56';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=56';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=56';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=56';
+import { searchRecipes } from './search.js?v=56';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=56';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -135,9 +135,13 @@ export async function renderRecipes() {
     state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter);
 
   let html = '';
+  // ¿Está en el Recetario? Solo cuentan las coincidencias de verdad (todas
+  // las palabras, aunque sea con erratas); las "parecidas" no.
+  let foundLocally = false;
   if (query) {
     // Con búsqueda: una sola lista, de la más relevante a la menos (ver search.js).
     const { results, mode, hints } = searchRecipes(inCategory, rawQuery);
+    foundLocally = results.length > 0 && (mode === 'exact' || mode === 'typos');
     if (results.length > 0) {
       const title = mode === 'partial' ? t('group_partial', rawQuery.trim()) : t('group_results');
       html += `
@@ -173,11 +177,15 @@ export async function renderRecipes() {
     }
   });
 
-  // Los resultados de internet solo se muestran si son de lo que hay escrito:
-  // al vaciar la barra o cambiar el texto desaparecen.
+  // Internet solo si no está en el Recetario. Los resultados solo se muestran
+  // si son de lo que hay escrito: al cambiar el texto desaparecen.
   const webMatchesQuery = Boolean(query) && query === state.webSearchQuery;
+  const wantsWeb = Boolean(query) && !foundLocally && query.length >= MIN_WEB_QUERY_LENGTH;
+  const webPending = wantsWeb && !webMatchesQuery;
+  if (webPending) scheduleWebSearch(query);
+  else cancelScheduledWebSearch();
 
-  if (state.isSearchingWeb && webMatchesQuery) {
+  if (wantsWeb && (webPending || state.isSearchingWeb)) {
     html += `
       <section>
         <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
@@ -187,7 +195,7 @@ export async function renderRecipes() {
         </div>
       </section>
     `;
-  } else if (state.webSearchResults.length > 0 && webMatchesQuery) {
+  } else if (wantsWeb && state.webSearchResults.length > 0) {
     html += `
       <section>
         <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
@@ -195,12 +203,6 @@ export async function renderRecipes() {
           ${state.webSearchResults.map((r, idx) => buildUnifiedRecipeRowHtml(r, idx)).join('')}
         </div>
       </section>
-    `;
-  } else if (query && query !== state.webSearchQuery) {
-    html += `
-      <button type="button" class="chip full-btn" data-action="execute-recipe-search">
-        ${escapeHtml(t('web_search_cta', document.getElementById('rec-search')?.value || ''))}
-      </button>
     `;
   }
 
@@ -224,7 +226,35 @@ export function setFilter(cat, btnEl) {
 }
 
 
+// Búsqueda en internet automática: solo cuando lo escrito no está en el
+// Recetario, tras una pausa al escribir (o al instante con Intro / desde Home).
+const MIN_WEB_QUERY_LENGTH = 3;
+const WEB_SEARCH_DELAY_MS = 700;
+let webSearchTimer = null;
+let scheduledWebQuery = '';
+
+function scheduleWebSearch(query) {
+  if (scheduledWebQuery === query) return;
+  cancelScheduledWebSearch();
+  scheduledWebQuery = query;
+  webSearchTimer = setTimeout(() => {
+    webSearchTimer = null;
+    scheduledWebQuery = '';
+    // Solo si sigue escrito lo mismo
+    if (normalizeText(document.getElementById('rec-search')?.value || '') === query) executeRecipeSearch();
+  }, WEB_SEARCH_DELAY_MS);
+}
+
+function cancelScheduledWebSearch() {
+  if (webSearchTimer) clearTimeout(webSearchTimer);
+  webSearchTimer = null;
+  scheduledWebQuery = '';
+}
+
+// Intro, Home y la búsqueda automática. Si lo escrito está en el Recetario,
+// solo se muestran tus recetas; si no, se busca en internet.
 export async function executeRecipeSearch() {
+  cancelScheduledWebSearch();
   const rawQuery = (document.getElementById('rec-search')?.value || '').trim();
   if (!rawQuery) {
     state.webSearchResults = [];
@@ -233,7 +263,25 @@ export async function executeRecipeSearch() {
     return;
   }
 
+  const inCategory = (await getAllRecipes()).filter((rec) =>
+    state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter);
+  const local = searchRecipes(inCategory, rawQuery);
+  if (local.results.length > 0 && (local.mode === 'exact' || local.mode === 'typos')) {
+    renderRecipes();
+    return;
+  }
+
   const searchedQuery = normalizeText(rawQuery);
+  if (searchedQuery.length < MIN_WEB_QUERY_LENGTH) {
+    renderRecipes();
+    return;
+  }
+  // Ya buscado (o buscándose) con resultados: no repetir. Si falló (sin
+  // conexión), Intro vuelve a intentarlo.
+  if (state.webSearchQuery === searchedQuery && (state.isSearchingWeb || state.webSearchResults.length > 0)) {
+    renderRecipes();
+    return;
+  }
   state.webSearchQuery = searchedQuery;
   state.isSearchingWeb = true;
   renderRecipes();
