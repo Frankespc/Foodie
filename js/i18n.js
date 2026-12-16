@@ -1,4 +1,4 @@
-import { state } from './state.js?v=35';
+import { state } from './state.js?v=36';
 
 export const I18N = {
   es: {
@@ -110,7 +110,6 @@ export const I18N = {
     qa_groceries: 'Faltantes',
     qa_share: 'Compartir',
     btn_send_missing: (n) => `Anotar ${n} faltante(s) en Groceries`,
-    btn_save_from_web: 'Guardar en mi Recetario',
     btn_delete_rec: 'Eliminar receta del recetario',
     toast_saved: 'Receta guardada en tu recetario',
     toast_deleted: 'Receta eliminada',
@@ -240,7 +239,6 @@ export const I18N = {
     qa_groceries: 'Missing',
     qa_share: 'Share',
     btn_send_missing: (n) => `Add ${n} missing item(s) to Groceries`,
-    btn_save_from_web: 'Save to my Cookbook',
     btn_delete_rec: 'Delete recipe from cookbook',
     toast_saved: 'Recipe saved to your cookbook',
     toast_deleted: 'Recipe deleted',
