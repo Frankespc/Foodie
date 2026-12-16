@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23ff6b00'/><path d='M22 16v14c0 3 2.5 5.5 5.5 5.5V48m0-32v14M33 16v14c0 3-2.5 5.5-5.5 5.5M42 16s5 5 5 14h-5v18' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <title>Foodie</title>
-  <link rel="stylesheet" href="styles.css?v=58" />
+  <link rel="stylesheet" href="styles.css?v=59" />
 </head>
 <body>
 
@@ -38,6 +38,12 @@
           </svg>
         </button>
       </header>
+
+      <!-- SALUDO -->
+      <div class="home-greeting-block">
+        <p id="home-greeting" class="home-greeting"></p>
+        <p class="home-greeting-question" data-i18n="greet_question">¿Qué cocinamos hoy?</p>
+      </div>
 
       <!-- BUSCADOR UNIFICADO + CHIPS RÁPIDOS -->
       <form id="home-search-form" class="catalog-search-box home-search-box">
@@ -79,6 +85,9 @@
           <div class="home-pillar-sub"><span id="card-pan-count">0</span> <span data-i18n="home_groc_unit">ingredientes</span></div>
         </div>
       </div>
+
+      <!-- CON LO QUE TIENES + RECIENTES (o invitación si no hay recetas) -->
+      <div id="home-sections"></div>
     </main>
 
     <!-- VISTA: RECETARIO -->
@@ -339,6 +348,6 @@
 
   </div>
 
-  <script type="module" src="js/main.js?v=58"></script>
+  <script type="module" src="js/main.js?v=59"></script>
 </body>
 </html>
