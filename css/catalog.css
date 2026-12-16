@@ -411,11 +411,6 @@ main.app-view.view-underlay .catalog-fab-group {
 }
 
 /* Página de receta: estado de Groceries */
-.detail-status-ready {
-  display: inline-block;
-  margin-bottom: 10px;
-}
-
 .detail-missing-block {
   display: flex;
   flex-direction: column;
