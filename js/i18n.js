@@ -1,4 +1,4 @@
-import { state } from './state.js?v=32';
+import { state } from './state.js?v=33';
 
 export const I18N = {
   es: {
@@ -6,7 +6,6 @@ export const I18N = {
     hero_badge: 'BUSCADOR LOCAL & WEB',
     hero_title: '¿Qué quieres cocinar?',
     hero_desc: 'Busca por platillo o ingrediente en tu recetario guardado y en Internet sin salir de la app.',
-    hero_placeholder: 'Ej. pollo, pasta, tacos, ensalada...',
     btn_search: 'Buscar',
     chip_chicken: 'Pollo',
     chip_pasta: 'Pasta',
@@ -136,7 +135,6 @@ export const I18N = {
     hero_badge: 'LOCAL & WEB SEARCH',
     hero_title: 'What do you want to cook?',
     hero_desc: 'Search by dish or ingredient across your saved cookbook and the web without leaving the app.',
-    hero_placeholder: 'E.g. chicken, pasta, tacos, salad...',
     btn_search: 'Search',
     chip_chicken: 'Chicken',
     chip_pasta: 'Pasta',

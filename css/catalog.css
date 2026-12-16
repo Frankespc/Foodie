@@ -511,10 +511,6 @@ main.app-view.has-sticky-header {
 }
 
 
-/* Barras de búsqueda sin botón a la derecha (Cookbook y Groceries) */
-.catalog-search-box:not(:has(button)) {
-  padding-right: 14px;
-}
 
 /* Tarjeta "Añadir «…»" en Groceries mientras se escribe */
 .pantry-add-card {
@@ -554,4 +550,26 @@ main.app-view.has-sticky-header {
 .form-input.field-error {
   border-color: var(--orange);
   box-shadow: 0 0 0 3px var(--soft-orange-bg);
+}
+
+/* Lupa a la derecha en todas las barras: hace lo mismo que Intro */
+.catalog-search-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--orange);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.catalog-search-btn:active {
+  transform: scale(0.92);
+  background: var(--soft-orange-bg);
 }
