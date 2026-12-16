@@ -1,7 +1,8 @@
-import { state } from './state.js?v=54';
-import { t } from './i18n.js?v=54';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=54';
-import { updateCatalogCountPill } from './navigation.js?v=54';
+import { state } from './state.js?v=55';
+import { t } from './i18n.js?v=55';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=55';
+import { updateCatalogCountPill } from './navigation.js?v=55';
+import { searchTexts, findSameItem } from './search.js?v=55';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -291,14 +292,14 @@ export function renderPantry() {
 
   const rawQuery = (document.getElementById('pantry-search')?.value || '').trim();
   const query = normalizeText(rawQuery);
-  const filtered = state.pantry
-    .map((item, idx) => ({ item, idx }))
-    .filter(({ item }) => !query || normalizeText(item).includes(query));
+  // Plurales, sinónimos exactos (jitomate = tomate) y erratas: ver search.js.
+  const filtered = (query ? searchTexts(state.pantry, rawQuery) : state.pantry.map((_, idx) => idx))
+    .map((idx) => ({ item: state.pantry[idx], idx }));
 
   // Mientras se escribe algo que no está en la lista: tarjeta "Añadir «…»"
   // (lo mismo que hace Intro) en lugar de "Sin ingredientes".
-  const exactExists = query && state.pantry.some((item) => normalizeText(item) === query);
-  const addCardHtml = query && !exactExists ? `
+  const alreadyThere = query && findSameItem(state.pantry, rawQuery) !== -1;
+  const addCardHtml = query && !alreadyThere ? `
     <div class="catalog-item-card pantry-add-card" data-action="add-from-search" role="button" tabindex="0">
       <div class="catalog-item-badge" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
@@ -388,7 +389,8 @@ export async function addFromGrocerySearch(onChange) {
   }
 
   input.value = '';
-  const existingIndex = state.pantry.findIndex((p) => normalizeText(p) === normalizeText(val));
+  // "tomates" o "jitomate" cuando ya está "Tomate": se resalta, no se duplica
+  const existingIndex = findSameItem(state.pantry, val);
   if (existingIndex !== -1) {
     renderPantry();
     highlightPantryItem(existingIndex);
@@ -417,7 +419,7 @@ export async function removePantry(index, onChange) {
     label: t('toast_undo'),
     onClick: async () => {
       // Volver a ponerlo en su sitio, salvo que se haya añadido de nuevo.
-      if (state.pantry.some((p) => normalizeText(p) === normalizeText(removed))) return;
+      if (findSameItem(state.pantry, removed) !== -1) return;
       state.pantry.splice(Math.min(index, state.pantry.length), 0, removed);
       savePantry();
       await onChange?.();
