@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=46';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=46';
-import { hasIngredient } from './pantry.js?v=46';
+import { t } from './i18n.js?v=47';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=47';
+import { hasIngredient } from './pantry.js?v=47';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -43,6 +43,13 @@ let onCloseCallback = null;
 let scrollFrame = 0;
 let hideTimer = 0;
 
+// Foto rota: dibujo del gorro en la miniatura y fondo de degradado.
+function handleBrokenPhoto() {
+  overlay.querySelector('.cook-thumb').innerHTML = CHEF_HAT_SVG;
+  overlay.classList.remove('has-photo');
+  overlay.querySelector('.cook-bg').style.backgroundImage = '';
+}
+
 function buildOverlay() {
   overlay = document.createElement('div');
   overlay.id = 'cook-overlay';
@@ -69,6 +76,9 @@ function buildOverlay() {
     <div class="cook-panel cook-ings hidden" data-cook-panel="ings"></div>
   `;
   document.body.appendChild(overlay);
+  overlay.addEventListener('error', (e) => {
+    if (e.target instanceof HTMLImageElement && e.target.closest('.cook-thumb')) handleBrokenPhoto();
+  }, true);
   stepsEl = overlay.querySelector('[data-cook-panel="steps"]');
   ingsEl = overlay.querySelector('[data-cook-panel="ings"]');
 

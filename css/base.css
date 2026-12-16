@@ -23,10 +23,11 @@ body {
   max-width: 680px;
 }
 
-/* Notificación flotante (Toast) */
+/* Notificación flotante (Toast): abajo, para no tapar la cabecera ni el
+   botón de volver. En el Recetario sube por encima de los botones flotantes. */
 .toast {
   position: fixed;
-  top: calc(14px + env(safe-area-inset-top));
+  bottom: calc(20px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   background: var(--toast-bg);
@@ -48,10 +49,14 @@ body {
   animation: toastDrop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[data-view="cocinar"] .toast {
+  bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
 @keyframes toastDrop {
   from {
     opacity: 0;
-    transform: translate(-50%, -14px) scale(0.96);
+    transform: translate(-50%, 14px) scale(0.96);
   }
   to {
     opacity: 1;
