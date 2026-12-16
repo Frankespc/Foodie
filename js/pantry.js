@@ -1,7 +1,7 @@
-import { state } from './state.js?v=31';
-import { t } from './i18n.js?v=31';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=31';
-import { updateCatalogCountPill } from './navigation.js?v=31';
+import { state } from './state.js?v=32';
+import { t } from './i18n.js?v=32';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=32';
+import { updateCatalogCountPill } from './navigation.js?v=32';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -123,14 +123,6 @@ export function hasIngredient(recIng) {
 
 export function getMissingIngredients(ingredients = []) {
   return ingredients.filter((ing) => !hasIngredient(ing));
-}
-
-export function scoreRecipeAgainstPantry(ingredients = []) {
-  const total = ingredients.length;
-  const missing = getMissingIngredients(ingredients);
-  const matched = total - missing.length;
-  const ratio = total > 0 ? matched / total : 0;
-  return { total, matched, missing, ratio };
 }
 
 export function classifyPantryItem(item) {
