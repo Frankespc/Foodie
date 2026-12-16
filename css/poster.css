@@ -48,7 +48,7 @@
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.22) 0%,
+    var(--poster-scrim-top) 0%,
     rgba(0, 0, 0, 0.04) 38%,
     var(--poster-fade-mid) 74%,
     var(--poster-fade-end) 100%
@@ -270,7 +270,7 @@
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.ing-tag.have { background: var(--pill-bg); color: var(--text); }
+.ing-tag.have { background: var(--ing-have-bg); color: var(--text); }
 .ing-tag.need { background: var(--status-miss-bg); color: var(--status-miss-text); }
 
 .ing-tag.checked,

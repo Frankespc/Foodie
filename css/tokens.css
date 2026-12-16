@@ -32,6 +32,10 @@
   --poster-cta-bg: #1c1c1e;
   --poster-cta-text: #ffffff;
   --poster-placeholder-bg: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.2), rgba(245, 245, 247, 0.96));
+  /* Sombra arriba de la cabecera: en claro no se oscurece (quedaba gris) */
+  --poster-scrim-top: rgba(0, 0, 0, 0);
+  /* Ingredientes que ya tienes: tiene que destacar sobre el fondo gris claro */
+  --ing-have-bg: #e5e5ea;
 }
 
 /* Modo Oscuro Automático (según configuración de iOS) */
@@ -70,5 +74,7 @@
     --poster-cta-bg: #ffffff;
     --poster-cta-text: #111113;
     --poster-placeholder-bg: radial-gradient(circle at 50% 35%, rgba(255, 107, 0, 0.35), rgba(18, 18, 20, 0.96));
+    --poster-scrim-top: rgba(0, 0, 0, 0.22);
+    --ing-have-bg: #2c2c2e;
   }
 }
