@@ -22,9 +22,15 @@ function getPrioritizedPantrySeeds(limit = 3) {
     .slice(0, limit);
 }
 
+const PROACTIVE_SKELETON_HTML = '<div class="skeleton-card proactive-skeleton" aria-hidden="true"></div>';
+// Cada render tiene un número: si llega la respuesta de uno antiguo (por
+// ejemplo tras añadir varios ingredientes seguidos), se descarta.
+let proactiveRenderId = 0;
+
 export async function renderProactiveHomeCard(recipes) {
   const container = document.getElementById('proactive-card');
   if (!container) return;
+  const renderId = ++proactiveRenderId;
 
   const pantryCount = state.pantry.length;
   if (pantryCount === 0) {
@@ -59,8 +65,13 @@ export async function renderProactiveHomeCard(recipes) {
   }
 
   // Búsqueda ligera para Home: 2 ingredientes y como mucho 2 detalles extra por cada uno.
+  // Mientras llega la respuesta: tarjeta de carga del mismo tamaño, salvo que
+  // ya haya una sugerencia visible (se mantiene para no parpadear).
+  if (!container.querySelector('.white-card')) container.innerHTML = PROACTIVE_SKELETON_HTML;
+
   const seeds = getPrioritizedPantrySeeds(2);
   const webBatches = await Promise.all(seeds.map((seed) => searchWebRecipes(seed, { maxLookups: 2 })));
+  if (renderId !== proactiveRenderId) return;
   const seenWebIds = new Set();
   const scoredWeb = [];
   webBatches.flat().forEach((recipe) => {
@@ -288,16 +299,35 @@ export function quickFilter(term, goToRecipes = false) {
   executeRecipeSearch();
 }
 
+let isLoadingSurprise = false;
+
+function setSurpriseLoading(loading) {
+  isLoadingSurprise = loading;
+  document.querySelectorAll('[data-action="surprise"], [data-action="surprise-recipe"], #rec-fab-surprise').forEach((btn) => {
+    btn.classList.toggle('is-loading', loading);
+    btn.disabled = loading;
+    btn.setAttribute('aria-busy', String(loading));
+  });
+}
+
 export async function surpriseRecipe() {
-  const localRecipes = await getAllRecipes();
-  const webIdea = await getRandomWebRecipe();
-  if (webIdea) {
-    openRecipeDetailObject(webIdea);
-    return;
-  }
-  if (localRecipes.length > 0) {
-    const pick = localRecipes[Math.floor(Math.random() * localRecipes.length)];
-    openRecipeDetail(pick.id);
+  if (isLoadingSurprise) return;
+  setSurpriseLoading(true);
+  try {
+    const localRecipes = await getAllRecipes();
+    const webIdea = await getRandomWebRecipe();
+    if (webIdea) {
+      openRecipeDetailObject(webIdea);
+      return;
+    }
+    if (localRecipes.length > 0) {
+      const pick = localRecipes[Math.floor(Math.random() * localRecipes.length)];
+      openRecipeDetail(pick.id);
+      return;
+    }
+    showToast(t('toast_surprise_fail'));
+  } finally {
+    setSurpriseLoading(false);
   }
 }
 

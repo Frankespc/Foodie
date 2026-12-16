@@ -202,6 +202,23 @@ export function renderPantry() {
   container.innerHTML = html;
 }
 
+function savePantry() {
+  localStorage.setItem('my_pantry', JSON.stringify(state.pantry));
+}
+
+// Lleva a la vista un ingrediente de la lista y lo resalta un momento.
+function highlightPantryItem(index) {
+  const card = document.querySelector(`#pantry-grouped-list [data-pantry-index="${index}"]`);
+  if (!card) return;
+  card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  card.classList.remove('flash-highlight');
+  void card.offsetWidth;
+  card.classList.add('flash-highlight');
+  card.addEventListener('animationend', () => card.classList.remove('flash-highlight'), { once: true });
+}
+
+// Botón + e Intro del buscador de Groceries: si el ingrediente ya está en la
+// lista lo resalta (sin duplicarlo); si no, lo añade.
 export async function addFromGrocerySearch(onChange) {
   const input = document.getElementById('pantry-search');
   const val = (input?.value || '').trim();
@@ -210,33 +227,41 @@ export async function addFromGrocerySearch(onChange) {
     return;
   }
 
-  if (!state.pantry.some((p) => normalizeText(p) === normalizeText(val))) {
-    state.pantry.unshift(val);
-    localStorage.setItem('my_pantry', JSON.stringify(state.pantry));
-    showToast(t('toast_pantry_added', val));
+  input.value = '';
+  const existingIndex = state.pantry.findIndex((p) => normalizeText(p) === normalizeText(val));
+  if (existingIndex !== -1) {
+    renderPantry();
+    highlightPantryItem(existingIndex);
+    showToast(t('toast_pantry_exists', state.pantry[existingIndex]));
+    return;
   }
 
-  input.value = '';
+  state.pantry.unshift(val);
+  savePantry();
+  showToast(t('toast_pantry_added', val));
   await onChange?.();
 }
 
 export async function addFromGrocerySearchOrFilter(onChange) {
-  const input = document.getElementById('pantry-search');
-  const val = (input?.value || '').trim();
+  const val = (document.getElementById('pantry-search')?.value || '').trim();
   if (!val) return;
-
-  const query = normalizeText(val);
-  const hasMatches = state.pantry.some((item) => normalizeText(item).includes(query));
-  if (!hasMatches) {
-    await addFromGrocerySearch(onChange);
-  }
+  await addFromGrocerySearch(onChange);
 }
 
 export async function removePantry(index, onChange) {
   const removed = state.pantry[index];
   if (removed === undefined) return;
   state.pantry.splice(index, 1);
-  localStorage.setItem('my_pantry', JSON.stringify(state.pantry));
-  showToast(t('toast_pantry_removed', removed));
+  savePantry();
+  showToast(t('toast_pantry_removed', removed), {
+    label: t('toast_undo'),
+    onClick: async () => {
+      // Volver a ponerlo en su sitio, salvo que se haya añadido de nuevo.
+      if (state.pantry.some((p) => normalizeText(p) === normalizeText(removed))) return;
+      state.pantry.splice(Math.min(index, state.pantry.length), 0, removed);
+      savePantry();
+      await onChange?.();
+    }
+  });
   await onChange?.();
 }

@@ -63,8 +63,10 @@ function bindEvents() {
   document.getElementById('settings-header-btn')?.addEventListener('click', () => switchTab('ajustes'));
 
   // Home
+  // Al buscar se cierra el teclado del iPhone para que no tape los resultados.
   document.getElementById('home-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    document.getElementById('home-search')?.blur();
     searchFromHome();
   });
 
@@ -90,6 +92,7 @@ function bindEvents() {
   // Recetario
   document.getElementById('rec-search-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
+    document.getElementById('rec-search')?.blur();
     executeRecipeSearch();
   });
   document.getElementById('rec-search')?.addEventListener('input', renderRecipes);
