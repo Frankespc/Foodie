@@ -559,3 +559,52 @@ html.cook-open body {
 .cook-panel::-webkit-scrollbar {
   display: none;
 }
+
+/* =========================================================
+   RECETA: MISMA ESCRITURA QUE EL RESTO DE LA APP
+   Mayúscula solo al principio (el título, "Modo cocina", "Compartir"),
+   y "Listo para cocinar" con el mismo estilo que las tarjetas.
+   ========================================================= */
+.poster-title {
+  text-transform: none;
+  letter-spacing: -0.5px;
+  font-weight: 800;
+  font-size: 30px;
+}
+
+.poster-cta-btn,
+.poster-quick-btn {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.poster-cta-btn {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.poster-quick-btn {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detail-ready-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--soft-orange-bg);
+  color: var(--orange-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.detail-ready-badge svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

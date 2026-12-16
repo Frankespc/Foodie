@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=67';
-import { state } from './state.js?v=67';
-import { showToast, normalizeText } from './utils.js?v=67';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=67';
+import { t } from './i18n.js?v=68';
+import { state } from './state.js?v=68';
+import { showToast, normalizeText } from './utils.js?v=68';
+import { buildWebPlan, countPlanIngredients } from './search.js?v=68';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];

@@ -1,12 +1,12 @@
-import { state } from './state.js?v=67';
-import { t } from './i18n.js?v=67';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=67';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=67';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=67';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=67';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=67';
-import { searchRecipes } from './search.js?v=67';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=67';
+import { state } from './state.js?v=68';
+import { t } from './i18n.js?v=68';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=68';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=68';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=68';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=68';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=68';
+import { searchRecipes } from './search.js?v=68';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=68';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -485,7 +485,7 @@ export function openRecipeDetailObject(rec) {
   if (statusEl) {
     // Faltantes en un solo sitio: el recuadro con la lista y su botón debajo.
     statusEl.innerHTML = missing.length === 0
-      ? `<div class="status-pill ok detail-status-ready">${escapeHtml(t('detail_ready'))}</div>`
+      ? `<div class="detail-ready-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</div>`
       : `
         <div class="detail-missing-block">
           <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
@@ -719,6 +719,7 @@ const RECENT_KEY = 'foodie_recent';
 const RECENT_MAX = 5;
 const HOME_RECENT_SHOWN = 3;
 const HOME_CAROUSEL_MAX = 8;
+const HOME_CAROUSEL_VISIBLE = 2; // tarjetas que se ven sin deslizar
 
 function getRecentIds() {
   try {
@@ -814,12 +815,14 @@ export async function renderHomeSections(recipes) {
     .map((x) => x.rec);
 
   // Recientes: las abiertas hace poco y, si faltan, las últimas guardadas.
+  // No repite las tarjetas que se ven en el carrusel sin deslizar.
+  const visibleInCarousel = new Set(byMissing.slice(0, HOME_CAROUSEL_VISIBLE));
   const byId = new Map(all.map((r) => [String(r.id), r]));
-  const recent = getRecentIds().map((id) => byId.get(id)).filter(Boolean);
+  const recent = getRecentIds().map((id) => byId.get(id)).filter((r) => r && !visibleInCarousel.has(r));
   const newest = [...all].sort((a, b) => (b.id || 0) - (a.id || 0));
   for (const rec of newest) {
     if (recent.length >= HOME_RECENT_SHOWN) break;
-    if (!recent.includes(rec)) recent.push(rec);
+    if (!recent.includes(rec) && !visibleInCarousel.has(rec)) recent.push(rec);
   }
 
   const cookTitle = state.pantry.length > 0 ? t('home_cook_now') : t('home_your_recipes');
@@ -830,12 +833,13 @@ export async function renderHomeSections(recipes) {
         ${byMissing.map(buildHomeCookCardHtml).join('')}
       </div>
     </section>
+    ${recent.length ? `
     <section class="home-section">
       <div class="catalog-group-title">${escapeHtml(t('home_recent'))}</div>
       <div class="catalog-group-items">
         ${recent.slice(0, HOME_RECENT_SHOWN).map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
       </div>
-    </section>
+    </section>` : ''}
   `;
 }
 

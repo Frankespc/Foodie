@@ -1,4 +1,4 @@
-import { state } from './state.js?v=67';
+import { state } from './state.js?v=68';
 
 export const I18N = {
   es: {
@@ -21,7 +21,7 @@ export const I18N = {
     filter_main: 'Platos',
     cat_salad: 'Ensalada',
     cat_dessert: 'Postre',
-    btn_cooking_mode: 'MODO COCINA',
+    btn_cooking_mode: 'Modo cocina',
     cook_tab_ings: 'Ingredientes',
     cook_tab_steps: 'Pasos',
     cook_step_label: (i, n) => `Paso ${i} de ${n}`,
@@ -111,7 +111,6 @@ export const I18N = {
     no_pantry_title: 'Sin ingredientes en Groceries',
     no_pantry_desc: 'Añade ingredientes arriba o sincroniza con tu atajo de Apple Shortcuts.',
     no_pantry_desc_generic: 'Añade ingredientes con la barra de arriba.',
-    detail_ready: '¡Tienes todos los ingredientes en Groceries!',
     detail_missing: (list) => `Faltan en Groceries: ${list}`,
     detail_ings: 'Ingredientes',
     detail_steps: 'Preparación',
@@ -165,7 +164,7 @@ export const I18N = {
     filter_main: 'Mains',
     cat_salad: 'Salads',
     cat_dessert: 'Desserts',
-    btn_cooking_mode: 'COOKING MODE',
+    btn_cooking_mode: 'Cooking mode',
     cook_tab_ings: 'Ingredients',
     cook_tab_steps: 'Steps',
     cook_step_label: (i, n) => `Step ${i} of ${n}`,
@@ -255,7 +254,6 @@ export const I18N = {
     no_pantry_title: 'No items in Groceries',
     no_pantry_desc: 'Add ingredients above or sync with your Apple Shortcut.',
     no_pantry_desc_generic: 'Add ingredients using the bar above.',
-    detail_ready: 'You have all ingredients in Groceries!',
     detail_missing: (list) => `Missing in Groceries: ${list}`,
     detail_ings: 'Ingredients',
     detail_steps: 'Preparation',
