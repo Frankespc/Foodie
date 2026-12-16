@@ -861,16 +861,38 @@ main.app-view.view-underlay .catalog-fab-group {
   margin: 0 -18px;
   padding: calc(5px + env(safe-area-inset-top)) 18px 5px;
   background: transparent;
-  border-bottom: 0.5px solid transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  isolation: isolate;
 }
 
-.nav-under > .nav-bar {
-  background: var(--bg);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(180%) blur(18px);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  border-bottom-color: var(--border);
+/* Fondo de neblina: una capa desenfocada y muy translúcida que se desvanece
+   hacia abajo, sin línea de borde. Se extiende un poco por debajo de la barra
+   para que el contenido entre en ella poco a poco. */
+.nav-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -22px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--nav-mist) 86%, transparent) 0%,
+    color-mix(in srgb, var(--nav-mist) 66%, transparent) 62%,
+    transparent 100%
+  );
+  backdrop-filter: saturate(170%) blur(20px);
+  -webkit-backdrop-filter: saturate(170%) blur(20px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.nav-bar {
+  --nav-mist: var(--bg);
+}
+
+.nav-under > .nav-bar::before {
+  opacity: 1;
 }
 
 .nav-bar-title {
@@ -918,9 +940,8 @@ main.app-view.view-underlay .catalog-fab-group {
   margin-top: calc(-1 * var(--nav-bar-h));
 }
 
-.recipe-poster-page.nav-under > .nav-bar {
-  background: var(--poster-bg);
-  background: color-mix(in srgb, var(--poster-bg) 82%, transparent);
+.recipe-poster-page > .nav-bar {
+  --nav-mist: var(--poster-bg);
 }
 
 .recipe-poster-page > .nav-bar .nav-bar-title {
@@ -940,4 +961,14 @@ main.app-view.view-underlay .catalog-fab-group {
   border-color: rgba(255, 255, 255, 0.25);
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+/* El título sobre la foto se desvanece cuando el nombre pasa a la barra:
+   así no asoma por detrás de la neblina */
+.recipe-poster-page .poster-overlay-content {
+  transition: opacity 0.2s ease;
+}
+
+.recipe-poster-page.nav-scrolled .poster-overlay-content {
+  opacity: 0;
 }
