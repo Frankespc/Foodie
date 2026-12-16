@@ -1,11 +1,11 @@
-import { state } from './state.js?v=48';
-import { t } from './i18n.js?v=48';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=48';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=48';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=48';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=48';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=48';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=48';
+import { state } from './state.js?v=50';
+import { t } from './i18n.js?v=50';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=50';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=50';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=50';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=50';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=50';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=50';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -346,7 +346,7 @@ export function openRecipeDetailObject(rec) {
   document.getElementById('detail-rec-title').textContent = rec.nombre || '';
 
   const metaItems = [];
-  if (rec.servings) metaItems.push(t('detail_servings', rec.servings));
+  if (rec.servings) metaItems.push(formatServings(rec.servings));
   if (rec.prepTime) metaItems.push(t('detail_prep', rec.prepTime));
   if (rec.cookTime) metaItems.push(t('detail_cook', rec.cookTime));
   if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
@@ -495,9 +495,41 @@ export async function deleteCurrentRecipe() {
   await refreshAll();
 }
 
+// Texto para compartir, legible en WhatsApp o Notas: nombre, tiempos,
+// ingredientes con guiones, pasos numerados, notas y enlace a la receta original.
+// "4" -> "4 porciones"; si ya trae texto ("4 porciones", "6 tacos") se deja.
+function formatServings(servings) {
+  const v = String(servings || '').trim();
+  return /^\d+([.,]\d+)?$/.test(v) ? t('detail_servings', v) : v;
+}
+
+function buildShareText(rec) {
+  const blocks = [rec.nombre || ''];
+  const meta = [];
+  if (rec.prepTime) meta.push(t('detail_prep', rec.prepTime));
+  if (rec.cookTime) meta.push(t('detail_cook', rec.cookTime));
+  if (rec.restTime) meta.push(t('detail_rest', rec.restTime));
+  if (rec.servings) meta.push(formatServings(rec.servings));
+  if (meta.length) blocks.push(meta.join(' · '));
+
+  const ings = rec.ingredientes || [];
+  if (ings.length) blocks.push(`${t('detail_ings')}\n${ings.map((i) => `- ${i}`).join('\n')}`);
+
+  const steps = splitStepsIntoLines(rec.pasos).map((s) => s.replace(/^\d+[\.\)]\s*/, ''));
+  if (steps.length) blocks.push(`${t('detail_steps')}\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`);
+
+  // La fuente (un enlace en las notas) va aparte, al final.
+  const notes = String(rec.notas || '').trim();
+  const url = (notes.match(/https?:\/\/\S+/) || [])[0] || '';
+  const notesText = notes.replace(/^Fuente:\s*/i, '').replace(url, '').trim();
+  if (notesText) blocks.push(`${t('share_notes')}\n${notesText}`);
+  if (url) blocks.push(`${t('share_source')}: ${url}`);
+  return blocks.join('\n\n');
+}
+
 export function shareCurrentRecipe() {
   if (!state.currentDetailRecipe) return;
-  const text = `${state.currentDetailRecipe.nombre}\n\n${(state.currentDetailRecipe.ingredientes || []).join(', ')}\n\n${state.currentDetailRecipe.pasos || ''}`;
+  const text = buildShareText(state.currentDetailRecipe);
   if (navigator.share) {
     navigator.share({ title: state.currentDetailRecipe.nombre, text }).catch(() => {});
   } else {
