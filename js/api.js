@@ -1,7 +1,8 @@
-import { t } from './i18n.js?v=79';
-import { state } from './state.js?v=79';
-import { showToast, normalizeText } from './utils.js?v=79';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=79';
+import { t } from './i18n.js?v=80';
+import { state } from './state.js?v=80';
+import { showToast, normalizeText } from './utils.js?v=80';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=80';
+import { searchWikilibros } from './wikilibros.js?v=80';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -57,6 +58,8 @@ export function searchWebRecipes(query) {
 const MEALDB = 'https://www.themealdb.com/api/json/v1/1';
 const WEB_TARGET_RESULTS = 8;
 const WEB_MAX_RESULTS = 12;
+// Con las dos fuentes juntas se muestran algunas más.
+const COMBINED_MAX_RESULTS = 16;
 const WEB_MAX_LOOKUPS = 8;
 
 const getJson = (url) => fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
@@ -74,7 +77,31 @@ const lookupMeal = (id) => getJson(`${MEALDB}/lookup.php?i=${id}`).then((d) => d
 //   2. Parciales: recetas que cumplen parte de lo pedido (más coincidencias
 //      primero) y, al final, búsquedas generales como solo «soup».
 // Dentro de cada nivel, primero las que llevan más ingredientes buscados.
+//
+// A la vez se busca en Wikilibros (recetas escritas en español). Sus
+// resultados se ordenan según cuántas palabras de la búsqueda lleva el
+// nombre: con todas van antes que las de TheMealDB por nombre; con alguna,
+// entre esas y las parciales; sin ninguna, al final.
 async function fetchWebRecipes(raw) {
+  const [mealDb, wiki] = await Promise.all([fetchMealDbRecipes(raw), searchWikilibros(raw)]);
+  const words = tokenize(raw);
+  const wikiTier = (recipe) => {
+    const name = ` ${normalizeText(recipe.nombre)} `;
+    const hits = words.filter((w) => wordForms(w).some((f) => name.includes(` ${f}`))).length;
+    if (words.length && hits === words.length) return 0.5;
+    return hits ? 1.5 : 2.5;
+  };
+  return [
+    ...mealDb.map((x) => ({ ...x, source: 0 })),
+    ...wiki.map((recipe, order) => ({ recipe, tier: wikiTier(recipe), hits: 0, order, source: 1 }))
+  ]
+    .sort((a, b) => a.tier - b.tier || b.hits - a.hits || a.source - b.source || a.order - b.order)
+    .slice(0, COMBINED_MAX_RESULTS)
+    .map((x) => x.recipe);
+}
+
+// Devuelve { recipe, tier, hits, order } para mezclarlas con las de Wikilibros.
+async function fetchMealDbRecipes(raw) {
   const plan = buildWebPlan(raw);
   const found = new Map(); // idMeal → { recipe, tier, order }
   const add = (meal, tier) => {
@@ -130,8 +157,7 @@ async function fetchWebRecipes(raw) {
     return [...found.values()]
       .map((x) => ({ ...x, hits: countPlanIngredients(plan, x.recipe) }))
       .sort((a, b) => a.tier - b.tier || b.hits - a.hits || a.order - b.order)
-      .slice(0, WEB_MAX_RESULTS)
-      .map((x) => x.recipe);
+      .slice(0, WEB_MAX_RESULTS);
   } catch {
     return [];
   }
