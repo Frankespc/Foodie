@@ -1,0 +1,6 @@
+# Configuración para publicar el Worker con Wrangler (la herramienta de
+# Cloudflare). Ver worker/README.md.
+name = "foodie-proxy"
+main = "foodie-proxy.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
