@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=72';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=72';
+import { normalizeText } from './utils.js?v=73';
+import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=73';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -248,8 +248,12 @@ function computeMatchWord(q, word, allowTypos, broad) {
 }
 
 // Índice de cada receta (sus palabras por campo), en caché.
+// Va unido a cada objeto receta: la caché de db.js entrega los mismos
+// objetos hasta que se guarda o se borra algo (entonces llegan objetos
+// nuevos y se indexan de nuevo). Las recetas no se modifican en el sitio.
+// WeakMap: cuando una receta deja de usarse, su índice se libera solo.
 const FIELD_WEIGHTS = { name: 10, ings: 6, meta: 3, steps: 1 };
-const indexCache = new Map();
+const indexCache = new WeakMap();
 
 // Palabras de un texto, normalizadas, guardando cómo estaban escritas
 // (con acentos) para poder mostrarlas.
@@ -280,10 +284,9 @@ function preparedWordsOf(text) {
 }
 
 function getRecipeIndex(rec) {
-  const ings = rec.ingredientes || [];
-  const key = `${rec.id}|${rec.nombre}|${ings.length}|${(rec.pasos || '').length}|${rec.categoria}|${rec.intro}`;
-  let idx = indexCache.get(key);
+  let idx = indexCache.get(rec);
   if (!idx) {
+    const ings = rec.ingredientes || [];
     idx = {
       nameNorm: normalizeText(rec.nombre),
       name: prepareWords(rec.nombre),
@@ -291,8 +294,7 @@ function getRecipeIndex(rec) {
       meta: prepareWords(`${rec.categoria || ''} ${rec.intro || ''}`),
       steps: prepareWords(rec.pasos || '')
     };
-    if (indexCache.size > 1000) indexCache.clear();
-    indexCache.set(key, idx);
+    indexCache.set(rec, idx);
   }
   return idx;
 }
