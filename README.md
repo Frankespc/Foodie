@@ -86,8 +86,7 @@ Atajos.
 ## Estructura
 
 ```
-index.html        Todas las pantallas (Home, Recetario, Receta, Nueva receta, Groceries, Ajustes)
-styles.css        Importa los CSS de css/
+index.html        Todas las pantallas; enlaza los CSS y precarga los módulos JS
 css/              tokens.css (colores claro/oscuro), base.css, catalog.css, poster.css
 js/main.js        Arranque y eventos
 js/navigation.js  Cambio de pantalla, animaciones y volver deslizando desde el borde
@@ -112,8 +111,8 @@ cambio hay que subir ese número en todos los archivos a la vez**, con el mismo
 valor:
 
 ```sh
-sed -i 's/?v=68/?v=69/g' styles.css index.html js/*.js
-grep -ohE "\?v=[0-9]+" index.html styles.css js/*.js | sort | uniq -c   # todas iguales
+sed -i 's/?v=68/?v=69/g' index.html js/*.js
+grep -ohE "\?v=[0-9]+" index.html js/*.js | sort | uniq -c   # todas iguales
 ```
 
 El motivo: el service worker (`sw.js`) sirve los CSS y JS guardados en el
