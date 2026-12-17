@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=75';
-import { state } from './state.js?v=75';
-import { showToast, normalizeText } from './utils.js?v=75';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=75';
+import { t } from './i18n.js?v=76';
+import { state } from './state.js?v=76';
+import { showToast, normalizeText } from './utils.js?v=76';
+import { buildWebPlan, countPlanIngredients } from './search.js?v=76';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -159,10 +159,20 @@ export async function getRandomWebRecipe() {
 //    formulario para revisarlo antes de guardar.
 
 const EXTRACT_TIMEOUT_MS = 15000;
+
+// Intermediario propio (Cloudflare Worker, ver worker/README.md). Vacío =
+// solo los públicos.
+const RECIPE_PROXY_URL = '';
+// Con el propio, los públicos esperan un poco: solo entran si el propio no
+// trae la receta enseguida (así se gastan menos sus cupos y la dirección
+// de la receta se comparte con menos servicios).
+const PUBLIC_PROXY_DELAY_MS = RECIPE_PROXY_URL ? 1500 : 0;
+
 const PAGE_PROXIES = [
-  (url) => ({ url: `https://cors.eu.org/${url}` }),
-  (url) => ({ url: `https://r.jina.ai/${url}`, headers: { 'X-Return-Format': 'html' } }),
-  (url) => ({ url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}` })
+  ...(RECIPE_PROXY_URL ? [(url) => ({ url: `${RECIPE_PROXY_URL}?url=${encodeURIComponent(url)}` })] : []),
+  (url) => ({ url: `https://cors.eu.org/${url}`, delay: PUBLIC_PROXY_DELAY_MS }),
+  (url) => ({ url: `https://r.jina.ai/${url}`, headers: { 'X-Return-Format': 'html' }, delay: PUBLIC_PROXY_DELAY_MS }),
+  (url) => ({ url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, delay: PUBLIC_PROXY_DELAY_MS })
 ];
 
 // Texto limpio: sin etiquetas HTML y con las entidades (&amp;, &#39;...)
@@ -632,7 +642,9 @@ function fetchRecipe(url) {
     const overall = setTimeout(() => finish(null), EXTRACT_TIMEOUT_MS);
     PAGE_PROXIES.forEach(async (proxy) => {
       try {
-        const { url: proxyUrl, headers } = proxy(url);
+        const { url: proxyUrl, headers, delay = 0 } = proxy(url);
+        if (delay) await new Promise((r) => setTimeout(r, delay));
+        if (done) return;
         const res = await fetch(proxyUrl, { headers, signal: ctrl.signal });
         if (BLOCKED_STATUS.has(res.status)) blocked = true;
         const parsed = parseRecipeHtml(await res.text(), url);
