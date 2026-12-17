@@ -1,4 +1,4 @@
-import { state } from './state.js?v=73';
+import { state } from './state.js?v=75';
 
 export const I18N = {
   es: {
@@ -135,7 +135,10 @@ export const I18N = {
     toast_import_invalid: 'Ese archivo no es una copia de Foodie',
     toast_exported: 'Copia descargada',
     toast_extract_ok: 'Receta extraída. Revisa y guarda.',
-    toast_extract_fail: 'No se pudo leer ese enlace automáticamente. Puedes pegarla manualmente.',
+    toast_extract_fail: 'No se pudo abrir ese enlace. Revisa la conexión e inténtalo de nuevo.',
+    toast_extract_no_recipe: 'Esa página no trae una receta que se pueda leer. Puedes escribirla abajo.',
+    toast_extract_bad_url: 'Eso no parece un enlace. Pega la dirección de la receta.',
+    toast_extract_blocked: 'Esa web no deja que otras apps lean sus recetas. Puedes copiarla abajo.',
     toast_shared: 'Receta lista para compartir',
     toast_already_saved: 'Esta receta ya está en tu recetario',
     toast_name_required: 'Ponle un nombre a la receta para guardarla',
@@ -278,7 +281,10 @@ export const I18N = {
     toast_import_invalid: 'That file is not a Foodie backup',
     toast_exported: 'Backup downloaded',
     toast_extract_ok: 'Recipe extracted. Review and save.',
-    toast_extract_fail: 'Could not auto-extract that link. You can paste it manually.',
+    toast_extract_fail: 'Could not open that link. Check your connection and try again.',
+    toast_extract_no_recipe: 'That page has no recipe that can be read. You can write it below.',
+    toast_extract_bad_url: 'That does not look like a link. Paste the recipe address.',
+    toast_extract_blocked: 'That website does not let other apps read its recipes. You can copy it below.',
     toast_shared: 'Recipe ready to share',
     toast_already_saved: 'This recipe is already in your cookbook',
     toast_name_required: 'Give the recipe a name to save it',
