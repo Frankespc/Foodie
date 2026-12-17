@@ -37,19 +37,33 @@ async function putInCache(request, response) {
   await cache.put(url.href, response);
 }
 
-async function networkFirstPage(request) {
-  const cache = await caches.open(CACHE_NAME);
-  try {
-    const response = await Promise.race([
-      fetch(request),
-      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), NAVIGATION_TIMEOUT_MS))
-    ]);
-    if (response.ok) await cache.put('./', response.clone());
+// La página nueva se guarda siempre que llega, aunque llegue tarde: si tardó
+// más de 4 s se muestra la copia guardada, pero la próxima vez ya se abre
+// la versión nueva. Sin copia guardada (primera visita), se espera a la red
+// en lugar de fallar.
+async function networkFirstPage(event) {
+  const network = fetch(event.request).then(async (response) => {
+    if (response.ok) {
+      const cache = await caches.open(CACHE_NAME);
+      await cache.put('./', response.clone());
+    }
     return response;
+  });
+  // Mantiene vivo el service worker hasta guardar la página.
+  event.waitUntil(network.catch(() => {}));
+
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), NAVIGATION_TIMEOUT_MS);
+  });
+  try {
+    return await Promise.race([network, timeout]);
   } catch {
-    const cached = await cache.match('./');
+    const cached = await caches.match('./', { cacheName: CACHE_NAME });
     if (cached) return cached;
-    throw new Error('offline');
+    return network;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -65,7 +79,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !sameOrigin(request.url)) return;
   if (request.mode === 'navigate') {
-    event.respondWith(networkFirstPage(request));
+    event.respondWith(networkFirstPage(event));
     return;
   }
   event.respondWith(cacheFirst(request));
