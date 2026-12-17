@@ -9,7 +9,7 @@
 // procedimiento=…}}; las más antiguas, secciones «== Ingredientes ==» y
 // «== Preparación ==». Se aceptan las dos formas.
 
-import { normalizeText } from './utils.js?v=80';
+import { normalizeText } from './utils.js?v=81';
 
 const API = 'https://es.wikibooks.org/w/api.php';
 const PAGE_URL = 'https://es.wikibooks.org/wiki/';
@@ -38,12 +38,119 @@ export async function searchWikilibros(query) {
     const res = await fetch(`${API}?${params}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (!res.ok) return [];
     const data = await res.json();
-    return (data?.query?.pages || [])
+    const recipes = (data?.query?.pages || [])
       .sort((a, b) => (a.index || 0) - (b.index || 0))
       .map(pageToRecipe)
       .filter(Boolean);
+    await addWikipediaPhotos(recipes);
+    return recipes;
   } catch {
     return [];
+  }
+}
+
+// ----- Fotos de Wikipedia para las recetas que no traen -----
+//
+// Pocas recetas de Wikilibros tienen foto. Para las demás se usa la del
+// artículo de Wikipedia en español del plato, todas en una sola petición:
+// primero con el nombre exacto («Ajiaco») y, si no hay, con el tipo de plato
+// del principio del nombre («Flan de queso» → «Flan»). Solo con tipos de
+// plato conocidos: «Arroz con pollo» no debe mostrar arroz crudo.
+
+const WIKIPEDIA_API = 'https://es.wikipedia.org/w/api.php';
+const PHOTO_TIMEOUT_MS = 4000;
+// Tipos de plato que se reconocen en una foto. No los muy genéricos (sopa,
+// ensalada, tarta…): una sopa cualquiera no sirve de foto para otra.
+const DISH_HEADS = new Set([
+  'tamal', 'tamales', 'tamalitos', 'arepa', 'arepas', 'empanada', 'empanadas', 'empanadillas', 'flan',
+  'ceviche', 'cebiche', 'taco', 'tacos', 'enchiladas', 'quesadillas', 'tostadas', 'pupusas', 'paella',
+  'pizza', 'lasana', 'croquetas', 'albondigas', 'gazpacho', 'salmorejo', 'churros', 'bunuelos', 'natillas',
+  'brownie', 'brownies', 'crepes', 'crepas', 'hamburguesa', 'hamburguesas', 'risotto', 'mole', 'pozole',
+  'chilaquiles', 'tiramisu', 'magdalenas', 'rosquillas', 'quiche', 'alfajores', 'tequenos', 'humitas'
+]);
+
+const CONNECTOR_RE = /^(?:de|del|con|al|a|la|el|en|y|sin|para)$/i;
+
+// Del nombre más largo al más corto, cortando antes de cada «de», «con»…:
+// «Tarta de queso al horno» → «Tarta de queso» → (Tarta, demasiado
+// genérico). Una sola palabra solo si es un tipo de plato conocido, también
+// en singular («Empanadas» → «Empanada»).
+function photoCandidates(name) {
+  const words = name.replace(/\s*\(.*?\)\s*/g, ' ').trim().split(/\s+/);
+  const list = [words.join(' ')];
+  for (let i = words.length - 1; i > 0; i--) {
+    if (!CONNECTOR_RE.test(words[i]) || CONNECTOR_RE.test(words[i - 1])) continue;
+    const prefix = words.slice(0, i).filter((w, j, arr) => !(j === arr.length - 1 && CONNECTOR_RE.test(w)));
+    if (prefix.length >= 2 || DISH_HEADS.has(normalizeText(prefix[0]))) list.push(prefix.join(' '));
+  }
+  const first = words[0];
+  if (DISH_HEADS.has(normalizeText(first))) {
+    list.push(first);
+    if (/s$/i.test(first)) list.push(first.replace(/es$/i, ''), first.replace(/s$/i, ''));
+  }
+  return [...new Set(list)].filter((c) => c.length > 2);
+}
+
+function editDistance(a, b) {
+  const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+
+// Una redirección puede llevar a otra cosa («Nuégados» → una planta): el
+// artículo tiene que compartir una palabra con lo buscado, o casi
+// («Ceviche» → «Cebiche», «Calentao» → «Calentado»).
+function looksLikeSameDish(searched, found) {
+  const a = normalizeText(searched).split(' ').filter((w) => w.length > 3);
+  const b = normalizeText(found).split(' ').filter((w) => w.length > 3);
+  return a.some((x) => b.some((y) => x === y || (x.length >= 5 && editDistance(x, y) <= 2)));
+}
+
+async function addWikipediaPhotos(recipes) {
+  const missing = recipes.filter((r) => !r.imagen);
+  if (!missing.length) return;
+  const candidates = new Map(missing.map((r) => [r, photoCandidates(r.nombre)]));
+  const titles = [...new Set([...candidates.values()].flat())].slice(0, 50);
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    origin: '*',
+    redirects: '1',
+    titles: titles.join('|'),
+    prop: 'pageimages',
+    piprop: 'thumbnail',
+    pithumbsize: '700'
+  });
+  try {
+    const res = await fetch(`${WIKIPEDIA_API}?${params}`, { signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS) });
+    if (!res.ok) return;
+    const q = (await res.json())?.query || {};
+    const normalized = new Map((q.normalized || []).map((x) => [x.from, x.to]));
+    const redirects = new Map((q.redirects || []).map((x) => [x.from, x.to]));
+    const photos = new Map((q.pages || []).filter((p) => p.thumbnail?.source).map((p) => [p.title, p.thumbnail.source]));
+    candidates.forEach((list, recipe) => {
+      for (const c of list) {
+        const n = normalized.get(c) || c;
+        const target = redirects.get(n) || n;
+        if (target !== n && !looksLikeSameDish(c, target)) continue;
+        const photo = photos.get(target);
+        if (photo) {
+          recipe.imagen = photo.replace(/\?.*$/, '');
+          break;
+        }
+      }
+    });
+  } catch {
+    // Sin fotos extra: la receta se muestra igual, con el icono.
   }
 }
 
