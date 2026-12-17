@@ -7,6 +7,18 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+// Fotos de TheMealDB en miniatura: el servidor ofrece /small (150 px) y
+// /medium (350 px) además de la original (700 px). Con srcset el navegador
+// elige la más pequeña que se ve nítida en esa pantalla (en iPhone, 3×).
+// Otras fotos (blogs, propias) se usan tal cual.
+const MEALDB_IMAGE_RE = /^https:\/\/www\.themealdb\.com\/images\/media\/meals\/[^/?#]+\.(?:jpe?g|png)$/i;
+
+export function thumbImgAttrs(url, cssPx) {
+  const src = escapeHtml(url);
+  if (!MEALDB_IMAGE_RE.test(url)) return `src="${src}"`;
+  return `src="${src}/medium" srcset="${src}/small 150w, ${src}/medium 350w, ${src} 700w" sizes="${cssPx}px"`;
+}
+
 export function normalizeText(str) {
   return String(str || '')
     .toLowerCase()

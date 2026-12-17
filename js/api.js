@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=71';
-import { state } from './state.js?v=71';
-import { showToast, normalizeText } from './utils.js?v=71';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=71';
+import { t } from './i18n.js?v=72';
+import { state } from './state.js?v=72';
+import { showToast, normalizeText } from './utils.js?v=72';
+import { buildWebPlan, countPlanIngredients } from './search.js?v=72';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -168,9 +168,22 @@ function formatIsoDuration(value) {
   return min ? `${h} h ${min} min` : `${h} h`;
 }
 
+// Ancho declarado de una foto del blog (ImageObject.width puede ser número,
+// texto o { value }); 0 si no lo dice.
+function imageWidth(image) {
+  const w = image && typeof image === 'object' ? image.width : null;
+  return parseInt(w && typeof w === 'object' ? w.value : w, 10) || 0;
+}
+
+// Muchos blogs dan varias versiones de la foto (cuadrada, 4:3, 16:9 o
+// tamaños distintos): se elige la más grande que indiquen; si no indican
+// tamaños, la primera, como antes.
 function pickImageUrl(image, pageUrl) {
   if (!image) return '';
-  if (Array.isArray(image)) return pickImageUrl(image[0], pageUrl);
+  if (Array.isArray(image)) {
+    const best = image.reduce((a, b) => (imageWidth(b) > imageWidth(a) ? b : a), image[0]);
+    return pickImageUrl(best, pageUrl);
+  }
   const raw = typeof image === 'string' ? image : (image.url || image.contentUrl || '');
   try {
     const abs = new URL(raw, pageUrl);

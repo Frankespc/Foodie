@@ -1,8 +1,8 @@
-import { state } from './state.js?v=71';
-import { t } from './i18n.js?v=71';
-import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=71';
-import { updateCatalogCountPill } from './navigation.js?v=71';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=71';
+import { state } from './state.js?v=72';
+import { t } from './i18n.js?v=72';
+import { escapeHtml, normalizeText, showToast, IS_APPLE_DEVICE } from './utils.js?v=72';
+import { updateCatalogCountPill } from './navigation.js?v=72';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=72';
 
 // `en` es el término que se usa para buscar en TheMealDB (en inglés).
 const INGREDIENT_SYNONYM_GROUPS = [
@@ -262,7 +262,21 @@ function lookupPantryWord(token) {
   return null;
 }
 
+// Grupo y emoji de cada producto, en caché: Groceries se vuelve a pintar con
+// cada letra del buscador y los productos no cambian.
+const classifyCache = new Map();
+
 export function classifyPantryItem(item) {
+  let info = classifyCache.get(item);
+  if (!info) {
+    info = classifyPantryItemUncached(item);
+    if (classifyCache.size > 1000) classifyCache.clear();
+    classifyCache.set(item, info);
+  }
+  return info;
+}
+
+function classifyPantryItemUncached(item) {
   const n = normalizeText(item);
   const padded = ` ${n} `;
   for (const [group, emoji, phrases] of PANTRY_PHRASES) {
@@ -288,9 +302,16 @@ const DEFAULT_HOME_CHIPS = [
   { term: 'ensalada', key: 'chip_salad' }
 ];
 
+// Los chips solo dependen de Groceries y del idioma: buscar en Groceries no
+// los cambia, así que no se regeneran con cada letra.
+let homeChipsKey = null;
+
 export function renderHomeChips() {
   const row = document.querySelector('#view-home .home-chips-row');
   if (!row) return;
+  const key = `${state.currentLang}\n${state.pantry.join('\n')}`;
+  if (key === homeChipsKey && row.childElementCount) return;
+  homeChipsKey = key;
   const order = { fresh: 0, produce: 1, dry: 2 };
   const seen = new Set();
   const fromPantry = state.pantry
