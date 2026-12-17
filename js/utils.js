@@ -1,3 +1,5 @@
+import { t } from './i18n.js?v=78';
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -56,6 +58,19 @@ export function splitStepsIntoLines(stepsText) {
     .split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/)
     .map(cleanStepLine)
     .filter(Boolean);
+}
+
+// Guarda un ajuste en localStorage. Safari lanza un error si no queda espacio
+// (o si el almacenamiento está desactivado): se avisa en lugar de perder el
+// cambio en silencio. Devuelve si se guardó.
+export function storeLocal(key, value) {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    showToast(t('toast_storage_fail'));
+    return false;
+  }
 }
 
 // action opcional: { label, onClick } añade un botón (p. ej. "Deshacer") y

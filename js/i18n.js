@@ -1,4 +1,4 @@
-import { state } from './state.js?v=77';
+import { state } from './state.js?v=78';
 
 export const I18N = {
   es: {
@@ -133,6 +133,10 @@ export const I18N = {
     toast_shortcuts_saved: 'Atajo guardado',
     toast_imported: (added, skipped) => added === 0 ? `Ninguna nueva: las ${skipped} ya estaban` : `Importadas ${added}${skipped ? ` · ${skipped} ya estaban` : ''}`,
     toast_import_invalid: 'Ese archivo no es una copia de Foodie',
+    toast_storage_fail: 'No se pudo guardar el cambio: no queda espacio para Foodie',
+    toast_db_fail: 'No se pudieron abrir tus recetas. Cierra Foodie y vuelve a abrirla',
+    toast_save_fail: 'No se pudo guardar la receta. Inténtalo de nuevo',
+    toast_action_fail: 'Algo falló. Inténtalo de nuevo',
     toast_exported: 'Copia descargada',
     toast_extract_ok: 'Receta extraída. Revisa y guarda.',
     toast_extract_fail: 'No se pudo abrir ese enlace. Revisa la conexión e inténtalo de nuevo.',
@@ -279,6 +283,10 @@ export const I18N = {
     toast_shortcuts_saved: 'Shortcut saved',
     toast_imported: (added, skipped) => added === 0 ? `Nothing new: all ${skipped} were already here` : `Imported ${added}${skipped ? ` · ${skipped} already here` : ''}`,
     toast_import_invalid: 'That file is not a Foodie backup',
+    toast_storage_fail: 'Couldn’t save the change: Foodie is out of storage',
+    toast_db_fail: 'Couldn’t open your recipes. Close Foodie and open it again',
+    toast_save_fail: 'Couldn’t save the recipe. Please try again',
+    toast_action_fail: 'Something went wrong. Please try again',
     toast_exported: 'Backup downloaded',
     toast_extract_ok: 'Recipe extracted. Review and save.',
     toast_extract_fail: 'Could not open that link. Check your connection and try again.',
