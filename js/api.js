@@ -1,7 +1,7 @@
-import { t } from './i18n.js?v=73';
-import { state } from './state.js?v=73';
-import { showToast, normalizeText } from './utils.js?v=73';
-import { buildWebPlan, countPlanIngredients } from './search.js?v=73';
+import { t } from './i18n.js?v=75';
+import { state } from './state.js?v=75';
+import { showToast, normalizeText } from './utils.js?v=75';
+import { buildWebPlan, countPlanIngredients } from './search.js?v=75';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -149,11 +149,45 @@ export async function getRandomWebRecipe() {
 }
 
 // ----- Importar desde un enlace (datos schema.org/Recipe del blog) -----
+//
+// 1. Se descarga la página a través de varios intermediarios (proxies) a la
+//    vez: el navegador no deja leer otras webs directamente y los gratuitos
+//    se caen a menudo. Gana el primero que trae una receta.
+// 2. Se busca la receta en los datos JSON-LD de la página (lo más común) o,
+//    si no hay, en las etiquetas microdata (itemprop) de webs más antiguas.
+// 3. Se normaliza todo (textos, listas, tiempos, foto) y se rellena el
+//    formulario para revisarlo antes de guardar.
 
-// Texto limpio: sin etiquetas HTML y con las entidades (&amp;, &#39;...) resueltas.
+const EXTRACT_TIMEOUT_MS = 15000;
+const PAGE_PROXIES = [
+  (url) => ({ url: `https://cors.eu.org/${url}` }),
+  (url) => ({ url: `https://r.jina.ai/${url}`, headers: { 'X-Return-Format': 'html' } }),
+  (url) => ({ url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}` })
+];
+
+// Texto limpio: sin etiquetas HTML y con las entidades (&amp;, &#39;...)
+// resueltas. Algunas páginas las codifican dos veces ("&amp;#39;").
 function cleanText(value) {
-  const doc = new DOMParser().parseFromString(String(value ?? ''), 'text/html');
-  return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+  let text = String(value ?? '');
+  for (let i = 0; i < 2 && /[<&]/.test(text); i++) {
+    text = new DOMParser().parseFromString(text, 'text/html').body.textContent || '';
+  }
+  return text.replace(/\s+/g, ' ').trim();
+}
+
+// Texto con varias líneas (HTML o saltos de línea) → una línea por elemento.
+function splitLines(value) {
+  return String(value ?? '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(?:p|li|div|h[1-6])>/gi, '\n')
+    .split(/\r?\n+/)
+    .map(cleanText)
+    .filter(Boolean);
+}
+
+function toList(value) {
+  if (value === undefined || value === null || value === '') return [];
+  return Array.isArray(value) ? value : [value];
 }
 
 // "PT1H20M" -> "1 h 20 min"; "PT15M" -> "15 min".
@@ -168,46 +202,454 @@ function formatIsoDuration(value) {
   return min ? `${h} h ${min} min` : `${h} h`;
 }
 
+// Tiempos en formato ISO o, si la página lo escribe a mano ("30 minutos"),
+// tal cual.
+function formatDuration(value) {
+  const raw = toList(value)[0];
+  const iso = formatIsoDuration(raw);
+  if (iso || /^P/i.test(String(raw ?? '').trim())) return iso;
+  return cleanText(raw);
+}
+
+// ----- JSON-LD -----
+
+const LD_TYPE_PREFIX = /^(?:https?:\/\/schema\.org\/|schema:)/i;
+
+function hasLdType(node, type) {
+  return toList(node?.['@type']).some((t) => String(t).replace(LD_TYPE_PREFIX, '').toLowerCase() === type);
+}
+
+// Muchas webs publican JSON con saltos de línea sin escapar, comas sobrantes
+// o envuelto en comentarios: se intenta tal cual y, si falla, reparado.
+function parseJsonLd(text) {
+  const raw = String(text || '')
+    .replace(/^\s*(?:<!--|\/\/\s*<!\[CDATA\[|<!\[CDATA\[)/, '')
+    .replace(/(?:-->|\/\/\s*\]\]>|\]\]>)\s*$/, '')
+    .trim();
+  try {
+    return JSON.parse(raw);
+  } catch {
+    try {
+      return JSON.parse(raw.replace(/[\u0000-\u001f]+/g, ' ').replace(/,\s*([}\]])/g, '$1'));
+    } catch {
+      return null;
+    }
+  }
+}
+
+// Todos los objetos del JSON-LD, estén donde estén (@graph, mainEntity,
+// listas…), para encontrar la receta y resolver referencias {"@id": …}.
+function collectLdNodes(value, out, depth = 0) {
+  if (!value || typeof value !== 'object' || depth > 12) return;
+  if (Array.isArray(value)) {
+    value.forEach((v) => collectLdNodes(v, out, depth + 1));
+    return;
+  }
+  out.push(value);
+  Object.values(value).forEach((v) => collectLdNodes(v, out, depth + 1));
+}
+
+function jsonLdRecipe(doc) {
+  const nodes = [];
+  doc.querySelectorAll('script[type="application/ld+json" i]').forEach((script) => {
+    collectLdNodes(parseJsonLd(script.textContent), nodes);
+  });
+  const ids = new Map();
+  nodes.forEach((n) => {
+    if (typeof n['@id'] === 'string' && Object.keys(n).length > 1 && !ids.has(n['@id'])) ids.set(n['@id'], n);
+  });
+  // Si hay varias recetas (relacionadas, resúmenes…), la más completa.
+  const recipes = nodes.filter((n) => hasLdType(n, 'recipe'));
+  if (!recipes.length) return null;
+  const size = (r) => toList(r.recipeIngredient || r.ingredients).length;
+  const recipe = recipes.reduce((a, b) => (size(b) > size(a) ? b : a));
+  return { recipe, ids };
+}
+
+// {"@id": "#foto"} → el objeto al que apunta.
+function deref(value, ids) {
+  if (value && typeof value === 'object' && !Array.isArray(value)
+    && typeof value['@id'] === 'string' && Object.keys(value).length === 1) {
+    return ids.get(value['@id']) || value;
+  }
+  return value;
+}
+
+// ----- Microdata (itemprop), webs más antiguas -----
+
+function microdataRecipe(doc) {
+  const root = doc.querySelector('[itemtype*="schema.org/Recipe" i]');
+  if (!root) return null;
+  // Solo propiedades de la receta, no de otros elementos dentro (autor, opiniones…).
+  const own = (el) => {
+    const scope = el.hasAttribute('itemscope') ? el.parentElement?.closest('[itemscope]') : el.closest('[itemscope]');
+    return scope === root;
+  };
+  const props = (...names) => [...root.querySelectorAll(names.map((n) => `[itemprop~="${n}"]`).join(','))].filter(own);
+  const valueOf = (el) => el.getAttribute('content') ?? el.getAttribute('datetime') ?? el.textContent;
+  const first = (...names) => {
+    const el = props(...names)[0];
+    return el ? valueOf(el) : '';
+  };
+  const steps = props('recipeInstructions').flatMap((el) => {
+    if (el.hasAttribute('itemscope')) {
+      const text = el.querySelector('[itemprop~="text"]');
+      return [text ? text.innerHTML : el.innerHTML];
+    }
+    const items = el.querySelectorAll('li');
+    return items.length ? [...items].map((li) => li.innerHTML) : [el.innerHTML];
+  });
+  const img = props('image')[0];
+  return {
+    recipe: {
+      name: first('name'),
+      description: first('description'),
+      recipeYield: first('recipeYield', 'yield'),
+      prepTime: first('prepTime'),
+      cookTime: first('cookTime'),
+      recipeCategory: first('recipeCategory'),
+      recipeIngredient: props('recipeIngredient', 'ingredients').map(valueOf),
+      recipeInstructions: steps,
+      image: img ? (img.getAttribute('content') || img.getAttribute('src') || img.getAttribute('href') || '') : ''
+    },
+    ids: new Map()
+  };
+}
+
+// ----- Plan B 1: secciones visibles ("Ingredientes", "Preparación"…) -----
+// Para webs cuyos datos estructurados no traen los pasos o vienen mal.
+
+const ING_HEADING_RE = /^(?:los |lista de )?(?:ingredientes|ingredients)\b/;
+const STEP_HEADING_RE = /\b(?:elaboracion|preparacion|instrucciones|pasos?|paso a paso|modo de preparacion|procedimiento|como (?:se )?(?:hace|hacer|preparar)|asi se hace|directions|instructions|method|steps|how to make)\b/;
+const SKIP_HEADING_RE = /\b(?:mas recetas|recetas relacionadas|otras recetas|more recipes|related|comentarios|comments|votar|compartir|share)\b/;
+
+function headingLevel(el) {
+  const m = /^H([1-6])$/.exec(el.tagName);
+  if (m) return Number(m[1]);
+  // <p><strong>Ingredientes</strong></p>: título escrito en negrita
+  const text = el.textContent.trim();
+  if (!text || text.length > 60) return 0;
+  if (el.tagName === 'STRONG' || el.tagName === 'B') return 7;
+  if (el.tagName === 'P') {
+    const bold = el.querySelector('strong, b');
+    if (bold && bold.textContent.trim() === text) return 7;
+  }
+  return 0;
+}
+
+// Lista que sigue a un título hasta el siguiente título de su nivel o mayor:
+// los <li> si los hay; si no, los párrafos.
+function sectionItems(all, start, level) {
+  const lis = [];
+  const ps = [];
+  const head = all[start];
+  for (let i = start + 1; i < all.length && i < start + 600; i++) {
+    const el = all[i];
+    if (head.contains(el)) continue;
+    const lv = headingLevel(el);
+    // Termina en un título de su nivel o mayor, o en otro título en negrita
+    // que abre otra sección (p. ej. "Preparación" tras "Ingredientes").
+    if (lv && lv < 7 && lv <= level) break;
+    if (lv === 7) {
+      const t = normalizeText(el.textContent);
+      if (ING_HEADING_RE.test(t) || STEP_HEADING_RE.test(t)) break;
+    }
+    if (el.closest('nav, aside, footer, figure, form, script, style')) continue;
+    if (el.tagName === 'LI' && !el.querySelector('li')) lis.push(el.innerHTML);
+    else if (el.tagName === 'P' && !el.closest('li')) ps.push(el.innerHTML);
+  }
+  return (lis.length ? lis : ps).flatMap(splitLines).filter((x) => x.length <= 600).slice(0, 80);
+}
+
+function htmlSections(doc) {
+  const all = [...(doc.body?.querySelectorAll('*') || [])];
+  let ingredients = [];
+  let steps = [];
+  all.forEach((el, i) => {
+    const level = headingLevel(el);
+    if (!level || el.closest('nav, aside, footer')) return;
+    const text = normalizeText(el.textContent);
+    if (!text || SKIP_HEADING_RE.test(text)) return;
+    if (!ingredients.length && ING_HEADING_RE.test(text)) ingredients = sectionItems(all, i, level);
+    else if (!steps.length && STEP_HEADING_RE.test(text) && text.length <= 80) steps = sectionItems(all, i, level);
+  });
+  return { ingredients, steps };
+}
+
+// ----- Plan B 2: datos internos de la página -----
+// Algunas webs (p. ej. Kiwilimón) crean la receta con JavaScript a partir de
+// un bloque de datos: listas "ingredients" y "steps" de objetos con "text".
+
+// Lista JSON que empieza en `start` ("["), respetando textos y escapes.
+function jsonArrayAt(text, start) {
+  let depth = 0;
+  let inString = false;
+  for (let i = start; i < text.length && i < start + 200000; i++) {
+    const c = text[i];
+    if (inString) {
+      if (c === '\\') i++;
+      else if (c === '"') inString = false;
+    } else if (c === '"') inString = true;
+    else if (c === '[') depth++;
+    else if (c === ']' && --depth === 0) {
+      try {
+        return JSON.parse(text.slice(start, i + 1));
+      } catch {
+        return null;
+      }
+    }
+  }
+  return null;
+}
+
+function embeddedTexts(html, key) {
+  const re = new RegExp(`"${key}"\\s*:\\s*\\[\\s*\\{`, 'g');
+  let m;
+  while ((m = re.exec(html))) {
+    const list = jsonArrayAt(html, html.indexOf('[', m.index));
+    const texts = Array.isArray(list)
+      ? list.map((x) => (x && typeof x.text === 'string' ? cleanText(x.text) : '')).filter(Boolean)
+      : [];
+    if (texts.length) return texts;
+  }
+  return [];
+}
+
+function embeddedData(html) {
+  const ingredients = embeddedTexts(html, 'ingredients');
+  return { ingredients, steps: ingredients.length ? embeddedTexts(html, 'steps') : [] };
+}
+
+// La lista con más elementos (con desempate a favor de la primera).
+function longest(...lists) {
+  return lists.reduce((a, b) => (b.length > a.length ? b : a), []);
+}
+
+// ----- Normalización -----
+
 // Ancho declarado de una foto del blog (ImageObject.width puede ser número,
 // texto o { value }); 0 si no lo dice.
+// Si no lo dice, se deduce de la dirección, donde muchas webs lo ponen:
+// "-500x375.jpg", "/1200x630cq80/", "w_6976", "?w=800", "_1600w_", "/1200_900.jpeg".
+const URL_WIDTH_RES = [
+  /(?:^|[^\d])(\d{3,5})x\d{1,5}(?!\d)/,
+  /\bw_(\d{2,5})\b/,
+  /[?&](?:w|width|resize)=(\d{2,5})/,
+  /_(\d{3,5})w[_.]/,
+  /\/(\d{3,4})_\d{3,4}\.(?:jpe?g|png|webp)/i
+];
+
+function imageUrlOf(image) {
+  return typeof image === 'string' ? image : String(image?.url || image?.contentUrl || '');
+}
+
 function imageWidth(image) {
   const w = image && typeof image === 'object' ? image.width : null;
-  return parseInt(w && typeof w === 'object' ? w.value : w, 10) || 0;
+  const declared = parseInt(w && typeof w === 'object' ? w.value : w, 10);
+  if (declared) return declared;
+  const url = imageUrlOf(image);
+  for (const re of URL_WIDTH_RES) {
+    const m = re.exec(url);
+    if (m) return Number(m[1]);
+  }
+  return 0;
 }
+
+// WordPress: "foto-500x375.jpg" es una copia reducida de "foto.jpg".
+const WP_SIZE_SUFFIX_RE = /-\d+x\d+(?=\.\w+(?:[?#].*)?$)/;
 
 // Muchos blogs dan varias versiones de la foto (cuadrada, 4:3, 16:9 o
-// tamaños distintos): se elige la más grande que indiquen; si no indican
-// tamaños, la primera, como antes.
-function pickImageUrl(image, pageUrl) {
-  if (!image) return '';
-  if (Array.isArray(image)) {
-    const best = image.reduce((a, b) => (imageWidth(b) > imageWidth(a) ? b : a), image[0]);
-    return pickImageUrl(best, pageUrl);
-  }
-  const raw = typeof image === 'string' ? image : (image.url || image.contentUrl || '');
+// tamaños distintos). Se elige la más pequeña que ya se ve nítida a
+// pantalla completa en el iPhone (≥ 1200 px); si ninguna llega, la más
+// grande; si no indican tamaños, la primera. Así no se baja una foto de
+// 7000 px (varios MB) cuando basta una de 1200.
+const IMAGE_TARGET_WIDTH = 1200;
+
+// Devuelve { url, width } (width 0 si no se sabe).
+const NO_IMAGE = { url: '', width: 0 };
+
+function pickImage(image, pageUrl, ids = new Map()) {
+  const list = toList(deref(image, ids)).map((x) => deref(x, ids)).filter(Boolean);
+  if (!list.length) return NO_IMAGE;
+  const bigEnough = list.filter((x) => imageWidth(x) >= IMAGE_TARGET_WIDTH);
+  // La original de WordPress (sin medidas) gana a sus copias reducidas.
+  const reduced = new Set(list.map(imageUrlOf).filter((u) => WP_SIZE_SUFFIX_RE.test(u)).map((u) => u.replace(WP_SIZE_SUFFIX_RE, '')));
+  const original = list.find((x) => !imageWidth(x) && reduced.has(imageUrlOf(x)));
+  const best = bigEnough.length
+    ? bigEnough.reduce((a, b) => (imageWidth(b) < imageWidth(a) ? b : a))
+    : original || list.reduce((a, b) => (imageWidth(b) > imageWidth(a) ? b : a), list[0]);
+  const raw = typeof best === 'string' ? best : (best.url || best.contentUrl || '');
+  if (Array.isArray(raw)) return pickImage(raw, pageUrl, ids);
   try {
-    const abs = new URL(raw, pageUrl);
-    return /^https?:$/.test(abs.protocol) ? abs.href : '';
+    const abs = new URL(String(raw).trim(), pageUrl);
+    if (!/^https?:$/.test(abs.protocol)) return NO_IMAGE;
+    // La original de WordPress no dice su tamaño, pero es la más grande.
+    return { url: abs.href, width: best === original ? IMAGE_TARGET_WIDTH : imageWidth(best) };
   } catch {
-    return '';
+    return NO_IMAGE;
   }
 }
 
-// Los pasos pueden venir como texto, lista o secciones (HowToSection).
-function flattenInstructions(inst) {
-  if (!inst) return [];
-  if (typeof inst === 'string') return [inst];
-  if (Array.isArray(inst)) return inst.flatMap(flattenInstructions);
-  if (inst.itemListElement) return flattenInstructions(inst.itemListElement);
-  return [inst.text || inst.name || ''];
+// Ingredientes: lista de textos, un texto con varias líneas u objetos.
+// Algunas webs dejan restos de su plantilla: "null Canela en polvo".
+function ingredientLines(value) {
+  return toList(value).flatMap((item) => (
+    item && typeof item === 'object' ? [cleanText(item.text || item.name || '')] : splitLines(item)
+  )).map((line) => line.replace(/^(?:null|undefined)\s+/i, '')).filter(Boolean);
+}
+
+// Líneas que no son pasos: notas del editor o la lista de etiquetas de la
+// página ("arroz, cebolla, coco") que a veces queda al final.
+// (Se compara ya normalizado: "Editor’s note" queda "editor s note".)
+const NOT_A_STEP_RE = /^(?:editor ?s note|nota del editor|nota de la redaccion)\b/;
+
+function cleanSteps(steps, recipe) {
+  const junk = new Set(toList(recipe.keywords).concat(toList(recipe.recipeIngredient))
+    .map((k) => normalizeText(typeof k === 'string' ? k : '')).filter(Boolean));
+  return steps.filter((s) => {
+    const n = normalizeText(s);
+    return n && !junk.has(n) && !NOT_A_STEP_RE.test(n);
+  });
+}
+
+// Los pasos pueden venir como texto (con HTML o saltos de línea), lista,
+// pasos (HowToStep) o secciones (HowToSection) con sus pasos dentro.
+function flattenInstructions(inst, ids, depth = 0) {
+  inst = deref(inst, ids);
+  if (!inst || depth > 8) return [];
+  if (typeof inst === 'string') return splitLines(inst);
+  if (Array.isArray(inst)) return inst.flatMap((x) => flattenInstructions(x, ids, depth + 1));
+  if (typeof inst !== 'object') return splitLines(String(inst));
+  if (inst.itemListElement) return flattenInstructions(inst.itemListElement, ids, depth + 1);
+  return toList(inst.text || inst.name || inst.description || '').flatMap((t) => splitLines(t));
+}
+
+// Raciones: si hay varias formas ("4" y "4 porciones"), la más descriptiva.
+function pickYield(value) {
+  const list = toList(value).map(cleanText).filter(Boolean);
+  return list.find((y) => /\D/.test(y)) || list[0] || '';
 }
 
 // Categoría a partir de lo que indica el blog (recipeCategory) y el nombre.
 function guessCategory(recipeObj) {
-  const text = normalizeText([recipeObj.recipeCategory, recipeObj.name].flat().filter(Boolean).join(' '));
+  const text = normalizeText(toList(recipeObj.recipeCategory).concat(recipeObj.name || '')
+    .map((x) => (typeof x === 'object' ? x?.name || '' : x)).join(' '));
   if (/(postre|dessert|pastel|tarta|cake|galleta|cookie|helado|brownie|flan|pie\b)/.test(text)) return 'Postre';
   if (/(ensalada|salad)/.test(text)) return 'Ensalada';
   return 'Plato fuerte';
+}
+
+function metaContent(doc, ...names) {
+  for (const n of names) {
+    const el = doc.querySelector(`meta[property="${n}"], meta[name="${n}"]`);
+    if (el?.getAttribute('content')) return el.getAttribute('content');
+  }
+  return '';
+}
+
+// Foto de la receta o, si es pequeña y la de redes sociales (og:image) es
+// más grande, esa; sin foto de receta, la de redes.
+function bestRecipeImage(doc, recipe, pageUrl, ids) {
+  const main = pickImage(recipe.image, pageUrl, ids);
+  const social = pickImage(metaContent(doc, 'og:image', 'twitter:image'), pageUrl);
+  if (!main.url) return social.url;
+  if (main.width && main.width < IMAGE_TARGET_WIDTH && social.width > main.width) return social.url;
+  return main.url;
+}
+
+// Receta de una página HTML, lista para el formulario; null si no hay.
+export function parseRecipeHtml(html, pageUrl) {
+  html = String(html || '');
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const found = jsonLdRecipe(doc) || microdataRecipe(doc);
+  const recipe = found?.recipe || {};
+  const ids = found?.ids || new Map();
+  let ingredients = ingredientLines(recipe.recipeIngredient || recipe.ingredients);
+  let steps = flattenInstructions(recipe.recipeInstructions, ids);
+
+  // Datos incompletos (sin pasos, un solo ingrediente con todo junto…) o
+  // sin datos: se completan con el texto visible o los datos internos.
+  if (ingredients.length < 2 || steps.length < 2) {
+    const visible = htmlSections(doc);
+    const embedded = embeddedData(html);
+    if (ingredients.length < 2) ingredients = longest(ingredients, visible.ingredients, embedded.ingredients);
+    if (steps.length < 2) steps = longest(steps, visible.steps, embedded.steps);
+  }
+  steps = cleanSteps(steps, recipe);
+  // Sin datos de receta, solo se acepta si hay ingredientes y pasos claros.
+  if (found ? (!ingredients.length && !steps.length) : (ingredients.length < 2 || !steps.length)) return null;
+  const name = cleanText(toList(recipe.name)[0]) || cleanText(metaContent(doc, 'og:title')) || cleanText(doc.title);
+  return {
+    name,
+    intro: cleanText(toList(recipe.description)[0]) || cleanText(metaContent(doc, 'og:description', 'description')),
+    servings: pickYield(recipe.recipeYield),
+    prep: formatDuration(recipe.prepTime),
+    cook: formatDuration(recipe.cookTime),
+    category: guessCategory({ ...recipe, name }),
+    ingredients,
+    steps,
+    image: bestRecipeImage(doc, recipe, pageUrl, ids)
+  };
+}
+
+// ----- Descarga -----
+
+// Enlace a partir de lo que se pegó: también vale el texto que trae la hoja
+// de compartir ("Mira esta receta https://…").
+function urlFromInput(text) {
+  const value = String(text || '').trim();
+  const m = value.match(/https?:\/\/[^\s<>"']+/i);
+  if (m) return m[0].replace(/[),.;!?»"']+$/, '');
+  if (/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(value)) return `https://${value}`;
+  return '';
+}
+
+// Pide la página a todos los intermediarios a la vez y se queda con el
+// primero que trae una receta. Para dar el aviso adecuado si no hay receta:
+//   reached: alguno trajo la página, pero no tenía receta.
+//   blocked: la web rechazó la lectura (403, 451…): hay webs que no lo permiten.
+// Si un intermediario ya trajo la página sin receta, los demás tienen unos
+// segundos más (uno puede ver lo que otro no) y no se espera al límite.
+const BLOCKED_STATUS = new Set([401, 403, 429, 451]);
+const EXTRACT_GRACE_MS = 3000;
+
+function fetchRecipe(url) {
+  return new Promise((resolve) => {
+    const ctrl = new AbortController();
+    let pending = PAGE_PROXIES.length;
+    let reached = false;
+    let blocked = false;
+    let done = false;
+    let grace = 0;
+    const finish = (recipe) => {
+      if (done) return;
+      done = true;
+      clearTimeout(overall);
+      clearTimeout(grace);
+      ctrl.abort();
+      resolve({ recipe, reached, blocked });
+    };
+    const overall = setTimeout(() => finish(null), EXTRACT_TIMEOUT_MS);
+    PAGE_PROXIES.forEach(async (proxy) => {
+      try {
+        const { url: proxyUrl, headers } = proxy(url);
+        const res = await fetch(proxyUrl, { headers, signal: ctrl.signal });
+        if (BLOCKED_STATUS.has(res.status)) blocked = true;
+        const parsed = parseRecipeHtml(await res.text(), url);
+        if (parsed) {
+          finish(parsed);
+          return;
+        }
+        if (res.ok) {
+          reached = true;
+          if (!grace) grace = setTimeout(() => finish(null), EXTRACT_GRACE_MS);
+        }
+      } catch {
+        // Intermediario caído o sin conexión: cuentan los demás.
+      }
+      if (--pending === 0) finish(null);
+    });
+  });
 }
 
 // Foto que acompaña al formulario de Nueva receta hasta que se guarda.
@@ -239,65 +681,46 @@ function setExtractLoading(loading) {
 export async function extractRecipeFromUrl() {
   if (isExtracting) return;
   const input = document.getElementById('import-recipe-url');
-  let url = (input?.value || '').trim();
-  if (!url) {
+  if (!(input?.value || '').trim()) {
     input?.focus();
     return;
   }
-  if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
-  input?.blur();
+  const url = urlFromInput(input.value);
+  if (!url) {
+    showToast(t('toast_extract_bad_url'));
+    input.focus();
+    return;
+  }
+  input.value = url;
+  input.blur();
 
   setExtractLoading(true);
   try {
-    const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
-    const res = await fetch(proxyUrl);
-    if (!res.ok) throw new Error('Network');
-    const payload = await res.json();
-    const html = payload.contents || '';
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-
-    let recipeObj = null;
-    doc.querySelectorAll('script[type="application/ld+json"]').forEach((script) => {
-      if (recipeObj) return;
-      try {
-        const parsed = JSON.parse(script.textContent);
-        const list = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
-        const found = list.find((item) => {
-          const type = item?.['@type'];
-          return type === 'Recipe' || (Array.isArray(type) && type.includes('Recipe'));
-        });
-        if (found) recipeObj = found;
-      } catch {
-        // Ignorar bloques JSON-LD malformados
-      }
-    });
-
-    if (!recipeObj) throw new Error('No recipe schema');
-
-    const yieldValue = Array.isArray(recipeObj.recipeYield) ? recipeObj.recipeYield[0] : recipeObj.recipeYield;
-    document.getElementById('rec-name').value = cleanText(recipeObj.name);
-    document.getElementById('rec-intro').value = cleanText(recipeObj.description);
-    document.getElementById('rec-servings').value = cleanText(yieldValue);
-    document.getElementById('rec-prep').value = formatIsoDuration(recipeObj.prepTime);
-    document.getElementById('rec-cook').value = formatIsoDuration(recipeObj.cookTime);
-    document.getElementById('rec-cat').value = guessCategory(recipeObj);
-    // Un ingrediente por línea: así los que llevan coma no se parten.
-    document.getElementById('rec-ing').value = (recipeObj.recipeIngredient || [])
-      .map(cleanText)
-      .filter(Boolean)
-      .join('\n');
-    document.getElementById('rec-steps').value = flattenInstructions(recipeObj.recipeInstructions)
-      .map(cleanText)
-      .filter(Boolean)
-      .join('\n');
-    document.getElementById('rec-notes').value = url;
-    setDraftRecipeImage(pickImageUrl(recipeObj.image, url));
+    const { recipe, reached, blocked } = await fetchRecipe(url);
+    if (!recipe) {
+      const key = reached ? 'toast_extract_no_recipe' : blocked ? 'toast_extract_blocked' : 'toast_extract_fail';
+      showToast(t(key));
+      return;
+    }
+    const set = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.value = value;
+    };
+    set('rec-name', recipe.name);
+    set('rec-intro', recipe.intro);
+    set('rec-servings', recipe.servings);
+    set('rec-prep', recipe.prep);
+    set('rec-cook', recipe.cook);
+    set('rec-cat', recipe.category);
+    // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
+    set('rec-ing', recipe.ingredients.join('\n'));
+    set('rec-steps', recipe.steps.join('\n'));
+    set('rec-notes', url);
+    setDraftRecipeImage(recipe.image);
     document.getElementById('rec-name')?.removeAttribute('aria-invalid');
     document.getElementById('rec-name')?.classList.remove('field-error');
 
     showToast(t('toast_extract_ok'));
-  } catch {
-    showToast(t('toast_extract_fail'));
   } finally {
     setExtractLoading(false);
   }
