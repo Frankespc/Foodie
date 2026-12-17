@@ -8,7 +8,10 @@ function loadSavedPantry() {
 }
 
 export function detectInitialLanguage() {
-  const saved = localStorage.getItem('foodie_lang');
+  let saved = null;
+  try {
+    saved = localStorage.getItem('foodie_lang');
+  } catch {}
   if (saved === 'es' || saved === 'en') return saved;
   const sysLang = (navigator.language || navigator.userLanguage || 'es').toLowerCase();
   return sysLang.startsWith('en') ? 'en' : 'es';

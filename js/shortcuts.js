@@ -1,7 +1,7 @@
-import { state } from './state.js?v=77';
-import { t } from './i18n.js?v=77';
-import { showToast } from './utils.js?v=77';
-import { switchTab } from './navigation.js?v=77';
+import { state } from './state.js?v=78';
+import { t } from './i18n.js?v=78';
+import { showToast, storeLocal } from './utils.js?v=78';
+import { switchTab } from './navigation.js?v=78';
 
 export function getShortcutConfig() {
   try {
@@ -52,7 +52,7 @@ export function saveShortcutConfig({ silent = false } = {}) {
   const read = (document.getElementById('cfg-read-shortcut')?.value || '').trim();
   const write = (document.getElementById('cfg-write-shortcut')?.value || '').trim();
   const before = getShortcutConfig();
-  localStorage.setItem('shortcut_config', JSON.stringify({ read, write }));
+  if (!storeLocal('shortcut_config', JSON.stringify({ read, write }))) return;
   if (!silent && (before.read !== read || before.write !== write)) showToast(t('toast_shortcuts_saved'));
 }
 
@@ -78,7 +78,7 @@ export function sendMissingToReminders(items) {
 
 export function copyAppUrl() {
   const base = window.location.origin + window.location.pathname;
-  navigator.clipboard?.writeText(base);
+  navigator.clipboard?.writeText(base).catch(() => {});
   showToast(t('toast_copied'));
 }
 
@@ -92,8 +92,9 @@ export function parseIncomingUrlParams() {
       .filter(Boolean);
     if (incoming.length > 0) {
       state.pantry = Array.from(new Set(incoming));
-      localStorage.setItem('my_pantry', JSON.stringify(state.pantry));
-      localStorage.setItem('foodie_last_sync', new Date().toISOString());
+      if (storeLocal('my_pantry', JSON.stringify(state.pantry))) {
+        storeLocal('foodie_last_sync', new Date().toISOString());
+      }
       updateSyncLabel();
     }
     window.history.replaceState({}, document.title, window.location.pathname);

@@ -1,8 +1,8 @@
-import { state } from './state.js?v=77';
-import { applyTranslations } from './i18n.js?v=77';
-import { exportDB, importDB } from './db.js?v=77';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=77';
-import { IS_APPLE_DEVICE } from './utils.js?v=77';
+import { state } from './state.js?v=78';
+import { applyTranslations, t } from './i18n.js?v=78';
+import { exportDB, importDB } from './db.js?v=78';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=78';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=78';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -11,7 +11,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=77';
+} from './navigation.js?v=78';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -20,7 +20,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=77';
+} from './shortcuts.js?v=78';
 import {
   getMissingIngredients,
   renderPantry,
@@ -28,7 +28,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=77';
+} from './pantry.js?v=78';
 import {
   renderRecipes,
   setFilter,
@@ -45,12 +45,12 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=77';
+} from './recipes.js?v=78';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
   state.currentLang = lang;
-  localStorage.setItem('foodie_lang', lang);
+  storeLocal('foodie_lang', lang);
   applyTranslations();
   updateSyncLabel();
   updateCatalogCountPill();
@@ -314,6 +314,37 @@ window.addEventListener('DOMContentLoaded', async () => {
   updateSyncLabel();
   updateHeaderForView(state.currentView);
   // Limpieza: sugerencia guardada por la antigua sección "Para ti ahora".
-  localStorage.removeItem('foodie_proactive_cache');
-  await refreshAll();
+  try {
+    localStorage.removeItem('foodie_proactive_cache');
+  } catch {}
+  try {
+    await refreshAll();
+  } catch (err) {
+    // Sin recetas (base de datos inaccesible) la app sigue funcionando:
+    // Groceries y la búsqueda en internet no dependen de ellas.
+    console.error('Foodie: no se pudieron cargar las recetas', err);
+    showToast(t('toast_db_fail'));
+  }
+  requestPersistentStorage();
+});
+
+// Pide al navegador que no borre los datos de Foodie (recetas y Groceries)
+// cuando falte espacio o la app pase tiempo sin usarse. Safari lo concede
+// sobre todo a las apps instaladas en la pantalla de inicio. No muestra nada.
+function requestPersistentStorage() {
+  const storage = navigator.storage;
+  if (!storage?.persist) return;
+  Promise.resolve(storage.persisted?.())
+    .then((already) => (already ? true : storage.persist()))
+    .catch(() => {});
+}
+
+// Último recurso: un error no previsto en una acción (guardar, borrar…) se
+// registra y se avisa, en lugar de que el botón parezca no hacer nada.
+// Se ignoran las cancelaciones (cerrar la hoja de compartir, etc.).
+window.addEventListener('unhandledrejection', (e) => {
+  const err = e.reason;
+  if (err?.name === 'AbortError' || err?.name === 'NotAllowedError') return;
+  console.error('Foodie:', err);
+  showToast(t('toast_action_fail'));
 });

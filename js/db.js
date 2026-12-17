@@ -1,15 +1,24 @@
-import { t } from './i18n.js?v=77';
-import { showToast, normalizeText } from './utils.js?v=77';
+import { t } from './i18n.js?v=78';
+import { showToast, normalizeText } from './utils.js?v=78';
 
 const DB_NAME = 'RecetarioDB';
 const DB_VERSION = 1;
 const STORE_NAME = 'recetas';
-let dbInstance = null;
+let dbPromise = null;
 
+// Una sola conexión, reutilizada. iOS la cierra a veces cuando la app pasa un
+// rato en segundo plano ("Connection to Indexed Database server lost"): al
+// cerrarse se olvida y la próxima operación abre otra.
 export function openDB() {
-  return new Promise((resolve, reject) => {
-    if (dbInstance) return resolve(dbInstance);
-    const req = indexedDB.open(DB_NAME, DB_VERSION);
+  if (dbPromise) return dbPromise;
+  const pending = new Promise((resolve, reject) => {
+    let req;
+    try {
+      req = indexedDB.open(DB_NAME, DB_VERSION);
+    } catch (err) {
+      reject(err);
+      return;
+    }
     req.onupgradeneeded = (e) => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains(STORE_NAME)) {
@@ -17,22 +26,56 @@ export function openDB() {
       }
     };
     req.onsuccess = (e) => {
-      dbInstance = e.target.result;
-      resolve(dbInstance);
+      const db = e.target.result;
+      const forget = () => {
+        if (dbPromise === pending) dbPromise = null;
+      };
+      db.onclose = forget;
+      // Otra pestaña con una versión nueva de la base: se cede la conexión.
+      db.onversionchange = () => {
+        db.close();
+        forget();
+      };
+      resolve(db);
     };
-    req.onerror = (e) => reject(e.target.error);
+    req.onerror = () => reject(req.error);
+    req.onblocked = () => reject(new Error('IndexedDB blocked'));
   });
+  dbPromise = pending;
+  // Si no se pudo abrir, la próxima vez se vuelve a intentar.
+  pending.catch(() => {
+    if (dbPromise === pending) dbPromise = null;
+  });
+  return pending;
 }
 
-async function readAllRecipes() {
+// Ejecuta una operación sobre el almacén de recetas. Si falla porque la
+// conexión estaba cerrada o se perdió, abre otra y lo intenta una vez más.
+// `run(store)` devuelve la petición; se resuelve con su resultado cuando la
+// transacción termina (así una escritura está guardada de verdad).
+async function withStore(mode, run, retry = true) {
   const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readonly');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.getAll();
-    req.onsuccess = () => resolve(req.result || []);
-    req.onerror = () => reject(req.error);
-  });
+  try {
+    return await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, mode);
+      const req = run(tx.objectStore(STORE_NAME));
+      tx.oncomplete = () => resolve(req.result);
+      tx.onabort = tx.onerror = () => reject(tx.error || req.error || new Error('IndexedDB transaction failed'));
+    });
+  } catch (err) {
+    const lostConnection = err?.name === 'InvalidStateError' || err?.name === 'UnknownError'
+      || /connection|closing|lost/i.test(err?.message || '');
+    if (!retry || !lostConnection) throw err;
+    if (dbPromise) {
+      try { db.close(); } catch {}
+      dbPromise = null;
+    }
+    return withStore(mode, run, false);
+  }
+}
+
+function readAllRecipes() {
+  return withStore('readonly', (store) => store.getAll()).then((list) => list || []);
 }
 
 // Copia en memoria de todas las recetas: el buscador las pide con cada letra
@@ -58,36 +101,15 @@ export async function getAllRecipes() {
 }
 
 export async function getRecipeById(id) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readonly');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.get(Number(id));
-    req.onsuccess = () => resolve(req.result || null);
-    req.onerror = () => reject(req.error);
-  });
+  return (await withStore('readonly', (store) => store.get(Number(id)))) || null;
 }
 
-export async function addRecipeToDB(recipe) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.add(recipe);
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  }).finally(invalidateRecipesCache);
+export function addRecipeToDB(recipe) {
+  return withStore('readwrite', (store) => store.add(recipe)).finally(invalidateRecipesCache);
 }
 
-export async function deleteRecipeFromDB(id) {
-  const db = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction(STORE_NAME, 'readwrite');
-    const store = tx.objectStore(STORE_NAME);
-    const req = store.delete(Number(id));
-    req.onsuccess = () => resolve();
-    req.onerror = () => reject(req.error);
-  }).finally(invalidateRecipesCache);
+export function deleteRecipeFromDB(id) {
+  return withStore('readwrite', (store) => store.delete(Number(id))).finally(invalidateRecipesCache);
 }
 
 // En iPhone/iPad (y Android) se usa la hoja de compartir: desde ahí se puede

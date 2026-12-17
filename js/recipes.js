@@ -1,12 +1,12 @@
-import { state } from './state.js?v=77';
-import { t } from './i18n.js?v=77';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=77';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=77';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=77';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=77';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=77';
-import { searchRecipes } from './search.js?v=77';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=77';
+import { state } from './state.js?v=78';
+import { t } from './i18n.js?v=78';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=78';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=78';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=78';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=78';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=78';
+import { searchRecipes } from './search.js?v=78';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=78';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -584,7 +584,14 @@ export async function saveCurrentWebRecipe() {
     const copy = { ...webRecipe, sourceId: webRecipe.id };
     delete copy.id;
     delete copy.isWeb;
-    const newId = await addRecipeToDB(copy);
+    let newId;
+    try {
+      newId = await addRecipeToDB(copy);
+    } catch (err) {
+      console.error('Foodie: no se pudo guardar la receta', err);
+      showToast(t('toast_save_fail'));
+      return;
+    }
     showToast(t('toast_saved'));
     await refreshAll();
     openRecipeDetail(newId);
@@ -597,12 +604,28 @@ export async function saveCurrentWebRecipe() {
 export async function deleteCurrentRecipe() {
   const recipe = state.currentDetailRecipe;
   if (!recipe || recipe.isWeb) return;
-  await deleteRecipeFromDB(recipe.id);
+  try {
+    await deleteRecipeFromDB(recipe.id);
+  } catch (err) {
+    console.error('Foodie: no se pudo eliminar la receta', err);
+    showToast(t('toast_action_fail'));
+    return;
+  }
   goBack();
+  let undone = false;
   showToast(t('toast_deleted'), {
     label: t('toast_undo'),
     onClick: async () => {
-      await addRecipeToDB({ ...recipe });
+      if (undone) return; // dos toques seguidos no duplican la receta
+      undone = true;
+      try {
+        await addRecipeToDB({ ...recipe });
+      } catch (err) {
+        undone = false;
+        console.error('Foodie: no se pudo restaurar la receta', err);
+        showToast(t('toast_save_fail'));
+        return;
+      }
       await refreshAll();
     }
   });
@@ -647,7 +670,7 @@ export function shareCurrentRecipe() {
   if (navigator.share) {
     navigator.share({ title: state.currentDetailRecipe.nombre, text }).catch(() => {});
   } else {
-    navigator.clipboard?.writeText(text);
+    navigator.clipboard?.writeText(text).catch(() => {});
     showToast(t('toast_shared'));
   }
 }
@@ -660,7 +683,10 @@ function parseIngredientList(text) {
   return parts.map((s) => s.replace(/^[-•*·]\s*/, '').trim()).filter(Boolean);
 }
 
+let isSavingRecipe = false;
+
 export async function saveRecipe() {
+  if (isSavingRecipe) return; // un doble toque no crea la receta dos veces
   const nameInput = document.getElementById('rec-name');
   const nombre = (nameInput?.value || '').trim();
   if (!nombre) {
@@ -686,7 +712,18 @@ export async function saveRecipe() {
     imagen: state.draftImage || ''
   };
 
-  const newId = await addRecipeToDB(nueva);
+  let newId;
+  isSavingRecipe = true;
+  try {
+    newId = await addRecipeToDB(nueva);
+  } catch (err) {
+    // El formulario no se borra: lo escrito sigue ahí para intentarlo otra vez.
+    console.error('Foodie: no se pudo guardar la receta', err);
+    showToast(t('toast_save_fail'));
+    return;
+  } finally {
+    isSavingRecipe = false;
+  }
 
   ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes', 'import-recipe-url']
     .forEach((id) => {
@@ -740,7 +777,9 @@ function getRecentIds() {
 function rememberRecent(id) {
   if (id === undefined || id === null) return;
   const ids = [String(id), ...getRecentIds().filter((x) => x !== String(id))].slice(0, RECENT_MAX);
-  localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+  try {
+    localStorage.setItem(RECENT_KEY, JSON.stringify(ids));
+  } catch {} // solo es la lista de recientes: no merece un aviso
 }
 
 function greetingKey(date = new Date()) {
