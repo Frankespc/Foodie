@@ -1,12 +1,12 @@
-import { state } from './state.js?v=76';
-import { t } from './i18n.js?v=76';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=76';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=76';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=76';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=76';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=76';
-import { searchRecipes } from './search.js?v=76';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=76';
+import { state } from './state.js?v=77';
+import { t } from './i18n.js?v=77';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=77';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=77';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=77';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=77';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=77';
+import { searchRecipes } from './search.js?v=77';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=77';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -524,7 +524,7 @@ export function openRecipeDetailObject(rec) {
   if (stepsEl) {
     const lines = splitStepsIntoLines(rec.pasos);
     const stepsHtml = lines
-      .map((line, i) => `<div class="step-line"><strong>${i + 1}.</strong> ${escapeHtml(line.replace(/^\d+[\.\)]\s*/, ''))}</div>`)
+      .map((line, i) => `<div class="step-line"><strong>${i + 1}.</strong> ${escapeHtml(line)}</div>`)
       .join('');
     stepsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_steps'))}</div>${stepsHtml}`;
   }
@@ -629,7 +629,7 @@ function buildShareText(rec) {
   const ings = rec.ingredientes || [];
   if (ings.length) blocks.push(`${t('detail_ings')}\n${ings.map((i) => `- ${i}`).join('\n')}`);
 
-  const steps = splitStepsIntoLines(rec.pasos).map((s) => s.replace(/^\d+[\.\)]\s*/, ''));
+  const steps = splitStepsIntoLines(rec.pasos);
   if (steps.length) blocks.push(`${t('detail_steps')}\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}`);
 
   // La fuente (un enlace en las notas) va aparte, al final.

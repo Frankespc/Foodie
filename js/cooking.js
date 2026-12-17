@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=76';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=76';
-import { hasIngredient } from './pantry.js?v=76';
+import { t } from './i18n.js?v=77';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=77';
+import { hasIngredient } from './pantry.js?v=77';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -156,7 +156,7 @@ export function openCookingOverlay(rec, onClose) {
   onCloseCallback = onClose;
   clearTimeout(hideTimer);
 
-  const lines = splitStepsIntoLines(rec.pasos).map((line) => line.replace(/^\d+[\.\)]\s*/, ''));
+  const lines = splitStepsIntoLines(rec.pasos);
   const ings = rec.ingredientes || [];
 
   // Fondo: la foto desenfocada con un tono cálido, o un degradado si no hay foto.

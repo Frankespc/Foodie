@@ -29,16 +29,32 @@ export function normalizeText(str) {
     .trim();
 }
 
+// Muchas recetas (sobre todo de TheMealDB) traen marcas sueltas entre los
+// pasos: "step 1", "STEP 2", "Paso 3", "1", "1.", "▢", o títulos como
+// "DIRECTIONS:". No son pasos: se quitan, y también la numeración al
+// principio de cada paso ("1. Precalienta…", "Step 2: Mix…"), porque la
+// app pone la suya.
+const STEP_MARKER_RE = /^(?:(?:step|paso|etapa)\s*\d+|\d+)\s*[.:)\-–—]?$/i;
+const STEP_BULLET_RE = /^[▢☐□■•·*\-–—]+$/;
+const STEPS_HEADING_RE = /^(?:directions?|instructions?|method|preparation|procedure|steps|instrucciones|preparaci[oó]n|elaboraci[oó]n|procedimiento|pasos|modo de preparaci[oó]n)\s*:?$/i;
+const STEP_PREFIX_RE = /^(?:(?:step|paso|etapa)\s*\d+\s*[.:)\-–—]?\s+|\d+[.)](?!\d)\s*|[▢☐□•·*]\s*)/i;
+
+function cleanStepLine(line) {
+  const s = line.trim();
+  if (!s || STEP_MARKER_RE.test(s) || STEP_BULLET_RE.test(s) || STEPS_HEADING_RE.test(s)) return '';
+  return s.replace(STEP_PREFIX_RE, '').trim();
+}
+
 export function splitStepsIntoLines(stepsText) {
   if (!stepsText) return [];
-  const byNewline = String(stepsText)
-    .split(/\r?\n+/)
-    .map((s) => s.trim())
-    .filter(Boolean);
-  if (byNewline.length > 1) return byNewline;
+  const rawLines = String(stepsText).split(/\r?\n+/).filter((s) => s.trim());
+  const byNewline = rawLines.map(cleanStepLine).filter(Boolean);
+  // Varias líneas (aunque al quitar las marcas quede una): un paso por línea.
+  if (byNewline.length > 1 || (rawLines.length > 1 && byNewline.length)) return byNewline;
+  // Un solo párrafo: se separa por frases.
   return String(stepsText)
     .split(/(?<=\.)\s+(?=[A-ZÁÉÍÓÚÑ0-9])/)
-    .map((s) => s.trim())
+    .map(cleanStepLine)
     .filter(Boolean);
 }
 
