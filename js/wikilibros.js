@@ -9,7 +9,7 @@
 // procedimiento=…}}; las más antiguas, secciones «== Ingredientes ==» y
 // «== Preparación ==». Se aceptan las dos formas.
 
-import { normalizeText } from './utils.js?v=81';
+import { normalizeText } from './utils.js?v=82';
 
 const API = 'https://es.wikibooks.org/w/api.php';
 const PAGE_URL = 'https://es.wikibooks.org/wiki/';
@@ -42,7 +42,7 @@ export async function searchWikilibros(query) {
       .sort((a, b) => (a.index || 0) - (b.index || 0))
       .map(pageToRecipe)
       .filter(Boolean);
-    await addWikipediaPhotos(recipes);
+    await addMissingPhotos(recipes);
     return recipes;
   } catch {
     return [];
@@ -114,10 +114,31 @@ function looksLikeSameDish(searched, found) {
   return a.some((x) => b.some((y) => x === y || (x.length >= 5 && editDistance(x, y) <= 2)));
 }
 
-async function addWikipediaPhotos(recipes) {
+// Primero la foto del artículo de Wikipedia (una sola petición para todas)
+// y, para las que siguen sin foto, una de Wikimedia Commons (una petición
+// por receta, pocas a la vez para que Wikimedia no las rechace).
+const COMMONS_PARALLEL = 4;
+
+async function addMissingPhotos(recipes) {
   const missing = recipes.filter((r) => !r.imagen);
   if (!missing.length) return;
   const candidates = new Map(missing.map((r) => [r, photoCandidates(r.nombre)]));
+  const fromWikipedia = await wikipediaPhotos(candidates);
+  const queue = missing.filter((recipe) => {
+    recipe.imagen = fromWikipedia.get(recipe) || '';
+    return !recipe.imagen;
+  });
+  const worker = async () => {
+    for (let recipe = queue.shift(); recipe; recipe = queue.shift()) {
+      recipe.imagen = await commonsPhoto(candidates.get(recipe));
+    }
+  };
+  await Promise.all(Array.from({ length: COMMONS_PARALLEL }, worker));
+}
+
+// Wikipedia en español: todas las recetas en una sola petición.
+async function wikipediaPhotos(candidates) {
+  const found = new Map();
   const titles = [...new Set([...candidates.values()].flat())].slice(0, 50);
   const params = new URLSearchParams({
     action: 'query',
@@ -132,7 +153,7 @@ async function addWikipediaPhotos(recipes) {
   });
   try {
     const res = await fetch(`${WIKIPEDIA_API}?${params}`, { signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS) });
-    if (!res.ok) return;
+    if (!res.ok) return found;
     const q = (await res.json())?.query || {};
     const normalized = new Map((q.normalized || []).map((x) => [x.from, x.to]));
     const redirects = new Map((q.redirects || []).map((x) => [x.from, x.to]));
@@ -144,14 +165,74 @@ async function addWikipediaPhotos(recipes) {
         if (target !== n && !looksLikeSameDish(c, target)) continue;
         const photo = photos.get(target);
         if (photo) {
-          recipe.imagen = photo.replace(/\?.*$/, '');
+          found.set(recipe, photo.replace(/\?.*$/, ''));
           break;
         }
       }
     });
   } catch {
-    // Sin fotos extra: la receta se muestra igual, con el icono.
+    // Sin foto de Wikipedia: queda la de Commons o el icono.
   }
+  return found;
+}
+
+// ----- Fotos de Wikimedia Commons -----
+//
+// Commons tiene fotos de muchos más platos que Wikipedia («Arroz con
+// pollo», «Tarta selva negra»…), pero su buscador devuelve también fotos
+// que solo mencionan las palabras («Sándwiches de pollo con tomate» para
+// «Pollo con tomate»). Por eso el nombre del archivo tiene que empezar por
+// el nombre del plato, sin contar «de», «con»… ni plurales: «Tarta de la
+// Selva Negra.JPG» vale para «Tarta selva negra»; «Arroz con pollo
+// asado.jpg», para «Arroz con pollo».
+
+const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
+
+const stem = (w) => w.replace(/(?:es|s)$/, '');
+const dishWords = (text) => normalizeText(text).split(' ').filter((w) => w && !CONNECTOR_RE.test(w)).map(stem);
+
+function fileStartsWith(fileTitle, candidate) {
+  const file = dishWords(fileTitle.replace(/^[^:]*:/, '').replace(/\.[a-z0-9]+$/i, ''));
+  const dish = dishWords(candidate);
+  return dish.length > 0 && dish.every((w, i) => file[i] === w);
+}
+
+async function commonsPhoto(candidates) {
+  // Un nombre de una sola palabra («Colegial», «Rondon») solo si es un tipo
+  // de plato conocido: si no, sale cualquier cosa que se llame igual.
+  const usable = candidates.filter((c) => dishWords(c).length >= 2 || DISH_HEADS.has(normalizeText(c)));
+  if (!usable.length) return '';
+  // Se busca la versión más corta («Pechuga de pollo al microondas» →
+  // «Pechuga de pollo»), que encuentra más fotos, y se prefiere la que
+  // coincide con el nombre más largo.
+  const query = usable[usable.length - 1];
+  const params = new URLSearchParams({
+    action: 'query',
+    format: 'json',
+    formatversion: '2',
+    origin: '*',
+    generator: 'search',
+    gsrnamespace: '6',
+    gsrsearch: `${query} filetype:bitmap`,
+    gsrlimit: '10',
+    prop: 'imageinfo',
+    iiprop: 'url',
+    iiurlwidth: '700'
+  });
+  try {
+    const res = await fetch(`${COMMONS_API}?${params}`, { signal: AbortSignal.timeout(PHOTO_TIMEOUT_MS) });
+    if (!res.ok) return '';
+    const files = ((await res.json())?.query?.pages || [])
+      .filter((p) => p.imageinfo?.[0]?.thumburl)
+      .sort((a, b) => (a.index || 0) - (b.index || 0));
+    for (const c of usable) {
+      const file = files.find((p) => fileStartsWith(p.title, c));
+      if (file) return file.imageinfo[0].thumburl.replace(/\?.*$/, '');
+    }
+  } catch {
+    // Sin foto de Commons: la receta se muestra igual, con el icono.
+  }
+  return '';
 }
 
 function pageToRecipe(page) {

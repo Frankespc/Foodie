@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=81';
-import { state } from './state.js?v=81';
-import { showToast, normalizeText } from './utils.js?v=81';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=81';
-import { searchWikilibros } from './wikilibros.js?v=81';
+import { t } from './i18n.js?v=82';
+import { state } from './state.js?v=82';
+import { showToast, normalizeText } from './utils.js?v=82';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=82';
+import { searchWikilibros } from './wikilibros.js?v=82';
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
