@@ -1,4 +1,4 @@
-import { state } from './state.js?v=105';
+import { state } from './state.js?v=106';
 
 export const I18N = {
   es: {
