@@ -1,10 +1,11 @@
-import { state } from './state.js?v=88';
-import { applyTranslations, t } from './i18n.js?v=88';
-import { exportDB, importDB } from './db.js?v=88';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=88';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=88';
-import { ingredientsReady } from './ingredients.js?v=88';
-import { utensilsReady } from './utensils.js?v=88';
+import { state } from './state.js?v=89';
+import { applyTranslations, t } from './i18n.js?v=89';
+import { exportDB, importDB } from './db.js?v=89';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=89';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=89';
+import { ingredientsReady } from './ingredients.js?v=89';
+import { utensilsReady } from './utensils.js?v=89';
+import { measuresReady } from './measures.js?v=89';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -13,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=88';
+} from './navigation.js?v=89';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -22,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=88';
+} from './shortcuts.js?v=89';
 import {
   getMissingIngredients,
   renderPantry,
@@ -30,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=88';
+} from './pantry.js?v=89';
 import {
   renderRecipes,
   setFilter,
@@ -47,7 +48,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=88';
+} from './recipes.js?v=89';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -321,7 +322,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   } catch {}
   // El diccionario de ingredientes (grupos, «te falta») antes de pintar.
   // Los botones ya funcionan mientras tanto: bindEvents va antes.
-  await Promise.all([ingredientsReady, utensilsReady]);
+  await Promise.all([ingredientsReady, utensilsReady, measuresReady]);
   try {
     await refreshAll();
   } catch (err) {

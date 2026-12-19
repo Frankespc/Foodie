@@ -1,4 +1,5 @@
-// Comprueba data/ingredientes.json y data/utensilios.json antes de publicarlos:
+// Comprueba data/ingredientes.json, data/utensilios.json y data/medidas.json
+// antes de publicarlos:
 //   node tools/validar-ingredientes.mjs
 //
 // - cada ingrediente tiene id único, categoría y unidad válidas, y nombre en
@@ -8,7 +9,10 @@
 // - ningún nombre (ni su plural) pertenece a dos ingredientes distintos en el
 //   mismo idioma, salvo las palabras declaradas en «ambiguos»;
 // - utensilios: id único, nombre en los dos idiomas, países válidos, ningún
-//   nombre repetido, y ninguno que también sea un ingrediente.
+//   nombre repetido, y ninguno que también sea un ingrediente;
+// - medidas: id único, tipo válido, equivalencia («base») en las de volumen,
+//   peso y tiempo, ningún nombre repetido ni compartido con un ingrediente o
+//   un utensilio, y toda «unidad» de los ingredientes existe como medida.
 
 import { readFileSync } from 'node:fs';
 
@@ -107,10 +111,43 @@ for (const u of tools.utensilios) {
   }
 }
 
+// ----- Medidas -----
+const meas = JSON.parse(readFileSync(new URL('../data/medidas.json', import.meta.url), 'utf8'));
+const measCountries = new Set(meas.paises);
+const measTypes = new Set(meas.tipos);
+const measIds = new Set();
+const measOwner = new Map();
+for (const m of meas.medidas) {
+  const where = `medida «${m.id}»`;
+  if (!/^[a-z0-9_]+$/.test(m.id || '')) err(`${where}: id no válido`);
+  if (measIds.has(m.id)) err(`${where}: id repetido`);
+  measIds.add(m.id);
+  if (!measTypes.has(m.tipo)) err(`${where}: tipo desconocido «${m.tipo}»`);
+  if (['volumen', 'peso', 'tiempo'].includes(m.tipo) && !(m.base > 0)) err(`${where}: falta «base» (su valor en ml, g o segundos)`);
+  if (!m.es || !m.en) err(`${where}: falta el nombre en español o en inglés`);
+  for (const lang of ['es', 'en']) {
+    for (const [name, list] of Object.entries(m[`${lang}_alt`] || {})) {
+      if (!Array.isArray(list)) err(`${where}: «${name}» debe llevar una lista de países`);
+      else list.filter((c) => !measCountries.has(c)).forEach((c) => err(`${where}: país desconocido «${c}» en «${name}»`));
+    }
+  }
+  // Una abreviatura puede ser igual en los dos idiomas («kg»): se compara
+  // con todas las medidas, sin separar por idioma.
+  const names = new Set(['es', 'en'].flatMap((lang) => [m[lang], ...Object.keys(m[`${lang}_alt`] || {})]).map(normalize));
+  for (const k of names) {
+    const prev = measOwner.get(k);
+    if (prev && prev !== m.id) err(`«${k}» está en las medidas «${prev}» y «${m.id}»`);
+    if (!prev) measOwner.set(k, m.id);
+    if (ingNames.has(key(k))) err(`«${k}» es a la vez medida («${m.id}») e ingrediente`);
+    if (toolOwner.has(key(k))) err(`«${k}» es a la vez medida («${m.id}») y utensilio`);
+  }
+}
+data.unidades.filter((u) => !measIds.has(u)).forEach((u) => err(`la unidad «${u}» de los ingredientes no existe en medidas.json`));
+
 const total = data.ingredientes.length;
 const perCat = data.categorias.map((c) => `${c.emoji} ${c.es}: ${data.ingredientes.filter((i) => i.cat === c.id).length}`);
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${total} ingredientes y ${tools.utensilios.length} utensilios sin problemas\n  ${perCat.join('\n  ')}`);
+console.log(`✓ ${total} ingredientes, ${tools.utensilios.length} utensilios y ${meas.medidas.length} medidas sin problemas\n  ${perCat.join('\n  ')}`);

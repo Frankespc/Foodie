@@ -1,6 +1,8 @@
-import { t } from './i18n.js?v=88';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=88';
-import { hasIngredient } from './pantry.js?v=88';
+import { t } from './i18n.js?v=89';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=89';
+import { hasIngredient } from './pantry.js?v=89';
+import { quantityRanges } from './measures.js?v=89';
+import { ingredientLines } from './utensils.js?v=89';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -8,14 +10,16 @@ import { hasIngredient } from './pantry.js?v=88';
 // =========================================================
 
 // Cantidades que se resaltan en negrita: "200 g", "2 tazas", "1/2", "180°C",
-// "10-15 min"... (el grupo exterior es el único que captura, para split()).
-const QTY_RE = /((?<![A-Za-z0-9])(?:\d+(?:[.,]\d+)?(?:\/\d+)?|[½¼¾⅓⅔⅛])(?:\s*(?:-|–|a|to)\s*\d+(?:[.,]\d+)?)?(?:\s*°\s*[CF]?(?![a-z])|\s*(?:kg|g|gr|mg|ml|cl|l|lb|lbs|oz|tazas?|cups?|cucharadas?|cucharaditas?|cdas?|cditas?|tbsp|tsp|minutos?|mins?|horas?|hrs?|hours?|minutes?|segundos?|seconds?|grados|degrees)(?![a-záéíóúñ]))?)/gi;
-
+// "10-15 min"... Las medidas salen del diccionario (measures.js).
 function withQuantities(text) {
-  return String(text ?? '')
-    .split(QTY_RE)
-    .map((part, i) => (i % 2 ? `<strong>${escapeHtml(part)}</strong>` : escapeHtml(part)))
-    .join('');
+  const str = String(text ?? '');
+  let html = '';
+  let pos = 0;
+  for (const { start, end } of quantityRanges(str)) {
+    html += escapeHtml(str.slice(pos, start)) + `<strong>${escapeHtml(str.slice(start, end))}</strong>`;
+    pos = end;
+  }
+  return html + escapeHtml(str.slice(pos));
 }
 
 const CHEF_HAT_SVG = '<svg width="22" height="22" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg>';
@@ -157,7 +161,8 @@ export function openCookingOverlay(rec, onClose) {
   clearTimeout(hideTimer);
 
   const lines = splitStepsIntoLines(rec.pasos);
-  const ings = rec.ingredientes || [];
+  // Sin las líneas que solo nombran utensilios («Fuente de horno»).
+  const ings = ingredientLines(rec.ingredientes || []);
 
   // Fondo: la foto desenfocada con un tono cálido, o un degradado si no hay foto.
   const bg = overlay.querySelector('.cook-bg');
