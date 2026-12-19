@@ -1,21 +1,19 @@
-import { t } from './i18n.js?v=102';
-import { state } from './state.js?v=102';
-import { showToast, normalizeText } from './utils.js?v=102';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=102';
-import { searchWikilibros } from './wikilibros.js?v=102';
-import { cleanRecipe, detectLanguage } from './cleaner.js?v=102';
-import { organizeRecipe } from './organizer.js?v=102';
-import { ingredientsReady } from './ingredients.js?v=102';
-import { utensilsReady } from './utensils.js?v=102';
-import { measuresReady } from './measures.js?v=102';
+import { t } from './i18n.js?v=103';
+import { state } from './state.js?v=103';
+import { showToast, normalizeText } from './utils.js?v=103';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=103';
+import { searchWikilibros } from './wikilibros.js?v=103';
+import { prepareRecipe } from './pipeline.js?v=103';
+import { ingredientsReady } from './ingredients.js?v=103';
+import { utensilsReady } from './utensils.js?v=103';
+import { measuresReady } from './measures.js?v=103';
 
-// Las recetas de fuera pasan por el organizador (organizer.js: qué es cada
-// línea) y el limpiador (cleaner.js: cada línea), con los tres diccionarios
-// ya cargados.
+// Las recetas de fuera pasan por el organizador, el limpiador y el traductor
+// (pipeline.js), con los tres diccionarios ya cargados.
 const dictionariesReady = Promise.all([ingredientsReady, utensilsReady, measuresReady]);
 const cleanAll = async (recipes) => {
   await dictionariesReady;
-  return recipes.map((r) => cleanRecipe(organizeRecipe(r), state.currentLang));
+  return recipes.map((r) => prepareRecipe(r, state.currentLang));
 };
 
 export function mapMealDbToRecipe(meal) {
@@ -769,10 +767,9 @@ export async function extractRecipeFromUrl() {
     // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
     // idioma de la app.
     await dictionariesReady;
-    const organized = organizeRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') });
-    const cleaned = cleanRecipe({ ...organized, idioma: detectLanguage(organized.ingredientesOrganizados) }, state.currentLang);
-    set('rec-ing', cleaned.ingredientes.join('\n'));
-    set('rec-steps', organized.pasos);
+    const prepared = prepareRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') }, state.currentLang);
+    set('rec-ing', prepared.ingredientes.join('\n'));
+    set('rec-steps', prepared.pasos);
     set('rec-notes', url);
     setDraftRecipeImage(recipe.image);
     document.getElementById('rec-name')?.removeAttribute('aria-invalid');

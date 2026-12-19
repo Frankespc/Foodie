@@ -1,16 +1,16 @@
-import { state } from './state.js?v=102';
-import { t } from './i18n.js?v=102';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=102';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=102';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=102';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=102';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=102';
-import { searchRecipes } from './search.js?v=102';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=102';
-import { utensilsOfRecipe } from './utensils.js?v=102';
-import { ingredientLines, isSectionLine, organizeRecipe, ORGANIZER_VERSION } from './organizer.js?v=102';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=102';
-import { cleanRecipe, CLEANER_VERSION } from './cleaner.js?v=102';
+import { state } from './state.js?v=103';
+import { t } from './i18n.js?v=103';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=103';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=103';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=103';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=103';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=103';
+import { searchRecipes } from './search.js?v=103';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=103';
+import { utensilsOfRecipe } from './utensils.js?v=103';
+import { ingredientLines, isSectionLine } from './organizer.js?v=103';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=103';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=103';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -559,12 +559,9 @@ function renderDetailIngredients(rec) {
 
 export function openRecipeDetailObject(rec) {
   if (!rec) return;
-  // Ordenada en otro idioma (se cambió el de la app) o con un organizador o
-  // un limpiador anterior: se vuelve a organizar y limpiar desde el original.
-  if (rec.limpieza && (rec.limpieza.lang !== state.currentLang || rec.limpieza.version !== CLEANER_VERSION
-    || rec.organizacion?.version !== ORGANIZER_VERSION)) {
-    rec = cleanRecipe(organizeRecipe(rec), state.currentLang);
-  }
+  // Preparada en otro idioma (se cambió el de la app) o con un organizador,
+  // limpiador o traductor anterior: se rehace desde el original.
+  if (needsPreparing(rec, state.currentLang)) rec = prepareRecipe(rec, state.currentLang);
   state.currentDetailRecipe = rec;
   servingsChoice = null;
   showOriginal = false;

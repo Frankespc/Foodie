@@ -97,7 +97,11 @@ js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes e
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
 js/organizer.js  Organizador: qué es cada línea de la receta (títulos, utensilios, pasos)
-js/cleaner.js    Limpiador: ordena con los diccionarios las recetas que llegan de fuera
+js/cleaner.js    Limpiador: entiende cada línea de ingredientes y la deja limpia en su idioma
+js/translator.js Traductor: pasa al idioma de la app lo que entendió el limpiador
+js/grammar.js    Gramática: género, plural, concordancia y orden de las palabras (es/en)
+js/converter.js  Conversor de medidas (libras y onzas → gramos)
+js/pipeline.js   Orden de los pasos: organizador → limpiador → traductor
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -208,8 +212,8 @@ como llegó, y decide qué es cada línea:
   en una sección.
 
 No cambia el orden de los ingredientes (en una receta suele ser el de los
-pasos) ni el texto de cada línea, que es cosa del limpiador: también traduce
-los títulos, con las `secciones` de `data/medidas.json` (masa, relleno,
+pasos) ni el texto de cada línea, que es cosa del limpiador. El traductor
+traduce los títulos, con las `secciones` de `data/medidas.json` (masa, relleno,
 salsa… con su género) o el nombre de un ingrediente: «For the filling» →
 «Para el relleno», «FOR THE CHICKEN» → «PARA EL POLLO», «To serve» → «Para
 servir». Un título que no conoce se queda como venía. Guarda lo que
@@ -218,15 +222,29 @@ llegó (`ingredientesOriginal`, `pasosOriginal`) y deja en
 `ORGANIZER_VERSION`, las recetas guardadas se vuelven a organizar al abrirlas.
 Pruebas: `node tools/probar-organizador.mjs`.
 
-## Limpiador de recetas
+## Limpiador y traductor de recetas
 
 Toda receta que llega de fuera (TheMealDB, Wikilibros, un enlace importado)
-pasa por el organizador y después por `js/cleaner.js`, que lee cada línea de ingredientes con los tres
-diccionarios: cantidad, medida, ingrediente y preparación. El medidas.json
-incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
+pasa por tres pasos, en este orden (`js/pipeline.js`):
 
-- **Otro idioma** (TheMealDB, en inglés, con la app en español): si entiende
-  la línea entera, la escribe en español y con medidas métricas
+1. **Organizador** (`js/organizer.js`): qué es cada línea de la receta.
+2. **Limpiador** (`js/cleaner.js`): lee cada línea de ingredientes con los
+   tres diccionarios (cantidad, medida, ingrediente y preparación) y la deja
+   limpia en su idioma. El medidas.json incluye para eso las
+   `preparaciones` (picado, en cubos, rallado, grande…).
+3. **Traductor** (`js/translator.js`): solo si la receta está en otro
+   idioma que la app. No vuelve a leer el texto: escribe en el otro idioma lo
+   que entendió el limpiador (`analyzeLine`).
+
+La **gramática** (`js/grammar.js`: género, plural, concordancia, orden de
+las palabras) y el **conversor** (`js/converter.js`: libras y onzas a
+gramos) no son pasos: son herramientas que usan el limpiador y el traductor.
+Por ahora el traductor convierte a gramos al pasar al español, como antes de
+separarlos.
+
+- **Otro idioma** (TheMealDB, en inglés, con la app en español): el
+  traductor, si el limpiador entendió la línea entera, la escribe en español
+  y con medidas métricas
   («1tblsp chopped Onion» → «1 cucharada de cebolla picada», «1 lb Minced
   Beef» → «455 g de carne molida»). Si queda alguna palabra que no entiende,
   traduce solo la medida y deja el ingrediente como venía, para no cambiar
@@ -238,8 +256,9 @@ incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
 - **Español con la app en español**: solo unifica abreviaturas («2 cdas.» →
   «2 cucharadas»), el singular y plural y la forma de los números; respeta
   las palabras del autor («lonchas», «atado», «bote»).
-- Títulos («Para el relleno:») y utensilios se dejan igual.
-- Los pasos no se tocan: son texto libre y harían falta un traductor.
+- Títulos («Para el relleno:») y utensilios se dejan igual, salvo que el
+  traductor pase los títulos al otro idioma.
+- Los pasos no se tocan: son texto libre.
 
 ### Cómo lee cada línea
 
@@ -266,16 +285,18 @@ pero con reglas y los diccionarios en vez de un modelo entrenado:
    confianza 1 se reescribe la línea entera; si no, se traduce únicamente la
    medida (o, si la línea está en español, se ordena en español). Cada receta
    guarda en `limpieza` cuántas líneas entendió y la confianza media.
-5. **Escribir** en el idioma de la app: concordancia en español («hojas de
+5. **Escribir** (`writeIngredient` de `grammar.js`), en el idioma de la
+   receta el limpiador y en el de la app el traductor: concordancia en español («hojas de
    cilantro picadas»), estilo inglés («1 large onion, chopped»), incontables
    sin plural («albahaca», «rice»), medidas métricas en español.
 
-Cada línea limpia se guarda en memoria (`lineCache`), así que volver a
-pintar una receta no repite el trabajo.
+Cada línea limpia o traducida se guarda en memoria (`lineCache`), así que
+volver a pintar una receta no repite el trabajo.
 
 El original se guarda en `ingredientesOriginal` y el detalle de la receta
 muestra «Ver original» si algo cambió. Si se cambia el idioma de la app, la
-receta se vuelve a limpiar desde el original. Las pruebas están en
+receta se vuelve a preparar desde el original (también si cambia
+`CLEANER_VERSION`, `TRANSLATOR_VERSION` u `ORGANIZER_VERSION`). Las pruebas están en
 `tools/probar-limpiador.mjs` (`node tools/probar-limpiador.mjs`): al
 arreglar un caso, añade la línea que lo motivó.
 
