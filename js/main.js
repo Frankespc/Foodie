@@ -1,11 +1,11 @@
-import { state } from './state.js?v=103';
-import { applyTranslations, t } from './i18n.js?v=103';
-import { exportDB, importDB } from './db.js?v=103';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=103';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=103';
-import { ingredientsReady } from './ingredients.js?v=103';
-import { utensilsReady } from './utensils.js?v=103';
-import { measuresReady } from './measures.js?v=103';
+import { state } from './state.js?v=104';
+import { applyTranslations, t } from './i18n.js?v=104';
+import { exportDB, importDB } from './db.js?v=104';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=104';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=104';
+import { ingredientsReady } from './ingredients.js?v=104';
+import { utensilsReady } from './utensils.js?v=104';
+import { measuresReady } from './measures.js?v=104';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=103';
+} from './navigation.js?v=104';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=103';
+} from './shortcuts.js?v=104';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=103';
+} from './pantry.js?v=104';
 import {
   renderRecipes,
   setFilter,
@@ -51,7 +51,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=103';
+} from './recipes.js?v=104';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -60,6 +60,16 @@ function setLanguage(lang) {
   applyTranslations();
   updateSyncLabel();
   updateCatalogCountPill();
+  refreshAll();
+}
+
+// Medidas de las recetas de internet: métricas, imperiales u originales. Las
+// recetas abiertas después se vuelven a preparar con el nuevo ajuste.
+function setUnits(units) {
+  if (!['metric', 'imperial', 'original'].includes(units)) return;
+  state.units = units;
+  storeLocal('foodie_units', units);
+  applyTranslations();
   refreshAll();
 }
 
@@ -243,6 +253,7 @@ function bindEvents() {
   // Ajustes
   document.getElementById('lang-es')?.addEventListener('click', () => setLanguage('es'));
   document.getElementById('lang-en')?.addEventListener('click', () => setLanguage('en'));
+  for (const u of ['metric', 'imperial', 'original']) document.getElementById(`units-${u}`)?.addEventListener('click', () => setUnits(u));
 
   // Los nombres de los atajos se guardan solos al terminar de escribir.
   ['cfg-read-shortcut', 'cfg-write-shortcut'].forEach((id) => {

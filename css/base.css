@@ -603,6 +603,11 @@ html.no-apple .apple-only {
   flex-shrink: 0;
 }
 
+/* Tres opciones (Medidas): algo más ancho */
+.settings-segment-wide {
+  width: 216px;
+}
+
 .settings-segment .seg-btn.active {
   background: var(--settings-seg-active);
 }

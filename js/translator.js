@@ -12,16 +12,16 @@
 // - Títulos de sección: «For the filling:» → «Para el relleno:».
 // - Los pasos no se traducen: son texto libre.
 
-import { normalizeText } from './utils.js?v=103';
-import { findIngredients, getIngredient } from './ingredients.js?v=103';
-import { isUtensilLine } from './utensils.js?v=103';
-import { isSectionLine } from './organizer.js?v=103';
-import { getSections } from './measures.js?v=103';
-import { analyzeLine, cleanLine, getPrepIndex } from './cleaner.js?v=103';
-import { capitalize, isFeminine, foundPlural, pluralName, writeIngredient, writeJuice } from './grammar.js?v=103';
-import { toMetric } from './converter.js?v=103';
+import { normalizeText } from './utils.js?v=104';
+import { findIngredients, getIngredient } from './ingredients.js?v=104';
+import { isUtensilLine } from './utensils.js?v=104';
+import { isSectionLine } from './organizer.js?v=104';
+import { getSections } from './measures.js?v=104';
+import { analyzeLine, cleanLine, getPrepIndex } from './cleaner.js?v=104';
+import { capitalize, isFeminine, foundPlural, pluralName, writeIngredient, writeJuice } from './grammar.js?v=104';
 
-export const TRANSLATOR_VERSION = 1;
+// 2: las medidas se traducen tal cual; las cambia el conversor.
+export const TRANSLATOR_VERSION = 2;
 
 // ----- Títulos de sección -----
 // Qué títulos son lo decide el organizador; aquí solo se traducen: «For the filling:» → «Para el relleno:», «FOR THE
@@ -97,6 +97,7 @@ function translateLineUncached(raw, from, to) {
   // limpia como con la app en español (sin pasar la cantidad del paréntesis
   // delante).
   if (from === 'es' && (!a.ids.length || a.confidence < 1 || !a.joined)) return { ...cleanLine(raw, 'es'), confidence: a.confidence };
-  // (Al español, en gramos y mililitros: el conversor.)
-  return writeIngredient(a, to, to === 'es' ? toMetric : null);
+  // Las medidas se traducen tal cual («1 lb» → «1 libra»): cambiarlas es
+  // cosa del conversor, según el ajuste de medidas.
+  return writeIngredient(a, to);
 }
