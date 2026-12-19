@@ -1,4 +1,4 @@
-import { state } from './state.js?v=87';
+import { state } from './state.js?v=88';
 
 export const I18N = {
   es: {
@@ -111,6 +111,7 @@ export const I18N = {
     no_pantry_desc_generic: 'Añade ingredientes con la barra de arriba.',
     detail_missing: (list) => `Faltan en Groceries: ${list}`,
     detail_ings: 'Ingredientes',
+    detail_utensils: 'Utensilios',
     detail_steps: 'Preparación',
     detail_servings: (s) => `${s} porciones`,
     detail_prep: (t) => `Prep. ${t}`,
@@ -259,6 +260,7 @@ export const I18N = {
     no_pantry_desc_generic: 'Add ingredients using the bar above.',
     detail_missing: (list) => `Missing in Groceries: ${list}`,
     detail_ings: 'Ingredients',
+    detail_utensils: 'Equipment',
     detail_steps: 'Preparation',
     detail_servings: (s) => `${s} servings`,
     detail_prep: (t) => `Prep ${t}`,

@@ -94,6 +94,7 @@ js/recipes.js     Recetario, página de la receta y guardado
 js/cooking.js     Modo cocina
 js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de ingredientes
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
+js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -103,7 +104,8 @@ js/state.js       Estado compartido
 js/utils.js       Utilidades (avisos, normalizar texto...)
 sw.js             Service worker: guarda la app para usarla sin internet
 data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
-tools/validar-ingredientes.mjs  Comprueba el diccionario
+data/utensilios.json    Diccionario de utensilios (ver abajo)
+tools/validar-ingredientes.mjs  Comprueba los dos diccionarios
 icons/            Iconos de la pantalla de inicio
 ```
 
@@ -128,6 +130,17 @@ Avisa si un nombre está en dos ingredientes, si falta un idioma o si un país,
 una unidad o una variante no existe. Las palabras que de verdad cambian de
 significado según el país (pimentón, fideo, habichuela) van en `ambiguos`.
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
+
+## Diccionario de utensilios
+
+`data/utensilios.json` tiene el mismo formato (nombre en español e inglés y
+nombres por país) más `comun` (lo tiene casi cualquier cocina). Va aparte
+porque un utensilio nunca debe salir en Groceries ni en «te falta». Cada
+receta muestra los utensilios que nombran sus pasos («precalienta el horno»)
+y sus líneas de ingredientes que solo son utensilios («Fuente de horno»), que
+dejan de contar como ingredientes. Las palabras que forman parte de un
+ingrediente no cuentan: «pan de molde» no es un molde. El mismo validador lo
+comprueba, y avisa si un nombre es a la vez utensilio e ingrediente.
 
 ## Publicar un cambio: subir la versión
 

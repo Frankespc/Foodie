@@ -1,4 +1,4 @@
-// Comprueba data/ingredientes.json antes de publicarlo:
+// Comprueba data/ingredientes.json y data/utensilios.json antes de publicarlos:
 //   node tools/validar-ingredientes.mjs
 //
 // - cada ingrediente tiene id único, categoría y unidad válidas, y nombre en
@@ -6,7 +6,9 @@
 // - los países de las variantes regionales existen en la lista de países;
 // - «de» apunta a un ingrediente que existe, sin ciclos;
 // - ningún nombre (ni su plural) pertenece a dos ingredientes distintos en el
-//   mismo idioma, salvo las palabras declaradas en «ambiguos».
+//   mismo idioma, salvo las palabras declaradas en «ambiguos»;
+// - utensilios: id único, nombre en los dos idiomas, países válidos, ningún
+//   nombre repetido, y ninguno que también sea un ingrediente.
 
 import { readFileSync } from 'node:fs';
 
@@ -74,10 +76,41 @@ for (const lang of ['es', 'en']) {
   }
 }
 
+// ----- Utensilios -----
+const tools = JSON.parse(readFileSync(new URL('../data/utensilios.json', import.meta.url), 'utf8'));
+const toolCountries = new Set(tools.paises);
+const toolIds = new Set();
+const toolOwner = new Map();
+const ingNames = new Set();
+for (const ing of data.ingredientes) {
+  for (const lang of ['es', 'en']) [ing[lang], ...Object.keys(ing[`${lang}_alt`] || {})].forEach((n) => ingNames.add(key(n)));
+}
+for (const u of tools.utensilios) {
+  const where = `utensilio «${u.id}»`;
+  if (!/^[a-z0-9_]+$/.test(u.id || '')) err(`${where}: id no válido`);
+  if (toolIds.has(u.id)) err(`${where}: id repetido`);
+  toolIds.add(u.id);
+  if (!u.es || !u.en) err(`${where}: falta el nombre en español o en inglés`);
+  if (typeof u.comun !== 'boolean') err(`${where}: falta «comun» (true o false)`);
+  for (const lang of ['es', 'en']) {
+    for (const [name, list] of Object.entries(u[`${lang}_alt`] || {})) {
+      if (!Array.isArray(list)) err(`${where}: «${name}» debe llevar una lista de países`);
+      else list.filter((c) => !toolCountries.has(c)).forEach((c) => err(`${where}: país desconocido «${c}» en «${name}»`));
+    }
+    for (const name of [u[lang], ...Object.keys(u[`${lang}_alt`] || {})]) {
+      const k = key(name);
+      const prev = toolOwner.get(k);
+      if (prev && prev !== u.id) err(`${lang}: «${name}» está en los utensilios «${prev}» y «${u.id}»`);
+      if (!prev) toolOwner.set(k, u.id);
+      if (ingNames.has(k)) err(`«${name}» es a la vez utensilio («${u.id}») e ingrediente`);
+    }
+  }
+}
+
 const total = data.ingredientes.length;
 const perCat = data.categorias.map((c) => `${c.emoji} ${c.es}: ${data.ingredientes.filter((i) => i.cat === c.id).length}`);
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${total} ingredientes sin problemas\n  ${perCat.join('\n  ')}`);
+console.log(`✓ ${total} ingredientes y ${tools.utensilios.length} utensilios sin problemas\n  ${perCat.join('\n  ')}`);
