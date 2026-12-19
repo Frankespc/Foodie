@@ -11,7 +11,7 @@
 // ingredients.js), y main.js espera a measuresReady antes de pintar. Sin el
 // diccionario todo sigue funcionando: solo se reconocen los números.
 
-const DATA_URL = new URL('../data/medidas.json?v=91', import.meta.url);
+const DATA_URL = new URL('../data/medidas.json?v=92', import.meta.url);
 
 // Minúsculas y sin tildes, letra por letra, para que las posiciones sigan
 // valiendo en el texto original: «Cucharadas» → «cucharadas», «galón» → «galon».
@@ -47,15 +47,18 @@ function formsOf(name) {
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 let preparationList = [];
+let formList = [];
 
 function buildIndex(data) {
   preparationList = data.preparaciones || [];
+  formList = data.formas || [];
   (data.medidas || []).forEach((m) => {
     byId.set(m.id, m);
     for (const lang of ['es', 'en']) {
       [m[lang], ...Object.keys(m[`${lang}_alt`] || {})].forEach((name) => {
         const forms = formsOf(name);
-        const wordy = forms.length > 1;
+        // Las abreviaturas no cambian en plural («2 tbsp», «2 oz»).
+        const wordy = forms.length > 1 && name !== m.en_corto && name !== m.simbolo;
         forms.forEach((f, i) => {
           if (formToId.has(f)) return;
           formToId.set(f, m.id);
@@ -87,6 +90,11 @@ export const measuresReady = fetch(DATA_URL)
 // limpiador de recetas (cleaner.js).
 export function getPreparations() {
   return preparationList;
+}
+
+// Formas de un ingrediente (semillas, hojas, ralladura…), para el limpiador.
+export function getForms() {
+  return formList;
 }
 
 export function getMeasure(id) {
@@ -156,6 +164,8 @@ export function parseQuantity(line) {
     amount: amountText ? amountValue(amountText) + (m[5] ? 0.5 : 0) : (m[3] ? 1 : null),
     amountMax: m[2] ? amountValue(m[2]) : null,
     unit,
+    // «3 rashers (100g) bacon»: el paréntesis de detrás de la medida.
+    note: m[6] ? text.slice(m.index ?? 0).match(/\([^)]*\)/)?.[0] || null : null,
     rest: text.slice(m[0].length).trim()
   };
 }
@@ -194,16 +204,28 @@ export function formatAmount(n, unit, lang = 'es') {
 // «galones», «cup» → «cups», «pinch» → «pinches».
 function pluralWord(w, lang) {
   if (!/^\p{L}+$/u.test(w)) return w;
+  if (lang === 'en') {
+    if (/(tomato|potato)$/i.test(w)) return `${w}es`;
+    if (/[^aeiou]y$/i.test(w)) return `${w.slice(0, -1)}ies`;
+    if (/(leaf|loaf|half)$/i.test(w)) return `${w.slice(0, -1)}ves`;
+    return /(s|sh|ch|x)$/i.test(w) ? `${w}es` : `${w}s`;
+  }
   if (/[aeiouáéíóú]$/i.test(w)) return `${w}s`;
-  if (lang === 'en') return /(s|sh|ch|x)$/i.test(w) ? `${w}es` : `${w}s`;
   if (/s$/i.test(w)) return w;
   return `${w.replace(/[áéíóú](?=[^aeiouáéíóú]*$)/i, (c) => c.normalize('NFD')[0])}es`;
 }
 
 // Singular de una palabra: «limones» → «limón», «panes» → «pan», «tomates»
 // → «tomate», «nueces» → «nuez», «eggs» → «egg». Si no está claro, igual.
-function singularWord(w) {
+function singularWord(w, lang = 'es') {
   if (!/^\p{L}+$/u.test(w)) return w;
+  if (lang === 'en') {
+    if (/(tomato|potato)es$/i.test(w)) return w.slice(0, -2);
+    if (/[^aeiou]ies$/i.test(w)) return `${w.slice(0, -3)}y`;
+    if (/(lea|loa|hal)ves$/i.test(w)) return `${w.slice(0, -3)}f`;
+    if (/(ss|sh|ch|x)es$/i.test(w)) return w.slice(0, -2);
+    return /[^s]s$/i.test(w) ? w.slice(0, -1) : w;
+  }
   if (/ces$/i.test(w)) return `${w.slice(0, -3)}z`;
   if (/ones$/i.test(w)) return `${w.slice(0, -4)}ón`;
   if (/[aeiou][lrnd]es$/i.test(w)) return w.slice(0, -2);
@@ -238,7 +260,14 @@ function unitText(original, plural) {
 
 // Idioma de una línea, para el plural de lo que va sin medida («1 huevo» →
 // «2 huevos», «1 egg» → «2 eggs»).
-const lineLang = (text) => (/ of | and /i.test(` ${text} `) && !/ de | y |[áéíóúñ]/i.test(` ${text} `) ? 'en' : 'es');
+// Las líneas limpias ya están en el idioma de la app; si la línea tiene
+// señales claras de otro idioma, manda la línea.
+const lineLang = (text, fallback = 'es') => {
+  const t = ` ${text} `;
+  if (/ de | del | y |[áéíóúñ]|\p{L}(?:ad|id)[oa]s? /iu.test(t)) return 'es';
+  if (/ of | and |, /i.test(t)) return 'en';
+  return fallback;
+};
 
 // «2 tazas de harina» × 0.5 → «1 taza de harina»; «3 huevos» × 2 →
 // «6 huevos»; «1 huevo» × 2 → «2 huevos». Las líneas sin cantidad («Sal al
@@ -271,12 +300,17 @@ export function scaleLine(line, factor, lang = 'es') {
   // Sin medida, el nombre va detrás: «1 huevo» → «2 huevos», y con él las
   // palabras que concuerdan («1 cebolla picada» → «2 cebollas picadas»).
   const wasPlural = (p.amountMax ?? p.amount) > 1;
-  const textLang = lineLang(text);
+  const textLang = lineLang(text, lang);
   const change = (word) => {
     if (plural && !wasPlural) return pluralWord(word, textLang);
-    if (!plural && wasPlural) return singularWord(word);
+    if (!plural && wasPlural) return singularWord(word, textLang);
     return word;
   };
+  // En inglés el nombre es la última palabra antes de la coma o el
+  // paréntesis: «1 large onion, chopped» → «2 large onions, chopped».
+  if (textLang === 'en') {
+    return out + text.slice(amtEnd).replace(/^(\s+(?:\p{L}+\s+)*?)(\p{L}+)(?=\s*(?:[,(]|$))/u, (all, before, noun) => before + change(noun));
+  }
   return out + text.slice(amtEnd).replace(/^(\s+)(\p{L}+)((?:\s+\p{L}+)*)/u, (all, sp, noun, more) => {
     let agreeing = textLang !== 'en';
     const rest = more.replace(/(\s+)(\p{L}+)/gu, (m, s2, w) => {

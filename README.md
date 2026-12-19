@@ -176,11 +176,47 @@ incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
   Beef» → «455 g de carne molida»). Si queda alguna palabra que no entiende,
   traduce solo la medida y deja el ingrediente como venía, para no cambiar
   el significado («1 cucharada de Orange Blossom Water»).
-- **Mismo idioma**: solo unifica abreviaturas («2 cdas.» → «2 cucharadas»),
-  el singular y plural y la forma de los números; respeta las palabras del
-  autor («lonchas», «atado», «bote»).
+- **Inglés con la app en inglés**: también se reescribe con el diccionario,
+  al estilo de las recetas en inglés («1 Large Chopped Onion» → «1 large
+  onion, chopped»; «1tblsp Butter» → «1 tbsp butter»). Lo que no entiende
+  conserva sus palabras, en minúscula salvo nombres propios (Worcestershire).
+- **Español con la app en español**: solo unifica abreviaturas («2 cdas.» →
+  «2 cucharadas»), el singular y plural y la forma de los números; respeta
+  las palabras del autor («lonchas», «atado», «bote»).
 - Títulos («Para el relleno:») y utensilios se dejan igual.
 - Los pasos no se tocan: son texto libre y harían falta un traductor.
+
+### Cómo lee cada línea
+
+Sigue las mismas etapas que los analizadores de ingredientes conocidos
+([ingredient-phrase-tagger](https://github.com/NYTimes/ingredient-phrase-tagger)
+del New York Times e
+[ingredient-parser](https://ingredient-parser.readthedocs.io/en/latest/explanation/index.html)),
+pero con reglas y los diccionarios en vez de un modelo entrenado:
+
+1. **Normalizar** (`NORMALIZE_STEPS`): fracciones (`1½`, `11/2`), rangos
+   («1 to 2» → «1-2»), medida doble («75g/3oz» → «75g»), compuestas
+   («1 lb 2 oz»), multiplicadas («2 x 400g»), tamaño de lata («1 (12 oz)
+   can», «14-ounce can») y «aprox.».
+2. **Cantidad y medida** (`parseQuantity` de `measures.js`), con el
+   paréntesis que va detrás de la medida («6 tablespoons (85 grams)»).
+3. **Etiquetar cada palabra** (`labelTokens`): NAME (ingrediente),
+   AMBIGUOUS (palabra que cambia de sentido según el país, como
+   «habichuela»: no se traduce), FORM (semillas, hojas, ralladura, en
+   polvo…: `formas` en medidas.json), MEASURE (medida detrás del nombre:
+   «garlic bulb», «salmon fillet»), SIZE/STATE/PURPOSE/NOTE/PREP (las
+   `preparaciones`, según su `tipo`), COMMENT (texto entre paréntesis),
+   separadores y relleno. Lo que no encaja es UNKNOWN.
+4. **Confianza**: palabras entendidas ÷ palabras con contenido. Solo con
+   confianza 1 se reescribe la línea entera; si no, se traduce únicamente la
+   medida (o, si la línea está en español, se ordena en español). Cada receta
+   guarda en `limpieza` cuántas líneas entendió y la confianza media.
+5. **Escribir** en el idioma de la app: concordancia en español («hojas de
+   cilantro picadas»), estilo inglés («1 large onion, chopped»), incontables
+   sin plural («albahaca», «rice»), medidas métricas en español.
+
+Cada línea limpia se guarda en memoria (`lineCache`), así que volver a
+pintar una receta no repite el trabajo.
 
 El original se guarda en `ingredientesOriginal` y el detalle de la receta
 muestra «Ver original» si algo cambió. Si se cambia el idioma de la app, la

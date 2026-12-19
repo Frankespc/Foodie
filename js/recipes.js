@@ -1,15 +1,15 @@
-import { state } from './state.js?v=91';
-import { t } from './i18n.js?v=91';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=91';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=91';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=91';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=91';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=91';
-import { searchRecipes } from './search.js?v=91';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=91';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=91';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=91';
-import { cleanRecipe } from './cleaner.js?v=91';
+import { state } from './state.js?v=92';
+import { t } from './i18n.js?v=92';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=92';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=92';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=92';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=92';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=92';
+import { searchRecipes } from './search.js?v=92';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=92';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=92';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=92';
+import { cleanRecipe } from './cleaner.js?v=92';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
