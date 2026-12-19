@@ -165,7 +165,9 @@ function evaluateRoundTrip() {
   for (const p of meas.preparaciones) for (const [cat, to] of Object.entries(p.segun ?? {})) onlyFor.set(to, [...(onlyFor.get(to) ?? []), cat]);
   const isOther = (text, id) => findIngredients(text).some((f) => f.ids[0] !== id);
   const samples = ['tomate', 'cebolla', 'pollo', 'zanahoria'].map((id) => byId.get(id));
-  for (const p of meas.preparaciones) {
+  // Las de «solo_frases» («light», «sea») no se usan sueltas: se prueban con
+  // sus frases, que ya están en los sinónimos.
+  for (const p of meas.preparaciones.filter((x) => !x.solo_frases)) {
     for (const ing of samples) {
       if (p.segun?.[ing.cat]) continue;
       if (onlyFor.has(p.id) && !onlyFor.get(p.id).includes(ing.cat)) continue;

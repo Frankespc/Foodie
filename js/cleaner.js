@@ -26,12 +26,12 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=98';
-import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=98';
-import { isUtensilLine } from './utensils.js?v=98';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=98';
+import { normalizeText } from './utils.js?v=99';
+import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=99';
+import { isUtensilLine } from './utensils.js?v=99';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=99';
 
-export const CLEANER_VERSION = 6;
+export const CLEANER_VERSION = 7;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -161,10 +161,10 @@ function spanishForms(p) {
 function getPrepIndex() {
   if (!prepIndex) {
     prepIndex = new Map();
-    for (const p of getPreparations()) {
-      const names = [...spanishForms(p), ...Object.keys(p.es_alt || {}), p.en, ...Object.keys(p.en_alt || {})];
-      for (const n of names) {
-        const key = normalizeText(n);
+    // Las de «solo_frases» («light», «sea») solo se ponen desde una frase del
+    // diccionario («light brown sugar»): sueltas significan otras cosas.
+    for (const p of getPreparations().filter((x) => !x.solo_frases)) {
+      for (const key of prepNames(p)) {
         if (!key || prepIndex.has(key)) continue;
         prepIndex.set(key, p);
         prepMaxWords = Math.max(prepMaxWords, key.split(' ').length);
@@ -172,6 +172,11 @@ function getPrepIndex() {
     }
   }
   return prepIndex;
+}
+
+// Todos los nombres de una preparación, normalizados, en los dos idiomas.
+function prepNames(p) {
+  return [...spanishForms(p), ...Object.keys(p.es_alt || {}), p.en, ...Object.keys(p.en_alt || {})].map(normalizeText);
 }
 
 const PREP_LABEL = { tamano: 'SIZE', estado: 'STATE', uso: 'PURPOSE', nota: 'NOTE' };
@@ -198,15 +203,17 @@ function measureOfWord(word) {
 }
 
 // Etiqueta cada palabra. Devuelve { tokens, words, found, preps, confidence }.
-export function labelTokens(rest, { hasUnit = false } = {}) {
+export function labelTokens(rest, { hasUnit = false, lang = null } = {}) {
   const tokens = tokenize(rest);
   const words = tokens.filter((t) => !t.punct);
   // Ingredientes: la frase más larga que exista en el diccionario.
-  const found = findIngredients(words.map((t) => t.norm).join(' '));
+  const found = findIngredients(words.map((t) => t.norm).join(' '), lang);
   // Un sinónimo declarado en «frases» con un rasgo lo conserva: «red
   // peppers» es pimiento + rojo, «garlic cloves» es ajo + diente (el
   // validador no deja otros sinónimos con rasgo).
   const preps = [];
+  // Las palabras de la receta con que se dijo cada preparación.
+  const prepWords = new Map();
   const forms = [];
   let measure = null;
   for (const f of found) {
@@ -235,6 +242,7 @@ export function labelTokens(rest, { hasUnit = false } = {}) {
     }
     if (hit) {
       if (!preps.includes(hit)) preps.push(hit);
+      prepWords.set(hit, words.slice(i, i + len).map((w) => w.norm).join(' '));
       for (let k = i; k < i + len; k++) words[k].label = PREP_LABEL[hit.tipo] || 'PREP';
       i += len;
     } else i++;
@@ -271,7 +279,7 @@ export function labelTokens(rest, { hasUnit = false } = {}) {
   }
   const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
   const known = content.filter((w) => !['UNKNOWN', 'COMMENT', 'AMBIGUOUS'].includes(w.label));
-  return { tokens, words, found, preps, forms, measure, confidence: content.length ? known.length / content.length : 0 };
+  return { tokens, words, found, preps, prepWords, forms, measure, confidence: content.length ? known.length / content.length : 0 };
 }
 
 // Lo que va entre paréntesis: una cantidad («(400 g)») o un comentario con
@@ -323,15 +331,43 @@ function pluralEn(word) {
 
 // Nombre en plural: en español el sustantivo y sus adjetivos hasta el primer
 // «de» («cebolla morada» → «cebollas moradas», «pechuga de pollo» →
-// «pechugas de pollo»); en inglés la última palabra («red onion» → «red onions»).
-function pluralName(name, lang) {
+// «pechugas de pollo», «masa para empanadas» → «masas para empanadas»); en
+// inglés la última palabra antes de «in», «of» o «with» («red onion» → «red
+// onions»). Donde la regla no acierta, el diccionario lo dice («es_plural»,
+// «en_plural»: «tomates cereza», «shrimp»).
+// Posición del sustantivo en un nombre inglés: la última palabra antes de
+// «in», «of» o «with» («chipotle peppers in adobo», «hearts of palm»).
+function headEn(words) {
+  const cut = words.findIndex((w, k) => k > 0 && ['in', 'of', 'with'].includes(w));
+  return (cut === -1 ? words.length : cut) - 1;
+}
+
+function pluralName(name, lang, id = null) {
+  const ing = id && getIngredient(id);
+  if (ing && ing[lang] === name && ing[`${lang}_plural`]) return ing[`${lang}_plural`];
   const words = name.split(' ');
-  if (lang === 'en') return [...words.slice(0, -1), pluralEn(words[words.length - 1])].join(' ');
+  if (lang === 'en') {
+    const head = headEn(words);
+    return words.map((w, k) => (k === head ? pluralEn(w) : w)).join(' ');
+  }
   let stop = false;
   return words.map((w) => {
-    if (stop || ['de', 'en', 'con', 'al'].includes(w)) { stop = true; return w; }
+    if (stop || ['de', 'del', 'en', 'con', 'al', 'para', 'a', 'sin', 'y'].includes(w)) { stop = true; return w; }
     return pluralEs(w);
   }).join(' ');
+}
+
+// ¿Viene en plural el nombre encontrado? Se mira el sustantivo: en español la
+// primera palabra («tomates cereza»), en inglés la última antes de «of»
+// («cherry tomatoes», «hearts of palm»), y no cuenta si el nombre ya es así en
+// singular («frutos rojos»).
+function foundPlural(f, words, id, from) {
+  const ing = getIngredient(id);
+  if (!f || !ing) return false;
+  const own = normalizeText(ing[from] || '').split(' ');
+  const phrase = words.slice(f.start, f.start + f.len).map((w) => w.norm);
+  const [said, canon] = from === 'es' ? [phrase[0], own[0]] : [phrase[headEn(phrase)], own[headEn(own)]];
+  return /[^s]s$/.test(said || '') && !/s$/.test(canon || '');
 }
 
 // La preparación escrita en español concordando con el nombre:
@@ -412,15 +448,15 @@ const JUICE_TEXT = {
 // Sauce» o «Juice of 2 limes and 1 orange» no), y tras una coma, si acaso,
 // solo preparaciones o usos que se entiendan («, to serve»). Si no, null y
 // la línea sigue el camino normal.
-function juiceFruit(text) {
+function juiceFruit(text, lang) {
   const [fruitText, ...tail] = String(text).replace(/\.$/, '').split(',');
-  const fruits = findIngredients(normalizeText(fruitText));
+  const fruits = findIngredients(normalizeText(fruitText), lang);
   const f = fruits.length === 1 ? fruits[0] : null;
   if (!f || f.start !== 0 || f.ids.length !== 1 || f.len !== normalizeText(fruitText).split(' ').length) return null;
   if (getIngredient(f.ids[0])?.cat !== 'frutas') return null;
   const rest = tail.join(',').trim();
   if (!rest) return { id: f.ids[0], preps: [] };
-  const lab = labelTokens(rest);
+  const lab = labelTokens(rest, { lang });
   if (lab.confidence < 1 || lab.found.length || lab.forms.length || lab.measure) return null;
   return { id: f.ids[0], preps: lab.preps };
 }
@@ -531,7 +567,7 @@ function cleanLineUncached(raw, from, to) {
   // «Jugo de 4 limones», «El zumo de 1 limón» (solo al traducir).
   if (from === 'es' && to !== 'es') {
     const j = src.match(JUICE_ES_RE);
-    const juice = j && juiceFruit(j[3]);
+    const juice = j && juiceFruit(j[3], 'es');
     if (juice) {
       const n = NUM_WORD_ES[normalizeText(j[2])] ?? toNumber(j[2]) ?? 1;
       const kind = /ralladura/i.test(j[1]) ? (/jugo|zumo/i.test(j[1]) ? 'zest and juice' : 'zest') : 'juice';
@@ -541,7 +577,7 @@ function cleanLineUncached(raw, from, to) {
 
   if (from === 'en') {
     const j = src.match(JUICE_RE);
-    const juice = j && juiceFruit(j[3]);
+    const juice = j && juiceFruit(j[3], 'en');
     if (juice) {
       const n = NUM_WORD[j[2].toLowerCase()] ?? toNumber(j[2]) ?? 1;
       return juiceLine(j[1].toLowerCase(), n, juice, to);
@@ -558,14 +594,14 @@ function cleanLineUncached(raw, from, to) {
   // Dos cantidades sumadas («1 tablespoon + 1 teaspoon sugar», «1 taza más
   // 2 cucharadas»): no se sabe escribir una sola, se deja como venía.
   if (p.amount !== null && /^(?:\+|(?:plus|más|mas)\s+[\d½¼¾⅓⅔])/i.test(p.rest)) {
-    const ids = findIngredients(p.rest).filter((f) => f.ids.length === 1).map((f) => f.ids[0]);
+    const ids = findIngredients(p.rest, from).filter((f) => f.ids.length === 1).map((f) => f.ids[0]);
     return { text: raw, kind: ids.length ? 'ingredient' : 'other', ids, confidence: 0 };
   }
 
   // 3. Palabras y etiquetas.
   // El paréntesis de detrás de la medida va al final, como un comentario más.
   if (p.note && !(from === 'es' && to === 'es')) p = { ...p, rest: `${p.rest} ${p.note}` };
-  const lab = labelTokens(p.rest, { hasUnit: Boolean(p.unit) });
+  const lab = labelTokens(p.rest, { hasUnit: Boolean(p.unit), lang: from });
   let { found } = lab;
   let ids = found.map((f) => f.ids[0]);
 
@@ -628,9 +664,7 @@ function cleanLineUncached(raw, from, to) {
   const plural = amount === null ? (lab.measure?.plural || /^\p{L}+[^s]s\b/iu.test(src)) : (amountMax ?? amount ?? 1) > 1;
   const counted = !unit && amount !== null && names.length === 1;
   // ¿Venía el nombre en plural? «Chickpeas» → «garbanzos».
-  const lastWord = found[0] ? words[found[0].start + found[0].len - 1]?.norm || '' : '';
-  const srcPlural = names.length === 1 && !juiceOf && /[^s]s$/.test(lastWord)
-    && !/s$/.test(normalizeText(getIngredient(ids[0])?.[from] || ''));
+  const srcPlural = names.length === 1 && !juiceOf && foundPlural(found[0], words, ids[0], from);
   const piece = Boolean(getMeasure(unit)?.pieza);
   const namePlural = (counted && plural) || (srcPlural && !counted && !piece);
   // «aji panca o aji amarillo»: se respeta «o» y «y».
@@ -639,15 +673,13 @@ function cleanLineUncached(raw, from, to) {
   // Cada nombre en plural si así venía («habichuelas o garbanzos» →
   // «green beans or chickpeas»), salvo los incontables en inglés (pasta).
   const shown = names.map((n, k) => {
-    const f = found[k];
-    const last = f ? words[f.start + f.len - 1]?.norm || '' : '';
-    const wasPlural = names.length > 1 && /[^s]s$/.test(last) && !/s$/.test(normalizeText(getIngredient(ids[k])?.[from] || ''));
+    const wasPlural = names.length > 1 && foundPlural(found[k], words, ids[k], from);
     const want = names.length > 1 ? wasPlural : namePlural;
     // Incontables (por su nombre en inglés, valen para los dos idiomas).
     const massWord = normalizeText(getIngredient(ids[k])?.en || n).split(' ').pop();
     // En inglés no llevan plural cuando no se cuentan («palabras_en»: rice, pasta).
     if (!want || (!counted && isMassEnglish(massWord))) return n;
-    return pluralName(n, to);
+    return pluralName(n, to, ids[k]);
   });
   // Plural de verdad tras los incontables («albahaca», no «albahacas»).
   const shownPlural = names.length > 1 ? namePlural : shown[0] !== names[0];
@@ -676,11 +708,15 @@ function cleanLineUncached(raw, from, to) {
   const unitWord = unit ? unitName(unit, to, plural && qty !== '1') : '';
   const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord].filter(Boolean).join(' ');
   // Preparaciones que cambian según la categoría («segun» en el diccionario):
-  // «shredded» es rallado en el queso pero desmenuzado en la carne.
+  // «shredded» es rallado en el queso pero desmenuzado en la carne. Solo si
+  // lo que dice la receta también es un nombre de la otra: «sin semillas» es
+  // seedless en la uva y seeded en el chile, pero «seedless» es siempre seedless.
   const cats = [...new Set(ids.map((id) => getIngredient(id)?.cat))];
   const preps = lab.preps.map((x) => {
     const other = cats.length === 1 && x.segun?.[cats[0]];
-    return (other && getPreparations().find((y) => y.id === other)) || x;
+    const target = other && getPreparations().find((y) => y.id === other);
+    const said = lab.prepWords.get(x);
+    return target && (!said || prepNames(target).includes(said)) ? target : x;
   });
   const optional = preps.some((x) => x.tipo === 'nota');
   // Tamaño y estado (grande, rojo, fresco) antes que la forma de cortar y

@@ -51,6 +51,10 @@ for (const ing of data.ingredientes) {
   if (!ing.es || !ing.en) err(`${where}: falta el nombre en español o en inglés`);
   if (ing.genero !== undefined && !['f', 'm'].includes(ing.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
   for (const lang of ['es', 'en']) {
+    const pl = ing[`${lang}_plural`];
+    if (pl !== undefined && (typeof pl !== 'string' || !pl.trim() || pl.split(' ').length !== ing[lang].split(' ').length)) err(`${where}: «${lang}_plural» tiene que ser el nombre en plural, con las mismas palabras`);
+  }
+  for (const lang of ['es', 'en']) {
     for (const [name, list] of Object.entries(ing[`${lang}_alt`] || {})) {
       if (!Array.isArray(list)) err(`${where}: «${name}» debe llevar una lista de países`);
       else list.filter((c) => !countries.has(c)).forEach((c) => err(`${where}: país desconocido «${c}» en «${name}»`));
@@ -231,7 +235,8 @@ for (const ing of data.ingredientes) {
         const [trait, rest] = hit;
         const prep = prepForms.get(trait.join(' '));
         if (frases[normalize(alias)]) break;
-        if (isCanon(rest)) err(`«${ing.id}»: «${alias}» sobra, es «${rest.join(' ')}» + «${prep}» (el limpiador ya lo entiende; con el sinónimo el rasgo se pierde)`);
+        // Las de «solo_frases» no se entienden sueltas: no sobra, hay que declararla.
+        if (isCanon(rest) && !prepById.get(prep)?.solo_frases) err(`«${ing.id}»: «${alias}» sobra, es «${rest.join(' ')}» + «${prep}» (el limpiador ya lo entiende; con el sinónimo el rasgo se pierde)`);
         else err(`«${ing.id}»: «${alias}» lleva el rasgo «${prep}»: declárala en «frases» (con «rasgo» si se conserva, sin él si es una frase hecha)`);
         break;
       }
