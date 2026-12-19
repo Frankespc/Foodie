@@ -1,9 +1,9 @@
-import { state } from './state.js?v=85';
-import { t } from './i18n.js?v=85';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=85';
-import { updateCatalogCountPill } from './navigation.js?v=85';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=85';
-import { idsOf, isOnlyBasics, classifyIngredientText, ingredientsReady } from './ingredients.js?v=85';
+import { state } from './state.js?v=86';
+import { t } from './i18n.js?v=86';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=86';
+import { updateCatalogCountPill } from './navigation.js?v=86';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=86';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=86';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -86,10 +86,12 @@ export function getMissingIngredients(ingredients = []) {
   return ingredients.filter((ing) => !hasPrepared(prepared, ing));
 }
 
-// ----- Grupos e iconos de Groceries -----
-// fresh = proteínas y lácteos, produce = verduras y frutas, dry = despensa.
-// Salen de la categoría del ingrediente en el diccionario.
-const PANTRY_UNKNOWN = { group: 'dry', emoji: '🧺' };
+// ----- Categorías e iconos de Groceries -----
+// Groceries se ordena por las categorías del diccionario (Carnes y aves,
+// Huevos y lácteos, Verduras…); lo que no está en el diccionario va en
+// «Otros». group (fresh = nevera, produce = verduras y frutas, dry =
+// despensa) solo ordena los chips de Home.
+const PANTRY_UNKNOWN = { cat: null, group: 'dry', emoji: '🧺' };
 
 // Grupo y emoji de cada producto, en caché: Groceries se vuelve a pintar con
 // cada letra del buscador y los productos no cambian.
@@ -107,7 +109,7 @@ export function classifyPantryItem(item) {
 
 function classifyPantryItemUncached(item) {
   const hit = classifyIngredientText(item);
-  return hit ? { group: hit.group, emoji: hit.emoji } : PANTRY_UNKNOWN;
+  return hit ? { cat: hit.cat, group: hit.group, emoji: hit.emoji } : PANTRY_UNKNOWN;
 }
 
 // Chips de Home: salen de lo que hay en Groceries (proteínas primero, luego
@@ -207,20 +209,18 @@ export function renderPantry() {
     return;
   }
 
-  const groups = {
-    fresh: { label: t('pantry_group_fresh'), items: [] },
-    produce: { label: t('pantry_group_produce'), items: [] },
-    dry: { label: t('pantry_group_dry'), items: [] }
-  };
+  // Una sección por categoría del diccionario, solo las que tienen algo.
+  const lang = state.currentLang === 'en' ? 'en' : 'es';
+  const groups = new Map(getCategories().map((c) => [c.id, { label: c[lang] || c.es, items: [] }]));
+  groups.set(null, { label: t('pantry_group_other'), items: [] });
 
   filtered.forEach(({ item, idx }) => {
     const info = classifyPantryItem(item);
-    groups[info.group].items.push({ item, idx, emoji: info.emoji });
+    (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji });
   });
 
   let html = addCardHtml;
-  ['fresh', 'produce', 'dry'].forEach((gKey) => {
-    const g = groups[gKey];
+  groups.forEach((g) => {
     if (g.items.length > 0) {
       html += `
         <section>
