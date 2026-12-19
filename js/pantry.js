@@ -1,10 +1,10 @@
-import { state } from './state.js?v=107';
-import { t } from './i18n.js?v=107';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=107';
-import { updateCatalogCountPill } from './navigation.js?v=107';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=107';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=107';
-import { isIngredientLine } from './organizer.js?v=107';
+import { state } from './state.js?v=108';
+import { t } from './i18n.js?v=108';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=108';
+import { updateCatalogCountPill } from './navigation.js?v=108';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=108';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=108';
+import { isIngredientLine } from './organizer.js?v=108';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -181,28 +181,66 @@ export function renderPantry() {
   updateCatalogCountPill();
 
   const rawQuery = (document.getElementById('pantry-search')?.value || '').trim();
-  const query = normalizeText(rawQuery);
+  // «tomate, cebolla»: se busca y se sugiere por lo último que se escribe.
+  const lastPart = rawQuery.split(',').pop().trim();
+  const several = rawQuery.includes(',');
+  const query = normalizeText(lastPart);
   // Plurales, sinónimos exactos (jitomate = tomate) y erratas: ver search.js.
-  const filtered = (query ? searchTexts(state.pantry, rawQuery) : state.pantry.map((_, idx) => idx))
+  const filtered = (query ? searchTexts(state.pantry, lastPart) : state.pantry.map((_, idx) => idx))
     .map((idx) => ({ item: state.pantry[idx], idx }));
 
-  // Mientras se escribe algo que no está en la lista: tarjeta "Añadir «…»"
-  // (lo mismo que hace Intro) en lugar de "Sin ingredientes".
-  const alreadyThere = query && findSameItem(state.pantry, rawQuery) !== -1;
-  const addCardHtml = query && !alreadyThere ? `
+  // Botón «Editar» (y «Listo»): solo con algo en la lista.
+  if (!state.pantry.length) pantryEditing = false;
+  container.classList.toggle('editing', pantryEditing);
+  const editBtn = document.getElementById('pantry-edit-btn');
+  if (editBtn) {
+    editBtn.hidden = !state.pantry.length;
+    editBtn.textContent = t(pantryEditing ? 'pantry_done' : 'pantry_edit');
+    editBtn.setAttribute('aria-pressed', String(pantryEditing));
+  }
+
+  // Mientras se escribe: ingredientes del diccionario que encajan (los que ya
+  // están en la lista no), y «Añadir «…»» con lo escrito tal cual.
+  const lang = state.currentLang === 'en' ? 'en' : 'es';
+  const haveIds = new Set(state.pantry.flatMap((item) => [...idsOf(item).own]));
+  const suggestions = query
+    ? suggestIngredients(lastPart, lang, 8).filter((s) => !haveIds.has(s.id) && findSameItem(state.pantry, s.name) === -1).slice(0, 5)
+    : [];
+  const exactSuggestion = suggestions.some((s) => normalizeText(s.name) === query);
+  const alreadyThere = query && findSameItem(state.pantry, lastPart) !== -1;
+  const addText = several ? rawQuery : lastPart;
+  const addCardHtml = query && (several || (!alreadyThere && !exactSuggestion)) ? `
     <div class="catalog-item-card pantry-add-card" data-action="add-from-search" role="button" tabindex="0">
       <div class="catalog-item-badge" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
       </div>
       <div class="catalog-item-body">
-        <div class="catalog-item-title">${escapeHtml(t('pantry_add_title', rawQuery))}</div>
+        <div class="catalog-item-title">${escapeHtml(t(several ? 'pantry_add_many_title' : 'pantry_add_title', addText))}</div>
         <div class="catalog-item-sub">${escapeHtml(t('pantry_add_sub'))}</div>
       </div>
     </div>
   ` : '';
+  const suggestionsHtml = suggestions.length && !several ? `
+    <section>
+      <div class="catalog-group-title">${escapeHtml(t('pantry_suggestions'))}</div>
+      <div class="catalog-group-items">
+        ${suggestions.map((s) => `
+          <div class="catalog-item-card pantry-suggestion" data-action="add-suggestion" data-name="${escapeHtml(s.name)}" role="button" tabindex="0">
+            <div class="catalog-item-badge" aria-hidden="true">${s.emoji}</div>
+            <div class="catalog-item-body">
+              <div class="catalog-item-title">${escapeHtml(s.name)}</div>
+              ${s.main || s.matched ? `<div class="catalog-item-sub">${escapeHtml(s.main || s.matched)}</div>` : ''}
+            </div>
+            <span class="pantry-suggestion-plus" aria-hidden="true">+</span>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  ` : '';
+  const topHtml = suggestionsHtml + addCardHtml;
 
   if (filtered.length === 0) {
-    container.innerHTML = addCardHtml || `
+    container.innerHTML = topHtml || `
       <div class="white-card empty-state-card">
         <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
         <p class="muted-text">${escapeHtml(t(IS_APPLE_DEVICE ? 'no_pantry_desc' : 'no_pantry_desc_generic'))}</p>
@@ -212,7 +250,6 @@ export function renderPantry() {
   }
 
   // Una sección por categoría del diccionario, solo las que tienen algo.
-  const lang = state.currentLang === 'en' ? 'en' : 'es';
   const groups = new Map(getCategories().map((c) => [c.id, { label: c[lang] || c.es, items: [] }]));
   groups.set(null, { label: t('pantry_group_other'), items: [] });
 
@@ -221,7 +258,10 @@ export function renderPantry() {
     (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji });
   });
 
-  let html = addCardHtml;
+  // Cada ingrediente: deslizar a la izquierda enseña «Borrar»; en modo
+  // «Editar», el botón ⊖ de la izquierda lo quita.
+  let html = topHtml;
+  if (query && topHtml) html += `<div class="catalog-group-title pantry-in-list-title">${escapeHtml(t('pantry_in_list'))}</div>`;
   groups.forEach((g) => {
     if (g.items.length > 0) {
       html += `
@@ -229,11 +269,14 @@ export function renderPantry() {
           <div class="catalog-group-title">${escapeHtml(g.label)}</div>
           <div class="catalog-group-items">
             ${g.items.map(({ item, idx, emoji }) => `
-              <div class="catalog-item-card" data-pantry-index="${idx}" role="button" tabindex="0">
-                <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
-                <div class="catalog-item-body">
-                  <div class="catalog-item-title">${escapeHtml(item)}</div>
-                  <div class="catalog-item-sub">${escapeHtml(t('pantry_tap_remove'))}</div>
+              <div class="swipe-row" data-pantry-index="${idx}">
+                <button type="button" class="swipe-delete" data-action="delete-pantry" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
+                <div class="catalog-item-card swipe-card">
+                  <button type="button" class="pantry-minus" data-action="delete-pantry" aria-label="${escapeHtml(t('aria_remove_item', item))}"></button>
+                  <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
+                  <div class="catalog-item-body">
+                    <div class="catalog-item-title">${escapeHtml(item)}</div>
+                  </div>
                 </div>
               </div>
             `).join('')}
@@ -244,6 +287,14 @@ export function renderPantry() {
   });
 
   container.innerHTML = html;
+}
+
+// Modo «Editar»: un ⊖ en cada ingrediente para quitar varios seguidos.
+let pantryEditing = false;
+
+export function togglePantryEditing() {
+  pantryEditing = !pantryEditing && state.pantry.length > 0;
+  renderPantry();
 }
 
 function savePantry() {
@@ -268,15 +319,29 @@ function capitalizeFirst(text) {
 
 // Intro y tarjeta "Añadir" del buscador de Groceries: si el ingrediente ya
 // está en la lista lo resalta (sin duplicarlo); si no, lo añade.
-export async function addFromGrocerySearch(onChange) {
+export async function addFromGrocerySearch(onChange, text = null) {
   const input = document.getElementById('pantry-search');
-  const val = capitalizeFirst((input?.value || '').trim().replace(/\s+/g, ' '));
-  if (!val) {
+  const raw = text ?? (input?.value || '');
+  // «tomate, cebolla, ajo»: los tres.
+  const parts = raw.split(/[,\n]/).map((p) => capitalizeFirst(p.trim().replace(/\s+/g, ' '))).filter(Boolean);
+  if (!parts.length) {
     input?.focus();
     return;
   }
-
-  input.value = '';
+  if (input) input.value = '';
+  if (parts.length > 1) {
+    const added = [];
+    for (const p of parts) {
+      if (findSameItem(state.pantry, p) !== -1 || findSameItem(added, p) !== -1) continue;
+      added.push(p);
+    }
+    state.pantry.unshift(...added);
+    savePantry();
+    showToast(added.length ? t('toast_pantry_added_many', added.length) : t('toast_pantry_exists', parts.join(', ')));
+    await onChange?.();
+    return;
+  }
+  const val = parts[0];
   // "tomates" o "jitomate" cuando ya está "Tomate": se resalta, no se duplica
   const existingIndex = findSameItem(state.pantry, val);
   if (existingIndex !== -1) {
