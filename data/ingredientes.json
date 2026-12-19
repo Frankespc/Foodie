@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "notas": "Diccionario único de ingredientes de Foodie. 'es'/'en': nombre más extendido. 'es_alt'/'en_alt': otros nombres; la lista son los países donde ese nombre es el habitual (ISO 3166, vacía = sinónimo general). 'de': es una variante de otro ingrediente (si tienes la variante, cuenta como tener el general). 'basico': no cuenta como ingrediente que falta. 'unidad': unidad habitual. Sin 'emoji' se usa el de la categoría.",
+  "notas": "Diccionario único de ingredientes de Foodie. 'es'/'en': nombre más extendido. 'es_alt'/'en_alt': otros nombres; la lista son los países donde ese nombre es el habitual (ISO 3166, vacía = sinónimo general). 'de': es una variante de otro ingrediente (si tienes la variante, cuenta como tener el general). 'basico': no cuenta como ingrediente que falta. 'grupo': grupo de Groceries cuando no es el de su categoría (el tofu es legumbre pero va en la nevera). 'unidad': unidad habitual. Sin 'emoji' se usa el de la categoría.",
   "paises": ["MX", "US", "CA", "GT", "SV", "HN", "NI", "CR", "PA", "CU", "DO", "PR", "CO", "VE", "EC", "PE", "BO", "CL", "AR", "UY", "PY", "ES"],
   "unidades": ["u", "g", "ml", "diente", "hoja", "rama", "manojo", "pizca"],
   "ambiguos": {
@@ -21,7 +21,7 @@
     { "id": "salsas", "grupo": "dry", "emoji": "🥫", "es": "Salsas, condimentos y conservas", "en": "Sauces, condiments and canned goods" },
     { "id": "frutos_secos", "grupo": "dry", "emoji": "🥜", "es": "Frutos secos y semillas", "en": "Nuts and seeds" },
     { "id": "aceites", "grupo": "dry", "emoji": "🫒", "es": "Aceites y grasas", "en": "Oils and fats" },
-    { "id": "reposteria", "grupo": "dry", "emoji": "🍯", "es": "Dulces y repostería", "en": "Sweeteners and baking" },
+    { "id": "reposteria", "grupo": "dry", "emoji": "🧁", "es": "Dulces y repostería", "en": "Sweeteners and baking" },
     { "id": "bebidas", "grupo": "dry", "emoji": "🧃", "es": "Bebidas", "en": "Drinks" }
   ],
   "ingredientes": [
@@ -151,7 +151,7 @@
     {"id":"arveja_partida","cat":"legumbres","unidad":"g","es":"arveja partida","en":"split pea","es_alt":{"chícharo seco":["MX","CU"],"guisante seco":["ES"],"arveja seca":[]}},
     {"id":"soja","cat":"legumbres","unidad":"g","es":"soja","en":"soybean","es_alt":{"soya":["MX","CO","PE","VE","EC","CL","CR","GT"],"porotos de soja":["AR"]},"en_alt":{"soy bean":[],"soya bean":[]}},
     {"id":"edamame","cat":"legumbres","unidad":"g","es":"edamame","en":"edamame","es_alt":{"soja verde":[]}},
-    {"id":"tofu","cat":"legumbres","unidad":"g","es":"tofu","en":"tofu","es_alt":{"queso de soya":[]},"en_alt":{"bean curd":[]}},
+    {"id":"tofu","cat":"legumbres","grupo":"fresh","unidad":"g","es":"tofu","en":"tofu","es_alt":{"queso de soya":[]},"en_alt":{"bean curd":[]}},
     {"id":"gandul","cat":"legumbres","unidad":"g","es":"gandul","en":"pigeon pea","es_alt":{"guandú":["CO","PA"],"quinchoncho":["VE"],"gandules":[]}},
     {"id":"frijoles_refritos","cat":"legumbres","unidad":"g","es":"frijoles refritos","en":"refried beans","es_alt":{"frijoles volteados":["GT"]}},
 
@@ -204,7 +204,7 @@
     {"id":"cerdo","cat":"carnes","emoji":"🥩","unidad":"g","es":"cerdo","en":"pork","es_alt":{"puerco":["MX"],"chancho":["PE","CL","EC","BO"],"marrano":["CO"],"cochino":["VE"],"lechón":["CU","PR","DO"],"carne de cerdo":[]}},
     {"id":"chuleta_cerdo","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"chuleta de cerdo","en":"pork chop","es_alt":{"chuleta":[],"costeleta de cerdo":["AR","UY"]}},
     {"id":"lomo_cerdo","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"lomo de cerdo","en":"pork loin","es_alt":{"lomo de puerco":["MX"],"lomo de chancho":["PE","CL"]},"en_alt":{"pork tenderloin":[]}},
-    {"id":"costilla_cerdo","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"costillas de cerdo","en":"pork ribs","es_alt":{"costillitas de cerdo":[],"costilla de puerco":["MX"],"costillar":[]},"en_alt":{"spare ribs":[],"baby back ribs":[]}},
+    {"id":"costilla_cerdo","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"costillas de cerdo","en":"pork ribs","es_alt":{"costillas":[],"costillitas de cerdo":[],"costilla de puerco":["MX"],"costillar":[]},"en_alt":{"spare ribs":[],"baby back ribs":[]}},
     {"id":"pierna_cerdo","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"pierna de cerdo","en":"pork leg","es_alt":{"pernil":["VE","PR","DO","CU","CO"],"pierna de puerco":["MX"]},"en_alt":{"pork shoulder":[],"fresh ham":[]}},
     {"id":"cerdo_molido","cat":"carnes","emoji":"🥩","unidad":"g","de":"cerdo","es":"carne molida de cerdo","en":"ground pork","es_alt":{"carne picada de cerdo":["AR","UY","ES"],"molida de cerdo":[]},"en_alt":{"minced pork":[]}},
     {"id":"tocino","cat":"carnes","emoji":"🥓","unidad":"g","es":"tocino","en":"bacon","es_alt":{"tocineta":["CO","VE","PR"],"panceta":["AR","UY"],"beicon":["ES"],"tocino ahumado":[]}},
@@ -246,9 +246,9 @@
 
     {"id":"huevo","cat":"lacteos","emoji":"🥚","unidad":"u","es":"huevo","en":"egg","es_alt":{"blanquillo":["MX"]}},
     {"id":"leche","cat":"lacteos","emoji":"🥛","unidad":"ml","es":"leche","en":"milk","es_alt":{"leche entera":[]},"en_alt":{"whole milk":[]}},
-    {"id":"leche_evaporada","cat":"lacteos","emoji":"🥫","unidad":"ml","es":"leche evaporada","en":"evaporated milk"},
-    {"id":"leche_condensada","cat":"lacteos","emoji":"🥫","unidad":"ml","es":"leche condensada","en":"sweetened condensed milk","es_alt":{"leche condensada azucarada":[]},"en_alt":{"condensed milk":[]}},
-    {"id":"leche_polvo","cat":"lacteos","emoji":"🥛","unidad":"g","es":"leche en polvo","en":"powdered milk","en_alt":{"milk powder":[]}},
+    {"id":"leche_evaporada","cat":"lacteos","grupo":"dry","emoji":"🥫","unidad":"ml","es":"leche evaporada","en":"evaporated milk"},
+    {"id":"leche_condensada","cat":"lacteos","grupo":"dry","emoji":"🥫","unidad":"ml","es":"leche condensada","en":"sweetened condensed milk","es_alt":{"leche condensada azucarada":[]},"en_alt":{"condensed milk":[]}},
+    {"id":"leche_polvo","cat":"lacteos","grupo":"dry","emoji":"🥛","unidad":"g","es":"leche en polvo","en":"powdered milk","en_alt":{"milk powder":[]}},
     {"id":"crema","cat":"lacteos","emoji":"🥛","unidad":"ml","es":"crema de leche","en":"heavy cream","es_alt":{"nata":["ES"],"crema":["MX","GT","SV","HN","NI","CR"],"crema para batir":[],"crema de leche espesa":[],"nata para montar":["ES"]},"en_alt":{"cream":[],"whipping cream":[],"double cream":[]}},
     {"id":"crema_agria","cat":"lacteos","emoji":"🥛","unidad":"ml","es":"crema agria","en":"sour cream","es_alt":{"crema ácida":["MX"],"crema mexicana":["MX"],"suero":["CO"]},"en_alt":{"crema":[]}},
     {"id":"yogur","cat":"lacteos","emoji":"🥛","unidad":"g","es":"yogur","en":"yogurt","es_alt":{"yogurt":[]},"en_alt":{"yoghurt":[],"plain yogurt":[]}},
@@ -307,7 +307,7 @@
     {"id":"mostaza","cat":"salsas","emoji":"🫙","unidad":"g","es":"mostaza","en":"mustard","es_alt":{"mostaza dijon":[],"mostaza amarilla":[]},"en_alt":{"dijon mustard":[],"yellow mustard":[]}},
     {"id":"salsa_soja","cat":"salsas","emoji":"🫙","unidad":"ml","es":"salsa de soja","en":"soy sauce","es_alt":{"salsa de soya":["MX","CO","VE","CL","EC","CR","GT"],"sillao":["PE"],"sillau":["PE"]},"en_alt":{"soya sauce":[],"tamari":[]}},
     {"id":"salsa_inglesa","cat":"salsas","emoji":"🫙","unidad":"ml","es":"salsa inglesa","en":"worcestershire sauce","es_alt":{"salsa negra":["CO"]}},
-    {"id":"salsa_picante","cat":"salsas","emoji":"🌶️","unidad":"ml","es":"salsa picante","en":"hot sauce","es_alt":{"salsa de chile":[],"salsa de ají":[],"chile embotellado":[]},"en_alt":{"chili sauce":[],"tabasco":[],"sriracha":[]}},
+    {"id":"salsa_picante","cat":"salsas","emoji":"🌶️","unidad":"ml","es":"salsa picante","en":"hot sauce","es_alt":{"salsa":[],"salsa de chile":[],"salsa de ají":[],"chile embotellado":[]},"en_alt":{"chili sauce":[],"tabasco":[],"sriracha":[]}},
     {"id":"chipotle","cat":"salsas","emoji":"🌶️","unidad":"u","es":"chiles chipotles en adobo","en":"chipotle peppers in adobo","es_alt":{"chipotle":[],"chile chipotle":[],"chipotles adobados":[]},"en_alt":{"chipotle":[],"chipotle in adobo":[]}},
     {"id":"chiles_vinagre","cat":"salsas","emoji":"🌶️","unidad":"g","es":"chiles en vinagre","en":"pickled jalapeños","es_alt":{"jalapeños en escabeche":["MX"],"jalapeños en vinagre":[],"encurtido de ají":[]},"en_alt":{"pickled peppers":[]}},
     {"id":"vinagre","cat":"salsas","emoji":"🫙","unidad":"ml","es":"vinagre","en":"vinegar","es_alt":{"vinagre blanco":[]},"en_alt":{"white vinegar":[]}},
@@ -356,7 +356,7 @@
     {"id":"aceite_coco","cat":"aceites","emoji":"🥥","unidad":"ml","es":"aceite de coco","en":"coconut oil"},
     {"id":"aceite_sesamo","cat":"aceites","emoji":"🫗","unidad":"ml","es":"aceite de sésamo","en":"sesame oil","es_alt":{"aceite de ajonjolí":[]}},
     {"id":"manteca_cerdo","cat":"aceites","emoji":"🫙","unidad":"g","es":"manteca de cerdo","en":"lard","es_alt":{"manteca de puerco":["MX"],"manteca de chancho":["PE","CL"],"grasa de cerdo":[]},"en_alt":{"pork lard":[]}},
-    {"id":"margarina","cat":"aceites","emoji":"🧈","unidad":"g","es":"margarina","en":"margarine"},
+    {"id":"margarina","cat":"aceites","grupo":"fresh","emoji":"🧈","unidad":"g","es":"margarina","en":"margarine"},
     {"id":"manteca_vegetal","cat":"aceites","emoji":"🫙","unidad":"g","es":"manteca vegetal","en":"vegetable shortening","es_alt":{"grasa vegetal":[]},"en_alt":{"shortening":[]}},
 
     {"id":"azucar","cat":"reposteria","unidad":"g","es":"azúcar","en":"sugar","es_alt":{"azúcar blanca":[],"azúcar refinada":[]},"en_alt":{"white sugar":[],"granulated sugar":[]}},
@@ -389,6 +389,6 @@
     {"id":"ron","cat":"bebidas","emoji":"🥃","unidad":"ml","es":"ron","en":"rum"},
     {"id":"jugo","cat":"bebidas","emoji":"🧃","unidad":"ml","es":"jugo","en":"juice","es_alt":{"zumo":["ES"],"jugo natural":[]},"en_alt":{"fruit juice":[]}},
     {"id":"jugo_naranja","cat":"bebidas","emoji":"🧃","unidad":"ml","de":"jugo","es":"jugo de naranja","en":"orange juice","es_alt":{"zumo de naranja":["ES"]},"en_alt":{"OJ":[]}},
-    {"id":"leche_almendras","cat":"bebidas","emoji":"🥛","unidad":"ml","es":"bebida vegetal","en":"plant-based milk","es_alt":{"leche de almendras":[],"leche de avena":[],"leche de soya":[],"leche vegetal":[]},"en_alt":{"almond milk":[],"oat milk":[],"soy milk":[]}}
+    {"id":"leche_almendras","cat":"bebidas","grupo":"fresh","emoji":"🥛","unidad":"ml","es":"bebida vegetal","en":"plant-based milk","es_alt":{"leche de almendras":[],"leche de avena":[],"leche de soya":[],"leche vegetal":[]},"en_alt":{"almond milk":[],"oat milk":[],"soy milk":[]}}
   ]
 }
