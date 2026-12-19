@@ -1,99 +1,9 @@
-import { state } from './state.js?v=80';
-import { t } from './i18n.js?v=80';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=80';
-import { updateCatalogCountPill } from './navigation.js?v=80';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=80';
-
-// `en` es el término que se usa para buscar en TheMealDB (en inglés).
-const INGREDIENT_SYNONYM_GROUPS = [
-  { en: 'chicken', terms: ['pollo', 'chicken', 'pechuga', 'muslo'] },
-  { en: 'beef', terms: ['carne', 'beef', 'res', 'bistec', 'molida'] },
-  { en: 'pork', terms: ['cerdo', 'pork', 'chuleta', 'tocino', 'bacon', 'jamon', 'ham'] },
-  { en: 'fish', terms: ['pescado', 'fish', 'salmon', 'atun', 'tuna', 'camaron', 'shrimp'] },
-  { en: 'egg', terms: ['huevo', 'huevos', 'egg', 'eggs'] },
-  { en: 'cheese', terms: ['queso', 'cheese', 'parmesano', 'parmesan', 'mozzarella', 'cheddar'] },
-  { en: 'milk', terms: ['leche', 'milk', 'crema', 'cream', 'yogur', 'yogurt'] },
-  { en: 'butter', terms: ['mantequilla', 'butter'] },
-  { en: 'tomato', terms: ['tomate', 'jitomate', 'tomato', 'tomatoes'] },
-  { en: 'onion', terms: ['cebolla', 'onion', 'onions'] },
-  { en: 'garlic', terms: ['ajo', 'garlic'] },
-  { en: 'potato', terms: ['papa', 'papas', 'patata', 'potato', 'potatoes'] },
-  { en: 'carrot', terms: ['zanahoria', 'zanahorias', 'carrot', 'carrots'] },
-  { en: 'lemon', terms: ['limon', 'lima', 'lemon', 'lime'] },
-  // Chiles y pimientos (no la especia). "pepper" a secas es pimienta negra.
-  {
-    en: 'chilli',
-    terms: ['chile', 'chiles', 'chili', 'chilli', 'jalapeno', 'jalapenos', 'pimiento', 'pimientos',
-      'bell pepper', 'green pepper', 'red pepper', 'yellow pepper', 'chili pepper', 'chilli pepper', 'peppers']
-  },
-  { en: 'avocado', terms: ['aguacate', 'avocado'] },
-  { en: 'lettuce', terms: ['lechuga', 'lettuce'] },
-  { en: 'spinach', terms: ['espinaca', 'espinacas', 'spinach'] },
-  { en: 'cucumber', terms: ['pepino', 'cucumber'] },
-  { en: 'broccoli', terms: ['brocoli', 'broccoli'] },
-  { en: 'apple', terms: ['manzana', 'apple', 'apples'] },
-  { en: 'banana', terms: ['platano', 'banana', 'bananas'] },
-  { en: 'rice', terms: ['arroz', 'rice'] },
-  { en: 'pasta', terms: ['pasta', 'espagueti', 'spaghetti', 'penne', 'macaroni', 'noodles'] },
-  { en: 'bread', terms: ['pan', 'bread', 'tortilla', 'tortillas'] },
-  { en: 'beans', terms: ['frijol', 'frijoles', 'beans', 'lenteja', 'lentils'] },
-  { en: 'olive oil', terms: ['aceite', 'oil', 'olive oil', 'aceite de oliva'] },
-  { en: 'salt', terms: ['sal', 'salt'] },
-  { en: 'black pepper', terms: ['pimienta', 'pimienta negra', 'pepper', 'black pepper'] },
-  { en: 'sugar', terms: ['azucar', 'sugar'] },
-  { en: 'flour', terms: ['harina', 'flour'] }
-];
-
-// Índice término → grupo, construido una sola vez.
-const TERM_TO_GROUP = new Map();
-let MAX_TERM_WORDS = 1;
-INGREDIENT_SYNONYM_GROUPS.forEach((group, groupIndex) => {
-  group.terms.forEach((term) => {
-    TERM_TO_GROUP.set(term, groupIndex);
-    MAX_TERM_WORDS = Math.max(MAX_TERM_WORDS, term.split(' ').length);
-  });
-});
-
-// Caché: los mismos textos (ingredientes, Groceries) se comparan muchas veces.
-const groupsCache = new Map();
-
-// Devuelve los grupos de sinónimos que describen el texto (ya normalizado).
-// Recorre las palabras y en cada posición toma el término más largo que
-// coincide, así "black pepper" o "green pepper" no cuentan como "pepper".
-function matchGroups(normalizedStr) {
-  const cached = groupsCache.get(normalizedStr);
-  if (cached) return cached;
-
-  const groups = new Set();
-  const words = normalizedStr ? normalizedStr.split(' ') : [];
-  let i = 0;
-  while (i < words.length) {
-    let matchedLen = 0;
-    for (let len = Math.min(MAX_TERM_WORDS, words.length - i); len >= 1; len--) {
-      const groupIndex = TERM_TO_GROUP.get(words.slice(i, i + len).join(' '));
-      if (groupIndex !== undefined) {
-        groups.add(groupIndex);
-        matchedLen = len;
-        break;
-      }
-    }
-    i += matchedLen || 1;
-  }
-
-  if (groupsCache.size > 2000) groupsCache.clear();
-  groupsCache.set(normalizedStr, groups);
-  return groups;
-}
-
-// Para el buscador: grupo de sinónimos de una palabra (o frase corta) ya
-// normalizada, y su término en inglés para TheMealDB.
-export function synonymGroupOf(term) {
-  return TERM_TO_GROUP.get(term);
-}
-
-export function synonymEnglishOf(groupIndex) {
-  return INGREDIENT_SYNONYM_GROUPS[groupIndex]?.en;
-}
+import { state } from './state.js?v=83';
+import { t } from './i18n.js?v=83';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=83';
+import { updateCatalogCountPill } from './navigation.js?v=83';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=83';
+import { idsOf, isOnlyBasics, classifyIngredientText } from './ingredients.js?v=83';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -111,7 +21,7 @@ function getPreparedPantry() {
     preparedPantry = state.pantry
       .map((item) => normalizeText(item))
       .filter(Boolean)
-      .map((p) => ({ p, groups: matchGroups(p), words: wordsOf(p) }));
+      .map((p) => ({ p, ...idsOf(p), words: wordsOf(p) }));
   }
   return preparedPantry;
 }
@@ -137,13 +47,22 @@ function hasPrepared(prepared, recIng) {
   let have = haveCache.get(recIng);
   if (have !== undefined) return have;
   const target = normalizeText(recIng);
-  const targetGroups = target ? matchGroups(target) : null;
+  // Sal, pimienta, aceite y agua se dan por tenidos: no cuentan como «falta».
+  if (target && isOnlyBasics(target)) {
+    haveCache.set(recIng, true);
+    return true;
+  }
+  const t = target ? idsOf(target) : null;
   let targetWords = null;
-  have = Boolean(target) && prepared.some(({ p, groups: pantryGroups, words: pantryWords }) => {
+  have = Boolean(target) && prepared.some(({ p, own, family, words: pantryWords }) => {
     if (p === target) return true;
-    // Si ambos se reconocen como ingredientes conocidos, decide el grupo.
-    if (targetGroups.size > 0 && pantryGroups.size > 0) {
-      for (const g of pantryGroups) if (targetGroups.has(g)) return true;
+    // Si los dos se reconocen en el diccionario, deciden los ingredientes:
+    // vale el mismo o uno de su familia hacia arriba o hacia abajo
+    // (tienes «pollo» y la receta pide «pechuga de pollo», o al revés), pero
+    // no dos hermanos (frijol negro no es frijol rojo).
+    if (t.own.size && own.size) {
+      for (const id of own) if (t.family.has(id)) return true;
+      for (const id of t.own) if (family.has(id)) return true;
       return false;
     }
     // Si no, palabras completas (también en plural), no trozos de texto:
@@ -168,99 +87,9 @@ export function getMissingIngredients(ingredients = []) {
 }
 
 // ----- Grupos e iconos de Groceries -----
-// Se comparan palabras completas (también en plural), no trozos: antes
-// "fresas" caía en proteínas porque contiene "res".
 // fresh = proteínas y lácteos, produce = verduras y frutas, dry = despensa.
-const PANTRY_DICTIONARY = [
-  ['fresh', '🍗', 'pollo chicken pechuga muslo pierna alitas pavo turkey'],
-  ['fresh', '🥩', 'carne res beef bistec steak cerdo pork chuleta molida cordero lamb ternera filete lomo costilla arrachera'],
-  ['fresh', '🥓', 'tocino bacon jamon ham chorizo salchicha sausage salami pepperoni'],
-  ['fresh', '🐟', 'pescado fish salmon atun tuna tilapia bacalao cod sardina'],
-  ['fresh', '🦐', 'camaron shrimp mariscos seafood pulpo calamar'],
-  ['fresh', '🥚', 'huevo egg'],
-  ['fresh', '🥛', 'leche milk crema cream nata yogur yogurt yoghurt'],
-  ['fresh', '🧀', 'queso cheese parmesano mozzarella cheddar requeson'],
-  ['fresh', '🧈', 'mantequilla butter margarina'],
-  ['fresh', '🥩', 'tofu'],
-  ['produce', '🍅', 'tomate jitomate tomato'],
-  ['produce', '🧅', 'cebolla onion cebollin chalote shallot'],
-  ['produce', '🧄', 'ajo garlic'],
-  ['produce', '🥔', 'papa patata potato'],
-  ['produce', '🍠', 'camote boniato'],
-  ['produce', '🥕', 'zanahoria carrot'],
-  ['produce', '🥒', 'pepino cucumber calabacita calabacin zucchini'],
-  ['produce', '🥬', 'lechuga lettuce espinaca spinach acelga kale col repollo cabbage apio celery'],
-  ['produce', '🥦', 'brocoli broccoli coliflor cauliflower'],
-  ['produce', '🌶️', 'chile chili jalapeno serrano poblano chipotle habanero'],
-  ['produce', '🫑', 'pimiento morron pepper'],
-  ['produce', '🌽', 'elote maiz corn'],
-  ['produce', '🍄', 'champinon hongo mushroom seta'],
-  ['produce', '🎃', 'calabaza pumpkin squash'],
-  ['produce', '🌿', 'cilantro perejil parsley albahaca basil hierbabuena menta mint romero rosemary tomillo thyme'],
-  ['produce', '🫚', 'jengibre ginger'],
-  ['produce', '🫛', 'ejote chicharo peas'],
-  ['produce', '🍋', 'limon lemon lima lime'],
-  ['produce', '🍊', 'naranja orange mandarina'],
-  ['produce', '🍎', 'manzana apple'],
-  ['produce', '🍐', 'pera pear'],
-  ['produce', '🍌', 'platano banana'],
-  ['produce', '🍓', 'fresa strawberry frambuesa raspberry mora blueberry arandano'],
-  ['produce', '🍇', 'uva grape'],
-  ['produce', '🥭', 'mango'],
-  ['produce', '🍍', 'pina pineapple'],
-  ['produce', '🍑', 'durazno melocoton peach'],
-  ['produce', '🍉', 'sandia watermelon'],
-  ['produce', '🍈', 'melon papaya'],
-  ['produce', '🍒', 'cereza cherry'],
-  ['produce', '🥝', 'kiwi'],
-  ['produce', '🥥', 'coco coconut'],
-  ['produce', '🥑', 'aguacate avocado'],
-  ['dry', '🍚', 'arroz rice'],
-  ['dry', '🍝', 'pasta espagueti spaghetti fideo macarron'],
-  ['dry', '🍞', 'pan bread'],
-  ['dry', '🫓', 'tortilla tostada'],
-  ['dry', '🌾', 'harina flour avena oats'],
-  ['dry', '🫘', 'frijol bean lenteja lentil garbanzo chickpea'],
-  ['dry', '🧂', 'sal salt pimienta comino cumin canela cinnamon oregano paprika pimenton especias'],
-  ['dry', '🫒', 'aceite oil oliva olive aceituna'],
-  ['dry', '🍯', 'azucar sugar miel honey'],
-  ['dry', '🥫', 'salsa sauce caldo broth stock consome lata pure'],
-  ['dry', '🥜', 'cacahuate mani peanut nuez walnut almendra almond'],
-  ['dry', '🍫', 'chocolate cacao'],
-  ['dry', '☕', 'cafe coffee'],
-  ['dry', '🫙', 'vinagre vinegar mostaza mustard mayonesa mayo ketchup'],
-  ['dry', '🥣', 'cereal granola'],
-  ['dry', '🍪', 'galleta cookie'],
-  ['dry', '🧃', 'jugo juice'],
-  ['dry', '🍷', 'vino wine'],
-  ['dry', '🍺', 'cerveza beer']
-];
-
-// Frases que, palabra por palabra, caerían en el grupo equivocado.
-const PANTRY_PHRASES = [
-  ['dry', '🧂', ['pimienta negra', 'black pepper', 'chile en polvo', 'chili powder', 'ajo en polvo', 'garlic powder', 'cebolla en polvo', 'onion powder']],
-  ['dry', '🥜', ['crema de cacahuate', 'mantequilla de mani', 'mantequilla de cacahuate', 'peanut butter']],
-  ['dry', '🥥', ['leche de coco', 'coconut milk']],
-  ['dry', '🥫', ['leche condensada', 'leche evaporada', 'condensed milk', 'evaporated milk', 'salsa de tomate', 'pure de tomate', 'tomato sauce', 'tomato paste']]
-];
-
-const PANTRY_GROUP_DEFAULTS = { fresh: '🥩', produce: '🥬', dry: '🧺' };
-
-const PANTRY_WORDS = new Map();
-PANTRY_DICTIONARY.forEach(([group, emoji, words]) => {
-  words.split(' ').forEach((w) => {
-    if (!PANTRY_WORDS.has(w)) PANTRY_WORDS.set(w, { group, emoji });
-  });
-});
-
-// Palabra exacta o su singular: limones -> limon, nueces -> nuez, uvas -> uva.
-function lookupPantryWord(token) {
-  if (PANTRY_WORDS.has(token)) return PANTRY_WORDS.get(token);
-  if (token.endsWith('ces') && PANTRY_WORDS.has(token.slice(0, -3) + 'z')) return PANTRY_WORDS.get(token.slice(0, -3) + 'z');
-  if (token.endsWith('es') && PANTRY_WORDS.has(token.slice(0, -2))) return PANTRY_WORDS.get(token.slice(0, -2));
-  if (token.endsWith('s') && PANTRY_WORDS.has(token.slice(0, -1))) return PANTRY_WORDS.get(token.slice(0, -1));
-  return null;
-}
+// Salen de la categoría del ingrediente en el diccionario.
+const PANTRY_UNKNOWN = { group: 'dry', emoji: '🧺' };
 
 // Grupo y emoji de cada producto, en caché: Groceries se vuelve a pintar con
 // cada letra del buscador y los productos no cambian.
@@ -277,18 +106,8 @@ export function classifyPantryItem(item) {
 }
 
 function classifyPantryItemUncached(item) {
-  const n = normalizeText(item);
-  const padded = ` ${n} `;
-  for (const [group, emoji, phrases] of PANTRY_PHRASES) {
-    if (phrases.some((p) => padded.includes(` ${p} `) || padded.includes(` ${p}s `))) return { group, emoji };
-  }
-  // "pechuga de pollo": manda lo que va antes de "de" (la primera palabra
-  // conocida). "chicken breast", "tomato sauce": en inglés manda la última.
-  const head = n.split(/ (?:de|del|con|para|en|al) /)[0];
-  const matches = head.split(' ').map(lookupPantryWord).filter(Boolean);
-  const hit = head !== n ? matches[0] : matches[matches.length - 1];
-  if (hit) return { group: hit.group, emoji: hit.emoji };
-  return { group: 'dry', emoji: PANTRY_GROUP_DEFAULTS.dry };
+  const hit = classifyIngredientText(item);
+  return hit ? { group: hit.group, emoji: hit.emoji } : PANTRY_UNKNOWN;
 }
 
 // Chips de Home: salen de lo que hay en Groceries (proteínas primero, luego

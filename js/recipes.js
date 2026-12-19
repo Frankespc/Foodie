@@ -1,12 +1,12 @@
-import { state } from './state.js?v=80';
-import { t } from './i18n.js?v=80';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=80';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=80';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=80';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=80';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=80';
-import { searchRecipes } from './search.js?v=80';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=80';
+import { state } from './state.js?v=83';
+import { t } from './i18n.js?v=83';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=83';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=83';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=83';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=83';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=83';
+import { searchRecipes } from './search.js?v=83';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=83';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 

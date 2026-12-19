@@ -93,6 +93,7 @@ js/navigation.js  Cambio de pantalla, animaciones y volver deslizando desde el b
 js/recipes.js     Recetario, página de la receta y guardado
 js/cooking.js     Modo cocina
 js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de ingredientes
+js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -101,8 +102,32 @@ js/i18n.js        Textos en español e inglés
 js/state.js       Estado compartido
 js/utils.js       Utilidades (avisos, normalizar texto...)
 sw.js             Service worker: guarda la app para usarla sin internet
+data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
+tools/validar-ingredientes.mjs  Comprueba el diccionario
 icons/            Iconos de la pantalla de inicio
 ```
+
+## Diccionario de ingredientes
+
+`data/ingredientes.json` es la única lista de ingredientes de la app: de ahí
+salen el grupo y el emoji de Groceries, lo que te falta para una receta, los
+sinónimos de la búsqueda (jitomate = tomate = tomato, palta = aguacate) y los
+nombres en inglés para TheMealDB. Cada ingrediente tiene su nombre en español
+e inglés, los nombres de cada país (con su código: `"poroto": ["AR", "CL"]`),
+categoría, unidad habitual, si es variante de otro (`"de": "pollo"` en la
+pechuga: tener pechuga cuenta como tener pollo) y si es un básico que no cuenta
+como «falta» (sal, pimienta, aceite, agua).
+
+Después de tocarlo:
+
+```sh
+node tools/validar-ingredientes.mjs
+```
+
+Avisa si un nombre está en dos ingredientes, si falta un idioma o si un país,
+una unidad o una variante no existe. Las palabras que de verdad cambian de
+significado según el país (pimentón, fideo, habichuela) van en `ambiguos`.
+El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Publicar un cambio: subir la versión
 

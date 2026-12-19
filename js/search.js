@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=80';
-import { synonymGroupOf, synonymEnglishOf } from './pantry.js?v=80';
+import { normalizeText } from './utils.js?v=83';
+import { ingredientIdOfWord, rootOf, mealDbNameOf } from './ingredients.js?v=83';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -22,22 +22,6 @@ const STOPWORDS = new Set([
   'plato', 'platos', 'casera', 'casero', 'facil', 'rapida', 'rapido',
   'the', 'with', 'and', 'of', 'in', 'an', 'recipe', 'recipes', 'food', 'dish', 'easy'
 ]);
-
-// Traducciones para buscar en TheMealDB (en inglés) y para encontrar en el
-// Recetario recetas guardadas de internet, que tienen el texto en inglés.
-// Ingredientes que no están en los sinónimos de Groceries:
-const EXTRA_INGREDIENTS = {
-  chocolate: 'chocolate', cacao: 'chocolate', coco: 'coconut', fresa: 'strawberries', fresas: 'strawberries',
-  salmon: 'salmon', atun: 'tuna', camaron: 'prawns', camarones: 'prawns', gamba: 'prawns', gambas: 'prawns',
-  cordero: 'lamb', pato: 'duck', pavo: 'turkey', champinon: 'mushrooms', champinones: 'mushrooms',
-  hongos: 'mushrooms', setas: 'mushrooms', naranja: 'orange', mango: 'mango', pina: 'pineapple',
-  miel: 'honey', canela: 'cinnamon', vainilla: 'vanilla', calabaza: 'pumpkin', berenjena: 'aubergine',
-  calabacin: 'courgette', maiz: 'sweetcorn', elote: 'sweetcorn', jengibre: 'ginger', almendra: 'almonds',
-  almendras: 'almonds', nuez: 'walnuts', nueces: 'walnuts', cacahuate: 'peanuts', mani: 'peanuts',
-  garbanzo: 'chickpeas', garbanzos: 'chickpeas', tofu: 'tofu', lentejas: 'lentils', avena: 'oats',
-  chorizo: 'chorizo', salchicha: 'sausages', salchichas: 'sausages', mejillones: 'mussels',
-  calamar: 'squid', bacalao: 'cod', cilantro: 'coriander', perejil: 'parsley', albahaca: 'basil'
-};
 
 // Tipos de plato: se buscan por nombre.
 const DISH_WORDS = {
@@ -91,12 +75,19 @@ export function wordForms(w) {
   return forms;
 }
 
-function groupOfWord(w) {
+// Ingrediente del diccionario de una palabra («porotos» → frijol).
+function ingredientOfWord(w) {
   for (const f of wordForms(w)) {
-    const g = synonymGroupOf(f);
-    if (g !== undefined) return g;
+    const id = ingredientIdOfWord(f);
+    if (id) return id;
   }
   return undefined;
+}
+
+// Familia amplia: salmón y pescado, pechuga y pollo (el más general).
+function groupOfWord(w) {
+  const id = ingredientOfWord(w);
+  return id ? rootOf(id) : undefined;
 }
 
 function lookupWord(dict, w) {
@@ -106,10 +97,8 @@ function lookupWord(dict, w) {
 
 // Traducción al inglés de una palabra, si la conocemos.
 function englishOf(w) {
-  const extra = lookupWord(EXTRA_INGREDIENTS, w);
-  if (extra) return extra;
-  const g = groupOfWord(w);
-  if (g !== undefined) return synonymEnglishOf(g);
+  const id = ingredientOfWord(w);
+  if (id) return mealDbNameOf(id);
   return lookupWord(DISH_WORDS, w)
     || lookupWord(CATEGORY_WORDS, w)?.toLowerCase() || lookupWord(AREA_WORDS, w)?.toLowerCase();
 }
@@ -151,51 +140,13 @@ function typoAllowance(w) {
   return 0;
 }
 
-// Sinónimos exactos: palabras intercambiables de verdad (no solo del mismo
-// grupo: leche y crema son lácteos, pero no son lo mismo). Sirven para no
+// Sinónimos exactos: palabras que nombran el mismo ingrediente en el
+// diccionario (jitomate = tomate = tomato, palta = aguacate). Sirven para no
 // duplicar ingredientes en Groceries y para buscar.
-const EXACT_SYNONYMS = [
-  ['tomate', 'jitomate', 'tomato'],
-  ['papa', 'patata', 'potato'],
-  ['aguacate', 'palta', 'avocado'],
-  ['frijol', 'poroto', 'judia', 'bean'],
-  ['elote', 'maiz', 'choclo', 'corn', 'sweetcorn'],
-  ['chile', 'aji', 'chili', 'chilli'],
-  ['platano', 'banana', 'banano'],
-  ['durazno', 'melocoton', 'peach'],
-  ['camaron', 'gamba', 'shrimp', 'prawn'],
-  ['cerdo', 'puerco', 'pork'],
-  ['res', 'beef'],
-  ['pollo', 'chicken'],
-  ['huevo', 'egg'],
-  ['queso', 'cheese'],
-  ['leche', 'milk'],
-  ['mantequilla', 'manteca', 'butter'],
-  ['cebolla', 'onion'],
-  ['ajo', 'garlic'],
-  ['zanahoria', 'carrot'],
-  ['limon', 'lemon'],
-  ['arroz', 'rice'],
-  ['harina', 'flour'],
-  ['azucar', 'sugar'],
-  ['sal', 'salt'],
-  ['manzana', 'apple'],
-  ['fresa', 'frutilla', 'strawberry'],
-  ['lechuga', 'lettuce'],
-  ['espinaca', 'spinach'],
-  ['pepino', 'cucumber'],
-  ['champinon', 'hongo', 'seta', 'mushroom'],
-  ['cilantro', 'coriander'],
-  ['salmon'],
-  ['atun', 'tuna']
-];
-const SYNONYM_CANON = new Map();
-EXACT_SYNONYMS.forEach((set) => set.forEach((w) => SYNONYM_CANON.set(w, set[0])));
-
 function synonymCanonOf(forms) {
   for (const f of forms) {
-    const c = SYNONYM_CANON.get(f);
-    if (c) return c;
+    const id = ingredientIdOfWord(f);
+    if (id) return id;
   }
   return undefined;
 }
@@ -441,7 +392,8 @@ export function buildWebPlan(rawQuery) {
     const dish = lookupWord(DISH_WORDS, w);
     const g = groupOfWord(w);
     // el nombre concreto antes que el grupo: salmón → salmon, no fish
-    const ing = lookupWord(EXTRA_INGREDIENTS, w) || (g !== undefined ? synonymEnglishOf(g) : undefined);
+    const id = ingredientOfWord(w);
+    const ing = id ? mealDbNameOf(id) : undefined;
     if (cat && !category) category = cat;
     else if (ar && !area) area = ar;
     else if (dish) dishes.push(dish);

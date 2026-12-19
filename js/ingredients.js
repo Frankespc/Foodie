@@ -1,0 +1,207 @@
+// Diccionario de ingredientes (data/ingredientes.json): la única lista de
+// ingredientes de la app. Groceries (grupo y emoji), «te falta», la búsqueda
+// (sinónimos y traducciones) y TheMealDB salen de aquí.
+//
+// Se carga una vez al abrir la app (top-level await: los módulos que lo
+// importan esperan a que esté). El service worker lo guarda como el resto
+// de archivos con ?v=N, así que sin internet también está. Si no se pudiera
+// leer, las funciones responden «no lo conozco» y la app sigue funcionando
+// con la comparación de palabras de siempre.
+
+import { normalizeText } from './utils.js?v=83';
+
+const DATA_URL = new URL('../data/ingredientes.json?v=83', import.meta.url);
+
+let data = { categorias: [], ingredientes: [], ambiguos: {} };
+try {
+  const res = await fetch(DATA_URL);
+  if (res.ok) data = await res.json();
+} catch {
+  console.warn('Foodie: no se pudo cargar el diccionario de ingredientes');
+}
+
+// Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
+// nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
+function singular(w) {
+  if (w.length > 4 && w.endsWith('ces')) return w.slice(0, -3) + 'z';
+  if (w.length > 4 && w.endsWith('ies')) return w.slice(0, -3) + 'y';
+  if (w.length > 4 && w.endsWith('es')) return w.slice(0, -2);
+  if (w.length > 3 && w.endsWith('s')) return w.slice(0, -1);
+  return w;
+}
+
+// Quitando solo la «s» final: «jitomates» → «jitomate» (singular() daría
+// «jitomat», que es correcto para «limones» → «limon» pero no aquí).
+const stripS = (w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
+
+// Claves con las que se busca una palabra: tal cual, en singular y sin la
+// «s» final. Las tres, porque ninguna regla de plural acierta siempre.
+const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w)])];
+
+const byId = new Map();
+const catById = new Map(data.categorias.map((c) => [c.id, c]));
+// Frase (palabras ya en singular) → ids. Casi siempre uno; las palabras de
+// «ambiguos» (pimentón, fideo, habichuela) pueden tener varios.
+const phraseIndex = new Map();
+let maxPhraseWords = 1;
+
+function addPhrase(text, id, isMainName) {
+  const words = normalizeText(text).split(' ').filter(Boolean);
+  if (!words.length) return;
+  for (const variant of [words, words.map(singular)]) {
+    const key = variant.join(' ');
+    const ids = phraseIndex.get(key) || [];
+    if (!ids.includes(id)) {
+      // El nombre principal va antes que un nombre regional: «pimentón» es
+      // primero la especia y después el pimiento de Colombia o Venezuela.
+      if (isMainName) ids.unshift(id);
+      else ids.push(id);
+    }
+    phraseIndex.set(key, ids);
+  }
+  maxPhraseWords = Math.max(maxPhraseWords, words.length);
+}
+
+data.ingredientes.forEach((ing) => byId.set(ing.id, ing));
+// Primero los nombres en español y luego en inglés: si una palabra existe en
+// los dos idiomas con significados distintos, gana el español («crema»),
+// salvo las de PREFER_ENGLISH («tuna» casi siempre es atún, no la fruta).
+const PREFER_ENGLISH = new Set(['tuna']);
+for (const lang of ['es', 'en']) {
+  data.ingredientes.forEach((ing) => {
+    const names = [[ing[lang], true], ...Object.keys(ing[`${lang}_alt`] || {}).map((n) => [n, false])];
+    names.forEach(([name, main]) => {
+      const key = normalizeText(name);
+      const prev = phraseIndex.get(key);
+      if (lang === 'en' && prev && !prev.includes(ing.id)) {
+        if (!PREFER_ENGLISH.has(key)) return;
+        phraseIndex.delete(key);
+        phraseIndex.delete(key.split(' ').map(singular).join(' '));
+      }
+      addPhrase(name, ing.id, main);
+    });
+  });
+}
+
+export function getIngredient(id) {
+  return byId.get(id) || null;
+}
+
+// El ingrediente y todos aquellos de los que es variante:
+// pechuga_pollo → [pechuga_pollo, pollo].
+const lineageCache = new Map();
+export function lineageOf(id) {
+  let list = lineageCache.get(id);
+  if (!list) {
+    list = [];
+    for (let cur = byId.get(id); cur && !list.includes(cur.id); cur = byId.get(cur.de)) list.push(cur.id);
+    lineageCache.set(id, list);
+  }
+  return list;
+}
+
+// El más general de la familia: salmón → pescado, tomate cherry → tomate.
+export function rootOf(id) {
+  const list = lineageOf(id);
+  return list[list.length - 1] || id;
+}
+
+function lookupPhrase(words) {
+  return phraseIndex.get(words.join(' '))
+    || phraseIndex.get(words.map(singular).join(' '))
+    || phraseIndex.get(words.map(stripS).join(' '))
+    || null;
+}
+
+// Ingredientes que aparecen en un texto, en orden. En cada posición se toma
+// la frase más larga que se conoce: «caldo de pollo» es caldo de pollo, no
+// caldo + pollo; «black pepper» es pimienta, no pimiento.
+// Devuelve [{ ids, start }]: ids con más de uno solo en palabras ambiguas.
+const findCache = new Map();
+export function findIngredients(text) {
+  const norm = normalizeText(text);
+  let found = findCache.get(norm);
+  if (found) return found;
+  found = [];
+  const words = norm ? norm.split(' ') : [];
+  let i = 0;
+  while (i < words.length) {
+    let len = Math.min(maxPhraseWords, words.length - i);
+    for (; len >= 1; len--) {
+      const ids = lookupPhrase(words.slice(i, i + len));
+      if (ids) {
+        found.push({ ids, start: i });
+        break;
+      }
+    }
+    i += len || 1;
+  }
+  if (findCache.size > 3000) findCache.clear();
+  findCache.set(norm, found);
+  return found;
+}
+
+// Id de una sola palabra (ya normalizada), o undefined. Para la búsqueda:
+// «jitomate» → tomate, «porotos» → frijol, «tomatoes» → tomate.
+export function ingredientIdOfWord(w) {
+  for (const k of keysOfWord(w)) {
+    const ids = phraseIndex.get(k);
+    if (ids) return ids[0];
+  }
+  return undefined;
+}
+
+// Nombre en inglés para buscar en TheMealDB. Sus ingredientes usan nombres
+// británicos y a veces plurales («prawns», «aubergine»): estos difieren del
+// nombre en inglés del diccionario.
+const MEALDB_NAMES = {
+  camaron: 'prawns', berenjena: 'aubergine', calabacin: 'courgette', cilantro: 'coriander',
+  maiz: 'sweetcorn', champinon: 'mushrooms', fresa: 'strawberries', almendra: 'almonds',
+  nuez: 'walnuts', mani: 'peanuts', garbanzo: 'chickpeas', lenteja: 'lentils', salchicha: 'sausages',
+  mejillon: 'mussels', chile: 'chilli', frijol: 'beans', res: 'beef', carne_molida: 'minced beef',
+  cerdo: 'pork', pimiento: 'red pepper', papa: 'potatoes', tomate: 'tomatoes', huevo: 'eggs',
+  zanahoria: 'carrots', cebolla: 'onions', pimienta: 'black pepper', harina: 'plain flour',
+  pasta: 'pasta', fideo: 'vermicelli', crema: 'double cream', cebollin: 'spring onions'
+};
+export function mealDbNameOf(id) {
+  return MEALDB_NAMES[id] || byId.get(id)?.en;
+}
+
+// Grupo de Groceries (fresh / produce / dry) y emoji de lo que se escribió.
+// «pechuga de pollo» y «leche de coco» se reconocen como frase entera; si
+// hay varios ingredientes, en español manda el primero («arroz con leche» →
+// arroz) y en inglés el último («chicken stock» ya es una frase, «garlic
+// bread» → pan).
+export function classifyIngredientText(text) {
+  const found = findIngredients(text);
+  if (!found.length) return null;
+  const norm = normalizeText(text);
+  const spanishHead = / (?:de|del|con|para|en|al|y) /.test(` ${norm} `);
+  const hit = spanishHead ? found[0] : found[found.length - 1];
+  const ing = byId.get(hit.ids[0]);
+  const cat = catById.get(ing?.cat);
+  if (!ing || !cat) return null;
+  return { id: ing.id, group: cat.grupo, emoji: ing.emoji || cat.emoji };
+}
+
+// ¿Todo lo que se reconoce en la línea es básico (sal, pimienta, aceite,
+// agua)? «Sal y pimienta al gusto» no cuenta como ingrediente que falta.
+export function isOnlyBasics(text) {
+  const found = findIngredients(text);
+  return found.length > 0 && found.every(({ ids }) => ids.some((id) => lineageOf(id).some((x) => byId.get(x)?.basico)));
+}
+
+// Ingredientes de un texto: los que nombra (own) y esos con toda su familia
+// hacia arriba (family). «pechuga de pollo» → own {pechuga_pollo},
+// family {pechuga_pollo, pollo}.
+export function idsOf(text) {
+  const own = new Set();
+  const family = new Set();
+  for (const { ids } of findIngredients(text)) {
+    ids.forEach((id) => {
+      own.add(id);
+      lineageOf(id).forEach((x) => family.add(x));
+    });
+  }
+  return { own, family };
+}
