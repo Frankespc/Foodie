@@ -134,7 +134,9 @@ node tools/validar-ingredientes.mjs
 
 Avisa si un nombre está en dos ingredientes, si falta un idioma o si un país,
 una unidad o una variante no existe. Las palabras que de verdad cambian de
-significado según el país (pimentón, fideo, habichuela) van en `ambiguos`.
+significado según el país (pimentón, fideo, habichuela, manteca) van en `ambiguos`.
+El nombre principal de un ingrediente no puede ser una de ellas: la app lo
+escribe y luego tiene que poder leerlo (por eso la especia es «páprika»).
 
 Un sinónimo significa exactamente lo mismo que el nombre. Si empieza o acaba
 con una preparación, una forma o una medida («dry white wine», «basil
@@ -155,7 +157,9 @@ en la carne; «sin semillas», seeded en el chile y seedless en la uva) y
 `solo_frases` en las que sueltas significan otra cosa: «light» solo es claro
 desde una frase («light brown sugar»), porque en «light mayonnaise» no lo es.
 El limpiador busca los nombres primero en el idioma de la receta: «tuna» en
-una receta en español es la fruta del nopal, y en inglés, el atún.
+una receta en español es la fruta del nopal, y en inglés, el atún. Y una
+preparación gana al ingrediente que lleva dentro: en «mantequilla sin sal» o
+«cebolla en vinagre», la sal y el vinagre no son otro ingrediente.
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Diccionario de utensilios

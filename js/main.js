@@ -1,11 +1,11 @@
-import { state } from './state.js?v=99';
-import { applyTranslations, t } from './i18n.js?v=99';
-import { exportDB, importDB } from './db.js?v=99';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=99';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=99';
-import { ingredientsReady } from './ingredients.js?v=99';
-import { utensilsReady } from './utensils.js?v=99';
-import { measuresReady } from './measures.js?v=99';
+import { state } from './state.js?v=100';
+import { applyTranslations, t } from './i18n.js?v=100';
+import { exportDB, importDB } from './db.js?v=100';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=100';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=100';
+import { ingredientsReady } from './ingredients.js?v=100';
+import { utensilsReady } from './utensils.js?v=100';
+import { measuresReady } from './measures.js?v=100';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=99';
+} from './navigation.js?v=100';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=99';
+} from './shortcuts.js?v=100';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=99';
+} from './pantry.js?v=100';
 import {
   renderRecipes,
   setFilter,
@@ -51,7 +51,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=99';
+} from './recipes.js?v=100';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
