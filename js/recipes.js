@@ -1,15 +1,16 @@
-import { state } from './state.js?v=100';
-import { t } from './i18n.js?v=100';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=100';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=100';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=100';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=100';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=100';
-import { searchRecipes } from './search.js?v=100';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=100';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=100';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=100';
-import { cleanRecipe, CLEANER_VERSION } from './cleaner.js?v=100';
+import { state } from './state.js?v=101';
+import { t } from './i18n.js?v=101';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=101';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=101';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=101';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=101';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=101';
+import { searchRecipes } from './search.js?v=101';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=101';
+import { utensilsOfRecipe } from './utensils.js?v=101';
+import { ingredientLines, isSectionLine, organizeRecipe, ORGANIZER_VERSION } from './organizer.js?v=101';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=101';
+import { cleanRecipe, CLEANER_VERSION } from './cleaner.js?v=101';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -523,11 +524,19 @@ function renderDetailIngredients(rec) {
 
   const ingsEl = document.getElementById('detail-rec-ings');
   if (ingsEl) {
-    // Las líneas que solo nombran utensilios van en su propia sección.
-    const tags = ingredientLines(lines).map((ing) => {
-      const ok = hasIngredient(ing);
-      return `<span class="ing-tag ${ok ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
-    }).join('');
+    // Cada título de sección («Para la salsa:») abre un grupo; las líneas que
+    // solo nombran utensilios van en su propia sección.
+    const tag = (ing) => `<span class="ing-tag ${hasIngredient(ing) ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
+    let tags = '';
+    let group = [];
+    const flush = () => { if (group.length) tags += `<div class="ings-group">${group.map(tag).join('')}</div>`; group = []; };
+    lines.forEach((line) => {
+      if (isSectionLine(line)) {
+        flush();
+        tags += `<div class="ings-section">${escapeHtml(line.replace(/\s*:$/, ''))}</div>`;
+      } else if (ingredientLines([line]).length) group.push(line);
+    });
+    flush();
     const tools = utensilsOfRecipe(rec, state.currentLang)
       .map((u) => `<span class="ing-tag tool"><span aria-hidden="true">${u.emoji}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
       .join('');
@@ -539,8 +548,8 @@ function renderDetailIngredients(rec) {
         <span aria-live="polite">${escapeHtml(servingsLabel(rec))}</span>
         <button type="button" data-action="servings-plus" aria-label="${escapeHtml(t('servings_more'))}">+</button>
       </div>` : '';
-    // Si el limpiador cambió algo, se puede ver cómo llegó la receta.
-    const original = rec.limpieza?.cambiadas > 0 && rec.ingredientesOriginal
+    // Si el organizador o el limpiador cambiaron algo, se puede ver cómo llegó la receta.
+    const original = (rec.limpieza?.cambiadas > 0 || rec.organizacion?.cambios > 0) && rec.ingredientesOriginal
       ? `<button type="button" class="btn-original" data-action="toggle-original">${escapeHtml(t(showOriginal ? 'detail_show_clean' : 'detail_show_original'))}</button>`
       : '';
     ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>${original}`
@@ -550,10 +559,11 @@ function renderDetailIngredients(rec) {
 
 export function openRecipeDetailObject(rec) {
   if (!rec) return;
-  // Ordenada en otro idioma (se cambió el de la app) o con un limpiador
-  // anterior: se vuelve a limpiar desde el original.
-  if (rec.limpieza && (rec.limpieza.lang !== state.currentLang || rec.limpieza.version !== CLEANER_VERSION)) {
-    rec = cleanRecipe(rec, state.currentLang);
+  // Ordenada en otro idioma (se cambió el de la app) o con un organizador o
+  // un limpiador anterior: se vuelve a organizar y limpiar desde el original.
+  if (rec.limpieza && (rec.limpieza.lang !== state.currentLang || rec.limpieza.version !== CLEANER_VERSION
+    || rec.organizacion?.version !== ORGANIZER_VERSION)) {
+    rec = cleanRecipe(organizeRecipe(rec), state.currentLang);
   }
   state.currentDetailRecipe = rec;
   servingsChoice = null;

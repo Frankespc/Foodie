@@ -11,10 +11,10 @@
 // Se carga igual que el de ingredientes: sin top-level await (ver
 // ingredients.js), y main.js espera a utensilsReady antes de pintar.
 
-import { normalizeText } from './utils.js?v=100';
-import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=100';
+import { normalizeText } from './utils.js?v=101';
+import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=101';
 
-const DATA_URL = new URL('../data/utensilios.json?v=100', import.meta.url);
+const DATA_URL = new URL('../data/utensilios.json?v=101', import.meta.url);
 
 const byId = new Map();
 const order = new Map(); // id → posición en el diccionario, para ordenar
@@ -96,11 +96,6 @@ export function findUtensils(text) {
 // «1 taza de leche» o «Para el relleno» no.
 export function isUtensilLine(line) {
   return findUtensils(line).length > 0 && findIngredients(line).length === 0;
-}
-
-// Las líneas de ingredientes que de verdad son ingredientes.
-export function ingredientLines(lines = []) {
-  return lines.filter((l) => !isUtensilLine(l));
 }
 
 // Utensilios que necesita una receta: los de sus líneas de utensilios y los

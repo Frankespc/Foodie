@@ -1,10 +1,10 @@
-import { state } from './state.js?v=100';
-import { t } from './i18n.js?v=100';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=100';
-import { updateCatalogCountPill } from './navigation.js?v=100';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=100';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=100';
-import { isUtensilLine } from './utensils.js?v=100';
+import { state } from './state.js?v=101';
+import { t } from './i18n.js?v=101';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=101';
+import { updateCatalogCountPill } from './navigation.js?v=101';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=101';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=101';
+import { isIngredientLine } from './organizer.js?v=101';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -83,9 +83,9 @@ export function hasIngredient(recIng) {
 
 export function getMissingIngredients(ingredients = []) {
   // Groceries se prepara una vez por receta, no una vez por ingrediente.
-  // Las líneas que solo nombran utensilios («Fuente de horno») no faltan.
+  // Los utensilios («Fuente de horno») y los títulos («Para la salsa:») no faltan.
   const prepared = getPreparedPantry();
-  return ingredients.filter((ing) => !isUtensilLine(ing) && !hasPrepared(prepared, ing));
+  return ingredients.filter((ing) => isIngredientLine(ing) && !hasPrepared(prepared, ing));
 }
 
 // ----- Categorías e iconos de Groceries -----

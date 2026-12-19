@@ -211,6 +211,17 @@
 
 .ings-head .modal-subhead { margin-bottom: 0; }
 
+/* Secciones de la receta que deja el organizador («Para la salsa»). */
+.ings-section {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--muted, inherit);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 12px 0 4px;
+}
+.ings-section:first-child { margin-top: 0; }
+
 .btn-original {
   margin-top: 8px;
   padding: 4px 0;
