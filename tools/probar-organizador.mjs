@@ -84,6 +84,12 @@ const CASES = [
     steps: [],
   },
   {
+    name: 'un uso solo y «para el…» con un ingrediente son títulos',
+    in: ['Para el pollo', '1 kg de pechuga', 'Para decorar', 'Perejil picado', 'To serve', '1 lime'],
+    lines: ['Para el pollo', '1 kg de pechuga', 'Para decorar', 'Perejil picado', 'To serve', '1 lime'],
+    steps: [],
+  },
+  {
     name: 'un ingrediente en mayúsculas no es un título',
     in: ['SAL', '2 HUEVOS', 'ACEITE DE OLIVA'],
     lines: ['SAL', '2 HUEVOS', 'ACEITE DE OLIVA'],

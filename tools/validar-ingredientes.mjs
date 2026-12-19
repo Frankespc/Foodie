@@ -120,6 +120,22 @@ for (const u of tools.utensilios) {
 const meas = JSON.parse(readFileSync(new URL('../data/medidas.json', import.meta.url), 'utf8'));
 const measCountries = new Set(meas.paises);
 const measTypes = new Set(meas.tipos);
+// Secciones de receta («masa», «relleno»): con los dos idiomas y su género,
+// para escribir «Para la masa» / «For the dough».
+{
+  const seen = new Set();
+  for (const s of meas.secciones || []) {
+    const where = `sección «${s.id}»`;
+    if (!s.id || !s.es || !s.en) err(`${where}: le falta id, es o en`);
+    if (!['f', 'm'].includes(s.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
+    // (El mismo nombre en los dos idiomas, como «base», vale.)
+    for (const k of new Set([s.es, s.en, ...Object.keys(s.es_alt || {}), ...Object.keys(s.en_alt || {})].map(normalize))) {
+      const n = k;
+      if (seen.has(k)) err(`${where}: «${n}» ya está en otra sección`);
+      seen.add(k);
+    }
+  }
+}
 const measIds = new Set();
 const measOwner = new Map();
 for (const m of meas.medidas) {
