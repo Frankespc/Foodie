@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=98';
+import { normalizeText } from './utils.js?v=99';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=98', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=99', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -41,25 +41,28 @@ const catById = new Map();
 // Frase (palabras ya en singular) → ids. Casi siempre uno; las palabras de
 // «ambiguos» (pimentón, fideo, habichuela) pueden tener varios.
 const phraseIndex = new Map();
+// Lo mismo, pero solo con los nombres de un idioma: el limpiador sabe en qué
+// idioma está la receta, y «tuna» en español es la fruta y en inglés el atún.
+const phraseIndexByLang = { es: new Map(), en: new Map() };
 let maxPhraseWords = 1;
 // Sinónimos con un rasgo («red pepper» → rojo), por sus claves en singular.
 const traitPhrases = new Map();
 // Palabras inglesas con mayúscula y sin plural.
 const englishWords = { proper: new Set(), mass: new Set() };
 
-function addPhrase(text, id, isMainName) {
+function addPhrase(text, id, isMainName, index = phraseIndex) {
   const words = normalizeText(text).split(' ').filter(Boolean);
   if (!words.length) return;
   for (const variant of [words, words.map(singular), words.map(stripS)]) {
     const key = variant.join(' ');
-    const ids = phraseIndex.get(key) || [];
+    const ids = index.get(key) || [];
     if (!ids.includes(id)) {
       // El nombre principal va antes que un nombre regional: «pimentón» es
       // primero la especia y después el pimiento de Colombia o Venezuela.
       if (isMainName) ids.unshift(id);
       else ids.push(id);
     }
-    phraseIndex.set(key, ids);
+    index.set(key, ids);
   }
   maxPhraseWords = Math.max(maxPhraseWords, words.length);
 }
@@ -82,6 +85,7 @@ function buildIndex(data) {
     (data.ingredientes || []).forEach((ing) => {
       const names = [[ing[lang], true], ...Object.keys(ing[`${lang}_alt`] || {}).map((n) => [n, false])];
       names.forEach(([name, main]) => {
+        addPhrase(name, ing.id, main, phraseIndexByLang[lang]);
         const key = normalizeText(name);
         const prev = phraseIndex.get(key);
         if (lang === 'en' && prev && !prev.includes(ing.id)) {
@@ -147,11 +151,11 @@ export function rootOf(id) {
   return list[list.length - 1] || id;
 }
 
-function lookupPhrase(words) {
-  const hit = phraseIndex.get(words.join(' '))
-    || phraseIndex.get(words.map(singular).join(' '))
-    || phraseIndex.get(words.map(stripS).join(' '))
-    || phraseIndex.get(words.map(stripEs).join(' '));
+function lookupPhrase(words, index = phraseIndex) {
+  const hit = index.get(words.join(' '))
+    || index.get(words.map(singular).join(' '))
+    || index.get(words.map(stripS).join(' '))
+    || index.get(words.map(stripEs).join(' '));
   if (hit || words.length < 2 || words.length > 3) return hit || null;
   // Cada palabra puede necesitar una regla distinta: «ajíes dulces» es
   // «aji» (sin «es») + «dulce» (sin «s»). En frases cortas se prueban todas
@@ -159,7 +163,7 @@ function lookupPhrase(words) {
   let keys = [''];
   for (const w of words) keys = keys.flatMap((k) => keysOfWord(w).map((v) => (k ? `${k} ${v}` : v)));
   for (const k of keys) {
-    const ids = phraseIndex.get(k);
+    const ids = index.get(k);
     if (ids) return ids;
   }
   return null;
@@ -169,11 +173,15 @@ function lookupPhrase(words) {
 // la frase más larga que se conoce: «caldo de pollo» es caldo de pollo, no
 // caldo + pollo; «black pepper» es pimienta, no pimiento.
 // Devuelve [{ ids, start, len }] (len = palabras que ocupa): ids con más de
-// uno solo en palabras ambiguas.
+// uno solo en palabras ambiguas. Con `lang` (el idioma del texto), en cada
+// posición manda el nombre en ese idioma: «tuna» en una receta en español es
+// la fruta. Sin él (la búsqueda, la despensa), los dos idiomas a la vez.
 const findCache = new Map();
-export function findIngredients(text) {
+export function findIngredients(text, lang = null) {
   const norm = normalizeText(text);
-  let found = findCache.get(norm);
+  const own = phraseIndexByLang[lang];
+  const cacheKey = own ? `${lang}|${norm}` : norm;
+  let found = findCache.get(cacheKey);
   if (found) return found;
   found = [];
   const words = norm ? norm.split(' ') : [];
@@ -181,7 +189,8 @@ export function findIngredients(text) {
   while (i < words.length) {
     let len = Math.min(maxPhraseWords, words.length - i);
     for (; len >= 1; len--) {
-      const ids = lookupPhrase(words.slice(i, i + len));
+      const phrase = words.slice(i, i + len);
+      const ids = (own && lookupPhrase(phrase, own)) || lookupPhrase(phrase);
       if (ids) {
         found.push({ ids, start: i, len });
         break;
@@ -190,7 +199,7 @@ export function findIngredients(text) {
     i += len || 1;
   }
   if (findCache.size > 3000) findCache.clear();
-  findCache.set(norm, found);
+  findCache.set(cacheKey, found);
   return found;
 }
 

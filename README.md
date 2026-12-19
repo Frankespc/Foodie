@@ -148,8 +148,14 @@ pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
 Lo que el limpiador necesita saber del idioma también está en los
 diccionarios, no en el código: `genero` en los ingredientes cuyo final no
 lo dice (la leche, el maracuyá), `palabras_en` (palabras inglesas con
-mayúscula o sin plural) y `segun` en las preparaciones que cambian con la
-categoría («shredded» es rallado en el queso y desmenuzado en la carne).
+mayúscula o sin plural), `es_plural`/`en_plural` en los nombres cuyo plural no
+sale de la regla («tomates cereza», «shrimp»), `segun` en las preparaciones
+que cambian con la categoría («shredded» es rallado en el queso y desmenuzado
+en la carne; «sin semillas», seeded en el chile y seedless en la uva) y
+`solo_frases` en las que sueltas significan otra cosa: «light» solo es claro
+desde una frase («light brown sugar»), porque en «light mayonnaise» no lo es.
+El limpiador busca los nombres primero en el idioma de la receta: «tuna» en
+una receta en español es la fruta del nopal, y en inglés, el atún.
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Diccionario de utensilios

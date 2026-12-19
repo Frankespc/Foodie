@@ -1,15 +1,15 @@
-import { state } from './state.js?v=98';
-import { t } from './i18n.js?v=98';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=98';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=98';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=98';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=98';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=98';
-import { searchRecipes } from './search.js?v=98';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=98';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=98';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=98';
-import { cleanRecipe, CLEANER_VERSION } from './cleaner.js?v=98';
+import { state } from './state.js?v=99';
+import { t } from './i18n.js?v=99';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=99';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=99';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=99';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=99';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=99';
+import { searchRecipes } from './search.js?v=99';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=99';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=99';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=99';
+import { cleanRecipe, CLEANER_VERSION } from './cleaner.js?v=99';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
