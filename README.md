@@ -176,9 +176,13 @@ incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
   Beef» → «455 g de carne molida»). Si queda alguna palabra que no entiende,
   traduce solo la medida y deja el ingrediente como venía, para no cambiar
   el significado («1 cucharada de Orange Blossom Water»).
-- **Mismo idioma**: solo unifica abreviaturas («2 cdas.» → «2 cucharadas»),
-  el singular y plural y la forma de los números; respeta las palabras del
-  autor («lonchas», «atado», «bote»).
+- **Inglés con la app en inglés**: también se reescribe con el diccionario,
+  al estilo de las recetas en inglés («1 Large Chopped Onion» → «1 large
+  onion, chopped»; «1tblsp Butter» → «1 tbsp butter»). Lo que no entiende
+  conserva sus palabras, en minúscula salvo nombres propios (Worcestershire).
+- **Español con la app en español**: solo unifica abreviaturas («2 cdas.» →
+  «2 cucharadas»), el singular y plural y la forma de los números; respeta
+  las palabras del autor («lonchas», «atado», «bote»).
 - Títulos («Para el relleno:») y utensilios se dejan igual.
 - Los pasos no se tocan: son texto libre y harían falta un traductor.
 

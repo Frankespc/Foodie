@@ -61,18 +61,45 @@ const CASES = [
   ['For frying Sunflower Oil', 'en', 'es', 'Aceite vegetal para freír'],
   ['2 tblsp Honey (optional)', 'en', 'es', '2 cucharadas de miel (opcional)'],
   // Si no entiende todo, no traduce a medias: medida en español, el resto igual.
-  ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de Orange Blossom Water'],
-  ['3 Beef tomatoes', 'en', 'es', '3 Beef tomatoes'],
+  ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de orange blossom water'],
+  ['3 Beef tomatoes', 'en', 'es', '3 beef tomatoes'],
   ['4 Egg Plants', 'en', 'es', '4 berenjenas'],
   ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
   // Títulos y utensilios se dejan igual.
   ['For the sauce:', 'en', 'es', 'For the sauce:'],
   ['Fuente de horno', 'es', 'es', 'Fuente de horno'],
   ['Para el relleno', 'es', 'es', 'Para el relleno'],
-  // Inglés en una app en inglés: solo se unifica la medida.
-  ['1tblsp Butter', 'en', 'en', '1 tbsp Butter'],
-  ['1 tablespoon Sugar', 'en', 'en', '1 tablespoon Sugar'],
-  ['2 Tbs Sugar', 'en', 'en', '2 tbsp Sugar'],
+  // Inglés en una app en inglés: también se normaliza con el diccionario.
+  ['1tblsp Butter', 'en', 'en', '1 tbsp butter'],
+  ['1 tablespoon Sugar', 'en', 'en', '1 tbsp sugar'],
+  ['2 Tbs Sugar', 'en', 'en', '2 tbsp sugar'],
+  ['1 Large Chopped Onion', 'en', 'en', '1 large onion, chopped'],
+  ['3 Cloves Crushed Garlic', 'en', 'en', '3 cloves garlic, crushed'],
+  ['1 small finely diced Red Onions', 'en', 'en', '1 small red onion, finely chopped'],
+  ['Salt to taste', 'en', 'en', 'Salt, to taste'],
+  ['1 can Chickpeas, drained', 'en', 'en', '1 can chickpeas, drained'],
+  ['Juice of 1 Lemon', 'en', 'en', 'Juice of 1 lemon'],
+  ['Leaves Mint', 'en', 'en', 'Leaves mint'],
+  ['2 tblsp Worcestershire Sauce', 'en', 'en', '2 tbsp Worcestershire sauce'],
+  ['100g Greek Yogurt', 'en', 'en', '100 g Greek yogurt'],
+  ['200g Dark Chocolate Chips', 'en', 'en', '200 g dark chocolate chips'],
+  ['1 lb Minced Beef', 'en', 'en', '1 lb ground beef'],
+  ['For the sauce:', 'en', 'en', 'For the sauce:'],
+  // Español con la app en inglés.
+  ['4 tomates maduros', 'es', 'en', '4 ripe tomatoes'],
+  ['1 cucharada de Aji Panca o Aji Amarillo', 'es', 'en', '1 tbsp aji panca or aji amarillo'],
+  ['Chiles habaneros (2)', 'es', 'en', '2 habanero peppers'],
+  ['1 unidad de Yogur natural', 'es', 'en', '1 plain yogurt'],
+  ['1/2 kg de batata', 'es', 'en', '½ kg sweet potato'],
+  ['3 papas medianas', 'es', 'en', '3 medium potatoes'],
+  ['Sal, pimienta y comino al gusto.', 'es', 'en', 'Salt, black pepper and cumin, to taste'],
+  ['200 g de cebolla finamente picada (opcional).', 'es', 'en', '200 g onion, finely chopped (optional)'],
+  ['1 hoja de laurel', 'es', 'en', '1 bay leaf'],
+  ['2 dientes de ajo triturados', 'es', 'en', '2 cloves garlic, crushed'],
+  ['1 cebolla cabezona rallada', 'es', 'en', '1 onion, grated'],
+  // Si no la entiende entera, se queda en español (sin mezclar idiomas).
+  ['3 kg de pernil de cerdo.', 'es', 'en', '3 kg de pernil de cerdo.'],
+  ['1 taza de habichuela cortada', 'es', 'en', '1 taza de habichuela cortada'],
   // Español en una app en español: se respetan las palabras del autor.
   ['2 cdas. de aceite', 'es', 'es', '2 cucharadas de aceite'],
   ['1 cdta de sal', 'es', 'es', '1 cucharadita de sal'],
@@ -127,7 +154,7 @@ if (rec.ingredientesOriginal?.[0] !== '1tbs Olive Oil' || rec.limpieza?.cambiada
 }
 // Limpiar otra vez parte del original, no de lo ya limpio.
 const again = cleanRecipe(rec, 'en');
-if (again.ingredientes[0] !== '1 tbsp olive oil' && again.ingredientes[0] !== '1 tbsp Olive Oil') {
+if (again.ingredientes[0] !== '1 tbsp olive oil') {
   failed++;
   console.log('✗ volver a limpiar en otro idioma no parte del original:', again.ingredientes[0]);
 }
