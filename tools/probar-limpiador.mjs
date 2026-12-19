@@ -22,7 +22,7 @@ const version = (await readFile(new URL('cleaner.js', js), 'utf8')).match(/\?v=(
 const load = (name) => import(new URL(`${name}?v=${version}`, js));
 const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
 await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
-const { cleanLine, cleanRecipe } = await load('cleaner.js');
+const { cleanLine, cleanRecipe, detectLanguage } = await load('cleaner.js');
 
 const CASES = [
   // TheMealDB: cada autor escribe las medidas a su manera.
@@ -49,7 +49,7 @@ const CASES = [
   ['100g Feta, crumbled', 'en', 'es', '100 g de queso feta desmenuzado'],
   ['2 tbs Fresh Parsley, chopped', 'en', 'es', '2 cucharadas de perejil fresco picado'],
   ['4 Chicken Breasts', 'en', 'es', '4 pechugas de pollo'],
-  ['1 whole Chicken', 'en', 'es', '1 pollo'],
+  ['1 whole Chicken', 'en', 'es', '1 pollo entero'],
   // Jugo, ralladura y medidas sin número.
   ['Juice of 1 Lemon', 'en', 'es', 'Jugo de 1 limón'],
   ['Zest and juice of 2 Limes', 'en', 'es', 'Ralladura y jugo de 2 limas'],
@@ -79,6 +79,12 @@ const CASES = [
   ['1 to 2 tbsp Honey', 'en', 'es', '1-2 cucharadas de miel'],
   ['3–4 Tomatoes', 'en', 'es', '3-4 tomates'],
   ['1 and 1/8 cup Water', 'en', 'en', '1 cup water'],
+  // Punto de miles con gramos y mililitros.
+  ['1.000 g de harina', 'es', 'en', '1,000 g all-purpose flour'],
+  ['1.500 ml de agua', 'es', 'en', '1,500 ml water'],
+  // Dos cantidades sumadas: se deja como venía.
+  ['1 tablespoon + 1 teaspoon sugar', 'en', 'es', '1 tablespoon + 1 teaspoon sugar'],
+  ['1 taza más 2 cucharadas de harina', 'es', 'en', '1 taza más 2 cucharadas de harina'],
   // Paréntesis (etapa 3): cantidades y comentarios.
   ['2 (460g) Chicken Breasts', 'en', 'es', '2 pechugas de pollo (460 g)'],
   ['1 can Chickpeas (400g), drained', 'en', 'en', '1 can chickpeas (400 g), drained'],
@@ -140,6 +146,14 @@ const CASES = [
   ['For the sauce:', 'en', 'en', 'For the sauce:'],
   // Español con la app en inglés.
   ['4 tomates maduros', 'es', 'en', '4 ripe tomatoes'],
+  // Sinónimos con color: el color no se pierde; el tamaño de la lata va con la lata.
+  ['2 pimientos rojos', 'es', 'en', '2 red bell peppers'],
+  ['1 cup black olives', 'en', 'es', '1 taza de aceitunas negras'],
+  ['1 litro de leche entera', 'es', 'en', '1 l whole milk'],
+  ['1 lata pequeña de maíz', 'es', 'en', '1 small can corn'],
+  // …pero no si el color es de otra palabra o el sinónimo es otra cosa.
+  ['1 tbsp red wine vinegar', 'en', 'es', '1 cucharada de vinagre de vino'],
+  ['1 tsp Coarse Salt', 'en', 'en', '1 tsp coarse salt'],
   ['1 cucharada de Aji Panca o Aji Amarillo', 'es', 'en', '1 tbsp aji panca or aji amarillo'],
   ['Chiles habaneros (2)', 'es', 'en', '2 habanero peppers'],
   ['1 unidad de Yogur natural', 'es', 'en', '1 plain yogurt'],
@@ -237,7 +251,17 @@ for (const [line, from, to, ok] of CONFIDENCE_CASES) {
   }
 }
 
-const total = CASES.length + SCALE_CASES.length + CONFIDENCE_CASES.length + 2;
+// Idioma de una lista sin palabras típicas: por los nombres de los ingredientes.
+const LANG_CASES = [[['Salt', 'Pepper'], 'en'], [['sal', 'pimienta'], 'es'], [['2 eggs', '1 cup flour'], 'en'], [['2 huevos', 'harina'], 'es']];
+for (const [lines, expected] of LANG_CASES) {
+  const got = detectLanguage(lines);
+  if (got !== expected) {
+    failed++;
+    console.log(`✗ idioma de ${JSON.stringify(lines)}: esperado ${expected}, sale ${got}`);
+  }
+}
+
+const total = CASES.length + SCALE_CASES.length + CONFIDENCE_CASES.length + LANG_CASES.length + 2;
 if (failed) {
   console.log(`\n${failed} de ${total} pruebas fallan`);
   process.exit(1);
