@@ -110,6 +110,8 @@ data/utensilios.json    Diccionario de utensilios (ver abajo)
 data/medidas.json       Diccionario de medidas (ver abajo)
 tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
 tools/probar-limpiador.mjs      Pruebas del limpiador (líneas difíciles y su resultado esperado)
+tools/evaluar-limpiador.mjs     Mide cuánto acierta el limpiador (referencia e ida y vuelta)
+tools/referencia-limpiador.json Líneas traducidas a mano para medir el limpiador
 icons/            Iconos de la pantalla de inicio
 ```
 
@@ -238,6 +240,24 @@ muestra «Ver original» si algo cambió. Si se cambia el idioma de la app, la
 receta se vuelve a limpiar desde el original. Las pruebas están en
 `tools/probar-limpiador.mjs` (`node tools/probar-limpiador.mjs`): al
 arreglar un caso, añade la línea que lo motivó.
+
+Para saber si un cambio mejora el limpiador en general, y no solo en el caso
+que lo motivó, `node tools/evaluar-limpiador.mjs` lo mide de dos maneras,
+sin depender de ninguna web:
+
+- **Referencia** (`tools/referencia-limpiador.json`): líneas escritas y
+  traducidas a mano, en el español de varios países y en el inglés de EE. UU.
+  y del Reino Unido. Mide la *cobertura* (cuántas traduce), la *precisión*
+  (cuántas de las que traduce están bien: un fallo aquí es lo peor, porque la
+  app enseña algo mal con toda seguridad) y que no traduzca las que no debe.
+  La respuesta esperada es la correcta, no la que da hoy el limpiador.
+- **Ida y vuelta**: cada ingrediente, sinónimo, medida y preparación del
+  diccionario va al otro idioma y vuelve. Lo que se va tiene que volver igual;
+  así salen las palabras que chocan («fine» → «fino» → «thin») y los rasgos
+  que se pierden, y cada cosa nueva del diccionario se prueba sola.
+
+No tiene que dar el 100 %: es una medida. Compara el resultado antes y
+después de un cambio.
 
 ## Publicar un cambio: subir la versión
 
