@@ -26,10 +26,10 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=93';
-import { findIngredients, getIngredient } from './ingredients.js?v=93';
-import { isUtensilLine } from './utensils.js?v=93';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=93';
+import { normalizeText } from './utils.js?v=94';
+import { findIngredients, getIngredient } from './ingredients.js?v=94';
+import { isUtensilLine } from './utensils.js?v=94';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=94';
 
 export const CLEANER_VERSION = 3;
 
@@ -573,13 +573,19 @@ function cleanLineUncached(raw, from, to) {
   // «sal, pimienta»); «Beef tomatoes» es un tomate, no carne y tomate.
   // La coma tiene que estar entre los dos: en «Beef tomatoes, chopped» no.
   const words = lab.words;
-  const joined = found.length < 2 || found.slice(1).every((f, k) => {
-    const prev = found[k];
+  const separated = (prev, f) => {
     if (words.slice(prev.start + prev.len, f.start).some((w) => w.label === 'SEP')) return true;
     const after = lab.tokens.indexOf(words[prev.start + prev.len - 1]);
     const until = lab.tokens.indexOf(words[f.start]);
     return lab.tokens.slice(after + 1, until).some((t) => t.punct);
+  };
+  // Los nombres pegados sin separar quedan dudosos: no cuentan como entendidos.
+  const doubtful = new Set();
+  found.slice(1).forEach((f, k) => {
+    if (separated(found[k], f)) return;
+    for (const g of [found[k], f]) words.slice(g.start, g.start + g.len).forEach((w) => doubtful.add(w));
   });
+  const joined = doubtful.size === 0;
 
   // Comentarios entre paréntesis: si son una cantidad («(400 g)») se pueden
   // escribir en cualquier idioma; si son texto, solo en el mismo.
@@ -590,12 +596,10 @@ function cleanLineUncached(raw, from, to) {
   });
   const textComments = comments.filter((c) => c.text);
   const commentsOk = from === to || textComments.length === 0;
-  const confidence = commentsOk
-    ? (() => {
-      const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
-      return content.length ? content.filter((w) => w.label !== 'UNKNOWN' && w.label !== 'AMBIGUOUS').length / content.length : 0;
-    })()
-    : lab.confidence;
+  // (Los comentarios de texto solo cuentan como entendidos si no hay que traducirlos.)
+  const notKnown = commentsOk ? ['UNKNOWN', 'AMBIGUOUS'] : ['UNKNOWN', 'AMBIGUOUS', 'COMMENT'];
+  const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
+  const confidence = content.length ? content.filter((w) => !notKnown.includes(w.label) && !doubtful.has(w)).length / content.length : 0;
 
   // ¿No se entiende entera? Traducir solo una parte cambiaría el significado.
   if (!ids.length || confidence < 1 || !joined) {

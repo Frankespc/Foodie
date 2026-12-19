@@ -110,8 +110,8 @@ const CASES = [
   ['1 tsp Lemon Juice', 'en', 'en', '1 tsp lemon juice'],
   ['Jugo de 4 limones', 'es', 'en', 'Juice of 4 lemons'],
   ['El zumo de 1 Limón', 'es', 'en', 'Juice of 1 lemon'],
-  ['Juice of 1 Lemon, to serve', 'en', 'es', 'Jugo de 1 limón para decorar'],
-  ['Juice of 1 Lemon, to serve', 'en', 'en', 'Juice of 1 lemon, to garnish'],
+  ['Juice of 1 Lemon, to serve', 'en', 'es', 'Jugo de 1 limón para servir'],
+  ['Juice of 1 Lemon, to serve', 'en', 'en', 'Juice of 1 lemon, to serve'],
   // Si detrás de la fruta hay algo más, no se tira: queda sin traducir.
   ['Juice of 2 limes and 1 orange', 'en', 'es', 'Juice of 2 limes and 1 orange'],
   ['Pinch Nutmeg', 'en', 'en', 'Pinch of nutmeg'],
@@ -222,7 +222,22 @@ if (again.ingredientes[0] !== '1 tbsp olive oil') {
   console.log('✗ volver a limpiar en otro idioma no parte del original:', again.ingredientes[0]);
 }
 
-const total = CASES.length + SCALE_CASES.length + 2;
+// Confianza: lo que no se traduce no puede salir como entendido del todo.
+const CONFIDENCE_CASES = [
+  ['3 Beef tomatoes, chopped', 'en', 'es', (c) => c < 1],
+  ['Juice of 2 limes and 1 orange', 'en', 'es', (c) => c < 1],
+  ['Salt and Pepper', 'en', 'es', (c) => c === 1],
+  ['1 chopped Onion', 'en', 'es', (c) => c === 1]
+];
+for (const [line, from, to, ok] of CONFIDENCE_CASES) {
+  const { confidence } = cleanLine(line, from, to);
+  if (!ok(confidence)) {
+    failed++;
+    console.log(`✗ confianza de «${line}» (${from}→${to}): ${confidence}`);
+  }
+}
+
+const total = CASES.length + SCALE_CASES.length + CONFIDENCE_CASES.length + 2;
 if (failed) {
   console.log(`\n${failed} de ${total} pruebas fallan`);
   process.exit(1);
