@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=107';
+import { normalizeText } from './utils.js?v=108';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=107', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=108', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -274,4 +274,75 @@ export function idsOf(text) {
     });
   }
   return { own, family };
+}
+
+// ----- Sugerencias al escribir (Groceries) -----
+// Distancia de edición con tope: ¿se parecen «a» y «b» con, como mucho, «max»
+// cambios? Para aceptar una errata pequeña («maisena» → maicena).
+function closeEnough(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      best = Math.min(best, row[j]);
+    }
+    if (best > max) return false;
+    prev = row;
+  }
+  return prev[b.length] <= max;
+}
+
+// Qué tan bien encaja lo escrito con un nombre (más alto, mejor; 0, nada):
+// el nombre empieza igual, una palabra empieza igual, o una errata pequeña.
+function matchScore(query, name) {
+  if (name === query) return 100;
+  if (name.startsWith(query)) return 80 - Math.min(name.length - query.length, 30) / 2;
+  if (name.split(' ').some((w) => w.startsWith(query))) return 50;
+  if (query.length >= 4) {
+    const max = query.length >= 8 ? 2 : 1;
+    if (closeEnough(query, name.slice(0, query.length), max) || closeEnough(query, name, max)) return 30;
+  }
+  return 0;
+}
+
+// Ingredientes del diccionario que encajan con lo escrito, en el idioma de la
+// app: «cacah» → { name: 'Cacahuate', main: 'maní' }. Busca en los nombres de
+// cada país y en el otro idioma. Si lo que encaja es un nombre del idioma de
+// la app, se enseña ese (cada uno lo llama como en su país); si es del otro
+// idioma, el nombre principal en el de la app.
+export function suggestIngredients(text, lang = 'es', limit = 6) {
+  const query = normalizeText(text);
+  if (query.length < 2) return [];
+  const other = lang === 'es' ? 'en' : 'es';
+  const results = [];
+  for (const ing of byId.values()) {
+    let best = null;
+    const consider = (name, own, tags) => {
+      const score = matchScore(query, normalizeText(name)) + (own ? 5 : 0);
+      if (score > 5 && (!best || score > best.score)) best = { score, name, own, tags };
+    };
+    consider(ing[lang], true);
+    Object.entries(ing[`${lang}_alt`] || {}).forEach(([n, tags]) => consider(n, true, tags));
+    consider(ing[other], false);
+    Object.keys(ing[`${other}_alt`] || {}).forEach((n) => consider(n, false));
+    if (!best) continue;
+    const cat = catById.get(ing.cat);
+    const shown = best.own ? best.name : ing[lang];
+    results.push({
+      id: ing.id,
+      name: shown.charAt(0).toLocaleUpperCase() + shown.slice(1),
+      main: normalizeText(shown) === normalizeText(ing[lang]) ? '' : ing[lang],
+      matched: best.own ? '' : best.name,
+      tags: best.tags || [],
+      emoji: ing.emoji || byId.get(ing.de)?.emoji || cat?.emoji || '🛒',
+      score: best.score - (ing.de ? 1 : 0),
+    });
+  }
+  // Las erratas solo si no hay nada mejor («cacah» no sugiere «cacao»).
+  const good = results.some((r) => r.score >= 50);
+  return results.filter((r) => !good || r.score >= 50)
+    .sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
 }

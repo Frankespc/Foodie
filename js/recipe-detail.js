@@ -1,18 +1,18 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=107';
-import { t } from './i18n.js?v=107';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=107';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=107';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=107';
-import { switchTab, goBack } from './navigation.js?v=107';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=107';
-import { utensilsOfRecipe } from './utensils.js?v=107';
-import { ingredientLines, isSectionLine } from './organizer.js?v=107';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=107';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=107';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=107';
-import { rememberRecent, renderHomeSections } from './home.js?v=107';
+import { state } from './state.js?v=108';
+import { t } from './i18n.js?v=108';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=108';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=108';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=108';
+import { switchTab, goBack } from './navigation.js?v=108';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=108';
+import { utensilsOfRecipe } from './utensils.js?v=108';
+import { ingredientLines, isSectionLine } from './organizer.js?v=108';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=108';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=108';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=108';
+import { rememberRecent, renderHomeSections } from './home.js?v=108';
 
 let screenWakeLock = null;
 

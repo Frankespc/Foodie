@@ -44,7 +44,13 @@ servidor, y la app abre también sin internet.
 - **Groceries:**
   - ingredientes agrupados (proteínas y lácteos, verduras y frutas, despensa),
     cada uno con su icono;
-  - se añaden con Intro y se quitan con un toque, con opción de deshacer.
+  - al escribir, sugiere ingredientes del diccionario (nombres de cada país,
+    en inglés y con erratas pequeñas: «cacah» → Cacahuate, «maisena» →
+    Maicena); se añaden tocando la sugerencia o con Intro, y varios a la vez
+    separados por comas («tomate, cebolla, ajo»);
+  - se borran deslizando a la izquierda (a medias enseña «Borrar»; hasta el
+    final, borra) o con «Editar», que pone un ⊖ en cada uno para quitar
+    varios seguidos; siempre con opción de deshacer.
 - **Ajustes:**
   - idioma (español / inglés);
   - Atajos de Apple;
@@ -94,7 +100,8 @@ js/recipes.js     Recetario: lista, búsqueda, filtros, «Sorpréndeme» y guard
 js/recipe-detail.js  Página de una receta: raciones, ingredientes, modo cocina, guardar, borrar y compartir
 js/home.js        Inicio: saludo, «Con lo que tienes» y «Recientes»
 js/cooking.js     Modo cocina
-js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de ingredientes
+js/pantry.js      Groceries (sugerencias al escribir, modo Editar), grupos e iconos, chips de Home y coincidencia de ingredientes
+js/swipe.js       Deslizar una fila a la izquierda para borrarla
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
