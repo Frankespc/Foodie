@@ -96,6 +96,7 @@ js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de in
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
+js/organizer.js  Organizador: qué es cada línea de la receta (títulos, utensilios, pasos)
 js/cleaner.js    Limpiador: ordena con los diccionarios las recetas que llegan de fuera
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
@@ -109,6 +110,7 @@ data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
 data/utensilios.json    Diccionario de utensilios (ver abajo)
 data/medidas.json       Diccionario de medidas (ver abajo)
 tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
+tools/probar-organizador.mjs    Pruebas del organizador (recetas revueltas y cómo deben quedar)
 tools/probar-limpiador.mjs      Pruebas del limpiador (líneas difíciles y su resultado esperado)
 tools/evaluar-limpiador.mjs     Mide cuánto acierta el limpiador (referencia e ida y vuelta)
 tools/referencia-limpiador.json Líneas traducidas a mano para medir el limpiador
@@ -190,10 +192,32 @@ junto a «Ingredientes»): `scaleLine` recalcula cada línea, con fracciones de
 cocina en tazas y cucharadas (¾ taza) y números redondeados en gramos y
 mililitros (375 g), y pone la medida y el nombre en singular o plural.
 
+## Organizador de recetas
+
+Antes de limpiar, `js/organizer.js` mira la lista de ingredientes entera, tal
+como llegó, y decide qué es cada línea:
+
+- **Títulos de sección** («Para la salsa:», «FOR THE DOUGH», «— Relleno —»):
+  el detalle de la receta agrupa debajo los ingredientes de cada uno. «Para la
+  salsa: 2 tomates» se parte en título e ingrediente.
+- **Utensilios** («Fuente de horno»): van aparte, como siempre.
+- **Pasos que se colaron** («Mezclar todo y hornear 20 minutos.»): pasan al
+  final de los pasos.
+- **Lo que sobra**: el título de la lista («Ingredientes para 4 personas»),
+  viñetas, líneas vacías, secciones sin nada debajo y la misma línea repetida
+  en una sección.
+
+No cambia el orden de los ingredientes (en una receta suele ser el de los
+pasos) ni el texto de cada línea, que es cosa del limpiador. Guarda lo que
+llegó (`ingredientesOriginal`, `pasosOriginal`) y deja en
+`ingredientesOrganizados` lo que limpia el limpiador; si cambia
+`ORGANIZER_VERSION`, las recetas guardadas se vuelven a organizar al abrirlas.
+Pruebas: `node tools/probar-organizador.mjs`.
+
 ## Limpiador de recetas
 
 Toda receta que llega de fuera (TheMealDB, Wikilibros, un enlace importado)
-pasa por `js/cleaner.js`, que lee cada línea de ingredientes con los tres
+pasa por el organizador y después por `js/cleaner.js`, que lee cada línea de ingredientes con los tres
 diccionarios: cantidad, medida, ingrediente y preparación. El medidas.json
 incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
 

@@ -1,19 +1,21 @@
-import { t } from './i18n.js?v=100';
-import { state } from './state.js?v=100';
-import { showToast, normalizeText } from './utils.js?v=100';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=100';
-import { searchWikilibros } from './wikilibros.js?v=100';
-import { cleanRecipe, detectLanguage } from './cleaner.js?v=100';
-import { ingredientsReady } from './ingredients.js?v=100';
-import { utensilsReady } from './utensils.js?v=100';
-import { measuresReady } from './measures.js?v=100';
+import { t } from './i18n.js?v=101';
+import { state } from './state.js?v=101';
+import { showToast, normalizeText } from './utils.js?v=101';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=101';
+import { searchWikilibros } from './wikilibros.js?v=101';
+import { cleanRecipe, detectLanguage } from './cleaner.js?v=101';
+import { organizeRecipe } from './organizer.js?v=101';
+import { ingredientsReady } from './ingredients.js?v=101';
+import { utensilsReady } from './utensils.js?v=101';
+import { measuresReady } from './measures.js?v=101';
 
-// Las recetas de fuera pasan por el limpiador (cleaner.js) con los tres
-// diccionarios ya cargados.
+// Las recetas de fuera pasan por el organizador (organizer.js: qué es cada
+// línea) y el limpiador (cleaner.js: cada línea), con los tres diccionarios
+// ya cargados.
 const dictionariesReady = Promise.all([ingredientsReady, utensilsReady, measuresReady]);
 const cleanAll = async (recipes) => {
   await dictionariesReady;
-  return recipes.map((r) => cleanRecipe(r, state.currentLang));
+  return recipes.map((r) => cleanRecipe(organizeRecipe(r), state.currentLang));
 };
 
 export function mapMealDbToRecipe(meal) {
@@ -764,11 +766,13 @@ export async function extractRecipeFromUrl() {
     set('rec-cook', recipe.cook);
     set('rec-cat', recipe.category);
     // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
-    // Ingredientes ordenados por el limpiador, en el idioma de la app.
+    // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
+    // idioma de la app.
     await dictionariesReady;
-    const cleaned = cleanRecipe({ ingredientes: recipe.ingredients, idioma: detectLanguage(recipe.ingredients) }, state.currentLang);
+    const organized = organizeRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') });
+    const cleaned = cleanRecipe({ ...organized, idioma: detectLanguage(organized.ingredientesOrganizados) }, state.currentLang);
     set('rec-ing', cleaned.ingredientes.join('\n'));
-    set('rec-steps', recipe.steps.join('\n'));
+    set('rec-steps', organized.pasos);
     set('rec-notes', url);
     setDraftRecipeImage(recipe.image);
     document.getElementById('rec-name')?.removeAttribute('aria-invalid');

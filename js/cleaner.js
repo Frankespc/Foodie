@@ -26,25 +26,16 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=100';
-import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=100';
-import { isUtensilLine } from './utensils.js?v=100';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=100';
+import { normalizeText } from './utils.js?v=101';
+import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=101';
+import { isUtensilLine } from './utensils.js?v=101';
+// Qué es cada línea lo decide el organizador; aquí solo se deja igual.
+import { isSectionLine } from './organizer.js?v=101';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=101';
 
 export const CLEANER_VERSION = 8;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
-
-// ----- Títulos de sección -----
-// «Para el relleno:», «For the sauce», «Salsa:»: sin cantidad, cortos y
-// acabados en «:» o empezando por «para el…» / «for the…».
-export function isSectionLine(line) {
-  const text = String(line ?? '').trim();
-  if (!text || /^[\d½¼¾⅓⅔]/.test(text)) return false;
-  const words = text.split(/\s+/).length;
-  if (words <= 8 && /:$/.test(text)) return true;
-  return words <= 6 && /^(para|for)\s+(el|la|los|las|the)\s/i.test(text) && !findIngredients(text).length;
-}
 
 // =====================================================================
 // 1. Normalizar
@@ -834,8 +825,11 @@ export function detectLanguage(lines = []) {
 export function cleanRecipe(rec, to = 'es') {
   if (!rec) return rec;
   const original = rec.ingredientesOriginal || rec.ingredientes || [];
-  const from = rec.idioma || detectLanguage(original);
-  const lines = original.map((l) => cleanLine(l, from, to));
+  // Lo que dejó el organizador (sin títulos de lista, pasos ni repetidas), o
+  // todo si la receta no pasó por él.
+  const source = rec.ingredientesOrganizados || original;
+  const from = rec.idioma || detectLanguage(source);
+  const lines = source.map((l) => cleanLine(l, from, to));
   const ingredientes = lines.map((l) => l.text);
   const counted = lines.filter((l) => l.kind === 'ingredient' || l.kind === 'other');
   return {
@@ -848,7 +842,7 @@ export function cleanRecipe(rec, to = 'es') {
       lang: to,
       total: counted.length,
       reconocidas: lines.filter((l) => l.kind === 'ingredient').length,
-      cambiadas: ingredientes.filter((l, i) => l !== String(original[i] ?? '').replace(/\s+/g, ' ').trim()).length,
+      cambiadas: ingredientes.filter((l, i) => l !== String(source[i] ?? '').replace(/\s+/g, ' ').trim()).length,
       confianza: counted.length ? Math.round(100 * counted.reduce((n, l) => n + l.confidence, 0) / counted.length) / 100 : 1
     }
   };
