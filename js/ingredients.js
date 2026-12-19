@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=105';
+import { normalizeText } from './utils.js?v=106';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=105', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=106', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -243,7 +243,9 @@ export function classifyIngredientText(text) {
   const ing = byId.get(hit.ids[0]);
   const cat = catById.get(ing?.cat);
   if (!ing || !cat) return null;
-  return { id: ing.id, cat: cat.id, group: ing.grupo || cat.grupo, emoji: ing.emoji || cat.emoji };
+  // Sin emoji propio: el del ingrediente del que es variante, y si no, el de la categoría.
+  const emoji = ing.emoji || byId.get(ing.de)?.emoji || cat.emoji;
+  return { id: ing.id, cat: cat.id, group: ing.grupo || cat.grupo, emoji };
 }
 
 // Categorías en el orden en que se muestran en Groceries (de la nevera a la
