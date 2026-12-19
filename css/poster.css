@@ -198,6 +198,8 @@
   margin-bottom: 10px;
 }
 
+.modal-subhead.tools-head { margin-top: 18px; }
+
 .detail-steps {
   font-size: 15px;
   line-height: 1.65;
@@ -231,6 +233,7 @@
 
 .ing-tag.have { background: var(--ing-have-bg); color: var(--text); }
 .ing-tag.need { background: var(--status-miss-bg); color: var(--status-miss-text); }
+.ing-tag.tool { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
 .ing-tag.checked,
 .step-line.checked {

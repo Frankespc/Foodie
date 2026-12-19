@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=87';
+import { normalizeText } from './utils.js?v=88';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=87', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=88', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -34,7 +34,7 @@ const stripEs = (w) => (w.length > 4 && w.endsWith('es') ? w.slice(0, -2) : w);
 
 // Claves con las que se busca una palabra: tal cual, en singular, sin la
 // «s» y sin «es» finales. Todas, porque ninguna regla de plural acierta siempre.
-const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w), stripEs(w)])];
+export const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w), stripEs(w)])];
 
 const byId = new Map();
 const catById = new Map();
@@ -145,7 +145,8 @@ function lookupPhrase(words) {
 // Ingredientes que aparecen en un texto, en orden. En cada posición se toma
 // la frase más larga que se conoce: «caldo de pollo» es caldo de pollo, no
 // caldo + pollo; «black pepper» es pimienta, no pimiento.
-// Devuelve [{ ids, start }]: ids con más de uno solo en palabras ambiguas.
+// Devuelve [{ ids, start, len }] (len = palabras que ocupa): ids con más de
+// uno solo en palabras ambiguas.
 const findCache = new Map();
 export function findIngredients(text) {
   const norm = normalizeText(text);
@@ -159,7 +160,7 @@ export function findIngredients(text) {
     for (; len >= 1; len--) {
       const ids = lookupPhrase(words.slice(i, i + len));
       if (ids) {
-        found.push({ ids, start: i });
+        found.push({ ids, start: i, len });
         break;
       }
     }

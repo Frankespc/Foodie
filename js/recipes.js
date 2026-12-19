@@ -1,12 +1,13 @@
-import { state } from './state.js?v=87';
-import { t } from './i18n.js?v=87';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=87';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=87';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=87';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=87';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=87';
-import { searchRecipes } from './search.js?v=87';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=87';
+import { state } from './state.js?v=88';
+import { t } from './i18n.js?v=88';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=88';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=88';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=88';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=88';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=88';
+import { searchRecipes } from './search.js?v=88';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=88';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=88';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -513,11 +514,16 @@ export function openRecipeDetailObject(rec) {
 
   const ingsEl = document.getElementById('detail-rec-ings');
   if (ingsEl) {
-    const tags = (rec.ingredientes || []).map((ing) => {
+    // Las líneas que solo nombran utensilios van en su propia sección.
+    const tags = ingredientLines(rec.ingredientes || []).map((ing) => {
       const ok = hasIngredient(ing);
       return `<span class="ing-tag ${ok ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
     }).join('');
-    ingsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div><div>${tags}</div>`;
+    const tools = utensilsOfRecipe(rec, state.currentLang)
+      .map((u) => `<span class="ing-tag tool"><span aria-hidden="true">${u.emoji}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
+      .join('');
+    ingsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div><div>${tags}</div>`
+      + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div>${tools}</div>` : '');
   }
 
   const stepsEl = document.getElementById('detail-rec-steps');
@@ -798,7 +804,7 @@ function shortIngredient(text) {
 }
 
 function homeCardDescription(rec) {
-  const names = (rec.ingredientes || []).map(shortIngredient).filter(Boolean);
+  const names = ingredientLines(rec.ingredientes || []).map(shortIngredient).filter(Boolean);
   const unique = [...new Set(names)].slice(0, 4);
   return unique.join(', ');
 }
