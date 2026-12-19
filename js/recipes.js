@@ -1,13 +1,14 @@
-import { state } from './state.js?v=88';
-import { t } from './i18n.js?v=88';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=88';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=88';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=88';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=88';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=88';
-import { searchRecipes } from './search.js?v=88';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=88';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=88';
+import { state } from './state.js?v=89';
+import { t } from './i18n.js?v=89';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=89';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=89';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=89';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=89';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=89';
+import { searchRecipes } from './search.js?v=89';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=89';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=89';
+import { parseQuantity } from './measures.js?v=89';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -796,10 +797,10 @@ function greetingKey(date = new Date()) {
 }
 
 // "500 g de pollo" → "Pollo": para la descripción de las tarjetas de Home.
-const QTY_PREFIX_RE = /^[\d\s.,/½¼¾⅓⅔-]*(?:(?:kg|g|gr|mg|ml|l|lt|oz|lb|lbs|tazas?|cups?|cdas?|cditas?|cucharadas?|cucharaditas?|tbsp|tsp|piezas?|pzas?|dientes?|latas?|pizcas?|ramitas?|hojas?|rebanadas?|unidades?|filetes?|rodajas?|trozos?|puñados?|manojos?|sobres?|paquetes?|botes?|vasos?|cloves?|slices?|pieces?|cans?)\b\.?)?\s*(?:de\s+|of\s+)?/i;
-
+// «2 tazas de harina» → «Harina». La cantidad y la medida salen del
+// diccionario de medidas (measures.js).
 function shortIngredient(text) {
-  const clean = String(text || '').replace(QTY_PREFIX_RE, '').split(/[,(]/)[0].trim();
+  const clean = parseQuantity(text).rest.split(/[,(]/)[0].trim();
   return clean ? clean.charAt(0).toLocaleUpperCase() + clean.slice(1) : '';
 }
 

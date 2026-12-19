@@ -95,6 +95,7 @@ js/cooking.js     Modo cocina
 js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de ingredientes
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
+js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -105,7 +106,8 @@ js/utils.js       Utilidades (avisos, normalizar texto...)
 sw.js             Service worker: guarda la app para usarla sin internet
 data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
 data/utensilios.json    Diccionario de utensilios (ver abajo)
-tools/validar-ingredientes.mjs  Comprueba los dos diccionarios
+data/medidas.json       Diccionario de medidas (ver abajo)
+tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
 icons/            Iconos de la pantalla de inicio
 ```
 
@@ -141,6 +143,18 @@ y sus líneas de ingredientes que solo son utensilios («Fuente de horno»), que
 dejan de contar como ingredientes. Las palabras que forman parte de un
 ingrediente no cuentan: «pan de molde» no es un molde. El mismo validador lo
 comprueba, y avisa si un nombre es a la vez utensilio e ingrediente.
+
+## Diccionario de medidas
+
+`data/medidas.json` tiene las medidas (taza, cucharada, gramo, libra,
+diente, lata, minuto…) con el mismo formato, más su `tipo` (volumen, peso,
+unidad, tiempo o temperatura) y su equivalencia en `base` (1 taza = 240 ml,
+1 libra = 453,6 g). Los plurales se reconocen solos. `js/measures.js` separa
+cada línea en cantidad, medida y resto («1 ½ tazas de harina» → 1,5 · taza ·
+harina) y marca las cantidades que el modo cocina pone en negrita. Las
+`unidades` del diccionario de ingredientes tienen que existir aquí: el
+validador lo comprueba, junto con que ninguna medida comparta nombre con un
+ingrediente o un utensilio.
 
 ## Publicar un cambio: subir la versión
 
