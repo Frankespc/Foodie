@@ -1,9 +1,9 @@
-import { state } from './state.js?v=83';
-import { t } from './i18n.js?v=83';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=83';
-import { updateCatalogCountPill } from './navigation.js?v=83';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=83';
-import { idsOf, isOnlyBasics, classifyIngredientText } from './ingredients.js?v=83';
+import { state } from './state.js?v=84';
+import { t } from './i18n.js?v=84';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=84';
+import { updateCatalogCountPill } from './navigation.js?v=84';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=84';
+import { idsOf, isOnlyBasics, classifyIngredientText, ingredientsReady } from './ingredients.js?v=84';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -124,6 +124,14 @@ const DEFAULT_HOME_CHIPS = [
 // Los chips solo dependen de Groceries y del idioma: buscar en Groceries no
 // los cambia, así que no se regeneran con cada letra.
 let homeChipsKey = null;
+
+// Lo calculado antes de que cargara el diccionario se vuelve a calcular.
+ingredientsReady.then(() => {
+  classifyCache.clear();
+  haveCache = new Map();
+  preparedPantryKey = null;
+  homeChipsKey = null;
+});
 
 export function renderHomeChips() {
   const row = document.querySelector('#view-home .home-chips-row');
