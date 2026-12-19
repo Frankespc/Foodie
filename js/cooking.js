@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=95';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=95';
-import { hasIngredient } from './pantry.js?v=95';
-import { quantityRanges } from './measures.js?v=95';
-import { ingredientLines } from './utensils.js?v=95';
+import { t } from './i18n.js?v=96';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=96';
+import { hasIngredient } from './pantry.js?v=96';
+import { quantityRanges } from './measures.js?v=96';
+import { ingredientLines } from './utensils.js?v=96';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
