@@ -210,12 +210,14 @@
     { "es": "1 cebolla en rodajas finas", "en": "1 onion, thinly sliced", "solo": "es" },
     { "es": "1 lata de garbanzos escurridos y enjuagados", "en": "1 can chickpeas, drained and rinsed", "solo": "es" },
 
-    { "en": "3 Beef tomatoes, chopped", "es": null, "solo": "en" },
-    { "en": "1 tablespoon Orange Blossom Water", "es": null, "solo": "en" },
+    { "en": "3 Beef tomatoes, chopped", "es": "3 tomates corazón de buey picados", "solo": "en" },
+    { "en": "1 tablespoon Orange Blossom Water", "es": "1 cucharada de agua de azahar", "solo": "en" },
     { "en": "2 cups mixed greens", "es": null, "solo": "en" },
-    { "en": "1 tsp chicken bouillon granules", "es": null, "solo": "en" },
+    { "en": "1 tsp chicken bouillon granules", "es": "1 cucharadita de caldo de pollo granulado", "solo": "en" },
     { "en": "Juice of 2 limes and 1 orange", "es": null, "solo": "en" },
     { "en": "1 cup self-rising cornmeal", "es": null, "solo": "en" },
+    { "en": "2 Pork Shoulder Steaks", "es": null, "solo": "en" },
+    { "en": "1 tablespoon Mixture Powder", "es": null, "solo": "en" },
     { "es": "1 taza de habichuela cortada", "en": null, "solo": "es" }
   ]
 }

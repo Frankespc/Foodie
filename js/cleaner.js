@@ -24,14 +24,14 @@
 //   usa lo que entiende este módulo (analyzeLine). El orden de los tres está
 //   en pipeline.js.
 
-import { normalizeText } from './utils.js?v=104';
-import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=104';
-import { isUtensilLine } from './utensils.js?v=104';
-import { isSectionLine } from './organizer.js?v=104';
-import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=104';
-import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=104';
+import { normalizeText } from './utils.js?v=105';
+import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=105';
+import { isUtensilLine } from './utensils.js?v=105';
+import { isSectionLine } from './organizer.js?v=105';
+import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=105';
+import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=105';
 
-export const CLEANER_VERSION = 9;
+export const CLEANER_VERSION = 10;
 
 // =====================================================================
 // 1. Normalizar
@@ -143,6 +143,12 @@ function spanishForms(p) {
   const last = words.pop();
   const lead = words.length ? `${words.join(' ')} ` : '';
   if (p.varia && /o$/.test(last)) return ['o', 'a', 'os', 'as'].map((e) => `${lead}${last.slice(0, -1)}${e}`);
+  // inglés → inglesa, ingleses, inglesas; alemán → alemana…
+  if (p.varia && /[éá]n?s?$/.test(last) && /(és|án)$/.test(last)) {
+    const stem = last.slice(0, -2);
+    const v = last.endsWith('és') ? 'es' : 'an';
+    return [p.es, ...[`${v}a`, `${v}es`, `${v}as`].map((e) => `${lead}${stem}${e}`)];
+  }
   if (p.numero) return [p.es, `${lead}${last}s`];
   return [p.es];
 }
@@ -414,7 +420,8 @@ export function analyzeLine(raw, from, { translating = false } = {}) {
   // «Bunch Coriander», «Knob Ginger»: medida sin número delante.
   if (p.amount === null && !p.unit) {
     const withOne = parseQuantity(`1 ${src}`);
-    if (withOne.unit && getMeasure(withOne.unit)?.tipo === 'unidad') p = { ...withOne, amount: null, amountMax: null };
+    // («Cloves» sola no es una medida: es el clavo de olor.)
+    if (withOne.unit && getMeasure(withOne.unit)?.tipo === 'unidad' && normalizeText(withOne.rest)) p = { ...withOne, amount: null, amountMax: null };
   }
   // Dos cantidades sumadas («1 tablespoon + 1 teaspoon sugar», «1 taza más
   // 2 cucharadas»): no se sabe escribir una sola, se deja como venía.
@@ -431,6 +438,34 @@ export function analyzeLine(raw, from, { translating = false } = {}) {
   let ids = found.map((f) => f.ids[0]);
 
   if (tidy) return { done: { ...tidySpanish(raw, src, p, found, ids, approx), confidence: lab.confidence } };
+
+  // Dos nombres pegados que son uno solo:
+  // - el mismo ingrediente dos veces («Kabanos Sausages»);
+  // - una variante y su nombre general («Penne Pasta», «Snapper Fish»): la variante;
+  // - un compuesto: «fish stock», «peanut oil», «caldo de pescado», «harina
+  //   de arroz». El principal («compuesto» en el diccionario: caldo, aceite,
+  //   harina…) va detrás en inglés y delante, con «de», en español.
+  for (let k = 1; k < found.length; k++) {
+    const [prev, f] = [found[k - 1], found[k]];
+    if (prev.ids.length !== 1 || f.ids.length !== 1 || prev.mod || f.mod) continue;
+    const between = lab.words.slice(prev.start + prev.len, f.start).map((w) => w.norm);
+    const after = lab.tokens.indexOf(lab.words[prev.start + prev.len - 1]);
+    const until = lab.tokens.indexOf(lab.words[f.start]);
+    if (lab.tokens.slice(after + 1, until).some((t) => t.punct)) continue;
+    const [a, b] = [getIngredient(prev.ids[0]), getIngredient(f.ids[0])];
+    let keep = null;
+    let mod = null;
+    if (!between.length && (a.id === b.id || a.de === b.id)) keep = a.id;
+    else if (!between.length && b.de === a.id) keep = b.id;
+    else if (from === 'en' && !between.length && b.compuesto && !a.compuesto) { keep = b.id; mod = a.id; }
+    else if (from === 'es' && between.join(' ') === 'de' && a.compuesto && !b.compuesto) { keep = a.id; mod = b.id; }
+    if (!keep) continue;
+    found = [...found.slice(0, k - 1), { ...prev, ids: [keep], len: f.start + f.len - prev.start, ...(mod ? { mod } : {}) }, ...found.slice(k + 1)];
+    k--;
+  }
+  ids = found.map((f) => f.ids[0]);
+  // (Las palabras del medio, «de», son parte del nombre.)
+  for (const f of found) if (f.mod) for (let k = f.start; k < f.start + f.len; k++) lab.words[k].label = 'NAME';
 
   // «lemon juice», «jugo de limón»: un solo ingrediente.
   let juiceOf = null;

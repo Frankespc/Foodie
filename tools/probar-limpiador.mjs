@@ -66,16 +66,43 @@ const CASES = [
   ['For frying Sunflower Oil', 'en', 'es', 'Aceite vegetal para freír'],
   ['2 tblsp Honey (optional)', 'en', 'es', '2 cucharadas de miel (opcional)'],
   // Si no entiende todo, no traduce a medias: medida en español, el resto igual.
-  ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de orange blossom water'],
-  ['3 Beef tomatoes', 'en', 'es', '3 beef tomatoes'],
+  ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de agua de azahar'],
+  ['3 Beef tomatoes', 'en', 'es', '3 tomates corazón de buey'],
   // Una coma que no está entre los dos nombres no los separa.
-  ['3 Beef tomatoes, chopped', 'en', 'es', '3 Beef tomatoes, chopped'],
+  ['3 Beef tomatoes, chopped', 'en', 'es', '3 tomates corazón de buey picados'],
+  // Dos nombres pegados que no forman uno: no se traduce.
+  ['2 Pork Shoulder Steaks', 'en', 'es', '2 pork shoulder steaks'],
+  // Ingredientes de TheMealDB (tools/ingredientes-mealdb.json).
+  // Compuestos: el principal detrás en inglés, delante con «de» en español.
+  ['500ml Fish Stock', 'en', 'es', '500 ml de caldo de pescado'],
+  ['2 tbsp Peanut Oil', 'en', 'es', '2 cucharadas de aceite de maní'],
+  ['100g Raspberry Jam', 'en', 'es', '100 g de mermelada de frambuesa'],
+  ['200g Rice Flour', 'en', 'es', '200 g de harina de arroz'],
+  ['500g Turkey Mince', 'en', 'es', '500 g de carne molida de pavo'],
+  ['2 scoops vanilla ice cream', 'en', 'es', '2 bolas de helado de vainilla'],
+  ['2 tazas de caldo de pescado', 'es', 'en', '2 cups fish broth'],
+  ['1 cucharada de aceite de maní', 'es', 'en', '1 tbsp peanut oil'],
+  // Variante y nombre general: la variante.
+  ['2 Kabanos Sausages', 'en', 'es', '2 salchichas'],
+  // Cortes y partes (formas), en plural si se cuentan.
+  ['4 Lamb Shanks', 'en', 'es', '4 jarretes de cordero'],
+  ['2 Duck Legs', 'en', 'es', '2 piernas de pato'],
+  ['1 Vanilla Pod', 'en', 'es', '1 vaina de vainilla'],
+  ['1kg Beef Brisket', 'en', 'es', '1 kg de pecho de res'],
+  // Gentilicios y variedades.
+  ['2 tbsp Thai Fish Sauce', 'en', 'es', '2 cucharadas de salsa de pescado tailandesa'],
+  ['1 tsp English Mustard', 'en', 'es', '1 cucharadita de mostaza inglesa'],
+  ['1 cucharadita de mostaza inglesa', 'es', 'en', '1 tsp English mustard'],
+  ['200g Basmati Rice', 'en', 'es', '200 g de arroz basmati'],
+  ['600g New Potatoes', 'en', 'es', '600 g de papas nuevas'],
+  ['1 tsp Pink Food Colouring', 'en', 'es', '1 cucharadita de colorante alimentario rosa'],
+  ['Cloves', 'en', 'es', 'Clavo de olor'],
   ['4 Egg Plants', 'en', 'es', '4 berenjenas'],
   ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
   // Normalización (etapa 1): compuestas, multiplicadas, latas, rangos, «aprox.».
-  ['1 lb 2 oz Pecorino Cheese', 'en', 'es', '510 g de pecorino cheese'],
+  ['1 lb 2 oz Pecorino Cheese', 'en', 'es', '510 g de queso pecorino'],
   ['1lb 4oz Minced Beef', 'en', 'en', '1 ¼ lb ground beef'],
-  ['2 x 400g Plum Tomatoes', 'en', 'es', '800 g de plum tomatoes'],
+  ['2 x 400g Plum Tomatoes', 'en', 'es', '800 g de tomates pera'],
   ['2 x 400g tins Chopped Tomatoes', 'en', 'es', '2 latas de tomates picados (400 g)'],
   ['1 (12 oz) can Coconut Milk', 'en', 'es', '1 lata de leche de coco (340 g)'],
   ['50g/1¾oz flaked almonds', 'en', 'es', '50 g de almendras desmenuzadas'],
@@ -342,7 +369,7 @@ if (again.ingredientes[1] !== '1 tbsp olive oil') {
 
 // Confianza: lo que no se traduce no puede salir como entendido del todo.
 const CONFIDENCE_CASES = [
-  ['3 Beef tomatoes, chopped', 'en', 'es', (c) => c < 1],
+  ['2 Pork Shoulder Steaks', 'en', 'es', (c) => c < 1],
   ['Juice of 2 limes and 1 orange', 'en', 'es', (c) => c < 1],
   ['Salt and Pepper', 'en', 'es', (c) => c === 1],
   ['1 chopped Onion', 'en', 'es', (c) => c === 1]
