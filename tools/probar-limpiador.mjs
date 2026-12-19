@@ -65,6 +65,53 @@ const CASES = [
   ['3 Beef tomatoes', 'en', 'es', '3 beef tomatoes'],
   ['4 Egg Plants', 'en', 'es', '4 berenjenas'],
   ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
+  // Normalización (etapa 1): compuestas, multiplicadas, latas, rangos, «aprox.».
+  ['1 lb 2 oz Pecorino Cheese', 'en', 'es', '510 g de pecorino cheese'],
+  ['1lb 4oz Minced Beef', 'en', 'en', '1 ¼ lb ground beef'],
+  ['2 x 400g Plum Tomatoes', 'en', 'es', '800 g de plum tomatoes'],
+  ['2 x 400g tins Chopped Tomatoes', 'en', 'es', '2 latas de tomates picados (400 g)'],
+  ['1 (12 oz) can Coconut Milk', 'en', 'es', '1 lata de leche de coco (340 g)'],
+  ['50g/1¾oz flaked almonds', 'en', 'es', '50 g de almendras desmenuzadas'],
+  ['About 2 cups Rice', 'en', 'es', 'Aprox. 2 tazas de arroz'],
+  ['aprox. 200 g de queso', 'es', 'en', 'About 200 g cheese'],
+  ['1 to 2 tbsp Honey', 'en', 'es', '1-2 cucharadas de miel'],
+  ['3–4 Tomatoes', 'en', 'es', '3-4 tomates'],
+  ['1 and 1/8 cup Water', 'en', 'en', '1 cup water'],
+  // Paréntesis (etapa 3): cantidades y comentarios.
+  ['2 (460g) Chicken Breasts', 'en', 'es', '2 pechugas de pollo (460 g)'],
+  ['1 can Chickpeas (400g), drained', 'en', 'en', '1 can chickpeas (400 g), drained'],
+  ['1 can Chickpeas (400g), drained', 'en', 'es', '1 lata de garbanzos escurridos (400 g)'],
+  ['Pescado (½ kilo)', 'es', 'en', '½ kg fish'],
+  ['Pescado (½ kilo)', 'es', 'es', 'Pescado (½ kilo)'],
+  ['Cebolla (1 mediana, picada)', 'es', 'en', '1 medium onion, chopped'],
+  ['Alcohol (2 cdas soperas)', 'es', 'en', 'Alcohol (2 cdas soperas)'],
+  ['1 – 14-ounce can Condensed Milk', 'en', 'es', '1 lata de leche condensada (395 g)'],
+  ['650g/1lb 8 oz Small Potatoes', 'en', 'es', '650 g de papas pequeñas'],
+  ['8 ounces (230 grams) Macaroni', 'en', 'es', '225 g de macarrones'],
+  ['6 tablespoons (85 grams) Butter', 'en', 'es', '6 cucharadas de mantequilla (85 g)'],
+  ['3 rashers (100g) chopped dry-cured Bacon', 'en', 'en', '3 strips chopped dry-cured Bacon (100 g)'],
+  // Formas y medidas detrás del nombre (etiquetas FORM y MEASURE).
+  ['1 teaspoon Cumin Seeds', 'en', 'es', '1 cucharadita de semillas de comino'],
+  ['1 tablespoon chopped Coriander Leaves', 'en', 'es', '1 cucharada de hojas de cilantro picadas'],
+  ['1 ½ tsp Turmeric Powder', 'en', 'es', '1 ½ cucharaditas de cúrcuma en polvo'],
+  ['Grated Zest of 2 Lemons', 'en', 'es', 'Ralladura de 2 limones'],
+  ['1 Garlic Bulb', 'en', 'es', '1 cabeza de ajo'],
+  ['2 strips Bacon', 'en', 'es', '2 tiras de tocino'],
+  ['2 plátanos verdes en pedacitos', 'es', 'en', '2 plantains, diced'],
+  ['as required salt', 'en', 'es', 'Sal al gusto'],
+  ['1 tsp Coarse Salt', 'en', 'es', '1 cucharadita de sal gruesa'],
+  ['Large handful Ice Cubes', 'en', 'es', 'Puñado de hielo grande'],
+  // Palabras de doble sentido: no se traducen.
+  ['1 taza de habichuela cortada', 'es', 'en', '1 taza de habichuela cortada'],
+  // Jugo, «of» y plurales en inglés.
+  ['1 Lemon Juice', 'en', 'es', 'Jugo de 1 limón'],
+  ['1 tsp Lemon Juice', 'en', 'en', '1 tsp lemon juice'],
+  ['Jugo de 4 limones', 'es', 'en', 'Juice of 4 lemons'],
+  ['El zumo de 1 Limón', 'es', 'en', 'Juice of 1 lemon'],
+  ['Pinch Nutmeg', 'en', 'en', 'Pinch of nutmeg'],
+  ['1/4 lb Noodles', 'en', 'en', '¼ lb pasta'],
+  ['2 nueces o 8 anacardos.', 'es', 'en', '2 walnuts or cashews'],
+  ['2 vasos de Azúcar', 'es', 'en', '2 glasses sugar'],
   // Títulos y utensilios se dejan igual.
   ['For the sauce:', 'en', 'es', 'For the sauce:'],
   ['Fuente de horno', 'es', 'es', 'Fuente de horno'],
@@ -79,7 +126,7 @@ const CASES = [
   ['Salt to taste', 'en', 'en', 'Salt, to taste'],
   ['1 can Chickpeas, drained', 'en', 'en', '1 can chickpeas, drained'],
   ['Juice of 1 Lemon', 'en', 'en', 'Juice of 1 lemon'],
-  ['Leaves Mint', 'en', 'en', 'Leaves mint'],
+  ['Leaves Mint', 'en', 'en', 'Leaves of mint'],
   ['2 tblsp Worcestershire Sauce', 'en', 'en', '2 tbsp Worcestershire sauce'],
   ['100g Greek Yogurt', 'en', 'en', '100 g Greek yogurt'],
   ['200g Dark Chocolate Chips', 'en', 'en', '200 g dark chocolate chips'],
@@ -109,7 +156,7 @@ const CASES = [
   ['1 bote pequeño de nata para cocinar', 'es', 'es', '1 bote pequeño de nata para cocinar'],
   ['1 lata pequeña de maíz', 'es', 'es', '1 lata pequeña de maíz'],
   ['ramitas de Cilantro', 'es', 'es', 'ramitas de Cilantro'],
-  ['1 kg y 1/2 de cebollas', 'es', 'es', '1 kg y 1/2 de cebollas'],
+  ['1 kg y 1/2 de cebollas', 'es', 'es', '1 ½ kg de cebollas'],
   ['500 g de sepionets', 'es', 'es', '500 g de sepionets'],
   ['50 g mantequilla sin sal, suavizada', 'es', 'es', '50 g de mantequilla sin sal, suavizada'],
   ['1/2 kg de batata', 'es', 'es', '½ kg de batata'],
@@ -127,7 +174,14 @@ const SCALE_CASES = [
   ['1 chile rojo picado', 2, '2 chiles rojos picados'],
   ['3 cebollas moradas picadas', 1 / 3, '1 cebolla morada picada'],
   ['1 huevo grande', 2, '2 huevos grandes'],
-  ['1 cebolla de verdeo', 2, '2 cebollas de verdeo']
+  ['1 cebolla de verdeo', 2, '2 cebollas de verdeo'],
+  // Con la app en inglés las líneas limpias están en inglés.
+  ['4 tbsp olive oil', 1.5, '6 tbsp olive oil', 'en'],
+  ['1 large onion, chopped', 1.5, '1 ½ large onions, chopped', 'en'],
+  ['1 red chili pepper, chopped', 2, '2 red chili peppers, chopped', 'en'],
+  ['2 tomatoes', 0.5, '1 tomato', 'en'],
+  ['1 bay leaf', 2, '2 bay leaves', 'en'],
+  ['1 cebolla picada', 2, '2 cebollas picadas', 'en']
 ];
 
 let failed = 0;
@@ -138,8 +192,8 @@ for (const [line, from, to, expected] of CASES) {
     console.log(`✗ «${line}» (${from}→${to})\n    esperado: ${expected}\n    sale:     ${got}`);
   }
 }
-for (const [line, factor, expected] of SCALE_CASES) {
-  const got = measures.scaleLine(line, factor, 'es');
+for (const [line, factor, expected, lang = 'es'] of SCALE_CASES) {
+  const got = measures.scaleLine(line, factor, lang);
   if (got !== expected) {
     failed++;
     console.log(`✗ «${line}» ×${factor}\n    esperado: ${expected}\n    sale:     ${got}`);

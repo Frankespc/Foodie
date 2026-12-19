@@ -1,28 +1,39 @@
 // Limpiador de recetas: toda receta que llega de fuera (TheMealDB, Wikilibros,
-// un enlace importado) pasa por aquí antes de mostrarse. Lee cada línea de
-// ingredientes con los tres diccionarios, como el analizador de un documento:
+// un enlace importado) pasa por aquí antes de mostrarse. Trabaja como los
+// analizadores de ingredientes de referencia (el de NYT Cooking e
+// ingredient-parser), en cuatro etapas, pero con los diccionarios en vez de
+// un modelo entrenado:
 //
-//   «1tblsp chopped Onion» → cantidad 1 · medida cucharada · cebolla · picada
-//   → «1 cucharada de cebolla picada»
+//   1. Normalizar: fracciones, rangos, «200g» → «200 g», medidas dobles
+//      («75g/3oz»), compuestas («1 lb 2 oz»), multiplicadas («2 x 400g»),
+//      «aprox.», «(2)» al final…
+//   2. Cantidad y medida: parseQuantity (measures.js).
+//   3. Partir el resto en palabras, conservando cómo las escribió el autor,
+//      y etiquetar cada una: NOMBRE (ingrediente), TAMAÑO, ESTADO,
+//      PREPARACIÓN, USO, NOTA, SEPARADOR («y», «o», «,»), RELLENO («de»),
+//      COMENTARIO (entre paréntesis) o DESCONOCIDA.
+//   4. Escribir la línea en el idioma de la app a partir de las etiquetas.
 //
-// - Mismo idioma que la app: solo se ordena la cantidad y la medida
-//   («2 cdas. de aceite» → «2 cucharadas de aceite»); el resto se deja como
-//   lo escribió el autor, con sus palabras de su país.
-// - Otro idioma (TheMealDB en inglés): si reconoce el ingrediente, escribe la
-//   línea entera en el idioma de la app, con medidas métricas (onzas y libras
-//   → gramos). Lo que no entiende va entre paréntesis, para no perderlo.
-// - Utensilios («Fuente de horno») y títulos («Para el relleno:») se dejan
-//   como están: la receta los muestra aparte.
+// La confianza de una línea es la parte de sus palabras que entendió. Solo
+// se reescribe entera si la confianza es 1: si queda algo sin entender,
+// traducir el resto cambiaría el significado («Fish Sauce» no es «pescado»).
 //
-// Los pasos no se tocan: son texto libre y harían falta un traductor.
-// El original se guarda siempre en ingredientesOriginal («Ver original»).
+// - Inglés (con la app en español o en inglés) y español con la app en
+//   inglés: se reescribe con el diccionario.
+// - Español con la app en español: solo se ordenan cantidad y medida; el
+//   resto queda con las palabras del autor (lonchas, atado, bote).
+// - Utensilios y títulos («Para el relleno:») se dejan igual.
+// - Los pasos no se tocan: son texto libre y harían falta un traductor.
+// El original se guarda en ingredientesOriginal («Ver original»).
 
 import { normalizeText } from './utils.js?v=92';
 import { findIngredients, getIngredient } from './ingredients.js?v=92';
 import { isUtensilLine } from './utensils.js?v=92';
-import { parseQuantity, formatAmount, getMeasure, getPreparations } from './measures.js?v=92';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=92';
 
-export const CLEANER_VERSION = 1;
+export const CLEANER_VERSION = 2;
+
+const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
 // ----- Títulos de sección -----
 // «Para el relleno:», «For the sauce», «Salsa:»: sin cantidad, cortos y
@@ -35,8 +46,100 @@ export function isSectionLine(line) {
   return words <= 6 && /^(para|for)\s+(el|la|los|las|the)\s/i.test(text) && !findIngredients(text).length;
 }
 
-// ----- Preparaciones (picado, en cubos, grande…) -----
-let prepIndex = null; // forma normalizada → preparación
+// =====================================================================
+// 1. Normalizar
+// =====================================================================
+
+const FRACTION = '\\d+(?:[.,]\\d+)?(?:\\s+\\d+\\/\\d+)?|\\d+\\/\\d+|[½¼¾⅓⅔⅛]';
+const NUM_WORD = { a: 1, an: 1, one: 1, half: 0.5 };
+const toNumber = (text) => parseQuantity(`${text} x`).amount;
+const APPROX_RE = /^(?:about|approx\.?|approximately|around|roughly|aprox\.?|aproximadamente|alrededor de|unos|unas)\s+(?=[\d½¼¾⅓⅔])/i;
+
+// Cada paso recibe el texto y devuelve el texto. El orden importa.
+const NORMALIZE_STEPS = [
+  // Espacios, guiones largos y entidades HTML que a veces trae una web.
+  (t) => t.replace(/[\u2013\u2014]/g, '-').replace(/&frac12;/g, '½').replace(/&frac14;/g, '¼').replace(/&frac34;/g, '¾')
+    .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(),
+  // Precios: «($1.99)».
+  (t) => t.replace(/\s*\(\s*\$\s*\d+(?:[.,]\d+)?\s*\)/g, ''),
+  // Medida doble: «75g/3oz», «50g/1¾oz» → «75g», «50g».
+  // (También compuesta: «650g/1lb 8oz» → «650g».)
+  (t) => t.replace(/^([\d.,½¼¾⅓⅔]+\s*(?:g|kg|ml|l)\b)\s*\/\s*[\d.,½¼¾⅓⅔]+\s*(?:oz|lb|fl ?oz|pt|cups?)\b\.?(?:\s*\d+(?:[.,]\d+)?\s*oz\b\.?)?/i, '$1'),
+  // Tamaño de lata con guion: «1 - 14-ounce can X», «14-ounce can X» → «1 can X (14 oz)».
+  (t) => t.replace(/^(?:(\d+)\s*(?:-\s*|\s+))?(\d+(?:[.,]\d+)?)-(ounce|oz|gram|g|ml)\s+(cans?|tins?|jars?|packages?|packets?)\b(.*)$/i,
+    (m, n, size, u, kind, rest) => `${n || 1} ${kind}${rest} (${size} ${u})`),
+  // «1½» → «1 ½»; «11/2 taza» es 1 ½ (falta el espacio).
+  (t) => t.replace(/(\d)([½¼¾⅓⅔⅛])/g, '$1 $2').replace(/^(\d)([13]\/[24])\b/, '$1 $2'),
+  // «1 and 1/2», «1 y 1/2», «1 & 1/2» → «1 1/2».
+  (t) => t.replace(/^(\d+)\s+(?:and|y|&)\s+(\d\/\d|[½¼¾⅓⅔])/i, '$1 $2'),
+  // «1 kg y 1/2 de cebollas», «1 kg y medio» → «1 1/2 kg de cebollas».
+  (t) => t.replace(/^(\d+)\s*([a-záéíóú.]+)\s+y\s+(1\/2|½|medio|media)\b/i, '$1 1/2 $2'),
+  // Rangos con palabras: «1 to 2», «2 a 3» → «1-2», «2-3».
+  (t) => t.replace(/^(\d+(?:[.,]\d+)?)\s+(?:to|a)\s+(\d+(?:[.,]\d+)?)\b/i, '$1-$2'),
+  // Compuesta: «1 lb 2 oz» → «18 oz».
+  // (En libras si las onzas son un cuarto, media o tres cuartos: «1 ¼ lb».)
+  (t) => t.replace(/^(\d+)\s*(?:lbs?|pounds?)\s+(\d+(?:[.,]\d+)?)\s*(?:oz|ounces?)\b/i, (m, lb, oz) => {
+    const ounces = Number(oz.replace(',', '.'));
+    return ounces % 4 === 0 ? `${Number(lb) + ounces / 16} lb` : `${Number(lb) * 16 + ounces} oz`;
+  }),
+  // Tamaño de la lata delante: «1 (12 oz) can coconut milk» → «1 can coconut milk (12 oz)».
+  (t) => t.replace(/^(\d+)\s*\(([^()]+)\)\s*(tins?|cans?|jars?|packets?|packs?|packages?|latas?|botes?|frascos?|paquetes?)\b(.*)$/i, '$1 $3$4 ($2)'),
+  // Latas multiplicadas: «2 x 400g tins beans» → «2 tins (400g) beans».
+  (t) => t.replace(/^(\d+)\s*x\s*(\d+(?:[.,]\d+)?\s*(?:g|kg|ml|l|oz))\s+(tins?|cans?|jars?|packets?|packs?|latas?|botes?|frascos?)\b(.*)$/i, '$1 $3$4 ($2)'),
+  // Multiplicada: «2 x 400g» → «800 g».
+  (t) => t.replace(/^(\d+)\s*x\s*(\d+(?:[.,]\d+)?)\s*(g|kg|ml|l|oz)\b/i, (m, n, q, u) => `${Number(n) * Number(q.replace(',', '.'))} ${u}`),
+  // Cantidad al final: «Nabo (1)» → «1 Nabo».
+  (t) => t.replace(/^(\D[^(]*?)\s*\((\d+(?:[.,]\d+)?)\)\.?$/, '$2 $1')
+];
+
+// Al traducir, la cantidad entre paréntesis al final pasa delante:
+// «Pescado (½ kilo)» → «½ kilo Pescado», «Cebolla (1 mediana, picada)» →
+// «1 mediana, picada Cebolla». En español con la app en español no: se
+// respetan las palabras del autor.
+const TRAILING_AMOUNT_RE = /^([^\d(][^(]*?)\s*\(((?:\d+(?:[.,]\d+)?(?:-\d+)?|[½¼¾⅓⅔]|media|medio|una|un|one|half)(?![\d\p{L}])[^()]*|\d+(?:[.,]\d+)?\s*[a-z]+)\)\.?$/iu;
+
+export function normalizeLine(raw, { reorder = false } = {}) {
+  let text = NORMALIZE_STEPS.reduce((t, step) => step(t), String(raw ?? ''));
+  if (reorder) text = text.replace(TRAILING_AMOUNT_RE, '$2 $1');
+  // «About 2 cups», «aprox. 200 g»: se anota y se quita para leer la cantidad.
+  const approx = APPROX_RE.test(text);
+  if (approx) text = text.replace(APPROX_RE, '');
+  return { text, approx };
+}
+
+// =====================================================================
+// 3. Palabras y etiquetas
+// =====================================================================
+
+// Palabras, comas y paréntesis, con su forma original y la normalizada
+// (la misma que usa findIngredients, para que los índices coincidan).
+function tokenize(text) {
+  const tokens = [];
+  let depth = 0;
+  let group = 0;
+  let afterComma = false;
+  for (const m of String(text).matchAll(/[(),]|[\p{L}\p{N}]+(?:['’]\p{L}+)?/gu)) {
+    const word = m[0];
+    if (word === '(') { depth++; group++; continue; }
+    if (word === ')') { depth = Math.max(0, depth - 1); continue; }
+    if (word === ',') { tokens.push({ orig: ',', norm: ',', punct: true, inParens: depth > 0 }); afterComma = true; continue; }
+    for (const norm of normalizeText(word).split(' ').filter(Boolean)) {
+      tokens.push({ orig: word, norm, inParens: depth > 0, group: depth > 0 ? group : 0, afterComma });
+    }
+  }
+  return tokens;
+}
+
+// Palabras de relleno: no cuentan para entender la línea.
+const FILLER = new Set([
+  'de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'unos', 'unas', 'en', 'para', 'al', 'a', 'con', 'aprox',
+  'of', 'the', 'an', 'to', 'for', 'into', 'some', 'about', 'approx', 'approximately', 'plus', 'cut', 'pieces', 'piece', 'each', 'cada', 'uno',
+  'in', 'with', 'freshly', 'recien', 'cortado', 'cortada', 'cortados', 'cortadas', 'muy'
+]);
+const SEPARATORS = new Set(['y', 'o', 'u', 'and', 'or', '&']);
+
+// Preparaciones del diccionario, por su forma normalizada.
+let prepIndex = null;
 let prepMaxWords = 1;
 
 // Formas en español que concuerdan: picado, picada, picados, picadas. Cambia
@@ -66,16 +169,112 @@ function getPrepIndex() {
   return prepIndex;
 }
 
-// La preparación escrita en español concordando con el nombre:
-// picado + femenino plural → picadas; grande + plural → grandes.
-function agreePrep(p, feminine, plural) {
-  const words = p.es.split(' ');
-  const last = words.pop();
-  const lead = words.length ? `${words.join(' ')} ` : '';
-  if (p.varia && /o$/.test(last)) return `${lead}${last.slice(0, -1)}${feminine ? 'a' : 'o'}${plural ? 's' : ''}`;
-  if (p.numero && plural) return `${lead}${last}s`;
-  return p.es;
+const PREP_LABEL = { tamano: 'SIZE', estado: 'STATE', uso: 'PURPOSE', nota: 'NOTE' };
+
+// Formas del ingrediente (semillas, hojas, ralladura…), por su forma normalizada.
+let formIndex = null;
+function getFormIndex() {
+  if (!formIndex) {
+    formIndex = new Map();
+    for (const fm of getForms()) {
+      for (const n of [fm.es, ...Object.keys(fm.es_alt || {}), fm.en, ...Object.keys(fm.en_alt || {})]) {
+        const key = normalizeText(n);
+        if (key && !formIndex.has(key)) formIndex.set(key, fm);
+      }
+    }
+  }
+  return formIndex;
 }
+
+// ¿Es una medida que se cuenta por piezas? («fillet», «bunch», «bulb»).
+function measureOfWord(word) {
+  const q = parseQuantity(`1 ${word}`);
+  return q.unit && !normalizeText(q.rest) && getMeasure(q.unit)?.tipo === 'unidad' ? q.unit : null;
+}
+
+// Etiqueta cada palabra. Devuelve { tokens, words, found, preps, confidence }.
+export function labelTokens(rest, { hasUnit = false } = {}) {
+  const tokens = tokenize(rest);
+  const words = tokens.filter((t) => !t.punct);
+  // Ingredientes: la frase más larga que exista en el diccionario.
+  const found = findIngredients(words.map((t) => t.norm).join(' '));
+  // Una palabra que significa cosas distintas según el país («habichuela»:
+  // frijol en el Caribe, ejote en Colombia) no se traduce: se marca dudosa.
+  for (const f of found) {
+    for (let k = f.start; k < f.start + f.len; k++) words[k].label = f.ids.length > 1 ? 'AMBIGUOUS' : 'NAME';
+  }
+  // Preparaciones, tamaños, usos…
+  const index = getPrepIndex();
+  const preps = [];
+  for (let i = 0; i < words.length;) {
+    if (words[i].label) { i++; continue; }
+    let hit = null;
+    let len = Math.min(prepMaxWords, words.length - i);
+    for (; len >= 1; len--) {
+      if (words.slice(i, i + len).some((w) => w.label)) continue;
+      hit = index.get(words.slice(i, i + len).map((w) => w.norm).join(' '));
+      if (hit) break;
+    }
+    if (hit) {
+      if (!preps.includes(hit)) preps.push(hit);
+      for (let k = i; k < i + len; k++) words[k].label = PREP_LABEL[hit.tipo] || 'PREP';
+      i += len;
+    } else i++;
+  }
+  // Formas («cumin seeds», «semillas de comino») y medidas detrás del nombre
+  // («salmon fillet», «coriander bunch»).
+  const forms = [];
+  let measure = null;
+  const fIndex = getFormIndex();
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w.label) continue;
+    const two = i + 1 < words.length && !words[i + 1].label ? fIndex.get(`${w.norm} ${words[i + 1].norm}`) : null;
+    const fm = two || fIndex.get(w.norm);
+    if (fm) {
+      if (!forms.includes(fm)) forms.push(fm);
+      w.label = 'FORM';
+      if (two) { words[i + 1].label = 'FORM'; i++; }
+      continue;
+    }
+    // Con otra medida delante («500g Beef Fillet») no se puede usar: queda sin entender.
+    // Tampoco tras «en» («plátanos en pedacitos» no es una medida).
+    const prev = words[i - 1]?.norm;
+    const unit = !measure && !w.inParens && !hasUnit && prev !== 'en' && prev !== 'in' ? measureOfWord(w.orig) : null;
+    if (unit) { measure = { unit, plural: /[^s]s$/i.test(w.norm) }; w.label = 'MEASURE'; }
+  }
+
+  // El resto: separadores, relleno, números, comentarios o desconocidas.
+  for (const w of words) {
+    if (w.label) continue;
+    if (SEPARATORS.has(w.norm)) w.label = 'SEP';
+    else if (FILLER.has(w.norm)) w.label = 'FILLER';
+    else if (/^\d+$/.test(w.norm)) w.label = 'NUM';
+    else if (w.inParens) w.label = 'COMMENT';
+    else w.label = 'UNKNOWN';
+  }
+  const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
+  const known = content.filter((w) => !['UNKNOWN', 'COMMENT', 'AMBIGUOUS'].includes(w.label));
+  return { tokens, words, found, preps, forms, measure, confidence: content.length ? known.length / content.length : 0 };
+}
+
+// Lo que va entre paréntesis: una cantidad («(400 g)») o un comentario con
+// alguna palabra que no se entiende («(de lata)»). Si todo lo de dentro se
+// entiende («(optional)», «(1 mediana, picada)»), ya está en las etiquetas.
+function parenComments(rest, words) {
+  return [...String(rest).matchAll(/\(([^()]*)\)/g)].map((m, k) => ({ text: m[1].trim(), group: k + 1 }))
+    .filter(({ text, group }) => {
+      if (!text) return false;
+      const q = parseQuantity(text);
+      if (q.amount !== null && q.unit) return true;
+      return words.some((w) => w.group === group && w.label === 'COMMENT');
+    })
+    .map(({ text }) => text);
+}
+
+// =====================================================================
+// 4. Escribir
+// =====================================================================
 
 // ----- Español: género y plural -----
 const FEMININE_WORDS = new Set(['leche', 'carne', 'sal', 'miel', 'nuez', 'col', 'coliflor', 'flor', 'piel', 'clara', 'yema', 'unidad', 'mitad', 'raiz']);
@@ -98,10 +297,11 @@ function pluralEs(word) {
 }
 
 function pluralEn(word) {
+  if (/ss$/i.test(word)) return `${word}es`; // glass → glasses
   if (/s$/i.test(word) || /fish$/i.test(word)) return word; // ya en plural, o «fish»
   if (/(tomato|potato|mango|echo|hero)$/i.test(word)) return `${word}es`;
   if (/^(leaf|loaf|half)$/i.test(word)) return `${word.slice(0, -1)}ves`;
-  if (/(s|sh|ch|x)$/i.test(word)) return `${word}es`;
+  if (/(sh|ch|x)$/i.test(word)) return `${word}es`;
   if (/[^aeiou]y$/i.test(word)) return `${word.slice(0, -1)}ies`;
   return `${word}s`;
 }
@@ -119,31 +319,42 @@ function pluralName(name, lang) {
   }).join(' ');
 }
 
-// Medidas que son trozos de la cosa: la preparación concuerda con ellas
-// («2 dientes de ajo picados»). Con las demás, con el ingrediente
-// («1 lata de garbanzos escurridos»).
-const PIECE_UNITS = new Set(['diente', 'rebanada', 'rodaja', 'filete', 'trozo', 'hoja', 'rama', 'tallo', 'cabeza']);
+// La preparación escrita en español concordando con el nombre:
+// picado + femenino plural → picadas; grande + plural → grandes.
+function agreePrep(p, feminine, plural) {
+  const words = p.es.split(' ');
+  const last = words.pop();
+  const lead = words.length ? `${words.join(' ')} ` : '';
+  if (p.varia && /o$/.test(last)) return `${lead}${last.slice(0, -1)}${feminine ? 'a' : 'o'}${plural ? 's' : ''}`;
+  if (p.numero && plural) return `${lead}${last}s`;
+  return p.es;
+}
 
-const DESCRIBES = new Set(['rojo', 'verde', 'amarillo', 'blanco', 'negro', 'dulce', 'crudo', 'maduro', 'sin_sal', 'con_sal',
-  'sin_hueso', 'sin_piel', 'entero', 'magro', 'natural', 'suave', 'picante', 'fresco', 'seco', 'congelado', 'grande', 'mediano', 'pequeno']);
+// ----- Inglés: mayúsculas -----
+// TheMealDB escribe cada palabra con mayúscula («Dark Chocolate Chips»): se
+// pasa a minúscula salvo los nombres propios.
+const PROPER_EN = new Set(['worcestershire', 'dijon', 'greek', 'thai', 'italian', 'french', 'mexican', 'chinese', 'japanese', 'indian',
+  'spanish', 'english', 'cajun', 'tabasco', 'kalamata', 'jamaican', 'caribbean', 'mediterranean', 'swiss', 'parmesan', 'cheddar',
+  'gruyere', 'monterey', 'jack', 'colby', 'brie', 'camembert', 'gouda', 'emmental', 'roquefort', 'stilton', 'manchego',
+  'bramley', 'braeburn', 'maldon', 'sriracha', 'marsala', 'madeira', 'cointreau', 'marnier']);
+const properWord = (w) => (PROPER_EN.has(normalizeText(w)) ? w.charAt(0).toLocaleUpperCase() + w.slice(1).toLocaleLowerCase() : w);
 
-// «Juice of 1 lemon», «zest and juice of 2 limes»: TheMealDB lo pone así.
-const JUICE_RE = /^(zest and juice|juice and zest|juice|zest)\s+of\s+(\d+(?:\/\d+)?|½|¼|¾|a|an|one|half)\s+(.+)$/i;
-const JUICE_TEXT = {
-  es: { juice: 'Jugo de', zest: 'Ralladura de', 'zest and juice': 'Ralladura y jugo de', 'juice and zest': 'Ralladura y jugo de' },
-  en: { juice: 'Juice of', zest: 'Zest of', 'zest and juice': 'Zest and juice of', 'juice and zest': 'Zest and juice of' }
-};
+function properCaseEn(text) {
+  const words = String(text).split(' ');
+  const titled = words.filter((w) => /^\p{Lu}/u.test(w)).length;
+  const counted = words.filter((w) => /^\p{L}/u.test(w)).length;
+  // Solo si el autor puso mayúsculas en casi todo: si no, se respeta.
+  if (titled < Math.max(1, counted - 1)) return text;
+  return words.map((w) => properWord(w.toLocaleLowerCase())).join(' ');
+}
 
 // ----- Medidas -----
-// Al pasar a español, las medidas de Estados Unidos y Reino Unido se dan en
-// gramos y mililitros (tazas y cucharadas se quedan: se usan igual).
-const TO_METRIC = { onza: 'g', libra: 'g', onza_liquida: 'ml', pinta: 'ml', cuarto_galon: 'ml', galon: 'ml' };
-const EN_SHORT = { cm: 'cm', cucharada: 'tbsp', cucharadita: 'tsp', onza: 'oz', libra: 'lb', g: 'g', kg: 'kg', ml: 'ml', l: 'l', mg: 'mg', cl: 'cl', dl: 'dl', onza_liquida: 'fl oz' };
-
+// Al pasar a español, onzas, libras y pintas se dan en gramos y mililitros
+// («metrica» en el diccionario); tazas y cucharadas se quedan.
 function toMetric(unit, amount, amountMax) {
-  const target = TO_METRIC[unit];
-  if (!target) return { unit, amount, amountMax };
-  const base = getMeasure(unit)?.base || 1;
+  const target = getMeasure(unit)?.metrica;
+  if (!target || amount === null) return { unit, amount, amountMax };
+  const base = getMeasure(unit).base || 1;
   let a = amount * base;
   let b = amountMax !== null ? amountMax * base : null;
   let u = target;
@@ -158,233 +369,301 @@ function toMetric(unit, amount, amountMax) {
 function unitName(unit, lang, plural) {
   const m = getMeasure(unit);
   if (!m) return '';
+  if (m.simbolo) return m.id;
   if (lang === 'en') {
-    if (EN_SHORT[unit]) return EN_SHORT[unit];
+    if (m.en_corto) return m.en_corto;
     return plural ? m.en.split(' ').map((w, i, all) => (i === all.length - 1 ? pluralEn(w) : w)).join(' ') : m.en;
   }
-  if (['g', 'kg', 'mg', 'ml', 'l', 'cl', 'dl', 'cm'].includes(unit)) return unit;
   return plural ? m.es.split(' ').map(pluralEs).join(' ') : m.es;
 }
 
 function quantityText(unit, amount, amountMax, lang) {
   if (amount === null) return '';
-  return formatAmount(amount, unit, lang) + (amountMax !== null ? `-${formatAmount(amountMax, unit, lang)}` : '');
+  // Kilos y litros con medio o cuarto: «½ kg» mejor que «0,5 kg».
+  const fraction = getMeasure(unit)?.simbolo && ['kg', 'l'].includes(unit) && [0.25, 0.5, 0.75].includes(amount % 1) && amountMax === null;
+  const u = fraction ? null : unit;
+  return formatAmount(amount, u, lang) + (amountMax !== null ? `-${formatAmount(amountMax, u, lang)}` : '');
 }
 
-// ----- Palabras de relleno -----
-const STOPWORDS = new Set([
-  'de', 'del', 'la', 'el', 'los', 'las', 'y', 'o', 'un', 'una', 'unos', 'unas', 'en', 'para', 'al', 'a', 'con', 'aprox',
-  'of', 'the', 'and', 'or', 'an', 'to', 'for', 'into', 'some', 'about', 'approx', 'approximately', 'plus', 'cut', 'pieces', 'piece'
-]);
+// «aprox.» vale para cualquier género («unos 2 tazas» no).
+const APPROX_TEXT = { es: 'aprox.', en: 'about' };
 
-// En inglés, las recetas de TheMealDB escriben cada palabra con mayúscula
-// («Dark Chocolate Chips»). Se pasan a minúscula salvo los nombres propios.
-const PROPER_EN = new Set(['worcestershire', 'dijon', 'greek', 'thai', 'italian', 'french', 'mexican', 'chinese', 'japanese', 'indian',
-  'spanish', 'english', 'cajun', 'tabasco', 'kalamata', 'jamaican', 'caribbean', 'mediterranean', 'swiss', 'parmesan', 'cheddar',
-  'gruyere', 'gruyère', 'monterey', 'jack', 'colby', 'brie', 'camembert', 'gouda', 'emmental', 'roquefort', 'stilton', 'manchego',
-  'bramley', 'braeburn', 'granny', 'smith', 'maldon', 'sriracha', 'old', 'bay', 'marsala', 'madeira', 'cointreau', 'grand', 'marnier']);
-function properCaseEn(text) {
-  const words = String(text).split(' ');
-  const titled = words.filter((w) => /^\p{Lu}/u.test(w)).length;
-  // Solo si el autor puso mayúsculas en casi todo: si no, se respeta.
-  if (titled < Math.max(1, words.length - 1)) return text;
-  return words.map((w) => {
-    const low = w.toLocaleLowerCase();
-    if (PROPER_EN.has(normalizeText(low)) && (low !== 'old' && low !== 'bay' && low !== 'jack' && low !== 'smith' && low !== 'grand' || /^\p{Lu}/u.test(w))) {
-      return low.charAt(0).toLocaleUpperCase() + low.slice(1);
-    }
-    return low;
-  }).join(' ');
+// En inglés no llevan plural cuando no se cuentan: «pasta», «rice».
+const MASS_EN = new Set(['pasta', 'rice', 'flour', 'sugar', 'salt', 'butter', 'milk', 'water', 'cheese', 'bread', 'spinach', 'garlic',
+  'oil', 'vinegar', 'honey', 'yogurt', 'cream', 'chocolate', 'beef', 'pork', 'broth', 'stock', 'juice', 'wine', 'parsley', 'cilantro',
+  'thyme', 'oregano', 'basil', 'rosemary', 'coriander', 'cumin', 'paprika', 'cinnamon', 'quinoa', 'couscous', 'oats', 'corn', 'powder', 'yeast', 'ice']);
+
+// «Juice of 1 lemon», «zest and juice of 2 limes»: TheMealDB lo pone así.
+const JUICE_RE = /^(?:(?:finely\s+)?grated\s+)?(zest and juice|juice and zest|juice|zest)\s+of\s+(\d+(?:\/\d+)?|½|¼|¾|a|an|one|half)\s+(.+)$/i;
+const JUICE_ES_RE = /^(?:el\s+|la\s+)?((?:jugo|zumo|ralladura)(?:\s+y\s+(?:jugo|zumo|ralladura))?)\s+de\s+(\d+(?:\/\d+)?|½|¼|un|una|medio|media)\s+([^(),]+?)\.?$/i;
+const NUM_WORD_ES = { un: 1, una: 1, medio: 0.5, media: 0.5 };
+const JUICE_TEXT = {
+  es: { juice: 'Jugo de', zest: 'Ralladura de', 'zest and juice': 'Ralladura y jugo de', 'juice and zest': 'Ralladura y jugo de' },
+  en: { juice: 'Juice of', zest: 'Zest of', 'zest and juice': 'Zest and juice of', 'juice and zest': 'Zest and juice of' }
+};
+
+// Español con la app en español: solo cantidad y medida, con las palabras
+// del autor (las abreviaturas, el singular y plural y los números sí).
+function tidySpanish(raw, src, p, found, ids, approx) {
+  const kind = ids.length ? 'ingredient' : 'other';
+  // Sin número («Ramitas de cilantro») o con algo raro detrás de la cantidad
+  // («1+1/2 taza»): se deja como está.
+  if (p.amount === null || /^(y|o|ó|e|and|or)\s/i.test(p.rest) || /^\s*\d+\s*\+/.test(src)) return { text: raw, kind, ids };
+  const plural = (p.amountMax ?? p.amount ?? 1) > 1;
+  const qty = quantityText(p.unit, p.amount, p.amountMax, 'es');
+  let unit = '';
+  if (p.unit) {
+    const canon = unitName(p.unit, 'es', plural);
+    const at = src.lastIndexOf(p.rest);
+    const written = (at > 0 ? src.slice(0, at) : '')
+      .replace(/^[\d\s½¼¾⅓⅔⅛.,/-]+(?:(?:y|o|ó|a|or|to)\s+[\d\s½¼¾⅓⅔⅛.,/-]+)?/i, '')
+      .replace(/^(un|una|uno|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|medio|media|a|an|one|two|three|four|five|six|half)\s+/i, '')
+      .replace(/\s+(de|of)\s*$/i, '').trim();
+    const wn = normalizeText(written);
+    const forms = [unitName(p.unit, 'es', false), unitName(p.unit, 'es', true)].map(normalizeText);
+    const m = getMeasure(p.unit);
+    const metric = m?.tipo === 'peso' || (m?.tipo === 'volumen' && !['taza', 'cucharada', 'cucharadita'].includes(p.unit));
+    const abbreviation = /\.$/.test(written) || (wn.length <= 5 && !/[aeiou].*[aeiou]/.test(wn));
+    unit = !written || forms.includes(wn) || abbreviation || metric ? canon : written.toLocaleLowerCase();
+  }
+  // «de» solo si el ingrediente va justo detrás («50 g mantequilla» →
+  // «50 g de mantequilla»), no en «1 lata pequeña de maíz».
+  const restDe = /^(de|of)\s/i.test(p.rest);
+  const before = src.slice(0, Math.max(0, src.lastIndexOf(p.rest)));
+  const hadDe = /\b(de|of)\s*$/i.test(before);
+  const needsDe = p.unit && !restDe && (hadDe || found[0]?.start === 0);
+  const head = [approx ? APPROX_TEXT.es : '', qty, unit].filter(Boolean).join(' ');
+  const text = capitalize(head ? `${head}${p.rest ? (needsDe ? ' de ' : ' ') + p.rest : ''}` : p.rest);
+  return { text, kind, ids };
 }
 
-const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
+// Cuando no se entiende entera: la medida en el idioma de la app y el
+// ingrediente tal como venía («1 cucharada de orange blossom water»).
+// Una cantidad entre paréntesis, en el idioma y las medidas de destino.
+// Vacía si repite en gramos lo que la línea ya dice en gramos
+// («8 ounces (230 grams)» → «225 g», no «225 g (230 g)»).
+const METRIC_UNITS = new Set(['g', 'kg', 'mg', 'ml', 'l', 'cl', 'dl']);
+function amountNote(a, to, lineUnit) {
+  const q = to === 'es' ? toMetric(a.unit, a.amount, a.amountMax) : a;
+  if (METRIC_UNITS.has(q.unit) && METRIC_UNITS.has(lineUnit)) return '';
+  return [quantityText(q.unit, q.amount, q.amountMax, to), unitName(q.unit, to, (q.amountMax ?? q.amount) > 1)].join(' ');
+}
 
-// Una línea limpia: { text, kind, ids } con kind ingredient, utensil,
-// section u other (no reconocida: se deja igual).
+function unitOnly(src, p, from, to, ids, approx) {
+  const { unit, amount, amountMax } = to === 'es' ? toMetric(p.unit, p.amount, p.amountMax) : p;
+  // El paréntesis de cantidad del final también se escribe en el destino.
+  p = { ...p, rest: p.rest.replace(/\s*\(([^()]*)\)$/, (m, inner) => {
+    const q = parseQuantity(inner);
+    if (q.amount === null || !q.unit || normalizeText(q.rest)) return m;
+    const note = amountNote(q, to, unit);
+    return note ? ` (${note})` : '';
+  }) };
+  const plural = (amountMax ?? amount ?? 1) > 1;
+  const qty = quantityText(unit, amount, amountMax, to);
+  const unitWord = unit ? unitName(unit, to, plural) : '';
+  const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord].filter(Boolean).join(' ');
+  const joiner = unitWord && to === 'es' ? ' de ' : ' ';
+  const rest = from === 'en' && head ? properCaseEn(p.rest) : p.rest;
+  return { text: capitalize(head ? `${head}${joiner}${rest}` : rest), kind: ids.length ? 'ingredient' : 'other', ids };
+}
+
+// =====================================================================
+// La línea entera
+// =====================================================================
+
+// Una línea limpia: { text, kind, ids, confidence } con kind ingredient,
+// utensil, section u other (no reconocida: se deja igual).
+const lineCache = new Map();
+
 export function cleanLine(line, from, to) {
   const raw = String(line ?? '').replace(/\s+/g, ' ').trim();
-  if (!raw) return { text: raw, kind: 'other', ids: [] };
-  if (isSectionLine(raw)) return { text: raw, kind: 'section', ids: [] };
-  if (isUtensilLine(raw)) return { text: raw, kind: 'utensil', ids: [] };
+  const key = `${from}>${to}|${raw}`;
+  let result = lineCache.get(key);
+  if (!result) {
+    result = cleanLineUncached(raw, from, to);
+    if (lineCache.size > 5000) lineCache.clear();
+    lineCache.set(key, result);
+  }
+  return result;
+}
 
-  if (from === 'en') {
-    const j = raw.match(JUICE_RE);
-    const fruit = j && findIngredients(j[3])[0];
-    if (fruit) {
-      const n = { a: 1, an: 1, one: 1, half: 0.5 }[j[2].toLowerCase()] ?? parseQuantity(`${j[2]} x`).amount ?? 1;
-      const name = getIngredient(fruit.ids[0])[to];
-      return { text: `${JUICE_TEXT[to][j[1].toLowerCase()]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(name, to) : name}`, kind: 'ingredient', ids: [fruit.ids[0]] };
+function cleanLineUncached(raw, from, to) {
+  if (!raw) return { text: raw, kind: 'other', ids: [], confidence: 0 };
+  if (isSectionLine(raw)) return { text: raw, kind: 'section', ids: [], confidence: 1 };
+  if (isUtensilLine(raw)) return { text: raw, kind: 'utensil', ids: [], confidence: 1 };
+
+  // 1. Normalizar.
+  const { text: src, approx } = normalizeLine(raw, { reorder: !(from === 'es' && to === 'es') });
+
+  // «Jugo de 4 limones», «El zumo de 1 limón» (solo al traducir).
+  if (from === 'es' && to !== 'es') {
+    const j = src.match(JUICE_ES_RE);
+    const fruit = j && findIngredients(j[3]);
+    if (fruit?.length === 1 && fruit[0].len === normalizeText(j[3]).split(' ').length) {
+      const n = NUM_WORD_ES[normalizeText(j[2])] ?? toNumber(j[2]) ?? 1;
+      const kind = /ralladura/i.test(j[1]) ? (/jugo|zumo/i.test(j[1]) ? 'zest and juice' : 'zest') : 'juice';
+      const name = getIngredient(fruit[0].ids[0])[to];
+      return { text: `${JUICE_TEXT[to][kind]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(name, to) : name}`, kind: 'ingredient', ids: [fruit[0].ids[0]], confidence: 1 };
     }
   }
 
-  // «75g/3oz caster sugar»: la segunda medida sobra.
-  const src = raw
-    .replace(/^(\d)([13]\/[24])\b/, '$1 $2') // «11/2 taza»: es 1 ½
-    .replace(/^(\D[^(]*?)\s*\((\d+(?:[.,]\d+)?)\)\.?$/, '$2 $1') // «Nabo (1)» → «1 Nabo»
-    .replace(/^([\d.,½¼¾⅓⅔]+\s*(?:g|kg|ml|l)\b)\s*\/\s*[\d.,½¼¾⅓⅔]+\s*(?:oz|lb|fl ?oz|pt|cups?)\b\.?/i, '$1');
+  if (from === 'en') {
+    const j = src.match(JUICE_RE);
+    const fruit = j && findIngredients(j[3])[0];
+    if (fruit) {
+      const n = NUM_WORD[j[2].toLowerCase()] ?? toNumber(j[2]) ?? 1;
+      const name = getIngredient(fruit.ids[0])[to];
+      return { text: `${JUICE_TEXT[to][j[1].toLowerCase()]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(name, to) : name}`, kind: 'ingredient', ids: [fruit.ids[0]], confidence: 1 };
+    }
+  }
+
+  // 2. Cantidad y medida.
   let p = parseQuantity(src);
-  // «Bunch Coriander», «Knob Ginger», «Sprigs of fresh Thyme»: medida sin
-  // número delante. Se reconoce leyéndola como si llevara un 1.
+  // «Bunch Coriander», «Knob Ginger»: medida sin número delante.
   if (p.amount === null && !p.unit) {
     const withOne = parseQuantity(`1 ${src}`);
     if (withOne.unit && getMeasure(withOne.unit)?.tipo === 'unidad') p = { ...withOne, amount: null, amountMax: null };
   }
-  const found = findIngredients(p.rest);
+
+  // 3. Palabras y etiquetas.
+  // El paréntesis de detrás de la medida va al final, como un comentario más.
+  if (p.note && !(from === 'es' && to === 'es')) p = { ...p, rest: `${p.rest} ${p.note}` };
+  const lab = labelTokens(p.rest, { hasUnit: Boolean(p.unit) });
+  let { found } = lab;
   let ids = found.map((f) => f.ids[0]);
 
-  // Español → español: solo se ordena la cantidad y la medida, y el resto
-  // queda como estaba (cada país tiene sus palabras: lonchas, atado, bote).
-  // El inglés, en cambio, se reescribe con el diccionario como cuando se
-  // traduce: «1 Large Chopped Onion» → «1 large onion, chopped».
-  // Ordena una línea en español respetando las palabras del autor.
-  const tidySpanish = () => {
-      const kind = ids.length ? 'ingredient' : 'other';
-      // Sin número («Ramitas de cilantro») o con algo raro detrás de la
-      // cantidad («1 kg y 1/2 de cebollas»): se deja como está.
-      if (p.amount === null || /^(y|o|ó|e|and|or)\s/i.test(p.rest) || /^\s*\d+\s*\+/.test(src)) return { text: raw, kind, ids };
-      const plural = (p.amountMax ?? p.amount ?? 1) > 1;
-      // Kilos y litros con fracción: «½ kg» mejor que «0,5 kg».
-      const fractionMetric = ['kg', 'l'].includes(p.unit) && [0.25, 0.5, 0.75].includes(p.amount % 1) && p.amountMax === null;
-      const qty = quantityText(fractionMetric ? null : p.unit, p.amount, p.amountMax, 'es');
-      // La medida como la escribió el autor, salvo abreviaturas (cda, gr.),
-      // pesos y volúmenes, o el singular y plural («1 tazas» → «1 taza»).
-      let unit = '';
-      if (p.unit) {
-        const canon = unitName(p.unit, 'es', plural);
-        const at = src.lastIndexOf(p.rest);
-        const written = (at > 0 ? src.slice(0, at) : '')
-          .replace(/^[\d\s½¼¾⅓⅔⅛.,/-]+(?:(?:y|o|ó|a|or|to)\s+[\d\s½¼¾⅓⅔⅛.,/-]+)?/i, '')
-          .replace(/^(un|una|uno|unos|unas|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|medio|media|a|an|one|two|three|four|five|six|half)\s+/i, '')
-          .replace(/\s+(de|of)\s*$/i, '').trim();
-        const wn = normalizeText(written);
-        const forms = [unitName(p.unit, 'es', false), unitName(p.unit, 'es', true)].map(normalizeText);
-        const metric = getMeasure(p.unit)?.tipo === 'peso' || getMeasure(p.unit)?.tipo === 'volumen' && !['taza', 'cucharada', 'cucharadita'].includes(p.unit);
-        const abbreviation = /\.$/.test(written) || (wn.length <= 5 && !/[aeiou].*[aeiou]/.test(wn));
-        unit = !written || forms.includes(wn) || abbreviation || metric ? canon : written.toLocaleLowerCase();
-      }
-      // «de» solo si el ingrediente va justo detrás («50 g mantequilla» →
-      // «50 g de mantequilla»), no en «1 lata pequeña de maíz».
-      const restDe = /^(de|of)\s/i.test(p.rest);
-      const before = src.slice(0, Math.max(0, src.lastIndexOf(p.rest)));
-      const hadDe = /\b(de|of)\s*$/i.test(before);
-      const needsDe = p.unit && !restDe && (hadDe || found[0]?.start === 0);
-      const head = [qty, unit].filter(Boolean).join(' ');
-      const text = capitalize(head ? `${head}${p.rest ? (needsDe ? ' de ' : ' ') + p.rest : ''}` : p.rest);
-      return { text, kind, ids };
-  };
+  if (from === to && from === 'es') return { ...tidySpanish(raw, src, p, found, ids, approx), confidence: lab.confidence };
 
-  if (from === to && from === 'es') return tidySpanish();
-
-  // Otro idioma, o inglés: la línea entera escrita con el diccionario.
-  // «lemon juice», «jugo de limón»: un solo ingrediente, «jugo de limón».
+  // «lemon juice», «jugo de limón»: un solo ingrediente.
   let juiceOf = null;
   if (ids.includes('jugo') && ids.length === 2) {
     juiceOf = ids.find((id) => id !== 'jugo');
     ids = [juiceOf];
-    found.splice(0, found.length, { ...found[0], ids: [juiceOf], start: Math.min(found[0].start, found[1].start), len: found[0].len + found[1].len });
+    found = [{ ...found[0], ids: [juiceOf], start: Math.min(found[0].start, found[1].start), len: found[0].len + found[1].len }];
   }
-  const tokens = normalizeText(p.rest).split(' ').filter(Boolean);
-  const used = new Array(tokens.length).fill(false);
-  found.forEach(({ start, len }) => { for (let k = start; k < start + len; k++) used[k] = true; });
-  const preps = [];
-  const index = getPrepIndex();
-  for (let i = 0; i < tokens.length;) {
-    if (used[i]) { i++; continue; }
-    let hit = null;
-    let len = Math.min(prepMaxWords, tokens.length - i);
-    for (; len >= 1; len--) {
-      if (used.slice(i, i + len).some(Boolean)) continue;
-      hit = index.get(tokens.slice(i, i + len).join(' '));
-      if (hit) break;
-    }
-    if (hit) {
-      if (!preps.includes(hit)) preps.push(hit);
-      for (let k = i; k < i + len; k++) used[k] = true;
-      i += len;
-    } else i++;
-  }
-  // Colores, tamaños y estados antes que la forma de cortar: «chile rojo
-  // picado», no «chile picado rojo».
-  preps.sort((a, b) => (DESCRIBES.has(b.id) ? 1 : 0) - (DESCRIBES.has(a.id) ? 1 : 0));
-  const extras = tokens.filter((tk, k) => !used[k] && !STOPWORDS.has(tk) && !/^\d+$/.test(tk));
+
   // Dos ingredientes solo si el original los separa («salt and pepper»,
   // «sal, pimienta»); «Beef tomatoes» es un tomate, no carne y tomate.
+  const words = lab.words;
   const joined = found.length < 2 || found.slice(1).every((f, k) => {
     const prev = found[k];
-    const between = tokens.slice(prev.start + prev.len, f.start);
-    return between.some((tk) => ['and', 'y', 'or', 'o', '&'].includes(tk)) || /,/.test(p.rest);
+    return words.slice(prev.start + prev.len, f.start).some((w) => w.label === 'SEP') || /,/.test(p.rest);
   });
 
-  // Quedan palabras que no entiende («Fish Sauce», «Egg Plants»): traducir
-  // solo el ingrediente que sí reconoce cambiaría el significado. Se escribe
-  // la medida en el idioma de la app y el ingrediente tal como venía.
-  if (!ids.length || extras.length || !joined) {
-    // Una línea en español que no se entiende entera se queda en español,
-    // ordenada, en vez de mezclar idiomas («2 cloves ajo triturados»).
-    if (from === 'es') return tidySpanish();
-    let { unit, amount, amountMax } = to === 'es' ? toMetric(p.unit, p.amount, p.amountMax) : p;
-    const plural = (amountMax ?? amount ?? 1) > 1;
-    const qty = quantityText(unit, amount, amountMax, to);
-    const unitWord = unit ? unitName(unit, to, plural) : '';
-    const head = [qty, unitWord].filter(Boolean).join(' ');
-    const joiner = unitWord && to === 'es' ? ' de ' : ' ';
-    const rest = from === 'en' && head ? properCaseEn(p.rest) : p.rest;
-    return { text: capitalize(head ? `${head}${joiner}${rest}` : rest), kind: ids.length ? 'ingredient' : 'other', ids };
+  // Comentarios entre paréntesis: si son una cantidad («(400 g)») se pueden
+  // escribir en cualquier idioma; si son texto, solo en el mismo.
+  const comments = parenComments(p.rest, words).map((c) => {
+    const q = parseQuantity(c);
+    if (q.amount !== null && q.unit && !normalizeText(q.rest).replace(/\b(each|cada uno|c u)\b/g, '').trim()) return { amount: q };
+    return { text: c };
+  });
+  const textComments = comments.filter((c) => c.text);
+  const commentsOk = from === to || textComments.length === 0;
+  const confidence = commentsOk
+    ? (() => {
+      const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
+      return content.length ? content.filter((w) => w.label !== 'UNKNOWN' && w.label !== 'AMBIGUOUS').length / content.length : 0;
+    })()
+    : lab.confidence;
+
+  // ¿No se entiende entera? Traducir solo una parte cambiaría el significado.
+  if (!ids.length || confidence < 1 || !joined) {
+    // Una línea en español se queda en español, ordenada como con la app en
+    // español (sin pasar la cantidad del paréntesis delante), sin mezclar idiomas.
+    if (from === 'es') return { ...cleanLineUncached(raw, 'es', 'es'), confidence };
+    return { ...unitOnly(src, p, from, to, ids, approx), confidence };
   }
 
+  // 4. Escribir.
   const names = [...new Set(ids)].map((id) => getIngredient(id)?.[to]).filter(Boolean);
-  // «1 Garlic Clove»: el diente va detrás del ajo.
-  if (!p.unit && ids[0] === 'ajo' && /\bcloves?\b/i.test(p.rest)) p = { ...p, unit: 'diente' };
+  // «1 Garlic Clove», «1 Salmon fillet»: la medida va detrás del nombre.
+  if (!p.unit && lab.measure) p = { ...p, unit: lab.measure.unit };
+  else if (!p.unit && ids[0] === 'ajo' && /\bcloves?\b/i.test(p.rest)) p = { ...p, unit: 'diente' };
   let { unit, amount, amountMax } = to === 'es' ? toMetric(p.unit, p.amount, p.amountMax) : p;
   // Sin número, la medida va en plural si así venía («Leaves Mint»).
-  const plural = amount === null ? /^\p{L}+[^s]s\b/iu.test(src) : (amountMax ?? amount ?? 1) > 1;
+  const plural = amount === null ? (lab.measure?.plural || /^\p{L}+[^s]s\b/iu.test(src)) : (amountMax ?? amount ?? 1) > 1;
   const counted = !unit && amount !== null && names.length === 1;
-  const measure = getMeasure(unit);
-  // ¿Venía en plural en el original? «Chickpeas» → «garbanzos».
-  const first = found[0];
-  const lastToken = first ? tokens[first.start + first.len - 1] || '' : '';
-  const srcPlural = names.length === 1 && !juiceOf && /[^s]s$/.test(lastToken)
+  // ¿Venía el nombre en plural? «Chickpeas» → «garbanzos».
+  const lastWord = found[0] ? words[found[0].start + found[0].len - 1]?.norm || '' : '';
+  const srcPlural = names.length === 1 && !juiceOf && /[^s]s$/.test(lastWord)
     && !/s$/.test(normalizeText(getIngredient(ids[0])?.[from] || ''));
-  const namePlural = (counted && plural) || (srcPlural && !counted && !PIECE_UNITS.has(unit));
+  const piece = Boolean(getMeasure(unit)?.pieza);
+  const namePlural = (counted && plural) || (srcPlural && !counted && !piece);
   // «aji panca o aji amarillo»: se respeta «o» y «y».
-  const isOr = found.length > 1 && tokens.slice(found[0].start + found[0].len, found[found.length - 1].start).some((tk) => ['o', 'or', 'u'].includes(tk));
+  const isOr = found.length > 1 && words.slice(found[0].start + found[0].len, found[found.length - 1].start).some((w) => ['o', 'or', 'u'].includes(w.norm));
   const andWord = isOr ? (to === 'es' ? 'o' : 'or') : (to === 'es' ? 'y' : 'and');
-  let name = names.length > 1
-    ? `${names.slice(0, -1).join(', ')} ${andWord} ${names[names.length - 1]}`
-    : names[0];
-  if (namePlural) name = pluralName(name, to);
-  if (to === 'en') name = name.split(' ').map((w) => (PROPER_EN.has(normalizeText(w)) && !['old', 'bay', 'jack', 'smith', 'grand'].includes(w) ? w.charAt(0).toLocaleUpperCase() + w.slice(1) : w)).join(' ');
+  // Cada nombre en plural si así venía («habichuelas o garbanzos» →
+  // «green beans or chickpeas»), salvo los incontables en inglés (pasta).
+  const shown = names.map((n, k) => {
+    const f = found[k];
+    const last = f ? words[f.start + f.len - 1]?.norm || '' : '';
+    const wasPlural = names.length > 1 && /[^s]s$/.test(last) && !/s$/.test(normalizeText(getIngredient(ids[k])?.[from] || ''));
+    const want = names.length > 1 ? wasPlural : namePlural;
+    // Incontables (por su nombre en inglés, valen para los dos idiomas).
+    const massWord = normalizeText(getIngredient(ids[k])?.en || n).split(' ').pop();
+    if (!want || (!counted && MASS_EN.has(massWord))) return n;
+    return pluralName(n, to);
+  });
+  // Plural de verdad tras los incontables («albahaca», no «albahacas»).
+  const shownPlural = names.length > 1 ? namePlural : shown[0] !== names[0];
+  let name = shown.length > 1 ? `${shown.slice(0, -1).join(', ')} ${andWord} ${shown[shown.length - 1]}` : shown[0];
+  if (to === 'en') name = name.split(' ').map(properWord).join(' ');
   if (juiceOf) name = to === 'es' ? `jugo de ${name}` : `${name} juice`;
+  // «Cumin seeds» → «semillas de comino»; «garlic powder» → «ajo en polvo».
+  const form = names.length === 1 && lab.forms.length === 1 ? lab.forms[0] : null;
+  if (form) {
+    const base = shown[0].replace(/s$/, '') === shown[0] ? shown[0] : names[0];
+    name = to === 'en' ? `${base} ${form.en}` : form.despues ? `${base} ${form.es}` : `${form.es} ${base}`;
+  }
 
   // «1 unidad de yogur» en inglés es «1 yogurt».
   if (to === 'en' && unit === 'u') unit = null;
   // La medida ya va en el nombre: «1 hoja de laurel» → «1 bay leaf».
   if (unit && name.split(' ').map(normalizeText).includes(normalizeText(unitName(unit, to, false)))) unit = null;
-  const fractionMetric = ['kg', 'l'].includes(unit) && [0.25, 0.5, 0.75].includes(amount % 1) && amountMax === null;
-  const qty = quantityText(fractionMetric ? null : unit, amount, amountMax, to);
-  const unitWord = unit ? unitName(unit, to, plural) : '';
-  const optional = preps.some((x) => x.id === 'opcional');
-  const shownPreps = preps.filter((x) => x.id !== 'opcional');
+
+  // «1 Lemon Juice» (sin medida): es el jugo de 1 limón.
+  if (juiceOf && !unit && amount !== null) {
+    const fruit = getIngredient(juiceOf)[to];
+    return { text: `${JUICE_TEXT[to].juice} ${quantityText(null, amount, amountMax, to)} ${plural ? pluralName(fruit, to) : fruit}`, kind: 'ingredient', ids, confidence: 1 };
+  }
+  const qty = quantityText(unit, amount, amountMax, to);
+  // El plural según la cantidad que se escribe: 1,125 tazas se escribe «1 taza».
+  const unitWord = unit ? unitName(unit, to, plural && qty !== '1') : '';
+  const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord].filter(Boolean).join(' ');
+  const preps = lab.preps;
+  const optional = preps.some((x) => x.tipo === 'nota');
+  // Tamaño y estado (grande, rojo, fresco) antes que la forma de cortar y
+  // el uso: «chile rojo picado», «2 large eggs», «, for frying».
+  const describe = preps.filter((x) => x.tipo === 'tamano' || x.tipo === 'estado');
+  const after = preps.filter((x) => !x.tipo || x.tipo === 'uso');
+  const commentText = comments.map((c) => {
+    if (c.text) return to === 'en' ? properCaseEn(c.text) : c.text;
+    return amountNote(c.amount, to, unit);
+  }).filter(Boolean);
+
   let text;
   if (to === 'es') {
     // Concuerda con la medida si se cuenta en piezas («2 dientes de ajo
     // picados»); si no, con el ingrediente («1 taza de cebolla picada»).
-    const piece = PIECE_UNITS.has(unit);
-    const headNoun = piece ? measure.es : name;
-    const headPlural = piece ? plural : namePlural;
-    const prepText = shownPreps.map((x) => agreePrep(x, isFeminine(headNoun), headPlural)).join(' ');
-    const head = [qty, unitWord].filter(Boolean).join(' ');
+    // (La medida puede haberse quitado arriba: «1 bay leaf».)
+    const isPiece = Boolean(getMeasure(unit)?.pieza);
+    const formNoun = form && !form.despues ? form.es.split(' ')[0] : null;
+    const headNoun = isPiece ? getMeasure(unit).es : formNoun || name;
+    const headPlural = isPiece ? plural : formNoun ? /s$/.test(formNoun) : shownPlural;
+    const prepText = [...describe, ...after].map((x) => agreePrep(x, isFeminine(headNoun), headPlural)).join(' ');
     text = `${head ? `${head}${unitWord ? ' de ' : ' '}` : ''}${name}${prepText ? ` ${prepText}` : ''}`;
+    if (commentText.length) text += ` (${commentText.join('; ')})`;
   } else {
-    // Como se escribe en inglés: tamaño, color o estado delante («2 large
-    // eggs») y la forma de prepararlo detrás de una coma («, chopped»).
-    const head = [qty, unitWord].filter(Boolean).join(' ');
-    const describe = shownPreps.filter((x) => DESCRIBES.has(x.id)).map((x) => x.en).join(' ');
-    const after = shownPreps.filter((x) => !DESCRIBES.has(x.id)).map((x) => x.en).join(', ');
-    text = `${head ? `${head} ` : ''}${describe ? `${describe} ` : ''}${name}${after ? `, ${after}` : ''}`;
+    const before = describe.map((x) => x.en).join(' ');
+    const afterText = after.map((x) => x.en).join(', ');
+    // Medida sin número: «Pinch of nutmeg», «Bunch of cilantro».
+    const of = unitWord && amount === null ? ' of' : '';
+    text = `${head ? `${head}${of} ` : ''}${before ? `${before} ` : ''}${name}`;
+    if (commentText.length) text += ` (${commentText.join('; ')})`;
+    if (afterText) text += `, ${afterText}`;
   }
   if (optional) text += to === 'es' ? ' (opcional)' : ' (optional)';
-  return { text: capitalize(text), kind: 'ingredient', ids };
+  return { text: capitalize(text), kind: 'ingredient', ids, confidence: 1 };
 }
 
 // Idioma de una lista de ingredientes cuando la fuente no lo dice (una web
@@ -398,13 +677,15 @@ export function detectLanguage(lines = []) {
 }
 
 // La receta con sus ingredientes limpios. Guarda el original (la primera
-// vez) y un resumen: cuántas líneas se reconocieron y cuántas cambiaron.
+// vez) y un resumen: cuántas líneas se reconocieron, cuántas cambiaron y la
+// confianza media (qué parte de sus palabras se entendió).
 export function cleanRecipe(rec, to = 'es') {
   if (!rec) return rec;
   const original = rec.ingredientesOriginal || rec.ingredientes || [];
   const from = rec.idioma || detectLanguage(original);
   const lines = original.map((l) => cleanLine(l, from, to));
   const ingredientes = lines.map((l) => l.text);
+  const counted = lines.filter((l) => l.kind === 'ingredient' || l.kind === 'other');
   return {
     ...rec,
     idioma: from,
@@ -413,9 +694,10 @@ export function cleanRecipe(rec, to = 'es') {
     limpieza: {
       version: CLEANER_VERSION,
       lang: to,
-      total: lines.filter((l) => l.kind === 'ingredient' || l.kind === 'other').length,
+      total: counted.length,
       reconocidas: lines.filter((l) => l.kind === 'ingredient').length,
-      cambiadas: ingredientes.filter((l, i) => l !== String(original[i] ?? '').replace(/\s+/g, ' ').trim()).length
+      cambiadas: ingredientes.filter((l, i) => l !== String(original[i] ?? '').replace(/\s+/g, ' ').trim()).length,
+      confianza: counted.length ? Math.round(100 * counted.reduce((n, l) => n + l.confidence, 0) / counted.length) / 100 : 1
     }
   };
 }

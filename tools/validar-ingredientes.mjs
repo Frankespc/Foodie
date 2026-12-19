@@ -150,6 +150,13 @@ for (const p of meas.preparaciones || []) {
   prepIds.add(p.id);
   if (!p.es || !p.en) err(`${where}: falta el nombre en español o en inglés`);
   if (p.varia && !/o$/.test(p.es.split(' ').pop())) err(`${where}: «varia» necesita que la última palabra acabe en «o» (picado)`);
+  if (p.tipo !== undefined && !['tamano', 'estado', 'uso', 'nota'].includes(p.tipo)) err(`${where}: tipo desconocido «${p.tipo}»`);
+}
+for (const m of meas.medidas) {
+  const where = `medida «${m.id}»`;
+  if (m.metrica !== undefined && !measIds.has(m.metrica)) err(`${where}: «metrica» apunta a una medida que no existe`);
+  if (m.en_corto !== undefined && typeof m.en_corto !== 'string') err(`${where}: «en_corto» tiene que ser texto`);
+  for (const k of ['pieza', 'simbolo']) if (m[k] !== undefined && typeof m[k] !== 'boolean') err(`${where}: «${k}» tiene que ser true o false`);
 }
 data.unidades.filter((u) => !measIds.has(u)).forEach((u) => err(`la unidad «${u}» de los ingredientes no existe en medidas.json`));
 
