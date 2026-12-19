@@ -1,8 +1,9 @@
-import { state } from './state.js?v=83';
-import { applyTranslations, t } from './i18n.js?v=83';
-import { exportDB, importDB } from './db.js?v=83';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=83';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=83';
+import { state } from './state.js?v=84';
+import { applyTranslations, t } from './i18n.js?v=84';
+import { exportDB, importDB } from './db.js?v=84';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=84';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=84';
+import { ingredientsReady } from './ingredients.js?v=84';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -11,7 +12,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=83';
+} from './navigation.js?v=84';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -20,7 +21,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=83';
+} from './shortcuts.js?v=84';
 import {
   getMissingIngredients,
   renderPantry,
@@ -28,7 +29,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=83';
+} from './pantry.js?v=84';
 import {
   renderRecipes,
   setFilter,
@@ -45,7 +46,7 @@ import {
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=83';
+} from './recipes.js?v=84';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -317,6 +318,9 @@ window.addEventListener('DOMContentLoaded', async () => {
   try {
     localStorage.removeItem('foodie_proactive_cache');
   } catch {}
+  // El diccionario de ingredientes (grupos, «te falta») antes de pintar.
+  // Los botones ya funcionan mientras tanto: bindEvents va antes.
+  await ingredientsReady;
   try {
     await refreshAll();
   } catch (err) {

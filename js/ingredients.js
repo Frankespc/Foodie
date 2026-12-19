@@ -2,23 +2,17 @@
 // ingredientes de la app. Groceries (grupo y emoji), «te falta», la búsqueda
 // (sinónimos y traducciones) y TheMealDB salen de aquí.
 //
-// Se carga una vez al abrir la app (top-level await: los módulos que lo
-// importan esperan a que esté). El service worker lo guarda como el resto
-// de archivos con ?v=N, así que sin internet también está. Si no se pudiera
-// leer, las funciones responden «no lo conozco» y la app sigue funcionando
-// con la comparación de palabras de siempre.
+// Se carga al abrir la app sin bloquear el arranque: main.js espera a
+// ingredientsReady antes de pintar recetas y Groceries. No usar top-level
+// await aquí: retrasa main.js, su DOMContentLoaded ya no llega y la app se
+// queda sin eventos (pasó en la versión 83). El service worker lo guarda
+// como el resto de archivos con ?v=N, así que sin internet también está. Si
+// no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
+// funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=83';
+import { normalizeText } from './utils.js?v=84';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=83', import.meta.url);
-
-let data = { categorias: [], ingredientes: [], ambiguos: {} };
-try {
-  const res = await fetch(DATA_URL);
-  if (res.ok) data = await res.json();
-} catch {
-  console.warn('Foodie: no se pudo cargar el diccionario de ingredientes');
-}
+const DATA_URL = new URL('../data/ingredientes.json?v=84', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -39,7 +33,7 @@ const stripS = (w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w)])];
 
 const byId = new Map();
-const catById = new Map(data.categorias.map((c) => [c.id, c]));
+const catById = new Map();
 // Frase (palabras ya en singular) → ids. Casi siempre uno; las palabras de
 // «ambiguos» (pimentón, fideo, habichuela) pueden tener varios.
 const phraseIndex = new Map();
@@ -62,26 +56,46 @@ function addPhrase(text, id, isMainName) {
   maxPhraseWords = Math.max(maxPhraseWords, words.length);
 }
 
-data.ingredientes.forEach((ing) => byId.set(ing.id, ing));
 // Primero los nombres en español y luego en inglés: si una palabra existe en
 // los dos idiomas con significados distintos, gana el español («crema»),
 // salvo las de PREFER_ENGLISH («tuna» casi siempre es atún, no la fruta).
 const PREFER_ENGLISH = new Set(['tuna']);
-for (const lang of ['es', 'en']) {
-  data.ingredientes.forEach((ing) => {
-    const names = [[ing[lang], true], ...Object.keys(ing[`${lang}_alt`] || {}).map((n) => [n, false])];
-    names.forEach(([name, main]) => {
-      const key = normalizeText(name);
-      const prev = phraseIndex.get(key);
-      if (lang === 'en' && prev && !prev.includes(ing.id)) {
-        if (!PREFER_ENGLISH.has(key)) return;
-        phraseIndex.delete(key);
-        phraseIndex.delete(key.split(' ').map(singular).join(' '));
-      }
-      addPhrase(name, ing.id, main);
+
+function buildIndex(data) {
+  (data.categorias || []).forEach((c) => catById.set(c.id, c));
+  (data.ingredientes || []).forEach((ing) => byId.set(ing.id, ing));
+  for (const lang of ['es', 'en']) {
+    (data.ingredientes || []).forEach((ing) => {
+      const names = [[ing[lang], true], ...Object.keys(ing[`${lang}_alt`] || {}).map((n) => [n, false])];
+      names.forEach(([name, main]) => {
+        const key = normalizeText(name);
+        const prev = phraseIndex.get(key);
+        if (lang === 'en' && prev && !prev.includes(ing.id)) {
+          if (!PREFER_ENGLISH.has(key)) return;
+          phraseIndex.delete(key);
+          phraseIndex.delete(key.split(' ').map(singular).join(' '));
+        }
+        addPhrase(name, ing.id, main);
+      });
     });
-  });
+  }
 }
+
+// Se cumple cuando el diccionario está listo, o cuando no se pudo leer
+// (nunca falla: la app arranca igual).
+export const ingredientsReady = fetch(DATA_URL)
+  .then((res) => (res.ok ? res.json() : null))
+  .then((data) => {
+    if (data) buildIndex(data);
+  })
+  .catch(() => {
+    console.warn('Foodie: no se pudo cargar el diccionario de ingredientes');
+  })
+  .finally(() => {
+    // Lo que se hubiera preguntado antes de tiempo se vuelve a calcular.
+    lineageCache.clear();
+    findCache.clear();
+  });
 
 export function getIngredient(id) {
   return byId.get(id) || null;

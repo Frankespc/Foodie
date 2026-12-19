@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=83';
-import { ingredientIdOfWord, rootOf, mealDbNameOf } from './ingredients.js?v=83';
+import { normalizeText } from './utils.js?v=84';
+import { ingredientIdOfWord, rootOf, mealDbNameOf, ingredientsReady } from './ingredients.js?v=84';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
@@ -204,7 +204,7 @@ function computeMatchWord(q, word, allowTypos, broad) {
 // nuevos y se indexan de nuevo). Las recetas no se modifican en el sitio.
 // WeakMap: cuando una receta deja de usarse, su índice se libera solo.
 const FIELD_WEIGHTS = { name: 10, ings: 6, meta: 3, steps: 1 };
-const indexCache = new WeakMap();
+let indexCache = new WeakMap();
 
 // Palabras de un texto, normalizadas, guardando cómo estaban escritas
 // (con acentos) para poder mostrarlas.
@@ -224,6 +224,12 @@ function prepareWords(text) {
 // Palabras preparadas de cada producto de Groceries, en caché: la lista
 // cambia poco y se filtra con cada letra que se escribe.
 const wordsCache = new Map();
+
+// Lo indexado antes de que cargara el diccionario no tenía sinónimos.
+ingredientsReady.then(() => {
+  indexCache = new WeakMap();
+  wordsCache.clear();
+});
 function preparedWordsOf(text) {
   let words = wordsCache.get(text);
   if (!words) {
