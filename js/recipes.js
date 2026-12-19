@@ -1,14 +1,15 @@
-import { state } from './state.js?v=90';
-import { t } from './i18n.js?v=90';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=90';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=90';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=90';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=90';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=90';
-import { searchRecipes } from './search.js?v=90';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=90';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=90';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=90';
+import { state } from './state.js?v=91';
+import { t } from './i18n.js?v=91';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=91';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=91';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=91';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=91';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=91';
+import { searchRecipes } from './search.js?v=91';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=91';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=91';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=91';
+import { cleanRecipe } from './cleaner.js?v=91';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -445,6 +446,7 @@ export async function openRecipeDetail(id) {
 // abre una receta empieza en sus raciones de siempre.
 const SERVING_FACTORS = [0.5, 1, 1.5, 2, 3, 4];
 let servingsChoice = null; // porciones elegidas, o el factor si no hay base
+let showOriginal = false; // «Ver original»: las líneas tal como llegaron
 
 function servingsBase(rec) {
   const m = String(rec?.servings || '').match(/\d+(?:[.,]\d+)?/);
@@ -462,7 +464,8 @@ function servingsFactor(rec) {
 export function currentDetailIngredients() {
   const rec = state.currentDetailRecipe;
   const factor = servingsFactor(rec);
-  return (rec?.ingredientes || []).map((l) => scaleLine(l, factor, state.currentLang));
+  const lines = showOriginal && rec?.ingredientesOriginal ? rec.ingredientesOriginal : rec?.ingredientes;
+  return (lines || []).map((l) => scaleLine(l, factor, state.currentLang));
 }
 
 function servingsLabel(rec) {
@@ -489,6 +492,14 @@ export function changeServings(delta) {
     const i = SERVING_FACTORS.indexOf(servingsChoice ?? 1);
     servingsChoice = SERVING_FACTORS[Math.min(SERVING_FACTORS.length - 1, Math.max(0, i + delta))];
   }
+  renderDetailIngredients(rec);
+}
+
+// Alterna entre los ingredientes ordenados por el limpiador y el original.
+export function toggleOriginalIngredients() {
+  const rec = state.currentDetailRecipe;
+  if (!rec?.ingredientesOriginal) return;
+  showOriginal = !showOriginal;
   renderDetailIngredients(rec);
 }
 
@@ -528,15 +539,25 @@ function renderDetailIngredients(rec) {
         <span aria-live="polite">${escapeHtml(servingsLabel(rec))}</span>
         <button type="button" data-action="servings-plus" aria-label="${escapeHtml(t('servings_more'))}">+</button>
       </div>` : '';
-    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>`
+    // Si el limpiador cambió algo, se puede ver cómo llegó la receta.
+    const original = rec.limpieza?.cambiadas > 0 && rec.ingredientesOriginal
+      ? `<button type="button" class="btn-original" data-action="toggle-original">${escapeHtml(t(showOriginal ? 'detail_show_clean' : 'detail_show_original'))}</button>`
+      : '';
+    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>${original}`
       + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div>${tools}</div>` : '');
   }
 }
 
 export function openRecipeDetailObject(rec) {
   if (!rec) return;
+  // Ordenada en otro idioma (se cambió el de la app): se vuelve a limpiar
+  // desde el original.
+  if (rec.limpieza && rec.limpieza.lang !== state.currentLang) {
+    rec = cleanRecipe(rec, state.currentLang);
+  }
   state.currentDetailRecipe = rec;
   servingsChoice = null;
+  showOriginal = false;
   if (!rec.isWeb && rec.id !== undefined) {
     rememberRecent(rec.id);
     renderHomeSections();
