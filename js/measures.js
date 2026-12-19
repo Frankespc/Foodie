@@ -11,7 +11,7 @@
 // ingredients.js), y main.js espera a measuresReady antes de pintar. Sin el
 // diccionario todo sigue funcionando: solo se reconocen los números.
 
-const DATA_URL = new URL('../data/medidas.json?v=89', import.meta.url);
+const DATA_URL = new URL('../data/medidas.json?v=90', import.meta.url);
 
 // Minúsculas y sin tildes, letra por letra, para que las posiciones sigan
 // valiendo en el texto original: «Cucharadas» → «cucharadas», «galón» → «galon».
@@ -24,6 +24,7 @@ const fold = (s) => Array.from(String(s ?? ''), (c) => {
 
 const byId = new Map();
 const formToId = new Map(); // forma (sin tildes, también en plural) → id
+const formInfo = new Map(); // forma → { lang, base, plural, wordy }
 let unitsSource = ''; // alternativa de todas las formas, para las expresiones
 
 // Plurales: «taza» → «tazas», «unidad» → «unidades», «cup» → «cups»,
@@ -50,8 +51,12 @@ function buildIndex(data) {
     byId.set(m.id, m);
     for (const lang of ['es', 'en']) {
       [m[lang], ...Object.keys(m[`${lang}_alt`] || {})].forEach((name) => {
-        formsOf(name).forEach((f) => {
-          if (!formToId.has(f)) formToId.set(f, m.id);
+        const forms = formsOf(name);
+        const wordy = forms.length > 1;
+        forms.forEach((f, i) => {
+          if (formToId.has(f)) return;
+          formToId.set(f, m.id);
+          formInfo.set(f, { lang, base: name, plural: i > 0, wordy });
         });
       });
     }
@@ -118,7 +123,8 @@ function getParseRe() {
     const units = unitsSource ? `(${unitsSource})(?![a-z0-9])\\.?` : '(?!)';
     parseRe = new RegExp(
       `^(?:(${AMOUNT})(?:\\s*(?:-|–|a|o|to|or)\\s*(${NUM}))?(?:\\s+(?:de|of)(?=\\s))?|(${ARTICLES.join('|')})(?=\\s+(?:${unitsSource || '(?!)'})(?![a-z0-9])))?`
-      + `\\s*(?:${units}(\\s+y\\s+(?:medio|media))?\\s*(?:\\([^)]*\\))?\\s*(?:(?:de|del|of)\\s+)?)?`
+      + `\\s*(?:${units}(\\s+y\\s+(?:medio|media))?\\s*(\\([^)]*\\))?\\s*(?:(?:de|del|of)\\s+)?)?`,
+      'd'
     );
   }
   return parseRe;
@@ -128,9 +134,7 @@ function getParseRe() {
 // rest: 'harina' }. Sin cantidad ni medida reconocidas: amount y unit null y
 // rest es la línea entera (sin viñetas). «3 huevos» → 3 · null · «huevos».
 export function parseQuantity(line) {
-  const text = String(line ?? '').replace(/^[\s\-–•*·]+/, '');
-  const folded = fold(text);
-  const m = folded.match(getParseRe());
+  const { text, m } = matchLine(line);
   const amountText = m?.[1];
   const unitText = m?.[4];
   const unit = unitText ? formToId.get(unitText.replace(/\s+/g, ' ')) || null : null;
@@ -145,6 +149,106 @@ export function parseQuantity(line) {
     unit,
     rest: text.slice(m[0].length).trim()
   };
+}
+
+function matchLine(line) {
+  const text = String(line ?? '').replace(/^[\s\-–•*·]+/, '');
+  return { text, m: fold(text).match(getParseRe()) };
+}
+
+// ----- Ajustar raciones -----
+const METRIC = new Set(['g', 'kg', 'mg', 'ml', 'l', 'cl', 'dl']);
+const NICE_FRACTIONS = [[0, ''], [0.25, '¼'], [1 / 3, '⅓'], [0.5, '½'], [2 / 3, '⅔'], [0.75, '¾'], [1, '']];
+
+// Cantidad escrita como en una receta. Gramos y mililitros redondeados
+// (113,4 g → 115 g); tazas, cucharadas y piezas en fracciones de cocina
+// (0,66 → ⅔, 1,5 → 1 ½).
+export function formatAmount(n, unit, lang = 'es') {
+  const locale = lang === 'en' ? 'en' : 'es';
+  if (METRIC.has(unit)) {
+    let v;
+    if (n >= 100) v = Math.round(n / 5) * 5;
+    else if (n >= 10) v = Math.round(n);
+    else if (n >= 1) v = Math.round(n * 10) / 10;
+    else v = Math.round(n * 100) / 100;
+    return v.toLocaleString(locale, { maximumFractionDigits: 2 });
+  }
+  let whole = Math.floor(n);
+  const frac = n - whole;
+  let [value, char] = NICE_FRACTIONS.reduce((best, x) => (Math.abs(x[0] - frac) < Math.abs(best[0] - frac) ? x : best));
+  if (value === 1) whole += 1;
+  if (!whole && !char) char = n > 0 ? '⅛' : '0';
+  return whole ? (char ? `${whole} ${char}` : String(whole)) : char;
+}
+
+// Plural de una palabra: «taza» → «tazas», «unidad» → «unidades», «galón» →
+// «galones», «cup» → «cups», «pinch» → «pinches».
+function pluralWord(w, lang) {
+  if (!/^\p{L}+$/u.test(w)) return w;
+  if (/[aeiouáéíóú]$/i.test(w)) return `${w}s`;
+  if (lang === 'en') return /(s|sh|ch|x)$/i.test(w) ? `${w}es` : `${w}s`;
+  if (/s$/i.test(w)) return w;
+  return `${w.replace(/[áéíóú](?=[^aeiouáéíóú]*$)/i, (c) => c.normalize('NFD')[0])}es`;
+}
+
+// Singular de una palabra: «limones» → «limón», «panes» → «pan», «tomates»
+// → «tomate», «nueces» → «nuez», «eggs» → «egg». Si no está claro, igual.
+function singularWord(w) {
+  if (!/^\p{L}+$/u.test(w)) return w;
+  if (/ces$/i.test(w)) return `${w.slice(0, -3)}z`;
+  if (/ones$/i.test(w)) return `${w.slice(0, -4)}ón`;
+  if (/[aeiou][lrnd]es$/i.test(w)) return w.slice(0, -2);
+  if (/[aeiou]s$/i.test(w) || /[^aeious]s$/i.test(w)) return w.slice(0, -1);
+  return w;
+}
+
+// La medida escrita en singular o plural según la nueva cantidad, sin tocar
+// las abreviaturas: «1 taza» → «2 tazas», «2 cdas» sigue «cdas».
+function unitText(original, plural) {
+  const info = formInfo.get(fold(original).replace(/\s+/g, ' '));
+  if (!info || !info.wordy || info.plural === plural) return original;
+  return plural ? info.base.split(' ').map((w) => pluralWord(w, info.lang)).join(' ') : info.base;
+}
+
+// Idioma de una línea, para el plural de lo que va sin medida («1 huevo» →
+// «2 huevos», «1 egg» → «2 eggs»).
+const lineLang = (text) => (/ of | and /i.test(` ${text} `) && !/ de | y |[áéíóúñ]/i.test(` ${text} `) ? 'en' : 'es');
+
+// «2 tazas de harina» × 0.5 → «1 taza de harina»; «3 huevos» × 2 →
+// «6 huevos»; «1 huevo» × 2 → «2 huevos». Las líneas sin cantidad («Sal al
+// gusto», «Pizca de sal») se dejan igual. Un paréntesis con números justo
+// detrás de la medida («1 taza (240 ml)») se quita: ya no correspondería.
+export function scaleLine(line, factor, lang = 'es') {
+  if (!factor || factor === 1) return line;
+  const { text, m } = matchLine(line);
+  if (!m || !m.indices || (!m[1] && !m[3])) return line;
+  const p = parseQuantity(line);
+  if (p.amount === null) return line;
+  const amount = p.amount * factor;
+  const amountMax = p.amountMax !== null ? p.amountMax * factor : null;
+  const shown = formatAmount(amount, p.unit, lang) + (amountMax !== null ? `-${formatAmount(amountMax, p.unit, lang)}` : '');
+  const plural = (amountMax ?? amount) > 1;
+  const [amtStart] = (m.indices[1] || m.indices[3]);
+  const amtEnd = (m.indices[2] || m.indices[1] || m.indices[3])[1];
+  let out = text.slice(0, amtStart) + shown;
+  if (m[4]) {
+    const [uStart, uEnd] = m.indices[4];
+    out += text.slice(amtEnd, uStart) + unitText(text.slice(uStart, uEnd), plural);
+    let pos = uEnd;
+    if (m[5]) pos = m.indices[5][1];
+    if (m[6] && /\d/.test(m[6])) {
+      out += text.slice(pos, m.indices[6][0]).replace(/\s+$/, '');
+      pos = m.indices[6][1];
+    }
+    return out + text.slice(pos);
+  }
+  // Sin medida, el nombre va detrás: «1 huevo» → «2 huevos».
+  const wasPlural = (p.amountMax ?? p.amount) > 1;
+  return out + text.slice(amtEnd).replace(/^(\s+)(\p{L}+)/u, (all, sp, word) => {
+    if (plural && !wasPlural) return sp + pluralWord(word, lineLang(text));
+    if (!plural && wasPlural) return sp + singularWord(word);
+    return all;
+  });
 }
 
 // ----- Cantidades dentro de un texto (modo cocina) -----

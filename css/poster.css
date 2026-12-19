@@ -200,6 +200,48 @@
 
 .modal-subhead.tools-head { margin-top: 18px; }
 
+/* Título «Ingredientes» con el selector de raciones a la derecha. */
+.ings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.ings-head .modal-subhead { margin-bottom: 0; }
+
+.servings-stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--pill-bg);
+}
+
+.servings-stepper button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.servings-stepper span {
+  min-width: 72px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+
 .detail-steps {
   font-size: 15px;
   line-height: 1.65;
