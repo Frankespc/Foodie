@@ -142,6 +142,15 @@ for (const m of meas.medidas) {
     if (toolOwner.has(key(k))) err(`«${k}» es a la vez medida («${m.id}») y utensilio`);
   }
 }
+const prepIds = new Set();
+for (const p of meas.preparaciones || []) {
+  const where = `preparación «${p.id}»`;
+  if (!/^[a-z0-9_]+$/.test(p.id || '')) err(`${where}: id no válido`);
+  if (prepIds.has(p.id)) err(`${where}: id repetido`);
+  prepIds.add(p.id);
+  if (!p.es || !p.en) err(`${where}: falta el nombre en español o en inglés`);
+  if (p.varia && !/o$/.test(p.es.split(' ').pop())) err(`${where}: «varia» necesita que la última palabra acabe en «o» (picado)`);
+}
 data.unidades.filter((u) => !measIds.has(u)).forEach((u) => err(`la unidad «${u}» de los ingredientes no existe en medidas.json`));
 
 const total = data.ingredientes.length;
@@ -150,4 +159,4 @@ if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${total} ingredientes, ${tools.utensilios.length} utensilios y ${meas.medidas.length} medidas sin problemas\n  ${perCat.join('\n  ')}`);
+console.log(`✓ ${total} ingredientes, ${tools.utensilios.length} utensilios y ${meas.medidas.length} medidas (y ${(meas.preparaciones || []).length} preparaciones) sin problemas\n  ${perCat.join('\n  ')}`);

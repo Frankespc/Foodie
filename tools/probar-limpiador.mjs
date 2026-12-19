@@ -1,0 +1,140 @@
+// Pruebas del limpiador de recetas (js/cleaner.js):
+//   node tools/probar-limpiador.mjs
+//
+// Cada caso es [línea original, idioma de la receta, idioma de la app,
+// resultado esperado]. Si el limpiador o un diccionario cambian y alguna
+// línea deja de salir igual, el script la muestra y termina con error.
+// Al añadir un arreglo, añade aquí la línea que lo motivó.
+
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+
+// Los módulos de la app cargan los diccionarios con fetch: aquí se leen del disco.
+globalThis.fetch = async (url) => {
+  const text = await readFile(fileURLToPath(String(url).split('?')[0]), 'utf8');
+  return { ok: true, json: async () => JSON.parse(text) };
+};
+
+// Con el mismo ?v=N que usa cleaner.js: sin él serían otros módulos, con
+// sus diccionarios sin cargar.
+const js = new URL('../js/', import.meta.url);
+const version = (await readFile(new URL('cleaner.js', js), 'utf8')).match(/\?v=(\d+)/)[1];
+const load = (name) => import(new URL(`${name}?v=${version}`, js));
+const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
+await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
+const { cleanLine, cleanRecipe } = await load('cleaner.js');
+
+const CASES = [
+  // TheMealDB: cada autor escribe las medidas a su manera.
+  ['1tbs Olive Oil', 'en', 'es', '1 cucharada de aceite de oliva'],
+  ['1 tablespoon Sugar', 'en', 'es', '1 cucharada de azúcar'],
+  ['1tblsp Butter', 'en', 'es', '1 cucharada de mantequilla'],
+  ['2 tbls Flour', 'en', 'es', '2 cucharadas de harina de trigo'],
+  ['3 Tablespoons Honey', 'en', 'es', '3 cucharadas de miel'],
+  ['1/2 tsp Salt', 'en', 'es', '½ cucharadita de sal'],
+  ['2 cups Rice', 'en', 'es', '2 tazas de arroz'],
+  // Onzas y libras a gramos; medida doble.
+  ['1 lb Minced Beef', 'en', 'es', '455 g de carne molida'],
+  ['8 oz Cheddar Cheese', 'en', 'es', '225 g de queso cheddar'],
+  ['75g/3oz caster sugar', 'en', 'es', '75 g de azúcar'],
+  // Preparaciones, concordancia y plurales.
+  ['1 chopped Onion', 'en', 'es', '1 cebolla picada'],
+  ['3 cloves Garlic Minced', 'en', 'es', '3 dientes de ajo finamente picados'],
+  ['1 Garlic Clove', 'en', 'es', '1 diente de ajo'],
+  ['3 large Eggs', 'en', 'es', '3 huevos grandes'],
+  ['400g Chopped Tomatoes', 'en', 'es', '400 g de tomates picados'],
+  ['2 sliced Red Onions', 'en', 'es', '2 cebollas moradas en rodajas'],
+  ['1 chopped Red Chilli', 'en', 'es', '1 chile rojo picado'],
+  ['1 can Chickpeas, drained', 'en', 'es', '1 lata de garbanzos escurridos'],
+  ['100g Feta, crumbled', 'en', 'es', '100 g de queso feta desmenuzado'],
+  ['2 tbs Fresh Parsley, chopped', 'en', 'es', '2 cucharadas de perejil fresco picado'],
+  ['4 Chicken Breasts', 'en', 'es', '4 pechugas de pollo'],
+  ['1 whole Chicken', 'en', 'es', '1 pollo'],
+  // Jugo, ralladura y medidas sin número.
+  ['Juice of 1 Lemon', 'en', 'es', 'Jugo de 1 limón'],
+  ['Zest and juice of 2 Limes', 'en', 'es', 'Ralladura y jugo de 2 limas'],
+  ['1 tbsp Lemon Juice', 'en', 'es', '1 cucharada de jugo de limón'],
+  ['Bunch Coriander', 'en', 'es', 'Manojo de cilantro'],
+  ['Knob Ginger', 'en', 'es', 'Trozo de jengibre'],
+  ['2cm piece Ginger', 'en', 'es', '2 cm de jengibre'],
+  ['Salt to taste', 'en', 'es', 'Sal al gusto'],
+  ['For frying Sunflower Oil', 'en', 'es', 'Aceite vegetal para freír'],
+  ['2 tblsp Honey (optional)', 'en', 'es', '2 cucharadas de miel (opcional)'],
+  // Si no entiende todo, no traduce a medias: medida en español, el resto igual.
+  ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de Orange Blossom Water'],
+  ['3 Beef tomatoes', 'en', 'es', '3 Beef tomatoes'],
+  ['4 Egg Plants', 'en', 'es', '4 berenjenas'],
+  ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
+  // Títulos y utensilios se dejan igual.
+  ['For the sauce:', 'en', 'es', 'For the sauce:'],
+  ['Fuente de horno', 'es', 'es', 'Fuente de horno'],
+  ['Para el relleno', 'es', 'es', 'Para el relleno'],
+  // Inglés en una app en inglés: solo se unifica la medida.
+  ['1tblsp Butter', 'en', 'en', '1 tbsp Butter'],
+  ['1 tablespoon Sugar', 'en', 'en', '1 tablespoon Sugar'],
+  ['2 Tbs Sugar', 'en', 'en', '2 tbsp Sugar'],
+  // Español en una app en español: se respetan las palabras del autor.
+  ['2 cdas. de aceite', 'es', 'es', '2 cucharadas de aceite'],
+  ['1 cdta de sal', 'es', 'es', '1 cucharadita de sal'],
+  ['1 tazas de hogao de cebolla larga y tomate', 'es', 'es', '1 taza de hogao de cebolla larga y tomate'],
+  ['4 lonchas de Jamón serrano (opcional)', 'es', 'es', '4 lonchas de Jamón serrano (opcional)'],
+  ['1 atado de Perejil', 'es', 'es', '1 atado de Perejil'],
+  ['1 bote pequeño de nata para cocinar', 'es', 'es', '1 bote pequeño de nata para cocinar'],
+  ['1 lata pequeña de maíz', 'es', 'es', '1 lata pequeña de maíz'],
+  ['ramitas de Cilantro', 'es', 'es', 'ramitas de Cilantro'],
+  ['1 kg y 1/2 de cebollas', 'es', 'es', '1 kg y 1/2 de cebollas'],
+  ['500 g de sepionets', 'es', 'es', '500 g de sepionets'],
+  ['50 g mantequilla sin sal, suavizada', 'es', 'es', '50 g de mantequilla sin sal, suavizada'],
+  ['1/2 kg de batata', 'es', 'es', '½ kg de batata'],
+  ['0,4 litros de agua', 'es', 'es', '0,4 l de agua'],
+  ['11/2 cucharada de pimentón', 'es', 'es', '1 ½ cucharadas de pimentón'],
+  ['Dos tazas de harina,', 'es', 'es', '2 tazas de harina,'],
+  ['Una pizca de sal', 'es', 'es', '1 pizca de sal'],
+  ['1+1/2 taza de leche', 'es', 'es', '1+1/2 taza de leche'],
+  ['250 cc de aceite de oliva (1 vaso)', 'es', 'es', '250 ml de aceite de oliva (1 vaso)']
+];
+
+// Ajuste de raciones con concordancia («1 cebolla picada» × 2).
+const SCALE_CASES = [
+  ['1 cebolla picada', 1.5, '1 ½ cebollas picadas'],
+  ['1 chile rojo picado', 2, '2 chiles rojos picados'],
+  ['3 cebollas moradas picadas', 1 / 3, '1 cebolla morada picada'],
+  ['1 huevo grande', 2, '2 huevos grandes'],
+  ['1 cebolla de verdeo', 2, '2 cebollas de verdeo']
+];
+
+let failed = 0;
+for (const [line, from, to, expected] of CASES) {
+  const got = cleanLine(line, from, to).text;
+  if (got !== expected) {
+    failed++;
+    console.log(`✗ «${line}» (${from}→${to})\n    esperado: ${expected}\n    sale:     ${got}`);
+  }
+}
+for (const [line, factor, expected] of SCALE_CASES) {
+  const got = measures.scaleLine(line, factor, 'es');
+  if (got !== expected) {
+    failed++;
+    console.log(`✗ «${line}» ×${factor}\n    esperado: ${expected}\n    sale:     ${got}`);
+  }
+}
+
+// Una receta entera: guarda el original y el resumen.
+const rec = cleanRecipe({ idioma: 'en', ingredientes: ['1tbs Olive Oil', '1 chopped Onion', 'For the sauce:'] }, 'es');
+if (rec.ingredientesOriginal?.[0] !== '1tbs Olive Oil' || rec.limpieza?.cambiadas !== 2 || rec.limpieza?.reconocidas !== 2) {
+  failed++;
+  console.log('✗ cleanRecipe no guarda bien el original o el resumen', rec.limpieza);
+}
+// Limpiar otra vez parte del original, no de lo ya limpio.
+const again = cleanRecipe(rec, 'en');
+if (again.ingredientes[0] !== '1 tbsp olive oil' && again.ingredientes[0] !== '1 tbsp Olive Oil') {
+  failed++;
+  console.log('✗ volver a limpiar en otro idioma no parte del original:', again.ingredientes[0]);
+}
+
+const total = CASES.length + SCALE_CASES.length + 2;
+if (failed) {
+  console.log(`\n${failed} de ${total} pruebas fallan`);
+  process.exit(1);
+}
+console.log(`✓ ${total} pruebas del limpiador pasan`);

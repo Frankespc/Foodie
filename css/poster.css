@@ -211,6 +211,17 @@
 
 .ings-head .modal-subhead { margin-bottom: 0; }
 
+.btn-original {
+  margin-top: 8px;
+  padding: 4px 0;
+  border: none;
+  background: none;
+  color: var(--orange-text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .servings-stepper {
   display: flex;
   align-items: center;

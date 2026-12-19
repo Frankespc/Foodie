@@ -1,11 +1,11 @@
-import { state } from './state.js?v=90';
-import { applyTranslations, t } from './i18n.js?v=90';
-import { exportDB, importDB } from './db.js?v=90';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=90';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=90';
-import { ingredientsReady } from './ingredients.js?v=90';
-import { utensilsReady } from './utensils.js?v=90';
-import { measuresReady } from './measures.js?v=90';
+import { state } from './state.js?v=91';
+import { applyTranslations, t } from './i18n.js?v=91';
+import { exportDB, importDB } from './db.js?v=91';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=91';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=91';
+import { ingredientsReady } from './ingredients.js?v=91';
+import { utensilsReady } from './utensils.js?v=91';
+import { measuresReady } from './measures.js?v=91';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=90';
+} from './navigation.js?v=91';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=90';
+} from './shortcuts.js?v=91';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=90';
+} from './pantry.js?v=91';
 import {
   renderRecipes,
   setFilter,
@@ -44,13 +44,14 @@ import {
   openRecipeDetail,
   openRecipeDetailObject,
   changeServings,
+  toggleOriginalIngredients,
   currentDetailIngredients,
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=90';
+} from './recipes.js?v=91';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -183,6 +184,7 @@ function bindEvents() {
     else if (action === 'send-missing') sendMissingToReminders(getMissingIngredients(currentDetailIngredients()));
     else if (action === 'servings-minus') changeServings(-1);
     else if (action === 'servings-plus') changeServings(1);
+    else if (action === 'toggle-original') toggleOriginalIngredients();
     else if (action === 'share-recipe') shareCurrentRecipe();
     else if (action === 'delete-recipe') deleteCurrentRecipe();
   };

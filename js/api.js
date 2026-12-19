@@ -1,8 +1,20 @@
-import { t } from './i18n.js?v=90';
-import { state } from './state.js?v=90';
-import { showToast, normalizeText } from './utils.js?v=90';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=90';
-import { searchWikilibros } from './wikilibros.js?v=90';
+import { t } from './i18n.js?v=91';
+import { state } from './state.js?v=91';
+import { showToast, normalizeText } from './utils.js?v=91';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=91';
+import { searchWikilibros } from './wikilibros.js?v=91';
+import { cleanRecipe, detectLanguage } from './cleaner.js?v=91';
+import { ingredientsReady } from './ingredients.js?v=91';
+import { utensilsReady } from './utensils.js?v=91';
+import { measuresReady } from './measures.js?v=91';
+
+// Las recetas de fuera pasan por el limpiador (cleaner.js) con los tres
+// diccionarios ya cargados.
+const dictionariesReady = Promise.all([ingredientsReady, utensilsReady, measuresReady]);
+const cleanAll = async (recipes) => {
+  await dictionariesReady;
+  return recipes.map((r) => cleanRecipe(r, state.currentLang));
+};
 
 export function mapMealDbToRecipe(meal) {
   const ingredients = [];
@@ -23,6 +35,7 @@ export function mapMealDbToRecipe(meal) {
   return {
     id: `web-${meal.idMeal}`,
     isWeb: true,
+    idioma: 'en',
     nombre: meal.strMeal,
     categoria,
     imagen: meal.strMealThumb || '',
@@ -46,7 +59,7 @@ export function searchWebRecipes(query) {
   const cached = searchCache.get(key);
   if (cached && Date.now() - cached.time < SEARCH_CACHE_TTL_MS) return cached.promise;
 
-  const promise = fetchWebRecipes(raw).then((results) => {
+  const promise = fetchWebRecipes(raw).then(cleanAll).then((results) => {
     // No guardar búsquedas vacías (puede haber sido un fallo de red).
     if (results.length === 0) searchCache.delete(key);
     return results;
@@ -168,7 +181,7 @@ export async function getRandomWebRecipe() {
     const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
     if (!res.ok) return null;
     const data = await res.json();
-    return data?.meals?.[0] ? mapMealDbToRecipe(data.meals[0]) : null;
+    return data?.meals?.[0] ? (await cleanAll([mapMealDbToRecipe(data.meals[0])]))[0] : null;
   } catch {
     return null;
   }
@@ -751,7 +764,10 @@ export async function extractRecipeFromUrl() {
     set('rec-cook', recipe.cook);
     set('rec-cat', recipe.category);
     // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
-    set('rec-ing', recipe.ingredients.join('\n'));
+    // Ingredientes ordenados por el limpiador, en el idioma de la app.
+    await dictionariesReady;
+    const cleaned = cleanRecipe({ ingredientes: recipe.ingredients, idioma: detectLanguage(recipe.ingredients) }, state.currentLang);
+    set('rec-ing', cleaned.ingredientes.join('\n'));
     set('rec-steps', recipe.steps.join('\n'));
     set('rec-notes', url);
     setDraftRecipeImage(recipe.image);

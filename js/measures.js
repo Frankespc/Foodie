@@ -11,7 +11,7 @@
 // ingredients.js), y main.js espera a measuresReady antes de pintar. Sin el
 // diccionario todo sigue funcionando: solo se reconocen los números.
 
-const DATA_URL = new URL('../data/medidas.json?v=90', import.meta.url);
+const DATA_URL = new URL('../data/medidas.json?v=91', import.meta.url);
 
 // Minúsculas y sin tildes, letra por letra, para que las posiciones sigan
 // valiendo en el texto original: «Cucharadas» → «cucharadas», «galón» → «galon».
@@ -46,7 +46,10 @@ function formsOf(name) {
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+let preparationList = [];
+
 function buildIndex(data) {
+  preparationList = data.preparaciones || [];
   (data.medidas || []).forEach((m) => {
     byId.set(m.id, m);
     for (const lang of ['es', 'en']) {
@@ -79,6 +82,12 @@ export const measuresReady = fetch(DATA_URL)
   .catch(() => {
     console.warn('Foodie: no se pudo cargar el diccionario de medidas');
   });
+
+// Palabras de preparación (picado, en cubos, rallado, grande…), para el
+// limpiador de recetas (cleaner.js).
+export function getPreparations() {
+  return preparationList;
+}
 
 export function getMeasure(id) {
   return byId.get(id) || null;
@@ -202,6 +211,23 @@ function singularWord(w) {
   return w;
 }
 
+// Palabras que concuerdan con el ingrediente: preparaciones (picado,
+// rallado…) y colores o tamaños (rojo, grande) del diccionario.
+let agreeingWords = null;
+function agreesWithNoun(w) {
+  if (!agreeingWords) {
+    agreeingWords = new Set();
+    for (const prep of preparationList) {
+      if (!prep.varia && !prep.numero) continue;
+      const last = fold(prep.es.split(' ').pop());
+      const stem = prep.varia ? last.slice(0, -1) : last;
+      (prep.varia ? ['o', 'a', 'os', 'as'].map((e) => stem + e) : [last, `${last}s`]).forEach((x) => agreeingWords.add(x));
+    }
+  }
+  // También participios y colores: «moradas», «troceado», «cocidas».
+  return agreeingWords.has(fold(w)) || /^(morad|rosad|dorad|[a-z]+(ad|id))[oa]s?$/.test(fold(w));
+}
+
 // La medida escrita en singular o plural según la nueva cantidad, sin tocar
 // las abreviaturas: «1 taza» → «2 tazas», «2 cdas» sigue «cdas».
 function unitText(original, plural) {
@@ -242,12 +268,23 @@ export function scaleLine(line, factor, lang = 'es') {
     }
     return out + text.slice(pos);
   }
-  // Sin medida, el nombre va detrás: «1 huevo» → «2 huevos».
+  // Sin medida, el nombre va detrás: «1 huevo» → «2 huevos», y con él las
+  // palabras que concuerdan («1 cebolla picada» → «2 cebollas picadas»).
   const wasPlural = (p.amountMax ?? p.amount) > 1;
-  return out + text.slice(amtEnd).replace(/^(\s+)(\p{L}+)/u, (all, sp, word) => {
-    if (plural && !wasPlural) return sp + pluralWord(word, lineLang(text));
-    if (!plural && wasPlural) return sp + singularWord(word);
-    return all;
+  const textLang = lineLang(text);
+  const change = (word) => {
+    if (plural && !wasPlural) return pluralWord(word, textLang);
+    if (!plural && wasPlural) return singularWord(word);
+    return word;
+  };
+  return out + text.slice(amtEnd).replace(/^(\s+)(\p{L}+)((?:\s+\p{L}+)*)/u, (all, sp, noun, more) => {
+    let agreeing = textLang !== 'en';
+    const rest = more.replace(/(\s+)(\p{L}+)/gu, (m, s2, w) => {
+      if (agreeing && agreesWithNoun(w)) return s2 + change(w);
+      agreeing = false;
+      return m;
+    });
+    return sp + change(noun) + rest;
   });
 }
 

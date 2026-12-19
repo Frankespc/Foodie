@@ -96,6 +96,7 @@ js/pantry.js      Groceries, grupos e iconos, chips de Home y coincidencia de in
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
+js/cleaner.js    Limpiador: ordena con los diccionarios las recetas que llegan de fuera
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -108,6 +109,7 @@ data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
 data/utensilios.json    Diccionario de utensilios (ver abajo)
 data/medidas.json       Diccionario de medidas (ver abajo)
 tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
+tools/probar-limpiador.mjs      Pruebas del limpiador (líneas difíciles y su resultado esperado)
 icons/            Iconos de la pantalla de inicio
 ```
 
@@ -160,6 +162,31 @@ Con esas equivalencias funciona el ajuste de raciones de cada receta (− / +
 junto a «Ingredientes»): `scaleLine` recalcula cada línea, con fracciones de
 cocina en tazas y cucharadas (¾ taza) y números redondeados en gramos y
 mililitros (375 g), y pone la medida y el nombre en singular o plural.
+
+## Limpiador de recetas
+
+Toda receta que llega de fuera (TheMealDB, Wikilibros, un enlace importado)
+pasa por `js/cleaner.js`, que lee cada línea de ingredientes con los tres
+diccionarios: cantidad, medida, ingrediente y preparación. El medidas.json
+incluye para eso las `preparaciones` (picado, en cubos, rallado, grande…).
+
+- **Otro idioma** (TheMealDB, en inglés, con la app en español): si entiende
+  la línea entera, la escribe en español y con medidas métricas
+  («1tblsp chopped Onion» → «1 cucharada de cebolla picada», «1 lb Minced
+  Beef» → «455 g de carne molida»). Si queda alguna palabra que no entiende,
+  traduce solo la medida y deja el ingrediente como venía, para no cambiar
+  el significado («1 cucharada de Orange Blossom Water»).
+- **Mismo idioma**: solo unifica abreviaturas («2 cdas.» → «2 cucharadas»),
+  el singular y plural y la forma de los números; respeta las palabras del
+  autor («lonchas», «atado», «bote»).
+- Títulos («Para el relleno:») y utensilios se dejan igual.
+- Los pasos no se tocan: son texto libre y harían falta un traductor.
+
+El original se guarda en `ingredientesOriginal` y el detalle de la receta
+muestra «Ver original» si algo cambió. Si se cambia el idioma de la app, la
+receta se vuelve a limpiar desde el original. Las pruebas están en
+`tools/probar-limpiador.mjs` (`node tools/probar-limpiador.mjs`): al
+arreglar un caso, añade la línea que lo motivó.
 
 ## Publicar un cambio: subir la versión
 

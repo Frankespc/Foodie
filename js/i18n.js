@@ -1,4 +1,4 @@
-import { state } from './state.js?v=90';
+import { state } from './state.js?v=91';
 
 export const I18N = {
   es: {
@@ -114,6 +114,8 @@ export const I18N = {
     detail_utensils: 'Utensilios',
     servings_less: 'Menos raciones',
     servings_more: 'Más raciones',
+    detail_show_original: 'Ver original',
+    detail_show_clean: 'Ver ordenado',
     detail_steps: 'Preparación',
     detail_servings: (s) => `${s} porciones`,
     detail_prep: (t) => `Prep. ${t}`,
@@ -265,6 +267,8 @@ export const I18N = {
     detail_utensils: 'Equipment',
     servings_less: 'Fewer servings',
     servings_more: 'More servings',
+    detail_show_original: 'Show original',
+    detail_show_clean: 'Show tidied',
     detail_steps: 'Preparation',
     detail_servings: (s) => `${s} servings`,
     detail_prep: (t) => `Prep ${t}`,
