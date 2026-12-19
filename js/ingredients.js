@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=86';
+import { normalizeText } from './utils.js?v=87';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=86', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=87', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -28,9 +28,13 @@ function singular(w) {
 // «jitomat», que es correcto para «limones» → «limon» pero no aquí).
 const stripS = (w) => (w.length > 3 && w.endsWith('s') ? w.slice(0, -1) : w);
 
-// Claves con las que se busca una palabra: tal cual, en singular y sin la
-// «s» final. Las tres, porque ninguna regla de plural acierta siempre.
-const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w)])];
+// Quitando «es» aunque acabe en «ies»: «ajíes» → «aji», «chillies» →
+// «chilli» (singular() daría «ajy» y «chilly»).
+const stripEs = (w) => (w.length > 4 && w.endsWith('es') ? w.slice(0, -2) : w);
+
+// Claves con las que se busca una palabra: tal cual, en singular, sin la
+// «s» y sin «es» finales. Todas, porque ninguna regla de plural acierta siempre.
+const keysOfWord = (w) => [...new Set([w, singular(w), stripS(w), stripEs(w)])];
 
 const byId = new Map();
 const catById = new Map();
@@ -42,7 +46,7 @@ let maxPhraseWords = 1;
 function addPhrase(text, id, isMainName) {
   const words = normalizeText(text).split(' ').filter(Boolean);
   if (!words.length) return;
-  for (const variant of [words, words.map(singular)]) {
+  for (const variant of [words, words.map(singular), words.map(stripS)]) {
     const key = variant.join(' ');
     const ids = phraseIndex.get(key) || [];
     if (!ids.includes(id)) {
@@ -121,10 +125,21 @@ export function rootOf(id) {
 }
 
 function lookupPhrase(words) {
-  return phraseIndex.get(words.join(' '))
+  const hit = phraseIndex.get(words.join(' '))
     || phraseIndex.get(words.map(singular).join(' '))
     || phraseIndex.get(words.map(stripS).join(' '))
-    || null;
+    || phraseIndex.get(words.map(stripEs).join(' '));
+  if (hit || words.length < 2 || words.length > 3) return hit || null;
+  // Cada palabra puede necesitar una regla distinta: «ajíes dulces» es
+  // «aji» (sin «es») + «dulce» (sin «s»). En frases cortas se prueban todas
+  // las combinaciones.
+  let keys = [''];
+  for (const w of words) keys = keys.flatMap((k) => keysOfWord(w).map((v) => (k ? `${k} ${v}` : v)));
+  for (const k of keys) {
+    const ids = phraseIndex.get(k);
+    if (ids) return ids;
+  }
+  return null;
 }
 
 // Ingredientes que aparecen en un texto, en orden. En cada posición se toma

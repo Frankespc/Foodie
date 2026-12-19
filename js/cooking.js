@@ -1,6 +1,6 @@
-import { t } from './i18n.js?v=86';
-import { escapeHtml, splitStepsIntoLines } from './utils.js?v=86';
-import { hasIngredient } from './pantry.js?v=86';
+import { t } from './i18n.js?v=87';
+import { escapeHtml, splitStepsIntoLines } from './utils.js?v=87';
+import { hasIngredient } from './pantry.js?v=87';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
