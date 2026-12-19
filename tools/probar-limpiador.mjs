@@ -63,6 +63,8 @@ const CASES = [
   // Si no entiende todo, no traduce a medias: medida en español, el resto igual.
   ['1 tablespoon Orange Blossom Water', 'en', 'es', '1 cucharada de orange blossom water'],
   ['3 Beef tomatoes', 'en', 'es', '3 beef tomatoes'],
+  // Una coma que no está entre los dos nombres no los separa.
+  ['3 Beef tomatoes, chopped', 'en', 'es', '3 Beef tomatoes, chopped'],
   ['4 Egg Plants', 'en', 'es', '4 berenjenas'],
   ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
   // Normalización (etapa 1): compuestas, multiplicadas, latas, rangos, «aprox.».
@@ -108,6 +110,10 @@ const CASES = [
   ['1 tsp Lemon Juice', 'en', 'en', '1 tsp lemon juice'],
   ['Jugo de 4 limones', 'es', 'en', 'Juice of 4 lemons'],
   ['El zumo de 1 Limón', 'es', 'en', 'Juice of 1 lemon'],
+  ['Juice of 1 Lemon, to serve', 'en', 'es', 'Jugo de 1 limón para decorar'],
+  ['Juice of 1 Lemon, to serve', 'en', 'en', 'Juice of 1 lemon, to garnish'],
+  // Si detrás de la fruta hay algo más, no se tira: queda sin traducir.
+  ['Juice of 2 limes and 1 orange', 'en', 'es', 'Juice of 2 limes and 1 orange'],
   ['Pinch Nutmeg', 'en', 'en', 'Pinch of nutmeg'],
   ['1/4 lb Noodles', 'en', 'en', '¼ lb pasta'],
   ['2 nueces o 8 anacardos.', 'es', 'en', '2 walnuts or cashews'],
@@ -157,6 +163,9 @@ const CASES = [
   ['1 lata pequeña de maíz', 'es', 'es', '1 lata pequeña de maíz'],
   ['ramitas de Cilantro', 'es', 'es', 'ramitas de Cilantro'],
   ['1 kg y 1/2 de cebollas', 'es', 'es', '1 ½ kg de cebollas'],
+  ['1 kg y medio de harina', 'es', 'es', '1 ½ kg de harina'],
+  // «y 1/2» de otra cosa: no se suma al primer número.
+  ['2 huevos y 1/2 taza de leche', 'es', 'es', '2 huevos y 1/2 taza de leche'],
   ['500 g de sepionets', 'es', 'es', '500 g de sepionets'],
   ['50 g mantequilla sin sal, suavizada', 'es', 'es', '50 g de mantequilla sin sal, suavizada'],
   ['1/2 kg de batata', 'es', 'es', '½ kg de batata'],

@@ -26,12 +26,12 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=92';
-import { findIngredients, getIngredient } from './ingredients.js?v=92';
-import { isUtensilLine } from './utensils.js?v=92';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=92';
+import { normalizeText } from './utils.js?v=93';
+import { findIngredients, getIngredient } from './ingredients.js?v=93';
+import { isUtensilLine } from './utensils.js?v=93';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=93';
 
-export const CLEANER_VERSION = 2;
+export const CLEANER_VERSION = 3;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -73,7 +73,9 @@ const NORMALIZE_STEPS = [
   // «1 and 1/2», «1 y 1/2», «1 & 1/2» → «1 1/2».
   (t) => t.replace(/^(\d+)\s+(?:and|y|&)\s+(\d\/\d|[½¼¾⅓⅔])/i, '$1 $2'),
   // «1 kg y 1/2 de cebollas», «1 kg y medio» → «1 1/2 kg de cebollas».
-  (t) => t.replace(/^(\d+)\s*([a-záéíóú.]+)\s+y\s+(1\/2|½|medio|media)\b/i, '$1 1/2 $2'),
+  // Solo si detrás viene «de» o nada: en «2 huevos y 1/2 taza de leche» el
+  // medio es de otra cosa.
+  (t) => t.replace(/^(\d+)\s*([a-záéíóú.]+)\s+y\s+(?:1\/2|½|medio|media)(?=\s+de\b|\s*\.?$)/i, '$1 1/2 $2'),
   // Rangos con palabras: «1 to 2», «2 a 3» → «1-2», «2-3».
   (t) => t.replace(/^(\d+(?:[.,]\d+)?)\s+(?:to|a)\s+(\d+(?:[.,]\d+)?)\b/i, '$1-$2'),
   // Compuesta: «1 lb 2 oz» → «18 oz».
@@ -402,6 +404,33 @@ const JUICE_TEXT = {
   en: { juice: 'Juice of', zest: 'Zest of', 'zest and juice': 'Zest and juice of', 'juice and zest': 'Zest and juice of' }
 };
 
+// Lo que va detrás de «juice of 1»: exactamente una fruta («Juice of 1 Fish
+// Sauce» o «Juice of 2 limes and 1 orange» no), y tras una coma, si acaso,
+// solo preparaciones o usos que se entiendan («, to serve»). Si no, null y
+// la línea sigue el camino normal.
+function juiceFruit(text) {
+  const [fruitText, ...tail] = String(text).replace(/\.$/, '').split(',');
+  const fruits = findIngredients(normalizeText(fruitText));
+  const f = fruits.length === 1 ? fruits[0] : null;
+  if (!f || f.start !== 0 || f.ids.length !== 1 || f.len !== normalizeText(fruitText).split(' ').length) return null;
+  if (getIngredient(f.ids[0])?.cat !== 'frutas') return null;
+  const rest = tail.join(',').trim();
+  if (!rest) return { id: f.ids[0], preps: [] };
+  const lab = labelTokens(rest);
+  if (lab.confidence < 1 || lab.found.length || lab.forms.length || lab.measure) return null;
+  return { id: f.ids[0], preps: lab.preps };
+}
+
+function juiceLine(kind, n, { id, preps }, to) {
+  const fruit = getIngredient(id)[to];
+  let text = `${JUICE_TEXT[to][kind]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(fruit, to) : fruit}`;
+  const shown = preps.filter((x) => x.tipo !== 'nota');
+  // Concuerda con «jugo» / «ralladura»: «ralladura rallada», «jugo colado».
+  if (shown.length) text += to === 'en' ? `, ${shown.map((x) => x.en).join(', ')}` : ` ${shown.map((x) => agreePrep(x, kind === 'zest', false)).join(' ')}`;
+  if (preps.some((x) => x.tipo === 'nota')) text += to === 'es' ? ' (opcional)' : ' (optional)';
+  return { text, kind: 'ingredient', ids: [id], confidence: 1 };
+}
+
 // Español con la app en español: solo cantidad y medida, con las palabras
 // del autor (las abreviaturas, el singular y plural y los números sí).
 function tidySpanish(raw, src, p, found, ids, approx) {
@@ -498,22 +527,20 @@ function cleanLineUncached(raw, from, to) {
   // «Jugo de 4 limones», «El zumo de 1 limón» (solo al traducir).
   if (from === 'es' && to !== 'es') {
     const j = src.match(JUICE_ES_RE);
-    const fruit = j && findIngredients(j[3]);
-    if (fruit?.length === 1 && fruit[0].len === normalizeText(j[3]).split(' ').length) {
+    const juice = j && juiceFruit(j[3]);
+    if (juice) {
       const n = NUM_WORD_ES[normalizeText(j[2])] ?? toNumber(j[2]) ?? 1;
       const kind = /ralladura/i.test(j[1]) ? (/jugo|zumo/i.test(j[1]) ? 'zest and juice' : 'zest') : 'juice';
-      const name = getIngredient(fruit[0].ids[0])[to];
-      return { text: `${JUICE_TEXT[to][kind]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(name, to) : name}`, kind: 'ingredient', ids: [fruit[0].ids[0]], confidence: 1 };
+      return juiceLine(kind, n, juice, to);
     }
   }
 
   if (from === 'en') {
     const j = src.match(JUICE_RE);
-    const fruit = j && findIngredients(j[3])[0];
-    if (fruit) {
+    const juice = j && juiceFruit(j[3]);
+    if (juice) {
       const n = NUM_WORD[j[2].toLowerCase()] ?? toNumber(j[2]) ?? 1;
-      const name = getIngredient(fruit.ids[0])[to];
-      return { text: `${JUICE_TEXT[to][j[1].toLowerCase()]} ${formatAmount(n, null, to)} ${n > 1 ? pluralName(name, to) : name}`, kind: 'ingredient', ids: [fruit.ids[0]], confidence: 1 };
+      return juiceLine(j[1].toLowerCase(), n, juice, to);
     }
   }
 
@@ -544,10 +571,14 @@ function cleanLineUncached(raw, from, to) {
 
   // Dos ingredientes solo si el original los separa («salt and pepper»,
   // «sal, pimienta»); «Beef tomatoes» es un tomate, no carne y tomate.
+  // La coma tiene que estar entre los dos: en «Beef tomatoes, chopped» no.
   const words = lab.words;
   const joined = found.length < 2 || found.slice(1).every((f, k) => {
     const prev = found[k];
-    return words.slice(prev.start + prev.len, f.start).some((w) => w.label === 'SEP') || /,/.test(p.rest);
+    if (words.slice(prev.start + prev.len, f.start).some((w) => w.label === 'SEP')) return true;
+    const after = lab.tokens.indexOf(words[prev.start + prev.len - 1]);
+    const until = lab.tokens.indexOf(words[f.start]);
+    return lab.tokens.slice(after + 1, until).some((t) => t.punct);
   });
 
   // Comentarios entre paréntesis: si son una cantidad («(400 g)») se pueden
