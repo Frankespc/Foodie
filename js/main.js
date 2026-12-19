@@ -1,11 +1,11 @@
-import { state } from './state.js?v=106';
-import { applyTranslations, t } from './i18n.js?v=106';
-import { exportDB, importDB } from './db.js?v=106';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=106';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=106';
-import { ingredientsReady } from './ingredients.js?v=106';
-import { utensilsReady } from './utensils.js?v=106';
-import { measuresReady } from './measures.js?v=106';
+import { state } from './state.js?v=107';
+import { applyTranslations, t } from './i18n.js?v=107';
+import { exportDB, importDB } from './db.js?v=107';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=107';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=107';
+import { ingredientsReady } from './ingredients.js?v=107';
+import { utensilsReady } from './utensils.js?v=107';
+import { measuresReady } from './measures.js?v=107';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=106';
+} from './navigation.js?v=107';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=106';
+} from './shortcuts.js?v=107';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=106';
+} from './pantry.js?v=107';
 import {
   renderRecipes,
   setFilter,
@@ -39,6 +39,10 @@ import {
   searchFromHome,
   quickFilter,
   surpriseRecipe,
+  saveRecipe,
+  refreshAll
+} from './recipes.js?v=107';
+import {
   setCookingModeState,
   toggleCookingMode,
   openRecipeDetail,
@@ -48,10 +52,8 @@ import {
   currentDetailIngredients,
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
-  shareCurrentRecipe,
-  saveRecipe,
-  refreshAll
-} from './recipes.js?v=106';
+  shareCurrentRecipe
+} from './recipe-detail.js?v=107';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
