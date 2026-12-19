@@ -26,12 +26,12 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=94';
-import { findIngredients, getIngredient } from './ingredients.js?v=94';
-import { isUtensilLine } from './utensils.js?v=94';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=94';
+import { normalizeText } from './utils.js?v=95';
+import { findIngredients, getIngredient, keysOfWord } from './ingredients.js?v=95';
+import { isUtensilLine } from './utensils.js?v=95';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=95';
 
-export const CLEANER_VERSION = 3;
+export const CLEANER_VERSION = 4;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -60,6 +60,9 @@ const NORMALIZE_STEPS = [
   // Espacios, guiones largos y entidades HTML que a veces trae una web.
   (t) => t.replace(/[\u2013\u2014]/g, '-').replace(/&frac12;/g, '½').replace(/&frac14;/g, '¼').replace(/&frac34;/g, '¾')
     .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(),
+  // Punto de miles: «1.000 g», «1.500 ml» son mil y mil quinientos (nadie
+  // escribe «1,5 g» con tres decimales). Solo con gramos y mililitros.
+  (t) => t.replace(/^(\d{1,3})\.(\d{3})(?=\s*(?:g|gr|grs|gramos|grams|ml|cc|mililitros)\b)/i, '$1$2'),
   // Precios: «($1.99)».
   (t) => t.replace(/\s*\(\s*\$\s*\d+(?:[.,]\d+)?\s*\)/g, ''),
   // Medida doble: «75g/3oz», «50g/1¾oz» → «75g», «50g».
@@ -194,12 +197,45 @@ function measureOfWord(word) {
   return q.unit && !normalizeText(q.rest) && getMeasure(q.unit)?.tipo === 'unidad' ? q.unit : null;
 }
 
+// Quita a un ingrediente encontrado su primera o última palabra si es una
+// preparación de una palabra (tamaño o estado) y lo que queda es el nombre
+// del ingrediente en el diccionario («pimientos rojos» → pimiento + rojo).
+// No si lo que queda es otro sinónimo («manjar blanco» no es «manjar» +
+// blanco), ni si el nombre ya lleva esa palabra («pargo rojo» → red snapper),
+// ni si queda más de una palabra: en «red wine vinegar» y «vinagre de vino
+// blanco» el color es del vino. «Tierno» tampoco: «maíz tierno» no es baby corn.
+// Devuelve una copia: findIngredients guarda sus resultados.
+function splitPrepFromName(f, words) {
+  const ing = f.len > 1 && f.ids.length === 1 ? getIngredient(f.ids[0]) : null;
+  if (!ing) return f;
+  const index = getPrepIndex();
+  const names = [ing.es, ing.en].map(normalizeText);
+  const nameWords = new Set(names.join(' ').split(' '));
+  const sameWithout = (start, len) => {
+    if (len !== 1) return false;
+    let keys = [''];
+    for (const w of words.slice(start, start + len)) keys = keys.flatMap((k) => keysOfWord(w.norm).map((v) => (k ? `${k} ${v}` : v)));
+    return keys.some((k) => names.includes(k));
+  };
+  const isTrait = (w) => {
+    const p = index.get(w.norm);
+    return ['tamano', 'estado'].includes(p?.tipo) && p.id !== 'tierno' && ![p.es, p.en].some((n) => nameWords.has(normalizeText(n)));
+  };
+  const last = f.start + f.len - 1;
+  if (isTrait(words[last]) && sameWithout(f.start, f.len - 1)) return { ...f, len: f.len - 1 };
+  if (isTrait(words[f.start]) && sameWithout(f.start + 1, f.len - 1)) return { ...f, start: f.start + 1, len: f.len - 1 };
+  return f;
+}
+
 // Etiqueta cada palabra. Devuelve { tokens, words, found, preps, confidence }.
 export function labelTokens(rest, { hasUnit = false } = {}) {
   const tokens = tokenize(rest);
   const words = tokens.filter((t) => !t.punct);
-  // Ingredientes: la frase más larga que exista en el diccionario.
-  const found = findIngredients(words.map((t) => t.norm).join(' '));
+  // Ingredientes: la frase más larga que exista en el diccionario. Si la
+  // frase es un sinónimo que lleva dentro un color o un tamaño («pimientos
+  // rojos» es sinónimo de pimiento) y sin esa palabra sigue siendo el mismo
+  // ingrediente, la palabra se separa: si no, al traducir se perdería.
+  const found = findIngredients(words.map((t) => t.norm).join(' ')).map((f) => splitPrepFromName(f, words));
   // Una palabra que significa cosas distintas según el país («habichuela»:
   // frijol en el Caribe, ejote en Colombia) no se traduce: se marca dudosa.
   for (const f of found) {
@@ -551,6 +587,12 @@ function cleanLineUncached(raw, from, to) {
     const withOne = parseQuantity(`1 ${src}`);
     if (withOne.unit && getMeasure(withOne.unit)?.tipo === 'unidad') p = { ...withOne, amount: null, amountMax: null };
   }
+  // Dos cantidades sumadas («1 tablespoon + 1 teaspoon sugar», «1 taza más
+  // 2 cucharadas»): no se sabe escribir una sola, se deja como venía.
+  if (p.amount !== null && /^(?:\+|(?:plus|más|mas)\s+[\d½¼¾⅓⅔])/i.test(p.rest)) {
+    const ids = findIngredients(p.rest).filter((f) => f.ids.length === 1).map((f) => f.ids[0]);
+    return { text: raw, kind: ids.length ? 'ingredient' : 'other', ids, confidence: 0 };
+  }
 
   // 3. Palabras y etiquetas.
   // El paréntesis de detrás de la medida va al final, como un comentario más.
@@ -669,7 +711,12 @@ function cleanLineUncached(raw, from, to) {
   const optional = preps.some((x) => x.tipo === 'nota');
   // Tamaño y estado (grande, rojo, fresco) antes que la forma de cortar y
   // el uso: «chile rojo picado», «2 large eggs», «, for frying».
-  const describe = preps.filter((x) => x.tipo === 'tamano' || x.tipo === 'estado');
+  // El tamaño justo detrás de la medida es de la medida: «1 lata pequeña de
+  // maíz» → «1 small can corn», no «1 can small corn».
+  // (Solo en español, con «de» detrás: en «1 tsp Coarse Salt» es de la sal.)
+  const unitSize = from === 'es' && unitWord && p.unit && lab.words[0]?.label === 'SIZE' && lab.words[1]?.norm === 'de' && (found[0]?.start ?? 0) > 1
+    ? getPrepIndex().get(lab.words[0].norm) || null : null;
+  const describe = preps.filter((x) => x !== unitSize && (x.tipo === 'tamano' || x.tipo === 'estado'));
   const after = preps.filter((x) => !x.tipo || x.tipo === 'uso');
   const commentText = comments.map((c) => {
     if (c.text) return to === 'en' ? properCaseEn(c.text) : c.text;
@@ -686,14 +733,16 @@ function cleanLineUncached(raw, from, to) {
     const headNoun = isPiece ? getMeasure(unit).es : formNoun || name;
     const headPlural = isPiece ? plural : formNoun ? /s$/.test(formNoun) : shownPlural;
     const prepText = [...describe, ...after].map((x) => agreePrep(x, isFeminine(headNoun), headPlural)).join(' ');
-    text = `${head ? `${head}${unitWord ? ' de ' : ' '}` : ''}${name}${prepText ? ` ${prepText}` : ''}`;
+    const sizeText = unitSize ? ` ${agreePrep(unitSize, isFeminine(getMeasure(unit).es), plural && qty !== '1')}` : '';
+    text = `${head ? `${head}${sizeText}${unitWord ? ' de ' : ' '}` : ''}${name}${prepText ? ` ${prepText}` : ''}`;
     if (commentText.length) text += ` (${commentText.join('; ')})`;
   } else {
     const before = describe.map((x) => x.en).join(' ');
     const afterText = after.map((x) => x.en).join(', ');
     // Medida sin número: «Pinch of nutmeg», «Bunch of cilantro».
     const of = unitWord && amount === null ? ' of' : '';
-    text = `${head ? `${head}${of} ` : ''}${before ? `${before} ` : ''}${name}`;
+    const headEn = unitSize ? [approx ? APPROX_TEXT.en : '', qty, unitSize.en, unitWord].filter(Boolean).join(' ') : head;
+    text = `${headEn ? `${headEn}${of} ` : ''}${before ? `${before} ` : ''}${name}`;
     if (commentText.length) text += ` (${commentText.join('; ')})`;
     if (afterText) text += `, ${afterText}`;
   }
@@ -701,13 +750,34 @@ function cleanLineUncached(raw, from, to) {
   return { text: capitalize(text), kind: 'ingredient', ids, confidence: 1 };
 }
 
+// ¿En qué idioma está escrito cada ingrediente de la línea? Se compara la
+// frase encontrada con los nombres del diccionario en cada idioma
+// («salt» → en, «sal» → es; «chocolate», igual en los dos, no cuenta).
+function nameVotes(line) {
+  const words = normalizeText(line).split(' ');
+  const votes = { en: 0, es: 0 };
+  for (const f of findIngredients(line)) {
+    const ing = f.ids.length === 1 ? getIngredient(f.ids[0]) : null;
+    if (!ing) continue;
+    let keys = [''];
+    for (const w of words.slice(f.start, f.start + f.len)) keys = keys.flatMap((k) => keysOfWord(w).map((v) => (k ? `${k} ${v}` : v)));
+    const inLang = (lang) => [ing[lang], ...Object.keys(ing[`${lang}_alt`] || {})].map(normalizeText).some((n) => keys.includes(n));
+    const en = inLang('en');
+    const es = inLang('es');
+    if (en !== es) votes[en ? 'en' : 'es']++;
+  }
+  return votes;
+}
+
 // Idioma de una lista de ingredientes cuando la fuente no lo dice (una web
-// importada): cuenta palabras típicas de cada idioma.
+// importada): cuenta palabras típicas de cada idioma y los nombres de los
+// ingredientes («Salt», «Pepper» no llevan ninguna palabra típica).
 export function detectLanguage(lines = []) {
   const text = ` ${normalizeText(lines.join(' '))} `;
   const count = (words) => words.reduce((n, w) => n + (text.split(` ${w} `).length - 1), 0);
-  const en = count(['of', 'and', 'cup', 'cups', 'tbsp', 'tsp', 'chopped', 'oz', 'lb', 'large', 'fresh', 'the']);
-  const es = count(['de', 'y', 'taza', 'tazas', 'cucharada', 'cucharadas', 'cucharadita', 'picado', 'picada', 'la', 'el', 'al']);
+  const votes = lines.map(nameVotes);
+  const en = votes.reduce((n, v) => n + v.en, 0) + count(['of', 'and', 'cup', 'cups', 'tbsp', 'tsp', 'chopped', 'oz', 'lb', 'large', 'fresh', 'the']);
+  const es = votes.reduce((n, v) => n + v.es, 0) + count(['de', 'y', 'taza', 'tazas', 'cucharada', 'cucharadas', 'cucharadita', 'picado', 'picada', 'la', 'el', 'al']);
   return en > es ? 'en' : 'es';
 }
 
