@@ -14,34 +14,34 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=103" />
-  <link rel="stylesheet" href="css/base.css?v=103" />
-  <link rel="stylesheet" href="css/catalog.css?v=103" />
-  <link rel="stylesheet" href="css/poster.css?v=103" />
-  <script type="module" src="js/main.js?v=103"></script>
-  <link rel="modulepreload" href="js/state.js?v=103" />
-  <link rel="modulepreload" href="js/i18n.js?v=103" />
-  <link rel="modulepreload" href="js/utils.js?v=103" />
-  <link rel="modulepreload" href="js/navigation.js?v=103" />
-  <link rel="modulepreload" href="js/ingredients.js?v=103" />
-  <link rel="preload" href="data/ingredientes.json?v=103" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=103" />
-  <link rel="preload" href="data/utensilios.json?v=103" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=103" />
-  <link rel="preload" href="data/medidas.json?v=103" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=103" />
-  <link rel="modulepreload" href="js/grammar.js?v=103" />
-  <link rel="modulepreload" href="js/converter.js?v=103" />
-  <link rel="modulepreload" href="js/translator.js?v=103" />
-  <link rel="modulepreload" href="js/pipeline.js?v=103" />
-  <link rel="modulepreload" href="js/search.js?v=103" />
-  <link rel="modulepreload" href="js/pantry.js?v=103" />
-  <link rel="modulepreload" href="js/db.js?v=103" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=103" />
-  <link rel="modulepreload" href="js/api.js?v=103" />
-  <link rel="modulepreload" href="js/cooking.js?v=103" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=103" />
-  <link rel="modulepreload" href="js/recipes.js?v=103" />
+  <link rel="stylesheet" href="css/tokens.css?v=104" />
+  <link rel="stylesheet" href="css/base.css?v=104" />
+  <link rel="stylesheet" href="css/catalog.css?v=104" />
+  <link rel="stylesheet" href="css/poster.css?v=104" />
+  <script type="module" src="js/main.js?v=104"></script>
+  <link rel="modulepreload" href="js/state.js?v=104" />
+  <link rel="modulepreload" href="js/i18n.js?v=104" />
+  <link rel="modulepreload" href="js/utils.js?v=104" />
+  <link rel="modulepreload" href="js/navigation.js?v=104" />
+  <link rel="modulepreload" href="js/ingredients.js?v=104" />
+  <link rel="preload" href="data/ingredientes.json?v=104" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=104" />
+  <link rel="preload" href="data/utensilios.json?v=104" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=104" />
+  <link rel="preload" href="data/medidas.json?v=104" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=104" />
+  <link rel="modulepreload" href="js/grammar.js?v=104" />
+  <link rel="modulepreload" href="js/converter.js?v=104" />
+  <link rel="modulepreload" href="js/translator.js?v=104" />
+  <link rel="modulepreload" href="js/pipeline.js?v=104" />
+  <link rel="modulepreload" href="js/search.js?v=104" />
+  <link rel="modulepreload" href="js/pantry.js?v=104" />
+  <link rel="modulepreload" href="js/db.js?v=104" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=104" />
+  <link rel="modulepreload" href="js/api.js?v=104" />
+  <link rel="modulepreload" href="js/cooking.js?v=104" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=104" />
+  <link rel="modulepreload" href="js/recipes.js?v=104" />
 </head>
 <body>
 
@@ -323,6 +323,20 @@
           <div class="segment-control settings-segment" role="group" aria-label="Idioma / Language">
             <button type="button" id="lang-es" class="seg-btn">Español</button>
             <button type="button" id="lang-en" class="seg-btn">English</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <span class="settings-icon settings-icon-orange" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg>
+          </span>
+          <span class="settings-label-stack">
+            <span class="settings-label" data-i18n="set_units_row">Medidas</span>
+            <span class="settings-sub" data-i18n="set_units_sub">En recetas de internet</span>
+          </span>
+          <div class="segment-control settings-segment settings-segment-wide" role="group" data-i18n-aria="set_units_row" aria-label="Medidas">
+            <button type="button" id="units-metric" class="seg-btn" data-i18n="units_metric">Métricas</button>
+            <button type="button" id="units-imperial" class="seg-btn" data-i18n="units_imperial">Imperiales</button>
+            <button type="button" id="units-original" class="seg-btn" data-i18n="units_original">Originales</button>
           </div>
         </div>
       </div>

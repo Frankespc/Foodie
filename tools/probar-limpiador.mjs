@@ -23,8 +23,11 @@ const load = (name) => import(new URL(`${name}?v=${version}`, js));
 const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
 await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
 const { detectLanguage } = await load('cleaner.js');
-// Una línea limpia y, si va a otro idioma, traducida (pipeline.js).
-const { processLine: cleanLine, prepareRecipe: cleanRecipe } = await load('pipeline.js');
+// Una línea limpia, traducida si va a otro idioma y convertida (pipeline.js).
+// Las medidas, como lo habitual con cada idioma: métricas al traducir al
+// español y como vengan en lo demás. El conversor tiene sus propias pruebas.
+const { processLine, prepareRecipe: cleanRecipe } = await load('pipeline.js');
+const cleanLine = (line, from, to) => processLine(line, from, to, from !== to && to === 'es' ? 'metric' : 'original');
 
 const CASES = [
   // TheMealDB: cada autor escribe las medidas a su manera.
@@ -97,7 +100,7 @@ const CASES = [
   ['Alcohol (2 cdas soperas)', 'es', 'en', 'Alcohol (2 cdas soperas)'],
   ['1 – 14-ounce can Condensed Milk', 'en', 'es', '1 lata de leche condensada (395 g)'],
   ['650g/1lb 8 oz Small Potatoes', 'en', 'es', '650 g de papas pequeñas'],
-  ['8 ounces (230 grams) Macaroni', 'en', 'es', '225 g de macarrones'],
+  ['8 ounces (230 grams) Macaroni', 'en', 'es', '230 g de macarrones'],
   ['6 tablespoons (85 grams) Butter', 'en', 'es', '6 cucharadas de mantequilla (85 g)'],
   ['3 rashers (100g) chopped dry-cured Bacon', 'en', 'en', '3 strips chopped dry-cured Bacon (100 g)'],
   // Formas y medidas detrás del nombre (etiquetas FORM y MEASURE).

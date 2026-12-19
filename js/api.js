@@ -1,19 +1,19 @@
-import { t } from './i18n.js?v=103';
-import { state } from './state.js?v=103';
-import { showToast, normalizeText } from './utils.js?v=103';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=103';
-import { searchWikilibros } from './wikilibros.js?v=103';
-import { prepareRecipe } from './pipeline.js?v=103';
-import { ingredientsReady } from './ingredients.js?v=103';
-import { utensilsReady } from './utensils.js?v=103';
-import { measuresReady } from './measures.js?v=103';
+import { t } from './i18n.js?v=104';
+import { state } from './state.js?v=104';
+import { showToast, normalizeText } from './utils.js?v=104';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=104';
+import { searchWikilibros } from './wikilibros.js?v=104';
+import { prepareRecipe } from './pipeline.js?v=104';
+import { ingredientsReady } from './ingredients.js?v=104';
+import { utensilsReady } from './utensils.js?v=104';
+import { measuresReady } from './measures.js?v=104';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
 const dictionariesReady = Promise.all([ingredientsReady, utensilsReady, measuresReady]);
 const cleanAll = async (recipes) => {
   await dictionariesReady;
-  return recipes.map((r) => prepareRecipe(r, state.currentLang));
+  return recipes.map((r) => prepareRecipe(r, state.currentLang, state.units));
 };
 
 export function mapMealDbToRecipe(meal) {
@@ -767,7 +767,7 @@ export async function extractRecipeFromUrl() {
     // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
     // idioma de la app.
     await dictionariesReady;
-    const prepared = prepareRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') }, state.currentLang);
+    const prepared = prepareRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') }, state.currentLang, state.units);
     set('rec-ing', prepared.ingredientes.join('\n'));
     set('rec-steps', prepared.pasos);
     set('rec-notes', url);

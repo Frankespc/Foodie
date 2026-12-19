@@ -100,8 +100,8 @@ js/organizer.js  Organizador: qué es cada línea de la receta (títulos, utensi
 js/cleaner.js    Limpiador: entiende cada línea de ingredientes y la deja limpia en su idioma
 js/translator.js Traductor: pasa al idioma de la app lo que entendió el limpiador
 js/grammar.js    Gramática: género, plural, concordancia y orden de las palabras (es/en)
-js/converter.js  Conversor de medidas (libras y onzas → gramos)
-js/pipeline.js   Orden de los pasos: organizador → limpiador → traductor
+js/converter.js  Conversor: medidas métricas, imperiales u originales (ajuste «Medidas»)
+js/pipeline.js   Orden de los pasos: organizador → limpiador → traductor → conversor
 js/search.js      Buscador en cascada (Recetario e internet)
 js/api.js         TheMealDB e importación desde un enlace
 js/db.js          IndexedDB (recetas) y copia de seguridad
@@ -116,6 +116,7 @@ data/medidas.json       Diccionario de medidas (ver abajo)
 tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
 tools/probar-organizador.mjs    Pruebas del organizador (recetas revueltas y cómo deben quedar)
 tools/probar-limpiador.mjs      Pruebas del limpiador (líneas difíciles y su resultado esperado)
+tools/probar-conversor.mjs      Pruebas del conversor de medidas (métricas, imperiales, originales)
 tools/evaluar-limpiador.mjs     Mide cuánto acierta el limpiador (referencia e ida y vuelta)
 tools/referencia-limpiador.json Líneas traducidas a mano para medir el limpiador
 icons/            Iconos de la pantalla de inicio
@@ -225,7 +226,7 @@ Pruebas: `node tools/probar-organizador.mjs`.
 ## Limpiador y traductor de recetas
 
 Toda receta que llega de fuera (TheMealDB, Wikilibros, un enlace importado)
-pasa por tres pasos, en este orden (`js/pipeline.js`):
+pasa por cuatro pasos, en este orden (`js/pipeline.js`):
 
 1. **Organizador** (`js/organizer.js`): qué es cada línea de la receta.
 2. **Limpiador** (`js/cleaner.js`): lee cada línea de ingredientes con los
@@ -234,17 +235,27 @@ pasa por tres pasos, en este orden (`js/pipeline.js`):
    `preparaciones` (picado, en cubos, rallado, grande…).
 3. **Traductor** (`js/translator.js`): solo si la receta está en otro
    idioma que la app. No vuelve a leer el texto: escribe en el otro idioma lo
-   que entendió el limpiador (`analyzeLine`).
+   que entendió el limpiador (`analyzeLine`). Las medidas se traducen tal
+   cual: «1 lb» → «1 libra».
+4. **Conversor** (`js/converter.js`): las medidas en el sistema del ajuste
+   «Medidas» (Ajustes), métricas por defecto:
+   - **Métricas**: onzas, libras y pintas → gramos y mililitros («1 libra de
+     carne molida» → «455 g de carne molida»).
+   - **Imperiales**: gramos → onzas o libras, mililitros → tazas o
+     cucharadas («500 g ground beef» → «1 lb ground beef»).
+   - **Originales**: como vengan en la receta.
+   Tazas y cucharadas son de los dos sistemas y se quedan. Si la receta ya da
+   la cantidad en el otro sistema entre paréntesis («8 ounces (230 grams)»),
+   usa la del autor. Las medidas son las estándar (1 lb = 453,6 g). Pruebas:
+   `node tools/probar-conversor.mjs`.
 
 La **gramática** (`js/grammar.js`: género, plural, concordancia, orden de
-las palabras) y el **conversor** (`js/converter.js`: libras y onzas a
-gramos) no son pasos: son herramientas que usan el limpiador y el traductor.
-Por ahora el traductor convierte a gramos al pasar al español, como antes de
-separarlos.
+las palabras) no es un paso: es la herramienta con la que escriben el
+limpiador, el traductor y el conversor.
 
 - **Otro idioma** (TheMealDB, en inglés, con la app en español): el
   traductor, si el limpiador entendió la línea entera, la escribe en español
-  y con medidas métricas
+  (y el conversor, con el ajuste por defecto, en medidas métricas)
   («1tblsp chopped Onion» → «1 cucharada de cebolla picada», «1 lb Minced
   Beef» → «455 g de carne molida»). Si queda alguna palabra que no entiende,
   traduce solo la medida y deja el ingrediente como venía, para no cambiar
@@ -296,7 +307,8 @@ volver a pintar una receta no repite el trabajo.
 El original se guarda en `ingredientesOriginal` y el detalle de la receta
 muestra «Ver original» si algo cambió. Si se cambia el idioma de la app, la
 receta se vuelve a preparar desde el original (también si cambia
-`CLEANER_VERSION`, `TRANSLATOR_VERSION` u `ORGANIZER_VERSION`). Las pruebas están en
+`CLEANER_VERSION`, `TRANSLATOR_VERSION`, `CONVERTER_VERSION` u
+`ORGANIZER_VERSION`, o el ajuste de medidas). Las pruebas están en
 `tools/probar-limpiador.mjs` (`node tools/probar-limpiador.mjs`): al
 arreglar un caso, añade la línea que lo motivó.
 

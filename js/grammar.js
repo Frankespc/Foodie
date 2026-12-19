@@ -5,9 +5,9 @@
 // traductor (translator.js), para escribirla en el otro. Solo depende de los
 // diccionarios.
 
-import { normalizeText } from './utils.js?v=103';
-import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=103';
-import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=103';
+import { normalizeText } from './utils.js?v=104';
+import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=104';
+import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=104';
 
 export const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -143,25 +143,23 @@ export function writeJuice(kind, n, { id, preps }, to) {
   return { text, kind: 'ingredient', ids: [id], confidence: 1 };
 }
 
-// Una cantidad entre paréntesis, en el idioma y las medidas de destino.
-// Vacía si repite en gramos lo que la línea ya dice en gramos
-// («8 ounces (230 grams)» → «225 g», no «225 g (230 g)»).
+// Una cantidad entre paréntesis, en el idioma de destino. Vacía si repite
+// en gramos lo que la línea ya dice en gramos («225 g (230 g)»).
 const METRIC_UNITS = new Set(['g', 'kg', 'mg', 'ml', 'l', 'cl', 'dl']);
-export function amountNote(a, to, lineUnit, convert = null) {
-  const q = convert ? convert(a.unit, a.amount, a.amountMax) : a;
+export function amountNote(q, to, lineUnit) {
   if (METRIC_UNITS.has(q.unit) && METRIC_UNITS.has(lineUnit)) return '';
   return [quantityText(q.unit, q.amount, q.amountMax, to), unitName(q.unit, to, (q.amountMax ?? q.amount) > 1)].join(' ');
 }
 
 // Cuando no se entiende entera: la medida en el idioma de destino y el
 // ingrediente tal como venía («1 cucharada de orange blossom water»).
-export function writeQuantityOnly(src, p, from, to, ids, approx, convert = null) {
-  const { unit, amount, amountMax } = convert ? convert(p.unit, p.amount, p.amountMax) : p;
+export function writeQuantityOnly(src, p, from, to, ids, approx) {
+  const { unit, amount, amountMax } = p;
   // El paréntesis de cantidad del final también se escribe en el destino.
   p = { ...p, rest: p.rest.replace(/\s*\(([^()]*)\)$/, (m, inner) => {
     const q = parseQuantity(inner);
     if (q.amount === null || !q.unit || normalizeText(q.rest)) return m;
-    const note = amountNote(q, to, unit, convert);
+    const note = amountNote(q, to, unit);
     return note ? ` (${note})` : '';
   }) };
   const plural = (amountMax ?? amount ?? 1) > 1;
@@ -175,17 +173,16 @@ export function writeQuantityOnly(src, p, from, to, ids, approx, convert = null)
 
 // Una línea entendida (analyzeLine, en cleaner.js) escrita en un idioma:
 // la usa el limpiador en el idioma de la receta y el traductor en el otro.
-// `convert` cambia la medida («1 lb» → «455 g»): la elige quien llama.
 // Si no se entendió entera, solo la cantidad y la medida: escribir el resto
 // cambiaría el significado («Fish Sauce» no es «pescado»).
-export function writeIngredient(a, to, convert = null) {
+export function writeIngredient(a, to) {
   const { src, approx, lab, found, words, ids, juiceOf, comments, preps, sizeOfUnit, confidence, joined, from } = a;
-  if (!ids.length || confidence < 1 || !joined) return { ...writeQuantityOnly(src, a.p, from, to, ids, approx, convert), confidence };
+  if (!ids.length || confidence < 1 || !joined) return { ...writeQuantityOnly(src, a.p, from, to, ids, approx), confidence };
   let { p } = a;
   const names = [...new Set(ids)].map((id) => getIngredient(id)?.[to]).filter(Boolean);
   // «1 Garlic Clove», «1 Salmon fillet»: la medida va detrás del nombre.
   if (!p.unit && lab.measure) p = { ...p, unit: lab.measure.unit };
-  let { unit, amount, amountMax } = convert ? convert(p.unit, p.amount, p.amountMax) : p;
+  let { unit, amount, amountMax } = p;
   // Sin número, la medida va en plural si así venía («Leaves Mint»).
   const plural = amount === null ? (lab.measure?.plural || /^\p{L}+[^s]s\b/iu.test(src)) : (amountMax ?? amount ?? 1) > 1;
   const counted = !unit && amount !== null && names.length === 1;
@@ -246,7 +243,7 @@ export function writeIngredient(a, to, convert = null) {
   const list = (items, word) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${word} ${items[items.length - 1]}`);
   const commentText = comments.map((c) => {
     if (c.text) return to === 'en' ? properCaseEn(c.text) : c.text;
-    return amountNote(c.amount, to, unit, convert);
+    return amountNote(c.amount, to, unit);
   }).filter(Boolean);
 
   let text;

@@ -7,6 +7,15 @@ function loadSavedPantry() {
   }
 }
 
+// Medidas de las recetas de fuera: 'metric', 'imperial' u 'original'.
+export function loadUnits() {
+  let saved = null;
+  try {
+    saved = localStorage.getItem('foodie_units');
+  } catch {}
+  return ['metric', 'imperial', 'original'].includes(saved) ? saved : 'metric';
+}
+
 export function detectInitialLanguage() {
   let saved = null;
   try {
@@ -30,6 +39,7 @@ export const state = {
   moreIdeasQuery: '',
   isSearchingWeb: false,
   currentLang: detectInitialLanguage(),
+  units: loadUnits(),
   viewStack: ['home'],
   scrollPositions: {},
   isAnimatingTransition: false

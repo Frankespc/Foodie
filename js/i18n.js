@@ -1,4 +1,4 @@
-import { state } from './state.js?v=103';
+import { state } from './state.js?v=104';
 
 export const I18N = {
   es: {
@@ -51,6 +51,11 @@ export const I18N = {
     set_group_general: 'General',
     set_group_conn: 'Conexiones',
     set_lang_row: 'Idioma',
+    set_units_row: 'Medidas',
+    set_units_sub: 'En recetas de internet',
+    units_metric: 'Métricas',
+    units_imperial: 'Imperiales',
+    units_original: 'Originales',
     set_import_note: 'Al importar no se duplican las recetas que ya tienes.',
     app_version: (v) => `Foodie · versión ${v}`,
     set_conn_title: 'Atajos de Apple',
@@ -204,6 +209,11 @@ export const I18N = {
     set_group_general: 'General',
     set_group_conn: 'Connections',
     set_lang_row: 'Language',
+    set_units_row: 'Units',
+    set_units_sub: 'In recipes from the web',
+    units_metric: 'Metric',
+    units_imperial: 'Imperial',
+    units_original: 'Original',
     set_import_note: 'Importing never duplicates recipes you already have.',
     app_version: (v) => `Foodie · version ${v}`,
     set_conn_title: 'Apple Shortcuts',
@@ -333,6 +343,7 @@ export function applyTranslations() {
 
   document.getElementById('lang-es')?.classList.toggle('active', state.currentLang === 'es');
   document.getElementById('lang-en')?.classList.toggle('active', state.currentLang === 'en');
+  for (const u of ['metric', 'imperial', 'original']) document.getElementById(`units-${u}`)?.classList.toggle('active', state.units === u);
 
   // Versión al pie de Ajustes: es el mismo ?v=N con el que se cargó este archivo,
   // así sirve para comprobar que el iPhone ya tiene la última versión.
