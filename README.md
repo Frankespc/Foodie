@@ -117,7 +117,8 @@ tools/validar-ingredientes.mjs  Comprueba los tres diccionarios
 tools/probar-organizador.mjs    Pruebas del organizador (recetas revueltas y cómo deben quedar)
 tools/probar-limpiador.mjs      Pruebas del limpiador (líneas difíciles y su resultado esperado)
 tools/probar-conversor.mjs      Pruebas del conversor de medidas (métricas, imperiales, originales)
-tools/evaluar-limpiador.mjs     Mide cuánto acierta el limpiador (referencia e ida y vuelta)
+tools/evaluar-limpiador.mjs     Mide cuánto acierta el limpiador (referencia, ida y vuelta, TheMealDB)
+tools/ingredientes-mealdb.json  Los 992 ingredientes de TheMealDB, para la evaluación
 tools/referencia-limpiador.json Líneas traducidas a mano para medir el limpiador
 icons/            Iconos de la pantalla de inicio
 ```
@@ -167,6 +168,12 @@ El limpiador busca los nombres primero en el idioma de la receta: «tuna» en
 una receta en español es la fruta del nopal, y en inglés, el atún. Y una
 preparación gana al ingrediente que lleva dentro: en «mantequilla sin sal» o
 «cebolla en vinagre», la sal y el vinagre no son otro ingrediente.
+Los ingredientes con `compuesto` (caldo, aceite, mermelada, harina…) se
+combinan con el que llevan al lado: «fish stock» es caldo de pescado y «peanut
+oil», aceite de maní, sin un ingrediente para cada combinación. `raiz` da el
+nombre corto que se usa al combinar («aceite», no «aceite vegetal»). Si un
+ingrediente es la variante de otro (`de`), dos nombres pegados que se
+refieren a lo mismo («Kabanos Sausages») se leen como la variante.
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Diccionario de utensilios
@@ -313,7 +320,7 @@ receta se vuelve a preparar desde el original (también si cambia
 arreglar un caso, añade la línea que lo motivó.
 
 Para saber si un cambio mejora el limpiador en general, y no solo en el caso
-que lo motivó, `node tools/evaluar-limpiador.mjs` lo mide de dos maneras,
+que lo motivó, `node tools/evaluar-limpiador.mjs` lo mide de tres maneras,
 sin depender de ninguna web:
 
 - **Referencia** (`tools/referencia-limpiador.json`): líneas escritas y
@@ -326,6 +333,9 @@ sin depender de ninguna web:
   diccionario va al otro idioma y vuelve. Lo que se va tiene que volver igual;
   así salen las palabras que chocan («fine» → «fino» → «thin») y los rasgos
   que se pierden, y cada cosa nueva del diccionario se prueba sola.
+- **Ingredientes de TheMealDB** (`tools/ingredientes-mealdb.json`): la lista
+  entera de ingredientes de la fuente de recetas en inglés que usa la app
+  (992 nombres). Cada uno, solo, tiene que entenderse y traducirse.
 
 No tiene que dar el 100 %: es una medida. Compara el resultado antes y
 después de un cambio.

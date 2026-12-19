@@ -5,9 +5,9 @@
 // traductor (translator.js), para escribirla en el otro. Solo depende de los
 // diccionarios.
 
-import { normalizeText } from './utils.js?v=104';
-import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=104';
-import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=104';
+import { normalizeText } from './utils.js?v=105';
+import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=105';
+import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=105';
 
 export const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -88,6 +88,12 @@ export function agreePrep(p, feminine, plural) {
   const last = words.pop();
   const lead = words.length ? `${words.join(' ')} ` : '';
   if (p.varia && /o$/.test(last)) return `${lead}${last.slice(0, -1)}${feminine ? 'a' : 'o'}${plural ? 's' : ''}`;
+  // inglés → inglesa, ingleses; alemán → alemana, alemanes.
+  if (p.varia && /(és|án)$/.test(last)) {
+    if (!feminine && !plural) return p.es;
+    const stem = `${last.slice(0, -2)}${last.endsWith('és') ? 'es' : 'an'}`;
+    return `${lead}${stem}${feminine ? 'a' : ''}${plural ? (feminine ? 's' : 'es') : ''}`;
+  }
   if (p.numero && plural) return `${lead}${last}s`;
   return p.es;
 }
@@ -204,6 +210,16 @@ export function writeIngredient(a, to) {
     if (!want || (!counted && isMassEnglish(massWord))) return n;
     return pluralName(n, to, ids[k]);
   });
+  // Un compuesto: «caldo de pescado», «peanut oil». Con el nombre corto
+  // («raiz» en el diccionario): «aceite de maní», no «aceite vegetal de maní».
+  const rootOf = (id) => getIngredient(id)?.raiz?.[to] || getIngredient(id)?.[to];
+  const mod = names.length === 1 && found[0]?.mod;
+  if (mod) {
+    const head = rootOf(ids[0]);
+    const compose = (n) => (to === 'es' ? `${n} de ${rootOf(mod)}` : `${rootOf(mod)} ${n}`);
+    shown[0] = compose(shown[0] !== names[0] ? pluralName(head, to) : head);
+    names[0] = compose(head);
+  }
   // Plural de verdad tras los incontables («albahaca», no «albahacas»).
   const shownPlural = names.length > 1 ? namePlural : shown[0] !== names[0];
   let name = shown.length > 1 ? `${shown.slice(0, -1).join(', ')} ${andWord} ${shown[shown.length - 1]}` : shown[0];
@@ -212,8 +228,13 @@ export function writeIngredient(a, to) {
   // «Cumin seeds» → «semillas de comino»; «garlic powder» → «ajo en polvo».
   const form = names.length === 1 && lab.forms.length === 1 ? lab.forms[0] : null;
   if (form) {
-    const base = shown[0].replace(/s$/, '') === shown[0] ? shown[0] : names[0];
-    name = to === 'en' ? `${base} ${form.en}` : form.despues ? `${base} ${form.es}` : `${form.es} ${base}`;
+    const root = !mod && getIngredient(ids[0])?.raiz?.[to];
+    const base = root || (shown[0].replace(/s$/, '') === shown[0] ? shown[0] : names[0]);
+    // Las piezas («shank», «jarrete») van en plural si se cuentan varias.
+    const many = form.pieza && namePlural;
+    const formEs = many ? form.es.replace(/^\S+/, (w) => pluralEs(w)) : form.es;
+    const formEn = many ? form.en.replace(/\S+$/, (w) => pluralEn(w)) : form.en;
+    name = to === 'en' ? `${base} ${formEn}` : form.despues ? `${base} ${formEs}` : `${formEs} ${base}`;
   }
 
   // «1 unidad de yogur» en inglés es «1 yogurt».

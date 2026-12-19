@@ -4,7 +4,7 @@
 //
 // No es una lista de pruebas que tengan que pasar (eso es probar-limpiador.mjs):
 // mide cuánto acierta el limpiador, para saber si un cambio lo mejora.
-// Tiene dos partes:
+// Tiene tres partes:
 //
 // 1. Referencia: líneas escritas y traducidas a mano, en tools/referencia-limpiador.json,
 //    sin depender de ninguna web. Para cada idioma de llegada mide:
@@ -218,3 +218,11 @@ for (const [key, title, format] of groups) {
   console.log(`\n  ${title}: ${list.length}`);
   show(list, format);
 }
+
+// 3. Los ingredientes de TheMealDB, la fuente de recetas en inglés que usa la
+// app: cada nombre de su lista entera (tools/ingredientes-mealdb.json), solo,
+// tiene que entenderse y traducirse al español.
+const mealdb = JSON.parse(await readFile(new URL('ingredientes-mealdb.json', import.meta.url), 'utf8')).ingredientes;
+const notMealdb = mealdb.filter((n) => { const r = cleanLine(n, 'en', 'es'); return !(r.kind === 'ingredient' && r.confidence === 1); });
+console.log(`\n3. Ingredientes de TheMealDB: ${mealdb.length - notMealdb.length} de ${mealdb.length} entendidos (${pct(mealdb.length - notMealdb.length, mealdb.length)})`);
+show(notMealdb, (n) => `«${n}» → «${cleanLine(n, 'en', 'es').text}»`);

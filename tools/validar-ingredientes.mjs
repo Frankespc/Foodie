@@ -50,6 +50,8 @@ for (const ing of data.ingredientes) {
   if (ing.grupo && !['fresh', 'produce', 'dry'].includes(ing.grupo)) err(`${where}: grupo desconocido «${ing.grupo}»`);
   if (!ing.es || !ing.en) err(`${where}: falta el nombre en español o en inglés`);
   if (ing.genero !== undefined && !['f', 'm'].includes(ing.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
+  if (ing.compuesto !== undefined && ing.compuesto !== true) err(`${where}: «compuesto» solo puede ser true`);
+  if (ing.raiz !== undefined && !(typeof ing.raiz?.es === 'string' && typeof ing.raiz?.en === 'string')) err(`${where}: «raiz» necesita «es» y «en»`);
   for (const lang of ['es', 'en']) {
     const pl = ing[`${lang}_plural`];
     if (pl !== undefined && (typeof pl !== 'string' || !pl.trim() || pl.split(' ').length !== ing[lang].split(' ').length)) err(`${where}: «${lang}_plural» tiene que ser el nombre en plural, con las mismas palabras`);
@@ -170,7 +172,7 @@ for (const p of meas.preparaciones || []) {
   if (prepIds.has(p.id)) err(`${where}: id repetido`);
   prepIds.add(p.id);
   if (!p.es || !p.en) err(`${where}: falta el nombre en español o en inglés`);
-  if (p.varia && !/o$/.test(p.es.split(' ').pop())) err(`${where}: «varia» necesita que la última palabra acabe en «o» (picado)`);
+  if (p.varia && !/(o|és|án)$/.test(p.es.split(' ').pop())) err(`${where}: «varia» necesita que la última palabra acabe en «o», «és» o «án» (picado, inglés, alemán)`);
   if (p.tipo !== undefined && !['tamano', 'estado', 'uso', 'nota'].includes(p.tipo)) err(`${where}: tipo desconocido «${p.tipo}»`);
 }
 // ----- Sinónimos con un rasgo -----
