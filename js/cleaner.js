@@ -26,10 +26,10 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=96';
-import { findIngredients, getIngredient, keysOfWord } from './ingredients.js?v=96';
-import { isUtensilLine } from './utensils.js?v=96';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=96';
+import { normalizeText } from './utils.js?v=97';
+import { findIngredients, getIngredient, keysOfWord } from './ingredients.js?v=97';
+import { isUtensilLine } from './utensils.js?v=97';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=97';
 
 export const CLEANER_VERSION = 5;
 
