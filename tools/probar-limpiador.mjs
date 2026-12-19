@@ -22,7 +22,9 @@ const version = (await readFile(new URL('cleaner.js', js), 'utf8')).match(/\?v=(
 const load = (name) => import(new URL(`${name}?v=${version}`, js));
 const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
 await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
-const { cleanLine, cleanRecipe, detectLanguage } = await load('cleaner.js');
+const { detectLanguage } = await load('cleaner.js');
+// Una línea limpia y, si va a otro idioma, traducida (pipeline.js).
+const { processLine: cleanLine, prepareRecipe: cleanRecipe } = await load('pipeline.js');
 
 const CASES = [
   // TheMealDB: cada autor escribe las medidas a su manera.
@@ -323,16 +325,16 @@ for (const [line, factor, expected, lang = 'es'] of SCALE_CASES) {
 }
 
 // Una receta entera: guarda el original y el resumen.
-const rec = cleanRecipe({ idioma: 'en', ingredientes: ['1tbs Olive Oil', '1 chopped Onion', 'For the sauce:'] }, 'es');
-if (rec.ingredientesOriginal?.[0] !== '1tbs Olive Oil' || rec.limpieza?.cambiadas !== 3 || rec.limpieza?.reconocidas !== 2) {
+const rec = cleanRecipe({ idioma: 'en', ingredientes: ['For the sauce:', '1tbs Olive Oil', '1 chopped Onion'] }, 'es');
+if (rec.ingredientesOriginal?.[1] !== '1tbs Olive Oil' || rec.limpieza?.cambiadas !== 3 || rec.limpieza?.reconocidas !== 2) {
   failed++;
   console.log('✗ cleanRecipe no guarda bien el original o el resumen', rec.limpieza);
 }
 // Limpiar otra vez parte del original, no de lo ya limpio.
 const again = cleanRecipe(rec, 'en');
-if (again.ingredientes[0] !== '1 tbsp olive oil') {
+if (again.ingredientes[1] !== '1 tbsp olive oil') {
   failed++;
-  console.log('✗ volver a limpiar en otro idioma no parte del original:', again.ingredientes[0]);
+  console.log('✗ volver a limpiar en otro idioma no parte del original:', again.ingredientes[1]);
 }
 
 // Confianza: lo que no se traduce no puede salir como entendido del todo.

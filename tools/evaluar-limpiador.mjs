@@ -33,7 +33,8 @@ const version = (await readFile(new URL('cleaner.js', js), 'utf8')).match(/\?v=(
 const load = (name) => import(new URL(`${name}?v=${version}`, js));
 const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
 await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
-const { cleanLine } = await load('cleaner.js');
+// Una línea limpia y, si va a otro idioma, traducida (pipeline.js).
+const { processLine: cleanLine } = await load('pipeline.js');
 const { findIngredients } = ingredients;
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));

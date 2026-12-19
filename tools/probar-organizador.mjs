@@ -20,7 +20,7 @@ const load = (name) => import(new URL(`${name}?v=${version}`, js));
 const [ingredients, utensils, measures] = await Promise.all([load('ingredients.js'), load('utensils.js'), load('measures.js')]);
 await Promise.all([ingredients.ingredientsReady, utensils.utensilsReady, measures.measuresReady]);
 const { organizeLines, organizeRecipe, isStepLine, isSectionLine } = await load('organizer.js');
-const { cleanRecipe } = await load('cleaner.js');
+const { prepareRecipe: cleanRecipe } = await load('pipeline.js');
 
 const CASES = [
   {
