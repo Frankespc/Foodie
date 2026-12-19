@@ -125,7 +125,19 @@ const CASES = [
   ['2 nueces o 8 anacardos.', 'es', 'en', '2 walnuts or cashews'],
   ['2 vasos de Azúcar', 'es', 'en', '2 glasses sugar'],
   // Títulos y utensilios se dejan igual.
-  ['For the sauce:', 'en', 'es', 'For the sauce:'],
+  ['For the sauce:', 'en', 'es', 'Para la salsa:'],
+  // Títulos de sección traducidos (data/medidas.json: «secciones»).
+  ['FOR THE DOUGH', 'en', 'es', 'PARA LA MASA'],
+  ['— Filling —', 'en', 'es', '— Relleno —'],
+  ['For the chicken', 'en', 'es', 'Para el pollo'],
+  ['For the tomatoes:', 'en', 'es', 'Para los tomates:'],
+  ['Dry ingredients:', 'en', 'es', 'Ingredientes secos:'],
+  ['To garnish:', 'en', 'es', 'Para decorar:'],
+  ['For the frosting', 'en', 'es', 'Para la cobertura'],
+  ['For the something else:', 'en', 'es', 'For the something else:'],
+  ['Para el relleno:', 'es', 'en', 'For the filling:'],
+  ['Para decorar', 'es', 'en', 'To garnish'],
+  ['Para el armado', 'es', 'en', 'For the assembly'],
   ['Fuente de horno', 'es', 'es', 'Fuente de horno'],
   ['Para el relleno', 'es', 'es', 'Para el relleno'],
   // Inglés en una app en inglés: también se normaliza con el diccionario.
@@ -312,7 +324,7 @@ for (const [line, factor, expected, lang = 'es'] of SCALE_CASES) {
 
 // Una receta entera: guarda el original y el resumen.
 const rec = cleanRecipe({ idioma: 'en', ingredientes: ['1tbs Olive Oil', '1 chopped Onion', 'For the sauce:'] }, 'es');
-if (rec.ingredientesOriginal?.[0] !== '1tbs Olive Oil' || rec.limpieza?.cambiadas !== 2 || rec.limpieza?.reconocidas !== 2) {
+if (rec.ingredientesOriginal?.[0] !== '1tbs Olive Oil' || rec.limpieza?.cambiadas !== 3 || rec.limpieza?.reconocidas !== 2) {
   failed++;
   console.log('✗ cleanRecipe no guarda bien el original o el resumen', rec.limpieza);
 }

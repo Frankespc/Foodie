@@ -15,11 +15,19 @@
 // llegó (ingredientesOriginal, pasosOriginal) para volver a organizar desde
 // ahí si cambia ORGANIZER_VERSION.
 
-import { normalizeText, splitStepsIntoLines } from './utils.js?v=101';
-import { findIngredients } from './ingredients.js?v=101';
-import { isUtensilLine } from './utensils.js?v=101';
+import { normalizeText, splitStepsIntoLines } from './utils.js?v=102';
+import { findIngredients } from './ingredients.js?v=102';
+import { isUtensilLine } from './utensils.js?v=102';
+import { getPreparations } from './measures.js?v=102';
 
-export const ORGANIZER_VERSION = 1;
+// «Para decorar», «To serve», «For frying»: un uso solo, como título.
+function isUseTitle(text) {
+  const norm = normalizeText(text);
+  return getPreparations().some((p) => p.tipo === 'uso'
+    && [p.es, p.en, ...Object.keys(p.es_alt || {}), ...Object.keys(p.en_alt || {})].map(normalizeText).includes(norm));
+}
+
+export const ORGANIZER_VERSION = 2;
 
 const STARTS_WITH_AMOUNT = /^[\d½¼¾⅓⅔⅛]/;
 
@@ -41,10 +49,11 @@ export function isSectionLine(line) {
   if (words <= 8 && /:$/.test(text)) return true;
   if (words <= 5 && /^[-–—=*_]{1,3}\s*\S.*\S\s*[-–—=*_]{1,3}$/.test(text)) return true;
   const forThe = /^(para|for)\s+(el|la|los|las|the)\s/i.test(text);
+  if (words <= 3 && isUseTitle(text)) return true;
   // En mayúsculas: «PARA LA MASA», «RELLENO» (pero no «SAL», un ingrediente).
   const upper = /\p{Lu}/u.test(text) && text === text.toLocaleUpperCase() && words <= 5;
-  return (words <= 6 && forThe && !findIngredients(text).length)
-    || (upper && (forThe || !findIngredients(text).length));
+  // «Para el pollo» también: con «para el…» delante no es un ingrediente.
+  return (words <= 6 && forThe) || (upper && (forThe || !findIngredients(text).length));
 }
 
 // Título y contenido en una sola línea: «Para la salsa: 2 tomates» →
