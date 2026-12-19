@@ -133,6 +133,13 @@ node tools/validar-ingredientes.mjs
 Avisa si un nombre está en dos ingredientes, si falta un idioma o si un país,
 una unidad o una variante no existe. Las palabras que de verdad cambian de
 significado según el país (pimentón, fideo, habichuela) van en `ambiguos`.
+
+Un sinónimo significa exactamente lo mismo que el nombre. Si empieza o acaba
+con una preparación o una forma («dry white wine», «basil leaves»), el
+validador avisa: si sin ella queda el nombre, sobra (el limpiador ya entiende
+«dry» + «white wine», y con el sinónimo el rasgo se perdía al traducir); si
+no, va en `frases`, con `rasgo` si se conserva al traducir («red pepper» →
+pimiento rojo) o sin él si es una frase hecha («manjar blanco», «hot dog»).
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Diccionario de utensilios

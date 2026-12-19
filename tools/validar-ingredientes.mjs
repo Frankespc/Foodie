@@ -152,6 +152,85 @@ for (const p of meas.preparaciones || []) {
   if (p.varia && !/o$/.test(p.es.split(' ').pop())) err(`${where}: «varia» necesita que la última palabra acabe en «o» (picado)`);
   if (p.tipo !== undefined && !['tamano', 'estado', 'uso', 'nota'].includes(p.tipo)) err(`${where}: tipo desconocido «${p.tipo}»`);
 }
+// ----- Sinónimos con un rasgo -----
+// Un sinónimo significa exactamente lo mismo que el nombre. Si empieza o
+// acaba con una preparación («dry white wine», «pimiento rojo»):
+// - si sin ella queda el nombre, sobra: el limpiador ya entiende «dry» +
+//   «white wine», y con el sinónimo el rasgo se perdía al traducir;
+// - si no, hay que declararlo en «frases» de ingredientes.json: con
+//   «rasgo» si el rasgo se conserva al traducir («red pepper» → pimiento
+//   rojo), sin él si es una frase hecha («manjar blanco», «hot dog»).
+// No cuenta si el nombre ya lleva la palabra («pargo rojo» → red snapper;
+// también dentro de otra: «redcurrant»).
+const frases = data.frases || {};
+const prepForms = new Map();
+for (const p of meas.preparaciones || []) {
+  if (p.tipo === 'uso' || p.tipo === 'nota') continue;
+  const words = p.es.split(' ');
+  const last = words.pop();
+  const lead = words.length ? `${words.join(' ')} ` : '';
+  const esForms = p.varia ? ['o', 'a', 'os', 'as'].map((e) => `${lead}${last.slice(0, -1)}${e}`) : p.numero ? [p.es, `${p.es}s`] : [p.es];
+  for (const n of [...esForms, ...Object.keys(p.es_alt || {}), p.en, ...Object.keys(p.en_alt || {})]) {
+    const k = normalize(n);
+    if (k && !prepForms.has(k)) prepForms.set(k, p.id);
+  }
+}
+// Las formas también («basil leaves» es albahaca + hojas, «semillas de
+// comino» es comino + semillas): mismo caso.
+for (const fm of meas.formas || []) {
+  for (const n of [fm.es, ...Object.keys(fm.es_alt || {}), fm.en, ...Object.keys(fm.en_alt || {})]) {
+    const k = normalize(n);
+    if (k && !prepForms.has(k)) prepForms.set(k, `forma:${fm.id}`);
+  }
+}
+const prepMax = Math.max(...[...prepForms.keys()].map((k) => k.split(' ').length));
+const aliasSeen = new Set();
+for (const ing of data.ingredientes) {
+  // ¿Es el nombre, en singular o plural? (olives, aceitunas, ajíes…)
+  const forms = (w) => [w, w.replace(/s$/, ''), w.replace(/es$/, ''), singular(w)];
+  const canonForms = new Set([ing.es, ing.en].flatMap((n) => {
+    let keys = [''];
+    for (const w of normalize(n).split(' ')) keys = keys.flatMap((k) => forms(w).map((v) => (k ? `${k} ${v}` : v)));
+    return keys;
+  }));
+  const isCanon = (ws) => {
+    let keys = [''];
+    for (const w of ws) keys = keys.flatMap((k) => forms(w).map((v) => (k ? `${k} ${v}` : v)));
+    return keys.some((k) => canonForms.has(k));
+  };
+  const nameWords = [...new Set([ing.es, ing.en].map(normalize).join(' ').split(' '))];
+  // También con otro género o número («negra» y «negro») o dentro de otra palabra.
+  const stem = (w) => (w.length > 4 ? w.replace(/(os|as|es|o|a|s)$/, '') : w);
+  const inName = (x) => nameWords.some((n) => n === x || stem(n) === stem(x) || (Math.min(n.length, x.length) >= 3 && (n.startsWith(x) || x.startsWith(n))));
+  const prepById = new Map((meas.preparaciones || []).map((p) => [p.id, p]));
+  // La preparación, en cualquiera de sus dos idiomas, ya está en el nombre.
+  const formById = new Map((meas.formas || []).map((f) => [`forma:${f.id}`, f]));
+  const prepInName = (id) => [(prepById.get(id) || formById.get(id)).es, (prepById.get(id) || formById.get(id)).en].some((n) => normalize(n).split(' ').some(inName));
+  for (const lang of ['es', 'en']) {
+    for (const alias of Object.keys(ing[`${lang}_alt`] || {})) {
+      aliasSeen.add(normalize(alias));
+      const words = normalize(alias).split(' ');
+      for (let n = Math.min(prepMax, words.length - 1); n >= 1; n--) {
+        const edges = [[words.slice(0, n), words.slice(n)], [words.slice(-n), words.slice(0, -n)]];
+        const hit = edges.find(([trait]) => prepForms.has(trait.join(' ')) && !trait.some(inName) && !prepInName(prepForms.get(trait.join(' '))));
+        if (!hit) continue;
+        const [trait, rest] = hit;
+        const prep = prepForms.get(trait.join(' '));
+        if (frases[normalize(alias)]) break;
+        if (isCanon(rest)) err(`«${ing.id}»: «${alias}» sobra, es «${rest.join(' ')}» + «${prep}» (el limpiador ya lo entiende; con el sinónimo el rasgo se pierde)`);
+        else err(`«${ing.id}»: «${alias}» lleva el rasgo «${prep}»: declárala en «frases» (con «rasgo» si se conserva, sin él si es una frase hecha)`);
+        break;
+      }
+    }
+  }
+}
+for (const [frase, f] of Object.entries(frases)) {
+  if (frase !== normalize(frase)) err(`frases: «${frase}» tiene que ir en minúsculas, sin tildes ni signos`);
+  if (!aliasSeen.has(frase)) err(`frases: «${frase}» no es sinónimo de ningún ingrediente`);
+  if (!f || typeof f.porque !== 'string') err(`frases: «${frase}» necesita «porque» (por qué no es un sinónimo normal)`);
+  if (f?.rasgo !== undefined && !prepIds.has(f.rasgo) && !(meas.formas || []).some((fm) => `forma:${fm.id}` === f.rasgo)) err(`frases: el rasgo «${f.rasgo}» de «${frase}» no es una preparación`);
+}
+
 for (const m of meas.medidas) {
   const where = `medida «${m.id}»`;
   if (m.metrica !== undefined && !measIds.has(m.metrica)) err(`${where}: «metrica» apunta a una medida que no existe`);
