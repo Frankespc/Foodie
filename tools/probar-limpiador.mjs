@@ -105,7 +105,7 @@ const CASES = [
   ['Grated Zest of 2 Lemons', 'en', 'es', 'Ralladura de 2 limones'],
   ['1 Garlic Bulb', 'en', 'es', '1 cabeza de ajo'],
   ['2 strips Bacon', 'en', 'es', '2 tiras de tocino'],
-  ['2 plátanos verdes en pedacitos', 'es', 'en', '2 plantains, diced'],
+  ['2 plátanos verdes en pedacitos', 'es', 'en', '2 green plantains, diced'],
   ['as required salt', 'en', 'es', 'Sal al gusto'],
   ['1 tsp Coarse Salt', 'en', 'es', '1 cucharadita de sal gruesa'],
   ['Large handful Ice Cubes', 'en', 'es', 'Puñado de hielo grande'],
@@ -180,8 +180,16 @@ const CASES = [
   ['1 cup frozen vegetables', 'en', 'es', '1 taza de verduras mixtas congeladas'],
   // No se separa si el nombre ya lleva la palabra o el sinónimo significa otra cosa.
   ['200 g de grosella roja', 'es', 'en', '200 g redcurrants'],
-  ['1 sal gruesa', 'es', 'en', '1 salt'],
+  ['1 sal gruesa', 'es', 'en', '1 coarse salt'],
   ['100g plain flour', 'en', 'es', '100 g de harina de trigo'],
+  // Datos del diccionario: «segun» (seco es dry en el vino), «genero» (la
+  // leche, la sal) y frases con rasgo (red pepper, sal gruesa).
+  ['1 taza de vino blanco seco', 'es', 'en', '1 cup dry white wine'],
+  ['1 cucharadita de orégano seco', 'es', 'en', '1 tsp dried oregano'],
+  ['1 taza de leche tibia', 'es', 'es', '1 taza de leche tibia'],
+  ['1 cup warm milk', 'en', 'es', '1 taza de leche tibia'],
+  ['2 tbsp grated Parmesan', 'en', 'es', '2 cucharadas de queso parmesano rallado'],
+  ['100g shredded cooked salmon', 'en', 'es', '100 g de salmón desmenuzado cocido'],
   // …pero no si el color es de otra palabra o el sinónimo es otra cosa.
   ['1 tbsp red wine vinegar', 'en', 'es', '1 cucharada de vinagre de vino tinto'],
   ['1 tsp Coarse Salt', 'en', 'en', '1 tsp coarse salt'],

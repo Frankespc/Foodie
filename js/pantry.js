@@ -1,10 +1,10 @@
-import { state } from './state.js?v=97';
-import { t } from './i18n.js?v=97';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=97';
-import { updateCatalogCountPill } from './navigation.js?v=97';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=97';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=97';
-import { isUtensilLine } from './utensils.js?v=97';
+import { state } from './state.js?v=98';
+import { t } from './i18n.js?v=98';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=98';
+import { updateCatalogCountPill } from './navigation.js?v=98';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=98';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady } from './ingredients.js?v=98';
+import { isUtensilLine } from './utensils.js?v=98';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;

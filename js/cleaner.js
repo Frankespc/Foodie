@@ -26,12 +26,12 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=97';
-import { findIngredients, getIngredient, keysOfWord } from './ingredients.js?v=97';
-import { isUtensilLine } from './utensils.js?v=97';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=97';
+import { normalizeText } from './utils.js?v=98';
+import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=98';
+import { isUtensilLine } from './utensils.js?v=98';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=98';
 
-export const CLEANER_VERSION = 5;
+export const CLEANER_VERSION = 6;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -197,72 +197,26 @@ function measureOfWord(word) {
   return q.unit && !normalizeText(q.rest) && getMeasure(q.unit)?.tipo === 'unidad' ? q.unit : null;
 }
 
-// Separa de un ingrediente encontrado la preparación con que empieza o
-// acaba («extra virgin olive oil», «comino molido», «pimientos rojos»), si
-// lo que queda es el nombre del ingrediente en el diccionario: si no, al
-// traducir se perdería. En inglés, con un color, tamaño o estado, también si
-// queda solo el sustantivo del nombre («red pepper» → bell pepper + red; no
-// «minced beef» → ground beef + minced). No se separa:
-// - si lo que queda es otro sinónimo («manjar blanco» no es manjar + blanco);
-// - si el nombre ya lleva esa palabra («pargo rojo» → red snapper);
-// - si la preparación forma otro ingrediente con la palabra de al lado: en
-//   «red wine vinegar» el color es del vino;
-// - usos y notas («para freír», «opcional»), ni las de NO_SPLIT.
-// Devuelve una copia: findIngredients guarda sus resultados.
-// «Maíz tierno» no es baby corn, «plain flour» no es harina natural ni
-// «jugo natural» plain juice, y en «sal fina» o «sal gruesa» no es fino de
-// cortar (thin) sino de grano (fine).
-const NO_SPLIT = new Set(['tierno', 'natural', 'fino', 'grueso']);
-
-function splitPrepFromName(f, words) {
-  const ing = f.len > 1 && f.ids.length === 1 ? getIngredient(f.ids[0]) : null;
-  if (!ing) return f;
-  const index = getPrepIndex();
-  const names = [ing.es, ing.en].map(normalizeText);
-  const nameWords = new Set(names.join(' ').split(' '));
-  const enHead = normalizeText(ing.en).split(' ').pop();
-  const keysOf = (ws) => {
-    let keys = [''];
-    for (const w of ws) keys = keys.flatMap((k) => keysOfWord(w.norm).map((v) => (k ? `${k} ${v}` : v)));
-    return keys;
-  };
-  const prepOf = (ws) => {
-    const p = index.get(ws.map((w) => w.norm).join(' '));
-    if (!p || p.tipo === 'uso' || p.tipo === 'nota' || NO_SPLIT.has(p.id)) return null;
-    // La palabra ya está en el nombre, también dentro de otra: «redcurrant»
-    // lleva «red», «pickle» está en «pickled».
-    const inName = (x) => [...nameWords].some((n) => n === x || (Math.min(n.length, x.length) >= 3 && (n.startsWith(x) || x.startsWith(n))));
-    return [p.es, p.en].some((n) => normalizeText(n).split(' ').some(inName)) ? null : p;
-  };
-  // ¿Forma otro ingrediente con la palabra de al lado?
-  const otherWith = (start, len) => findIngredients(words.slice(start, start + len).map((w) => w.norm).join(' '))
-    .some((g) => g.len === len && !g.ids.includes(f.ids[0]));
-  const end = f.start + f.len;
-  for (let n = Math.min(prepMaxWords, f.len - 1); n >= 1; n--) {
-    // Al principio.
-    if (prepOf(words.slice(f.start, f.start + n)) && !otherWith(f.start, n + 1)) {
-      const rest = words.slice(f.start + n, end);
-      const keys = keysOf(rest);
-      const trait = ['tamano', 'estado'].includes(prepOf(words.slice(f.start, f.start + n)).tipo);
-      if (keys.some((k) => names.includes(k)) || (trait && rest.length === 1 && keys.includes(enHead))) return { ...f, start: f.start + n, len: f.len - n };
-    }
-    // Al final.
-    if (prepOf(words.slice(end - n, end)) && !otherWith(end - n - 1, n + 1)) {
-      if (keysOf(words.slice(f.start, end - n)).some((k) => names.includes(k))) return { ...f, len: f.len - n };
-    }
-  }
-  return f;
-}
-
 // Etiqueta cada palabra. Devuelve { tokens, words, found, preps, confidence }.
 export function labelTokens(rest, { hasUnit = false } = {}) {
   const tokens = tokenize(rest);
   const words = tokens.filter((t) => !t.punct);
-  // Ingredientes: la frase más larga que exista en el diccionario. Si la
-  // frase es un sinónimo que lleva dentro un color o un tamaño («pimientos
-  // rojos» es sinónimo de pimiento) y sin esa palabra sigue siendo el mismo
-  // ingrediente, la palabra se separa: si no, al traducir se perdería.
-  const found = findIngredients(words.map((t) => t.norm).join(' ')).map((f) => splitPrepFromName(f, words));
+  // Ingredientes: la frase más larga que exista en el diccionario.
+  const found = findIngredients(words.map((t) => t.norm).join(' '));
+  // Un sinónimo declarado en «frases» con un rasgo lo conserva: «red
+  // peppers» es pimiento + rojo, «garlic cloves» es ajo + diente (el
+  // validador no deja otros sinónimos con rasgo).
+  const preps = [];
+  const forms = [];
+  let measure = null;
+  for (const f of found) {
+    const phraseWords = words.slice(f.start, f.start + f.len);
+    const rasgo = phraseOf(phraseWords.map((w) => w.norm))?.rasgo || '';
+    const [kind, id] = rasgo.includes(':') ? rasgo.split(':') : ['prep', rasgo];
+    if (kind === 'medida' && getMeasure(id)) measure = { unit: id, plural: /[^s]s$/.test(phraseWords[phraseWords.length - 1].norm) };
+    const trait = kind === 'forma' ? getForms().find((fm) => fm.id === id) : kind === 'prep' ? getPreparations().find((p) => p.id === id) : null;
+    if (trait) (kind === 'forma' ? forms : preps).push(trait);
+  }
   // Una palabra que significa cosas distintas según el país («habichuela»:
   // frijol en el Caribe, ejote en Colombia) no se traduce: se marca dudosa.
   for (const f of found) {
@@ -270,7 +224,6 @@ export function labelTokens(rest, { hasUnit = false } = {}) {
   }
   // Preparaciones, tamaños, usos…
   const index = getPrepIndex();
-  const preps = [];
   for (let i = 0; i < words.length;) {
     if (words[i].label) { i++; continue; }
     let hit = null;
@@ -288,8 +241,6 @@ export function labelTokens(rest, { hasUnit = false } = {}) {
   }
   // Formas («cumin seeds», «semillas de comino») y medidas detrás del nombre
   // («salmon fillet», «coriander bunch»).
-  const forms = [];
-  let measure = null;
   const fIndex = getFormIndex();
   for (let i = 0; i < words.length; i++) {
     const w = words[i];
@@ -342,15 +293,14 @@ function parenComments(rest, words) {
 // =====================================================================
 
 // ----- Español: género y plural -----
-const FEMININE_WORDS = new Set(['azucar', 'leche', 'carne', 'sal', 'miel', 'nuez', 'col', 'coliflor', 'flor', 'piel', 'clara', 'yema', 'unidad', 'mitad', 'raiz']);
-const MASCULINE_A = new Set(['dia', 'cacao', 'mapa']);
-
-function isFeminine(noun) {
+// Género del sustantivo: el «genero» del ingrediente en el diccionario si lo
+// tiene (la leche, la sal, el maracuyá) y si no, por cómo acaba.
+function isFeminine(noun, id = null) {
+  const g = id && getIngredient(id)?.genero;
+  if (g) return g === 'f';
   let w = normalizeText(noun).split(' ')[0] || '';
   if (/[aeiou]s$/.test(w)) w = w.slice(0, -1);
   else if (/[^aeiou]es$/.test(w)) w = w.slice(0, -2);
-  if (FEMININE_WORDS.has(w)) return true;
-  if (MASCULINE_A.has(w)) return false;
   return /(a|cion|dad|tud|umbre)$/.test(w);
 }
 
@@ -397,12 +347,8 @@ function agreePrep(p, feminine, plural) {
 
 // ----- Inglés: mayúsculas -----
 // TheMealDB escribe cada palabra con mayúscula («Dark Chocolate Chips»): se
-// pasa a minúscula salvo los nombres propios.
-const PROPER_EN = new Set(['worcestershire', 'dijon', 'greek', 'thai', 'italian', 'french', 'mexican', 'chinese', 'japanese', 'indian',
-  'spanish', 'english', 'cajun', 'tabasco', 'kalamata', 'jamaican', 'caribbean', 'mediterranean', 'swiss', 'parmesan', 'cheddar',
-  'gruyere', 'monterey', 'jack', 'colby', 'brie', 'camembert', 'gouda', 'emmental', 'roquefort', 'stilton', 'manchego',
-  'bramley', 'braeburn', 'maldon', 'sriracha', 'marsala', 'madeira', 'cointreau', 'marnier']);
-const properWord = (w) => (PROPER_EN.has(normalizeText(w)) ? w.charAt(0).toLocaleUpperCase() + w.slice(1).toLocaleLowerCase() : w);
+// pasa a minúscula salvo los nombres propios («palabras_en» del diccionario).
+const properWord = (w) => (isProperEnglish(normalizeText(w)) ? w.charAt(0).toLocaleUpperCase() + w.slice(1).toLocaleLowerCase() : w);
 
 function properCaseEn(text) {
   const words = String(text).split(' ');
@@ -452,12 +398,6 @@ function quantityText(unit, amount, amountMax, lang) {
 
 // «aprox.» vale para cualquier género («unos 2 tazas» no).
 const APPROX_TEXT = { es: 'aprox.', en: 'about' };
-
-// En inglés no llevan plural cuando no se cuentan: «pasta», «rice».
-const MASS_EN = new Set(['pasta', 'rice', 'flour', 'sugar', 'salt', 'butter', 'milk', 'water', 'cheese', 'bread', 'spinach', 'garlic',
-  'oil', 'vinegar', 'honey', 'yogurt', 'cream', 'chocolate', 'beef', 'pork', 'broth', 'stock', 'juice', 'wine', 'parsley', 'cilantro',
-  'thyme', 'oregano', 'basil', 'rosemary', 'coriander', 'cumin', 'paprika', 'cinnamon', 'quinoa', 'couscous', 'oats', 'corn', 'powder', 'yeast', 'ice',
-  'puree', 'sauce', 'paste', 'flakes']);
 
 // «Juice of 1 lemon», «zest and juice of 2 limes»: TheMealDB lo pone así.
 const JUICE_RE = /^(?:(?:finely\s+)?grated\s+)?(zest and juice|juice and zest|juice|zest)\s+of\s+(\d+(?:\/\d+)?|½|¼|¾|a|an|one|half)\s+(.+)$/i;
@@ -683,7 +623,6 @@ function cleanLineUncached(raw, from, to) {
   const names = [...new Set(ids)].map((id) => getIngredient(id)?.[to]).filter(Boolean);
   // «1 Garlic Clove», «1 Salmon fillet»: la medida va detrás del nombre.
   if (!p.unit && lab.measure) p = { ...p, unit: lab.measure.unit };
-  else if (!p.unit && ids[0] === 'ajo' && /\bcloves?\b/i.test(p.rest)) p = { ...p, unit: 'diente' };
   let { unit, amount, amountMax } = to === 'es' ? toMetric(p.unit, p.amount, p.amountMax) : p;
   // Sin número, la medida va en plural si así venía («Leaves Mint»).
   const plural = amount === null ? (lab.measure?.plural || /^\p{L}+[^s]s\b/iu.test(src)) : (amountMax ?? amount ?? 1) > 1;
@@ -706,7 +645,8 @@ function cleanLineUncached(raw, from, to) {
     const want = names.length > 1 ? wasPlural : namePlural;
     // Incontables (por su nombre en inglés, valen para los dos idiomas).
     const massWord = normalizeText(getIngredient(ids[k])?.en || n).split(' ').pop();
-    if (!want || (!counted && MASS_EN.has(massWord))) return n;
+    // En inglés no llevan plural cuando no se cuentan («palabras_en»: rice, pasta).
+    if (!want || (!counted && isMassEnglish(massWord))) return n;
     return pluralName(n, to);
   });
   // Plural de verdad tras los incontables («albahaca», no «albahacas»).
@@ -735,11 +675,13 @@ function cleanLineUncached(raw, from, to) {
   // El plural según la cantidad que se escribe: 1,125 tazas se escribe «1 taza».
   const unitWord = unit ? unitName(unit, to, plural && qty !== '1') : '';
   const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord].filter(Boolean).join(' ');
-  // «Shredded» es rallado en el queso, pero en la carne y el pescado es
-  // desmenuzado (y «pollo desmenuzado» es «shredded chicken», no «crumbled»).
-  const meat = ids.every((id) => ['carnes', 'pescados'].includes(getIngredient(id)?.cat));
-  const shredded = getPreparations().find((y) => y.id === 'desmenuzado');
-  const preps = lab.preps.map((x) => (meat && shredded && ['rallado', 'desmenuzado'].includes(x.id) ? { ...shredded, en: 'shredded' } : x));
+  // Preparaciones que cambian según la categoría («segun» en el diccionario):
+  // «shredded» es rallado en el queso pero desmenuzado en la carne.
+  const cats = [...new Set(ids.map((id) => getIngredient(id)?.cat))];
+  const preps = lab.preps.map((x) => {
+    const other = cats.length === 1 && x.segun?.[cats[0]];
+    return (other && getPreparations().find((y) => y.id === other)) || x;
+  });
   const optional = preps.some((x) => x.tipo === 'nota');
   // Tamaño y estado (grande, rojo, fresco) antes que la forma de cortar y
   // el uso: «chile rojo picado», «2 large eggs», «, for frying».
@@ -766,7 +708,7 @@ function cleanLineUncached(raw, from, to) {
     // Un nombre que ya es plural («verduras mixtas», «semillas de amapola»).
     const namePluralWord = /(as|os)$/.test(normalizeText(name).split(' ')[0]);
     const headPlural = isPiece ? plural : formNoun ? /s$/.test(formNoun) : shownPlural || namePluralWord;
-    const prepText = [...describe, ...after].map((x) => agreePrep(x, isFeminine(headNoun), headPlural)).join(' ');
+    const prepText = [...describe, ...after].map((x) => agreePrep(x, isFeminine(headNoun, headNoun === name ? ids[0] : null), headPlural)).join(' ');
     const sizeText = unitSize ? ` ${agreePrep(unitSize, isFeminine(getMeasure(unit).es), plural && qty !== '1')}` : '';
     text = `${head ? `${head}${sizeText}${unitWord ? ' de ' : ' '}` : ''}${name}${prepText ? ` ${prepText}` : ''}`;
     if (commentText.length) text += ` (${commentText.join('; ')})`;
