@@ -65,7 +65,8 @@
     {"id":"virgen_extra","tipo":"estado","es":"virgen extra","en":"extra virgin","es_alt":{"extra virgen":[],"virgen":[]}},
     {"id":"cocinar","tipo":"uso","es":"para cocinar","en":"for cooking"},
     {"id":"al_gusto","tipo":"uso","es":"al gusto","en":"to taste","es_alt":{"a gusto":["AR","UY"],"cantidad necesaria":[],"c/n":[]},"en_alt":{"as required":[],"as needed":[]}},
-    {"id":"decorar","tipo":"uso","es":"para decorar","en":"to garnish","en_alt":{"garnish":[],"for garnish":[],"to serve":[],"for decoration":[],"topping":[],"to top":[],"top":[],"to decorate":[]}},
+    {"id":"decorar","tipo":"uso","es":"para decorar","en":"to garnish","en_alt":{"garnish":[],"for garnish":[],"for decoration":[],"topping":[],"to top":[],"top":[],"to decorate":[]}},
+    {"id":"servir","tipo":"uso","es":"para servir","en":"to serve","en_alt":{"for serving":[]},"es_alt":{"al servir":[]}},
     {"id":"opcional","tipo":"nota","es":"opcional","en":"optional","en_alt":{"(optional)":[]},"es_alt":{"(opcional)":[],"opcionalmente":[]}}
   ],
   "formas": [
