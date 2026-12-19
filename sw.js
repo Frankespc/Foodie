@@ -41,8 +41,19 @@ async function putInCache(request, response) {
 // más de 4 s se muestra la copia guardada, pero la próxima vez ya se abre
 // la versión nueva. Sin copia guardada (primera visita), se espera a la red
 // en lugar de fallar.
+//
+// cache: 'no-cache' pregunta siempre a GitHub Pages si la página cambió. Sin
+// esto, el navegador reutilizaba su propia copia durante 10 minutos
+// (Cache-Control: max-age=600) y una versión nueva, o un arreglo, tardaba
+// ese rato en llegar. Si no cambió, GitHub responde «304» y apenas gasta
+// datos. redirect: 'manual', como la petición original de la página: una
+// redirección se le entrega al navegador tal cual.
 async function networkFirstPage(event) {
-  const network = fetch(event.request).then(async (response) => {
+  const network = fetch(event.request.url, {
+    cache: 'no-cache',
+    redirect: 'manual',
+    credentials: 'same-origin'
+  }).then(async (response) => {
     if (response.ok) {
       const cache = await caches.open(CACHE_NAME);
       await cache.put('./', response.clone());
