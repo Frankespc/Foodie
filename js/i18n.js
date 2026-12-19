@@ -1,4 +1,4 @@
-import { state } from './state.js?v=89';
+import { state } from './state.js?v=90';
 
 export const I18N = {
   es: {
@@ -112,6 +112,8 @@ export const I18N = {
     detail_missing: (list) => `Faltan en Groceries: ${list}`,
     detail_ings: 'Ingredientes',
     detail_utensils: 'Utensilios',
+    servings_less: 'Menos raciones',
+    servings_more: 'Más raciones',
     detail_steps: 'Preparación',
     detail_servings: (s) => `${s} porciones`,
     detail_prep: (t) => `Prep. ${t}`,
@@ -261,6 +263,8 @@ export const I18N = {
     detail_missing: (list) => `Missing in Groceries: ${list}`,
     detail_ings: 'Ingredients',
     detail_utensils: 'Equipment',
+    servings_less: 'Fewer servings',
+    servings_more: 'More servings',
     detail_steps: 'Preparation',
     detail_servings: (s) => `${s} servings`,
     detail_prep: (t) => `Prep ${t}`,

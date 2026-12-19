@@ -1,11 +1,11 @@
-import { state } from './state.js?v=89';
-import { applyTranslations, t } from './i18n.js?v=89';
-import { exportDB, importDB } from './db.js?v=89';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=89';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=89';
-import { ingredientsReady } from './ingredients.js?v=89';
-import { utensilsReady } from './utensils.js?v=89';
-import { measuresReady } from './measures.js?v=89';
+import { state } from './state.js?v=90';
+import { applyTranslations, t } from './i18n.js?v=90';
+import { exportDB, importDB } from './db.js?v=90';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=90';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=90';
+import { ingredientsReady } from './ingredients.js?v=90';
+import { utensilsReady } from './utensils.js?v=90';
+import { measuresReady } from './measures.js?v=90';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=89';
+} from './navigation.js?v=90';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=89';
+} from './shortcuts.js?v=90';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,7 +31,7 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=89';
+} from './pantry.js?v=90';
 import {
   renderRecipes,
   setFilter,
@@ -43,12 +43,14 @@ import {
   toggleCookingMode,
   openRecipeDetail,
   openRecipeDetailObject,
+  changeServings,
+  currentDetailIngredients,
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=89';
+} from './recipes.js?v=90';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -178,7 +180,9 @@ function bindEvents() {
     if (!btn) return;
     const action = btn.dataset.action;
     if (action === 'save-web-recipe') saveCurrentWebRecipe();
-    else if (action === 'send-missing') sendMissingToReminders(getMissingIngredients(state.currentDetailRecipe?.ingredientes || []));
+    else if (action === 'send-missing') sendMissingToReminders(getMissingIngredients(currentDetailIngredients()));
+    else if (action === 'servings-minus') changeServings(-1);
+    else if (action === 'servings-plus') changeServings(1);
     else if (action === 'share-recipe') shareCurrentRecipe();
     else if (action === 'delete-recipe') deleteCurrentRecipe();
   };
@@ -188,6 +192,11 @@ function bindEvents() {
   document.getElementById('detail-rec-status')?.addEventListener('click', handleDetailAction);
 
   document.getElementById('detail-rec-ings')?.addEventListener('click', (e) => {
+    // Botones − / + de las raciones; tocar un ingrediente lo tacha.
+    if (e.target.closest('[data-action]')) {
+      handleDetailAction(e);
+      return;
+    }
     const tag = e.target.closest('.ing-tag');
     if (tag) tag.classList.toggle('checked');
   });

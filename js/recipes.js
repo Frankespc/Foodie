@@ -1,14 +1,14 @@
-import { state } from './state.js?v=89';
-import { t } from './i18n.js?v=89';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=89';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=89';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=89';
-import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=89';
-import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=89';
-import { searchRecipes } from './search.js?v=89';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=89';
-import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=89';
-import { parseQuantity } from './measures.js?v=89';
+import { state } from './state.js?v=90';
+import { t } from './i18n.js?v=90';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, thumbImgAttrs } from './utils.js?v=90';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=90';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=90';
+import { hasIngredient, getMissingIngredients, renderPantry } from './pantry.js?v=90';
+import { switchTab, goBack, updateCatalogCountPill } from './navigation.js?v=90';
+import { searchRecipes } from './search.js?v=90';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=90';
+import { ingredientLines, utensilsOfRecipe } from './utensils.js?v=90';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=90';
 
 const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -421,7 +421,8 @@ document.addEventListener('visibilitychange', updateScreenWakeLock);
 export function setCookingModeState(active) {
   state.isCookingMode = Boolean(active) && Boolean(state.currentDetailRecipe);
   if (state.isCookingMode) {
-    openCookingOverlay(state.currentDetailRecipe, () => setCookingModeState(false));
+    // Con las cantidades ajustadas a las raciones elegidas.
+    openCookingOverlay({ ...state.currentDetailRecipe, ingredientes: currentDetailIngredients() }, () => setCookingModeState(false));
   } else {
     closeCookingOverlay();
   }
@@ -437,9 +438,105 @@ export async function openRecipeDetail(id) {
   if (rec) openRecipeDetailObject(rec);
 }
 
+// ----- Ajustar raciones -----
+// La receta abierta se puede cocinar para más o menos personas: − / + junto
+// a «Ingredientes». Si dice para cuántas es («4 porciones»), se cuenta en
+// porciones; si no, se multiplica (×½, ×2…). No se guarda: cada vez que se
+// abre una receta empieza en sus raciones de siempre.
+const SERVING_FACTORS = [0.5, 1, 1.5, 2, 3, 4];
+let servingsChoice = null; // porciones elegidas, o el factor si no hay base
+
+function servingsBase(rec) {
+  const m = String(rec?.servings || '').match(/\d+(?:[.,]\d+)?/);
+  const n = m ? Number(m[0].replace(',', '.')) : 0;
+  return n > 0 && n <= 100 ? n : null;
+}
+
+function servingsFactor(rec) {
+  const base = servingsBase(rec);
+  if (servingsChoice === null) return 1;
+  return base ? servingsChoice / base : servingsChoice;
+}
+
+// Ingredientes de la receta abierta con las cantidades ajustadas.
+export function currentDetailIngredients() {
+  const rec = state.currentDetailRecipe;
+  const factor = servingsFactor(rec);
+  return (rec?.ingredientes || []).map((l) => scaleLine(l, factor, state.currentLang));
+}
+
+function servingsLabel(rec) {
+  const base = servingsBase(rec);
+  if (base) {
+    const n = servingsChoice ?? base;
+    const text = String(rec.servings).trim();
+    // «4 porciones» → «6 porciones», «6 tacos» → «9 tacos», «4» → «4 porciones»
+    return /^\d+([.,]\d+)?$/.test(text)
+      ? t('detail_servings', n)
+      : text.replace(/\d+(?:[.,]\d+)?(?:\s*[-–a]\s*\d+(?:[.,]\d+)?)?/, String(n));
+  }
+  return `×${formatAmount(servingsChoice ?? 1, null, state.currentLang)}`;
+}
+
+export function changeServings(delta) {
+  const rec = state.currentDetailRecipe;
+  if (!rec) return;
+  const base = servingsBase(rec);
+  if (base) {
+    const now = servingsChoice ?? base;
+    servingsChoice = Math.min(99, Math.max(1, Math.round(now) + delta));
+  } else {
+    const i = SERVING_FACTORS.indexOf(servingsChoice ?? 1);
+    servingsChoice = SERVING_FACTORS[Math.min(SERVING_FACTORS.length - 1, Math.max(0, i + delta))];
+  }
+  renderDetailIngredients(rec);
+}
+
+// «Te falta», ingredientes (con las cantidades ajustadas) y utensilios.
+function renderDetailIngredients(rec) {
+  const lines = currentDetailIngredients();
+  const missing = getMissingIngredients(lines);
+
+  const statusEl = document.getElementById('detail-rec-status');
+  if (statusEl) {
+    // Faltantes en un solo sitio: el recuadro con la lista y su botón debajo.
+    statusEl.innerHTML = missing.length === 0
+      ? `<div class="detail-ready-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</div>`
+      : `
+        <div class="detail-missing-block">
+          <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
+          ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
+        </div>
+      `;
+  }
+
+  const ingsEl = document.getElementById('detail-rec-ings');
+  if (ingsEl) {
+    // Las líneas que solo nombran utensilios van en su propia sección.
+    const tags = ingredientLines(lines).map((ing) => {
+      const ok = hasIngredient(ing);
+      return `<span class="ing-tag ${ok ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
+    }).join('');
+    const tools = utensilsOfRecipe(rec, state.currentLang)
+      .map((u) => `<span class="ing-tag tool"><span aria-hidden="true">${u.emoji}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
+      .join('');
+    // El selector solo aparece si hay alguna cantidad que ajustar.
+    const scalable = (rec.ingredientes || []).some((l) => parseQuantity(l).amount !== null);
+    const stepper = scalable ? `
+      <div class="servings-stepper">
+        <button type="button" data-action="servings-minus" aria-label="${escapeHtml(t('servings_less'))}">−</button>
+        <span aria-live="polite">${escapeHtml(servingsLabel(rec))}</span>
+        <button type="button" data-action="servings-plus" aria-label="${escapeHtml(t('servings_more'))}">+</button>
+      </div>` : '';
+    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>`
+      + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div>${tools}</div>` : '');
+  }
+}
+
 export function openRecipeDetailObject(rec) {
   if (!rec) return;
   state.currentDetailRecipe = rec;
+  servingsChoice = null;
   if (!rec.isWeb && rec.id !== undefined) {
     rememberRecent(rec.id);
     renderHomeSections();
@@ -473,7 +570,6 @@ export function openRecipeDetailObject(rec) {
       .join('<span class="poster-meta-sep">•</span>');
   }
 
-  const missing = getMissingIngredients(rec.ingredientes || []);
   const quickRow = document.getElementById('detail-quick-actions');
   if (quickRow) {
     quickRow.innerHTML = `
@@ -490,18 +586,7 @@ export function openRecipeDetailObject(rec) {
     `;
   }
 
-  const statusEl = document.getElementById('detail-rec-status');
-  if (statusEl) {
-    // Faltantes en un solo sitio: el recuadro con la lista y su botón debajo.
-    statusEl.innerHTML = missing.length === 0
-      ? `<div class="detail-ready-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</div>`
-      : `
-        <div class="detail-missing-block">
-          <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
-          ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
-        </div>
-      `;
-  }
+  renderDetailIngredients(rec);
 
   const introEl = document.getElementById('detail-rec-intro');
   if (introEl) {
@@ -511,20 +596,6 @@ export function openRecipeDetailObject(rec) {
     } else {
       introEl.classList.add('hidden');
     }
-  }
-
-  const ingsEl = document.getElementById('detail-rec-ings');
-  if (ingsEl) {
-    // Las líneas que solo nombran utensilios van en su propia sección.
-    const tags = ingredientLines(rec.ingredientes || []).map((ing) => {
-      const ok = hasIngredient(ing);
-      return `<span class="ing-tag ${ok ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
-    }).join('');
-    const tools = utensilsOfRecipe(rec, state.currentLang)
-      .map((u) => `<span class="ing-tag tool"><span aria-hidden="true">${u.emoji}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
-      .join('');
-    ingsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div><div>${tags}</div>`
-      + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div>${tools}</div>` : '');
   }
 
   const stepsEl = document.getElementById('detail-rec-steps');

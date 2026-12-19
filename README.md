@@ -156,6 +156,11 @@ harina) y marca las cantidades que el modo cocina pone en negrita. Las
 validador lo comprueba, junto con que ninguna medida comparta nombre con un
 ingrediente o un utensilio.
 
+Con esas equivalencias funciona el ajuste de raciones de cada receta (− / +
+junto a «Ingredientes»): `scaleLine` recalcula cada línea, con fracciones de
+cocina en tazas y cucharadas (¾ taza) y números redondeados en gramos y
+mililitros (375 g), y pone la medida y el nombre en singular o plural.
+
 ## Publicar un cambio: subir la versión
 
 Cada archivo CSS y JS se carga con un número de versión (`?v=68`). **En cada
