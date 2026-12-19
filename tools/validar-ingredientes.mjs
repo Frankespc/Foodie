@@ -49,6 +49,7 @@ for (const ing of data.ingredientes) {
   if (!units.has(ing.unidad)) err(`${where}: unidad desconocida «${ing.unidad}»`);
   if (ing.grupo && !['fresh', 'produce', 'dry'].includes(ing.grupo)) err(`${where}: grupo desconocido «${ing.grupo}»`);
   if (!ing.es || !ing.en) err(`${where}: falta el nombre en español o en inglés`);
+  if (ing.genero !== undefined && !['f', 'm'].includes(ing.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
   for (const lang of ['es', 'en']) {
     for (const [name, list] of Object.entries(ing[`${lang}_alt`] || {})) {
       if (!Array.isArray(list)) err(`${where}: «${name}» debe llevar una lista de países`);
@@ -175,8 +176,21 @@ for (const p of meas.preparaciones || []) {
     if (k && !prepForms.has(k)) prepForms.set(k, p.id);
   }
 }
-// Las formas también («basil leaves» es albahaca + hojas, «semillas de
-// comino» es comino + semillas): mismo caso.
+// Las medidas que se cuentan («garlic clove» es ajo + diente) y las formas
+// («basil leaves» es albahaca + hojas): mismo caso.
+for (const m of meas.medidas) {
+  if (m.tipo !== 'unidad') continue;
+  for (const n of [m.es, ...Object.keys(m.es_alt || {}), m.en, ...Object.keys(m.en_alt || {})]) {
+    const k = normalize(n);
+    if (k && k.length > 2 && !prepForms.has(k)) prepForms.set(k, `medida:${m.id}`);
+    if (k && k.length > 2 && !prepForms.has(`${k}s`)) prepForms.set(`${k}s`, `medida:${m.id}`);
+  }
+  // «diente de ajo»: la medida delante con «de».
+  for (const n of [m.es, ...Object.keys(m.es_alt || {})]) {
+    const k = `${normalize(n)} de`;
+    if (!prepForms.has(k)) prepForms.set(k, `medida:${m.id}`);
+  }
+}
 for (const fm of meas.formas || []) {
   for (const n of [fm.es, ...Object.keys(fm.es_alt || {}), fm.en, ...Object.keys(fm.en_alt || {})]) {
     const k = normalize(n);
@@ -204,7 +218,7 @@ for (const ing of data.ingredientes) {
   const inName = (x) => nameWords.some((n) => n === x || stem(n) === stem(x) || (Math.min(n.length, x.length) >= 3 && (n.startsWith(x) || x.startsWith(n))));
   const prepById = new Map((meas.preparaciones || []).map((p) => [p.id, p]));
   // La preparación, en cualquiera de sus dos idiomas, ya está en el nombre.
-  const formById = new Map((meas.formas || []).map((f) => [`forma:${f.id}`, f]));
+  const formById = new Map([...(meas.formas || []).map((f) => [`forma:${f.id}`, f]), ...meas.medidas.map((m) => [`medida:${m.id}`, m])]);
   const prepInName = (id) => [(prepById.get(id) || formById.get(id)).es, (prepById.get(id) || formById.get(id)).en].some((n) => normalize(n).split(' ').some(inName));
   for (const lang of ['es', 'en']) {
     for (const alias of Object.keys(ing[`${lang}_alt`] || {})) {
@@ -228,7 +242,8 @@ for (const [frase, f] of Object.entries(frases)) {
   if (frase !== normalize(frase)) err(`frases: «${frase}» tiene que ir en minúsculas, sin tildes ni signos`);
   if (!aliasSeen.has(frase)) err(`frases: «${frase}» no es sinónimo de ningún ingrediente`);
   if (!f || typeof f.porque !== 'string') err(`frases: «${frase}» necesita «porque» (por qué no es un sinónimo normal)`);
-  if (f?.rasgo !== undefined && !prepIds.has(f.rasgo) && !(meas.formas || []).some((fm) => `forma:${fm.id}` === f.rasgo)) err(`frases: el rasgo «${f.rasgo}» de «${frase}» no es una preparación`);
+  const traitOk = (r) => prepIds.has(r) || (meas.formas || []).some((fm) => `forma:${fm.id}` === r) || meas.medidas.some((m) => `medida:${m.id}` === r);
+  if (f?.rasgo !== undefined && !traitOk(f.rasgo)) err(`frases: el rasgo «${f.rasgo}» de «${frase}» no es una preparación, forma ni medida`);
 }
 
 for (const m of meas.medidas) {
@@ -238,6 +253,20 @@ for (const m of meas.medidas) {
   for (const k of ['pieza', 'simbolo']) if (m[k] !== undefined && typeof m[k] !== 'boolean') err(`${where}: «${k}» tiene que ser true o false`);
 }
 data.unidades.filter((u) => !measIds.has(u)).forEach((u) => err(`la unidad «${u}» de los ingredientes no existe en medidas.json`));
+
+// Preparaciones según la categoría («segun»): categorías y preparaciones que existan.
+for (const p of meas.preparaciones || []) {
+  for (const [cat, other] of Object.entries(p.segun || {})) {
+    if (!cats.has(cat)) err(`preparación «${p.id}»: «segun» usa la categoría «${cat}», que no existe`);
+    if (!prepIds.has(other)) err(`preparación «${p.id}»: «segun» apunta a «${other}», que no es una preparación, forma ni medida`);
+  }
+}
+// Palabras inglesas: en minúsculas, sin tildes y sin repetir.
+for (const list of ['nombres_propios', 'incontables']) {
+  const words = data.palabras_en?.[list] || [];
+  words.filter((w) => w !== normalize(w) || w.includes(' ')).forEach((w) => err(`palabras_en.${list}: «${w}» tiene que ser una palabra en minúsculas, sin tildes`));
+  words.filter((w, i) => words.indexOf(w) !== i).forEach((w) => err(`palabras_en.${list}: «${w}» está repetida`));
+}
 
 const total = data.ingredientes.length;
 const perCat = data.categorias.map((c) => `${c.emoji} ${c.es}: ${data.ingredientes.filter((i) => i.cat === c.id).length}`);

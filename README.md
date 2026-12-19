@@ -135,11 +135,19 @@ una unidad o una variante no existe. Las palabras que de verdad cambian de
 significado según el país (pimentón, fideo, habichuela) van en `ambiguos`.
 
 Un sinónimo significa exactamente lo mismo que el nombre. Si empieza o acaba
-con una preparación o una forma («dry white wine», «basil leaves»), el
+con una preparación, una forma o una medida («dry white wine», «basil
+leaves», «fish fillet»), el
 validador avisa: si sin ella queda el nombre, sobra (el limpiador ya entiende
 «dry» + «white wine», y con el sinónimo el rasgo se perdía al traducir); si
 no, va en `frases`, con `rasgo` si se conserva al traducir («red pepper» →
-pimiento rojo) o sin él si es una frase hecha («manjar blanco», «hot dog»).
+pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
+(«manjar blanco», «hot dog»).
+
+Lo que el limpiador necesita saber del idioma también está en los
+diccionarios, no en el código: `genero` en los ingredientes cuyo final no
+lo dice (la leche, el maracuyá), `palabras_en` (palabras inglesas con
+mayúscula o sin plural) y `segun` en las preparaciones que cambian con la
+categoría («shredded» es rallado en el queso y desmenuzado en la carne).
 El archivo se carga con el mismo `?v=` que los JS (está en `js/ingredients.js`).
 
 ## Diccionario de utensilios

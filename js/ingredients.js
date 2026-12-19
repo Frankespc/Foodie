@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=97';
+import { normalizeText } from './utils.js?v=98';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=97', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=98', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -42,6 +42,10 @@ const catById = new Map();
 // «ambiguos» (pimentón, fideo, habichuela) pueden tener varios.
 const phraseIndex = new Map();
 let maxPhraseWords = 1;
+// Sinónimos con un rasgo («red pepper» → rojo), por sus claves en singular.
+const traitPhrases = new Map();
+// Palabras inglesas con mayúscula y sin plural.
+const englishWords = { proper: new Set(), mass: new Set() };
 
 function addPhrase(text, id, isMainName) {
   const words = normalizeText(text).split(' ').filter(Boolean);
@@ -66,6 +70,12 @@ function addPhrase(text, id, isMainName) {
 const PREFER_ENGLISH = new Set(['tuna']);
 
 function buildIndex(data) {
+  for (const [phrase, f] of Object.entries(data.frases || {})) {
+    const words = phrase.split(' ');
+    for (const variant of [words, words.map(singular), words.map(stripS)]) traitPhrases.set(variant.join(' '), f);
+  }
+  (data.palabras_en?.nombres_propios || []).forEach((w) => englishWords.proper.add(w));
+  (data.palabras_en?.incontables || []).forEach((w) => englishWords.mass.add(w));
   (data.categorias || []).forEach((c) => catById.set(c.id, c));
   (data.ingredientes || []).forEach((ing) => byId.set(ing.id, ing));
   for (const lang of ['es', 'en']) {
@@ -100,6 +110,19 @@ export const ingredientsReady = fetch(DATA_URL)
     lineageCache.clear();
     findCache.clear();
   });
+
+// La frase declarada en «frases» que forman estas palabras (ya
+// normalizadas), en singular o plural: «red peppers» → { rasgo: 'rojo' }.
+export function phraseOf(words) {
+  let keys = [''];
+  for (const w of words) keys = keys.flatMap((k) => keysOfWord(w).map((v) => (k ? `${k} ${v}` : v)));
+  for (const k of keys) if (traitPhrases.has(k)) return traitPhrases.get(k);
+  return null;
+}
+
+// ¿Va con mayúscula en inglés (Dijon, Cheddar)? ¿Es incontable (rice, flour)?
+export const isProperEnglish = (word) => englishWords.proper.has(word);
+export const isMassEnglish = (word) => englishWords.mass.has(word);
 
 export function getIngredient(id) {
   return byId.get(id) || null;
