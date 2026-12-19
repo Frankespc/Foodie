@@ -41,6 +41,7 @@ for (const ing of data.ingredientes) {
   byId.set(ing.id, ing);
   if (!cats.has(ing.cat)) err(`${where}: categoría desconocida «${ing.cat}»`);
   if (!units.has(ing.unidad)) err(`${where}: unidad desconocida «${ing.unidad}»`);
+  if (ing.grupo && !['fresh', 'produce', 'dry'].includes(ing.grupo)) err(`${where}: grupo desconocido «${ing.grupo}»`);
   if (!ing.es || !ing.en) err(`${where}: falta el nombre en español o en inglés`);
   for (const lang of ['es', 'en']) {
     for (const [name, list] of Object.entries(ing[`${lang}_alt`] || {})) {
