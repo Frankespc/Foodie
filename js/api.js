@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=101';
-import { state } from './state.js?v=101';
-import { showToast, normalizeText } from './utils.js?v=101';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=101';
-import { searchWikilibros } from './wikilibros.js?v=101';
-import { cleanRecipe, detectLanguage } from './cleaner.js?v=101';
-import { organizeRecipe } from './organizer.js?v=101';
-import { ingredientsReady } from './ingredients.js?v=101';
-import { utensilsReady } from './utensils.js?v=101';
-import { measuresReady } from './measures.js?v=101';
+import { t } from './i18n.js?v=102';
+import { state } from './state.js?v=102';
+import { showToast, normalizeText } from './utils.js?v=102';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=102';
+import { searchWikilibros } from './wikilibros.js?v=102';
+import { cleanRecipe, detectLanguage } from './cleaner.js?v=102';
+import { organizeRecipe } from './organizer.js?v=102';
+import { ingredientsReady } from './ingredients.js?v=102';
+import { utensilsReady } from './utensils.js?v=102';
+import { measuresReady } from './measures.js?v=102';
 
 // Las recetas de fuera pasan por el organizador (organizer.js: qué es cada
 // línea) y el limpiador (cleaner.js: cada línea), con los tres diccionarios

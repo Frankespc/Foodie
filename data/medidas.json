@@ -98,6 +98,24 @@
     {"id":"extracto","es":"extracto de","en":"extract","es_alt":{"extracto":[],"esencia":[]},"en_alt":{"essence":[]}},
     {"id":"polvo","es":"en polvo","en":"powder","es_alt":{"polvo":[]},"despues":true}
   ],
+  "secciones": [
+    {"id":"masa","es":"masa","genero":"f","en":"dough","en_alt":{"pastry":[],"batter":[]}},
+    {"id":"relleno","es":"relleno","genero":"m","en":"filling","en_alt":{"stuffing":[]}},
+    {"id":"salsa","es":"salsa","genero":"f","en":"sauce"},
+    {"id":"cobertura","es":"cobertura","genero":"f","en":"topping","en_alt":{"frosting":[]},"es_alt":{"betún":["MX"]}},
+    {"id":"glaseado","es":"glaseado","genero":"m","en":"glaze","en_alt":{"icing":[]}},
+    {"id":"base","es":"base","genero":"f","en":"base","en_alt":{"crust":[]}},
+    {"id":"marinada","es":"marinada","genero":"f","en":"marinade","es_alt":{"marinado":[]}},
+    {"id":"aderezo","es":"aderezo","genero":"m","en":"dressing","es_alt":{"aliño":["ES"]}},
+    {"id":"decoracion","es":"decoración","genero":"f","en":"garnish","en_alt":{"decoration":[]}},
+    {"id":"ensalada","es":"ensalada","genero":"f","en":"salad"},
+    {"id":"bizcocho","es":"bizcocho","genero":"m","en":"cake","en_alt":{"sponge":[]},"es_alt":{"pastel":[],"torta":["AR","UY","CL"],"queque":["PE","CL"]}},
+    {"id":"crema","es":"crema","genero":"f","en":"cream"},
+    {"id":"guarnicion","es":"guarnición","genero":"f","en":"side","en_alt":{"side dish":[],"sides":[]},"es_alt":{"acompañamiento":[]}},
+    {"id":"montaje","es":"montaje","genero":"m","en":"assembly","es_alt":{"armado":[]}},
+    {"id":"secos","es":"ingredientes secos","genero":"m","plural":true,"en":"dry ingredients"},
+    {"id":"humedos","es":"ingredientes húmedos","genero":"m","plural":true,"en":"wet ingredients","es_alt":{"ingredientes líquidos":[]}}
+  ],
   "medidas": [
     {"id":"ml","simbolo":true,"tipo":"volumen","base":1,"es":"mililitro","en":"milliliter","es_alt":{"ml":[],"cc":["AR","CL","UY"],"centímetro cúbico":[]},"en_alt":{"ml":[],"millilitre":[]}},
     {"id":"cl","simbolo":true,"tipo":"volumen","base":10,"es":"centilitro","en":"centiliter","es_alt":{"cl":[]},"en_alt":{"cl":[],"centilitre":[]}},

@@ -11,7 +11,7 @@
 // ingredients.js), y main.js espera a measuresReady antes de pintar. Sin el
 // diccionario todo sigue funcionando: solo se reconocen los números.
 
-const DATA_URL = new URL('../data/medidas.json?v=101', import.meta.url);
+const DATA_URL = new URL('../data/medidas.json?v=102', import.meta.url);
 
 // Minúsculas y sin tildes, letra por letra, para que las posiciones sigan
 // valiendo en el texto original: «Cucharadas» → «cucharadas», «galón» → «galon».
@@ -48,10 +48,12 @@ const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 let preparationList = [];
 let formList = [];
+let sectionList = [];
 
 function buildIndex(data) {
   preparationList = data.preparaciones || [];
   formList = data.formas || [];
+  sectionList = data.secciones || [];
   (data.medidas || []).forEach((m) => {
     byId.set(m.id, m);
     for (const lang of ['es', 'en']) {
@@ -95,6 +97,12 @@ export function getPreparations() {
 // Formas de un ingrediente (semillas, hojas, ralladura…), para el limpiador.
 export function getForms() {
   return formList;
+}
+
+// Nombres de secciones de una receta (masa, relleno, salsa…), para traducir
+// los títulos («For the filling» → «Para el relleno»).
+export function getSections() {
+  return sectionList;
 }
 
 export function getMeasure(id) {

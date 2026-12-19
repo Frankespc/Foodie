@@ -208,7 +208,11 @@ como llegó, y decide qué es cada línea:
   en una sección.
 
 No cambia el orden de los ingredientes (en una receta suele ser el de los
-pasos) ni el texto de cada línea, que es cosa del limpiador. Guarda lo que
+pasos) ni el texto de cada línea, que es cosa del limpiador: también traduce
+los títulos, con las `secciones` de `data/medidas.json` (masa, relleno,
+salsa… con su género) o el nombre de un ingrediente: «For the filling» →
+«Para el relleno», «FOR THE CHICKEN» → «PARA EL POLLO», «To serve» → «Para
+servir». Un título que no conoce se queda como venía. Guarda lo que
 llegó (`ingredientesOriginal`, `pasosOriginal`) y deja en
 `ingredientesOrganizados` lo que limpia el limpiador; si cambia
 `ORGANIZER_VERSION`, las recetas guardadas se vuelven a organizar al abrirlas.

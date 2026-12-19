@@ -26,14 +26,14 @@
 // - Los pasos no se tocan: son texto libre y harían falta un traductor.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { normalizeText } from './utils.js?v=101';
-import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=101';
-import { isUtensilLine } from './utensils.js?v=101';
+import { normalizeText } from './utils.js?v=102';
+import { findIngredients, getIngredient, keysOfWord, phraseOf, isProperEnglish, isMassEnglish } from './ingredients.js?v=102';
+import { isUtensilLine } from './utensils.js?v=102';
 // Qué es cada línea lo decide el organizador; aquí solo se deja igual.
-import { isSectionLine } from './organizer.js?v=101';
-import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms } from './measures.js?v=101';
+import { isSectionLine } from './organizer.js?v=102';
+import { parseQuantity, formatAmount, getMeasure, getPreparations, getForms, getSections } from './measures.js?v=102';
 
-export const CLEANER_VERSION = 8;
+export const CLEANER_VERSION = 9;
 
 const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -556,6 +556,54 @@ function unitOnly(src, p, from, to, ids, approx) {
 // La línea entera
 // =====================================================================
 
+// ----- Títulos de sección -----
+// Qué títulos son lo decide el organizador; aquí solo se traducen, como
+// cualquier otra línea: «For the filling:» → «Para el relleno:», «FOR THE
+// DOUGH» → «PARA LA MASA», «— Sauce —» → «— Salsa —», «Para decorar» → «To
+// garnish», «For the chicken» → «Para el pollo». Lo que no se conoce se queda
+// como venía.
+function translateSection(raw, from, to) {
+  const m = String(raw).match(/^(\s*[-–—=*_]{1,3}\s*)?(.*?)(\s*[-–—=*_]{1,3}\s*)?(:?)\s*$/);
+  if (!m) return raw;
+  const [, pre = '', core, post = '', colon] = m;
+  const norm = normalizeText(core);
+  // Un uso de una sola pieza: «Para decorar», «To serve», «For frying».
+  const use = getPrepIndex().get(norm);
+  let text = use?.tipo === 'uso' ? capitalize(use[to]) : null;
+  if (!text) {
+    const lead = from === 'en' ? /^for (?:the )?/ : /^para (?:el |la |los |las )?/;
+    const hasFor = lead.test(norm);
+    const rest = norm.replace(lead, '');
+    let noun = null;
+    let feminine = false;
+    let plural = false;
+    const named = (x) => [x[from], ...Object.keys(x[`${from}_alt`] || {})].map(normalizeText).includes(rest);
+    const section = getSections().find(named);
+    if (section) {
+      noun = section[to];
+      feminine = section.genero === 'f';
+      plural = Boolean(section.plural);
+    } else {
+      // El nombre de un ingrediente, entero: «For the chicken», «Para los tomates».
+      const words = rest.split(' ').map((w) => ({ norm: w }));
+      const found = findIngredients(rest, from);
+      const f = found.length === 1 && found[0].start === 0 && found[0].len === words.length && found[0].ids.length === 1 ? found[0] : null;
+      const ing = f && getIngredient(f.ids[0]);
+      if (ing) {
+        plural = foundPlural(f, words, ing.id, from);
+        noun = plural ? pluralName(ing[to], to, ing.id) : ing[to];
+        feminine = isFeminine(ing.es, ing.id);
+      }
+    }
+    if (!noun) return raw;
+    if (to === 'es') text = hasFor ? `Para ${feminine ? 'la' : 'el'}${plural ? 's' : ''} ${noun}`.replace(/^Para els /, 'Para los ') : capitalize(noun);
+    else text = hasFor ? `For the ${noun}` : capitalize(noun);
+  }
+  // En mayúsculas si así venía.
+  if (/\p{Lu}/u.test(core) && core === core.toLocaleUpperCase()) text = text.toLocaleUpperCase();
+  return `${pre}${text}${post}${colon}`;
+}
+
 // Una línea limpia: { text, kind, ids, confidence } con kind ingredient,
 // utensil, section u other (no reconocida: se deja igual).
 const lineCache = new Map();
@@ -574,7 +622,7 @@ export function cleanLine(line, from, to) {
 
 function cleanLineUncached(raw, from, to) {
   if (!raw) return { text: raw, kind: 'other', ids: [], confidence: 0 };
-  if (isSectionLine(raw)) return { text: raw, kind: 'section', ids: [], confidence: 1 };
+  if (isSectionLine(raw)) return { text: from === to ? raw : translateSection(raw, from, to), kind: 'section', ids: [], confidence: 1 };
   if (isUtensilLine(raw)) return { text: raw, kind: 'utensil', ids: [], confidence: 1 };
 
   // 1. Normalizar.
