@@ -20,7 +20,7 @@ servidor, y la app abre también sin internet.
     derecha para una receta nueva;
   - botón de filtro dentro del buscador: un menú con la categoría y «Listas
     para cocinar» (no falta nada en Groceries); los filtros activos salen
-    debajo del buscador y se quitan con su ✕;
+    dentro de la barra, delante del texto, y se quitan con su ✕;
   - el buscador encuentra todas las palabras en cualquier orden, entiende
     sinónimos (jitomate = tomate, chicken = pollo), plurales y erratas, y ordena
     por relevancia;

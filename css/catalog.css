@@ -1236,11 +1236,19 @@ main.app-view.view-underlay .catalog-bottom-fade {
   background: var(--border);
 }
 
+/* Filtros activos dentro de la barra, delante del texto (como las
+   etiquetas de búsqueda del iPhone). Si no caben, se desplazan de lado. */
 .rec-filter-active {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: -2px 0 14px;
+  flex-shrink: 1;
+  gap: 6px;
+  max-width: 68%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rec-filter-active::-webkit-scrollbar {
+  display: none;
 }
 
 .rec-filter-active.hidden {
@@ -1249,15 +1257,17 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .filter-pill {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
+  gap: 5px;
+  padding: 5px 10px;
+  white-space: nowrap;
   border: none;
   border-radius: 999px;
   background: var(--soft-orange-bg);
   color: var(--orange-text);
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
