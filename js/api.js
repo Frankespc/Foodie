@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=138';
-import { state } from './state.js?v=138';
-import { showToast, normalizeText } from './utils.js?v=138';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=138';
-import { searchWikilibros } from './wikilibros.js?v=138';
-import { prepareRecipe } from './pipeline.js?v=138';
-import { ingredientsReady } from './ingredients.js?v=138';
-import { utensilsReady } from './utensils.js?v=138';
-import { measuresReady } from './measures.js?v=138';
+import { t } from './i18n.js?v=139';
+import { state } from './state.js?v=139';
+import { showToast, normalizeText } from './utils.js?v=139';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=139';
+import { searchWikilibros } from './wikilibros.js?v=139';
+import { prepareRecipe } from './pipeline.js?v=139';
+import { ingredientsReady } from './ingredients.js?v=139';
+import { utensilsReady } from './utensils.js?v=139';
+import { measuresReady } from './measures.js?v=139';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -39,7 +39,7 @@ export function mapMealDbToRecipe(meal) {
     nombre: meal.strMeal,
     categoria,
     imagen: meal.strMealThumb || '',
-    intro: meal.strArea ? `${meal.strArea} · ${meal.strCategory || ''}`.trim() : '',
+    intro: '',
     ingredientes: ingredients,
     pasos: meal.strInstructions || '',
     notas: meal.strSource ? `Fuente: ${meal.strSource}` : ''
