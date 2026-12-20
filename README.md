@@ -14,8 +14,10 @@ servidor, y la app abre también sin internet.
   Groceries (o sugerencias si está vacío) y "Sorpréndeme". Debajo, "Con lo que tienes" (tus recetas, primero las que
   puedes cocinar con tus Groceries) y "Recientes".
 - **Recetario:**
-  - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres),
-    con las más recientes primero;
+  - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres):
+    primero las listas para cocinar («✓ Listo para cocinar», en verde) y
+    luego las demás, de la más reciente a la más antigua; «+» arriba a la
+    derecha para una receta nueva;
   - botón de filtro dentro del buscador: un menú con la categoría y «Listas
     para cocinar» (no falta nada en Groceries); los filtros activos salen
     debajo del buscador y se quitan con su ✕;

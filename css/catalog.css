@@ -165,25 +165,6 @@ main.app-view.view-underlay .catalog-fab-group {
   right: 18px;
 }
 
-.catalog-fab-secondary {
-  width: 48px;
-  height: 48px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--orange-light);
-  color: #ffffff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 6px 18px rgba(255, 149, 0, 0.35);
-  transition: transform 0.15s ease;
-}
-
-.catalog-fab-secondary:active {
-  transform: scale(0.93);
-}
-
 .catalog-fab-primary {
   width: 58px;
   height: 58px;
@@ -1321,4 +1302,21 @@ main.app-view.view-underlay .catalog-fab-group {
   stroke: currentColor;
   stroke-width: 2.6;
   stroke-linecap: round;
+}
+
+/* «Listo para cocinar» en las tarjetas de recetas: verde con ✓. */
+.status-ready {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--green-text);
+  font-weight: 600;
+}
+
+.status-ready svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
