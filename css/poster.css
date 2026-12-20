@@ -1057,3 +1057,17 @@ html.cook-open body {
 .tool-row {
   min-height: 44px;
 }
+
+/* Lo que falta: punto y nombre en naranja (sin pastilla) */
+.ing-row-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-right: -2px;
+  border-radius: 50%;
+  background: var(--status-miss-text);
+}
+
+.ing-row.need .ing-row-text {
+  color: var(--status-miss-text);
+}

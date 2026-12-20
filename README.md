@@ -32,8 +32,8 @@ servidor, y la app abre también sin internet.
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
 - **Página de una receta:**
-  - ingredientes en lista, uno por fila: primero el ingrediente, después la medida, y ✓ verde si lo
-    tienes o «Falta» en naranja (tocar una fila la tacha);
+  - ingredientes en lista, uno por fila: el ingrediente (sin cómo se prepara: «picado», «en cubos»… quedan para el modo cocina) y su cantidad;
+    lo que falta lleva un punto y el nombre en naranja (tocar una fila la tacha);
   - «Faltan N ingredientes · Ya los tengo»: los añade a Groceries de un toque
     (con Deshacer);
   - utensilios en lista, uno por fila; Compartir y Eliminar en el menú «…» de arriba.

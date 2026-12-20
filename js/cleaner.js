@@ -24,12 +24,12 @@
 //   usa lo que entiende este módulo (analyzeLine). El orden de los tres está
 //   en pipeline.js.
 
-import { normalizeText } from './utils.js?v=132';
-import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=132';
-import { isUtensilLine } from './utensils.js?v=132';
-import { isSectionLine } from './organizer.js?v=132';
-import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=132';
-import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=132';
+import { normalizeText } from './utils.js?v=133';
+import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=133';
+import { isUtensilLine } from './utensils.js?v=133';
+import { isSectionLine } from './organizer.js?v=133';
+import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=133';
+import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=133';
 
 export const CLEANER_VERSION = 10;
 
@@ -172,6 +172,72 @@ export function getPrepIndex() {
 // Todos los nombres de una preparación, normalizados, en los dos idiomas.
 function prepNames(p) {
   return [...spanishForms(p), ...Object.keys(p.es_alt || {}), p.en, ...Object.keys(p.en_alt || {})].map(normalizeText);
+}
+
+// Cómo se prepara un ingrediente (picado, en cubos, derretido, para
+// decorar, al gusto…), a diferencia de qué ingrediente es (rojo, seco,
+// integral, grande). La lista de la receta enseña solo el ingrediente y su
+// cantidad; la preparación queda para el modo cocina.
+let removablePreps = null;
+let removableMaxWords = 1;
+function getRemovablePreps() {
+  if (!removablePreps) {
+    const kept = new Set();
+    const drop = new Set();
+    for (const p of getPreparations()) {
+      const target = !p.tipo || p.tipo === 'uso' || p.tipo === 'nota' ? drop : kept;
+      prepNames(p).forEach((k) => k && target.add(k));
+    }
+    removablePreps = new Set([...drop].filter((k) => !kept.has(k)));
+    removablePreps.forEach((k) => { removableMaxWords = Math.max(removableMaxWords, k.split(' ').length); });
+  }
+  return removablePreps;
+}
+
+const JOINERS = new Set(['y', 'e', 'o', 'and', 'or', ',', ';']);
+
+// «cebolla picada» → «cebolla»; «ajo, finamente picado» → «ajo»;
+// «mantequilla derretida, para pintar» → «mantequilla»; «pimiento rojo en
+// tiras» → «pimiento rojo». Si quitarla dejara el nombre vacío, no se toca.
+export function stripPreparation(text) {
+  const keys = getRemovablePreps();
+  const tokens = String(text ?? '').match(/[^\s,;()]+|[,;()]/g) || [];
+  const norm = tokens.map((tk) => normalizeText(tk));
+  // Las palabras que forman el nombre de un ingrediente («pan rallado») no
+  // se tocan, aunque una de ellas sea también una preparación.
+  const words = norm.filter(Boolean).join(' ').split(' ');
+  const inName = new Set();
+  for (const { start, len } of findIngredients(words.join(' '))) for (let k = start; k < start + len; k++) inName.add(k);
+  const protectedTk = new Set();
+  let w = 0;
+  norm.forEach((n, ti) => {
+    if (!n) return;
+    n.split(' ').forEach(() => { if (inName.has(w)) protectedTk.add(ti); w++; });
+  });
+  const out = [];
+  for (let i = 0; i < tokens.length;) {
+    let len = 0;
+    if (norm[i] && !protectedTk.has(i)) {
+      for (let n = Math.min(removableMaxWords, tokens.length - i); n > 0; n--) {
+        const span = norm.slice(i, i + n);
+        let free = true;
+        for (let k = i; k < i + n; k++) if (protectedTk.has(k)) free = false;
+        if (free && span.every(Boolean) && keys.has(span.join(' '))) { len = n; break; }
+      }
+    }
+    if (len) i += len; else out.push(tokens[i++]);
+  }
+  // Uniones y signos que quedaron sueltos: «cebolla, y» → «cebolla».
+  const clean = [];
+  for (const tk of out) {
+    const low = tk.toLowerCase();
+    if (tk === ')' && clean[clean.length - 1] === '(') { clean.pop(); continue; }
+    if (JOINERS.has(low) && (!clean.length || JOINERS.has(clean[clean.length - 1].toLowerCase()))) continue;
+    clean.push(tk);
+  }
+  while (clean.length && JOINERS.has(clean[clean.length - 1].toLowerCase())) clean.pop();
+  const result = clean.join(' ').replace(/\s+([,;)])/g, '$1').replace(/\(\s+/g, '(').trim();
+  return normalizeText(result) ? result : String(text ?? '').trim();
 }
 
 const PREP_LABEL = { tamano: 'SIZE', estado: 'STATE', uso: 'PURPOSE', nota: 'NOTE' };
