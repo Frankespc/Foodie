@@ -1182,3 +1182,17 @@ main.app-view.view-underlay .catalog-fab-group {
   width: 1em;
   height: 1em;
 }
+
+/* Groceries: la lupa de la barra solo aparece al bajar, cuando el buscador
+   ya no se ve (ver updateNavBar). Mientras, ocupa su sitio sin verse. */
+#pantry-add-btn {
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
+}
+
+#view-despensa:not(.search-out) #pantry-add-btn {
+  opacity: 0;
+  transform: scale(0.8);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}

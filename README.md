@@ -58,7 +58,7 @@ servidor, y la app abre también sin internet.
     elige en las sugerencias, y letras sueltas o lo desconocido no se añaden;
   - Intro añade,
     y varios a la vez separados por comas («tomate, cebolla, ajo»); al añadir
-    se esconde el teclado, y la lupa de la barra (siempre visible) vuelve al
+    se esconde el teclado, y la lupa de la barra (aparece al bajar, cuando el buscador ya no se ve) vuelve al
     campo desde cualquier punto de la lista;
   - se borran deslizando a la izquierda (a medias enseña «Borrar»; hasta el
     final, borra), siempre con opción de deshacer;
