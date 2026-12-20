@@ -1224,3 +1224,16 @@ main.app-view.view-underlay .catalog-fab-group {
 #ingredient-body .settings-group-title {
   margin-top: 22px;
 }
+
+.ingview-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.4;
+  padding-left: 56px;
+}
+
+.ingview-value {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
