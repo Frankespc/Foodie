@@ -2,17 +2,18 @@
 // llama en cada país y en inglés, sus variantes, tus recetas que lo usan
 // (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=110';
-import { t } from './i18n.js?v=110';
-import { escapeHtml, normalizeText } from './utils.js?v=110';
-import { getAllRecipes } from './db.js?v=110';
-import { switchTab } from './navigation.js?v=110';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=110';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=110';
-import { findSameItem } from './search.js?v=110';
-import { ingredientLines } from './organizer.js?v=110';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=110';
-import { openRecipeDetail } from './recipe-detail.js?v=110';
+import { state } from './state.js?v=111';
+import { t } from './i18n.js?v=111';
+import { escapeHtml, normalizeText } from './utils.js?v=111';
+import { getAllRecipes } from './db.js?v=111';
+import { switchTab } from './navigation.js?v=111';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=111';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=111';
+import { findSameItem } from './search.js?v=111';
+import { getMeasure } from './measures.js?v=111';
+import { ingredientLines } from './organizer.js?v=111';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=111';
+import { openRecipeDetail } from './recipe-detail.js?v=111';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -84,6 +85,67 @@ function namesHtml(ing, shown) {
   return html;
 }
 
+// ----- Conservación, sustitutos y equivalencias -----
+const PLACE_ICON = { nevera: '🧊', congelador: '❄️', despensa: '🫙', encimera: '🏠', fresco: '🌑' };
+
+// «1-2d» → «1–2 días»; «1s» → «1 semana»; «nunca» → «No caduca».
+function durationText(code) {
+  if (code === 'nunca') return t('keep_never');
+  const m = String(code).match(/^(\d+)(?:-(\d+))?([dsma])$/);
+  if (!m) return code;
+  const [, a, b, unit] = m;
+  const many = Number(b || a) !== 1;
+  return `${b ? `${a}–${b}` : a} ${t(`keep_unit_${unit}`, many)}`;
+}
+
+function keepRow(icon, text) {
+  return `<div class="settings-row ingview-row"><span class="ingview-emoji" aria-hidden="true">${icon}</span><span class="ingview-name">${escapeHtml(text)}</span></div>`;
+}
+
+function keepHtml(ing) {
+  const k = ing.conservar;
+  if (!k) return '';
+  const lang = langNow();
+  const rows = [keepRow(PLACE_ICON[k.lugar], `${t(`keep_place_${k.lugar}`)} · ${durationText(k.dura)}`)];
+  if (k.abierto) rows.push(keepRow(PLACE_ICON[k.abierto.lugar], t('keep_opened', t(`keep_place_${k.abierto.lugar}`).toLocaleLowerCase(), durationText(k.abierto.dura))));
+  if (k.congelar) rows.push(keepRow(PLACE_ICON.congelador, `${t('keep_place_congelador')} · ${durationText(k.congelar)}`));
+  else if (k.congelar === false) rows.push(keepRow(PLACE_ICON.congelador, t('keep_no_freeze')));
+  if (k.nota) rows.push(`<div class="settings-row ingview-row ingview-note">${escapeHtml(k.nota[lang])}</div>`);
+  return `<div class="settings-group-title">${escapeHtml(t('ingview_keep'))}</div><div class="settings-group">${rows.join('')}</div>`;
+}
+
+function substitutesHtml(ing) {
+  const list = ing.sustitutos || [];
+  if (!list.length) return '';
+  const lang = langNow();
+  const rows = list.map((s) => {
+    const ref = s.id ? getIngredient(s.id) : null;
+    const icon = ref ? (ref.emoji || getIngredient(ref.de)?.emoji || '🔁') : '🔁';
+    const inner = `<span class="ingview-emoji" aria-hidden="true">${icon}</span><span class="ingview-name">${escapeHtml(s[lang])}</span>`;
+    return ref
+      ? `<button type="button" class="settings-row settings-row-button ingview-row" data-ingredient-id="${escapeHtml(ref.id)}">${inner}<svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>`
+      : `<div class="settings-row ingview-row">${inner}</div>`;
+  });
+  return `<div class="settings-group-title">${escapeHtml(t('ingview_substitutes'))}</div><div class="settings-group">${rows.join('')}</div>`;
+}
+
+// «1 taza ≈ 120 g», «1 taza (compacta) ≈ 213 g», «1 cebolla (mediana) ≈ 150 g»,
+// «1 limón ≈ 45 ml de jugo».
+function equivalencesHtml(ing) {
+  const list = ing.equivalencias || [];
+  if (!list.length) return '';
+  const lang = langNow();
+  const rows = list.map((e) => {
+    const what = e.medida === 'u' ? ing[lang].toLocaleLowerCase() : (getMeasure(e.medida)?.[lang] || e.medida);
+    const note = e.nota?.[lang] || '';
+    const after = /^(de|of) /.test(note);
+    const left = `1 ${what}${note && !after ? ` (${note})` : ''}`;
+    const right = `≈ ${e.g ? `${e.g} g` : `${e.ml} ml`}${note && after ? ` ${note}` : ''}`;
+    return `<div class="settings-row ingview-row ingview-plain"><span class="ingview-name">${escapeHtml(left)}</span><span class="ingview-value">${escapeHtml(right)}</span></div>`;
+  });
+  return `<div class="settings-group-title">${escapeHtml(t('ingview_equivalences'))}</div><div class="settings-group">${rows.join('')}</div>`;
+}
+
 function familyHtml(ing) {
   const lang = langNow();
   const parent = ing.de ? getIngredient(ing.de) : null;
@@ -142,7 +204,7 @@ export async function renderIngredientView() {
     <div class="settings-group-title">${escapeHtml(t('ingview_your_recipes'))}</div>
     ${recipesHtml}
     <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>
-    ${ing ? namesHtml(ing, name) + familyHtml(ing) : ''}`;
+    ${ing ? keepHtml(ing) + substitutesHtml(ing) + equivalencesHtml(ing) + namesHtml(ing, name) + familyHtml(ing) : ''}`;
 }
 
 // Desde Groceries: el texto tal como está en la lista.

@@ -39,6 +39,8 @@ const units = new Set(data.unidades);
 const cats = new Set(data.categorias.map((c) => c.id));
 const ambiguous = new Set(Object.keys(data.ambiguos || {}).map(key));
 const byId = new Map();
+const ids = new Set(data.ingredientes.map((i) => i.id));
+const measureIds = new Set(JSON.parse(readFileSync(new URL('../data/medidas.json', import.meta.url), 'utf8')).medidas.map((m) => m.id));
 
 for (const ing of data.ingredientes) {
   const where = `«${ing.id}»`;
@@ -52,6 +54,31 @@ for (const ing of data.ingredientes) {
   if (ing.genero !== undefined && !['f', 'm'].includes(ing.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
   if (ing.compuesto !== undefined && ing.compuesto !== true) err(`${where}: «compuesto» solo puede ser true`);
   if (ing.raiz !== undefined && !(typeof ing.raiz?.es === 'string' && typeof ing.raiz?.en === 'string')) err(`${where}: «raiz» necesita «es» y «en»`);
+  // Conservación, sustitutos y equivalencias (vista del ingrediente).
+  const bilingual = (x) => x && typeof x.es === 'string' && x.es && typeof x.en === 'string' && x.en;
+  const DURA = /^(\d+(-\d+)?[dsma]|nunca)$/;
+  const LUGARES = ['nevera', 'despensa', 'encimera', 'fresco', 'congelador'];
+  const checkKeep = (k, label) => {
+    if (!LUGARES.includes(k?.lugar)) err(`${where}: ${label} «lugar» tiene que ser ${LUGARES.join(', ')}`);
+    if (!DURA.test(k?.dura || '')) err(`${where}: ${label} «dura» como «1-2d», «3s», «6m», «2a» o «nunca»`);
+  };
+  if (ing.conservar !== undefined) {
+    const k = ing.conservar;
+    checkKeep(k, '«conservar»:');
+    if (k.congelar !== undefined && k.congelar !== false && !DURA.test(k.congelar)) err(`${where}: «congelar» es una duración o false`);
+    if (k.abierto !== undefined) checkKeep(k.abierto, '«conservar.abierto»:');
+    if (k.nota !== undefined && !bilingual(k.nota)) err(`${where}: la nota de «conservar» necesita «es» y «en»`);
+  }
+  for (const s of ing.sustitutos || []) {
+    if (!bilingual(s)) err(`${where}: cada sustituto necesita «es» y «en»`);
+    if (s.id !== undefined && !ids.has(s.id)) err(`${where}: el sustituto «${s.id}» no es un ingrediente`);
+    if (s.id === ing.id) err(`${where}: no puede sustituirse a sí mismo`);
+  }
+  for (const e of ing.equivalencias || []) {
+    if (!measureIds.has(e.medida)) err(`${where}: la equivalencia usa la medida «${e.medida}», que no existe`);
+    if (!(e.g > 0) && !(e.ml > 0)) err(`${where}: cada equivalencia necesita «g» o «ml»`);
+    if (e.nota !== undefined && !bilingual(e.nota)) err(`${where}: la nota de la equivalencia necesita «es» y «en»`);
+  }
   for (const lang of ['es', 'en']) {
     const pl = ing[`${lang}_plural`];
     if (pl !== undefined && (typeof pl !== 'string' || !pl.trim() || pl.split(' ').length !== ing[lang].split(' ').length)) err(`${where}: «${lang}_plural» tiene que ser el nombre en plural, con las mismas palabras`);

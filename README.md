@@ -54,7 +54,8 @@ servidor, y la app abre también sin internet.
   - tocar un ingrediente abre su vista: cómo se llama en cada país (con su
     bandera) y en inglés, de qué es variante y sus variantes, tus recetas que
     lo llevan (primero las que puedes cocinar ya), buscar más recetas con él,
-    y añadirlo a Groceries o quitarlo. Sale del diccionario y de tus recetas.
+    cómo conservarlo, sus sustitutos y equivalencias (1 taza ≈ 120 g), y
+    añadirlo a Groceries o quitarlo. Sale del diccionario y de tus recetas.
 - **Ajustes:**
   - idioma (español / inglés);
   - Atajos de Apple;
@@ -168,6 +169,19 @@ validador avisa: si sin ella queda el nombre, sobra (el limpiador ya entiende
 no, va en `frases`, con `rasgo` si se conserva al traducir («red pepper» →
 pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
 («manjar blanco», «hot dog»).
+
+**Para la vista de cada ingrediente** (comprobado por el validador):
+
+- `conservar`: `lugar` (nevera, despensa, encimera, fresco, congelador),
+  `dura` («1-2d», «3s», «6m», «2a» o «nunca»), `congelar` (una duración o
+  `false` si no se congela bien), `abierto` (dónde y cuánto, una vez
+  abierto) y `nota` en español e inglés. Valores aproximados, de las guías
+  habituales de conservación (como USDA FoodKeeper).
+- `sustitutos`: lista de `{ es, en }`; con `id` si el sustituto está en el
+  diccionario (en la vista se puede abrir).
+- `equivalencias`: `{ medida, g }` o `{ medida, ml }` con `nota` opcional:
+  1 taza de harina ≈ 120 g, 1 diente de ajo ≈ 5 g. `medida` es un id de
+  `data/medidas.json` (`u` = una pieza mediana).
 
 Lo que el limpiador necesita saber del idioma también está en los
 diccionarios, no en el código: `genero` en los ingredientes cuyo final no
