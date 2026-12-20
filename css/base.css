@@ -416,7 +416,7 @@ main.app-view.view-underlay.dragging::after {
 }
 
 .btn-send-missing {
-  margin-top: 8px;
+  margin-bottom: 10px;
   background: var(--status-miss-bg);
   color: var(--orange-text);
   border: none;
