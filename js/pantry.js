@@ -1,10 +1,10 @@
-import { state } from './state.js?v=119';
-import { t } from './i18n.js?v=119';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=119';
-import { updateCatalogCountPill } from './navigation.js?v=119';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=119';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=119';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=119';
+import { state } from './state.js?v=120';
+import { t } from './i18n.js?v=120';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=120';
+import { updateCatalogCountPill } from './navigation.js?v=120';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=120';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, ingredientPhotoHtml } from './ingredients.js?v=120';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=120';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -93,7 +93,7 @@ export function getMissingIngredients(ingredients = []) {
 // Huevos y lácteos, Verduras…); lo que no está en el diccionario va en
 // «Otros». group (fresh = nevera, produce = verduras y frutas, dry =
 // despensa) solo ordena los chips de Home.
-const PANTRY_UNKNOWN = { cat: null, group: 'dry', emoji: '🧺' };
+const PANTRY_UNKNOWN = { id: null, cat: null, group: 'dry', emoji: '🧺' };
 
 // Grupo y emoji de cada producto, en caché: Groceries se vuelve a pintar con
 // cada letra del buscador y los productos no cambian.
@@ -111,7 +111,7 @@ export function classifyPantryItem(item) {
 
 function classifyPantryItemUncached(item) {
   const hit = classifyIngredientText(item);
-  return hit ? { cat: hit.cat, group: hit.group, emoji: hit.emoji } : PANTRY_UNKNOWN;
+  return hit ? { id: hit.id, cat: hit.cat, group: hit.group, emoji: hit.emoji } : PANTRY_UNKNOWN;
 }
 
 // Chips de Home: salen de lo que hay en Groceries (proteínas primero, luego
@@ -208,12 +208,12 @@ function suggestionNote(s) {
 
 // Una fila de la lista: deslizar a la izquierda enseña «Borrar»; tocarla abre
 // la vista del ingrediente.
-function pantryRowHtml({ item, idx, emoji }) {
+function pantryRowHtml({ item, idx, emoji, id }) {
   return `
     <div class="swipe-row" data-pantry-index="${idx}">
       <button type="button" class="swipe-delete" data-action="delete-pantry" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
       <div class="catalog-item-card swipe-card">
-        <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
+        <div class="catalog-item-badge" aria-hidden="true">${emoji}${ingredientPhotoHtml(id)}</div>
         <div class="catalog-item-body">
           <div class="catalog-item-title">${escapeHtml(item)}</div>
         </div>
@@ -249,7 +249,7 @@ export function renderPantry() {
     groups.set(null, { label: t('pantry_group_other'), items: [] });
     state.pantry.forEach((item, idx) => {
       const info = classifyPantryItem(item);
-      (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji });
+      (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji, id: info.id });
     });
     let html = '';
     groups.forEach((g) => {
@@ -274,7 +274,7 @@ export function renderPantry() {
     if (normalizeText(item).split(' ').some((w) => w.startsWith(query))) found.add(idx);
   });
   const inList = [...found].sort((x, y) => x - y).map((idx) => ({
-    item: state.pantry[idx], idx, emoji: classifyPantryItem(state.pantry[idx]).emoji,
+    item: state.pantry[idx], idx, emoji: classifyPantryItem(state.pantry[idx]).emoji, id: classifyPantryItem(state.pantry[idx]).id,
   }));
   const haveIds = new Set(state.pantry.flatMap((item) => [...idsOf(item).own]));
   const suggestions = several ? [] : suggestIngredients(lastPart, lang, 8)
@@ -299,7 +299,7 @@ export function renderPantry() {
             const strong = /^(Completa|Completes)/.test(note);
             return `
             <div class="catalog-item-card pantry-suggestion" data-action="add-suggestion" data-name="${escapeHtml(s.name)}" role="button" tabindex="0">
-              <div class="catalog-item-badge" aria-hidden="true">${s.emoji}</div>
+              <div class="catalog-item-badge" aria-hidden="true">${s.emoji}${ingredientPhotoHtml(s.id)}</div>
               <div class="catalog-item-body">
                 <div class="catalog-item-title">${escapeHtml(s.name)}</div>
                 ${note ? `<div class="catalog-item-sub${strong ? ' pantry-completes' : ''}">${escapeHtml(note)}</div>` : ''}

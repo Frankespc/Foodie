@@ -46,7 +46,8 @@ servidor, y la app abre también sin internet.
   - la pantalla no se apaga mientras está abierto.
 - **Groceries:**
   - ingredientes agrupados por categoría (carnes, lácteos, verduras…), cada
-    uno con su icono;
+    uno con su foto (de TheMealDB; se guarda al verla y después sale sin
+    internet) o, si no hay, su emoji;
   - al escribir («Buscar o añadir…»), primero sale lo que ya tienes y
     coincide; después, para añadir, ingredientes del diccionario (nombres de
     cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,
@@ -182,6 +183,10 @@ pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
 («manjar blanco», «hot dog»).
 
 **Para la vista de cada ingrediente** (comprobado por el validador):
+
+- `foto`: nombre del ingrediente en TheMealDB; la foto es
+  `themealdb.com/images/ingredients/<foto>-Small.png`. Sin `foto`, o si no
+  carga, se ve el emoji.
 
 - `conservar`: `lugar` (nevera, despensa, encimera, fresco, congelador),
   `dura` («1-2d», «3s», «6m», «2a» o «nunca»), `congelar` (una duración o
