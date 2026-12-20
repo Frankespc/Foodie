@@ -675,3 +675,154 @@ html.cook-open body {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Ingredientes: lista vertical, un ingrediente por fila (icono, línea y
+   ✓ verde si lo tienes o «Falta» en naranja). */
+.ings-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.ing-row.ing-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ing-row + .ing-row {
+  border-top: 1px solid var(--border);
+}
+
+.ing-row-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.ing-row-icon .emoji-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.ing-row-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ing-row-have {
+  flex-shrink: 0;
+  color: var(--green-text);
+  display: inline-flex;
+}
+
+.ing-row-have svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ing-row-need {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--status-miss-bg);
+  color: var(--status-miss-text);
+}
+
+.ing-row.checked {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+/* Utensilios con su icono 3D. */
+.ing-tag.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tool-icon .emoji-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* «Faltan N ingredientes · Ya los tengo» */
+.detail-missing-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px 12px 16px;
+  margin: 4px 0 10px;
+  border-radius: 14px;
+  background: var(--status-miss-bg);
+  color: var(--status-miss-text);
+  font-weight: 600;
+}
+
+.detail-have-btn {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: var(--orange);
+  color: #ffffff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.detail-have-btn:active {
+  transform: scale(0.96);
+}
+
+/* Menú «…» de la barra de la receta (mismo estilo que el del filtro). */
+.nav-more {
+  position: relative;
+}
+
+.nav-more .filter-menu {
+  top: calc(100% + 8px);
+  right: 0;
+}
+
+.nav-more .back-btn svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.menu-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.filter-option.menu-danger {
+  color: #ff453a;
+}
+
+#detail-quick-actions.hidden {
+  display: none;
+}

@@ -1,11 +1,11 @@
-import { state } from './state.js?v=127';
-import { t } from './i18n.js?v=127';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=127';
-import { updateCatalogCountPill } from './navigation.js?v=127';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=127';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=127';
-import { iconHtml } from './icons.js?v=127';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=127';
+import { state } from './state.js?v=128';
+import { t } from './i18n.js?v=128';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=128';
+import { updateCatalogCountPill } from './navigation.js?v=128';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=128';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, getIngredient } from './ingredients.js?v=128';
+import { iconHtml } from './icons.js?v=128';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=128';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -462,6 +462,37 @@ export async function removePantry(index, onChange) {
       // Volver a ponerlo en su sitio, salvo que se haya añadido de nuevo.
       if (findSameItem(state.pantry, removed) !== -1) return;
       state.pantry.splice(Math.min(index, state.pantry.length), 0, removed);
+      savePantry();
+      await onChange?.();
+    }
+  });
+  await onChange?.();
+}
+
+// «Ya los tengo» en una receta: añade a Groceries los ingredientes que
+// faltaban, con su nombre del diccionario («2 tazas de arroz» → Arroz). Las
+// líneas que no reconoce se saltan. Avisa con Deshacer.
+export async function addMissingToPantry(lines, onChange) {
+  const lang = state.currentLang === 'en' ? 'en' : 'es';
+  const added = [];
+  for (const line of lines) {
+    const hit = classifyIngredientText(line);
+    const ing = hit && getIngredient(hit.id);
+    if (!ing) continue;
+    const name = capitalizeFirst(ing[lang]);
+    if (findSameItem(state.pantry, name) !== -1 || findSameItem(added, name) !== -1) continue;
+    added.push(name);
+  }
+  if (!added.length) {
+    showToast(t('toast_have_none'));
+    return;
+  }
+  state.pantry.unshift(...added);
+  savePantry();
+  showToast(t('toast_have_added', added.length), {
+    label: t('toast_undo'),
+    onClick: async () => {
+      state.pantry = state.pantry.filter((x) => !added.includes(x));
       savePantry();
       await onChange?.();
     }

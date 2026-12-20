@@ -1,4 +1,4 @@
-import { state } from './state.js?v=127';
+import { state } from './state.js?v=128';
 
 export const I18N = {
   es: {
@@ -13,6 +13,13 @@ export const I18N = {
     aria_clear_filter: (f) => `Quitar filtro: ${f}`,
     filter_ready: 'Listas para cocinar',
     filter_ready_short: 'Listas',
+    btn_have_missing: 'Ya los tengo',
+    toast_have_added: (n) => (n === 1 ? 'Añadido 1 ingrediente a Groceries' : `Añadidos ${n} ingredientes a Groceries`),
+    toast_have_none: 'No reconocí esos ingredientes',
+    ing_have: 'Lo tienes',
+    ing_need: 'Falta',
+    aria_more: 'Más opciones',
+    menu_delete_rec: 'Eliminar receta',
     empty_ready: 'Ninguna receta está lista con lo que tienes',
     aria_add_ingredient: 'Añadir ingrediente',
     nav_recipes: 'Recetario',
@@ -217,6 +224,13 @@ export const I18N = {
     aria_clear_filter: (f) => `Remove filter: ${f}`,
     filter_ready: 'Ready to cook',
     filter_ready_short: 'Ready',
+    btn_have_missing: 'I have them',
+    toast_have_added: (n) => (n === 1 ? 'Added 1 ingredient to Groceries' : `Added ${n} ingredients to Groceries`),
+    toast_have_none: "Couldn't recognize those ingredients",
+    ing_have: 'You have it',
+    ing_need: 'Missing',
+    aria_more: 'More options',
+    menu_delete_rec: 'Delete recipe',
     empty_ready: 'No recipe is ready with what you have',
     aria_add_ingredient: 'Add ingredient',
     nav_recipes: 'Cookbook',
