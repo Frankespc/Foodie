@@ -1,10 +1,10 @@
-import { t } from './i18n.js?v=129';
-import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=129';
-import { hasIngredient } from './pantry.js?v=129';
-import { quantityRanges } from './measures.js?v=129';
-import { ingredientLines, isSectionLine } from './organizer.js?v=129';
-import { classifyIngredientText, idsOf } from './ingredients.js?v=129';
-import { iconHtml } from './icons.js?v=129';
+import { t } from './i18n.js?v=130';
+import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=130';
+import { hasIngredient } from './pantry.js?v=130';
+import { quantityRanges } from './measures.js?v=130';
+import { ingredientLines, isSectionLine } from './organizer.js?v=130';
+import { classifyIngredientText, idsOf } from './ingredients.js?v=130';
+import { iconHtml } from './icons.js?v=130';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -255,7 +255,8 @@ function setActiveStep(index) {
   if (bar) bar.style.width = `${((currentStep + 1) / n) * 100}%`;
   const prev = overlay.querySelector('[data-cook-nav="prev"]');
   const next = overlay.querySelector('[data-cook-nav="next"]');
-  if (prev) { prev.textContent = t('cook_prev'); prev.disabled = currentStep === 0; }
+  // «Anterior» solo aparece a partir del segundo paso.
+  if (prev) { prev.textContent = t('cook_prev'); prev.hidden = currentStep === 0; }
   if (next) next.textContent = currentStep >= n - 1 ? t('cook_finish') : t('cook_next');
 }
 
@@ -346,11 +347,11 @@ export function openCookingOverlay(rec, onClose) {
     }).join('') + '<div class="cook-steps-end" aria-hidden="true"></div>'
     : `<p class="cook-empty">${escapeHtml(t('cook_no_steps'))}</p>`;
 
-  // Ingredientes con sus secciones («Para el pollo») e icono, como en la receta.
+  // Ingredientes con sus secciones («Para el pollo»); sin iconos, para no
+  // distraer mientras se cocina.
   const ingRow = (ing) => `
         <button type="button" class="cook-ing">
           <span class="cook-check" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
-          <span class="cook-ing-icon" aria-hidden="true">${iconHtml(classifyIngredientText(ing)?.emoji || '🛒')}</span>
           <span class="cook-ing-text">${withQuantities(ing)}</span>
           ${hasIngredient(ing) ? '' : `<span class="cook-ing-miss">${escapeHtml(t('cook_missing'))}</span>`}
         </button>`;

@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=129';
-import { t } from './i18n.js?v=129';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=129';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=129';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=129';
-import { classifyIngredientText } from './ingredients.js?v=129';
-import { iconHtml } from './icons.js?v=129';
-import { switchTab, goBack } from './navigation.js?v=129';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=129';
-import { utensilsOfRecipe } from './utensils.js?v=129';
-import { ingredientLines, isSectionLine } from './organizer.js?v=129';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=129';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=129';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=129';
-import { rememberRecent, renderHomeSections } from './home.js?v=129';
+import { state } from './state.js?v=130';
+import { t } from './i18n.js?v=130';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=130';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=130';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=130';
+import { classifyIngredientText } from './ingredients.js?v=130';
+import { iconHtml } from './icons.js?v=130';
+import { switchTab, goBack } from './navigation.js?v=130';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=130';
+import { utensilsOfRecipe } from './utensils.js?v=130';
+import { ingredientLines, isSectionLine } from './organizer.js?v=130';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=130';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=130';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=130';
+import { rememberRecent, renderHomeSections } from './home.js?v=130';
 
 let screenWakeLock = null;
 
