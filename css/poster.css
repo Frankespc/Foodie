@@ -1043,3 +1043,17 @@ html.cook-open body {
 .cook-step-ing.no-icon {
   padding-left: 12px;
 }
+
+/* Medida después del ingrediente, en gris */
+.ing-row-measure {
+  flex-shrink: 0;
+  max-width: 45%;
+  color: var(--muted);
+  font-size: 15px;
+  text-align: right;
+}
+
+/* Equipo: filas sin estado */
+.tool-row {
+  min-height: 44px;
+}

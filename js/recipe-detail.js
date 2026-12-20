@@ -1,20 +1,18 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=131';
-import { t } from './i18n.js?v=131';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=131';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=131';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=131';
-import { classifyIngredientText, ownEmoji } from './ingredients.js?v=131';
-import { iconHtml } from './icons.js?v=131';
-import { switchTab, goBack } from './navigation.js?v=131';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=131';
-import { utensilsOfRecipe } from './utensils.js?v=131';
-import { ingredientLines, isSectionLine } from './organizer.js?v=131';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=131';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=131';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=131';
-import { rememberRecent, renderHomeSections } from './home.js?v=131';
+import { state } from './state.js?v=132';
+import { t } from './i18n.js?v=132';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=132';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=132';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=132';
+import { switchTab, goBack } from './navigation.js?v=132';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=132';
+import { utensilsOfRecipe } from './utensils.js?v=132';
+import { ingredientLines, isSectionLine } from './organizer.js?v=132';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=132';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=132';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=132';
+import { rememberRecent, renderHomeSections } from './home.js?v=132';
 
 let screenWakeLock = null;
 
@@ -153,17 +151,15 @@ function renderDetailIngredients(rec) {
   if (ingsEl) {
     // Cada título de sección («Para la salsa:») abre un grupo; las líneas que
     // solo nombran utensilios van en su propia sección.
-    // Un ingrediente por fila: icono, la línea y si lo tienes (✓ verde) o te
-    // falta («Falta» en naranja). Tocar la fila la tacha.
+    // Un ingrediente por fila: primero el ingrediente, después la medida, y
+    // si lo tienes (✓ verde) o te falta («Falta» en naranja). Tocar la fila
+    // la tacha.
     const tag = (ing) => {
       const have = hasIngredient(ing);
-      // Solo su icono propio; si lo comparte con otro ingrediente, el hueco
-      // queda vacío (la lista sigue alineada).
-      const hit = classifyIngredientText(ing);
-      const emoji = hit ? ownEmoji(hit.id) : null;
+      const { name, measure } = splitNameMeasure(ing);
       return `<div class="ing-row ing-tag ${have ? 'have' : 'need'}" role="button" tabindex="0">
-        <span class="ing-row-icon" aria-hidden="true">${emoji ? iconHtml(emoji) : ''}</span>
-        <span class="ing-row-text">${escapeHtml(ing)}</span>
+        <span class="ing-row-text">${escapeHtml(name)}</span>
+        ${measure ? `<span class="ing-row-measure">${escapeHtml(measure)}</span>` : ''}
         ${have ? `<span class="ing-row-have" aria-label="${escapeHtml(t('ing_have'))}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>` : `<span class="ing-row-need">${escapeHtml(t('ing_need'))}</span>`}
       </div>`;
     };
@@ -177,8 +173,9 @@ function renderDetailIngredients(rec) {
       } else if (ingredientLines([line]).length) group.push(line);
     });
     flush();
+    // Equipo: lista como la de ingredientes, un utensilio por fila.
     const tools = utensilsOfRecipe(rec, state.currentLang)
-      .map((u) => `<span class="ing-tag tool"><span class="tool-icon" aria-hidden="true">${iconHtml(u.emoji)}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
+      .map((u) => `<div class="ing-row ing-tag tool-row"><span class="ing-row-text">${escapeHtml(capitalize(u.name))}</span></div>`)
       .join('');
     // El selector solo aparece si hay alguna cantidad que ajustar.
     const scalable = (rec.ingredientes || []).some((l) => parseQuantity(l).amount !== null);
@@ -193,8 +190,22 @@ function renderDetailIngredients(rec) {
       ? `<button type="button" class="btn-original" data-action="toggle-original">${escapeHtml(t(showOriginal ? 'detail_show_clean' : 'detail_show_original'))}</button>`
       : '';
     ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>${original}`
-      + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div>${tools}</div>` : '');
+      + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div class="ings-list">${tools}</div>` : '');
   }
+}
+
+const capitalize = (s) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
+
+// «2 tazas de arroz» → { name: 'Arroz', measure: '2 tazas' };
+// «1 cebolla picada» → { name: 'Cebolla picada', measure: '1' };
+// «sal» → { name: 'Sal', measure: '' }.
+export function splitNameMeasure(line) {
+  const text = String(line ?? '').trim();
+  const { amount, unit, rest } = parseQuantity(text);
+  if ((amount === null && !unit) || !rest || !text.endsWith(rest)) return { name: capitalize(text), measure: '' };
+  const measure = text.slice(0, text.length - rest.length).trim().replace(/\s+(de|del|of)$/i, '');
+  const name = rest.replace(/^(de|del|of)\s+/i, '').trim();
+  return name ? { name: capitalize(name), measure } : { name: capitalize(text), measure: '' };
 }
 
 export function openRecipeDetailObject(rec) {
