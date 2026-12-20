@@ -1,14 +1,14 @@
-import { state } from './state.js?v=125';
-import { t } from './i18n.js?v=125';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=125';
-import { iconHtml } from './icons.js?v=125';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=125';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=125';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=125';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=125';
-import { searchRecipes } from './search.js?v=125';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=125';
-import { renderHomeSections } from './home.js?v=125';
+import { state } from './state.js?v=126';
+import { t } from './i18n.js?v=126';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=126';
+import { iconHtml } from './icons.js?v=126';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=126';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=126';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=126';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=126';
+import { searchRecipes } from './search.js?v=126';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=126';
+import { renderHomeSections } from './home.js?v=126';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -294,9 +294,13 @@ export function updateFilterUi() {
   if (!box) return;
   const pills = [];
   if (state.currentFilter !== 'todas') pills.push(['cat', t(FILTER_LABEL[state.currentFilter] || 'cat_all')]);
-  if (state.readyOnly) pills.push(['ready', t('filter_ready')]);
+  if (state.readyOnly) pills.push(['ready', t('filter_ready_short')]);
   box.innerHTML = pills.map(([k, label]) => `<button type="button" class="filter-pill" data-clear-filter="${k}" aria-label="${escapeHtml(t('aria_clear_filter', label))}">${escapeHtml(label)}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`).join('');
   box.classList.toggle('hidden', pills.length === 0);
+  // Con filtros dentro de la barra queda menos sitio: texto de ayuda corto.
+  const input = document.getElementById('rec-search');
+  // Con dos filtros no cabe ni el corto: sin texto de ayuda.
+  if (input) input.placeholder = pills.length > 1 ? '' : t(pills.length ? 'rec_placeholder_short' : 'rec_placeholder');
 }
 
 // clearAll: «Todas» en el menú (o «Ver todas») quita también «Listas para

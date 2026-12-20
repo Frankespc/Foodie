@@ -1,4 +1,4 @@
-import { state } from './state.js?v=125';
+import { state } from './state.js?v=126';
 
 export const I18N = {
   es: {
@@ -12,6 +12,7 @@ export const I18N = {
     aria_filter: 'Filtrar',
     aria_clear_filter: (f) => `Quitar filtro: ${f}`,
     filter_ready: 'Listas para cocinar',
+    filter_ready_short: 'Listas',
     empty_ready: 'Ninguna receta está lista con lo que tienes',
     aria_add_ingredient: 'Añadir ingrediente',
     nav_recipes: 'Recetario',
@@ -21,6 +22,7 @@ export const I18N = {
     home_rec_unit: 'recetas',
     home_groc_unit: 'ingredientes',
     rec_placeholder: 'Buscar platillo o ingrediente...',
+    rec_placeholder_short: 'Buscar...',
     groc_search_placeholder: 'Buscar o añadir...',
     cat_all: 'Todas',
     cat_main: 'Plato fuerte',
@@ -213,6 +215,7 @@ export const I18N = {
     aria_filter: 'Filter',
     aria_clear_filter: (f) => `Remove filter: ${f}`,
     filter_ready: 'Ready to cook',
+    filter_ready_short: 'Ready',
     empty_ready: 'No recipe is ready with what you have',
     aria_add_ingredient: 'Add ingredient',
     nav_recipes: 'Cookbook',
@@ -222,6 +225,7 @@ export const I18N = {
     home_rec_unit: 'recipes',
     home_groc_unit: 'ingredients',
     rec_placeholder: 'Search dishes or ingredients...',
+    rec_placeholder_short: 'Search...',
     groc_search_placeholder: 'Search or add...',
     cat_all: 'All',
     cat_main: 'Main dish',
