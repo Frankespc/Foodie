@@ -51,7 +51,7 @@ export function enableSwipeToDelete(container, onDelete, isDisabled = () => fals
     const r = e.target.closest('.swipe-row');
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     if (openRow && openRow !== r) closeOpenRow();
-    if (!r || isDisabled() || e.target.closest('.swipe-delete, .pantry-minus')) return;
+    if (!r || isDisabled() || e.target.closest('.swipe-delete')) return;
     row = r;
     startX = e.clientX;
     startY = e.clientY;

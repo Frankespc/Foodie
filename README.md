@@ -44,15 +44,18 @@ servidor, y la app abre también sin internet.
 - **Groceries:**
   - ingredientes agrupados (proteínas y lácteos, verduras y frutas, despensa),
     cada uno con su icono;
-  - al escribir, sugiere ingredientes del diccionario (nombres de cada país,
-    en inglés y con erratas pequeñas: «cacah» → Cacahuate, «maisena» →
-    Maicena); se añaden tocando la sugerencia o con Intro, y varios a la vez
-    separados por comas («tomate, cebolla, ajo»); al añadir se esconde el
-    teclado, y el «+» de la barra (siempre visible) vuelve al campo desde
-    cualquier punto de la lista;
+  - al escribir («Buscar o añadir…»), primero sale lo que ya tienes y
+    coincide; después, para añadir, ingredientes del diccionario (nombres de
+    cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,
+    «maisena» → Maicena) con lo que aportan según tus recetas («Completa 2
+    recetas», «Lo usan 3 de tus recetas»); al final, «Añadir «…» tal cual»
+    para lo que no está en el diccionario;
+  - Intro añade (con el nombre bien escrito si coincide con el diccionario),
+    y varios a la vez separados por comas («tomate, cebolla, ajo»); al añadir
+    se esconde el teclado, y la lupa de la barra (siempre visible) vuelve al
+    campo desde cualquier punto de la lista;
   - se borran deslizando a la izquierda (a medias enseña «Borrar»; hasta el
-    final, borra) o con «Editar» (junto al número de ingredientes), que pone un ⊖ en cada uno para quitar
-    varios seguidos; siempre con opción de deshacer;
+    final, borra), siempre con opción de deshacer;
   - tocar un ingrediente abre su vista: cómo se llama en cada país (con su
     bandera) y en inglés, de qué es variante y sus variantes, tus recetas que
     lo llevan (primero las que puedes cocinar ya), buscar más recetas con él,
@@ -107,7 +110,7 @@ js/recipes.js     Recetario: lista, búsqueda, filtros, «Sorpréndeme» y guard
 js/recipe-detail.js  Página de una receta: raciones, ingredientes, modo cocina, guardar, borrar y compartir
 js/home.js        Inicio: saludo, «Con lo que tienes» y «Recientes»
 js/cooking.js     Modo cocina
-js/pantry.js      Groceries (sugerencias al escribir, modo Editar), grupos e iconos, chips de Home y coincidencia de ingredientes
+js/pantry.js      Groceries (búsqueda con sugerencias y lo que aportan a tus recetas), grupos e iconos, chips de Home y coincidencia de ingredientes
 js/swipe.js       Deslizar una fila a la izquierda para borrarla
 js/ingredient-view.js  Vista de un ingrediente: nombres, variantes y tus recetas con él
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
