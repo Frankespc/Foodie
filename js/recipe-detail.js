@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=133';
-import { t } from './i18n.js?v=133';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=133';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=133';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=133';
-import { switchTab, goBack } from './navigation.js?v=133';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=133';
-import { utensilsOfRecipe } from './utensils.js?v=133';
-import { ingredientLines, isSectionLine } from './organizer.js?v=133';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=133';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=133';
-import { stripPreparation } from './cleaner.js?v=133';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=133';
-import { rememberRecent, renderHomeSections } from './home.js?v=133';
+import { state } from './state.js?v=134';
+import { t } from './i18n.js?v=134';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=134';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=134';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=134';
+import { switchTab, goBack } from './navigation.js?v=134';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=134';
+import { utensilsOfRecipe } from './utensils.js?v=134';
+import { ingredientLines, isSectionLine } from './organizer.js?v=134';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=134';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=134';
+import { stripPreparation } from './cleaner.js?v=134';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=134';
+import { rememberRecent, renderHomeSections } from './home.js?v=134';
 
 let screenWakeLock = null;
 
@@ -133,12 +133,11 @@ function renderDetailIngredients(rec) {
   const lines = currentDetailIngredients();
   const missing = getMissingIngredients(lines);
 
-  const statusEl = document.getElementById('detail-rec-status');
-  if (statusEl) {
-    // Cuáles faltan ya se ve en la lista (en naranja): aquí solo cuántos y
-    // «Ya los tengo» para añadirlos a Groceries de un toque.
-    statusEl.innerHTML = missing.length === 0
-      ? `<div class="detail-ready-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</div>`
+  // Justo debajo de la lista de ingredientes. Cuáles faltan ya se ve en la
+  // lista (en naranja): aquí solo cuántos y «Ya los tengo» para añadirlos a
+  // Groceries de un toque.
+  const statusHtml = missing.length === 0
+      ? `<div class="detail-ready-line"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('detail_have_all'))}</div>`
       : `
         <div class="detail-missing-line">
           <span>${escapeHtml(t('status_missing', missing.length))}</span>
@@ -146,7 +145,6 @@ function renderDetailIngredients(rec) {
         </div>
         ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
       `;
-  }
 
   const ingsEl = document.getElementById('detail-rec-ings');
   if (ingsEl) {
@@ -190,7 +188,7 @@ function renderDetailIngredients(rec) {
     const original = (rec.limpieza?.cambiadas > 0 || rec.organizacion?.cambios > 0) && rec.ingredientesOriginal
       ? `<button type="button" class="btn-original" data-action="toggle-original">${escapeHtml(t(showOriginal ? 'detail_show_clean' : 'detail_show_original'))}</button>`
       : '';
-    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div>${original}`
+    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div><div class="detail-rec-status">${statusHtml}</div>${original}`
       + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div class="ings-list">${tools}</div>` : '');
   }
 }

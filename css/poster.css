@@ -655,20 +655,18 @@ html.cook-open body {
   font-weight: 600;
 }
 
-.detail-ready-badge {
-  display: inline-flex;
+/* Debajo de la lista de ingredientes: «✓ Tienes todos los ingredientes». */
+.detail-ready-line {
+  display: flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 10px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--soft-orange-bg);
-  color: var(--orange-text);
-  font-size: 13px;
-  font-weight: 700;
+  margin-top: 10px;
+  color: var(--green-text);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.detail-ready-badge svg {
+.detail-ready-line svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
@@ -772,7 +770,7 @@ html.cook-open body {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px 12px 16px;
-  margin: 4px 0 10px;
+  margin: 10px 0 0;
   border-radius: 14px;
   background: var(--status-miss-bg);
   color: var(--status-miss-text);

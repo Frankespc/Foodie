@@ -1,4 +1,4 @@
-import { state } from './state.js?v=133';
+import { state } from './state.js?v=134';
 
 export const I18N = {
   es: {
@@ -14,6 +14,7 @@ export const I18N = {
     filter_ready: 'Listas para cocinar',
     filter_ready_short: 'Listas',
     btn_have_missing: 'Ya los tengo',
+    detail_have_all: 'Tienes todos los ingredientes',
     toast_have_added: (n) => (n === 1 ? 'Añadido 1 ingrediente a Groceries' : `Añadidos ${n} ingredientes a Groceries`),
     toast_have_none: 'No reconocí esos ingredientes',
     ing_have: 'Lo tienes',
@@ -232,6 +233,7 @@ export const I18N = {
     filter_ready: 'Ready to cook',
     filter_ready_short: 'Ready',
     btn_have_missing: 'I have them',
+    detail_have_all: 'You have every ingredient',
     toast_have_added: (n) => (n === 1 ? 'Added 1 ingredient to Groceries' : `Added ${n} ingredients to Groceries`),
     toast_have_none: "Couldn't recognize those ingredients",
     ing_have: 'You have it',
