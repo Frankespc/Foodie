@@ -1,4 +1,4 @@
-import { state } from './state.js?v=126';
+import { state } from './state.js?v=127';
 
 export const I18N = {
   es: {
@@ -79,6 +79,7 @@ export const I18N = {
     title_home: 'Foodie',
     title_cocinar: 'Recetario',
     title_agregar: 'Nueva Receta',
+    chip_new_recipe: '＋ Nueva receta',
     title_despensa: 'Groceries',
     title_ajustes: 'Ajustes',
     pill_recipes: (n) => `${n} ${n === 1 ? 'receta guardada' : 'recetas guardadas'}`,
@@ -282,6 +283,7 @@ export const I18N = {
     title_home: 'Foodie',
     title_cocinar: 'Cookbook',
     title_agregar: 'New Recipe',
+    chip_new_recipe: '＋ New recipe',
     title_despensa: 'Groceries',
     title_ajustes: 'Settings',
     pill_recipes: (n) => `${n} ${n === 1 ? 'saved recipe' : 'saved recipes'}`,

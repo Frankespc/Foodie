@@ -1,11 +1,11 @@
-import { state } from './state.js?v=126';
-import { t } from './i18n.js?v=126';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=126';
-import { updateCatalogCountPill } from './navigation.js?v=126';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=126';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=126';
-import { iconHtml } from './icons.js?v=126';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=126';
+import { state } from './state.js?v=127';
+import { t } from './i18n.js?v=127';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=127';
+import { updateCatalogCountPill } from './navigation.js?v=127';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=127';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=127';
+import { iconHtml } from './icons.js?v=127';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=127';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -159,7 +159,9 @@ export function renderHomeChips() {
     .slice(0, HOME_CHIP_LIMIT)
     .map(({ item }) => ({ term: item, label: item }));
   const chips = fromPantry.length ? fromPantry : DEFAULT_HOME_CHIPS.map((c) => ({ term: c.term, label: t(c.key) }));
-  row.innerHTML = chips
+  // Primero «＋ Nueva receta» (siempre a la vista), luego tus ingredientes y
+  // al final «Sorpréndeme».
+  row.innerHTML = `<button type="button" class="home-chip home-chip-new" data-action="new-recipe">${escapeHtml(t('chip_new_recipe'))}</button>` + chips
     .map((c) => `<button type="button" class="home-chip" data-quick-term="${escapeHtml(c.term)}">${escapeHtml(c.label)}</button>`)
     .join('') + `<button type="button" class="home-chip home-chip-accent" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>`;
   row.scrollLeft = 0;
