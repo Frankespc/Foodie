@@ -138,9 +138,9 @@
   left: 50%;
   transform: translateX(-50%);
   width: min(100%, 680px);
-  /* por encima de la barra de pestañas */
-  bottom: var(--tab-bar-h, 0px);
-  height: 92px;
+  /* hasta abajo: la barra de pestañas flota encima */
+  bottom: 0;
+  height: calc(60px + var(--tab-bar-h, 32px));
   background: linear-gradient(to bottom, transparent 0%, var(--bg) 82%);
   pointer-events: none;
   z-index: 20;
@@ -157,7 +157,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .catalog-fab-group {
   position: fixed;
   right: max(18px, calc((100vw - 680px) / 2 + 18px));
-  bottom: calc(14px + var(--tab-bar-h, env(safe-area-inset-bottom)));
+  bottom: calc(6px + var(--tab-bar-h, env(safe-area-inset-bottom)));
   display: flex;
   align-items: center;
   gap: 10px;
