@@ -34,8 +34,8 @@ servidor, y la app abre también sin internet.
 - **Página de una receta:**
   - ingredientes en lista, uno por fila: el ingrediente (sin cómo se prepara: «picado», «en cubos»… quedan para el modo cocina) y su cantidad;
     lo que falta lleva un punto y el nombre en naranja (tocar una fila la tacha);
-  - «Faltan N ingredientes · Ya los tengo»: los añade a Groceries de un toque
-    (con Deshacer);
+  - justo debajo de la lista, «Faltan N ingredientes · Ya los tengo», que los añade a Groceries de un toque
+    (con Deshacer), o «✓ Tienes todos los ingredientes»;
   - utensilios en lista, uno por fila; Compartir y Eliminar en el menú «…» de arriba.
 - **Barra de pestañas** (flotante, en cápsula): Inicio, Recetario y Groceries a un toque; cada
   sección vuelve a donde la dejaste y tocar la pestaña activa sube al
