@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=134';
-import { t } from './i18n.js?v=134';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=134';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=134';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=134';
-import { switchTab, goBack } from './navigation.js?v=134';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=134';
-import { utensilsOfRecipe } from './utensils.js?v=134';
-import { ingredientLines, isSectionLine } from './organizer.js?v=134';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=134';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=134';
-import { stripPreparation } from './cleaner.js?v=134';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=134';
-import { rememberRecent, renderHomeSections } from './home.js?v=134';
+import { state } from './state.js?v=135';
+import { t } from './i18n.js?v=135';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=135';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=135';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=135';
+import { switchTab, goBack } from './navigation.js?v=135';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=135';
+import { utensilsOfRecipe } from './utensils.js?v=135';
+import { ingredientLines, isSectionLine } from './organizer.js?v=135';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=135';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=135';
+import { stripPreparation } from './cleaner.js?v=135';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=135';
+import { rememberRecent, renderHomeSections } from './home.js?v=135';
 
 let screenWakeLock = null;
 
@@ -133,7 +133,7 @@ function renderDetailIngredients(rec) {
   const lines = currentDetailIngredients();
   const missing = getMissingIngredients(lines);
 
-  // Justo debajo de la lista de ingredientes. Cuáles faltan ya se ve en la
+  // Bajo el título «Ingredientes», para verlo de entrada. Cuáles faltan ya se ve en la
   // lista (en naranja): aquí solo cuántos y «Ya los tengo» para añadirlos a
   // Groceries de un toque.
   const statusHtml = missing.length === 0
@@ -188,7 +188,7 @@ function renderDetailIngredients(rec) {
     const original = (rec.limpieza?.cambiadas > 0 || rec.organizacion?.cambios > 0) && rec.ingredientesOriginal
       ? `<button type="button" class="btn-original" data-action="toggle-original">${escapeHtml(t(showOriginal ? 'detail_show_clean' : 'detail_show_original'))}</button>`
       : '';
-    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div>${tags}</div><div class="detail-rec-status">${statusHtml}</div>${original}`
+    ingsEl.innerHTML = `<div class="ings-head"><div class="modal-subhead">${escapeHtml(t('detail_ings'))}</div>${stepper}</div><div class="detail-rec-status">${statusHtml}</div><div>${tags}</div>${original}`
       + (tools ? `<div class="modal-subhead tools-head">${escapeHtml(t('detail_utensils'))}</div><div class="ings-list">${tools}</div>` : '');
   }
 }
