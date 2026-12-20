@@ -1,14 +1,14 @@
-import { state } from './state.js?v=124';
-import { t } from './i18n.js?v=124';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=124';
-import { iconHtml } from './icons.js?v=124';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=124';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=124';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=124';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=124';
-import { searchRecipes } from './search.js?v=124';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=124';
-import { renderHomeSections } from './home.js?v=124';
+import { state } from './state.js?v=125';
+import { t } from './i18n.js?v=125';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=125';
+import { iconHtml } from './icons.js?v=125';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=125';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=125';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=125';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=125';
+import { searchRecipes } from './search.js?v=125';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=125';
+import { renderHomeSections } from './home.js?v=125';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -409,7 +409,7 @@ let isLoadingSurprise = false;
 
 function setSurpriseLoading(loading) {
   isLoadingSurprise = loading;
-  document.querySelectorAll('[data-action="surprise"], #rec-fab-surprise').forEach((btn) => {
+  document.querySelectorAll('[data-action="surprise"]').forEach((btn) => {
     btn.classList.toggle('is-loading', loading);
     btn.disabled = loading;
     btn.setAttribute('aria-busy', String(loading));
