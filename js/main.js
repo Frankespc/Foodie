@@ -1,11 +1,11 @@
-import { state } from './state.js?v=122';
-import { applyTranslations, t } from './i18n.js?v=122';
-import { exportDB, importDB } from './db.js?v=122';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=122';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=122';
-import { ingredientsReady } from './ingredients.js?v=122';
-import { utensilsReady } from './utensils.js?v=122';
-import { measuresReady } from './measures.js?v=122';
+import { state } from './state.js?v=123';
+import { applyTranslations, t } from './i18n.js?v=123';
+import { exportDB, importDB } from './db.js?v=123';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=123';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=123';
+import { ingredientsReady } from './ingredients.js?v=123';
+import { utensilsReady } from './utensils.js?v=123';
+import { measuresReady } from './measures.js?v=123';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=122';
+} from './navigation.js?v=123';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=122';
+} from './shortcuts.js?v=123';
 import {
   getMissingIngredients,
   renderPantry,
@@ -32,19 +32,21 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=122';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=122';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=122';
+} from './pantry.js?v=123';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=123';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=123';
 import {
   renderRecipes,
   setFilter,
+  setReadyOnly,
+  updateFilterUi,
   executeRecipeSearch,
   searchFromHome,
   quickFilter,
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=122';
+} from './recipes.js?v=123';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -56,7 +58,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=122';
+} from './recipe-detail.js?v=123';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -140,9 +142,36 @@ function bindEvents() {
   });
   document.getElementById('rec-search')?.addEventListener('input', oncePerFrame(renderRecipes));
 
-  document.querySelectorAll('#view-cocinar .seg-btn[data-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => setFilter(btn.dataset.cat, btn));
+  // Botón de filtro del buscador del Recetario: abre el menú; elegir una
+  // opción filtra y lo cierra; tocar fuera también lo cierra.
+  const filterBtn = document.getElementById('rec-filter-btn');
+  const filterMenu = document.getElementById('rec-filter-menu');
+  const setFilterMenu = (open) => {
+    filterMenu?.classList.toggle('hidden', !open);
+    filterBtn?.setAttribute('aria-expanded', String(open));
+  };
+  filterBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setFilterMenu(filterMenu.classList.contains('hidden'));
   });
+  filterMenu?.addEventListener('click', (e) => {
+    const opt = e.target.closest('.filter-option');
+    if (!opt) return;
+    e.stopPropagation();
+    if (opt.dataset.ready) setReadyOnly(!state.readyOnly);
+    else setFilter(opt.dataset.cat);
+    setFilterMenu(false);
+  });
+  document.addEventListener('click', (e) => {
+    if (filterMenu && !filterMenu.classList.contains('hidden') && !e.target.closest('#rec-filter-menu')) setFilterMenu(false);
+  });
+  document.getElementById('rec-filter-active')?.addEventListener('click', (e) => {
+    const pill = e.target.closest('[data-clear-filter]');
+    if (!pill) return;
+    if (pill.dataset.clearFilter === 'ready') setReadyOnly(false);
+    else setFilter('todas', { clearAll: false });
+  });
+  updateFilterUi();
 
   document.getElementById('recipes-list')?.addEventListener('click', (e) => {
     if (e.target.closest('[data-action="more-web-ideas"]')) {

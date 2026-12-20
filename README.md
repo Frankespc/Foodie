@@ -16,6 +16,9 @@ servidor, y la app abre también sin internet.
 - **Recetario:**
   - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres),
     con las más recientes primero;
+  - botón de filtro dentro del buscador: un menú con la categoría y «Listas
+    para cocinar» (no falta nada en Groceries); los filtros activos salen
+    debajo del buscador y se quitan con su ✕;
   - el buscador encuentra todas las palabras en cualquier orden, entiende
     sinónimos (jitomate = tomate, chicken = pollo), plurales y erratas, y ordena
     por relevancia;

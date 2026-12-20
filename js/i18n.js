@@ -1,4 +1,4 @@
-import { state } from './state.js?v=122';
+import { state } from './state.js?v=123';
 
 export const I18N = {
   es: {
@@ -9,6 +9,10 @@ export const I18N = {
     chip_surprise: 'Sorpréndeme',
     aria_back: 'Volver',
     aria_search: 'Buscar',
+    aria_filter: 'Filtrar',
+    aria_clear_filter: (f) => `Quitar filtro: ${f}`,
+    filter_ready: 'Listas para cocinar',
+    empty_ready: 'Ninguna receta está lista con lo que tienes',
     aria_add_ingredient: 'Añadir ingrediente',
     nav_recipes: 'Recetario',
     tab_home: 'Inicio',
@@ -206,6 +210,10 @@ export const I18N = {
     chip_surprise: 'Surprise me',
     aria_back: 'Back',
     aria_search: 'Search',
+    aria_filter: 'Filter',
+    aria_clear_filter: (f) => `Remove filter: ${f}`,
+    filter_ready: 'Ready to cook',
+    empty_ready: 'No recipe is ready with what you have',
     aria_add_ingredient: 'Add ingredient',
     nav_recipes: 'Cookbook',
     tab_home: 'Home',
