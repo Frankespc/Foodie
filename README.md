@@ -32,11 +32,11 @@ servidor, y la app abre también sin internet.
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
 - **Página de una receta:**
-  - ingredientes en lista, uno por fila, con su icono 3D y ✓ verde si lo
+  - ingredientes en lista, uno por fila: primero el ingrediente, después la medida, y ✓ verde si lo
     tienes o «Falta» en naranja (tocar una fila la tacha);
   - «Faltan N ingredientes · Ya los tengo»: los añade a Groceries de un toque
     (con Deshacer);
-  - utensilios con icono 3D; Compartir y Eliminar en el menú «…» de arriba.
+  - utensilios en lista, uno por fila; Compartir y Eliminar en el menú «…» de arriba.
 - **Barra de pestañas** (flotante, en cápsula): Inicio, Recetario y Groceries a un toque; cada
   sección vuelve a donde la dejaste y tocar la pestaña activa sube al
   principio. En una receta, un ingrediente o Ajustes se oculta y se vuelve
