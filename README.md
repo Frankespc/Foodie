@@ -46,8 +46,8 @@ servidor, y la app abre también sin internet.
   - lista de ingredientes que puedes ir tachando;
   - la pantalla no se apaga mientras está abierto.
 - **Groceries:**
-  - lista compacta como Recordatorios: un bloque por categoría (carnes,
-    lácteos, verduras…), cada ingrediente con su emoji;
+  - ingredientes agrupados por categoría (carnes, lácteos, verduras…), cada
+    uno con su icono;
   - al escribir («Buscar o añadir…»), primero sale lo que ya tienes y
     coincide; después, para añadir, ingredientes del diccionario (nombres de
     cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,
