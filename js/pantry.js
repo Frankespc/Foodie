@@ -1,10 +1,10 @@
-import { state } from './state.js?v=114';
-import { t } from './i18n.js?v=114';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=114';
-import { updateCatalogCountPill } from './navigation.js?v=114';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=114';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=114';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=114';
+import { state } from './state.js?v=115';
+import { t } from './i18n.js?v=115';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=115';
+import { updateCatalogCountPill } from './navigation.js?v=115';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=115';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=115';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=115';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -279,7 +279,6 @@ export function renderPantry() {
   const haveIds = new Set(state.pantry.flatMap((item) => [...idsOf(item).own]));
   const suggestions = several ? [] : suggestIngredients(lastPart, lang, 8)
     .filter((s) => !haveIds.has(s.id) && findSameItem(state.pantry, s.name) === -1).slice(0, 5);
-  const exactSuggestion = suggestions.some((s) => [s.name, s.matched].some((n) => n && normalizeText(n) === query));
   const alreadyThere = findSameItem(state.pantry, lastPart) !== -1;
 
   let html = '';
@@ -311,11 +310,15 @@ export function renderPantry() {
         </div>
       </section>`;
   }
-  if (several || (!alreadyThere && !exactSuggestion)) {
+  // Ya no se añade «tal cual»: varios a la vez se añaden los que se
+  // reconocen; si no hay nada en el diccionario, se dice.
+  if (several) {
     html += `
       <button type="button" class="pantry-add-row" data-action="add-from-search">
-        <span aria-hidden="true">+</span> ${escapeHtml(t('pantry_add_as_is', several ? rawQuery : lastPart))}
+        <span aria-hidden="true">+</span> ${escapeHtml(t('pantry_add_many', rawQuery))}
       </button>`;
+  } else if (!inList.length && !suggestions.length && !alreadyThere) {
+    html += `<p class="pantry-unknown">${escapeHtml(t('pantry_not_found', lastPart))}</p>`;
   }
   container.innerHTML = html;
 }
@@ -342,26 +345,72 @@ function capitalizeFirst(text) {
 
 // Intro y tarjeta "Añadir" del buscador de Groceries: si el ingrediente ya
 // está en la lista lo resalta (sin duplicarlo); si no, lo añade.
+// Solo se añade lo que está en el diccionario, con su nombre bien escrito:
+// - igual a un nombre (de cada país o en inglés), también en plural
+//   («tomates» → Tomate);
+// - con una errata pequeña, si hay un único candidato claro («cebola» →
+//   Cebolla, avisando de la corrección).
+// Lo que solo empieza como un ingrediente («ceb») hay que elegirlo en las
+// sugerencias; letras sueltas o lo que no está en el diccionario, no se añade.
+// Devuelve { name, corrected } o { reason: 'pick' | 'unknown' }.
+export function resolveIngredientName(text, lang = state.currentLang === 'en' ? 'en' : 'es') {
+  const q = normalizeText(text);
+  if (q.replace(/[^a-z]/g, '').length < 2) return { reason: 'unknown' };
+  const forms = [q, q.replace(/es$/, ''), q.replace(/s$/, '')].filter((f, i, a) => f.length >= 2 && a.indexOf(f) === i);
+  for (const f of forms) {
+    const exact = suggestIngredients(f, lang, 12).find((s) => [s.name, s.matched].some((n) => n && normalizeText(n) === f));
+    if (exact) return { name: capitalizeFirst(exact.name), corrected: false };
+  }
+  const list = suggestIngredients(q, lang, 12);
+  if (!list.length) return { reason: 'unknown' };
+  if (list[0].score >= 50) return { reason: 'pick' };
+  // Solo erratas (nada empieza igual): se corrige si un nombre completo queda
+  // a 1 letra (2 en palabras largas) y ningún otro igual de cerca.
+  const max = q.length >= 8 ? 2 : 1;
+  const ranked = list.map((sug) => ({
+    sug, d: Math.min(...[sug.name, sug.matched].filter(Boolean).map((n) => editDistance(q, normalizeText(n)))),
+  })).sort((x, y) => x.d - y.d);
+  if (ranked[0].d > max || (ranked[1] && ranked[1].d === ranked[0].d)) return { reason: 'pick' };
+  return { name: capitalizeFirst(ranked[0].sug.name), corrected: true };
+}
+
+function editDistance(a, b) {
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
 export async function addFromGrocerySearch(onChange, text = null) {
   const input = document.getElementById('pantry-search');
   const raw = text ?? (input?.value || '');
   // «tomate, cebolla, ajo»: los tres.
-  const lang = state.currentLang === 'en' ? 'en' : 'es';
-  const parts = raw.split(/[,\n]/).map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean).map((p) => {
-    const q = normalizeText(p);
-    const exact = suggestIngredients(p, lang, 8).find((s) => [s.name, s.matched].some((n) => n && normalizeText(n) === q));
-    return capitalizeFirst(exact ? exact.name : p);
-  });
+  const pieces = raw.split(/[,\n]/).map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (!pieces.length) {
+    input?.focus();
+    return;
+  }
+  const resolved = pieces.map((p) => ({ text: p, ...resolveIngredientName(p) }));
+  const parts = resolved.filter((r) => r.name).map((r) => r.name);
+  const rejected = resolved.filter((r) => !r.name);
   if (!parts.length) {
+    // Nada reconocible: no se añade y el texto se queda para corregirlo.
+    const r = rejected[0];
+    showToast(t(r.reason === 'pick' ? 'toast_pantry_pick' : 'toast_pantry_unknown', r.text));
     input?.focus();
     return;
   }
   if (input) {
     input.value = '';
-    // Añadido: se esconde el teclado (para seguir, «+» o tocar el campo).
+    // Añadido: se esconde el teclado (para seguir, la lupa o tocar el campo).
     input.blur();
   }
-  if (parts.length > 1) {
+  if (pieces.length > 1) {
     const added = [];
     for (const p of parts) {
       if (findSameItem(state.pantry, p) !== -1 || findSameItem(added, p) !== -1) continue;
@@ -369,11 +418,14 @@ export async function addFromGrocerySearch(onChange, text = null) {
     }
     state.pantry.unshift(...added);
     savePantry();
-    showToast(added.length ? t('toast_pantry_added_many', added.length) : t('toast_pantry_exists', parts.join(', ')));
+    let msg = added.length ? t('toast_pantry_added_many', added.length) : t('toast_pantry_exists', parts.join(', '));
+    if (rejected.length) msg += ' · ' + t('toast_pantry_skipped', rejected.map((r) => r.text).join(', '));
+    showToast(msg);
     await onChange?.();
     return;
   }
   const val = parts[0];
+  const corrected = resolved[0].corrected;
   // "tomates" o "jitomate" cuando ya está "Tomate": se resalta, no se duplica
   const existingIndex = findSameItem(state.pantry, val);
   if (existingIndex !== -1) {
@@ -385,7 +437,7 @@ export async function addFromGrocerySearch(onChange, text = null) {
 
   state.pantry.unshift(val);
   savePantry();
-  showToast(t('toast_pantry_added', val));
+  showToast(corrected ? t('toast_pantry_corrected', val, resolved[0].text) : t('toast_pantry_added', val));
   await onChange?.();
 }
 

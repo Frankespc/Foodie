@@ -48,9 +48,12 @@ servidor, y la app abre también sin internet.
     coincide; después, para añadir, ingredientes del diccionario (nombres de
     cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,
     «maisena» → Maicena) con lo que aportan según tus recetas («Completa 2
-    recetas», «Lo usan 3 de tus recetas»); al final, «Añadir «…» tal cual»
-    para lo que no está en el diccionario;
-  - Intro añade (con el nombre bien escrito si coincide con el diccionario),
+    recetas», «Lo usan 3 de tus recetas»);
+  - solo se añade lo que está en el diccionario, con su nombre bien escrito:
+    igual a un nombre (también en plural) o con una errata pequeña clara
+    («cebola» → Cebolla, avisando); lo que solo empieza igual («ceb») se
+    elige en las sugerencias, y letras sueltas o lo desconocido no se añaden;
+  - Intro añade,
     y varios a la vez separados por comas («tomate, cebolla, ajo»); al añadir
     se esconde el teclado, y la lupa de la barra (siempre visible) vuelve al
     campo desde cualquier punto de la lista;
