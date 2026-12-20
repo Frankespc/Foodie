@@ -29,6 +29,7 @@ export function detectInitialLanguage() {
 export const state = {
   pantry: loadSavedPantry(),
   currentFilter: 'todas',
+  readyOnly: false,
   currentView: 'home',
   currentDetailRecipe: null,
   draftImage: '',

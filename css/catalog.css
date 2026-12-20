@@ -37,10 +37,6 @@
   color: var(--muted);
 }
 
-.catalog-cat-bar {
-  margin-bottom: 14px;
-}
-
 .catalog-grouped-list {
   display: flex;
   flex-direction: column;
@@ -1195,4 +1191,134 @@ main.app-view.view-underlay .catalog-fab-group {
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+}
+
+/* Recetario: botón de filtro dentro del buscador y su menú (como los menús
+   desplegables del iPhone). Con un filtro activo, el botón se resalta y
+   debajo del buscador salen pastillas para quitarlo. */
+#rec-search-form {
+  position: relative;
+}
+
+.catalog-filter-btn {
+  position: relative;
+  color: var(--muted);
+}
+
+.catalog-filter-btn.active,
+.catalog-filter-btn[aria-expanded="true"] {
+  color: var(--orange-text);
+  background: var(--soft-orange-bg);
+}
+
+.filter-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange-text);
+  opacity: 0;
+}
+
+.catalog-filter-btn.active .filter-dot {
+  opacity: 1;
+}
+
+.filter-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 230px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  transform-origin: top right;
+  animation: filter-menu-in 0.16s ease-out;
+}
+
+.filter-menu.hidden {
+  display: none;
+}
+
+@keyframes filter-menu-in {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.filter-option:active {
+  background: var(--soft-orange-bg);
+}
+
+.filter-check {
+  fill: none;
+  stroke: var(--orange-text);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  visibility: hidden;
+}
+
+.filter-option.checked .filter-check {
+  visibility: visible;
+}
+
+.filter-sep {
+  height: 1px;
+  margin: 4px 8px;
+  background: var(--border);
+}
+
+.rec-filter-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -2px 0 14px;
+}
+
+.rec-filter-active.hidden {
+  display: none;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--soft-orange-bg);
+  color: var(--orange-text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-pill svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
 }

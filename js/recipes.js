@@ -1,14 +1,14 @@
-import { state } from './state.js?v=122';
-import { t } from './i18n.js?v=122';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=122';
-import { iconHtml } from './icons.js?v=122';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=122';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=122';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=122';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=122';
-import { searchRecipes } from './search.js?v=122';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=122';
-import { renderHomeSections } from './home.js?v=122';
+import { state } from './state.js?v=123';
+import { t } from './i18n.js?v=123';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=123';
+import { iconHtml } from './icons.js?v=123';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=123';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=123';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=123';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=123';
+import { searchRecipes } from './search.js?v=123';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=123';
+import { renderHomeSections } from './home.js?v=123';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -59,6 +59,9 @@ function buildEmptyStateHtml(totalRecipes, query) {
       <button type="button" class="orange-btn" data-action="new-recipe">${escapeHtml(t('title_agregar'))}</button>
       <button type="button" class="chip" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>
     `);
+  }
+  if (!query && state.readyOnly) {
+    return card(t('empty_ready'), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
   }
   if (!query && state.currentFilter !== 'todas') {
     const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert' }[state.currentFilter] || 'no_recipes_title';
@@ -148,8 +151,8 @@ export async function renderRecipes() {
   const rawQuery = document.getElementById('rec-search')?.value || '';
   const query = normalizeText(rawQuery);
 
-  const inCategory = allRecipes.filter((rec) =>
-    state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter);
+  updateFilterUi();
+  const inCategory = allRecipes.filter(passesFilter);
 
   let html = '';
   // ¿Está en el Recetario? Solo cuentan las coincidencias de verdad (todas
@@ -256,15 +259,46 @@ function webResultsCookableFirst() {
   return [...ready, ...rest];
 }
 
-export function setFilter(cat, btnEl) {
+// Filtros del Recetario (botón de filtro del buscador): una categoría y,
+// aparte, «Listas para cocinar» (no falta nada en Groceries).
+function passesFilter(rec) {
+  if (state.currentFilter !== 'todas' && (rec.categoria || 'Plato fuerte') !== state.currentFilter) return false;
+  return !state.readyOnly || getMissingIngredients(rec.ingredientes || []).length === 0;
+}
+
+const FILTER_LABEL = { 'Plato fuerte': 'filter_main', 'Ensalada': 'cat_salad', 'Postre': 'cat_dessert' };
+
+// Pinta el estado de los filtros: marcas del menú, punto del botón y las
+// pastillas de debajo del buscador (con ✕ para quitarlas).
+export function updateFilterUi() {
+  document.querySelectorAll('#rec-filter-menu .filter-option').forEach((b) => {
+    const on = b.dataset.ready ? state.readyOnly : b.dataset.cat === state.currentFilter;
+    b.classList.toggle('checked', on);
+    b.setAttribute('aria-checked', String(on));
+  });
+  const active = state.currentFilter !== 'todas' || state.readyOnly;
+  document.getElementById('rec-filter-btn')?.classList.toggle('active', active);
+  const box = document.getElementById('rec-filter-active');
+  if (!box) return;
+  const pills = [];
+  if (state.currentFilter !== 'todas') pills.push(['cat', t(FILTER_LABEL[state.currentFilter] || 'cat_all')]);
+  if (state.readyOnly) pills.push(['ready', t('filter_ready')]);
+  box.innerHTML = pills.map(([k, label]) => `<button type="button" class="filter-pill" data-clear-filter="${k}" aria-label="${escapeHtml(t('aria_clear_filter', label))}">${escapeHtml(label)}<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`).join('');
+  box.classList.toggle('hidden', pills.length === 0);
+}
+
+// clearAll: «Todas» en el menú (o «Ver todas») quita también «Listas para
+// cocinar»; la ✕ de la pastilla de categoría solo quita la categoría.
+export function setFilter(cat, { clearAll = cat === 'todas' } = {}) {
   state.currentFilter = cat;
-  document.querySelectorAll('#view-cocinar .seg-btn').forEach((b) => b.classList.remove('active'));
-  if (btnEl) {
-    btnEl.classList.add('active');
-  } else {
-    const target = document.querySelector(`#view-cocinar .seg-btn[data-cat="${cat}"]`);
-    target?.classList.add('active');
-  }
+  if (clearAll) state.readyOnly = false;
+  updateFilterUi();
+  renderRecipes();
+}
+
+export function setReadyOnly(on) {
+  state.readyOnly = on;
+  updateFilterUi();
   renderRecipes();
 }
 
@@ -307,8 +341,7 @@ export async function executeRecipeSearch({ moreIdeas = false } = {}) {
     return;
   }
 
-  const inCategory = (await getAllRecipes()).filter((rec) =>
-    state.currentFilter === 'todas' || (rec.categoria || 'Plato fuerte') === state.currentFilter);
+  const inCategory = (await getAllRecipes()).filter(passesFilter);
   const searchedQuery = normalizeText(rawQuery);
   if (moreIdeas) {
     state.moreIdeasQuery = searchedQuery;
