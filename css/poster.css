@@ -611,8 +611,8 @@ html.cook-open body {
   opacity: 1;
 }
 
+/* Marcado: solo cambia de color (sin tachar) */
 .cook-ing.done .cook-ing-text {
-  text-decoration: line-through;
   opacity: 0.5;
 }
 
@@ -1016,9 +1016,8 @@ html.cook-open body {
   color: #5a2a04;
 }
 
-.cook-nav-btn:disabled {
-  opacity: 0.35;
-  cursor: default;
+.cook-nav-btn[hidden] {
+  display: none;
 }
 
 .cook-nav-btn:active:not(:disabled) {
@@ -1039,16 +1038,3 @@ html.cook-open body {
   margin-top: 0;
 }
 
-.cook-ing-icon {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cook-ing-icon .emoji-icon {
-  width: 30px;
-  height: 30px;
-}
