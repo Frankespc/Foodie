@@ -1,5 +1,5 @@
-import { state } from './state.js?v=121';
-import { applyTranslations, t } from './i18n.js?v=121';
+import { state } from './state.js?v=122';
+import { applyTranslations, t } from './i18n.js?v=122';
 
 let beforeLeaveViewHook = null;
 
@@ -108,6 +108,10 @@ export function updateNavBar(viewEl = document.getElementById('view-' + state.cu
   }
   viewEl.classList.toggle('nav-under', under);
   viewEl.classList.toggle('nav-scrolled', scrolled);
+  // Buscador fuera de la vista (ya pasó por debajo de la barra): en Groceries
+  // aparece la lupa de la barra para volver a él.
+  const search = viewEl.querySelector(':scope > .catalog-search-box');
+  if (search) viewEl.classList.toggle('search-out', search.getBoundingClientRect().bottom <= barBottom);
 }
 
 let navBarFrame = 0;
