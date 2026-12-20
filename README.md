@@ -16,8 +16,8 @@ servidor, y la app abre también sin internet.
 - **Recetario:**
   - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres):
     primero las listas para cocinar («✓ Listo para cocinar», en verde) y
-    luego las demás, de la más reciente a la más antigua; «+» arriba a la
-    derecha para una receta nueva;
+    luego las demás, de la más reciente a la más antigua (una receta nueva
+    se crea con el chip «＋ Nueva receta» de Inicio);
   - botón de filtro dentro del buscador: un menú con la categoría y «Listas
     para cocinar» (no falta nada en Groceries); los filtros activos salen
     dentro de la barra, delante del texto, y se quitan con su ✕;
