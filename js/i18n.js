@@ -1,4 +1,4 @@
-import { state } from './state.js?v=128';
+import { state } from './state.js?v=129';
 
 export const I18N = {
   es: {
@@ -45,6 +45,13 @@ export const I18N = {
     cook_no_steps: 'Esta receta no tiene pasos.',
     cook_no_ings: 'Esta receta no tiene ingredientes.',
     cook_missing: 'Falta',
+    cook_prev: '‹ Anterior',
+    cook_next: 'Siguiente ›',
+    cook_finish: 'Terminar',
+    cook_timer_ready: '¡Listo!',
+    cook_timer_step: (n) => `Paso ${n}`,
+    cook_timer_done: (n) => `⏱ Terminó el temporizador del paso ${n}`,
+    cook_timer_cancel: 'Quitar temporizador',
     sec_notes: 'Notas y consejos',
     ext_tag: 'Desde un enlace',
     ext_title: 'Importar desde enlace',
@@ -256,6 +263,13 @@ export const I18N = {
     cook_no_steps: 'This recipe has no steps.',
     cook_no_ings: 'This recipe has no ingredients.',
     cook_missing: 'Missing',
+    cook_prev: '‹ Back',
+    cook_next: 'Next ›',
+    cook_finish: 'Finish',
+    cook_timer_ready: 'Done!',
+    cook_timer_step: (n) => `Step ${n}`,
+    cook_timer_done: (n) => `⏱ Step ${n} timer is done`,
+    cook_timer_cancel: 'Remove timer',
     sec_notes: 'Notes & tips',
     ext_tag: 'From a link',
     ext_title: 'Import from link',

@@ -52,8 +52,12 @@ servidor, y la app abre también sin internet.
   - eliminar, con opción de deshacer.
 - **Modo cocina:**
   - pantalla completa con fondo cálido y pasos grandes, uno debajo de otro, con
-    las cantidades en negrita;
-  - lista de ingredientes que puedes ir tachando;
+    las cantidades en negrita y una barra fina de progreso;
+  - botones grandes «Anterior» y «Siguiente» (en el último paso, «Terminar»);
+  - los tiempos («5 minutos») son botones: tocarlos arranca un temporizador
+    que se ve arriba, suena al acabar y avisa (puede haber varios a la vez);
+  - bajo el paso actual, los ingredientes que usa con su cantidad;
+  - lista de ingredientes con secciones e iconos 3D, que puedes ir tachando;
   - la pantalla no se apaga mientras está abierto.
 - **Groceries:**
   - ingredientes agrupados por categoría (carnes, lácteos, verduras…), cada
