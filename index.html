@@ -14,36 +14,36 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=112" />
-  <link rel="stylesheet" href="css/base.css?v=112" />
-  <link rel="stylesheet" href="css/catalog.css?v=112" />
-  <link rel="stylesheet" href="css/poster.css?v=112" />
-  <script type="module" src="js/main.js?v=112"></script>
-  <link rel="modulepreload" href="js/state.js?v=112" />
-  <link rel="modulepreload" href="js/i18n.js?v=112" />
-  <link rel="modulepreload" href="js/utils.js?v=112" />
-  <link rel="modulepreload" href="js/navigation.js?v=112" />
-  <link rel="modulepreload" href="js/ingredients.js?v=112" />
-  <link rel="preload" href="data/ingredientes.json?v=112" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=112" />
-  <link rel="preload" href="data/utensilios.json?v=112" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=112" />
-  <link rel="preload" href="data/medidas.json?v=112" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=112" />
-  <link rel="modulepreload" href="js/grammar.js?v=112" />
-  <link rel="modulepreload" href="js/converter.js?v=112" />
-  <link rel="modulepreload" href="js/translator.js?v=112" />
-  <link rel="modulepreload" href="js/pipeline.js?v=112" />
-  <link rel="modulepreload" href="js/search.js?v=112" />
-  <link rel="modulepreload" href="js/pantry.js?v=112" />
-  <link rel="modulepreload" href="js/swipe.js?v=112" />
-  <link rel="modulepreload" href="js/ingredient-view.js?v=112" />
-  <link rel="modulepreload" href="js/db.js?v=112" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=112" />
-  <link rel="modulepreload" href="js/api.js?v=112" />
-  <link rel="modulepreload" href="js/cooking.js?v=112" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=112" />
-  <link rel="modulepreload" href="js/recipes.js?v=112" />
+  <link rel="stylesheet" href="css/tokens.css?v=113" />
+  <link rel="stylesheet" href="css/base.css?v=113" />
+  <link rel="stylesheet" href="css/catalog.css?v=113" />
+  <link rel="stylesheet" href="css/poster.css?v=113" />
+  <script type="module" src="js/main.js?v=113"></script>
+  <link rel="modulepreload" href="js/state.js?v=113" />
+  <link rel="modulepreload" href="js/i18n.js?v=113" />
+  <link rel="modulepreload" href="js/utils.js?v=113" />
+  <link rel="modulepreload" href="js/navigation.js?v=113" />
+  <link rel="modulepreload" href="js/ingredients.js?v=113" />
+  <link rel="preload" href="data/ingredientes.json?v=113" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=113" />
+  <link rel="preload" href="data/utensilios.json?v=113" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=113" />
+  <link rel="preload" href="data/medidas.json?v=113" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=113" />
+  <link rel="modulepreload" href="js/grammar.js?v=113" />
+  <link rel="modulepreload" href="js/converter.js?v=113" />
+  <link rel="modulepreload" href="js/translator.js?v=113" />
+  <link rel="modulepreload" href="js/pipeline.js?v=113" />
+  <link rel="modulepreload" href="js/search.js?v=113" />
+  <link rel="modulepreload" href="js/pantry.js?v=113" />
+  <link rel="modulepreload" href="js/swipe.js?v=113" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=113" />
+  <link rel="modulepreload" href="js/db.js?v=113" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=113" />
+  <link rel="modulepreload" href="js/api.js?v=113" />
+  <link rel="modulepreload" href="js/cooking.js?v=113" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=113" />
+  <link rel="modulepreload" href="js/recipes.js?v=113" />
 </head>
 <body>
 
@@ -281,11 +281,17 @@
           <span class="nav-chevron">‹</span>
         </button>
         <span class="nav-bar-title" data-i18n="title_despensa" aria-hidden="true">Groceries</span>
-        <button type="button" class="nav-text-btn" id="pantry-edit-btn" aria-pressed="false" hidden>Editar</button>
+        <!-- «+» siempre a mano: la barra se queda arriba al bajar por la lista -->
+        <button type="button" class="back-btn nav-add-btn" id="pantry-add-btn" data-i18n-aria="aria_add_ingredient" aria-label="Añadir ingrediente">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
       </header>
       <div class="large-title">
         <h1 data-i18n="title_despensa">Groceries</h1>
-        <span class="header-count-pill" id="pantry-count-pill">0 ingredientes</span>
+        <div class="large-title-meta">
+          <span class="header-count-pill" id="pantry-count-pill">0 ingredientes</span>
+          <button type="button" class="nav-text-btn" id="pantry-edit-btn" aria-pressed="false" hidden>Editar</button>
+        </div>
       </div>
 
       <form id="pantry-search-form" class="catalog-search-box">

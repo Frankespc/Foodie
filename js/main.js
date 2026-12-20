@@ -1,11 +1,11 @@
-import { state } from './state.js?v=112';
-import { applyTranslations, t } from './i18n.js?v=112';
-import { exportDB, importDB } from './db.js?v=112';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=112';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=112';
-import { ingredientsReady } from './ingredients.js?v=112';
-import { utensilsReady } from './utensils.js?v=112';
-import { measuresReady } from './measures.js?v=112';
+import { state } from './state.js?v=113';
+import { applyTranslations, t } from './i18n.js?v=113';
+import { exportDB, importDB } from './db.js?v=113';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=113';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=113';
+import { ingredientsReady } from './ingredients.js?v=113';
+import { utensilsReady } from './utensils.js?v=113';
+import { measuresReady } from './measures.js?v=113';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=112';
+} from './navigation.js?v=113';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=112';
+} from './shortcuts.js?v=113';
 import {
   getMissingIngredients,
   renderPantry,
@@ -32,9 +32,9 @@ import {
   removePantry,
   togglePantryEditing,
   updateHomeChipsFade
-} from './pantry.js?v=112';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=112';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=112';
+} from './pantry.js?v=113';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=113';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=113';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=112';
+} from './recipes.js?v=113';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -56,7 +56,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=112';
+} from './recipe-detail.js?v=113';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -257,7 +257,6 @@ function bindEvents() {
       // «tomate, ceb» + Cebolla: se añaden los dos.
       const before = (input?.value || '').split(',').slice(0, -1).join(',');
       addFromGrocerySearch(refreshAll, before ? `${before},${suggestion.dataset.name}` : suggestion.dataset.name);
-      input?.focus({ preventScroll: true });
       return;
     }
     // «Borrar» (al deslizar) o ⊖ (modo Editar).
@@ -273,6 +272,13 @@ function bindEvents() {
   });
   initIngredientView();
   if (pantryList) enableSwipeToDelete(pantryList, (row) => removePantry(Number(row.dataset.pantryIndex), refreshAll));
+  // «+» de la barra: sube al campo y abre el teclado desde cualquier punto de
+  // la lista (el foco tiene que ser en el mismo toque para que salga el teclado).
+  document.getElementById('pantry-add-btn')?.addEventListener('click', () => {
+    closeOpenRow();
+    document.getElementById('pantry-search')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
   document.getElementById('pantry-edit-btn')?.addEventListener('click', () => {
     closeOpenRow();
     togglePantryEditing();
