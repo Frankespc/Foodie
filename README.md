@@ -117,7 +117,7 @@ index.html        Todas las pantallas; enlaza los CSS y precarga los módulos JS
 css/              tokens.css (colores claro/oscuro), base.css, catalog.css, poster.css
 js/main.js        Arranque y eventos
 js/navigation.js  Cambio de pantalla, animaciones y volver deslizando desde el borde
-js/recipes.js     Recetario: lista, búsqueda, filtros, «Sorpréndeme» y guardar una receta nueva
+js/recipes.js     Recetario: lista, búsqueda, filtros, «Sorpréndeme» (desde Inicio) y guardar una receta nueva
 js/recipe-detail.js  Página de una receta: raciones, ingredientes, modo cocina, guardar, borrar y compartir
 js/home.js        Inicio: saludo, «Con lo que tienes» y «Recientes»
 js/cooking.js     Modo cocina
