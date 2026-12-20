@@ -14,35 +14,36 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=109" />
-  <link rel="stylesheet" href="css/base.css?v=109" />
-  <link rel="stylesheet" href="css/catalog.css?v=109" />
-  <link rel="stylesheet" href="css/poster.css?v=109" />
-  <script type="module" src="js/main.js?v=109"></script>
-  <link rel="modulepreload" href="js/state.js?v=109" />
-  <link rel="modulepreload" href="js/i18n.js?v=109" />
-  <link rel="modulepreload" href="js/utils.js?v=109" />
-  <link rel="modulepreload" href="js/navigation.js?v=109" />
-  <link rel="modulepreload" href="js/ingredients.js?v=109" />
-  <link rel="preload" href="data/ingredientes.json?v=109" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=109" />
-  <link rel="preload" href="data/utensilios.json?v=109" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=109" />
-  <link rel="preload" href="data/medidas.json?v=109" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=109" />
-  <link rel="modulepreload" href="js/grammar.js?v=109" />
-  <link rel="modulepreload" href="js/converter.js?v=109" />
-  <link rel="modulepreload" href="js/translator.js?v=109" />
-  <link rel="modulepreload" href="js/pipeline.js?v=109" />
-  <link rel="modulepreload" href="js/search.js?v=109" />
-  <link rel="modulepreload" href="js/pantry.js?v=109" />
-  <link rel="modulepreload" href="js/swipe.js?v=109" />
-  <link rel="modulepreload" href="js/db.js?v=109" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=109" />
-  <link rel="modulepreload" href="js/api.js?v=109" />
-  <link rel="modulepreload" href="js/cooking.js?v=109" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=109" />
-  <link rel="modulepreload" href="js/recipes.js?v=109" />
+  <link rel="stylesheet" href="css/tokens.css?v=110" />
+  <link rel="stylesheet" href="css/base.css?v=110" />
+  <link rel="stylesheet" href="css/catalog.css?v=110" />
+  <link rel="stylesheet" href="css/poster.css?v=110" />
+  <script type="module" src="js/main.js?v=110"></script>
+  <link rel="modulepreload" href="js/state.js?v=110" />
+  <link rel="modulepreload" href="js/i18n.js?v=110" />
+  <link rel="modulepreload" href="js/utils.js?v=110" />
+  <link rel="modulepreload" href="js/navigation.js?v=110" />
+  <link rel="modulepreload" href="js/ingredients.js?v=110" />
+  <link rel="preload" href="data/ingredientes.json?v=110" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=110" />
+  <link rel="preload" href="data/utensilios.json?v=110" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=110" />
+  <link rel="preload" href="data/medidas.json?v=110" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=110" />
+  <link rel="modulepreload" href="js/grammar.js?v=110" />
+  <link rel="modulepreload" href="js/converter.js?v=110" />
+  <link rel="modulepreload" href="js/translator.js?v=110" />
+  <link rel="modulepreload" href="js/pipeline.js?v=110" />
+  <link rel="modulepreload" href="js/search.js?v=110" />
+  <link rel="modulepreload" href="js/pantry.js?v=110" />
+  <link rel="modulepreload" href="js/swipe.js?v=110" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=110" />
+  <link rel="modulepreload" href="js/db.js?v=110" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=110" />
+  <link rel="modulepreload" href="js/api.js?v=110" />
+  <link rel="modulepreload" href="js/cooking.js?v=110" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=110" />
+  <link rel="modulepreload" href="js/recipes.js?v=110" />
 </head>
 <body>
 
@@ -301,6 +302,18 @@
     </main>
 
     <!-- VISTA: AJUSTES -->
+    <main id="view-ingrediente" class="app-view hidden">
+      <header class="nav-bar">
+        <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <span class="nav-bar-title" aria-hidden="true"></span>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="large-title"></div>
+      <div id="ingredient-body"></div>
+    </main>
+
     <main id="view-ajustes" class="app-view hidden">
       <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">

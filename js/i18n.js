@@ -1,4 +1,4 @@
-import { state } from './state.js?v=109';
+import { state } from './state.js?v=110';
 
 export const I18N = {
   es: {
@@ -100,6 +100,18 @@ export const I18N = {
     more_web_ideas: (q) => `Más ideas de «${q}» en internet`,
     group_partial: (q) => `PARECIDAS A «${q.toUpperCase()}»`,
     pantry_group_other: 'Otros',
+    ingview_other_names: 'Otros nombres',
+    ingview_in_english: 'En inglés',
+    ingview_in_spanish: 'En español',
+    ingview_kind_of: 'Es un tipo de',
+    ingview_variants: 'Variantes',
+    ingview_your_recipes: 'Tus recetas',
+    ingview_no_recipes: (name) => `Ninguna receta tuya lleva ${name.toLocaleLowerCase()} todavía.`,
+    ingview_search: (name) => `Buscar recetas con ${name.toLocaleLowerCase()}`,
+    ingview_in_pantry: '✓ En Groceries',
+    ingview_remove: 'Quitar',
+    ingview_add: '+ Añadir a Groceries',
+    ingview_not_in_dictionary: 'No está en el diccionario',
     pantry_edit: 'Editar',
     pantry_done: 'Listo',
     pantry_delete: 'Borrar',
@@ -265,6 +277,18 @@ export const I18N = {
     more_web_ideas: (q) => `More “${q}” ideas on the web`,
     group_partial: (q) => `SIMILAR TO "${q.toUpperCase()}"`,
     pantry_group_other: 'Other',
+    ingview_other_names: 'Other names',
+    ingview_in_english: 'In English',
+    ingview_in_spanish: 'In Spanish',
+    ingview_kind_of: 'A kind of',
+    ingview_variants: 'Varieties',
+    ingview_your_recipes: 'Your recipes',
+    ingview_no_recipes: (name) => `None of your recipes use ${name.toLocaleLowerCase()} yet.`,
+    ingview_search: (name) => `Find recipes with ${name.toLocaleLowerCase()}`,
+    ingview_in_pantry: '✓ In Groceries',
+    ingview_remove: 'Remove',
+    ingview_add: '+ Add to Groceries',
+    ingview_not_in_dictionary: 'Not in the dictionary',
     pantry_edit: 'Edit',
     pantry_done: 'Done',
     pantry_delete: 'Delete',

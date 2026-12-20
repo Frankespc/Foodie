@@ -17,9 +17,12 @@ function setOffset(row, x, animate) {
   row.classList.toggle('swipe-open', x < 0);
 }
 
+// Cierra la fila abierta; dice si había una (ese toque solo la cierra).
 export function closeOpenRow() {
+  const was = Boolean(openRow);
   if (openRow) setOffset(openRow, 0, true);
   openRow = null;
+  return was;
 }
 
 // La fila se encoge y desaparece antes de borrarla de verdad.

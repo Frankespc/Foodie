@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=109';
+import { normalizeText } from './utils.js?v=110';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=109', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=110', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -345,4 +345,9 @@ export function suggestIngredients(text, lang = 'es', limit = 6) {
   const good = results.some((r) => r.score >= 50);
   return results.filter((r) => !good || r.score >= 50)
     .sort((a, b) => b.score - a.score || a.name.length - b.name.length).slice(0, limit);
+}
+
+// Variantes directas de un ingrediente («de»): frijol → negro, rojo, pinto…
+export function variantsOf(id) {
+  return [...byId.values()].filter((ing) => ing.de === id);
 }

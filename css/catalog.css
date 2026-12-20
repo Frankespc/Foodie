@@ -1105,3 +1105,122 @@ main.app-view.view-underlay .catalog-fab-group {
   from { transform: scale(0); }
   to { transform: scale(1); }
 }
+
+/* =========================================================
+   VISTA DE UN INGREDIENTE
+   ========================================================= */
+.ingview-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ingview-hero-emoji {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 38px;
+  background: var(--soft-orange-bg);
+}
+
+.ingview-hero-text {
+  min-width: 0;
+}
+
+.ingview-hero-text h1 {
+  overflow-wrap: anywhere;
+}
+
+.ingview-hero-sub {
+  margin-top: 4px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* «✓ En Groceries · Quitar» o «+ Añadir a Groceries» */
+.ingview-pantry-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  margin: 4px 0 6px;
+  border: none;
+  border-radius: 14px;
+  background: var(--orange);
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ingview-pantry-btn.have {
+  justify-content: space-between;
+  padding: 0 16px;
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+}
+
+.ingview-pantry-btn.have span {
+  font-weight: 600;
+  color: var(--orange-text);
+}
+
+.ingview-pantry-btn:active,
+.ingview-search-btn:active {
+  opacity: 0.75;
+}
+
+.ingview-search-btn {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--orange-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ingview-row {
+  min-height: 46px;
+}
+
+.ingview-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.ingview-flags {
+  flex-shrink: 0;
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.ingview-emoji {
+  width: 30px;
+  text-align: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+#ingredient-body {
+  padding-bottom: calc(30px + env(safe-area-inset-bottom));
+}
+
+.settings-group > .ingview-plain + .ingview-plain::before {
+  left: 14px;
+}
+
+#ingredient-body .settings-group-title {
+  margin-top: 22px;
+}
