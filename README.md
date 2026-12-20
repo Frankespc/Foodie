@@ -46,8 +46,7 @@ servidor, y la app abre también sin internet.
   - la pantalla no se apaga mientras está abierto.
 - **Groceries:**
   - ingredientes agrupados por categoría (carnes, lácteos, verduras…), cada
-    uno con su foto (de TheMealDB; se guarda al verla y después sale sin
-    internet) o, si no hay, su emoji;
+    uno con su icono 3D (todos con el mismo diseño, dentro de la app);
   - al escribir («Buscar o añadir…»), primero sale lo que ya tienes y
     coincide; después, para añadir, ingredientes del diccionario (nombres de
     cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,
@@ -119,6 +118,7 @@ js/home.js        Inicio: saludo, «Con lo que tienes» y «Recientes»
 js/cooking.js     Modo cocina
 js/pantry.js      Groceries (búsqueda con sugerencias y lo que aportan a tus recetas), grupos e iconos, chips de Home y coincidencia de ingredientes
 js/swipe.js       Deslizar una fila a la izquierda para borrarla
+js/icons.js       Iconos 3D (Fluent Emoji) en lugar de los emojis
 js/ingredient-view.js  Vista de un ingrediente: nombres, variantes y tus recetas con él
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
@@ -184,9 +184,11 @@ pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
 
 **Para la vista de cada ingrediente** (comprobado por el validador):
 
-- `foto`: nombre del ingrediente en TheMealDB; la foto es
-  `themealdb.com/images/ingredients/<foto>-Small.png`. Sin `foto`, o si no
-  carga, se ve el emoji.
+- `emoji`: además de emoji, elige el icono 3D: `data/iconos/<código>.webp`
+  (Fluent Emoji de Microsoft, licencia MIT en `data/iconos/LICENSE.txt`).
+  Para un emoji nuevo hay que añadir su icono (PNG «3D» del repositorio
+  `microsoft/fluentui-emoji`, a 144 px en WebP) y su código en `js/icons.js`;
+  sin icono se ve el emoji.
 
 - `conservar`: `lugar` (nevera, despensa, encimera, fresco, congelador),
   `dura` («1-2d», «3s», «6m», «2a» o «nunca»), `congelar` (una duración o

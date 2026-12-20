@@ -54,7 +54,6 @@ for (const ing of data.ingredientes) {
   if (ing.genero !== undefined && !['f', 'm'].includes(ing.genero)) err(`${where}: «genero» tiene que ser 'f' o 'm'`);
   if (ing.compuesto !== undefined && ing.compuesto !== true) err(`${where}: «compuesto» solo puede ser true`);
   if (ing.raiz !== undefined && !(typeof ing.raiz?.es === 'string' && typeof ing.raiz?.en === 'string')) err(`${where}: «raiz» necesita «es» y «en»`);
-  if (ing.foto !== undefined && !(typeof ing.foto === 'string' && ing.foto.trim() === ing.foto && ing.foto)) err(`${where}: «foto» es el nombre del ingrediente en TheMealDB`);
   // Conservación, sustitutos y equivalencias (vista del ingrediente).
   const bilingual = (x) => x && typeof x.es === 'string' && x.es && typeof x.en === 'string' && x.en;
   const DURA = /^(\d+(-\d+)?[dsma]|nunca)$/;

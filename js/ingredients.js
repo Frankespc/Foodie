@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=120';
+import { normalizeText } from './utils.js?v=121';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=120', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=121', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -246,21 +246,6 @@ export function classifyIngredientText(text) {
   // Sin emoji propio: el del ingrediente del que es variante, y si no, el de la categoría.
   const emoji = ing.emoji || byId.get(ing.de)?.emoji || cat.emoji;
   return { id: ing.id, cat: cat.id, group: ing.grupo || cat.grupo, emoji };
-}
-
-// Foto del ingrediente: la de TheMealDB (100 px), con el nombre que guarda
-// «foto» en el diccionario. El emoji queda debajo: se ve mientras la foto
-// carga, sin internet la primera vez o si no hay foto (ver .ing-photo).
-const PHOTO_BASE = 'https://www.themealdb.com/images/ingredients/';
-
-export function ingredientPhoto(id) {
-  const ing = byId.get(id);
-  return ing?.foto ? `${PHOTO_BASE}${encodeURIComponent(ing.foto)}-Small.png` : null;
-}
-
-export function ingredientPhotoHtml(id) {
-  const url = id ? ingredientPhoto(id) : null;
-  return url ? `<img class="ing-photo" src="${url}" alt="" loading="lazy" decoding="async" crossorigin="anonymous">` : '';
 }
 
 // Categorías en el orden en que se muestran en Groceries (de la nevera a la
