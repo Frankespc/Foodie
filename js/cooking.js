@@ -1,10 +1,10 @@
-import { t } from './i18n.js?v=130';
-import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=130';
-import { hasIngredient } from './pantry.js?v=130';
-import { quantityRanges } from './measures.js?v=130';
-import { ingredientLines, isSectionLine } from './organizer.js?v=130';
-import { classifyIngredientText, idsOf } from './ingredients.js?v=130';
-import { iconHtml } from './icons.js?v=130';
+import { t } from './i18n.js?v=131';
+import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=131';
+import { hasIngredient } from './pantry.js?v=131';
+import { quantityRanges } from './measures.js?v=131';
+import { ingredientLines, isSectionLine } from './organizer.js?v=131';
+import { classifyIngredientText, idsOf, ownEmoji } from './ingredients.js?v=131';
+import { iconHtml } from './icons.js?v=131';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
@@ -342,7 +342,7 @@ export function openCookingOverlay(rec, onClose) {
         <div class="cook-step${i === 0 ? ' active' : ''}" data-index="${i}">
           <div class="cook-step-label">${escapeHtml(t('cook_step_label', i + 1, lines.length))}</div>
           <div class="cook-step-text">${withQuantities(line, i)}</div>
-          ${uses.length ? `<div class="cook-step-ings">${uses.map((u) => `<span class="cook-step-ing"><span class="cook-step-ing-icon" aria-hidden="true">${iconHtml(classifyIngredientText(u)?.emoji || '🛒')}</span>${withQuantities(u)}</span>`).join('')}</div>` : ''}
+          ${uses.length ? `<div class="cook-step-ings">${uses.map((u) => { const id = classifyIngredientText(u)?.id; const e = id ? ownEmoji(id) : null; return `<span class="cook-step-ing${e ? '' : ' no-icon'}">${e ? `<span class="cook-step-ing-icon" aria-hidden="true">${iconHtml(e)}</span>` : ''}${withQuantities(u)}</span>`; }).join('')}</div>` : ''}
         </div>`;
     }).join('') + '<div class="cook-steps-end" aria-hidden="true"></div>'
     : `<p class="cook-empty">${escapeHtml(t('cook_no_steps'))}</p>`;

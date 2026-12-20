@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=130';
-import { t } from './i18n.js?v=130';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=130';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=130';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=130';
-import { classifyIngredientText } from './ingredients.js?v=130';
-import { iconHtml } from './icons.js?v=130';
-import { switchTab, goBack } from './navigation.js?v=130';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=130';
-import { utensilsOfRecipe } from './utensils.js?v=130';
-import { ingredientLines, isSectionLine } from './organizer.js?v=130';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=130';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=130';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=130';
-import { rememberRecent, renderHomeSections } from './home.js?v=130';
+import { state } from './state.js?v=131';
+import { t } from './i18n.js?v=131';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=131';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=131';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=131';
+import { classifyIngredientText, ownEmoji } from './ingredients.js?v=131';
+import { iconHtml } from './icons.js?v=131';
+import { switchTab, goBack } from './navigation.js?v=131';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=131';
+import { utensilsOfRecipe } from './utensils.js?v=131';
+import { ingredientLines, isSectionLine } from './organizer.js?v=131';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=131';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=131';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=131';
+import { rememberRecent, renderHomeSections } from './home.js?v=131';
 
 let screenWakeLock = null;
 
@@ -157,9 +157,12 @@ function renderDetailIngredients(rec) {
     // falta («Falta» en naranja). Tocar la fila la tacha.
     const tag = (ing) => {
       const have = hasIngredient(ing);
-      const emoji = classifyIngredientText(ing)?.emoji || '🛒';
+      // Solo su icono propio; si lo comparte con otro ingrediente, el hueco
+      // queda vacío (la lista sigue alineada).
+      const hit = classifyIngredientText(ing);
+      const emoji = hit ? ownEmoji(hit.id) : null;
       return `<div class="ing-row ing-tag ${have ? 'have' : 'need'}" role="button" tabindex="0">
-        <span class="ing-row-icon" aria-hidden="true">${iconHtml(emoji)}</span>
+        <span class="ing-row-icon" aria-hidden="true">${emoji ? iconHtml(emoji) : ''}</span>
         <span class="ing-row-text">${escapeHtml(ing)}</span>
         ${have ? `<span class="ing-row-have" aria-label="${escapeHtml(t('ing_have'))}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>` : `<span class="ing-row-need">${escapeHtml(t('ing_need'))}</span>`}
       </div>`;

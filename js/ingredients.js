@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=130';
+import { normalizeText } from './utils.js?v=131';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=130', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=131', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -143,6 +143,25 @@ export function lineageOf(id) {
     lineageCache.set(id, list);
   }
   return list;
+}
+
+// Icono propio: el emoji de un ingrediente solo si es «suyo», para que dos
+// ingredientes distintos nunca salgan con el mismo dibujo. Cada emoji tiene
+// un dueño (el primer ingrediente principal que lo usa: 🧂 es de la sal); lo
+// muestran el dueño y sus variantes (🍗 en pollo y muslo de pollo), pero no
+// otros que lo comparten (el comino). El de la categoría nunca es propio.
+let emojiOwners = null;
+export function ownEmoji(id) {
+  const ing = byId.get(id);
+  if (!ing) return null;
+  if (!emojiOwners) {
+    emojiOwners = new Map();
+    for (const x of byId.values()) if (x.emoji && !x.de && !emojiOwners.has(x.emoji)) emojiOwners.set(x.emoji, x.id);
+    for (const x of byId.values()) if (x.emoji && !emojiOwners.has(x.emoji)) emojiOwners.set(x.emoji, x.id);
+  }
+  const emoji = ing.emoji || byId.get(ing.de)?.emoji;
+  if (!emoji) return null;
+  return lineageOf(id).includes(emojiOwners.get(emoji)) ? emoji : null;
 }
 
 // El más general de la familia: salmón → pescado, tomate cherry → tomate.
