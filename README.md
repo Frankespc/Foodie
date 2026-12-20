@@ -32,7 +32,7 @@ servidor, y la app abre también sin internet.
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
 - **Página de una receta:**
-  - bajo el nombre, siempre Porciones · Preparación · Cocción (con «—» si la receta no lo dice);
+  - bajo el nombre, siempre porciones · prep. · cocción (con «—» si la receta no lo dice);
   - ingredientes en lista, uno por fila: el ingrediente (sin cómo se prepara: «picado», «en cubos»… quedan para el modo cocina) y su cantidad;
     lo que falta lleva un punto y el nombre en naranja (tocar una fila la tacha);
   - bajo el título «Ingredientes», «Faltan N ingredientes · Ya los tengo», que los añade a Groceries de un toque

@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=136';
-import { t } from './i18n.js?v=136';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=136';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=136';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=136';
-import { switchTab, goBack } from './navigation.js?v=136';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=136';
-import { utensilsOfRecipe } from './utensils.js?v=136';
-import { ingredientLines, isSectionLine } from './organizer.js?v=136';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=136';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=136';
-import { stripPreparation } from './cleaner.js?v=136';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=136';
-import { rememberRecent, renderHomeSections } from './home.js?v=136';
+import { state } from './state.js?v=137';
+import { t } from './i18n.js?v=137';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=137';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=137';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=137';
+import { switchTab, goBack } from './navigation.js?v=137';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=137';
+import { utensilsOfRecipe } from './utensils.js?v=137';
+import { ingredientLines, isSectionLine } from './organizer.js?v=137';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=137';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=137';
+import { stripPreparation } from './cleaner.js?v=137';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=137';
+import { rememberRecent, renderHomeSections } from './home.js?v=137';
 
 let screenWakeLock = null;
 
@@ -237,19 +237,18 @@ export function openRecipeDetailObject(rec) {
 
   // Porciones, preparación y cocción siempre a la vista (con «—» si la
   // receta no lo dice); el reposo, solo si lo tiene.
-  const servings = String(rec.servings ?? '').trim();
   const metaItems = [
-    [t('meta_servings'), /^\d+([.,]\d+)?$/.test(servings) ? servings : (servings.match(/\d+(?:[.,]\d+)?(?:\s*[-–]\s*\d+)?/)?.[0] || '')],
-    [t('meta_prep'), rec.prepTime],
-    [t('meta_cook'), rec.cookTime]
+    rec.servings ? formatServings(rec.servings) : t('detail_servings', '—'),
+    t('detail_prep', rec.prepTime || '—'),
+    t('detail_cook', rec.cookTime || '—')
   ];
-  if (rec.restTime) metaItems.push([t('meta_rest'), rec.restTime]);
+  if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
 
   const metaEl = document.getElementById('detail-rec-meta-line');
   if (metaEl) {
     metaEl.innerHTML = metaItems
-      .map(([label, value]) => `<span class="poster-meta-item"><span class="poster-meta-label">${escapeHtml(label)}</span><span class="poster-meta-value${value ? '' : ' empty'}">${escapeHtml(String(value || '—'))}</span></span>`)
-      .join('');
+      .map((m) => `<span>${escapeHtml(m)}</span>`)
+      .join('<span class="poster-meta-sep">•</span>');
   }
 
   // Guardar (solo recetas de internet) sigue a la vista bajo Modo cocina;
