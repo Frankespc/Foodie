@@ -1,11 +1,11 @@
-import { state } from './state.js?v=118';
-import { applyTranslations, t } from './i18n.js?v=118';
-import { exportDB, importDB } from './db.js?v=118';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=118';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=118';
-import { ingredientsReady } from './ingredients.js?v=118';
-import { utensilsReady } from './utensils.js?v=118';
-import { measuresReady } from './measures.js?v=118';
+import { state } from './state.js?v=119';
+import { applyTranslations, t } from './i18n.js?v=119';
+import { exportDB, importDB } from './db.js?v=119';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=119';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=119';
+import { ingredientsReady } from './ingredients.js?v=119';
+import { utensilsReady } from './utensils.js?v=119';
+import { measuresReady } from './measures.js?v=119';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=118';
+} from './navigation.js?v=119';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=118';
+} from './shortcuts.js?v=119';
 import {
   getMissingIngredients,
   renderPantry,
@@ -32,9 +32,9 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=118';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=118';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=118';
+} from './pantry.js?v=119';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=119';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=119';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=118';
+} from './recipes.js?v=119';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -56,7 +56,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=118';
+} from './recipe-detail.js?v=119';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -131,10 +131,6 @@ function bindEvents() {
   });
   chipsRow?.addEventListener('scroll', () => updateHomeChipsFade(chipsRow), { passive: true });
   window.addEventListener('resize', () => updateHomeChipsFade(chipsRow));
-
-  document.querySelectorAll('#view-home .home-pillar-card[data-tab]').forEach((row) => {
-    row.addEventListener('click', () => switchTab(row.dataset.tab));
-  });
 
   // Recetario
   document.getElementById('rec-search-form')?.addEventListener('submit', (e) => {
