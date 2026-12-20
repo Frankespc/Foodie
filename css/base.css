@@ -23,15 +23,18 @@ body {
   max-width: 680px;
 }
 
-/* Notificación flotante (Toast): abajo, para no tapar la cabecera ni el
-   botón de volver. En el Recetario sube por encima de los botones flotantes. */
-/* Arriba, como los avisos del iPhone: abajo los tapaba el teclado mientras
-   se añaden ingredientes en Groceries. */
+/* Notificación flotante (Toast): arriba, como los avisos del iPhone (abajo
+   la tapaba el teclado en Groceries), y por encima de todo: la barra de
+   navegación translúcida y el modo cocina incluidos. En Safari del iPhone una
+   capa con backdrop-filter se pinta encima de un fixed normal aunque tenga
+   menos z-index; translate3d le da al aviso su propia capa, la de más arriba.
+   Además va al final del <body>. */
 .toast {
   position: fixed;
   top: calc(8px + env(safe-area-inset-top));
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate3d(-50%, 0, 0);
+  will-change: transform, opacity;
   background: var(--toast-bg);
   color: var(--toast-text);
   backdrop-filter: blur(12px);
@@ -40,9 +43,9 @@ body {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
   border: 1px solid var(--border);
-  z-index: 999;
+  z-index: 2147483000;
   /* Con left: 50% el ancho automático se limita a media pantalla y el texto
      se partía en dos líneas. max-content usa el ancho que necesite. */
   width: max-content;
@@ -54,11 +57,11 @@ body {
 @keyframes toastDrop {
   from {
     opacity: 0;
-    transform: translate(-50%, -14px) scale(0.96);
+    transform: translate3d(-50%, -14px, 0) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0) scale(1);
+    transform: translate3d(-50%, 0, 0) scale(1);
   }
 }
 
