@@ -826,3 +826,229 @@ html.cook-open body {
 #detail-quick-actions.hidden {
   display: none;
 }
+
+/* ===== Modo cocina: progreso, temporizadores, navegación ===== */
+.cook-progress,
+.cook-timers,
+.cook-nav {
+  position: relative;
+  z-index: 1;
+}
+
+/* Barra fina de progreso bajo la cabecera */
+.cook-progress {
+  height: 3px;
+  margin: 0 18px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.cook-progress span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: #ffc77d;
+  transition: width 0.3s ease;
+}
+
+/* Tiempos de un paso: botón que arranca un temporizador */
+.cook-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 10px 1px 8px;
+  margin: 0 1px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 199, 125, 0.22);
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.25;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+.cook-time svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: #ffc77d;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cook-step:not(.active) .cook-time {
+  pointer-events: none;
+}
+
+.cook-time:active {
+  background: rgba(255, 199, 125, 0.38);
+}
+
+/* Temporizadores en marcha */
+.cook-timers {
+  display: flex;
+  gap: 8px;
+  padding: 0 18px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cook-timers.hidden {
+  display: none;
+}
+
+.cook-timer {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid rgba(255, 199, 125, 0.5);
+}
+
+.cook-timer-time {
+  font-size: 17px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cook-timer-step {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cook-timer-x {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.16);
+  cursor: pointer;
+}
+
+.cook-timer-x svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.cook-timer.done {
+  background: #ffc77d;
+  color: #3a1c04;
+  animation: cook-timer-pulse 1s ease-in-out infinite;
+}
+
+.cook-timer.done .cook-timer-step {
+  color: rgba(58, 28, 4, 0.7);
+}
+
+.cook-timer.done .cook-timer-x svg {
+  stroke: #3a1c04;
+}
+
+@keyframes cook-timer-pulse {
+  50% { transform: scale(1.05); }
+}
+
+/* Ingredientes que usa el paso actual */
+.cook-step-ings {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.cook-step.active .cook-step-ings {
+  display: flex;
+}
+
+.cook-step-ing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+}
+
+.cook-step-ing-icon .emoji-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Botones Anterior / Siguiente */
+.cook-nav {
+  display: flex;
+  gap: 10px;
+  padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+}
+
+.cook-overlay.on-ings .cook-nav {
+  display: none;
+}
+
+.cook-nav-btn {
+  flex: 1;
+  min-height: 54px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cook-nav-btn.primary {
+  background: #ffffff;
+  color: #5a2a04;
+}
+
+.cook-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cook-nav-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Pestaña Ingredientes: secciones e iconos como en la receta */
+.cook-ing-section {
+  margin: 18px 0 2px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffc77d;
+}
+
+.cook-ing-section:first-child {
+  margin-top: 0;
+}
+
+.cook-ing-icon {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cook-ing-icon .emoji-icon {
+  width: 30px;
+  height: 30px;
+}
