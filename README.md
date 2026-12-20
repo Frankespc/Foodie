@@ -27,7 +27,7 @@ servidor, y la app abre también sin internet.
     traduciendo ingredientes, tipos de plato y cocinas ("sopa de pollo" →
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
-- **Barra de pestañas:** Inicio, Recetario y Groceries a un toque; cada
+- **Barra de pestañas** (flotante, en cápsula): Inicio, Recetario y Groceries a un toque; cada
   sección vuelve a donde la dejaste y tocar la pestaña activa sube al
   principio. En una receta, un ingrediente o Ajustes se oculta y se vuelve
   con «‹» o deslizando desde el borde.

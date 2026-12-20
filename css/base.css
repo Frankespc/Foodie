@@ -673,24 +673,32 @@ html.no-apple .apple-only {
    BARRA DE PESTAÑAS: Inicio · Recetario · Groceries
    Solo en esas tres secciones; en el resto se vuelve con «‹».
    ========================================================= */
+/* Flotante: una cápsula separada de los bordes, sobre el contenido.
+   --tab-bar-h es todo el sitio que ocupa desde abajo (cápsula + margen +
+   zona inferior de la pantalla), para el relleno de las vistas y los
+   botones flotantes. */
 :root {
-  --tab-bar-h: calc(50px + env(safe-area-inset-bottom));
+  --tab-bar-gap: max(12px, env(safe-area-inset-bottom));
+  --tab-bar-h: calc(62px + var(--tab-bar-gap) + 8px);
 }
 
 .tab-bar {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: var(--tab-bar-gap);
   z-index: 40;
   display: none;
   justify-content: space-around;
-  height: var(--tab-bar-h);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-top: 0.5px solid var(--border);
+  width: min(calc(100% - 32px), 420px);
+  height: 62px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border: 0.5px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
 }
 
 html[data-view="home"] .tab-bar,
@@ -707,7 +715,9 @@ html[data-view="despensa"] .tab-bar {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 4px 0 0;
+  margin: 6px 0;
+  padding: 0;
+  border-radius: 999px;
   border: none;
   background: none;
   color: var(--muted);
@@ -728,6 +738,7 @@ html[data-view="despensa"] .tab-bar {
 
 .tab-bar-btn.active {
   color: var(--orange-text);
+  background: var(--soft-orange-bg);
 }
 
 /* Las secciones con barra dejan sitio abajo para ella */
