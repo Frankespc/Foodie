@@ -1,10 +1,61 @@
-import { state } from './state.js?v=115';
-import { applyTranslations, t } from './i18n.js?v=115';
+import { state } from './state.js?v=116';
+import { applyTranslations, t } from './i18n.js?v=116';
 
 let beforeLeaveViewHook = null;
 
 export function registerBeforeLeaveHook(fn) {
   beforeLeaveViewHook = fn;
+}
+
+// Las tres secciones de la barra de pestañas. Ir a una de ellas empieza de
+// nuevo su pila (no se apila sobre la anterior) y no tiene «volver».
+export const ROOT_TABS = ['home', 'cocinar', 'despensa'];
+
+export function updateTabBar() {
+  document.querySelectorAll('#tab-bar [data-root-tab]').forEach((btn) => {
+    const active = btn.dataset.rootTab === state.currentView;
+    btn.classList.toggle('active', active);
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+}
+
+// Cambio de pestaña: sin deslizar (como en el iPhone), cada sección vuelve a
+// donde la dejaste. Tocar la pestaña en la que ya estás sube al principio.
+function switchRootTab(tab) {
+  if (tab === state.currentView) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  beforeLeaveViewHook?.(state.currentView, tab);
+  const fromEl = document.getElementById('view-' + state.currentView);
+  const toEl = document.getElementById('view-' + tab);
+  if (!fromEl || !toEl) return;
+  state.scrollPositions[state.currentView] = window.scrollY;
+  state.viewStack.length = 0;
+  state.viewStack.push(tab);
+  state.currentView = tab;
+  document.documentElement.dataset.view = tab;
+  applyTranslations();
+  updateHeaderForView(tab);
+  fromEl.classList.add('hidden');
+  toEl.classList.remove('hidden');
+  toEl.classList.remove('tab-fade-in');
+  void toEl.offsetWidth;
+  toEl.classList.add('tab-fade-in');
+  window.scrollTo({ top: state.scrollPositions[tab] || 0, behavior: 'instant' });
+  updateNavBar(toEl);
+  updateTabBar();
+}
+
+export function initTabBar() {
+  document.querySelectorAll('#tab-bar [data-root-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state.isAnimatingTransition) return;
+      switchRootTab(btn.dataset.rootTab);
+    });
+  });
+  updateTabBar();
 }
 
 export function getPreviousView() {
@@ -86,6 +137,10 @@ function cleanupTransitionClasses(el) {
 
 export function switchTab(tab, direction = 'forward') {
   if (tab === state.currentView || state.isAnimatingTransition) return;
+  if (direction === 'forward' && ROOT_TABS.includes(tab)) {
+    switchRootTab(tab);
+    return;
+  }
 
   beforeLeaveViewHook?.(state.currentView, tab);
 
@@ -168,10 +223,11 @@ export function switchTab(tab, direction = 'forward') {
     state.isAnimatingTransition = false;
     updateNavBar(toEl);
   }, 400);
+  updateTabBar();
 }
 
 export function goBack() {
-  if (state.currentView === 'home') return;
+  if (state.viewStack.length <= 1) return;
   const target = getPreviousView();
   switchTab(target, 'back');
 }
@@ -188,7 +244,7 @@ export function initEdgeSwipe() {
 
   document.addEventListener('touchstart', (e) => {
     // Con el modo cocina abierto no se vuelve atrás deslizando desde el borde.
-    if (state.isAnimatingTransition || state.currentView === 'home' || state.isCookingMode) return;
+    if (state.isAnimatingTransition || state.viewStack.length <= 1 || state.isCookingMode) return;
     if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     touchStartX = touch.clientX;
@@ -204,7 +260,7 @@ export function initEdgeSwipe() {
   }, { passive: true });
 
   function onTouchMove(e) {
-    if (state.isAnimatingTransition || state.currentView === 'home' || swipeRejected) return;
+    if (state.isAnimatingTransition || state.viewStack.length <= 1 || swipeRejected) return;
     if (e.touches.length !== 1) return;
     const touch = e.touches[0];
     const dx = touch.clientX - touchStartX;
@@ -278,6 +334,7 @@ export function initEdgeSwipe() {
       document.documentElement.dataset.view = prevTab;
       applyTranslations();
       updateHeaderForView(prevTab);
+      updateTabBar();
 
       activeEl.style.transform = 'translate3d(100%, 0, 0)';
       prevEl.style.transform = 'translate3d(0, 0, 0)';

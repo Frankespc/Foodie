@@ -27,6 +27,10 @@ servidor, y la app abre también sin internet.
     traduciendo ingredientes, tipos de plato y cocinas ("sopa de pollo" →
     chicken soup, "postre", "mexicana") y combinando varios ingredientes;
   - cada receta indica cuántos ingredientes te faltan según Groceries.
+- **Barra de pestañas:** Inicio, Recetario y Groceries a un toque; cada
+  sección vuelve a donde la dejaste y tocar la pestaña activa sube al
+  principio. En una receta, un ingrediente o Ajustes se oculta y se vuelve
+  con «‹» o deslizando desde el borde.
 - **Nueva receta:**
   - escribirla a mano;
   - o pegar el enlace de un blog de cocina, y la app rellena nombre,
@@ -42,8 +46,8 @@ servidor, y la app abre también sin internet.
   - lista de ingredientes que puedes ir tachando;
   - la pantalla no se apaga mientras está abierto.
 - **Groceries:**
-  - ingredientes agrupados (proteínas y lácteos, verduras y frutas, despensa),
-    cada uno con su icono;
+  - lista compacta como Recordatorios: un bloque por categoría (carnes,
+    lácteos, verduras…), cada ingrediente con su emoji;
   - al escribir («Buscar o añadir…»), primero sale lo que ya tienes y
     coincide; después, para añadir, ingredientes del diccionario (nombres de
     cada país, en inglés y con erratas pequeñas: «cacah» → Cacahuate,

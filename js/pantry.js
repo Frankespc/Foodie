@@ -1,10 +1,10 @@
-import { state } from './state.js?v=115';
-import { t } from './i18n.js?v=115';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=115';
-import { updateCatalogCountPill } from './navigation.js?v=115';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=115';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=115';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=115';
+import { state } from './state.js?v=116';
+import { t } from './i18n.js?v=116';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=116';
+import { updateCatalogCountPill } from './navigation.js?v=116';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=116';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=116';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=116';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -329,7 +329,8 @@ function savePantry() {
 
 // Lleva a la vista un ingrediente de la lista y lo resalta un momento.
 function highlightPantryItem(index) {
-  const card = document.querySelector(`#pantry-grouped-list [data-pantry-index="${index}"]`);
+  // La tarjeta de la fila (la fila es solo el contenedor para deslizar).
+  const card = document.querySelector(`#pantry-grouped-list [data-pantry-index="${index}"] .catalog-item-card`);
   if (!card) return;
   card.scrollIntoView({ block: 'center', behavior: 'smooth' });
   card.classList.remove('flash-highlight');

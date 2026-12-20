@@ -1,4 +1,4 @@
-import { state } from './state.js?v=115';
+import { state } from './state.js?v=116';
 
 export const I18N = {
   es: {
@@ -11,6 +11,8 @@ export const I18N = {
     aria_search: 'Buscar',
     aria_add_ingredient: 'Añadir ingrediente',
     nav_recipes: 'Recetario',
+    tab_home: 'Inicio',
+    aria_sections: 'Secciones',
     nav_groceries: 'Groceries',
     home_rec_unit: 'recetas',
     home_groc_unit: 'ingredientes',
@@ -206,6 +208,8 @@ export const I18N = {
     aria_search: 'Search',
     aria_add_ingredient: 'Add ingredient',
     nav_recipes: 'Cookbook',
+    tab_home: 'Home',
+    aria_sections: 'Sections',
     nav_groceries: 'Groceries',
     home_rec_unit: 'recipes',
     home_groc_unit: 'ingredients',
