@@ -1,14 +1,14 @@
-import { state } from './state.js?v=123';
-import { t } from './i18n.js?v=123';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=123';
-import { iconHtml } from './icons.js?v=123';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=123';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=123';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=123';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=123';
-import { searchRecipes } from './search.js?v=123';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=123';
-import { renderHomeSections } from './home.js?v=123';
+import { state } from './state.js?v=124';
+import { t } from './i18n.js?v=124';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=124';
+import { iconHtml } from './icons.js?v=124';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=124';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=124';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=124';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=124';
+import { searchRecipes } from './search.js?v=124';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=124';
+import { renderHomeSections } from './home.js?v=124';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -107,8 +107,13 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [])
 
   // Las de internet también dicen cuánto falta: así se elige la que se
   // puede cocinar con lo que hay.
-  const statusText = missing.length === 0 ? t('status_ready') : t('status_missing', missing.length);
-  const subLine = [rec.isWeb ? t('web_label') : '', metaParts.join(' · '), statusText].filter(Boolean).join(' · ');
+  // «Listo para cocinar» en verde con ✓: se ve de un vistazo qué se puede
+  // cocinar ya.
+  const ready = missing.length === 0;
+  const statusHtml = ready
+    ? `<span class="status-ready"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</span>`
+    : escapeHtml(t('status_missing', missing.length));
+  const subLine = [rec.isWeb ? escapeHtml(t('web_label')) : '', escapeHtml(metaParts.join(' · ')), statusHtml].filter(Boolean).join(' · ');
 
   const mediaHtml = rec.imagen
     ? `<img class="catalog-item-thumb" ${thumbImgAttrs(rec.imagen, 52)} alt="${escapeHtml(rec.nombre)}" loading="lazy" />`
@@ -123,7 +128,7 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [])
       ${mediaHtml}
       <div class="catalog-item-body">
         <div class="catalog-item-title">${escapeHtml(rec.nombre)}</div>
-        <div class="catalog-item-sub">${escapeHtml(subLine)}</div>
+        <div class="catalog-item-sub">${subLine}</div>
         ${matchHints.length ? `<div class="catalog-item-match">${escapeHtml(t('search_match'))} ${matchHints.map((h) => `<strong>${escapeHtml(h)}</strong>`).join(', ')}</div>` : ''}
       </div>
     </div>
@@ -178,10 +183,17 @@ export async function renderRecipes() {
   const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre'];
   const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [] };
 
+  // Dentro de cada grupo, primero las listas para cocinar (sin perder el
+  // orden de más reciente a más antigua entre ellas).
+  const isReady = (rec) => getMissingIngredients(rec.ingredientes || []).length === 0;
   (query ? [] : inCategory).forEach((rec) => {
     const key = groupsOrder.includes(rec.categoria) ? rec.categoria : 'Plato fuerte';
     grouped[key].push(rec);
   });
+  for (const key of groupsOrder) {
+    const list = grouped[key];
+    grouped[key] = [...list.filter(isReady), ...list.filter((r) => !isReady(r))];
+  }
 
   groupsOrder.forEach((catKey) => {
     const items = grouped[catKey];
