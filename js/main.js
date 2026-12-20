@@ -1,11 +1,11 @@
-import { state } from './state.js?v=115';
-import { applyTranslations, t } from './i18n.js?v=115';
-import { exportDB, importDB } from './db.js?v=115';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=115';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=115';
-import { ingredientsReady } from './ingredients.js?v=115';
-import { utensilsReady } from './utensils.js?v=115';
-import { measuresReady } from './measures.js?v=115';
+import { state } from './state.js?v=116';
+import { applyTranslations, t } from './i18n.js?v=116';
+import { exportDB, importDB } from './db.js?v=116';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=116';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=116';
+import { ingredientsReady } from './ingredients.js?v=116';
+import { utensilsReady } from './utensils.js?v=116';
+import { measuresReady } from './measures.js?v=116';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -13,8 +13,9 @@ import {
   switchTab,
   goBack,
   initEdgeSwipe,
-  initNavBars
-} from './navigation.js?v=115';
+  initNavBars,
+  initTabBar
+} from './navigation.js?v=116';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=115';
+} from './shortcuts.js?v=116';
 import {
   getMissingIngredients,
   renderPantry,
@@ -31,9 +32,9 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=115';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=115';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=115';
+} from './pantry.js?v=116';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=116';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=116';
 import {
   renderRecipes,
   setFilter,
@@ -43,7 +44,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=115';
+} from './recipes.js?v=116';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -55,7 +56,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=115';
+} from './recipe-detail.js?v=116';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -363,6 +364,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   bindEvents();
   initEdgeSwipe();
   initNavBars();
+  initTabBar();
   parseIncomingUrlParams();
   loadShortcutConfigUI();
   applyTranslations();

@@ -137,9 +137,10 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 0;
   width: min(100%, 680px);
-  height: calc(92px + env(safe-area-inset-bottom));
+  /* por encima de la barra de pestañas */
+  bottom: var(--tab-bar-h, 0px);
+  height: 92px;
   background: linear-gradient(to bottom, transparent 0%, var(--bg) 82%);
   pointer-events: none;
   z-index: 20;
@@ -156,7 +157,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .catalog-fab-group {
   position: fixed;
   right: max(18px, calc((100vw - 680px) / 2 + 18px));
-  bottom: calc(20px + env(safe-area-inset-bottom));
+  bottom: calc(14px + var(--tab-bar-h, env(safe-area-inset-bottom)));
   display: flex;
   align-items: center;
   gap: 10px;
@@ -1202,4 +1203,87 @@ main.app-view.view-underlay .catalog-fab-group {
   color: var(--muted);
   font-size: 15px;
   line-height: 1.4;
+}
+
+/* =========================================================
+   GROCERIES: lista compacta, como Recordatorios
+   Un bloque redondeado por categoría, filas de ~48 pt, el emoji sin caja
+   y separadores que empiezan después del emoji.
+   ========================================================= */
+#pantry-grouped-list .catalog-group-items {
+  gap: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#pantry-grouped-list .catalog-item-card {
+  position: relative;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--card);
+}
+
+#pantry-grouped-list .catalog-item-badge {
+  width: 28px;
+  height: 28px;
+  background: none;
+  font-size: 22px;
+}
+
+#pantry-grouped-list .catalog-item-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+#pantry-grouped-list .catalog-item-sub {
+  margin-top: 1px;
+}
+
+/* Separador: desde el texto hasta el borde derecho */
+#pantry-grouped-list .catalog-group-items > * + * .catalog-item-card::before,
+#pantry-grouped-list .catalog-group-items > .catalog-item-card + .catalog-item-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 54px;
+  right: 0;
+  height: 0.5px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+#pantry-grouped-list .swipe-row,
+#pantry-grouped-list .swipe-delete {
+  border-radius: 0;
+}
+
+#pantry-grouped-list .swipe-row.swipe-collapsing {
+  margin-bottom: 0;
+}
+
+#pantry-grouped-list section + section {
+  margin-top: 6px;
+}
+
+#pantry-grouped-list .pantry-suggestion-plus {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+}
+
+/* Ya estaba en la lista: la fila se ilumina un momento */
+#pantry-grouped-list .catalog-item-card.flash-highlight {
+  animation: pantryFlash 1.4s ease;
+}
+
+@keyframes pantryFlash {
+  0%, 35% { background: var(--soft-orange-bg); }
+  100% { background: var(--card); }
 }

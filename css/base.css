@@ -668,3 +668,81 @@ html.no-apple .apple-only {
   height: 40px;
   padding: 0 16px;
 }
+
+/* =========================================================
+   BARRA DE PESTAÑAS: Inicio · Recetario · Groceries
+   Solo en esas tres secciones; en el resto se vuelve con «‹».
+   ========================================================= */
+:root {
+  --tab-bar-h: calc(50px + env(safe-area-inset-bottom));
+}
+
+.tab-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  justify-content: space-around;
+  height: var(--tab-bar-h);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 0.5px solid var(--border);
+}
+
+html[data-view="home"] .tab-bar,
+html[data-view="cocinar"] .tab-bar,
+html[data-view="despensa"] .tab-bar {
+  display: flex;
+}
+
+.tab-bar-btn {
+  flex: 1;
+  max-width: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0 0;
+  border: none;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab-bar-btn svg {
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.tab-bar-btn.active {
+  color: var(--orange-text);
+}
+
+/* Las secciones con barra dejan sitio abajo para ella */
+#view-home,
+#view-cocinar,
+#view-despensa {
+  padding-bottom: calc(96px + var(--tab-bar-h));
+}
+
+/* Cambio de pestaña: aparece sin deslizar */
+main.app-view.tab-fade-in {
+  animation: tabFadeIn 0.18s ease;
+}
+
+@keyframes tabFadeIn {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
