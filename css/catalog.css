@@ -389,19 +389,34 @@ main.app-view.view-underlay .catalog-fab-group {
   to { opacity: 0.45; }
 }
 
-/* Tarjeta "Añadir «…»" en Groceries mientras se escribe */
-.pantry-add-card {
-  border: 1.5px dashed var(--orange);
-  background: var(--soft-orange-bg);
-}
-
-.pantry-add-card .catalog-item-badge {
-  background: var(--orange);
-  color: #ffffff;
-}
-
-.pantry-add-card .catalog-item-sub {
+/* «Añadir «…» tal cual» en Groceries: fila pequeña al final de la búsqueda,
+   para lo que no está en el diccionario */
+.pantry-add-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px 4px;
+  border: none;
+  background: none;
   color: var(--orange-text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pantry-add-row span {
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* «Completa 2 recetas»: lo que más aporta, resaltado */
+.pantry-completes {
+  color: var(--orange-text);
+  font-weight: 600;
 }
 
 /* Ingredientes de Groceries siempre con mayúscula inicial (también los que
@@ -969,32 +984,8 @@ main.app-view.view-underlay .catalog-fab-group {
 }
 
 /* =========================================================
-   GROCERIES: sugerencias, deslizar para borrar y modo Editar
+   GROCERIES: búsqueda con sugerencias y deslizar para borrar
    ========================================================= */
-/* «Editar» / «Listo» en la barra de navegación, como en las apps del iPhone */
-.nav-text-btn {
-  min-width: 38px;
-  height: 38px;
-  padding: 0 4px;
-  border: none;
-  background: none;
-  color: var(--orange-text);
-  font: inherit;
-  font-size: 17px;
-  font-weight: 600;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.nav-text-btn[hidden] {
-  display: inline-block;
-  visibility: hidden;
-}
-
-.nav-text-btn:active {
-  opacity: 0.5;
-}
-
 /* Sugerencia del diccionario: un «+» a la derecha */
 .pantry-suggestion .catalog-item-body {
   flex: 1;
@@ -1014,10 +1005,6 @@ main.app-view.view-underlay .catalog-fab-group {
   font-size: 20px;
   font-weight: 600;
   line-height: 1;
-}
-
-.pantry-in-list-title {
-  margin-top: 18px;
 }
 
 /* Fila que se desliza: el botón rojo está detrás de la tarjeta */
@@ -1067,43 +1054,6 @@ main.app-view.view-underlay .catalog-fab-group {
 
 .swipe-card:active {
   transform: none;
-}
-
-/* Modo Editar: ⊖ rojo a la izquierda de cada ingrediente */
-.pantry-minus {
-  display: none;
-  position: relative;
-  width: 24px;
-  height: 24px;
-  margin-right: -4px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: #ff3b30;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.pantry-minus::after {
-  content: '';
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  top: 50%;
-  height: 2px;
-  margin-top: -1px;
-  border-radius: 1px;
-  background: #ffffff;
-}
-
-.editing .pantry-minus {
-  display: block;
-  animation: pantryMinusIn 0.2s ease;
-}
-
-@keyframes pantryMinusIn {
-  from { transform: scale(0); }
-  to { transform: scale(1); }
 }
 
 /* =========================================================
@@ -1238,26 +1188,10 @@ main.app-view.view-underlay .catalog-fab-group {
   font-variant-numeric: tabular-nums;
 }
 
-/* Groceries: «+» en la barra y «Editar» junto al número de ingredientes */
+/* Groceries: lupa en la barra */
 .nav-add-btn svg {
   stroke: currentColor;
   stroke-width: 2.4;
   stroke-linecap: round;
   fill: none;
-}
-
-.large-title-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 8px;
-}
-
-.large-title-meta .header-count-pill {
-  margin-top: 0;
-}
-
-.large-title-meta .nav-text-btn {
-  height: 30px;
 }

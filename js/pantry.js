@@ -1,10 +1,10 @@
-import { state } from './state.js?v=113';
-import { t } from './i18n.js?v=113';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=113';
-import { updateCatalogCountPill } from './navigation.js?v=113';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=113';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=113';
-import { isIngredientLine } from './organizer.js?v=113';
+import { state } from './state.js?v=114';
+import { t } from './i18n.js?v=114';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=114';
+import { updateCatalogCountPill } from './navigation.js?v=114';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=114';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=114';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=114';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -173,6 +173,54 @@ export function updateHomeChipsFade(row = document.querySelector('#view-home .ho
   row.classList.toggle('can-scroll-right', row.scrollLeft < max - 4);
 }
 
+// Lo que aporta añadir un ingrediente, según tus recetas: cuántas lo usan y
+// cuántas podrías cocinar ya si lo tuvieras (era lo único que les faltaba).
+// Las recetas llegan con setPantryRecipes (desde refreshAll).
+let pantryRecipes = [];
+let recipeInsightKey = null;
+let recipeInsight = [];
+
+export function setPantryRecipes(recipes) {
+  pantryRecipes = recipes || [];
+  recipeInsightKey = null;
+}
+
+function getRecipeInsight() {
+  const key = `${state.pantry.join('\n')}|${pantryRecipes.map((r) => r.id).join(',')}`;
+  if (key !== recipeInsightKey) {
+    recipeInsightKey = key;
+    recipeInsight = pantryRecipes.map((rec) => ({
+      uses: ingredientLines(rec.ingredientes || []).map((line) => idsOf(line).family),
+      missing: getMissingIngredients(rec.ingredientes || []).map((line) => idsOf(line).family),
+    }));
+  }
+  return recipeInsight;
+}
+
+function suggestionNote(s) {
+  const insight = getRecipeInsight();
+  const completes = insight.filter((r) => r.missing.length && r.missing.every((f) => f.has(s.id))).length;
+  if (completes) return t('pantry_completes', completes);
+  const uses = insight.filter((r) => r.uses.some((f) => f.has(s.id))).length;
+  if (uses) return t('pantry_used_by', uses);
+  return s.main || s.matched || '';
+}
+
+// Una fila de la lista: deslizar a la izquierda enseña «Borrar»; tocarla abre
+// la vista del ingrediente.
+function pantryRowHtml({ item, idx, emoji }) {
+  return `
+    <div class="swipe-row" data-pantry-index="${idx}">
+      <button type="button" class="swipe-delete" data-action="delete-pantry" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
+      <div class="catalog-item-card swipe-card">
+        <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
+        <div class="catalog-item-body">
+          <div class="catalog-item-title">${escapeHtml(item)}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
 export function renderPantry() {
   renderHomeChips();
   const container = document.getElementById('pantry-grouped-list');
@@ -185,116 +233,91 @@ export function renderPantry() {
   const lastPart = rawQuery.split(',').pop().trim();
   const several = rawQuery.includes(',');
   const query = normalizeText(lastPart);
-  // Plurales, sinónimos exactos (jitomate = tomate) y erratas: ver search.js.
-  const filtered = (query ? searchTexts(state.pantry, lastPart) : state.pantry.map((_, idx) => idx))
-    .map((idx) => ({ item: state.pantry[idx], idx }));
-
-  // Botón «Editar» (y «Listo»): solo con algo en la lista.
-  if (!state.pantry.length) pantryEditing = false;
-  container.classList.toggle('editing', pantryEditing);
-  const editBtn = document.getElementById('pantry-edit-btn');
-  if (editBtn) {
-    editBtn.hidden = !state.pantry.length;
-    editBtn.textContent = t(pantryEditing ? 'pantry_done' : 'pantry_edit');
-    editBtn.setAttribute('aria-pressed', String(pantryEditing));
-  }
-
-  // Mientras se escribe: ingredientes del diccionario que encajan (los que ya
-  // están en la lista no), y «Añadir «…»» con lo escrito tal cual.
   const lang = state.currentLang === 'en' ? 'en' : 'es';
-  const haveIds = new Set(state.pantry.flatMap((item) => [...idsOf(item).own]));
-  const suggestions = query
-    ? suggestIngredients(lastPart, lang, 8).filter((s) => !haveIds.has(s.id) && findSameItem(state.pantry, s.name) === -1).slice(0, 5)
-    : [];
-  const exactSuggestion = suggestions.some((s) => normalizeText(s.name) === query);
-  const alreadyThere = query && findSameItem(state.pantry, lastPart) !== -1;
-  const addText = several ? rawQuery : lastPart;
-  const addCardHtml = query && (several || (!alreadyThere && !exactSuggestion)) ? `
-    <div class="catalog-item-card pantry-add-card" data-action="add-from-search" role="button" tabindex="0">
-      <div class="catalog-item-badge" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-      </div>
-      <div class="catalog-item-body">
-        <div class="catalog-item-title">${escapeHtml(t(several ? 'pantry_add_many_title' : 'pantry_add_title', addText))}</div>
-        <div class="catalog-item-sub">${escapeHtml(t('pantry_add_sub'))}</div>
-      </div>
-    </div>
-  ` : '';
-  const suggestionsHtml = suggestions.length && !several ? `
-    <section>
-      <div class="catalog-group-title">${escapeHtml(t('pantry_suggestions'))}</div>
-      <div class="catalog-group-items">
-        ${suggestions.map((s) => `
-          <div class="catalog-item-card pantry-suggestion" data-action="add-suggestion" data-name="${escapeHtml(s.name)}" role="button" tabindex="0">
-            <div class="catalog-item-badge" aria-hidden="true">${s.emoji}</div>
-            <div class="catalog-item-body">
-              <div class="catalog-item-title">${escapeHtml(s.name)}</div>
-              ${s.main || s.matched ? `<div class="catalog-item-sub">${escapeHtml(s.main || s.matched)}</div>` : ''}
-            </div>
-            <span class="pantry-suggestion-plus" aria-hidden="true">+</span>
-          </div>
-        `).join('')}
-      </div>
-    </section>
-  ` : '';
-  const topHtml = suggestionsHtml + addCardHtml;
 
-  if (filtered.length === 0) {
-    container.innerHTML = topHtml || `
-      <div class="white-card empty-state-card">
-        <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
-        <p class="muted-text">${escapeHtml(t(IS_APPLE_DEVICE ? 'no_pantry_desc' : 'no_pantry_desc_generic'))}</p>
-      </div>
-    `;
-    return;
-  }
-
-  // Una sección por categoría del diccionario, solo las que tienen algo.
-  const groups = new Map(getCategories().map((c) => [c.id, { label: c[lang] || c.es, items: [] }]));
-  groups.set(null, { label: t('pantry_group_other'), items: [] });
-
-  filtered.forEach(({ item, idx }) => {
-    const info = classifyPantryItem(item);
-    (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji });
-  });
-
-  // Cada ingrediente: deslizar a la izquierda enseña «Borrar»; en modo
-  // «Editar», el botón ⊖ de la izquierda lo quita.
-  let html = topHtml;
-  if (query && topHtml) html += `<div class="catalog-group-title pantry-in-list-title">${escapeHtml(t('pantry_in_list'))}</div>`;
-  groups.forEach((g) => {
-    if (g.items.length > 0) {
+  // Sin buscar: la lista entera, una sección por categoría del diccionario.
+  if (!query) {
+    if (!state.pantry.length) {
+      container.innerHTML = `
+        <div class="white-card empty-state-card">
+          <h3 class="card-heading">${escapeHtml(t('no_pantry_title'))}</h3>
+          <p class="muted-text">${escapeHtml(t(IS_APPLE_DEVICE ? 'no_pantry_desc' : 'no_pantry_desc_generic'))}</p>
+        </div>`;
+      return;
+    }
+    const groups = new Map(getCategories().map((c) => [c.id, { label: c[lang] || c.es, items: [] }]));
+    groups.set(null, { label: t('pantry_group_other'), items: [] });
+    state.pantry.forEach((item, idx) => {
+      const info = classifyPantryItem(item);
+      (groups.get(info.cat) || groups.get(null)).items.push({ item, idx, emoji: info.emoji });
+    });
+    let html = '';
+    groups.forEach((g) => {
+      if (!g.items.length) return;
       html += `
         <section>
           <div class="catalog-group-title">${escapeHtml(g.label)}</div>
-          <div class="catalog-group-items">
-            ${g.items.map(({ item, idx, emoji }) => `
-              <div class="swipe-row" data-pantry-index="${idx}">
-                <button type="button" class="swipe-delete" data-action="delete-pantry" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
-                <div class="catalog-item-card swipe-card">
-                  <button type="button" class="pantry-minus" data-action="delete-pantry" aria-label="${escapeHtml(t('aria_remove_item', item))}"></button>
-                  <div class="catalog-item-badge" aria-hidden="true">${emoji}</div>
-                  <div class="catalog-item-body">
-                    <div class="catalog-item-title">${escapeHtml(item)}</div>
-                  </div>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </section>
-      `;
-    }
+          <div class="catalog-group-items">${g.items.map(pantryRowHtml).join('')}</div>
+        </section>`;
+    });
+    container.innerHTML = html;
+    return;
+  }
+
+  // Buscando: 1) lo que ya tienes y coincide; 2) sugerencias para añadir, con
+  // lo que te aportan según tus recetas; 3) «Añadir «…» tal cual», pequeño.
+  // Plurales, sinónimos exactos (jitomate = tomate) y erratas: ver search.js.
+  // Además, por el principio de cada palabra: la búsqueda general no cuenta
+  // como prefijo lo que tiene menos de 3 letras («aj» → Ajo).
+  const found = new Set(searchTexts(state.pantry, lastPart));
+  state.pantry.forEach((item, idx) => {
+    if (normalizeText(item).split(' ').some((w) => w.startsWith(query))) found.add(idx);
   });
+  const inList = [...found].sort((x, y) => x - y).map((idx) => ({
+    item: state.pantry[idx], idx, emoji: classifyPantryItem(state.pantry[idx]).emoji,
+  }));
+  const haveIds = new Set(state.pantry.flatMap((item) => [...idsOf(item).own]));
+  const suggestions = several ? [] : suggestIngredients(lastPart, lang, 8)
+    .filter((s) => !haveIds.has(s.id) && findSameItem(state.pantry, s.name) === -1).slice(0, 5);
+  const exactSuggestion = suggestions.some((s) => [s.name, s.matched].some((n) => n && normalizeText(n) === query));
+  const alreadyThere = findSameItem(state.pantry, lastPart) !== -1;
 
+  let html = '';
+  if (inList.length) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('pantry_in_list'))}</div>
+        <div class="catalog-group-items">${inList.map(pantryRowHtml).join('')}</div>
+      </section>`;
+  }
+  if (suggestions.length) {
+    html += `
+      <section>
+        <div class="catalog-group-title">${escapeHtml(t('pantry_to_add'))}</div>
+        <div class="catalog-group-items">
+          ${suggestions.map((s) => {
+            const note = suggestionNote(s);
+            const strong = /^(Completa|Completes)/.test(note);
+            return `
+            <div class="catalog-item-card pantry-suggestion" data-action="add-suggestion" data-name="${escapeHtml(s.name)}" role="button" tabindex="0">
+              <div class="catalog-item-badge" aria-hidden="true">${s.emoji}</div>
+              <div class="catalog-item-body">
+                <div class="catalog-item-title">${escapeHtml(s.name)}</div>
+                ${note ? `<div class="catalog-item-sub${strong ? ' pantry-completes' : ''}">${escapeHtml(note)}</div>` : ''}
+              </div>
+              <span class="pantry-suggestion-plus" aria-hidden="true">+</span>
+            </div>`;
+          }).join('')}
+        </div>
+      </section>`;
+  }
+  if (several || (!alreadyThere && !exactSuggestion)) {
+    html += `
+      <button type="button" class="pantry-add-row" data-action="add-from-search">
+        <span aria-hidden="true">+</span> ${escapeHtml(t('pantry_add_as_is', several ? rawQuery : lastPart))}
+      </button>`;
+  }
   container.innerHTML = html;
-}
-
-// Modo «Editar»: un ⊖ en cada ingrediente para quitar varios seguidos.
-let pantryEditing = false;
-
-export function togglePantryEditing() {
-  pantryEditing = !pantryEditing && state.pantry.length > 0;
-  renderPantry();
 }
 
 function savePantry() {
@@ -323,7 +346,12 @@ export async function addFromGrocerySearch(onChange, text = null) {
   const input = document.getElementById('pantry-search');
   const raw = text ?? (input?.value || '');
   // «tomate, cebolla, ajo»: los tres.
-  const parts = raw.split(/[,\n]/).map((p) => capitalizeFirst(p.trim().replace(/\s+/g, ' '))).filter(Boolean);
+  const lang = state.currentLang === 'en' ? 'en' : 'es';
+  const parts = raw.split(/[,\n]/).map((p) => p.trim().replace(/\s+/g, ' ')).filter(Boolean).map((p) => {
+    const q = normalizeText(p);
+    const exact = suggestIngredients(p, lang, 8).find((s) => [s.name, s.matched].some((n) => n && normalizeText(n) === q));
+    return capitalizeFirst(exact ? exact.name : p);
+  });
   if (!parts.length) {
     input?.focus();
     return;
