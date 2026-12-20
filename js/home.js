@@ -1,11 +1,12 @@
-import { state } from './state.js?v=120';
-import { t } from './i18n.js?v=120';
-import { escapeHtml } from './utils.js?v=120';
-import { getAllRecipes } from './db.js?v=120';
-import { getMissingIngredients } from './pantry.js?v=120';
-import { ingredientLines } from './organizer.js?v=120';
-import { parseQuantity } from './measures.js?v=120';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=120';
+import { state } from './state.js?v=121';
+import { t } from './i18n.js?v=121';
+import { escapeHtml } from './utils.js?v=121';
+import { iconHtml } from './icons.js?v=121';
+import { getAllRecipes } from './db.js?v=121';
+import { getMissingIngredients } from './pantry.js?v=121';
+import { ingredientLines } from './organizer.js?v=121';
+import { parseQuantity } from './measures.js?v=121';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=121';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
@@ -64,7 +65,7 @@ function buildHomeCookCardHtml(rec) {
   const media = src
     ? `<img class="home-cook-img" src="${src}" alt="" loading="lazy" />
        <img class="home-cook-blur" src="${src}" alt="" loading="lazy" aria-hidden="true" />`
-    : '<div class="home-cook-placeholder" aria-hidden="true">🍽️</div>';
+    : `<div class="home-cook-placeholder" aria-hidden="true">${iconHtml('🍽️')}</div>`;
   const desc = homeCardDescription(rec);
   return `
     <div class="home-cook-card ${src ? 'has-photo' : ''}" data-recipe-id="${rec.id}" role="button" tabindex="0">

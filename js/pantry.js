@@ -1,10 +1,11 @@
-import { state } from './state.js?v=120';
-import { t } from './i18n.js?v=120';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=120';
-import { updateCatalogCountPill } from './navigation.js?v=120';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=120';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, ingredientPhotoHtml } from './ingredients.js?v=120';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=120';
+import { state } from './state.js?v=121';
+import { t } from './i18n.js?v=121';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=121';
+import { updateCatalogCountPill } from './navigation.js?v=121';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=121';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=121';
+import { iconHtml } from './icons.js?v=121';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=121';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -213,7 +214,7 @@ function pantryRowHtml({ item, idx, emoji, id }) {
     <div class="swipe-row" data-pantry-index="${idx}">
       <button type="button" class="swipe-delete" data-action="delete-pantry" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
       <div class="catalog-item-card swipe-card">
-        <div class="catalog-item-badge" aria-hidden="true">${emoji}${ingredientPhotoHtml(id)}</div>
+        <div class="catalog-item-badge" aria-hidden="true">${iconHtml(emoji)}</div>
         <div class="catalog-item-body">
           <div class="catalog-item-title">${escapeHtml(item)}</div>
         </div>
@@ -299,7 +300,7 @@ export function renderPantry() {
             const strong = /^(Completa|Completes)/.test(note);
             return `
             <div class="catalog-item-card pantry-suggestion" data-action="add-suggestion" data-name="${escapeHtml(s.name)}" role="button" tabindex="0">
-              <div class="catalog-item-badge" aria-hidden="true">${s.emoji}${ingredientPhotoHtml(s.id)}</div>
+              <div class="catalog-item-badge" aria-hidden="true">${iconHtml(s.emoji)}</div>
               <div class="catalog-item-body">
                 <div class="catalog-item-title">${escapeHtml(s.name)}</div>
                 ${note ? `<div class="catalog-item-sub${strong ? ' pantry-completes' : ''}">${escapeHtml(note)}</div>` : ''}

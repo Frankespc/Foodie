@@ -17,7 +17,8 @@ self.addEventListener('install', () => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  // Fuera la caché de las fotos de TheMealDB (ya no se usan).
+  event.waitUntil(Promise.all([self.clients.claim(), caches.delete('foodie-fotos')]));
 });
 
 function sameOrigin(url) {
@@ -86,27 +87,8 @@ async function cacheFirst(request) {
   return response;
 }
 
-// Fotos de ingredientes (TheMealDB): se guardan aparte la primera vez que se
-// ven, para que después salgan sin internet. Solo respuestas CORS completas
-// (las <img> llevan crossorigin), nunca opacas.
-const PHOTO_CACHE = 'foodie-fotos';
-const PHOTO_PREFIX = 'https://www.themealdb.com/images/ingredients/';
-
-async function photoFirst(request) {
-  const cache = await caches.open(PHOTO_CACHE);
-  const cached = await cache.match(request.url);
-  if (cached) return cached;
-  const response = await fetch(request);
-  if (response.ok && response.type !== 'opaque') await cache.put(request.url, response.clone());
-  return response;
-}
-
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method === 'GET' && request.url.startsWith(PHOTO_PREFIX)) {
-    event.respondWith(photoFirst(request));
-    return;
-  }
   if (request.method !== 'GET' || !sameOrigin(request.url)) return;
   if (request.mode === 'navigate') {
     event.respondWith(networkFirstPage(event));

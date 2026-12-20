@@ -1155,28 +1155,30 @@ main.app-view.view-underlay .catalog-fab-group {
 }
 
 
-/* Foto del ingrediente sobre su emoji (ver ingredientPhotoHtml). Hasta que
-   carga se ve el emoji; con la foto, el emoji se oculta. */
-.catalog-item-badge,
-.ingview-hero-emoji {
-  position: relative;
-  overflow: hidden;
-}
-
-.ing-photo {
-  position: absolute;
-  inset: 4px;
-  width: calc(100% - 8px);
-  height: calc(100% - 8px);
+/* Icono 3D de un emoji (ver icons.js): ocupa el sitio del emoji. */
+.emoji-icon {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
   object-fit: contain;
-  opacity: 0;
-  transition: opacity 0.2s ease;
 }
 
-.has-photo {
-  font-size: 0 !important;
+.catalog-item-badge .emoji-icon {
+  width: 34px;
+  height: 34px;
 }
 
-.has-photo .ing-photo {
-  opacity: 1;
+.ingview-hero-emoji .emoji-icon {
+  width: 72%;
+  height: 72%;
+}
+
+.ingview-emoji .emoji-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.home-cook-placeholder .emoji-icon {
+  width: 1em;
+  height: 1em;
 }

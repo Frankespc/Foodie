@@ -1,11 +1,11 @@
-import { state } from './state.js?v=120';
-import { applyTranslations, t } from './i18n.js?v=120';
-import { exportDB, importDB } from './db.js?v=120';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=120';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=120';
-import { ingredientsReady } from './ingredients.js?v=120';
-import { utensilsReady } from './utensils.js?v=120';
-import { measuresReady } from './measures.js?v=120';
+import { state } from './state.js?v=121';
+import { applyTranslations, t } from './i18n.js?v=121';
+import { exportDB, importDB } from './db.js?v=121';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=121';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=121';
+import { ingredientsReady } from './ingredients.js?v=121';
+import { utensilsReady } from './utensils.js?v=121';
+import { measuresReady } from './measures.js?v=121';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=120';
+} from './navigation.js?v=121';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=120';
+} from './shortcuts.js?v=121';
 import {
   getMissingIngredients,
   renderPantry,
@@ -32,9 +32,9 @@ import {
   addFromGrocerySearchOrFilter,
   removePantry,
   updateHomeChipsFade
-} from './pantry.js?v=120';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=120';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=120';
+} from './pantry.js?v=121';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=121';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=121';
 import {
   renderRecipes,
   setFilter,
@@ -44,7 +44,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=120';
+} from './recipes.js?v=121';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -56,7 +56,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=120';
+} from './recipe-detail.js?v=121';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -340,13 +340,10 @@ function clearSearchAfterLeaving(view) {
   }, 450);
 }
 
-// Fotos de ingredientes: cuando carga, se oculta el emoji de debajo; si
-// falla (sin internet la primera vez, o no existe), se quita y queda el emoji.
-document.addEventListener('load', (e) => {
-  if (e.target.classList?.contains('ing-photo')) e.target.parentElement?.classList.add('has-photo');
-}, true);
+// Icono 3D que no carga (sin internet antes de verlo): queda el emoji.
 document.addEventListener('error', (e) => {
-  if (e.target.classList?.contains('ing-photo')) e.target.remove();
+  const img = e.target;
+  if (img.classList?.contains('emoji-icon')) img.replaceWith(document.createTextNode(img.dataset.emoji || ''));
 }, true);
 
 window.addEventListener('DOMContentLoaded', async () => {
