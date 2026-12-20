@@ -50,7 +50,11 @@ servidor, y la app abre también sin internet.
     separados por comas («tomate, cebolla, ajo»);
   - se borran deslizando a la izquierda (a medias enseña «Borrar»; hasta el
     final, borra) o con «Editar», que pone un ⊖ en cada uno para quitar
-    varios seguidos; siempre con opción de deshacer.
+    varios seguidos; siempre con opción de deshacer;
+  - tocar un ingrediente abre su vista: cómo se llama en cada país (con su
+    bandera) y en inglés, de qué es variante y sus variantes, tus recetas que
+    lo llevan (primero las que puedes cocinar ya), buscar más recetas con él,
+    y añadirlo a Groceries o quitarlo. Sale del diccionario y de tus recetas.
 - **Ajustes:**
   - idioma (español / inglés);
   - Atajos de Apple;
@@ -102,6 +106,7 @@ js/home.js        Inicio: saludo, «Con lo que tienes» y «Recientes»
 js/cooking.js     Modo cocina
 js/pantry.js      Groceries (sugerencias al escribir, modo Editar), grupos e iconos, chips de Home y coincidencia de ingredientes
 js/swipe.js       Deslizar una fila a la izquierda para borrarla
+js/ingredient-view.js  Vista de un ingrediente: nombres, variantes y tus recetas con él
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente

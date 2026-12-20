@@ -1,11 +1,11 @@
-import { state } from './state.js?v=109';
-import { applyTranslations, t } from './i18n.js?v=109';
-import { exportDB, importDB } from './db.js?v=109';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=109';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=109';
-import { ingredientsReady } from './ingredients.js?v=109';
-import { utensilsReady } from './utensils.js?v=109';
-import { measuresReady } from './measures.js?v=109';
+import { state } from './state.js?v=110';
+import { applyTranslations, t } from './i18n.js?v=110';
+import { exportDB, importDB } from './db.js?v=110';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=110';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=110';
+import { ingredientsReady } from './ingredients.js?v=110';
+import { utensilsReady } from './utensils.js?v=110';
+import { measuresReady } from './measures.js?v=110';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,7 +14,7 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars
-} from './navigation.js?v=109';
+} from './navigation.js?v=110';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -23,7 +23,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=109';
+} from './shortcuts.js?v=110';
 import {
   getMissingIngredients,
   renderPantry,
@@ -32,8 +32,9 @@ import {
   removePantry,
   togglePantryEditing,
   updateHomeChipsFade
-} from './pantry.js?v=109';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=109';
+} from './pantry.js?v=110';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=110';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=110';
 import {
   renderRecipes,
   setFilter,
@@ -43,7 +44,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=109';
+} from './recipes.js?v=110';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -55,7 +56,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=109';
+} from './recipe-detail.js?v=110';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -266,8 +267,11 @@ function bindEvents() {
       collapseRow(row, () => removePantry(Number(row.dataset.pantryIndex), refreshAll));
       return;
     }
-    closeOpenRow();
+    // Tocar un ingrediente abre su vista (si había una fila abierta, solo la cierra).
+    if (closeOpenRow()) return;
+    if (row) openIngredientView(state.pantry[Number(row.dataset.pantryIndex)]);
   });
+  initIngredientView();
   if (pantryList) enableSwipeToDelete(pantryList, (row) => removePantry(Number(row.dataset.pantryIndex), refreshAll));
   document.getElementById('pantry-edit-btn')?.addEventListener('click', () => {
     closeOpenRow();
