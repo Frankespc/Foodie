@@ -34,7 +34,7 @@ servidor, y la app abre también sin internet.
 - **Página de una receta:**
   - bajo el nombre, siempre porciones · prep. · cocción (si la receta no lo dice, solo el nombre del dato, sin valor);
   - ingredientes en lista, uno por fila: el ingrediente (sin cómo se prepara: «picado», «en cubos»… quedan para el modo cocina) y su cantidad;
-    lo que falta lleva un punto y el nombre en naranja (tocar una fila la tacha);
+    lo que falta lleva un punto y el nombre en naranja;
   - bajo el título «Ingredientes», «Faltan N ingredientes · Ya los tengo», que los añade a Groceries de un toque
     (con Deshacer), o «✓ Tienes todos los ingredientes» en el mismo recuadro, en verde;
   - utensilios en lista, uno por fila; Compartir y Eliminar en el menú «…» de arriba.

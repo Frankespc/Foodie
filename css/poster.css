@@ -301,16 +301,9 @@
 .ing-tag.tool { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
 .ing-tag.checked,
-.step-line.checked {
-  text-decoration: line-through;
-  opacity: 0.45;
-}
-
 .step-line {
   padding: 8px 0;
   border-bottom: 1px solid var(--border);
-  cursor: pointer;
-  transition: opacity 0.15s ease;
 }
 
 .step-line:last-child {
@@ -750,11 +743,6 @@ html.cook-open body {
   border-radius: 999px;
   background: var(--status-miss-bg);
   color: var(--status-miss-text);
-}
-
-.ing-row.checked {
-  text-decoration: line-through;
-  opacity: 0.45;
 }
 
 /* Utensilios con su icono 3D. */

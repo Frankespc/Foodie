@@ -2,19 +2,19 @@
 // llama en cada país y en inglés, sus variantes, tus recetas que lo usan
 // (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=139';
-import { t } from './i18n.js?v=139';
-import { escapeHtml, normalizeText } from './utils.js?v=139';
-import { getAllRecipes } from './db.js?v=139';
-import { switchTab } from './navigation.js?v=139';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=139';
-import { iconHtml } from './icons.js?v=139';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=139';
-import { findSameItem } from './search.js?v=139';
-import { getMeasure } from './measures.js?v=139';
-import { ingredientLines } from './organizer.js?v=139';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=139';
-import { openRecipeDetail } from './recipe-detail.js?v=139';
+import { state } from './state.js?v=140';
+import { t } from './i18n.js?v=140';
+import { escapeHtml, normalizeText } from './utils.js?v=140';
+import { getAllRecipes } from './db.js?v=140';
+import { switchTab } from './navigation.js?v=140';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=140';
+import { iconHtml } from './icons.js?v=140';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=140';
+import { findSameItem } from './search.js?v=140';
+import { getMeasure } from './measures.js?v=140';
+import { ingredientLines } from './organizer.js?v=140';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=140';
+import { openRecipeDetail } from './recipe-detail.js?v=140';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
