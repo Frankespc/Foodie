@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=138';
-import { t } from './i18n.js?v=138';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=138';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=138';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=138';
-import { switchTab, goBack } from './navigation.js?v=138';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=138';
-import { utensilsOfRecipe } from './utensils.js?v=138';
-import { ingredientLines, isSectionLine } from './organizer.js?v=138';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=138';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=138';
-import { stripPreparation } from './cleaner.js?v=138';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=138';
-import { rememberRecent, renderHomeSections } from './home.js?v=138';
+import { state } from './state.js?v=139';
+import { t } from './i18n.js?v=139';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=139';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=139';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=139';
+import { switchTab, goBack } from './navigation.js?v=139';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=139';
+import { utensilsOfRecipe } from './utensils.js?v=139';
+import { ingredientLines, isSectionLine } from './organizer.js?v=139';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=139';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=139';
+import { stripPreparation } from './cleaner.js?v=139';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=139';
+import { rememberRecent, renderHomeSections } from './home.js?v=139';
 
 let screenWakeLock = null;
 
@@ -275,8 +275,9 @@ export function openRecipeDetailObject(rec) {
 
   const introEl = document.getElementById('detail-rec-intro');
   if (introEl) {
-    if (rec.intro) {
-      introEl.textContent = displayIntro(rec.intro);
+    const intro = displayIntro(rec.intro);
+    if (intro) {
+      introEl.textContent = intro;
       introEl.classList.remove('hidden');
     } else {
       introEl.classList.add('hidden');

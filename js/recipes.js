@@ -1,14 +1,14 @@
-import { state } from './state.js?v=138';
-import { t } from './i18n.js?v=138';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=138';
-import { iconHtml } from './icons.js?v=138';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=138';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=138';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=138';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=138';
-import { searchRecipes } from './search.js?v=138';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=138';
-import { renderHomeSections } from './home.js?v=138';
+import { state } from './state.js?v=139';
+import { t } from './i18n.js?v=139';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=139';
+import { iconHtml } from './icons.js?v=139';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=139';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=139';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=139';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=139';
+import { searchRecipes } from './search.js?v=139';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=139';
+import { renderHomeSections } from './home.js?v=139';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -88,14 +88,15 @@ const MEALDB_CATEGORY_ES = {
   Starter: 'Entrante', Vegan: 'Vegana', Vegetarian: 'Vegetariana'
 };
 
+// La introducción que se enseña. Las recetas de TheMealDB guardadas antes
+// traían como «introducción» solo el país y el tipo («Mexican · Beef»): eso
+// no se enseña.
 export function displayIntro(intro) {
-  if (state.currentLang !== 'es') return intro;
-  const parts = String(intro).split(' · ');
-  if (parts.length > 2 || !parts.every((p) => MEALDB_AREA_ES[p] || MEALDB_CATEGORY_ES[p] || p === 'Unknown')) return intro;
-  return parts
-    .map((p) => MEALDB_AREA_ES[p] || MEALDB_CATEGORY_ES[p] || '')
-    .filter(Boolean)
-    .join(' · ') || intro;
+  const text = String(intro ?? '').trim();
+  const parts = text.split(' · ').map((p) => p.trim()).filter(Boolean);
+  if (!parts.length) return '';
+  const originOnly = parts.length <= 2 && parts.every((p) => MEALDB_AREA_ES[p] || MEALDB_CATEGORY_ES[p] || p === 'Unknown');
+  return originOnly ? '' : text;
 }
 
 export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = []) {
