@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=114';
-import { state } from './state.js?v=114';
-import { showToast, normalizeText } from './utils.js?v=114';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=114';
-import { searchWikilibros } from './wikilibros.js?v=114';
-import { prepareRecipe } from './pipeline.js?v=114';
-import { ingredientsReady } from './ingredients.js?v=114';
-import { utensilsReady } from './utensils.js?v=114';
-import { measuresReady } from './measures.js?v=114';
+import { t } from './i18n.js?v=115';
+import { state } from './state.js?v=115';
+import { showToast, normalizeText } from './utils.js?v=115';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=115';
+import { searchWikilibros } from './wikilibros.js?v=115';
+import { prepareRecipe } from './pipeline.js?v=115';
+import { ingredientsReady } from './ingredients.js?v=115';
+import { utensilsReady } from './utensils.js?v=115';
+import { measuresReady } from './measures.js?v=115';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.

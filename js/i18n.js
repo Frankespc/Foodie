@@ -1,4 +1,4 @@
-import { state } from './state.js?v=114';
+import { state } from './state.js?v=115';
 
 export const I18N = {
   es: {
@@ -131,7 +131,8 @@ export const I18N = {
     pantry_to_add: 'Para añadir',
     pantry_completes: (n) => n === 1 ? 'Completa 1 receta' : `Completa ${n} recetas`,
     pantry_used_by: (n) => n === 1 ? 'Lo usa 1 de tus recetas' : `Lo usan ${n} de tus recetas`,
-    pantry_add_as_is: (text) => `Añadir «${text}» tal cual`,
+    pantry_add_many: (text) => `Añadir «${text}»`,
+    pantry_not_found: (text) => `«${text}» no está en el diccionario. Revisa cómo se escribe.`,
     aria_search_ingredient: 'Buscar o añadir ingrediente',
     pantry_in_list: 'En tu lista',
     no_recipes_title: 'No se encontraron recetas',
@@ -164,6 +165,10 @@ export const I18N = {
     toast_saved: 'Receta guardada en tu recetario',
     toast_deleted: 'Receta eliminada',
     toast_pantry_added: (item) => `Añadido: ${item}`,
+    toast_pantry_corrected: (item, typed) => `Añadido: ${item} (escribiste «${typed}»)`,
+    toast_pantry_unknown: (text) => `«${text}» no está en el diccionario`,
+    toast_pantry_pick: (text) => `Elige una sugerencia para «${text}»`,
+    toast_pantry_skipped: (list) => `no reconocí: ${list}`,
     toast_pantry_added_many: (n) => `Añadidos ${n} ingredientes`,
     toast_pantry_removed: (item) => `Quitado: ${item}`,
     toast_pantry_exists: (item) => `${item} ya está en Groceries`,
@@ -321,7 +326,8 @@ export const I18N = {
     pantry_to_add: 'To add',
     pantry_completes: (n) => n === 1 ? 'Completes 1 recipe' : `Completes ${n} recipes`,
     pantry_used_by: (n) => n === 1 ? 'Used in 1 of your recipes' : `Used in ${n} of your recipes`,
-    pantry_add_as_is: (text) => `Add “${text}” as is`,
+    pantry_add_many: (text) => `Add “${text}”`,
+    pantry_not_found: (text) => `“${text}” isn’t in the dictionary. Check the spelling.`,
     aria_search_ingredient: 'Search or add ingredient',
     pantry_in_list: 'In your list',
     no_recipes_title: 'No recipes found',
@@ -354,6 +360,10 @@ export const I18N = {
     toast_saved: 'Recipe saved to your cookbook',
     toast_deleted: 'Recipe deleted',
     toast_pantry_added: (item) => `Added: ${item}`,
+    toast_pantry_corrected: (item, typed) => `Added: ${item} (you typed “${typed}”)`,
+    toast_pantry_unknown: (text) => `“${text}” isn’t in the dictionary`,
+    toast_pantry_pick: (text) => `Pick a suggestion for “${text}”`,
+    toast_pantry_skipped: (list) => `didn’t recognize: ${list}`,
     toast_pantry_added_many: (n) => `Added ${n} ingredients`,
     toast_pantry_removed: (item) => `Removed: ${item}`,
     toast_pantry_exists: (item) => `${item} is already in Groceries`,
