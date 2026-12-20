@@ -1,18 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=127';
-import { t } from './i18n.js?v=127';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=127';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=127';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=127';
-import { switchTab, goBack } from './navigation.js?v=127';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=127';
-import { utensilsOfRecipe } from './utensils.js?v=127';
-import { ingredientLines, isSectionLine } from './organizer.js?v=127';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=127';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=127';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=127';
-import { rememberRecent, renderHomeSections } from './home.js?v=127';
+import { state } from './state.js?v=128';
+import { t } from './i18n.js?v=128';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=128';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=128';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=128';
+import { classifyIngredientText } from './ingredients.js?v=128';
+import { iconHtml } from './icons.js?v=128';
+import { switchTab, goBack } from './navigation.js?v=128';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=128';
+import { utensilsOfRecipe } from './utensils.js?v=128';
+import { ingredientLines, isSectionLine } from './organizer.js?v=128';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=128';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=128';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=128';
+import { rememberRecent, renderHomeSections } from './home.js?v=128';
 
 let screenWakeLock = null;
 
@@ -115,6 +117,11 @@ export function changeServings(delta) {
 }
 
 // Alterna entre los ingredientes ordenados por el limpiador y el original.
+// Tras cambiar Groceries («Ya los tengo»): se vuelve a pintar la receta.
+export function refreshDetailIngredients() {
+  if (state.currentDetailRecipe) renderDetailIngredients(state.currentDetailRecipe);
+}
+
 export function toggleOriginalIngredients() {
   const rec = state.currentDetailRecipe;
   if (!rec?.ingredientesOriginal) return;
@@ -129,14 +136,16 @@ function renderDetailIngredients(rec) {
 
   const statusEl = document.getElementById('detail-rec-status');
   if (statusEl) {
-    // Faltantes en un solo sitio: el recuadro con la lista y su botón debajo.
+    // Cuáles faltan ya se ve en la lista (en naranja): aquí solo cuántos y
+    // «Ya los tengo» para añadirlos a Groceries de un toque.
     statusEl.innerHTML = missing.length === 0
       ? `<div class="detail-ready-badge"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</div>`
       : `
-        <div class="detail-missing-block">
-          <div class="alert-missing">${escapeHtml(t('detail_missing', missing.join(', ')))}</div>
-          ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
+        <div class="detail-missing-line">
+          <span>${escapeHtml(t('status_missing', missing.length))}</span>
+          <button type="button" class="detail-have-btn" data-action="have-missing">${escapeHtml(t('btn_have_missing'))}</button>
         </div>
+        ${IS_APPLE_DEVICE ? `<button type="button" class="btn-send-missing" data-action="send-missing">${escapeHtml(t('btn_send_missing', missing.length))}</button>` : ''}
       `;
   }
 
@@ -144,10 +153,20 @@ function renderDetailIngredients(rec) {
   if (ingsEl) {
     // Cada título de sección («Para la salsa:») abre un grupo; las líneas que
     // solo nombran utensilios van en su propia sección.
-    const tag = (ing) => `<span class="ing-tag ${hasIngredient(ing) ? 'have' : 'need'}">${escapeHtml(ing)}</span>`;
+    // Un ingrediente por fila: icono, la línea y si lo tienes (✓ verde) o te
+    // falta («Falta» en naranja). Tocar la fila la tacha.
+    const tag = (ing) => {
+      const have = hasIngredient(ing);
+      const emoji = classifyIngredientText(ing)?.emoji || '🛒';
+      return `<div class="ing-row ing-tag ${have ? 'have' : 'need'}" role="button" tabindex="0">
+        <span class="ing-row-icon" aria-hidden="true">${iconHtml(emoji)}</span>
+        <span class="ing-row-text">${escapeHtml(ing)}</span>
+        ${have ? `<span class="ing-row-have" aria-label="${escapeHtml(t('ing_have'))}"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>` : `<span class="ing-row-need">${escapeHtml(t('ing_need'))}</span>`}
+      </div>`;
+    };
     let tags = '';
     let group = [];
-    const flush = () => { if (group.length) tags += `<div class="ings-group">${group.map(tag).join('')}</div>`; group = []; };
+    const flush = () => { if (group.length) tags += `<div class="ings-group ings-list">${group.map(tag).join('')}</div>`; group = []; };
     lines.forEach((line) => {
       if (isSectionLine(line)) {
         flush();
@@ -156,7 +175,7 @@ function renderDetailIngredients(rec) {
     });
     flush();
     const tools = utensilsOfRecipe(rec, state.currentLang)
-      .map((u) => `<span class="ing-tag tool"><span aria-hidden="true">${u.emoji}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
+      .map((u) => `<span class="ing-tag tool"><span class="tool-icon" aria-hidden="true">${iconHtml(u.emoji)}</span> ${escapeHtml(u.name.charAt(0).toLocaleUpperCase() + u.name.slice(1))}</span>`)
       .join('');
     // El selector solo aparece si hay alguna cantidad que ajustar.
     const scalable = (rec.ingredientes || []).some((l) => parseQuantity(l).amount !== null);
@@ -216,20 +235,23 @@ export function openRecipeDetailObject(rec) {
       .join('<span class="poster-meta-sep">•</span>');
   }
 
+  // Guardar (solo recetas de internet) sigue a la vista bajo Modo cocina;
+  // Compartir y Eliminar van en el menú «…» de la barra.
   const quickRow = document.getElementById('detail-quick-actions');
   if (quickRow) {
-    quickRow.innerHTML = `
-      ${rec.isWeb ? `
+    quickRow.innerHTML = rec.isWeb ? `
         <button type="button" class="poster-quick-btn" data-action="save-web-recipe">
           <svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
           <span>${escapeHtml(t('qa_save'))}</span>
-        </button>
-      ` : ''}
-      <button type="button" class="poster-quick-btn" data-action="share-recipe">
-        <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-        <span>${escapeHtml(t('qa_share'))}</span>
-      </button>
-    `;
+        </button>` : '';
+    quickRow.classList.toggle('hidden', !rec.isWeb);
+  }
+  const moreMenu = document.getElementById('detail-more-menu');
+  if (moreMenu) {
+    moreMenu.classList.add('hidden');
+    moreMenu.innerHTML = `
+      <button type="button" class="filter-option" role="menuitem" data-action="share-recipe"><span>${escapeHtml(t('qa_share'))}</span><svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg></button>
+      ${rec.isWeb ? '' : `<button type="button" class="filter-option menu-danger" role="menuitem" data-action="delete-recipe"><span>${escapeHtml(t('menu_delete_rec'))}</span><svg class="menu-icon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button>`}`;
   }
 
   renderDetailIngredients(rec);
@@ -264,12 +286,6 @@ export function openRecipeDetailObject(rec) {
     }
   }
 
-  // Guardar (recetas de internet) está en la fila de iconos de arriba; abajo
-  // solo queda Eliminar para las recetas propias.
-  const actionsEl = document.getElementById('detail-actions');
-  if (actionsEl) {
-    actionsEl.innerHTML = rec.isWeb ? '' : `<button type="button" class="btn-danger-outline" data-action="delete-recipe">${escapeHtml(t('btn_delete_rec'))}</button>`;
-  }
 
   switchTab('receta');
 }

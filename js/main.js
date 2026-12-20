@@ -1,11 +1,11 @@
-import { state } from './state.js?v=127';
-import { applyTranslations, t } from './i18n.js?v=127';
-import { exportDB, importDB } from './db.js?v=127';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=127';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=127';
-import { ingredientsReady } from './ingredients.js?v=127';
-import { utensilsReady } from './utensils.js?v=127';
-import { measuresReady } from './measures.js?v=127';
+import { state } from './state.js?v=128';
+import { applyTranslations, t } from './i18n.js?v=128';
+import { exportDB, importDB } from './db.js?v=128';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=128';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=128';
+import { ingredientsReady } from './ingredients.js?v=128';
+import { utensilsReady } from './utensils.js?v=128';
+import { measuresReady } from './measures.js?v=128';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=127';
+} from './navigation.js?v=128';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,17 +24,18 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=127';
+} from './shortcuts.js?v=128';
 import {
   getMissingIngredients,
   renderPantry,
   addFromGrocerySearch,
   addFromGrocerySearchOrFilter,
   removePantry,
-  updateHomeChipsFade
-} from './pantry.js?v=127';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=127';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=127';
+  updateHomeChipsFade,
+  addMissingToPantry
+} from './pantry.js?v=128';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=128';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=128';
 import {
   renderRecipes,
   setFilter,
@@ -46,7 +47,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=127';
+} from './recipes.js?v=128';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -55,10 +56,11 @@ import {
   changeServings,
   toggleOriginalIngredients,
   currentDetailIngredients,
+  refreshDetailIngredients,
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=127';
+} from './recipe-detail.js?v=128';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -226,10 +228,29 @@ function bindEvents() {
     else if (action === 'toggle-original') toggleOriginalIngredients();
     else if (action === 'share-recipe') shareCurrentRecipe();
     else if (action === 'delete-recipe') deleteCurrentRecipe();
+    else if (action === 'have-missing') addMissingToPantry(getMissingIngredients(currentDetailIngredients()), async () => { await refreshAll(); refreshDetailIngredients(); });
   };
 
   document.getElementById('detail-quick-actions')?.addEventListener('click', handleDetailAction);
-  document.getElementById('detail-actions')?.addEventListener('click', handleDetailAction);
+  // Menú «…» de la receta.
+  const moreBtn = document.getElementById('detail-more-btn');
+  const moreMenu = document.getElementById('detail-more-menu');
+  const setMoreMenu = (open) => {
+    moreMenu?.classList.toggle('hidden', !open);
+    moreBtn?.setAttribute('aria-expanded', String(open));
+  };
+  moreBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMoreMenu(moreMenu.classList.contains('hidden'));
+  });
+  moreMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMoreMenu(false);
+    handleDetailAction(e);
+  });
+  document.addEventListener('click', (e) => {
+    if (moreMenu && !moreMenu.classList.contains('hidden') && !e.target.closest('#detail-more-menu')) setMoreMenu(false);
+  });
   document.getElementById('detail-rec-status')?.addEventListener('click', handleDetailAction);
 
   document.getElementById('detail-rec-ings')?.addEventListener('click', (e) => {

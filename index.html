@@ -14,37 +14,37 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=127" />
-  <link rel="stylesheet" href="css/base.css?v=127" />
-  <link rel="stylesheet" href="css/catalog.css?v=127" />
-  <link rel="stylesheet" href="css/poster.css?v=127" />
-  <script type="module" src="js/main.js?v=127"></script>
-  <link rel="modulepreload" href="js/state.js?v=127" />
-  <link rel="modulepreload" href="js/i18n.js?v=127" />
-  <link rel="modulepreload" href="js/utils.js?v=127" />
-  <link rel="modulepreload" href="js/navigation.js?v=127" />
-  <link rel="modulepreload" href="js/ingredients.js?v=127" />
-  <link rel="preload" href="data/ingredientes.json?v=127" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=127" />
-  <link rel="preload" href="data/utensilios.json?v=127" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=127" />
-  <link rel="preload" href="data/medidas.json?v=127" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=127" />
-  <link rel="modulepreload" href="js/grammar.js?v=127" />
-  <link rel="modulepreload" href="js/converter.js?v=127" />
-  <link rel="modulepreload" href="js/translator.js?v=127" />
-  <link rel="modulepreload" href="js/pipeline.js?v=127" />
-  <link rel="modulepreload" href="js/search.js?v=127" />
-  <link rel="modulepreload" href="js/pantry.js?v=127" />
-  <link rel="modulepreload" href="js/swipe.js?v=127" />
-  <link rel="modulepreload" href="js/ingredient-view.js?v=127" />
-  <link rel="modulepreload" href="js/icons.js?v=127" />
-  <link rel="modulepreload" href="js/db.js?v=127" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=127" />
-  <link rel="modulepreload" href="js/api.js?v=127" />
-  <link rel="modulepreload" href="js/cooking.js?v=127" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=127" />
-  <link rel="modulepreload" href="js/recipes.js?v=127" />
+  <link rel="stylesheet" href="css/tokens.css?v=128" />
+  <link rel="stylesheet" href="css/base.css?v=128" />
+  <link rel="stylesheet" href="css/catalog.css?v=128" />
+  <link rel="stylesheet" href="css/poster.css?v=128" />
+  <script type="module" src="js/main.js?v=128"></script>
+  <link rel="modulepreload" href="js/state.js?v=128" />
+  <link rel="modulepreload" href="js/i18n.js?v=128" />
+  <link rel="modulepreload" href="js/utils.js?v=128" />
+  <link rel="modulepreload" href="js/navigation.js?v=128" />
+  <link rel="modulepreload" href="js/ingredients.js?v=128" />
+  <link rel="preload" href="data/ingredientes.json?v=128" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=128" />
+  <link rel="preload" href="data/utensilios.json?v=128" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=128" />
+  <link rel="preload" href="data/medidas.json?v=128" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=128" />
+  <link rel="modulepreload" href="js/grammar.js?v=128" />
+  <link rel="modulepreload" href="js/converter.js?v=128" />
+  <link rel="modulepreload" href="js/translator.js?v=128" />
+  <link rel="modulepreload" href="js/pipeline.js?v=128" />
+  <link rel="modulepreload" href="js/search.js?v=128" />
+  <link rel="modulepreload" href="js/pantry.js?v=128" />
+  <link rel="modulepreload" href="js/swipe.js?v=128" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=128" />
+  <link rel="modulepreload" href="js/icons.js?v=128" />
+  <link rel="modulepreload" href="js/db.js?v=128" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=128" />
+  <link rel="modulepreload" href="js/api.js?v=128" />
+  <link rel="modulepreload" href="js/cooking.js?v=128" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=128" />
+  <link rel="modulepreload" href="js/recipes.js?v=128" />
 </head>
 <body>
 
@@ -143,7 +143,13 @@
           <span class="nav-chevron">‹</span>
         </button>
         <span class="nav-bar-title" id="detail-nav-title" aria-hidden="true"></span>
-        <span class="header-spacer" aria-hidden="true"></span>
+        <!-- «…»: Compartir y Eliminar -->
+        <div class="nav-more">
+          <button type="button" class="back-btn" id="detail-more-btn" data-i18n-aria="aria_more" aria-label="Más opciones" aria-haspopup="menu" aria-expanded="false">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+          </button>
+          <div id="detail-more-menu" class="filter-menu hidden" role="menu"></div>
+        </div>
       </header>
       <div class="poster-hero">
 
@@ -189,8 +195,6 @@
           <p id="detail-rec-notes" class="detail-notes-text"></p>
         </section>
 
-        <!-- ACCIÓN SECUNDARIA (ELIMINAR / OTRA SUGERENCIA) -->
-        <div id="detail-actions" class="detail-actions"></div>
       </div>
     </main>
 
