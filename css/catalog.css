@@ -1154,3 +1154,29 @@ main.app-view.view-underlay .catalog-fab-group {
   line-height: 1.4;
 }
 
+
+/* Foto del ingrediente sobre su emoji (ver ingredientPhotoHtml). Hasta que
+   carga se ve el emoji; con la foto, el emoji se oculta. */
+.catalog-item-badge,
+.ingview-hero-emoji {
+  position: relative;
+  overflow: hidden;
+}
+
+.ing-photo {
+  position: absolute;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.has-photo {
+  font-size: 0 !important;
+}
+
+.has-photo .ing-photo {
+  opacity: 1;
+}

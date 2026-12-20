@@ -2,18 +2,18 @@
 // llama en cada país y en inglés, sus variantes, tus recetas que lo usan
 // (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=119';
-import { t } from './i18n.js?v=119';
-import { escapeHtml, normalizeText } from './utils.js?v=119';
-import { getAllRecipes } from './db.js?v=119';
-import { switchTab } from './navigation.js?v=119';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=119';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=119';
-import { findSameItem } from './search.js?v=119';
-import { getMeasure } from './measures.js?v=119';
-import { ingredientLines } from './organizer.js?v=119';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=119';
-import { openRecipeDetail } from './recipe-detail.js?v=119';
+import { state } from './state.js?v=120';
+import { t } from './i18n.js?v=120';
+import { escapeHtml, normalizeText } from './utils.js?v=120';
+import { getAllRecipes } from './db.js?v=120';
+import { switchTab } from './navigation.js?v=120';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText, ingredientPhotoHtml } from './ingredients.js?v=120';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=120';
+import { findSameItem } from './search.js?v=120';
+import { getMeasure } from './measures.js?v=120';
+import { ingredientLines } from './organizer.js?v=120';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=120';
+import { openRecipeDetail } from './recipe-detail.js?v=120';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -180,7 +180,7 @@ export async function renderIngredientView() {
   view.querySelector('.nav-bar-title').textContent = name;
   view.querySelector('.large-title').innerHTML = `
     <div class="ingview-hero">
-      <div class="ingview-hero-emoji" aria-hidden="true">${emoji}</div>
+      <div class="ingview-hero-emoji" aria-hidden="true">${emoji}${ingredientPhotoHtml(ing?.id)}</div>
       <div class="ingview-hero-text">
         <h1>${escapeHtml(name)}</h1>
         <div class="ingview-hero-sub">${escapeHtml([mainName, cat?.[lang] || cat?.es || t('ingview_not_in_dictionary')].filter(Boolean).join(' · '))}</div>
