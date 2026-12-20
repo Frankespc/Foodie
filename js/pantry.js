@@ -1,10 +1,10 @@
-import { state } from './state.js?v=112';
-import { t } from './i18n.js?v=112';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=112';
-import { updateCatalogCountPill } from './navigation.js?v=112';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=112';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=112';
-import { isIngredientLine } from './organizer.js?v=112';
+import { state } from './state.js?v=113';
+import { t } from './i18n.js?v=113';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=113';
+import { updateCatalogCountPill } from './navigation.js?v=113';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=113';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients } from './ingredients.js?v=113';
+import { isIngredientLine } from './organizer.js?v=113';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -328,7 +328,11 @@ export async function addFromGrocerySearch(onChange, text = null) {
     input?.focus();
     return;
   }
-  if (input) input.value = '';
+  if (input) {
+    input.value = '';
+    // Añadido: se esconde el teclado (para seguir, «+» o tocar el campo).
+    input.blur();
+  }
   if (parts.length > 1) {
     const added = [];
     for (const p of parts) {

@@ -47,9 +47,11 @@ servidor, y la app abre también sin internet.
   - al escribir, sugiere ingredientes del diccionario (nombres de cada país,
     en inglés y con erratas pequeñas: «cacah» → Cacahuate, «maisena» →
     Maicena); se añaden tocando la sugerencia o con Intro, y varios a la vez
-    separados por comas («tomate, cebolla, ajo»);
+    separados por comas («tomate, cebolla, ajo»); al añadir se esconde el
+    teclado, y el «+» de la barra (siempre visible) vuelve al campo desde
+    cualquier punto de la lista;
   - se borran deslizando a la izquierda (a medias enseña «Borrar»; hasta el
-    final, borra) o con «Editar», que pone un ⊖ en cada uno para quitar
+    final, borra) o con «Editar» (junto al número de ingredientes), que pone un ⊖ en cada uno para quitar
     varios seguidos; siempre con opción de deshacer;
   - tocar un ingrediente abre su vista: cómo se llama en cada país (con su
     bandera) y en inglés, de qué es variante y sus variantes, tus recetas que

@@ -1237,3 +1237,27 @@ main.app-view.view-underlay .catalog-fab-group {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* Groceries: «+» en la barra y «Editar» junto al número de ingredientes */
+.nav-add-btn svg {
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.large-title-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.large-title-meta .header-count-pill {
+  margin-top: 0;
+}
+
+.large-title-meta .nav-text-btn {
+  height: 30px;
+}
