@@ -659,7 +659,7 @@ html.no-apple .apple-only {
    zona inferior de la pantalla), para el relleno de las vistas y los
    botones flotantes. */
 :root {
-  --tab-bar-gap: max(8px, calc(env(safe-area-inset-bottom) - 16px));
+  --tab-bar-gap: max(12px, calc(env(safe-area-inset-bottom) - 10px));
   --tab-bar-h: calc(62px + var(--tab-bar-gap) + 8px);
 }
 
