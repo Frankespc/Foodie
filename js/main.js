@@ -1,11 +1,11 @@
-import { state } from './state.js?v=142';
-import { applyTranslations, t } from './i18n.js?v=142';
-import { exportDB, importDB } from './db.js?v=142';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=142';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=142';
-import { ingredientsReady } from './ingredients.js?v=142';
-import { utensilsReady } from './utensils.js?v=142';
-import { measuresReady } from './measures.js?v=142';
+import { state } from './state.js?v=143';
+import { applyTranslations, t } from './i18n.js?v=143';
+import { exportDB, importDB } from './db.js?v=143';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=143';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=143';
+import { ingredientsReady } from './ingredients.js?v=143';
+import { utensilsReady } from './utensils.js?v=143';
+import { measuresReady } from './measures.js?v=143';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=142';
+} from './navigation.js?v=143';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=142';
+} from './shortcuts.js?v=143';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,9 +33,9 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=142';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=142';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=142';
+} from './pantry.js?v=143';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=143';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=143';
 import {
   renderRecipes,
   setFilter,
@@ -47,7 +47,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=142';
+} from './recipes.js?v=143';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -60,7 +60,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=142';
+} from './recipe-detail.js?v=143';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -101,7 +101,6 @@ function bindEvents() {
   document.querySelectorAll('[data-action="go-back"]').forEach((btn) => {
     btn.addEventListener('click', goBack);
   });
-  document.getElementById('settings-header-btn')?.addEventListener('click', () => switchTab('ajustes'));
 
   // Lupa a la derecha de las barras: con texto hace lo mismo que Intro (envía
   // el formulario); vacía, solo pone el cursor en la barra.

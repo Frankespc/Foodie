@@ -461,7 +461,6 @@ main.app-view.view-underlay .catalog-bottom-fade {
    El dibujo de cada botón no cambia: un pseudo-elemento invisible
    amplía la zona que responde al dedo.
    ========================================================= */
-.settings-icon-btn,
 .catalog-search-btn,
 .cook-close,
 .seg-btn,
@@ -471,7 +470,6 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .back-btn::after,
-.settings-icon-btn::after,
 .catalog-search-btn::after,
 .cook-close::after,
 .rec-photo-remove::after {

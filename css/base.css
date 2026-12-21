@@ -201,26 +201,6 @@ main.app-view.view-underlay.dragging::after {
   transform: translate(-1px, -1px);
 }
 
-.settings-icon-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--btn-secondary);
-  color: var(--btn-secondary-text);
-  border: 1px solid var(--border);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-
-.settings-icon-btn:active {
-  transform: scale(0.93);
-  opacity: 0.75;
-}
-
 /* Tarjeta Blanca / Oscura adaptativa */
 .white-card {
   background: var(--card);
@@ -704,7 +684,8 @@ html.no-apple .apple-only {
 
 html[data-view="home"] .tab-bar,
 html[data-view="cocinar"] .tab-bar,
-html[data-view="despensa"] .tab-bar {
+html[data-view="despensa"] .tab-bar,
+html[data-view="ajustes"] .tab-bar {
   display: flex;
 }
 
@@ -745,7 +726,8 @@ html[data-view="despensa"] .tab-bar {
 /* Las secciones con barra dejan sitio abajo para ella */
 #view-home,
 #view-cocinar,
-#view-despensa {
+#view-despensa,
+#view-ajustes {
   padding-bottom: calc(96px + var(--tab-bar-h));
 }
 
