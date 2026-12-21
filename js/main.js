@@ -1,11 +1,11 @@
-import { state } from './state.js?v=145';
-import { applyTranslations, t } from './i18n.js?v=145';
-import { exportDB, importDB } from './db.js?v=145';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=145';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=145';
-import { ingredientsReady } from './ingredients.js?v=145';
-import { utensilsReady } from './utensils.js?v=145';
-import { measuresReady } from './measures.js?v=145';
+import { state } from './state.js?v=146';
+import { applyTranslations, t } from './i18n.js?v=146';
+import { exportDB, importDB } from './db.js?v=146';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=146';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=146';
+import { ingredientsReady } from './ingredients.js?v=146';
+import { utensilsReady } from './utensils.js?v=146';
+import { measuresReady } from './measures.js?v=146';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=145';
+} from './navigation.js?v=146';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=145';
+} from './shortcuts.js?v=146';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,9 +33,9 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=145';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=145';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=145';
+} from './pantry.js?v=146';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=146';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=146';
 import {
   renderRecipes,
   setFilter,
@@ -47,7 +47,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=145';
+} from './recipes.js?v=146';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -60,7 +60,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=145';
+} from './recipe-detail.js?v=146';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -384,6 +384,15 @@ document.addEventListener('error', (e) => {
   const img = e.target;
   if (img.classList?.contains('emoji-icon')) img.replaceWith(document.createTextNode(img.dataset.emoji || ''));
 }, true);
+
+// Sin zoom al pellizcar: Safari ignora user-scalable=no fuera de la app de
+// la pantalla de inicio, así que se cancela el gesto.
+for (const type of ['gesturestart', 'gesturechange']) {
+  document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
+}
+document.addEventListener('touchmove', (e) => {
+  if (e.touches.length > 1) e.preventDefault();
+}, { passive: false });
 
 window.addEventListener('DOMContentLoaded', async () => {
   // Fuera de Apple se ocultan las opciones de Atajos (ver .apple-only).

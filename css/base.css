@@ -13,6 +13,11 @@ svg {
   flex-shrink: 0;
 }
 
+/* Sin zoom por doble toque (y los toques responden antes) */
+html {
+  touch-action: manipulation;
+}
+
 body {
   margin: 0 auto;
   background: var(--bg);
