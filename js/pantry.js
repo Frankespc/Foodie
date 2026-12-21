@@ -1,11 +1,11 @@
-import { state } from './state.js?v=141';
-import { t } from './i18n.js?v=141';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=141';
-import { updateCatalogCountPill } from './navigation.js?v=141';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=141';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, getIngredient } from './ingredients.js?v=141';
-import { iconHtml } from './icons.js?v=141';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=141';
+import { state } from './state.js?v=142';
+import { t } from './i18n.js?v=142';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=142';
+import { updateCatalogCountPill } from './navigation.js?v=142';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=142';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, getIngredient } from './ingredients.js?v=142';
+import { iconHtml } from './icons.js?v=142';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=142';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -159,11 +159,12 @@ export function renderHomeChips() {
     .slice(0, HOME_CHIP_LIMIT)
     .map(({ item }) => ({ term: item, label: item }));
   const chips = fromPantry.length ? fromPantry : DEFAULT_HOME_CHIPS.map((c) => ({ term: c.term, label: t(c.key) }));
-  // Primero «＋ Nueva receta» (siempre a la vista), luego tus ingredientes y
-  // al final «Sorpréndeme».
-  row.innerHTML = `<button type="button" class="home-chip home-chip-new" data-action="new-recipe">${escapeHtml(t('chip_new_recipe'))}</button>` + chips
+  // Primero «＋ Nueva receta» y «Sorpréndeme» (siempre a la vista), luego
+  // tus ingredientes.
+  row.innerHTML = `<button type="button" class="home-chip home-chip-new" data-action="new-recipe">${escapeHtml(t('chip_new_recipe'))}</button>`
+    + `<button type="button" class="home-chip home-chip-accent" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>` + chips
     .map((c) => `<button type="button" class="home-chip" data-quick-term="${escapeHtml(c.term)}">${escapeHtml(c.label)}</button>`)
-    .join('') + `<button type="button" class="home-chip home-chip-accent" data-action="surprise">${escapeHtml(t('chip_surprise'))}</button>`;
+    .join('');
   row.scrollLeft = 0;
   updateHomeChipsFade(row);
 }
