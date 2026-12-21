@@ -1,11 +1,11 @@
-import { state } from './state.js?v=140';
-import { applyTranslations, t } from './i18n.js?v=140';
-import { exportDB, importDB } from './db.js?v=140';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=140';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=140';
-import { ingredientsReady } from './ingredients.js?v=140';
-import { utensilsReady } from './utensils.js?v=140';
-import { measuresReady } from './measures.js?v=140';
+import { state } from './state.js?v=141';
+import { applyTranslations, t } from './i18n.js?v=141';
+import { exportDB, importDB } from './db.js?v=141';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=141';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=141';
+import { ingredientsReady } from './ingredients.js?v=141';
+import { utensilsReady } from './utensils.js?v=141';
+import { measuresReady } from './measures.js?v=141';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=140';
+} from './navigation.js?v=141';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=140';
+} from './shortcuts.js?v=141';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,9 +33,9 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=140';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=140';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=140';
+} from './pantry.js?v=141';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=141';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=141';
 import {
   renderRecipes,
   setFilter,
@@ -47,7 +47,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=140';
+} from './recipes.js?v=141';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -60,7 +60,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=140';
+} from './recipe-detail.js?v=141';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
