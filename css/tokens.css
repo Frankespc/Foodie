@@ -2,13 +2,14 @@
   --bg: #f5f5f7;
   --card: #ffffff;
   --text: #1c1c1e;
-  /* Modo claro: tonos con contraste suficiente para leerse con mucha luz */
+  /* Modo claro: gris con contraste suficiente para leerse con mucha luz;
+     naranja vivo, el mismo que de noche */
   --muted: #6e6e73;
   --orange: #ff6b00;
   --orange-light: #ff9500;
-  --orange-text: #b84a00;
-  --orange-btn: #c75000;
-  --orange-accent: #c75000;
+  --orange-text: var(--orange);
+  --orange-btn: var(--orange-light);
+  --orange-accent: var(--orange);
   --pill-bg: #f2f2f7;
   --border: rgba(0, 0, 0, 0.08);
   --btn-secondary: #e5e5ea;
