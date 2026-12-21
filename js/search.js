@@ -12,8 +12,8 @@
 //
 // Internet (TheMealDB): ver buildWebPlan.
 
-import { normalizeText } from './utils.js?v=140';
-import { ingredientIdOfWord, rootOf, mealDbNameOf, ingredientsReady } from './ingredients.js?v=140';
+import { normalizeText } from './utils.js?v=141';
+import { ingredientIdOfWord, rootOf, mealDbNameOf, ingredientsReady } from './ingredients.js?v=141';
 
 // Palabras que no aportan nada a la búsqueda.
 const STOPWORDS = new Set([
