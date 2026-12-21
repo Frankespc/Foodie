@@ -38,9 +38,9 @@ servidor, y la app abre también sin internet.
   - bajo el título «Ingredientes», «Faltan N ingredientes · Ya los tengo», que los añade a Groceries de un toque
     (con Deshacer), o «✓ Tienes todos los ingredientes» en el mismo recuadro, en verde;
   - utensilios en lista, uno por fila; Compartir y Eliminar en el menú «…» de arriba.
-- **Barra de pestañas** (flotante, en cápsula): Inicio, Recetario y Groceries a un toque; cada
+- **Barra de pestañas** (flotante, en cápsula): Inicio, Recetario, Groceries y Ajustes a un toque; cada
   sección vuelve a donde la dejaste y tocar la pestaña activa sube al
-  principio. En una receta, un ingrediente o Ajustes se oculta y se vuelve
+  principio. En una receta, un ingrediente o Nueva receta se oculta y se vuelve
   con «‹» o deslizando desde el borde.
 - **Nueva receta:**
   - escribirla a mano;
