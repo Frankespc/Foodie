@@ -10,8 +10,8 @@ servidor, y la app abre también sin internet.
 
 ## Qué hace
 
-- **Home:** saludo según la hora, buscador de recetas, chips con los ingredientes que tienes en
-  Groceries (o sugerencias si está vacío) y "Sorpréndeme". Debajo, "Con lo que tienes" (tus recetas, primero las que
+- **Home:** saludo según la hora, buscador de recetas, chips («＋ Nueva receta», "Sorpréndeme" y
+  los ingredientes que tienes en Groceries, o sugerencias si está vacío). Debajo, "Con lo que tienes" (tus recetas, primero las que
   puedes cocinar con tus Groceries) y "Recientes".
 - **Recetario:**
   - tus recetas agrupadas por categoría (platos fuertes, ensaladas y postres):

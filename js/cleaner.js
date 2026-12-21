@@ -24,12 +24,12 @@
 //   usa lo que entiende este módulo (analyzeLine). El orden de los tres está
 //   en pipeline.js.
 
-import { normalizeText } from './utils.js?v=141';
-import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=141';
-import { isUtensilLine } from './utensils.js?v=141';
-import { isSectionLine } from './organizer.js?v=141';
-import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=141';
-import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=141';
+import { normalizeText } from './utils.js?v=142';
+import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=142';
+import { isUtensilLine } from './utensils.js?v=142';
+import { isSectionLine } from './organizer.js?v=142';
+import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=142';
+import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=142';
 
 export const CLEANER_VERSION = 10;
 
