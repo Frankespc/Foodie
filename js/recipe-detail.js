@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=148';
-import { t } from './i18n.js?v=148';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=148';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=148';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=148';
-import { switchTab, goBack } from './navigation.js?v=148';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=148';
-import { utensilsOfRecipe } from './utensils.js?v=148';
-import { ingredientLines, isSectionLine } from './organizer.js?v=148';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=148';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=148';
-import { stripPreparation } from './cleaner.js?v=148';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=148';
-import { rememberRecent, renderHomeSections } from './home.js?v=148';
+import { state } from './state.js?v=149';
+import { t } from './i18n.js?v=149';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=149';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=149';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=149';
+import { switchTab, goBack } from './navigation.js?v=149';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=149';
+import { utensilsOfRecipe } from './utensils.js?v=149';
+import { ingredientLines, isSectionLine } from './organizer.js?v=149';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=149';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=149';
+import { stripPreparation } from './cleaner.js?v=149';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=149';
+import { rememberRecent, renderHomeSections } from './home.js?v=149';
 
 let screenWakeLock = null;
 

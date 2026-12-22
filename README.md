@@ -156,6 +156,7 @@ js/state.js       Estado compartido
 js/utils.js       Utilidades (avisos, normalizar texto...)
 sw.js             Service worker: guarda la app para usarla sin internet
 data/ingredientes.json  Diccionario único de ingredientes (ver abajo)
+data/definiciones.json  Qué es cada ingrediente, en español e inglés (mismo id)
 data/utensilios.json    Diccionario de utensilios (ver abajo)
 data/medidas.json       Diccionario de medidas (ver abajo)
 tools/validar-ingredientes.mjs  Comprueba los tres diccionarios

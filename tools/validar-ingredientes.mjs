@@ -12,7 +12,9 @@
 //   nombre repetido, y ninguno que también sea un ingrediente;
 // - medidas: id único, tipo válido, equivalencia («base») en las de volumen,
 //   peso y tiempo, ningún nombre repetido ni compartido con un ingrediente o
-//   un utensilio, y toda «unidad» de los ingredientes existe como medida.
+//   un utensilio, y toda «unidad» de los ingredientes existe como medida;
+// - definiciones (data/definiciones.json): una por ingrediente, con texto en
+//   español e inglés, y ninguna de un id que no existe.
 
 import { readFileSync } from 'node:fs';
 
@@ -318,10 +320,19 @@ for (const list of ['nombres_propios', 'incontables']) {
   words.filter((w, i) => words.indexOf(w) !== i).forEach((w) => err(`palabras_en.${list}: «${w}» está repetida`));
 }
 
+// Definiciones: todas las de los ingredientes, en los dos idiomas, y ninguna de más.
+const defs = JSON.parse(readFileSync(new URL('../data/definiciones.json', import.meta.url), 'utf8')).definiciones || {};
+for (const id of ids) {
+  const d = defs[id];
+  if (!d) err(`ingrediente «${id}»: no tiene definición en definiciones.json`);
+  else for (const lang of ['es', 'en']) if (typeof d[lang] !== "string" || !d[lang].trim()) err(`ingrediente «${id}»: a su definición le falta el texto en «${lang}»`);
+}
+Object.keys(defs).filter((id) => !ids.has(id)).forEach((id) => err(`definiciones.json: «${id}» no es un ingrediente`));
+
 const total = data.ingredientes.length;
 const perCat = data.categorias.map((c) => `${c.emoji} ${c.es}: ${data.ingredientes.filter((i) => i.cat === c.id).length}`);
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n  ${errors.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`✓ ${total} ingredientes, ${tools.utensilios.length} utensilios y ${meas.medidas.length} medidas (y ${(meas.preparaciones || []).length} preparaciones) sin problemas\n  ${perCat.join('\n  ')}`);
+console.log(`✓ ${total} ingredientes, ${tools.utensilios.length} utensilios y ${meas.medidas.length} medidas (y ${(meas.preparaciones || []).length} preparaciones) sin problemas, todos los ingredientes con su definición\n  ${perCat.join('\n  ')}`);
