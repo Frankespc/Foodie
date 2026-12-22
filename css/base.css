@@ -590,9 +590,17 @@ html.no-apple .apple-only {
   flex-shrink: 0;
 }
 
-/* Tres opciones (Medidas): algo más ancho */
-.settings-segment-wide {
-  width: 216px;
+/* Fila con el selector debajo de la etiqueta (Medidas: tres opciones
+   no caben al lado sin partir el subtítulo) */
+.settings-row-stacked {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding-bottom: 12px;
+}
+
+.settings-row-stacked > .settings-segment {
+  width: 100%;
+  margin: 0;
 }
 
 .settings-segment .seg-btn.active {
