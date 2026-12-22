@@ -988,6 +988,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
   color: var(--muted);
 }
 
+/* Qué es el ingrediente, bajo el nombre (data/definiciones.json) */
+.ingview-definition {
+  margin: 0 2px 16px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 /* «✓ En Groceries · Quitar» o «+ Añadir a Groceries» */
 .ingview-pantry-btn {
   width: 100%;

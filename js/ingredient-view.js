@@ -1,24 +1,44 @@
-// Vista propia de un ingrediente (se abre tocándolo en Groceries): cómo se
-// llama en cada país y en inglés, sus variantes, tus recetas que lo usan
-// (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
+// Vista propia de un ingrediente (se abre tocándolo en Groceries): qué es,
+// cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
+// usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=148';
-import { t } from './i18n.js?v=148';
-import { escapeHtml, normalizeText } from './utils.js?v=148';
-import { getAllRecipes } from './db.js?v=148';
-import { switchTab } from './navigation.js?v=148';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=148';
-import { iconHtml } from './icons.js?v=148';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=148';
-import { findSameItem } from './search.js?v=148';
-import { getMeasure } from './measures.js?v=148';
-import { ingredientLines } from './organizer.js?v=148';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=148';
-import { openRecipeDetail } from './recipe-detail.js?v=148';
+import { state } from './state.js?v=149';
+import { t } from './i18n.js?v=149';
+import { escapeHtml, normalizeText } from './utils.js?v=149';
+import { getAllRecipes } from './db.js?v=149';
+import { switchTab } from './navigation.js?v=149';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=149';
+import { iconHtml } from './icons.js?v=149';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=149';
+import { findSameItem } from './search.js?v=149';
+import { getMeasure } from './measures.js?v=149';
+import { ingredientLines } from './organizer.js?v=149';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=149';
+import { openRecipeDetail } from './recipe-detail.js?v=149';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
 let current = { id: null, text: '' };
+
+// Qué es cada ingrediente (data/definiciones.json). Va aparte del diccionario
+// para que la app no tarde más en abrir: se descarga la primera vez que se
+// abre un ingrediente y el service worker lo guarda para usarlo sin internet.
+// Si falla la descarga, se vuelve a intentar la próxima vez.
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=149', import.meta.url);
+let definitionsPromise = null;
+
+function loadDefinitions() {
+  if (!definitionsPromise) {
+    definitionsPromise = fetch(DEFINITIONS_URL)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then((data) => data.definiciones || {})
+      .catch(() => {
+        definitionsPromise = null;
+        return {};
+      });
+  }
+  return definitionsPromise;
+}
 
 // «MX» → 🇲🇽 (dos letras regionales).
 const flagOf = (code) => String.fromCodePoint(...[...code.toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
@@ -193,7 +213,11 @@ export async function renderIngredientView() {
     ? `<button type="button" class="ingview-pantry-btn have" data-action="ingview-remove">${escapeHtml(t('ingview_in_pantry'))}<span>${escapeHtml(t('ingview_remove'))}</span></button>`
     : `<button type="button" class="ingview-pantry-btn" data-action="ingview-add">${escapeHtml(t('ingview_add'))}</button>`;
 
-  const list = await recipesWith(ing, current.text);
+  const [list, definitions] = await Promise.all([
+    recipesWith(ing, current.text),
+    ing ? loadDefinitions() : {}
+  ]);
+  const definition = ing ? definitions[ing.id]?.[lang] : '';
   const recipesHtml = list.length
     ? `<div class="catalog-group-items">${list.map(({ rec }) => buildUnifiedRecipeRowHtml(rec)).join('')}</div>`
     : `<div class="white-card empty-state-card">
@@ -201,6 +225,7 @@ export async function renderIngredientView() {
       </div>`;
 
   view.querySelector('#ingredient-body').innerHTML = `
+    ${definition ? `<p class="ingview-definition">${escapeHtml(definition)}</p>` : ''}
     ${pantryBtn}
     <div class="settings-group-title">${escapeHtml(t('ingview_your_recipes'))}</div>
     ${recipesHtml}
