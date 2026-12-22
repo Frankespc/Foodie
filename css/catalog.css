@@ -988,9 +988,9 @@ main.app-view.view-underlay .catalog-bottom-fade {
   color: var(--muted);
 }
 
-/* Qué es el ingrediente, bajo el nombre (data/definiciones.json) */
+/* Qué es el ingrediente, bajo el botón de Groceries (data/definiciones.json) */
 .ingview-definition {
-  margin: 0 2px 16px;
+  margin: 14px 2px 0;
   font-size: 15px;
   line-height: 1.5;
   color: var(--text);

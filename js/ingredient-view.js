@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=149';
-import { t } from './i18n.js?v=149';
-import { escapeHtml, normalizeText } from './utils.js?v=149';
-import { getAllRecipes } from './db.js?v=149';
-import { switchTab } from './navigation.js?v=149';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=149';
-import { iconHtml } from './icons.js?v=149';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=149';
-import { findSameItem } from './search.js?v=149';
-import { getMeasure } from './measures.js?v=149';
-import { ingredientLines } from './organizer.js?v=149';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=149';
-import { openRecipeDetail } from './recipe-detail.js?v=149';
+import { state } from './state.js?v=150';
+import { t } from './i18n.js?v=150';
+import { escapeHtml, normalizeText } from './utils.js?v=150';
+import { getAllRecipes } from './db.js?v=150';
+import { switchTab } from './navigation.js?v=150';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=150';
+import { iconHtml } from './icons.js?v=150';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=150';
+import { findSameItem } from './search.js?v=150';
+import { getMeasure } from './measures.js?v=150';
+import { ingredientLines } from './organizer.js?v=150';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=150';
+import { openRecipeDetail } from './recipe-detail.js?v=150';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=149', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=150', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
@@ -72,7 +72,8 @@ function pantryIndexOf(ing, text) {
   return state.pantry.findIndex((item) => idsOf(item).own.has(ing.id));
 }
 
-function namesHtml(ing, shown) {
+// part: «others» (otros nombres en el idioma de la app) o «english» (en el otro idioma).
+function namesHtml(ing, shown, part) {
   const lang = langNow();
   const other = lang === 'es' ? 'en' : 'es';
   const rows = [];
@@ -85,7 +86,7 @@ function namesHtml(ing, shown) {
   const otherNames = [ing[other], ...Object.keys(ing[`${other}_alt`] || {})]
     .filter((n, i, all) => n && all.findIndex((x) => normalizeText(x) === normalizeText(n)) === i);
   let html = '';
-  if (rows.length) {
+  if (rows.length && part === 'others') {
     html += `
       <div class="settings-group-title">${escapeHtml(t('ingview_other_names'))}</div>
       <div class="settings-group">
@@ -96,7 +97,7 @@ function namesHtml(ing, shown) {
           </div>`).join('')}
       </div>`;
   }
-  if (otherNames.length) {
+  if (otherNames.length && part === 'english') {
     html += `
       <div class="settings-group-title">${escapeHtml(t(other === 'en' ? 'ingview_in_english' : 'ingview_in_spanish'))}</div>
       <div class="settings-group">
@@ -167,7 +168,8 @@ function equivalencesHtml(ing) {
   return `<div class="settings-group-title">${escapeHtml(t('ingview_equivalences'))}</div><div class="settings-group">${rows.join('')}</div>`;
 }
 
-function familyHtml(ing) {
+// part: «parent» (de qué es un tipo) o «variants» (sus variantes).
+function familyHtml(ing, part) {
   const lang = langNow();
   const parent = ing.de ? getIngredient(ing.de) : null;
   const variants = variantsOf(ing.id);
@@ -178,10 +180,10 @@ function familyHtml(ing) {
       <svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
     </button>`;
   let html = '';
-  if (parent) {
+  if (parent && part === 'parent') {
     html += `<div class="settings-group-title">${escapeHtml(t('ingview_kind_of'))}</div><div class="settings-group">${row(parent)}</div>`;
   }
-  if (variants.length) {
+  if (variants.length && part === 'variants') {
     html += `<div class="settings-group-title">${escapeHtml(t('ingview_variants'))}</div><div class="settings-group">${variants.map(row).join('')}</div>`;
   }
   return html;
@@ -225,12 +227,13 @@ export async function renderIngredientView() {
       </div>`;
 
   view.querySelector('#ingredient-body').innerHTML = `
-    ${definition ? `<p class="ingview-definition">${escapeHtml(definition)}</p>` : ''}
     ${pantryBtn}
+    ${definition ? `<p class="ingview-definition">${escapeHtml(definition)}</p>` : ''}
+    ${ing ? keepHtml(ing) + familyHtml(ing, 'parent') + namesHtml(ing, name, 'others') : ''}
+    ${ing ? substitutesHtml(ing) + equivalencesHtml(ing) + namesHtml(ing, name, 'english') + familyHtml(ing, 'variants') : ''}
     <div class="settings-group-title">${escapeHtml(t('ingview_your_recipes'))}</div>
     ${recipesHtml}
-    <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>
-    ${ing ? keepHtml(ing) + substitutesHtml(ing) + equivalencesHtml(ing) + namesHtml(ing, name) + familyHtml(ing) : ''}`;
+    <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`;
 }
 
 // Desde Groceries: el texto tal como está en la lista.
