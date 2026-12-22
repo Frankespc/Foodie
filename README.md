@@ -211,8 +211,10 @@ pimiento rojo, «garlic clove» → diente) o sin él si es una frase hecha
 
 - `conservar`: `lugar` (nevera, despensa, encimera, fresco, congelador),
   `dura` («1-2d», «3s», «6m», «2a» o «nunca»), `congelar` (una duración o
-  `false` si no se congela bien), `abierto` (dónde y cuánto, una vez
-  abierto) y `nota` en español e inglés. Valores aproximados, de las guías
+  `false` si no se congela bien), `cuando` (en qué condiciones vale esa
+  duración, en español e inglés: «una vez abierto», «sin las hojas»; va en
+  la misma fila), `abierto` (dónde y cuánto, una vez abierto, si cambia de
+  sitio) y `nota` en español e inglés. Valores aproximados, de las guías
   habituales de conservación (como USDA FoodKeeper).
 - `sustitutos`: lista de `{ es, en }`; con `id` si el sustituto está en el
   diccionario (en la vista se puede abrir).

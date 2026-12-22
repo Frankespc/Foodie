@@ -70,6 +70,7 @@ for (const ing of data.ingredientes) {
     if (k.congelar !== undefined && k.congelar !== false && !DURA.test(k.congelar)) err(`${where}: «congelar» es una duración o false`);
     if (k.abierto !== undefined) checkKeep(k.abierto, '«conservar.abierto»:');
     if (k.nota !== undefined && !bilingual(k.nota)) err(`${where}: la nota de «conservar» necesita «es» y «en»`);
+    if (k.cuando !== undefined && !bilingual(k.cuando)) err(`${where}: «cuando» de «conservar» necesita «es» y «en»`);
   }
   for (const s of ing.sustitutos || []) {
     if (!bilingual(s)) err(`${where}: cada sustituto necesita «es» y «en»`);
