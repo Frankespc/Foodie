@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=150';
-import { t } from './i18n.js?v=150';
-import { escapeHtml, normalizeText } from './utils.js?v=150';
-import { getAllRecipes } from './db.js?v=150';
-import { switchTab } from './navigation.js?v=150';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=150';
-import { iconHtml } from './icons.js?v=150';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=150';
-import { findSameItem } from './search.js?v=150';
-import { getMeasure } from './measures.js?v=150';
-import { ingredientLines } from './organizer.js?v=150';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=150';
-import { openRecipeDetail } from './recipe-detail.js?v=150';
+import { state } from './state.js?v=151';
+import { t } from './i18n.js?v=151';
+import { escapeHtml, normalizeText } from './utils.js?v=151';
+import { getAllRecipes } from './db.js?v=151';
+import { switchTab } from './navigation.js?v=151';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=151';
+import { iconHtml } from './icons.js?v=151';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=151';
+import { findSameItem } from './search.js?v=151';
+import { getMeasure } from './measures.js?v=151';
+import { ingredientLines } from './organizer.js?v=151';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=151';
+import { openRecipeDetail } from './recipe-detail.js?v=151';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=150', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=151', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
@@ -108,7 +108,8 @@ function namesHtml(ing, shown, part) {
 }
 
 // ----- Conservación, sustitutos y equivalencias -----
-const PLACE_ICON = { nevera: '🧊', congelador: '❄️', despensa: '🫙', encimera: '🏠', fresco: '🌑' };
+// Lugar fresco y oscuro: la cesta donde se guardan papas y cebollas.
+const PLACE_ICON = { nevera: '🧊', congelador: '❄️', despensa: '🫙', encimera: '🏠', fresco: '🧺' };
 
 // «1-2d» → «1–2 días»; «1s» → «1 semana»; «nunca» → «No caduca».
 function durationText(code) {
@@ -128,7 +129,9 @@ function keepHtml(ing) {
   const k = ing.conservar;
   if (!k) return '';
   const lang = langNow();
-  const rows = [keepRow(PLACE_ICON[k.lugar], `${t(`keep_place_${k.lugar}`)} · ${durationText(k.dura)}`)];
+  // «Nevera · 6 meses, una vez abierto»: «cuando» dice en qué condiciones vale.
+  const when = k.cuando?.[lang] ? `, ${k.cuando[lang]}` : '';
+  const rows = [keepRow(PLACE_ICON[k.lugar], `${t(`keep_place_${k.lugar}`)} · ${durationText(k.dura)}${when}`)];
   if (k.abierto) rows.push(keepRow(PLACE_ICON[k.abierto.lugar], t('keep_opened', t(`keep_place_${k.abierto.lugar}`).toLocaleLowerCase(), durationText(k.abierto.dura))));
   if (k.congelar) rows.push(keepRow(PLACE_ICON.congelador, `${t('keep_place_congelador')} · ${durationText(k.congelar)}`));
   else if (k.congelar === false) rows.push(keepRow(PLACE_ICON.congelador, t('keep_no_freeze')));
