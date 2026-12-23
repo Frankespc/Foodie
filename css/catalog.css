@@ -994,6 +994,10 @@ main.app-view.view-underlay .catalog-bottom-fade {
   font-size: 15px;
   line-height: 1.5;
   color: var(--text);
+  /* Justificado, con guiones para que no queden huecos grandes */
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 /* «+ Añadir a Groceries»: solo si no está; pequeño, bajo el nombre */
@@ -1116,10 +1120,31 @@ main.app-view.view-underlay .catalog-bottom-fade {
   grid-template-columns: 30px 1fr;
   column-gap: 10px;
   align-items: start;
+  align-content: start;
 }
 
 .ingfact-tile > :not(.ingfact-tile-icon) {
   grid-column: 2;
+}
+
+/* Tres sitios: tres columnas, con el icono encima del texto */
+.ingfact-tiles-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ingfact-tiles-3 .ingfact-tile {
+  grid-template-columns: 1fr;
+  row-gap: 2px;
+}
+
+.ingfact-tiles-3 .ingfact-tile > * {
+  grid-column: 1;
+  grid-row: auto;
+}
+
+.ingfact-tiles-3 .ingfact-tile-icon {
+  padding: 0 0 4px;
 }
 
 .ingfact-tile-icon {
