@@ -857,10 +857,9 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 /* Pestañas (Inicio, Recetario, Groceries, Ajustes): sin barra arriba. La
-   barra de pestañas ya dice dónde estás. Solo queda un degradado del color
-   del fondo detrás de la hora y la batería, para que el contenido no se lea
-   encima de ellas (sin desenfoque: así no hay corte). La barra sigue como
-   hueco invisible y deja pasar los toques; la lupa de Groceries sigue. */
+   barra de pestañas ya dice dónde estás, y la zona de la hora la gestiona el
+   iPhone. La barra sigue como hueco invisible y deja pasar los toques; la
+   lupa de Groceries sigue. */
 #view-home > .nav-bar,
 #view-cocinar > .nav-bar,
 #view-despensa > .nav-bar,
@@ -883,12 +882,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-cocinar > .nav-bar::before,
 #view-despensa > .nav-bar::before,
 #view-ajustes > .nav-bar::before {
-  inset: 0 0 auto 0;
-  height: calc(env(safe-area-inset-top) + 14px);
-  background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 55%, transparent 100%);
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
+  display: none;
 }
 
 .nav-bar-title {

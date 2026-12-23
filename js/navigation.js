@@ -1,5 +1,5 @@
-import { state } from './state.js?v=171';
-import { applyTranslations, t } from './i18n.js?v=171';
+import { state } from './state.js?v=172';
+import { applyTranslations, t } from './i18n.js?v=172';
 
 let beforeLeaveViewHook = null;
 
