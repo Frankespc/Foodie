@@ -1,4 +1,4 @@
-import { state } from './state.js?v=151';
+import { state } from './state.js?v=152';
 
 export const I18N = {
   es: {
@@ -124,6 +124,7 @@ export const I18N = {
     more_web_ideas: (q) => `Más ideas de «${q}» en internet`,
     group_partial: (q) => `PARECIDAS A «${q.toUpperCase()}»`,
     pantry_group_other: 'Otros',
+    ingview_what_is: 'Qué es',
     ingview_keep: 'Conservación',
     ingview_substitutes: 'Sustitutos',
     ingview_equivalences: 'Equivalencias aproximadas',
@@ -132,7 +133,7 @@ export const I18N = {
     keep_place_despensa: 'Despensa',
     keep_place_encimera: 'Encimera',
     keep_place_fresco: 'Lugar fresco y oscuro',
-    keep_opened: (place, time) => `Abierto: ${place} · ${time}`,
+    keep_once_opened: 'Una vez abierto',
     keep_no_freeze: 'No se congela bien',
     keep_never: 'No caduca',
     keep_unit_d: (many) => (many ? 'días' : 'día'),
@@ -343,6 +344,7 @@ export const I18N = {
     more_web_ideas: (q) => `More “${q}” ideas on the web`,
     group_partial: (q) => `SIMILAR TO "${q.toUpperCase()}"`,
     pantry_group_other: 'Other',
+    ingview_what_is: 'What it is',
     ingview_keep: 'Storage',
     ingview_substitutes: 'Substitutes',
     ingview_equivalences: 'Approximate equivalents',
@@ -351,7 +353,7 @@ export const I18N = {
     keep_place_despensa: 'Pantry',
     keep_place_encimera: 'Counter',
     keep_place_fresco: 'Cool, dark place',
-    keep_opened: (place, time) => `Opened: ${place} · ${time}`,
+    keep_once_opened: 'Once opened',
     keep_no_freeze: 'Does not freeze well',
     keep_never: 'Does not expire',
     keep_unit_d: (many) => (many ? 'days' : 'day'),
