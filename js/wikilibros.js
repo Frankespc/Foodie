@@ -9,7 +9,7 @@
 // procedimiento=…}}; las más antiguas, secciones «== Ingredientes ==» y
 // «== Preparación ==». Se aceptan las dos formas.
 
-import { normalizeText } from './utils.js?v=167';
+import { normalizeText } from './utils.js?v=168';
 
 const API = 'https://es.wikibooks.org/w/api.php';
 const PAGE_URL = 'https://es.wikibooks.org/wiki/';
