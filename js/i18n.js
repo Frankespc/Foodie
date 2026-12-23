@@ -1,4 +1,4 @@
-import { state } from './state.js?v=160';
+import { state } from './state.js?v=161';
 
 export const I18N = {
   es: {
@@ -81,7 +81,7 @@ export const I18N = {
     form_sec_steps_sub: 'Los pasos en orden, uno por línea',
     form_sec_notes: 'Notas',
     form_sec_notes_sub: 'Sustituciones o cómo conservarla (opcional)',
-    btn_save_rec: 'Guardar Receta',
+    btn_save_rec: 'Guardar receta',
     set_group_general: 'General',
     set_group_conn: 'Conexiones',
     set_lang_row: 'Idioma',
@@ -104,7 +104,7 @@ export const I18N = {
     btn_import: 'Importar copia',
     title_home: 'Foodie',
     title_cocinar: 'Recetario',
-    title_agregar: 'Nueva Receta',
+    title_agregar: 'Nueva receta',
     chip_new_recipe: '＋ Nueva receta',
     title_despensa: 'Groceries',
     title_ajustes: 'Ajustes',
@@ -324,7 +324,7 @@ export const I18N = {
     form_sec_steps_sub: 'The steps in order, one per line',
     form_sec_notes: 'Notes',
     form_sec_notes_sub: 'Swaps or how to store it (optional)',
-    btn_save_rec: 'Save Recipe',
+    btn_save_rec: 'Save recipe',
     set_group_general: 'General',
     set_group_conn: 'Connections',
     set_lang_row: 'Language',
@@ -347,7 +347,7 @@ export const I18N = {
     btn_import: 'Import backup',
     title_home: 'Foodie',
     title_cocinar: 'Cookbook',
-    title_agregar: 'New Recipe',
+    title_agregar: 'New recipe',
     chip_new_recipe: '＋ New recipe',
     title_despensa: 'Groceries',
     title_ajustes: 'Settings',

@@ -28,14 +28,13 @@ body {
   max-width: 680px;
 }
 
-/* Receta, ingrediente y nueva receta: blanco en claro, negro en oscuro (la
-   vista y, al estirar la página, lo que queda detrás) */
+/* Receta e ingrediente: blanco en claro, negro en oscuro (la vista y, al
+   estirar la página, lo que queda detrás). Nueva receta es una página como
+   las pestañas: va en su gris. */
 html[data-view="receta"] body,
 html[data-view="ingrediente"] body,
-html[data-view="agregar"] body,
 main.app-view.recipe-poster-page,
-main.app-view#view-ingrediente,
-main.app-view#view-agregar {
+main.app-view#view-ingrediente {
   background: var(--poster-bg);
 }
 
@@ -402,6 +401,13 @@ main.app-view.view-underlay.dragging::after {
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+}
+
+/* Sobre el gris de la página, los campos van en blanco (en oscuro, en el
+   gris de las tarjetas) */
+#view-agregar .form-input,
+#view-agregar .search-row input {
+  background: var(--card);
 }
 
 #view-agregar .ingfact .form-input:last-child,
