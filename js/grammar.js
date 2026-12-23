@@ -5,9 +5,9 @@
 // traductor (translator.js), para escribirla en el otro. Solo depende de los
 // diccionarios.
 
-import { normalizeText } from './utils.js?v=172';
-import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=172';
-import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=172';
+import { normalizeText } from './utils.js?v=173';
+import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=173';
+import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=173';
 
 export const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
