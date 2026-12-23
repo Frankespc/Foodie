@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=154';
-import { t } from './i18n.js?v=154';
-import { escapeHtml, normalizeText } from './utils.js?v=154';
-import { getAllRecipes } from './db.js?v=154';
-import { switchTab } from './navigation.js?v=154';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=154';
-import { iconHtml } from './icons.js?v=154';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=154';
-import { findSameItem } from './search.js?v=154';
-import { getMeasure } from './measures.js?v=154';
-import { ingredientLines } from './organizer.js?v=154';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=154';
-import { openRecipeDetail } from './recipe-detail.js?v=154';
+import { state } from './state.js?v=155';
+import { t } from './i18n.js?v=155';
+import { escapeHtml, normalizeText } from './utils.js?v=155';
+import { getAllRecipes } from './db.js?v=155';
+import { switchTab } from './navigation.js?v=155';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=155';
+import { iconHtml } from './icons.js?v=155';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=155';
+import { findSameItem } from './search.js?v=155';
+import { getMeasure } from './measures.js?v=155';
+import { ingredientLines } from './organizer.js?v=155';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=155';
+import { openRecipeDetail } from './recipe-detail.js?v=155';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=154', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=155', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
@@ -75,8 +75,14 @@ function pantryIndexOf(ing, text) {
 // ----- La ficha: cada sección es una tarjeta con su título dentro -----
 const CHEVRON = '<svg class="ingfact-chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
 
-function factCard(title, inner) {
-  return `<section class="ingfact"><h2 class="ingfact-title">${escapeHtml(title)}</h2>${inner}</section>`;
+// key: el texto del título en i18n; debajo va su subtítulo (key + «_sub»).
+function factCard(key, inner) {
+  return `<section class="ingfact"><h3 class="ingfact-title">${escapeHtml(t(key))}</h3><p class="ingfact-subtitle">${escapeHtml(t(`${key}_sub`))}</p>${inner}</section>`;
+}
+
+// Un bloque con título grande que agrupa secciones; sin secciones, no sale.
+function factBlock(key, sections) {
+  return sections.trim() ? `<div class="ingblock"><h2 class="ingblock-title">${escapeHtml(t(key))}</h2>${sections}</div>` : '';
 }
 
 // Otro ingrediente del diccionario, como etiqueta que se puede tocar.
@@ -100,11 +106,11 @@ function namesHtml(ing, shown) {
   const otherNames = [ing[other], ...Object.keys(ing[`${other}_alt`] || {})]
     .filter((n, i, all) => n && all.findIndex((x) => normalizeText(x) === normalizeText(n)) === i)
     .map((n) => chip(n));
-  const otherTitle = t(other === 'en' ? 'ingview_in_english' : 'ingview_in_spanish');
+  const otherTitle = other === 'en' ? 'ingview_in_english' : 'ingview_in_spanish';
   if (!rows.length) return otherNames.length ? factCard(otherTitle, `<div class="ingfact-chips">${otherNames.join('')}</div>`) : '';
-  return factCard(t('ingview_other_names'), `
+  return factCard('ingview_other_names', `
     <div class="ingfact-chips">${rows.join('')}</div>
-    ${otherNames.length ? `<div class="ingfact-sub">${escapeHtml(otherTitle)}</div><div class="ingfact-chips">${otherNames.join('')}</div>` : ''}`);
+    ${otherNames.length ? `<div class="ingfact-sub">${escapeHtml(t(otherTitle))}</div><div class="ingfact-chips">${otherNames.join('')}</div>` : ''}`);
 }
 
 // ----- Conservación, sustitutos y equivalencias -----
@@ -140,7 +146,7 @@ function keepHtml(ing) {
   if (k.congelar) tiles.push(keepTile(PLACE_ICON.congelador, t('keep_place_congelador'), durationText(k.congelar)));
   else if (k.congelar === false) tiles.push(keepTile(PLACE_ICON.congelador, t('keep_place_congelador'), t('keep_no_freeze')));
   const note = k.nota ? `<p class="ingfact-note">${escapeHtml(k.nota[lang])}</p>` : '';
-  return factCard(t('ingview_keep'), `<div class="ingfact-tiles">${tiles.join('')}</div>${note}`);
+  return factCard('ingview_keep', `<div class="ingfact-tiles">${tiles.join('')}</div>${note}`);
 }
 
 function substitutesHtml(ing) {
@@ -155,7 +161,7 @@ function substitutesHtml(ing) {
       ? `<button type="button" class="ingfact-row" data-ingredient-id="${escapeHtml(ref.id)}">${inner}${CHEVRON}</button>`
       : `<div class="ingfact-row">${inner}</div>`;
   });
-  return factCard(t('ingview_substitutes'), `<div class="ingfact-list">${rows.join('')}</div>`);
+  return factCard('ingview_substitutes', `<div class="ingfact-list">${rows.join('')}</div>`);
 }
 
 // «1 taza ≈ 120 g», «1 taza (compacta) ≈ 213 g», «1 cebolla (mediana) ≈ 150 g»,
@@ -172,17 +178,17 @@ function equivalencesHtml(ing) {
     const right = `≈ ${e.g ? `${e.g} g` : `${e.ml} ml`}${note && after ? ` ${note}` : ''}`;
     return `<div class="ingfact-row"><span class="ingfact-row-text">${escapeHtml(left)}</span><span class="ingfact-row-value">${escapeHtml(right)}</span></div>`;
   });
-  return factCard(t('ingview_equivalences'), `<div class="ingfact-list">${rows.join('')}</div>`);
+  return factCard('ingview_equivalences', `<div class="ingfact-list">${rows.join('')}</div>`);
 }
 
 // part: «parent» (de qué es un tipo) o «variants» (sus variantes).
 function familyHtml(ing, part) {
   if (part === 'parent') {
     const parent = ing.de ? getIngredient(ing.de) : null;
-    return parent ? factCard(t('ingview_kind_of'), `<div class="ingfact-chips">${ingredientChip(parent)}</div>`) : '';
+    return parent ? factCard('ingview_kind_of', `<div class="ingfact-chips">${ingredientChip(parent)}</div>`) : '';
   }
   const variants = variantsOf(ing.id);
-  return variants.length ? factCard(t('ingview_variants'), `<div class="ingfact-chips">${variants.map(ingredientChip).join('')}</div>`) : '';
+  return variants.length ? factCard('ingview_variants', `<div class="ingfact-chips">${variants.map(ingredientChip).join('')}</div>`) : '';
 }
 
 export async function renderIngredientView() {
@@ -222,11 +228,12 @@ export async function renderIngredientView() {
 
   view.querySelector('#ingredient-body').innerHTML = `
     ${pantryBtn}
-    ${definition ? factCard(t('ingview_what_is'), `<p class="ingview-definition">${escapeHtml(definition)}</p>`) : ''}
-    ${ing ? keepHtml(ing) + familyHtml(ing, 'parent') + namesHtml(ing, name) : ''}
-    ${ing ? substitutesHtml(ing) + equivalencesHtml(ing) + familyHtml(ing, 'variants') : ''}
-    ${factCard(t('ingview_your_recipes'), `${recipesHtml}
-      <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`)}`;
+    ${factBlock('ingview_block_know', (definition ? factCard('ingview_what_is', `<p class="ingview-definition">${escapeHtml(definition)}</p>`) : '')
+      + (ing ? familyHtml(ing, 'parent') + namesHtml(ing, name) : ''))}
+    ${factBlock('ingview_block_keep', ing ? keepHtml(ing) : '')}
+    ${factBlock('ingview_block_cook', (ing ? substitutesHtml(ing) + equivalencesHtml(ing) + familyHtml(ing, 'variants') : '')
+      + factCard('ingview_your_recipes', `${recipesHtml}
+      <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`))}`;
 }
 
 // Desde Groceries: el texto tal como está en la lista.
