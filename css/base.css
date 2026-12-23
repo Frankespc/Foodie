@@ -55,9 +55,9 @@ main.app-view#view-ingrediente {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 10px 18px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(255, 255, 255, 0.12);
   border: 1px solid var(--border);
   z-index: 2147483000;
@@ -96,7 +96,7 @@ main.app-view {
   margin-left: 0;
   margin-right: 0;
   /* arriba sin relleno: lo pone la barra de navegación (.nav-bar) */
-  padding: 0 18px calc(96px + env(safe-area-inset-bottom));
+  padding: 0 var(--page-x) calc(96px + env(safe-area-inset-bottom));
   background: var(--bg);
   /* Ni will-change ni backface-visibility aquí:
      - will-change convierte la vista en el contenedor de sus elementos
@@ -114,7 +114,7 @@ main.app-view.view-underlay {
 }
 
 main.app-view.recipe-poster-page {
-  padding: 0 18px calc(48px + env(safe-area-inset-bottom));
+  padding: 0 var(--page-x) calc(48px + env(safe-area-inset-bottom));
 }
 
 main.app-view.view-transitioning {
@@ -178,18 +178,18 @@ main.app-view.view-underlay.dragging::after {
   justify-content: center;
   margin-top: 6px;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--soft-orange-bg);
   color: var(--orange-text);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.2px;
 }
 
 .back-btn {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -210,7 +210,7 @@ main.app-view.view-underlay.dragging::after {
 
 .nav-chevron {
   font-size: 26px;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1;
   display: inline-block;
   transform: translate(-1px, -1px);
@@ -219,7 +219,7 @@ main.app-view.view-underlay.dragging::after {
 /* Tarjeta Blanca / Oscura adaptativa */
 .white-card {
   background: var(--card);
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   padding: 16px;
   margin-bottom: 16px;
   border: 1px solid var(--border);
@@ -231,8 +231,8 @@ main.app-view.view-underlay.dragging::after {
 }
 
 .card-heading {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
   margin: 4px 0 8px;
 }
 
@@ -251,9 +251,9 @@ main.app-view.view-underlay.dragging::after {
   background: var(--pill-bg);
   color: var(--text);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 12px 14px;
-  font-size: 16px;
+  font-size: var(--font-callout);
   outline: none;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
@@ -270,10 +270,10 @@ main.app-view.view-underlay.dragging::after {
   background: var(--orange-btn);
   color: #ffffff;
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 0 18px;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-bold);
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
@@ -297,10 +297,10 @@ main.app-view.view-underlay.dragging::after {
   background: var(--pill-bg);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -321,10 +321,10 @@ main.app-view.view-underlay.dragging::after {
   background: rgba(255, 69, 58, 0.12);
   color: #ff453a;
   border: 1px solid rgba(255, 69, 58, 0.25);
-  border-radius: 20px;
+  border-radius: var(--radius-pill);
   padding: 13px 16px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--font-note);
+  font-weight: var(--weight-bold);
   width: 100%;
   cursor: pointer;
   transition: transform 0.15s ease, opacity 0.15s ease;
@@ -338,7 +338,7 @@ main.app-view.view-underlay.dragging::after {
 .chevron {
   color: var(--muted);
   font-size: 22px;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -354,7 +354,7 @@ main.app-view.view-underlay.dragging::after {
   display: flex;
   background: var(--segment-bg);
   padding: 3px;
-  border-radius: 11px;
+  border-radius: var(--radius-sm);
   margin-bottom: 14px;
 }
 
@@ -368,10 +368,10 @@ main.app-view.view-underlay.dragging::after {
   border: none;
   background: transparent;
   padding: 7px 4px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   color: var(--muted);
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   cursor: pointer;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -418,7 +418,7 @@ main.app-view.view-underlay.dragging::after {
 
 html.sheet-open #views-stage {
   transform: scale(0.92);
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
 }
 
@@ -441,7 +441,7 @@ html.sheet-open body {
   border-radius: 28px 28px 0 0;
   background: var(--sheet-bg);
   color: var(--text);
-  box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-sheet);
   transform: translateY(100%);
   visibility: hidden;
   /* al cerrar, se oculta cuando termina de bajar */
@@ -482,8 +482,8 @@ html.sheet-open body {
 
 .sheet-title {
   text-align: center;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: var(--font-body);
+  font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
 }
 
@@ -496,7 +496,7 @@ html.sheet-open body {
   justify-content: center;
   justify-self: start;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--sheet-field);
   color: var(--muted);
   cursor: pointer;
@@ -537,21 +537,21 @@ html.sheet-open body {
 
 .sheet-section-title {
   margin: 0 16px 8px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   color: var(--text);
 }
 
 .sheet-section-note {
   margin: 8px 16px 0;
-  font-size: 13px;
+  font-size: var(--font-footnote);
   line-height: 1.35;
   color: var(--muted);
 }
 
 .sheet-group {
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--sheet-field);
 }
 
@@ -566,7 +566,7 @@ html.sheet-open body {
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 17px;
+  font-size: var(--font-body);
   line-height: 1.35;
   outline: none;
   resize: none;
@@ -580,7 +580,7 @@ html.sheet-open body {
 }
 
 .sheet-input-strong {
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .sheet-group > * + *,
@@ -609,7 +609,7 @@ html.sheet-open body {
 
 .sheet-row > span {
   flex-shrink: 0;
-  font-size: 17px;
+  font-size: var(--font-body);
   color: var(--text);
 }
 
@@ -655,12 +655,12 @@ select.sheet-input-end {
   min-height: 36px;
   padding: 0 16px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--soft-orange-bg);
   color: var(--orange-text);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
@@ -669,7 +669,7 @@ select.sheet-input-end {
 }
 
 #view-agregar .rec-photo-preview {
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   margin-bottom: 10px;
 }
 
@@ -678,9 +678,9 @@ select.sheet-input-end {
   background: var(--pill-bg);
   color: var(--text);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 13px 14px;
-  font-size: 16px;
+  font-size: var(--font-callout);
   margin-bottom: 10px;
   outline: none;
   transition: border-color 0.2s ease;
@@ -699,10 +699,10 @@ select.sheet-input-end {
   background: var(--status-miss-bg);
   color: var(--orange-text);
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 13px 16px;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--font-note);
+  font-weight: var(--weight-bold);
   width: 100%;
   cursor: pointer;
   transition: transform 0.15s ease;
@@ -715,8 +715,8 @@ select.sheet-input-end {
 /* Estilos para Conexiones y Ajustes */
 .field-label {
   display: block;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
   color: var(--text);
   margin-bottom: 6px;
 }
@@ -724,8 +724,8 @@ select.sheet-input-end {
 .url-box {
   background: var(--pill-bg);
   padding: 10px 12px;
-  border-radius: 10px;
-  font-size: 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-caption);
   color: var(--muted);
   word-break: break-all;
   font-family: ui-monospace, SFMono-Regular, monospace;
@@ -736,8 +736,8 @@ select.sheet-input-end {
   background: var(--status-miss-bg);
   color: var(--status-miss-text);
   padding: 12px;
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-note);
   line-height: 1.4;
 }
 
@@ -746,13 +746,13 @@ select.sheet-input-end {
   padding: 24px 16px;
 }
 
-.muted-text { font-size: 13px; color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
+.muted-text { font-size: var(--font-footnote); color: var(--muted); margin: 0 0 10px; line-height: 1.4; }
 .hidden { display: none !important; }
 
 /* Skeleton de carga para búsquedas web */
 .skeleton-card {
   height: 76px;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   background: linear-gradient(90deg, var(--card) 25%, var(--pill-bg) 50%, var(--card) 75%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.3s infinite ease-in-out;
@@ -772,15 +772,15 @@ html.no-apple .apple-only {
 /* Ajustes: texto de ayuda bajo una etiqueta de campo */
 .settings-field-hint {
   margin: -2px 0 8px;
-  font-size: 12px;
+  font-size: var(--font-caption);
 }
 
 /* =========================================================
    AJUSTES — LISTAS AGRUPADAS ESTILO IPHONE
    ========================================================= */
 .settings-group-title {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--muted);
@@ -793,7 +793,7 @@ html.no-apple .apple-only {
 
 .settings-group {
   background: var(--card);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 
@@ -836,7 +836,7 @@ html.no-apple .apple-only {
 .settings-icon {
   width: 30px;
   height: 30px;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
@@ -849,8 +849,8 @@ html.no-apple .apple-only {
 .settings-icon-green { background: #34c759; }
 
 .settings-label {
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--font-callout);
+  font-weight: var(--weight-medium);
 }
 
 .settings-label-stack {
@@ -862,7 +862,7 @@ html.no-apple .apple-only {
 }
 
 .settings-sub {
-  font-size: 12.5px;
+  font-size: var(--font-caption);
   color: var(--muted);
 }
 
@@ -925,7 +925,7 @@ html.no-apple .apple-only {
 }
 
 .settings-footnote {
-  font-size: 12.5px;
+  font-size: var(--font-caption);
   color: var(--muted);
   margin: 7px 16px 0;
   line-height: 1.4;
@@ -933,7 +933,7 @@ html.no-apple .apple-only {
 
 .settings-version {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: var(--muted);
   opacity: 0.8;
   margin: 32px 0 0;
@@ -981,7 +981,7 @@ html.no-apple .apple-only {
   width: min(calc(100% - 32px), 420px);
   height: 62px;
   padding: 0 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--card) 78%, transparent);
   backdrop-filter: saturate(180%) blur(22px);
   -webkit-backdrop-filter: saturate(180%) blur(22px);
@@ -1006,13 +1006,13 @@ html[data-view="ajustes"] .tab-bar {
   gap: 2px;
   margin: 6px 0;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: none;
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: var(--font-caption2);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }

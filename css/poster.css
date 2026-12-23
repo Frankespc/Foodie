@@ -17,7 +17,7 @@
 .poster-hero {
   position: relative;
   width: auto;
-  margin: 0 -18px;
+  margin: 0 calc(-1 * var(--page-x));
   height: calc(320px + env(safe-area-inset-top));
   border-radius: 0;
   overflow: hidden;
@@ -73,8 +73,8 @@
 }
 
 .poster-cat-pill {
-  font-size: 11px;
-  font-weight: 800;
+  font-size: var(--font-caption2);
+  font-weight: var(--weight-heavy);
   letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--orange-text);
@@ -83,9 +83,9 @@
 
 .poster-title {
   margin: 0 0 8px;
-  font-size: 28px;
+  font-size: var(--font-title1);
   line-height: 1.12;
-  font-weight: 900;
+  font-weight: var(--weight-heavy);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   color: var(--poster-text);
@@ -99,8 +99,8 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-semibold);
   color: var(--poster-meta-color);
   min-height: 16px;
 }
@@ -121,10 +121,10 @@
   background: var(--poster-cta-bg);
   color: var(--poster-cta-text);
   border: none;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   padding: 13px 16px;
-  font-size: 14px;
-  font-weight: 800;
+  font-size: var(--font-note);
+  font-weight: var(--weight-heavy);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   display: inline-flex;
@@ -163,14 +163,14 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--font-caption2);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.4px;
   text-transform: uppercase;
   opacity: 0.86;
   cursor: pointer;
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
@@ -180,7 +180,7 @@
 }
 
 .poster-intro {
-  font-size: 15px;
+  font-size: var(--font-subhead);
   line-height: 1.55;
   margin: 14px 0 18px;
   opacity: 0.9;
@@ -193,8 +193,8 @@
 }
 
 .modal-subhead {
-  font-weight: 700;
-  font-size: 16px;
+  font-weight: var(--weight-bold);
+  font-size: var(--font-callout);
   margin-bottom: 10px;
 }
 
@@ -213,8 +213,8 @@
 
 /* Secciones de la receta que deja el organizador («Para la salsa»). */
 .ings-section {
-  font-weight: 600;
-  font-size: 13px;
+  font-weight: var(--weight-semibold);
+  font-size: var(--font-footnote);
   color: var(--muted, inherit);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -228,8 +228,8 @@
   border: none;
   background: none;
   color: var(--orange-text);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-note);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
@@ -238,7 +238,7 @@
   align-items: center;
   gap: 4px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pill-bg);
 }
 
@@ -246,11 +246,11 @@
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--card);
   color: var(--text);
   font-size: 18px;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1;
   cursor: pointer;
 }
@@ -258,20 +258,20 @@
 .servings-stepper span {
   min-width: 72px;
   padding: 0 4px;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-note);
+  font-weight: var(--weight-semibold);
   text-align: center;
   white-space: nowrap;
 }
 
 .detail-steps {
-  font-size: 15px;
+  font-size: var(--font-subhead);
   line-height: 1.65;
   text-align: justify;
 }
 
 .detail-notes-text {
-  font-size: 14px;
+  font-size: var(--font-note);
   line-height: 1.55;
   margin: 0;
   white-space: pre-line;
@@ -287,11 +287,11 @@
 
 .ing-tag {
   display: inline-block;
-  font-size: 13px;
+  font-size: var(--font-footnote);
   padding: 6px 11px;
-  border-radius: 9px;
+  border-radius: var(--radius-xs);
   margin: 3px 4px 3px 0;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
@@ -391,7 +391,7 @@ html.cook-open body {
   flex-shrink: 0;
   width: 42px;
   height: 42px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -419,8 +419,8 @@ html.cook-open body {
 }
 
 .cook-title {
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-bold);
   line-height: 1.25;
   white-space: nowrap;
   overflow: hidden;
@@ -428,7 +428,7 @@ html.cook-open body {
 }
 
 .cook-sub {
-  font-size: 13px;
+  font-size: var(--font-footnote);
   color: rgba(255, 255, 255, 0.72);
   margin-top: 2px;
 }
@@ -437,7 +437,7 @@ html.cook-open body {
   flex-shrink: 0;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: none;
   display: flex;
   align-items: center;
@@ -463,7 +463,7 @@ html.cook-open body {
   gap: 2px;
   padding: 3px;
   margin: 4px 0 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.14);
 }
 
@@ -471,10 +471,10 @@ html.cook-open body {
   border: none;
   background: transparent;
   color: rgba(255, 255, 255, 0.72);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--font-note);
+  font-weight: var(--weight-semibold);
   padding: 7px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -518,8 +518,8 @@ html.cook-open body {
 }
 
 .cook-step-label {
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-heavy);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffc77d;
@@ -529,12 +529,12 @@ html.cook-open body {
 .cook-step-text {
   font-size: clamp(22px, 6.6vw, 28px);
   line-height: 1.3;
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 
 .cook-step-text strong,
 .cook-ing-text strong {
-  font-weight: 800;
+  font-weight: var(--weight-heavy);
 }
 
 /* Espacio al final para que el último paso también pueda subir arriba */
@@ -562,7 +562,7 @@ html.cook-open body {
   flex-shrink: 0;
   width: 26px;
   height: 26px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   border: 2px solid rgba(255, 255, 255, 0.55);
   display: flex;
   align-items: center;
@@ -581,17 +581,17 @@ html.cook-open body {
 
 .cook-ing-text {
   flex: 1;
-  font-size: 20px;
+  font-size: var(--font-title3);
   line-height: 1.3;
   transition: opacity 0.2s ease;
 }
 
 .cook-ing-miss {
   flex-shrink: 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: #ffc77d;
   background: rgba(255, 199, 125, 0.16);
 }
@@ -611,7 +611,7 @@ html.cook-open body {
 }
 
 .cook-empty {
-  font-size: 18px;
+  font-size: var(--font-body);
   color: rgba(255, 255, 255, 0.75);
   text-align: center;
   margin-top: 40px;
@@ -629,8 +629,8 @@ html.cook-open body {
 .poster-title {
   text-transform: none;
   letter-spacing: -0.5px;
-  font-weight: 800;
-  font-size: 30px;
+  font-weight: var(--weight-heavy);
+  font-size: var(--font-title1);
 }
 
 .poster-cta-btn,
@@ -640,13 +640,13 @@ html.cook-open body {
 }
 
 .poster-cta-btn {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--font-callout);
+  font-weight: var(--weight-bold);
 }
 
 .poster-quick-btn {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-semibold);
 }
 
 /* Debajo de la lista de ingredientes: «✓ Tienes todos los ingredientes». */
@@ -659,10 +659,10 @@ html.cook-open body {
   box-sizing: border-box;
   padding: 12px 16px;
   margin: 4px 0 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--soft-green-bg);
   color: var(--green-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .detail-ready-line svg {
@@ -680,7 +680,7 @@ html.cook-open body {
   flex-direction: column;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
 }
 
@@ -693,8 +693,8 @@ html.cook-open body {
   border-radius: 0;
   background: transparent;
   color: var(--text);
-  font-size: 16px;
-  font-weight: 500;
+  font-size: var(--font-callout);
+  font-weight: var(--weight-medium);
 }
 
 .ing-row + .ing-row {
@@ -737,10 +737,10 @@ html.cook-open body {
 
 .ing-row-need {
   flex-shrink: 0;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--status-miss-bg);
   color: var(--status-miss-text);
 }
@@ -765,22 +765,22 @@ html.cook-open body {
   gap: 12px;
   padding: 12px 14px 12px 16px;
   margin: 4px 0 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--status-miss-bg);
   color: var(--status-miss-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .detail-have-btn {
   flex-shrink: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 8px 14px;
   background: var(--orange);
   color: #ffffff;
   font: inherit;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--font-note);
+  font-weight: var(--weight-bold);
   cursor: pointer;
 }
 
@@ -831,7 +831,7 @@ html.cook-open body {
 .cook-progress {
   height: 3px;
   margin: 0 18px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.16);
   overflow: hidden;
 }
@@ -853,11 +853,11 @@ html.cook-open body {
   padding: 1px 10px 1px 8px;
   margin: 0 1px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 199, 125, 0.22);
   color: inherit;
   font: inherit;
-  font-weight: 800;
+  font-weight: var(--weight-heavy);
   line-height: 1.25;
   vertical-align: baseline;
   cursor: pointer;
@@ -899,19 +899,19 @@ html.cook-open body {
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.28);
   border: 1px solid rgba(255, 199, 125, 0.5);
 }
 
 .cook-timer-time {
-  font-size: 17px;
-  font-weight: 800;
+  font-size: var(--font-body);
+  font-weight: var(--weight-heavy);
   font-variant-numeric: tabular-nums;
 }
 
 .cook-timer-step {
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: rgba(255, 255, 255, 0.7);
 }
 
@@ -919,7 +919,7 @@ html.cook-open body {
   width: 26px;
   height: 26px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -969,9 +969,9 @@ html.cook-open body {
   align-items: center;
   gap: 6px;
   padding: 6px 12px 6px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.14);
-  font-size: 15px;
+  font-size: var(--font-subhead);
 }
 
 .cook-step-ing-icon .emoji-icon {
@@ -994,12 +994,12 @@ html.cook-open body {
   flex: 1;
   min-height: 54px;
   border: none;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   font: inherit;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   cursor: pointer;
 }
 
@@ -1019,8 +1019,8 @@ html.cook-open body {
 /* Pestaña Ingredientes: secciones e iconos como en la receta */
 .cook-ing-section {
   margin: 18px 0 2px;
-  font-size: 13px;
-  font-weight: 800;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-heavy);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #ffc77d;
@@ -1041,7 +1041,7 @@ html.cook-open body {
   flex-shrink: 0;
   max-width: 45%;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--font-subhead);
   text-align: right;
 }
 
@@ -1056,7 +1056,7 @@ html.cook-open body {
   width: 8px;
   height: 8px;
   margin-right: -2px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--status-miss-text);
 }
 
