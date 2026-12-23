@@ -1,3 +1,55 @@
+/* =========================================================
+   SISTEMA DE DISEÑO: tamaños de letra, pesos, radios, sombras y espacios.
+   Toda la app usa estos valores en lugar de números sueltos, para que cada
+   pantalla se vea igual. Los nombres de la letra siguen la escala del iPhone.
+   ========================================================= */
+:root {
+  /* Letra */
+  --font-caption2: 11px;   /* etiquetas de la barra de pestañas, píldoras */
+  --font-caption: 12px;    /* textos pequeños bajo otro texto */
+  --font-footnote: 13px;   /* títulos de sección, subtítulos cortos */
+  --font-note: 14px;       /* notas y explicaciones en gris */
+  --font-subhead: 15px;    /* texto secundario, botones pequeños */
+  --font-callout: 16px;    /* filas de listas, botones */
+  --font-body: 17px;       /* texto principal, campos */
+  --font-title3: 20px;
+  --font-title2: 22px;     /* títulos de bloque, tarjetas grandes */
+  --font-title1: 28px;     /* título de una receta */
+  --font-large: 34px;      /* título grande de cada pantalla */
+
+  /* Peso */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  /* Radios */
+  --radius-xs: 8px;        /* miniaturas, etiquetas pequeñas */
+  --radius-sm: 10px;       /* botones dentro de un campo */
+  --radius-md: 12px;       /* campos de texto, fotos */
+  --radius-lg: 14px;       /* grupos, botones grandes */
+  --radius-xl: 18px;       /* tarjetas, buscadores, menús */
+  --radius-2xl: 22px;      /* iconos grandes */
+  --radius-3xl: 28px;      /* cartas de Home, hojas */
+  --radius-pill: 999px;    /* píldoras y chips */
+  --radius-round: 50%;     /* botones redondos */
+
+  /* Sombras (la de las tarjetas, --shadow, cambia con el modo oscuro) */
+  --shadow-float: 0 10px 24px rgba(0, 0, 0, 0.18);  /* cartas grandes */
+  --shadow-sheet: 0 -6px 30px rgba(0, 0, 0, 0.18);  /* hojas que suben */
+
+  /* Espacios (múltiplos de 4) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --page-x: 18px;          /* margen lateral de cada pantalla */
+}
+
 :root {
   --bg: #f2f2f7;
   --card: #ffffff;

@@ -9,7 +9,7 @@
   gap: 10px;
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   padding: 4px 8px 4px 14px;
   margin-bottom: 12px;
   box-shadow: var(--shadow);
@@ -29,7 +29,7 @@
   border: none;
   color: var(--text);
   padding: 10px 0;
-  font-size: 16px;
+  font-size: var(--font-callout);
   outline: none;
 }
 
@@ -44,8 +44,8 @@
 }
 
 .catalog-group-title {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-bold);
   color: var(--orange-text);
   text-transform: uppercase;
   letter-spacing: 0.6px;
@@ -65,7 +65,7 @@
   align-items: center;
   gap: 14px;
   background: var(--card);
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   padding: 11px 14px;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
@@ -81,7 +81,7 @@
 .catalog-item-thumb {
   width: 52px;
   height: 52px;
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   object-fit: cover;
   flex-shrink: 0;
   background: var(--pill-bg);
@@ -90,7 +90,7 @@
 .catalog-item-badge {
   width: 52px;
   height: 52px;
-  border-radius: 13px;
+  border-radius: var(--radius-md);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -109,8 +109,8 @@
 }
 
 .catalog-item-title {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--font-callout);
+  font-weight: var(--weight-bold);
   color: var(--text);
   margin: 0 0 2px;
   line-height: 1.25;
@@ -120,7 +120,7 @@
 }
 
 .catalog-item-sub {
-  font-size: 13px;
+  font-size: var(--font-footnote);
   color: var(--muted);
   margin: 0;
   white-space: nowrap;
@@ -150,10 +150,10 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .status-pill {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--font-caption2);
+  font-weight: var(--weight-bold);
   padding: 3px 9px;
-  border-radius: 8px;
+  border-radius: var(--radius-xs);
   white-space: nowrap;
 }
 
@@ -172,8 +172,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   overflow-x: auto;
   /* 5 px extra arriba y abajo para la zona de toque de los chips */
   /* debajo van «Con lo que tienes» y «Recientes» */
-  margin: -5px -18px 24px;
-  padding: 7px 18px;
+  margin: -5px calc(-1 * var(--page-x)) 24px;
+  padding: 7px var(--page-x);
   scrollbar-width: none;
 }
 
@@ -186,10 +186,10 @@ main.app-view.view-underlay .catalog-bottom-fade {
   background: var(--card);
   color: var(--text);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 8px 14px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -248,12 +248,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .toast-action {
   flex-shrink: 0;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 7px 14px;
   background: var(--orange);
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-bold);
   cursor: pointer;
 }
 
@@ -301,8 +301,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   background: none;
   color: var(--orange-text);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   text-align: left;
   cursor: pointer;
 }
@@ -315,7 +315,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 /* «Completa 2 recetas»: lo que más aporta, resaltado */
 .pantry-completes {
   color: var(--orange-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 /* Ingredientes de Groceries siempre con mayúscula inicial (también los que
@@ -344,7 +344,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   height: 36px;
   flex-shrink: 0;
   border: none;
-  border-radius: 11px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--orange-text);
   display: inline-flex;
@@ -375,7 +375,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   --fade-left: 0px;
   --fade-right: 0px;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: 18px;
+  scroll-padding-inline: var(--page-x);
   -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
   mask-image: linear-gradient(to right, transparent 0, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent 100%);
 }
@@ -409,7 +409,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   position: relative;
   height: 170px;
   margin-bottom: 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: var(--pill-bg);
 }
@@ -432,7 +432,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   width: 30px;
   height: 30px;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -506,12 +506,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin-top: 4px;
   padding: 12px 16px;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--card);
   color: var(--orange-text);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   text-align: left;
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
@@ -540,7 +540,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 /* Buscador: por qué salió una receta ("Coincide con jitomate") */
 .catalog-item-match {
   margin-top: 2px;
-  font-size: 12px;
+  font-size: var(--font-caption);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -549,7 +549,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .catalog-item-match strong {
   color: var(--orange-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 /* =========================================================
@@ -566,15 +566,15 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .home-greeting {
   margin: 0;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-medium);
   color: var(--muted);
 }
 
 .home-greeting-question {
   margin: 4px 0 0;
-  font-size: 22px;
-  font-weight: 700;
+  font-size: var(--font-title2);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.3px;
   color: var(--text);
 }
@@ -645,7 +645,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   content: "";
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--muted);
   opacity: 0.35;
   transition: opacity 0.2s ease, width 0.2s ease;
@@ -660,14 +660,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .home-cook-card {
   position: relative;
-  border-radius: 28px;
+  border-radius: var(--radius-3xl);
   overflow: hidden;
   isolation: isolate;
   color: #ffffff;
   cursor: pointer;
   /* sin foto: el mismo degradado cálido del modo cocina */
   background: linear-gradient(160deg, #c2620e 0%, #7a3605 60%, #a5520a 100%);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+  box-shadow: var(--shadow-float);
   transition: transform 0.15s ease;
   -webkit-tap-highlight-color: transparent;
 }
@@ -729,12 +729,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   left: 12px;
   z-index: 3;
   padding: 5px 11px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(0, 0, 0, 0.38);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.1px;
 }
 
@@ -756,8 +756,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .home-cook-title {
-  font-size: 23px;
-  font-weight: 800;
+  font-size: var(--font-title2);
+  font-weight: var(--weight-heavy);
   line-height: 1.08;
   letter-spacing: -0.4px;
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
@@ -768,7 +768,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .home-cook-desc {
-  font-size: 12.5px;
+  font-size: var(--font-caption);
   line-height: 1.35;
   color: rgba(255, 255, 255, 0.86);
   display: -webkit-box;
@@ -781,12 +781,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin-top: 6px;
   height: 42px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #ffffff;
   color: #1c1c1e;
   font: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-bold);
   cursor: pointer;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
@@ -824,8 +824,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   gap: 10px;
   box-sizing: border-box;
   height: var(--nav-bar-h);
-  margin: 0 -18px;
-  padding: calc(5px + env(safe-area-inset-top)) 18px 5px;
+  margin: 0 calc(-1 * var(--page-x));
+  padding: calc(5px + env(safe-area-inset-top)) var(--page-x) 5px;
   background: transparent;
   isolation: isolate;
 }
@@ -865,8 +865,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   flex: 1;
   min-width: 0;
   text-align: center;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.2px;
   color: var(--text);
   white-space: nowrap;
@@ -889,8 +889,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .large-title h1 {
   margin: 0;
-  font-size: 34px;
-  font-weight: 800;
+  font-size: var(--font-large);
+  font-weight: var(--weight-heavy);
   letter-spacing: -0.7px;
   line-height: 1.1;
   color: var(--text);
@@ -952,7 +952,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .pantry-suggestion-plus {
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -960,14 +960,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
   background: var(--soft-orange-bg);
   color: var(--orange-text);
   font-size: 20px;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1;
 }
 
 /* Fila que se desliza: el botón rojo está detrás de la tarjeta */
 .swipe-row {
   position: relative;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   overflow: hidden;
   transition: height 0.22s ease, margin 0.22s ease, opacity 0.22s ease;
 }
@@ -985,12 +985,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   justify-content: flex-end;
   padding: 0 22px;
   border: none;
-  border-radius: 18px;
+  border-radius: var(--radius-xl);
   background: #ff3b30;
   color: #ffffff;
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
   visibility: hidden;
 }
@@ -1025,7 +1025,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .ingview-hero-emoji {
   width: 72px;
   height: 72px;
-  border-radius: 20px;
+  border-radius: var(--radius-2xl);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1044,14 +1044,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .ingview-hero-sub {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: var(--font-subhead);
   color: var(--muted);
 }
 
 /* Qué es el ingrediente (data/definiciones.json), en su tarjeta */
 .ingview-definition {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--font-subhead);
   line-height: 1.5;
   color: var(--text);
   /* Justificado, con guiones para que no queden huecos grandes */
@@ -1068,12 +1068,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin: 2px 0 0;
   padding: 0 16px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--soft-orange-bg);
   color: var(--orange-text);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
@@ -1083,8 +1083,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   align-items: center;
   min-height: 36px;
   margin: 2px 0 0;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   color: var(--status-ok-text);
 }
 
@@ -1098,12 +1098,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin-top: 10px;
   min-height: 46px;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--pill-bg);
   color: var(--orange-text);
   font: inherit;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
@@ -1127,8 +1127,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .ingblock-title {
   margin: 0 2px;
-  font-size: 24px;
-  font-weight: 800;
+  font-size: var(--font-title2);
+  font-weight: var(--weight-heavy);
   letter-spacing: -0.01em;
   color: var(--text);
 }
@@ -1141,29 +1141,29 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .ingfact-title {
   margin: 0;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--font-callout);
+  font-weight: var(--weight-bold);
   color: var(--text);
 }
 
 /* Para qué sirve la sección, bajo su título */
 .ingfact-subtitle {
   margin: 2px 0 12px;
-  font-size: 14px;
+  font-size: var(--font-note);
   line-height: 1.35;
   color: var(--muted);
 }
 
 .ingfact-sub {
   margin: 14px 0 8px;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   color: var(--muted);
 }
 
 .ingfact-note {
   margin: 12px 0 0;
-  font-size: 14px;
+  font-size: var(--font-note);
   line-height: 1.45;
   color: var(--muted);
 }
@@ -1220,14 +1220,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .ingfact-tile-label,
 .ingfact-tile-when {
-  font-size: 13px;
+  font-size: var(--font-footnote);
   line-height: 1.3;
   color: var(--muted);
 }
 
 .ingfact-tile-value {
-  font-size: 17px;
-  font-weight: 700;
+  font-size: var(--font-body);
+  font-weight: var(--weight-bold);
   line-height: 1.25;
   color: var(--text);
 }
@@ -1246,11 +1246,11 @@ main.app-view.view-underlay .catalog-bottom-fade {
   min-height: 34px;
   padding: 6px 12px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--pill-bg);
   color: var(--text);
   font: inherit;
-  font-size: 15px;
+  font-size: var(--font-subhead);
   line-height: 1.2;
   text-align: left;
 }
@@ -1275,8 +1275,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .ingfact-flags {
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--font-caption);
+  font-weight: var(--weight-semibold);
   letter-spacing: 1px;
   color: var(--muted);
 }
@@ -1306,7 +1306,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   background: none;
   color: var(--text);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--font-callout);
   line-height: 1.3;
   text-align: left;
 }
@@ -1342,7 +1342,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 .ingfact-empty {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--font-note);
   line-height: 1.4;
   color: var(--muted);
 }
@@ -1359,7 +1359,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .pantry-unknown {
   margin: 18px 4px 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--font-subhead);
   line-height: 1.4;
 }
 
@@ -1425,7 +1425,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   right: 6px;
   width: 7px;
   height: 7px;
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   background: var(--orange-text);
   opacity: 0;
 }
@@ -1441,7 +1441,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   z-index: 50;
   min-width: 230px;
   padding: 6px;
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--card);
   border: 1px solid var(--border);
   box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
@@ -1466,11 +1466,11 @@ main.app-view.view-underlay .catalog-bottom-fade {
   width: 100%;
   padding: 11px 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--font-callout);
   text-align: left;
   cursor: pointer;
 }
@@ -1525,12 +1525,12 @@ main.app-view.view-underlay .catalog-bottom-fade {
   padding: 5px 10px;
   white-space: nowrap;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--soft-orange-bg);
   color: var(--orange-text);
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 
@@ -1547,7 +1547,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   align-items: center;
   gap: 3px;
   color: var(--green-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .status-ready svg {
