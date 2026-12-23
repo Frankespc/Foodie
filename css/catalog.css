@@ -1058,11 +1058,39 @@ main.app-view.view-underlay .catalog-bottom-fade {
   border-top: 1px solid var(--border);
 }
 
+/* Bloques (Conócelo, Guárdalo, Cocina con él): título grande; la primera
+   sección del bloque va pegada a él, sin línea. */
+.ingblock {
+  margin-top: 34px;
+}
+
+.ingblock-title {
+  margin: 0 2px;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.ingblock > .ingfact:first-of-type {
+  margin-top: 12px;
+  padding-top: 0;
+  border-top: none;
+}
+
 .ingfact-title {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 16px;
   font-weight: 700;
   color: var(--text);
+}
+
+/* Para qué sirve la sección, bajo su título */
+.ingfact-subtitle {
+  margin: 2px 0 12px;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 .ingfact-sub {
