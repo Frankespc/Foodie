@@ -935,22 +935,42 @@ main.app-view.view-underlay .catalog-bottom-fade {
   --nav-mist: var(--poster-bg);
 }
 
-/* Receta e ingrediente: barra de neblina. Un degradado translúcido del
-   fondo que se desvanece por debajo de la barra, sin línea ni desenfoque
-   (en Safari el desenfoque con degradado dejaba un corte). */
+/* Receta e ingrediente: barra de neblina con desenfoque. El desenfoque
+   cubre solo la barra (sin máscara: Safari no la aplica al desenfoque y
+   dejaba un corte a la altura del título) y por debajo sigue un degradado
+   translúcido, sin desenfoque, que suaviza el borde hasta desaparecer. */
 .recipe-poster-page > .nav-bar::before,
 #view-ingrediente > .nav-bar::before {
-  inset: 0 0 -26px 0;
+  inset: 0;
+  background: color-mix(in srgb, var(--nav-mist) 86%, transparent);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: none;
+}
+
+.recipe-poster-page > .nav-bar::after,
+#view-ingrediente > .nav-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 32px;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--nav-mist) 97%, transparent) 0%,
-    color-mix(in srgb, var(--nav-mist) 93%, transparent) 62%,
-    color-mix(in srgb, var(--nav-mist) 55%, transparent) 84%,
+    color-mix(in srgb, var(--nav-mist) 86%, transparent) 0%,
+    color-mix(in srgb, var(--nav-mist) 45%, transparent) 50%,
     transparent 100%
   );
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.recipe-poster-page.nav-under > .nav-bar::after,
+#view-ingrediente.nav-under > .nav-bar::after {
+  opacity: 1;
 }
 
 .recipe-poster-page > .nav-bar .nav-bar-title {
