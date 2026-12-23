@@ -403,11 +403,11 @@ main.app-view.view-underlay.dragging::after {
   color: var(--muted);
 }
 
-/* Sobre el gris de la página, los campos van en blanco (en oscuro, en el
-   gris de las tarjetas) */
+/* Sobre el gris de la hoja, los campos van en blanco (en oscuro, un gris
+   más claro que la hoja) */
 #view-agregar .form-input,
 #view-agregar .search-row input {
-  background: var(--card);
+  background: var(--sheet-field);
 }
 
 #view-agregar .ingfact .form-input:last-child,
@@ -415,8 +415,121 @@ main.app-view.view-underlay.dragging::after {
   margin-bottom: 0;
 }
 
-.rec-save-btn {
-  margin-top: 24px;
+/* =========================================================
+   HOJA QUE SUBE DESDE ABAJO (Nueva receta, js/new-recipe-sheet.js)
+   ========================================================= */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sheet-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(env(safe-area-inset-top) + 10px);
+  z-index: 901;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px 14px 0 0;
+  background: var(--sheet-bg);
+  color: var(--text);
+  box-shadow: 0 -2px 20px rgba(0, 0, 0, 0.12);
+  transform: translateY(100%);
+  visibility: hidden;
+  /* al cerrar, se oculta cuando termina de bajar */
+  transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0.38s;
+}
+
+.sheet.open {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s;
+}
+
+.sheet.dragging {
+  transition: none;
+}
+
+html.sheet-open body {
+  overflow: hidden;
+}
+
+.sheet-head {
+  flex-shrink: 0;
+  touch-action: none;
+}
+
+.sheet-grabber {
+  width: 36px;
+  height: 5px;
+  margin: 6px auto 0;
+  border-radius: 3px;
+  background: var(--muted);
+  opacity: 0.4;
+}
+
+.sheet-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 6px 4px;
+}
+
+.sheet-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.sheet-bar button {
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  color: var(--orange-text);
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.sheet-cancel {
+  justify-self: start;
+}
+
+.sheet-save {
+  justify-self: end;
+  font-weight: 600 !important;
+}
+
+.sheet-bar button:active {
+  opacity: 0.5;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 18px calc(30px + env(safe-area-inset-bottom));
+}
+
+.sheet-body > .ingfact:first-child {
+  margin-top: 6px;
+  padding-top: 0;
+  border-top: none;
 }
 
 .form-input {

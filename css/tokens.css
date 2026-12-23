@@ -45,6 +45,9 @@
   --ing-have-bg: #e5e5ea;
   /* Opción elegida del control de idioma en Ajustes (estilo iPhone) */
   --settings-seg-active: #ffffff;
+  /* Hoja de Nueva receta: gris de las listas, campos en blanco */
+  --sheet-bg: #f2f2f7;
+  --sheet-field: #ffffff;
 }
 
 /* Modo Oscuro Automático (según configuración de iOS) */
@@ -90,5 +93,7 @@
     --poster-scrim-top: rgba(0, 0, 0, 0.22);
     --ing-have-bg: #2c2c2e;
     --settings-seg-active: #636366;
+    --sheet-bg: #1c1c1e;
+    --sheet-field: #2c2c2e;
   }
 }

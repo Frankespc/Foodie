@@ -1,11 +1,11 @@
-import { state } from './state.js?v=161';
-import { applyTranslations, t } from './i18n.js?v=161';
-import { exportDB, importDB } from './db.js?v=161';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=161';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=161';
-import { ingredientsReady } from './ingredients.js?v=161';
-import { utensilsReady } from './utensils.js?v=161';
-import { measuresReady } from './measures.js?v=161';
+import { state } from './state.js?v=162';
+import { applyTranslations, t } from './i18n.js?v=162';
+import { exportDB, importDB } from './db.js?v=162';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=162';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=162';
+import { ingredientsReady } from './ingredients.js?v=162';
+import { utensilsReady } from './utensils.js?v=162';
+import { measuresReady } from './measures.js?v=162';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=161';
+} from './navigation.js?v=162';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=161';
+} from './shortcuts.js?v=162';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,9 +33,10 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=161';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=161';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=161';
+} from './pantry.js?v=162';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=162';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=162';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=162';
 import {
   renderRecipes,
   setFilter,
@@ -47,7 +48,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=161';
+} from './recipes.js?v=162';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -60,7 +61,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=161';
+} from './recipe-detail.js?v=162';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -130,7 +131,7 @@ function bindEvents() {
     const chip = e.target.closest('.home-chip');
     if (!chip) return;
     if (chip.dataset.action === 'surprise') surpriseRecipe();
-    else if (chip.dataset.action === 'new-recipe') switchTab('agregar');
+    else if (chip.dataset.action === 'new-recipe') openNewRecipeSheet();
     else if (chip.dataset.quickTerm) quickFilter(chip.dataset.quickTerm, true);
   });
   chipsRow?.addEventListener('scroll', () => updateHomeChipsFade(chipsRow), { passive: true });
@@ -184,7 +185,7 @@ function bindEvents() {
     const emptyBtn = e.target.closest('.empty-state-actions [data-action]');
     if (emptyBtn) {
       const action = emptyBtn.dataset.action;
-      if (action === 'new-recipe') switchTab('agregar');
+      if (action === 'new-recipe') openNewRecipeSheet();
       else if (action === 'surprise') surpriseRecipe();
       else if (action === 'show-all') setFilter('todas');
       return;
@@ -202,7 +203,7 @@ function bindEvents() {
   document.getElementById('home-sections')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (btn) {
-      if (btn.dataset.action === 'new-recipe') switchTab('agregar');
+      if (btn.dataset.action === 'new-recipe') openNewRecipeSheet();
       else if (btn.dataset.action === 'surprise') surpriseRecipe();
       // "Cocinar": abre la receta directamente en modo cocina
       else if (btn.dataset.action === 'cook-now') openRecipeDetail(btn.dataset.recipeId).then(() => setCookingModeState(true));
@@ -306,6 +307,7 @@ function bindEvents() {
     if (row) openIngredientView(state.pantry[Number(row.dataset.pantryIndex)]);
   });
   initIngredientView();
+  initNewRecipeSheet();
   if (pantryList) enableSwipeToDelete(pantryList, (row) => removePantry(Number(row.dataset.pantryIndex), refreshAll));
   // Lupa de la barra: sube al campo y abre el teclado desde cualquier punto de
   // la lista (el foco tiene que ser en el mismo toque para que salga el teclado).

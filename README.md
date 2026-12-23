@@ -138,6 +138,7 @@ js/pantry.js      Groceries (búsqueda con sugerencias y lo que aportan a tus re
 js/swipe.js       Deslizar una fila a la izquierda para borrarla
 js/icons.js       Iconos 3D (Fluent Emoji) en lugar de los emojis
 js/ingredient-view.js  Vista de un ingrediente: nombres, variantes y tus recetas con él
+js/new-recipe-sheet.js  Nueva receta como hoja que sube desde abajo (Cancelar / Guardar)
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
 js/measures.js   Carga el diccionario de medidas y separa cantidad, medida e ingrediente
