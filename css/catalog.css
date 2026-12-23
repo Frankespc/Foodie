@@ -555,8 +555,13 @@ main.app-view.view-underlay .catalog-bottom-fade {
 /* =========================================================
    HOME: SALUDO, "CON LO QUE TIENES" Y "RECIENTES"
    ========================================================= */
+/* Título, saludo y pregunta con aire entre ellos */
+#view-home > .large-title {
+  margin-bottom: 18px;
+}
+
 .home-greeting-block {
-  margin: -4px 4px 14px;
+  margin: 0 4px 26px;
 }
 
 .home-greeting {
@@ -567,7 +572,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .home-greeting-question {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.3px;
@@ -578,34 +583,88 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin-bottom: 24px;
 }
 
-/* Carrusel de tarjetas grandes con foto */
-.home-cook-row {
-  display: flex;
-  gap: 12px;
-  overflow-x: auto;
-  margin: 0 -18px;
-  /* espacio abajo para que no se corte la sombra de las tarjetas */
-  padding: 4px 18px 20px;
-  margin-bottom: -14px;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 18px;
-  scrollbar-width: none;
+/* Mazo de cartas (js/home-deck.js): una carta grande delante y las
+   siguientes asomando detrás; se pasa deslizando a los lados. */
+.home-deck {
+  position: relative;
 }
 
-.home-cook-row::-webkit-scrollbar {
-  display: none;
+.home-deck-stack {
+  position: relative;
+  height: 380px;
+  /* sitio abajo para las cartas que asoman */
+  margin-bottom: 30px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.home-deck-stack > .home-cook-card {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 100%;
+  transition: transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.3s ease;
+  will-change: transform;
+}
+
+.home-deck.dragging .home-cook-card {
+  transition: none;
+}
+
+/* Las de detrás solo asoman: sin texto ni botón */
+.home-deck-stack > .home-cook-card .home-cook-content,
+.home-deck-stack > .home-cook-card .home-cook-pill {
+  transition: opacity 0.25s ease;
+}
+
+.home-deck-stack > .home-cook-card[aria-hidden="true"] .home-cook-content,
+.home-deck-stack > .home-cook-card[aria-hidden="true"] .home-cook-pill {
+  opacity: 0;
+}
+
+.home-deck-dots {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.home-deck-dot {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.home-deck-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--muted);
+  opacity: 0.35;
+  transition: opacity 0.2s ease, width 0.2s ease;
+}
+
+.home-deck-dot.active::before {
+  width: 18px;
+  border-radius: 4px;
+  opacity: 0.9;
+  background: var(--orange);
 }
 
 .home-cook-card {
   position: relative;
-  flex: 0 0 236px;
-  height: 312px;
-  border-radius: 26px;
+  border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
   color: #ffffff;
   cursor: pointer;
-  scroll-snap-align: start;
   /* sin foto: el mismo degradado cálido del modo cocina */
   background: linear-gradient(160deg, #c2620e 0%, #7a3605 60%, #a5520a 100%);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
@@ -613,8 +672,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   -webkit-tap-highlight-color: transparent;
 }
 
-.home-cook-card:active {
-  transform: scale(0.98);
+.home-cook-card:active .home-cook-content {
+  opacity: 0.95;
 }
 
 /* Foto a sangre */

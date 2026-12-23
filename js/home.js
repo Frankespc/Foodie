@@ -1,12 +1,13 @@
-import { state } from './state.js?v=163';
-import { t } from './i18n.js?v=163';
-import { escapeHtml } from './utils.js?v=163';
-import { iconHtml } from './icons.js?v=163';
-import { getAllRecipes } from './db.js?v=163';
-import { getMissingIngredients } from './pantry.js?v=163';
-import { ingredientLines } from './organizer.js?v=163';
-import { parseQuantity } from './measures.js?v=163';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=163';
+import { state } from './state.js?v=164';
+import { t } from './i18n.js?v=164';
+import { escapeHtml } from './utils.js?v=164';
+import { iconHtml } from './icons.js?v=164';
+import { getAllRecipes } from './db.js?v=164';
+import { getMissingIngredients } from './pantry.js?v=164';
+import { ingredientLines } from './organizer.js?v=164';
+import { parseQuantity } from './measures.js?v=164';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=164';
+import { initHomeDeck } from './home-deck.js?v=164';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
@@ -16,7 +17,7 @@ const RECENT_KEY = 'foodie_recent';
 const RECENT_MAX = 5;
 const HOME_RECENT_SHOWN = 3;
 const HOME_CAROUSEL_MAX = 8;
-const HOME_CAROUSEL_VISIBLE = 2; // tarjetas que se ven sin deslizar
+const HOME_CAROUSEL_VISIBLE = 1; // la carta de delante del mazo
 
 function getRecentIds() {
   try {
@@ -128,8 +129,11 @@ export async function renderHomeSections(recipes) {
   container.innerHTML = `
     <section class="home-section">
       <div class="catalog-group-title">${escapeHtml(cookTitle)}</div>
-      <div class="home-cook-row">
-        ${byMissing.map(buildHomeCookCardHtml).join('')}
+      <div class="home-deck" role="group" aria-roledescription="carrusel">
+        <div class="home-deck-stack">
+          ${byMissing.map(buildHomeCookCardHtml).join('')}
+        </div>
+        ${byMissing.length > 1 ? `<div class="home-deck-dots">${byMissing.map((r, i) => `<button type="button" class="home-deck-dot" aria-label="${i + 1}"></button>`).join('')}</div>` : ''}
       </div>
     </section>
     ${recent.length ? `
@@ -140,6 +144,7 @@ export async function renderHomeSections(recipes) {
       </div>
     </section>` : ''}
   `;
+  initHomeDeck(container.querySelector('.home-deck'));
 }
 
 // Al volver a la app, el saludo se pone al día ("Buenas noches"…).
