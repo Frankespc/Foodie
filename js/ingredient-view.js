@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=153';
-import { t } from './i18n.js?v=153';
-import { escapeHtml, normalizeText } from './utils.js?v=153';
-import { getAllRecipes } from './db.js?v=153';
-import { switchTab } from './navigation.js?v=153';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=153';
-import { iconHtml } from './icons.js?v=153';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=153';
-import { findSameItem } from './search.js?v=153';
-import { getMeasure } from './measures.js?v=153';
-import { ingredientLines } from './organizer.js?v=153';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=153';
-import { openRecipeDetail } from './recipe-detail.js?v=153';
+import { state } from './state.js?v=154';
+import { t } from './i18n.js?v=154';
+import { escapeHtml, normalizeText } from './utils.js?v=154';
+import { getAllRecipes } from './db.js?v=154';
+import { switchTab } from './navigation.js?v=154';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=154';
+import { iconHtml } from './icons.js?v=154';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=154';
+import { findSameItem } from './search.js?v=154';
+import { getMeasure } from './measures.js?v=154';
+import { ingredientLines } from './organizer.js?v=154';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=154';
+import { openRecipeDetail } from './recipe-detail.js?v=154';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=153', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=154', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
@@ -225,9 +225,8 @@ export async function renderIngredientView() {
     ${definition ? factCard(t('ingview_what_is'), `<p class="ingview-definition">${escapeHtml(definition)}</p>`) : ''}
     ${ing ? keepHtml(ing) + familyHtml(ing, 'parent') + namesHtml(ing, name) : ''}
     ${ing ? substitutesHtml(ing) + equivalencesHtml(ing) + familyHtml(ing, 'variants') : ''}
-    <h2 class="ingfact-heading">${escapeHtml(t('ingview_your_recipes'))}</h2>
-    ${recipesHtml}
-    <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`;
+    ${factCard(t('ingview_your_recipes'), `${recipesHtml}
+      <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`)}`;
 }
 
 // Desde Groceries: el texto tal como está en la lista.
