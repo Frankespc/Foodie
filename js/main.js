@@ -1,11 +1,11 @@
-import { state } from './state.js?v=168';
-import { applyTranslations, t } from './i18n.js?v=168';
-import { exportDB, importDB } from './db.js?v=168';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=168';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=168';
-import { ingredientsReady } from './ingredients.js?v=168';
-import { utensilsReady } from './utensils.js?v=168';
-import { measuresReady } from './measures.js?v=168';
+import { state } from './state.js?v=169';
+import { applyTranslations, t } from './i18n.js?v=169';
+import { exportDB, importDB } from './db.js?v=169';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=169';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=169';
+import { ingredientsReady } from './ingredients.js?v=169';
+import { utensilsReady } from './utensils.js?v=169';
+import { measuresReady } from './measures.js?v=169';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -14,9 +14,8 @@ import {
   goBack,
   initEdgeSwipe,
   initNavBars,
-  initTabBar,
-  setZoomOrigin
-} from './navigation.js?v=168';
+  initTabBar
+} from './navigation.js?v=169';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -25,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=168';
+} from './shortcuts.js?v=169';
 import {
   getMissingIngredients,
   renderPantry,
@@ -34,10 +33,10 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=168';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=168';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=168';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=168';
+} from './pantry.js?v=169';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=169';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=169';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=169';
 import {
   renderRecipes,
   setFilter,
@@ -49,7 +48,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=168';
+} from './recipes.js?v=169';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -62,7 +61,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=168';
+} from './recipe-detail.js?v=169';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -194,7 +193,6 @@ function bindEvents() {
     const card = e.target.closest('.catalog-item-card');
     if (!card) return;
     if (card.dataset.recipeId) {
-      setZoomOrigin(card);
       openRecipeDetail(card.dataset.recipeId);
     } else if (card.dataset.webIndex !== undefined) {
       openRecipeDetailObject(state.webSearchResults[Number(card.dataset.webIndex)]);
@@ -208,14 +206,11 @@ function bindEvents() {
       if (btn.dataset.action === 'new-recipe') openNewRecipeSheet();
       else if (btn.dataset.action === 'surprise') surpriseRecipe();
       // "Cocinar": abre la receta directamente en modo cocina
-      else if (btn.dataset.action === 'cook-now') setZoomOrigin(btn.closest('.home-cook-card')), openRecipeDetail(btn.dataset.recipeId).then(() => setCookingModeState(true));
+      else if (btn.dataset.action === 'cook-now') openRecipeDetail(btn.dataset.recipeId).then(() => setCookingModeState(true));
       return;
     }
     const card = e.target.closest('[data-recipe-id]');
-    if (card) {
-      setZoomOrigin(card);
-      openRecipeDetail(card.dataset.recipeId);
-    }
+    if (card) openRecipeDetail(card.dataset.recipeId);
   });
 
 
