@@ -18,6 +18,8 @@ export function openNewRecipeSheet() {
   const { sheet, backdrop } = els();
   if (!sheet) return;
   sheet.querySelector('.sheet-body')?.scrollTo(0, 0);
+  // La pantalla de detrás se aleja hacia el centro de lo que se ve.
+  document.getElementById('views-stage')?.style.setProperty('--sheet-origin-y', `${window.scrollY + window.innerHeight / 2}px`);
   sheet.classList.add('open');
   backdrop?.classList.add('open');
   sheet.setAttribute('aria-hidden', 'false');

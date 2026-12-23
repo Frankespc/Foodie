@@ -48,6 +48,7 @@
   /* Hoja de Nueva receta: gris de las listas, campos en blanco */
   --sheet-bg: #f2f2f7;
   --sheet-field: #ffffff;
+  --sheet-line: rgba(60, 60, 67, 0.29);
 }
 
 /* Modo Oscuro Automático (según configuración de iOS) */
@@ -95,5 +96,6 @@
     --settings-seg-active: #636366;
     --sheet-bg: #1c1c1e;
     --sheet-field: #2c2c2e;
+    --sheet-line: rgba(84, 84, 88, 0.65);
   }
 }
