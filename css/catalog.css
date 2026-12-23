@@ -935,6 +935,24 @@ main.app-view.view-underlay .catalog-bottom-fade {
   --nav-mist: var(--poster-bg);
 }
 
+/* Receta e ingrediente: barra de neblina. Un degradado translúcido del
+   fondo que se desvanece por debajo de la barra, sin línea ni desenfoque
+   (en Safari el desenfoque con degradado dejaba un corte). */
+.recipe-poster-page > .nav-bar::before,
+#view-ingrediente > .nav-bar::before {
+  inset: 0 0 -26px 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--nav-mist) 97%, transparent) 0%,
+    color-mix(in srgb, var(--nav-mist) 93%, transparent) 62%,
+    color-mix(in srgb, var(--nav-mist) 55%, transparent) 84%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 .recipe-poster-page > .nav-bar .nav-bar-title {
   color: var(--poster-text);
 }
