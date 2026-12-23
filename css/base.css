@@ -28,12 +28,14 @@ body {
   max-width: 680px;
 }
 
-/* Receta e ingrediente: blanco en claro, negro en oscuro (la vista y, al
-   estirar la página, lo que queda detrás) */
+/* Receta, ingrediente y nueva receta: blanco en claro, negro en oscuro (la
+   vista y, al estirar la página, lo que queda detrás) */
 html[data-view="receta"] body,
 html[data-view="ingrediente"] body,
+html[data-view="agregar"] body,
 main.app-view.recipe-poster-page,
-main.app-view#view-ingrediente {
+main.app-view#view-ingrediente,
+main.app-view#view-agregar {
   background: var(--poster-bg);
 }
 
@@ -386,6 +388,29 @@ main.app-view.view-underlay.dragging::after {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+/* Nueva receta: un campo con su nombre encima (Porciones, Cocción…) */
+.form-field {
+  display: block;
+  min-width: 0;
+}
+
+.form-field > span {
+  display: block;
+  margin: 0 2px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+#view-agregar .ingfact .form-input:last-child,
+#view-agregar .form-grid-2 .form-input {
+  margin-bottom: 0;
+}
+
+.rec-save-btn {
+  margin-top: 24px;
 }
 
 .form-input {
