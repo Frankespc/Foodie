@@ -1,4 +1,4 @@
-import { state } from './state.js?v=162';
+import { state } from './state.js?v=163';
 
 export const I18N = {
   es: {
@@ -70,7 +70,7 @@ export const I18N = {
     form_ing: '200 g de pasta\n2 dientes de ajo',
     form_steps: 'Hierve la pasta en agua con sal.',
     form_sec_dish: 'El platillo',
-    form_sec_dish_sub: 'Nombre, tipo y una introducción',
+    form_lbl_cat: 'Tipo',
     form_sec_times: 'Porciones y tiempos',
     form_sec_times_sub: 'Opcional: salen bajo el nombre de la receta',
     form_lbl_servings: 'Porciones',
@@ -80,7 +80,7 @@ export const I18N = {
     form_sec_ing_sub: 'Uno por línea, en el orden en que se usan',
     form_sec_steps_sub: 'Los pasos en orden, uno por línea',
     form_sec_notes: 'Notas',
-    form_sec_notes_sub: 'Sustituciones o cómo conservarla (opcional)',
+    form_notes_ph: 'Sustituciones o cómo conservarla',
     set_group_general: 'General',
     set_group_conn: 'Conexiones',
     set_lang_row: 'Idioma',
@@ -314,7 +314,7 @@ export const I18N = {
     form_ing: '200 g pasta\n2 garlic cloves',
     form_steps: 'Boil the pasta in salted water.',
     form_sec_dish: 'The dish',
-    form_sec_dish_sub: 'Name, type and a short intro',
+    form_lbl_cat: 'Type',
     form_sec_times: 'Servings and times',
     form_sec_times_sub: 'Optional: shown under the recipe name',
     form_lbl_servings: 'Servings',
@@ -324,7 +324,7 @@ export const I18N = {
     form_sec_ing_sub: 'One per line, in the order they are used',
     form_sec_steps_sub: 'The steps in order, one per line',
     form_sec_notes: 'Notes',
-    form_sec_notes_sub: 'Swaps or how to store it (optional)',
+    form_notes_ph: 'Swaps or how to store it',
     set_group_general: 'General',
     set_group_conn: 'Connections',
     set_lang_row: 'Language',
