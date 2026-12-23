@@ -830,25 +830,20 @@ main.app-view.view-underlay .catalog-bottom-fade {
   isolation: isolate;
 }
 
-/* Fondo de neblina: una capa desenfocada y muy translúcida que se desvanece
-   hacia abajo, sin línea de borde. Se extiende un poco por debajo de la barra
-   para que el contenido entre en ella poco a poco. */
+/* Fondo de la barra, como en el iPhone: material translúcido desenfocado
+   en toda la barra y una línea fina debajo, que aparecen cuando algo pasa por
+   debajo. Sin máscara de degradado: Safari no la aplica al desenfoque y dejaba
+   un corte visible a la altura del título. */
 .nav-bar::before {
   content: '';
   position: absolute;
-  inset: 0 0 -22px 0;
+  inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--nav-mist) 86%, transparent) 0%,
-    color-mix(in srgb, var(--nav-mist) 66%, transparent) 62%,
-    transparent 100%
-  );
-  backdrop-filter: saturate(170%) blur(20px);
-  -webkit-backdrop-filter: saturate(170%) blur(20px);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 100%);
+  background: color-mix(in srgb, var(--nav-mist) 78%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 0.5px 0 var(--sheet-line);
   opacity: 0;
   transition: opacity 0.25s ease;
 }
