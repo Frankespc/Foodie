@@ -935,42 +935,75 @@ main.app-view.view-underlay .catalog-bottom-fade {
   --nav-mist: var(--poster-bg);
 }
 
-/* Receta e ingrediente: barra de neblina con desenfoque. El desenfoque
-   cubre solo la barra (sin máscara: Safari no la aplica al desenfoque y
-   dejaba un corte a la altura del título) y por debajo sigue un degradado
-   translúcido, sin desenfoque, que suaviza el borde hasta desaparecer. */
+/* Receta e ingrediente: neblina con desenfoque progresivo. Safari no
+   respeta una máscara sobre un desenfoque (dejaba un corte), así que el
+   desenfoque se hace con cinco capas sin máscara: la más fuerte solo arriba y
+   las más suaves bajan más. Cada borde pasa de un desenfoque a otro casi
+   igual y no se nota; encima, un velo del fondo que se desvanece. */
 .recipe-poster-page > .nav-bar::before,
 #view-ingrediente > .nav-bar::before {
-  inset: 0;
-  background: color-mix(in srgb, var(--nav-mist) 86%, transparent);
-  -webkit-backdrop-filter: saturate(180%) blur(18px);
-  backdrop-filter: saturate(180%) blur(18px);
+  inset: 0 0 -34px 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--nav-mist) 90%, transparent) 0%,
+    color-mix(in srgb, var(--nav-mist) 80%, transparent) 40%,
+    color-mix(in srgb, var(--nav-mist) 58%, transparent) 62%,
+    color-mix(in srgb, var(--nav-mist) 22%, transparent) 84%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   box-shadow: none;
 }
 
-.recipe-poster-page > .nav-bar::after,
-#view-ingrediente > .nav-bar::after {
-  content: "";
+.nav-blur {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  height: 32px;
-  z-index: -1;
+  inset: 0;
+  z-index: -2;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--nav-mist) 86%, transparent) 0%,
-    color-mix(in srgb, var(--nav-mist) 45%, transparent) 50%,
-    transparent 100%
-  );
   opacity: 0;
   transition: opacity 0.25s ease;
 }
 
-.recipe-poster-page.nav-under > .nav-bar::after,
-#view-ingrediente.nav-under > .nav-bar::after {
+.nav-under > .nav-bar > .nav-blur {
   opacity: 1;
+}
+
+.nav-blur > i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+
+.nav-blur > i:nth-child(1) {
+  bottom: 0%;
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+}
+
+.nav-blur > i:nth-child(2) {
+  bottom: 20%;
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+}
+
+.nav-blur > i:nth-child(3) {
+  bottom: 40%;
+  -webkit-backdrop-filter: blur(2.5px);
+  backdrop-filter: blur(2.5px);
+}
+
+.nav-blur > i:nth-child(4) {
+  bottom: 60%;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.nav-blur > i:nth-child(5) {
+  bottom: 76%;
+  -webkit-backdrop-filter: saturate(160%) blur(6px);
+  backdrop-filter: saturate(160%) blur(6px);
 }
 
 .recipe-poster-page > .nav-bar .nav-bar-title {
