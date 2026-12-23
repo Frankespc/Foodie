@@ -1050,29 +1050,19 @@ main.app-view.view-underlay .catalog-bottom-fade {
   padding-bottom: calc(30px + env(safe-area-inset-bottom));
 }
 
-/* Ficha del ingrediente: cada sección es una tarjeta con su título dentro,
-   todas con el mismo aspecto. */
+/* Ficha del ingrediente: secciones sobre el fondo, separadas por una línea
+   y con el título en negrita, como en la receta (.poster-section). */
 .ingfact {
-  margin-top: 12px;
-  padding: 14px 16px 16px;
-  border-radius: 18px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow);
+  margin: 20px 2px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
 }
 
-.ingfact-title,
-.ingfact-heading {
+.ingfact-title {
   margin: 0 0 10px;
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--orange-text);
-}
-
-.ingfact-heading {
-  margin: 26px 4px 10px;
+  color: var(--text);
 }
 
 .ingfact-sub {
@@ -1089,24 +1079,27 @@ main.app-view.view-underlay .catalog-bottom-fade {
   color: var(--muted);
 }
 
-/* Conservación: un recuadro por sitio */
+/* Conservación: icono y, al lado, sitio, duración y cuándo */
 .ingfact-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 12px;
 }
 
 .ingfact-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px 12px;
-  border-radius: 14px;
-  background: var(--pill-bg);
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  column-gap: 10px;
+  align-items: start;
+}
+
+.ingfact-tile > :not(.ingfact-tile-icon) {
+  grid-column: 2;
 }
 
 .ingfact-tile-icon {
-  margin-bottom: 4px;
+  grid-row: 1 / span 3;
+  padding-top: 2px;
   font-size: 22px;
 }
 
@@ -1144,7 +1137,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   padding: 6px 12px;
   border: none;
   border-radius: 999px;
-  background: var(--pill-bg);
+  background: var(--card);
   color: var(--text);
   font: inherit;
   font-size: 15px;
@@ -1187,7 +1180,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   fill: none;
 }
 
-/* Sustitutos y equivalencias: filas dentro de la tarjeta */
+/* Sustitutos y equivalencias: filas separadas por una línea */
 .ingfact-list {
   margin: -6px 0 -8px;
 }
@@ -1238,7 +1231,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .ingfact-empty {
-  margin: 0 4px;
+  margin: 0;
   font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
