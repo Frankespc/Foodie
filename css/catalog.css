@@ -847,7 +847,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
   margin-top: calc(-1 * var(--nav-bar-h));
 }
 
-.recipe-poster-page > .nav-bar {
+.recipe-poster-page > .nav-bar,
+#view-ingrediente > .nav-bar {
   --nav-mist: var(--poster-bg);
 }
 
@@ -1037,9 +1038,9 @@ main.app-view.view-underlay .catalog-bottom-fade {
   width: 100%;
   margin-top: 10px;
   min-height: 46px;
-  border: 1px solid var(--border);
+  border: none;
   border-radius: 14px;
-  background: var(--card);
+  background: var(--pill-bg);
   color: var(--orange-text);
   font: inherit;
   font-size: 15px;
@@ -1187,7 +1188,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
   padding: 6px 12px;
   border: none;
   border-radius: 999px;
-  background: var(--card);
+  background: var(--pill-bg);
   color: var(--text);
   font: inherit;
   font-size: 15px;
