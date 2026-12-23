@@ -1,4 +1,4 @@
-import { state } from './state.js?v=160';
+import { state } from './state.js?v=161';
 
 export const I18N = {
   es: {
@@ -104,7 +104,7 @@ export const I18N = {
     btn_import: 'Importar copia',
     title_home: 'Foodie',
     title_cocinar: 'Recetario',
-    title_agregar: 'Nueva Receta',
+    title_agregar: 'Nueva receta',
     chip_new_recipe: '＋ Nueva receta',
     title_despensa: 'Groceries',
     title_ajustes: 'Ajustes',
@@ -347,7 +347,7 @@ export const I18N = {
     btn_import: 'Import backup',
     title_home: 'Foodie',
     title_cocinar: 'Cookbook',
-    title_agregar: 'New Recipe',
+    title_agregar: 'New recipe',
     chip_new_recipe: '＋ New recipe',
     title_despensa: 'Groceries',
     title_ajustes: 'Settings',
