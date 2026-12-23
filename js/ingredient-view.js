@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=151';
-import { t } from './i18n.js?v=151';
-import { escapeHtml, normalizeText } from './utils.js?v=151';
-import { getAllRecipes } from './db.js?v=151';
-import { switchTab } from './navigation.js?v=151';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=151';
-import { iconHtml } from './icons.js?v=151';
-import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=151';
-import { findSameItem } from './search.js?v=151';
-import { getMeasure } from './measures.js?v=151';
-import { ingredientLines } from './organizer.js?v=151';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=151';
-import { openRecipeDetail } from './recipe-detail.js?v=151';
+import { state } from './state.js?v=152';
+import { t } from './i18n.js?v=152';
+import { escapeHtml, normalizeText } from './utils.js?v=152';
+import { getAllRecipes } from './db.js?v=152';
+import { switchTab } from './navigation.js?v=152';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=152';
+import { iconHtml } from './icons.js?v=152';
+import { getMissingIngredients, addFromGrocerySearch, removePantry } from './pantry.js?v=152';
+import { findSameItem } from './search.js?v=152';
+import { getMeasure } from './measures.js?v=152';
+import { ingredientLines } from './organizer.js?v=152';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=152';
+import { openRecipeDetail } from './recipe-detail.js?v=152';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=151', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=152', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
@@ -72,39 +72,39 @@ function pantryIndexOf(ing, text) {
   return state.pantry.findIndex((item) => idsOf(item).own.has(ing.id));
 }
 
-// part: «others» (otros nombres en el idioma de la app) o «english» (en el otro idioma).
-function namesHtml(ing, shown, part) {
+// ----- La ficha: cada sección es una tarjeta con su título dentro -----
+const CHEVRON = '<svg class="ingfact-chevron" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>';
+
+function factCard(title, inner) {
+  return `<section class="ingfact"><h2 class="ingfact-title">${escapeHtml(title)}</h2>${inner}</section>`;
+}
+
+// Otro ingrediente del diccionario, como etiqueta que se puede tocar.
+function ingredientChip(x) {
+  return `<button type="button" class="ingfact-chip ingfact-chip-link" data-ingredient-id="${escapeHtml(x.id)}"><span class="ingfact-chip-icon" aria-hidden="true">${iconHtml(x.emoji || getIngredient(x.de)?.emoji || '🛒')}</span>${escapeHtml(capitalize(x[langNow()]))}${CHEVRON}</button>`;
+}
+
+const chip = (text, flags = '') => `<span class="ingfact-chip">${escapeHtml(capitalize(text))}${flags ? `<span class="ingfact-flags">${flags}</span>` : ''}</span>`;
+
+// Otros nombres en el idioma de la app (con las banderas de dónde se usan) y,
+// debajo, cómo se llama en el otro idioma.
+function namesHtml(ing, shown) {
   const lang = langNow();
   const other = lang === 'es' ? 'en' : 'es';
-  const rows = [];
   const main = ing[lang];
-  // Nombres en el idioma de la app, con las banderas de dónde se usan.
+  const rows = [];
   for (const [name, tags] of Object.entries(ing[`${lang}_alt`] || {})) {
     if (normalizeText(name) === normalizeText(main) || normalizeText(name) === normalizeText(shown)) continue;
-    rows.push({ name, flags: (tags || []).map(flagOf).join(' ') });
+    rows.push(chip(name, (tags || []).map(flagOf).join(' ')));
   }
   const otherNames = [ing[other], ...Object.keys(ing[`${other}_alt`] || {})]
-    .filter((n, i, all) => n && all.findIndex((x) => normalizeText(x) === normalizeText(n)) === i);
-  let html = '';
-  if (rows.length && part === 'others') {
-    html += `
-      <div class="settings-group-title">${escapeHtml(t('ingview_other_names'))}</div>
-      <div class="settings-group">
-        ${rows.map((r) => `
-          <div class="settings-row ingview-row ingview-plain">
-            <span class="ingview-name">${escapeHtml(capitalize(r.name))}</span>
-            ${r.flags ? `<span class="ingview-flags">${r.flags}</span>` : ''}
-          </div>`).join('')}
-      </div>`;
-  }
-  if (otherNames.length && part === 'english') {
-    html += `
-      <div class="settings-group-title">${escapeHtml(t(other === 'en' ? 'ingview_in_english' : 'ingview_in_spanish'))}</div>
-      <div class="settings-group">
-        <div class="settings-row ingview-row ingview-plain"><span class="ingview-name">${escapeHtml(otherNames.map(capitalize).join(' · '))}</span></div>
-      </div>`;
-  }
-  return html;
+    .filter((n, i, all) => n && all.findIndex((x) => normalizeText(x) === normalizeText(n)) === i)
+    .map((n) => chip(n));
+  const otherTitle = t(other === 'en' ? 'ingview_in_english' : 'ingview_in_spanish');
+  if (!rows.length) return otherNames.length ? factCard(otherTitle, `<div class="ingfact-chips">${otherNames.join('')}</div>`) : '';
+  return factCard(t('ingview_other_names'), `
+    <div class="ingfact-chips">${rows.join('')}</div>
+    ${otherNames.length ? `<div class="ingfact-sub">${escapeHtml(otherTitle)}</div><div class="ingfact-chips">${otherNames.join('')}</div>` : ''}`);
 }
 
 // ----- Conservación, sustitutos y equivalencias -----
@@ -121,22 +121,26 @@ function durationText(code) {
   return `${b ? `${a}–${b}` : a} ${t(`keep_unit_${unit}`, many)}`;
 }
 
-function keepRow(icon, text) {
-  return `<div class="settings-row ingview-row"><span class="ingview-emoji" aria-hidden="true">${iconHtml(icon)}</span><span class="ingview-name">${escapeHtml(text)}</span></div>`;
+// Un recuadro: dónde, cuánto dura y, si hace falta, en qué condiciones.
+function keepTile(icon, place, time, when = '') {
+  return `<div class="ingfact-tile">
+    <span class="ingfact-tile-icon" aria-hidden="true">${iconHtml(icon)}</span>
+    <span class="ingfact-tile-label">${escapeHtml(place)}</span>
+    <span class="ingfact-tile-value">${escapeHtml(time)}</span>
+    ${when ? `<span class="ingfact-tile-when">${escapeHtml(capitalize(when))}</span>` : ''}
+  </div>`;
 }
 
 function keepHtml(ing) {
   const k = ing.conservar;
   if (!k) return '';
   const lang = langNow();
-  // «Nevera · 6 meses, una vez abierto»: «cuando» dice en qué condiciones vale.
-  const when = k.cuando?.[lang] ? `, ${k.cuando[lang]}` : '';
-  const rows = [keepRow(PLACE_ICON[k.lugar], `${t(`keep_place_${k.lugar}`)} · ${durationText(k.dura)}${when}`)];
-  if (k.abierto) rows.push(keepRow(PLACE_ICON[k.abierto.lugar], t('keep_opened', t(`keep_place_${k.abierto.lugar}`).toLocaleLowerCase(), durationText(k.abierto.dura))));
-  if (k.congelar) rows.push(keepRow(PLACE_ICON.congelador, `${t('keep_place_congelador')} · ${durationText(k.congelar)}`));
-  else if (k.congelar === false) rows.push(keepRow(PLACE_ICON.congelador, t('keep_no_freeze')));
-  if (k.nota) rows.push(`<div class="settings-row ingview-row ingview-note">${escapeHtml(k.nota[lang])}</div>`);
-  return `<div class="settings-group-title">${escapeHtml(t('ingview_keep'))}</div><div class="settings-group">${rows.join('')}</div>`;
+  const tiles = [keepTile(PLACE_ICON[k.lugar], t(`keep_place_${k.lugar}`), durationText(k.dura), k.cuando?.[lang] || '')];
+  if (k.abierto) tiles.push(keepTile(PLACE_ICON[k.abierto.lugar], t(`keep_place_${k.abierto.lugar}`), durationText(k.abierto.dura), t('keep_once_opened')));
+  if (k.congelar) tiles.push(keepTile(PLACE_ICON.congelador, t('keep_place_congelador'), durationText(k.congelar)));
+  else if (k.congelar === false) tiles.push(keepTile(PLACE_ICON.congelador, t('keep_place_congelador'), t('keep_no_freeze')));
+  const note = k.nota ? `<p class="ingfact-note">${escapeHtml(k.nota[lang])}</p>` : '';
+  return factCard(t('ingview_keep'), `<div class="ingfact-tiles">${tiles.join('')}</div>${note}`);
 }
 
 function substitutesHtml(ing) {
@@ -146,12 +150,12 @@ function substitutesHtml(ing) {
   const rows = list.map((s) => {
     const ref = s.id ? getIngredient(s.id) : null;
     const icon = ref ? (ref.emoji || getIngredient(ref.de)?.emoji || '🔁') : '🔁';
-    const inner = `<span class="ingview-emoji" aria-hidden="true">${iconHtml(icon)}</span><span class="ingview-name">${escapeHtml(s[lang])}</span>`;
+    const inner = `<span class="ingfact-row-icon" aria-hidden="true">${iconHtml(icon)}</span><span class="ingfact-row-text">${escapeHtml(s[lang])}</span>`;
     return ref
-      ? `<button type="button" class="settings-row settings-row-button ingview-row" data-ingredient-id="${escapeHtml(ref.id)}">${inner}<svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg></button>`
-      : `<div class="settings-row ingview-row">${inner}</div>`;
+      ? `<button type="button" class="ingfact-row" data-ingredient-id="${escapeHtml(ref.id)}">${inner}${CHEVRON}</button>`
+      : `<div class="ingfact-row">${inner}</div>`;
   });
-  return `<div class="settings-group-title">${escapeHtml(t('ingview_substitutes'))}</div><div class="settings-group">${rows.join('')}</div>`;
+  return factCard(t('ingview_substitutes'), `<div class="ingfact-list">${rows.join('')}</div>`);
 }
 
 // «1 taza ≈ 120 g», «1 taza (compacta) ≈ 213 g», «1 cebolla (mediana) ≈ 150 g»,
@@ -166,30 +170,19 @@ function equivalencesHtml(ing) {
     const after = /^(de|of) /.test(note);
     const left = `1 ${what}${note && !after ? ` (${note})` : ''}`;
     const right = `≈ ${e.g ? `${e.g} g` : `${e.ml} ml`}${note && after ? ` ${note}` : ''}`;
-    return `<div class="settings-row ingview-row ingview-plain"><span class="ingview-name">${escapeHtml(left)}</span><span class="ingview-value">${escapeHtml(right)}</span></div>`;
+    return `<div class="ingfact-row"><span class="ingfact-row-text">${escapeHtml(left)}</span><span class="ingfact-row-value">${escapeHtml(right)}</span></div>`;
   });
-  return `<div class="settings-group-title">${escapeHtml(t('ingview_equivalences'))}</div><div class="settings-group">${rows.join('')}</div>`;
+  return factCard(t('ingview_equivalences'), `<div class="ingfact-list">${rows.join('')}</div>`);
 }
 
 // part: «parent» (de qué es un tipo) o «variants» (sus variantes).
 function familyHtml(ing, part) {
-  const lang = langNow();
-  const parent = ing.de ? getIngredient(ing.de) : null;
+  if (part === 'parent') {
+    const parent = ing.de ? getIngredient(ing.de) : null;
+    return parent ? factCard(t('ingview_kind_of'), `<div class="ingfact-chips">${ingredientChip(parent)}</div>`) : '';
+  }
   const variants = variantsOf(ing.id);
-  const row = (x) => `
-    <button type="button" class="settings-row settings-row-button ingview-row" data-ingredient-id="${escapeHtml(x.id)}">
-      <span class="ingview-emoji" aria-hidden="true">${iconHtml(x.emoji || getIngredient(x.de)?.emoji || '🛒')}</span>
-      <span class="ingview-name">${escapeHtml(capitalize(x[lang]))}</span>
-      <svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-    </button>`;
-  let html = '';
-  if (parent && part === 'parent') {
-    html += `<div class="settings-group-title">${escapeHtml(t('ingview_kind_of'))}</div><div class="settings-group">${row(parent)}</div>`;
-  }
-  if (variants.length && part === 'variants') {
-    html += `<div class="settings-group-title">${escapeHtml(t('ingview_variants'))}</div><div class="settings-group">${variants.map(row).join('')}</div>`;
-  }
-  return html;
+  return variants.length ? factCard(t('ingview_variants'), `<div class="ingfact-chips">${variants.map(ingredientChip).join('')}</div>`) : '';
 }
 
 export async function renderIngredientView() {
@@ -225,16 +218,14 @@ export async function renderIngredientView() {
   const definition = ing ? definitions[ing.id]?.[lang] : '';
   const recipesHtml = list.length
     ? `<div class="catalog-group-items">${list.map(({ rec }) => buildUnifiedRecipeRowHtml(rec)).join('')}</div>`
-    : `<div class="white-card empty-state-card">
-        <p class="muted-text">${escapeHtml(t('ingview_no_recipes', name))}</p>
-      </div>`;
+    : `<p class="ingfact-empty">${escapeHtml(t('ingview_no_recipes', name))}</p>`;
 
   view.querySelector('#ingredient-body').innerHTML = `
     ${pantryBtn}
-    ${definition ? `<p class="ingview-definition">${escapeHtml(definition)}</p>` : ''}
-    ${ing ? keepHtml(ing) + familyHtml(ing, 'parent') + namesHtml(ing, name, 'others') : ''}
-    ${ing ? substitutesHtml(ing) + equivalencesHtml(ing) + namesHtml(ing, name, 'english') + familyHtml(ing, 'variants') : ''}
-    <div class="settings-group-title">${escapeHtml(t('ingview_your_recipes'))}</div>
+    ${definition ? factCard(t('ingview_what_is'), `<p class="ingview-definition">${escapeHtml(definition)}</p>`) : ''}
+    ${ing ? keepHtml(ing) + familyHtml(ing, 'parent') + namesHtml(ing, name) : ''}
+    ${ing ? substitutesHtml(ing) + equivalencesHtml(ing) + familyHtml(ing, 'variants') : ''}
+    <h2 class="ingfact-heading">${escapeHtml(t('ingview_your_recipes'))}</h2>
     ${recipesHtml}
     <button type="button" class="ingview-search-btn" data-action="ingview-search">${escapeHtml(t('ingview_search', name))}</button>`;
 }
