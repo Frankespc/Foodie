@@ -856,6 +856,41 @@ main.app-view.view-underlay .catalog-bottom-fade {
   opacity: 1;
 }
 
+/* Pestañas (Inicio, Recetario, Groceries, Ajustes): sin barra arriba. La
+   barra de pestañas ya dice dónde estás. Solo queda un degradado del color
+   del fondo detrás de la hora y la batería, para que el contenido no se lea
+   encima de ellas (sin desenfoque: así no hay corte). La barra sigue como
+   hueco invisible y deja pasar los toques; la lupa de Groceries sigue. */
+#view-home > .nav-bar,
+#view-cocinar > .nav-bar,
+#view-despensa > .nav-bar,
+#view-ajustes > .nav-bar {
+  pointer-events: none;
+}
+
+#view-despensa > .nav-bar > button {
+  pointer-events: auto;
+}
+
+#view-home > .nav-bar .nav-bar-title,
+#view-cocinar > .nav-bar .nav-bar-title,
+#view-despensa > .nav-bar .nav-bar-title,
+#view-ajustes > .nav-bar .nav-bar-title {
+  display: none;
+}
+
+#view-home > .nav-bar::before,
+#view-cocinar > .nav-bar::before,
+#view-despensa > .nav-bar::before,
+#view-ajustes > .nav-bar::before {
+  inset: 0 0 auto 0;
+  height: calc(env(safe-area-inset-top) + 14px);
+  background: linear-gradient(to bottom, var(--bg) 0%, var(--bg) 55%, transparent 100%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
 .nav-bar-title {
   flex: 1;
   min-width: 0;
