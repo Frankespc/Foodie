@@ -996,35 +996,32 @@ main.app-view.view-underlay .catalog-bottom-fade {
   color: var(--text);
 }
 
-/* «✓ En Groceries · Quitar» o «+ Añadir a Groceries» */
+/* «+ Añadir a Groceries»: solo si no está; pequeño, bajo el nombre */
 .ingview-pantry-btn {
-  width: 100%;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 50px;
-  margin: 4px 0 6px;
+  min-height: 36px;
+  margin: 2px 0 0;
+  padding: 0 16px;
   border: none;
-  border-radius: 14px;
-  background: var(--orange);
-  color: #ffffff;
+  border-radius: 999px;
+  background: var(--soft-orange-bg);
+  color: var(--orange-text);
   font: inherit;
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.ingview-pantry-btn.have {
-  justify-content: space-between;
-  padding: 0 16px;
-  background: var(--status-ok-bg);
-  color: var(--status-ok-text);
-}
-
-.ingview-pantry-btn.have span {
+/* «✓ Añadido a Groceries», justo después de añadirlo */
+.ingview-pantry-added {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  margin: 2px 0 0;
+  font-size: 15px;
   font-weight: 600;
-  color: var(--orange-text);
+  color: var(--status-ok-text);
 }
 
 .ingview-pantry-btn:active,

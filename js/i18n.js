@@ -1,4 +1,4 @@
-import { state } from './state.js?v=155';
+import { state } from './state.js?v=156';
 
 export const I18N = {
   es: {
@@ -131,7 +131,7 @@ export const I18N = {
     ingview_keep_sub: 'Dónde guardarlo y cuánto dura',
     ingview_substitutes_sub: 'Si no tienes, usa esto',
     ingview_equivalences_sub: 'Cada medida en gramos o mililitros',
-    ingview_other_names_sub: 'Cómo se llama en otros países',
+    ingview_other_names_sub: 'También se conoce como',
     ingview_in_english_sub: 'Para buscar recetas en inglés',
     ingview_in_spanish_sub: 'Para buscar recetas en español',
     ingview_kind_of_sub: 'El ingrediente más general',
@@ -161,8 +161,7 @@ export const I18N = {
     ingview_your_recipes: 'Tus recetas',
     ingview_no_recipes: (name) => `Ninguna receta tuya lleva ${name.toLocaleLowerCase()} todavía.`,
     ingview_search: (name) => `Buscar recetas con ${name.toLocaleLowerCase()}`,
-    ingview_in_pantry: '✓ En Groceries',
-    ingview_remove: 'Quitar',
+    ingview_added: '✓ Añadido a Groceries',
     ingview_add: '+ Añadir a Groceries',
     ingview_not_in_dictionary: 'No está en el diccionario',
     pantry_delete: 'Borrar',
@@ -364,7 +363,7 @@ export const I18N = {
     ingview_keep_sub: 'Where to keep it and how long it lasts',
     ingview_substitutes_sub: 'If you are out, use this',
     ingview_equivalences_sub: 'Each measure in grams or milliliters',
-    ingview_other_names_sub: 'What it is called in other places',
+    ingview_other_names_sub: 'Also known as',
     ingview_in_english_sub: 'To look up recipes in English',
     ingview_in_spanish_sub: 'To look up recipes in Spanish',
     ingview_kind_of_sub: 'The broader ingredient',
@@ -394,8 +393,7 @@ export const I18N = {
     ingview_your_recipes: 'Your recipes',
     ingview_no_recipes: (name) => `None of your recipes use ${name.toLocaleLowerCase()} yet.`,
     ingview_search: (name) => `Find recipes with ${name.toLocaleLowerCase()}`,
-    ingview_in_pantry: '✓ In Groceries',
-    ingview_remove: 'Remove',
+    ingview_added: '✓ Added to Groceries',
     ingview_add: '+ Add to Groceries',
     ingview_not_in_dictionary: 'Not in the dictionary',
     pantry_delete: 'Delete',
