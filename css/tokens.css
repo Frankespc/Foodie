@@ -48,6 +48,29 @@
   --space-6: 24px;
   --space-8: 32px;
   --page-x: 18px;          /* margen lateral de cada pantalla */
+
+  /* Movimiento: muelle con un pequeño rebote (Safari 17.2+; si no, curva suave) */
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: linear(0, 0.06 2.4%, 0.24 5.2%, 0.5 8.9%, 0.82 14.2%, 0.98 18.7%, 1.06 23.4%, 1.08 28.5%, 1.05 35.6%, 1.01 44.8%, 0.995 56%, 1);
+  --dur-spring: 0.5s;
+
+  /* Cristal (barras y botones flotantes) */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-blur: saturate(190%) blur(24px);
+  --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(0, 0, 0, 0.08);
+  --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --glass-active: rgba(255, 107, 0, 0.13);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(44, 44, 46, 0.55);
+    --glass-rim: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+    --glass-edge: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --glass-active: rgba(255, 123, 28, 0.2);
+  }
 }
 
 :root {
