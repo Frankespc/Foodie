@@ -848,7 +848,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 }
 
 .recipe-poster-page > .nav-bar,
-#view-ingrediente > .nav-bar {
+#view-ingrediente > .nav-bar,
+#view-agregar > .nav-bar {
   --nav-mist: var(--poster-bg);
 }
 

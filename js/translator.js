@@ -12,13 +12,13 @@
 // - Títulos de sección: «For the filling:» → «Para el relleno:».
 // - Los pasos no se traducen: son texto libre.
 
-import { normalizeText } from './utils.js?v=159';
-import { findIngredients, getIngredient } from './ingredients.js?v=159';
-import { isUtensilLine } from './utensils.js?v=159';
-import { isSectionLine } from './organizer.js?v=159';
-import { getSections } from './measures.js?v=159';
-import { analyzeLine, cleanLine, getPrepIndex } from './cleaner.js?v=159';
-import { capitalize, isFeminine, foundPlural, pluralName, writeIngredient, writeJuice } from './grammar.js?v=159';
+import { normalizeText } from './utils.js?v=160';
+import { findIngredients, getIngredient } from './ingredients.js?v=160';
+import { isUtensilLine } from './utensils.js?v=160';
+import { isSectionLine } from './organizer.js?v=160';
+import { getSections } from './measures.js?v=160';
+import { analyzeLine, cleanLine, getPrepIndex } from './cleaner.js?v=160';
+import { capitalize, isFeminine, foundPlural, pluralName, writeIngredient, writeJuice } from './grammar.js?v=160';
 
 // 2: las medidas se traducen tal cual; las cambia el conversor.
 export const TRANSLATOR_VERSION = 2;
