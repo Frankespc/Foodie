@@ -167,6 +167,26 @@ main.app-view.view-underlay.dragging::after {
   transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+/* Zoom desde una tarjeta (navigation.js): la vista nueva se recorta al
+   tamaño de la tarjeta y crece hasta la pantalla; la de detrás se aleja. */
+main.app-view.view-transitioning.zoom-view {
+  box-shadow: none;
+  will-change: clip-path, opacity;
+}
+
+main.app-view.view-underlay.zoom-under {
+  transform-origin: 50% 50%;
+  border-radius: var(--radius-3xl);
+}
+
+.zoom-ease {
+  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+main.app-view.zoom-under::after {
+  transition-duration: 0.5s;
+}
+
 /* =========================================================
    BOTONES DE LA BARRA (‹ y ⋯) Y CONTADOR BAJO EL TÍTULO
    ========================================================= */

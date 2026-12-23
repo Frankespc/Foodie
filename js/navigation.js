@@ -1,5 +1,5 @@
-import { state } from './state.js?v=166';
-import { applyTranslations, t } from './i18n.js?v=166';
+import { state } from './state.js?v=167';
+import { applyTranslations, t } from './i18n.js?v=167';
 
 let beforeLeaveViewHook = null;
 
@@ -140,9 +140,50 @@ export function initNavBars() {
   updateNavBar();
 }
 
+// =========================================================
+// Transición de zoom: al abrir una receta desde su tarjeta, la receta crece
+// desde la tarjeta hasta llenar la pantalla (y al volver con «‹» se encoge
+// de nuevo en ella), como en el iPhone. El resto de pantallas se desliza.
+// =========================================================
+let zoomOrigin = null;
+const zoomBack = {}; // vista abierta con zoom → id de la receta de su tarjeta
+
+// La tarjeta de esa receta en la pantalla de destino (la lista puede haberse
+// vuelto a dibujar): la primera visible; en el mazo de Home, la de delante.
+function findZoomCard(viewEl, id) {
+  if (id == null) return null;
+  const sel = `[data-recipe-id="${CSS.escape(String(id))}"]`;
+  return [...viewEl.querySelectorAll(sel)].find((el) =>
+    el.getAttribute('aria-hidden') !== 'true' && !el.closest('[aria-hidden="true"]')
+  ) || null;
+}
+
+export function setZoomOrigin(el) {
+  zoomOrigin = el || null;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+// clip-path que recorta la vista al rectángulo de la tarjeta
+function clipToRect(r, viewEl, radius) {
+  const v = viewEl.getBoundingClientRect();
+  const top = Math.max(0, r.top - v.top);
+  const left = Math.max(0, r.left - v.left);
+  const right = Math.max(0, v.right - r.right);
+  const bottom = Math.max(0, v.bottom - r.bottom);
+  return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius})`;
+}
+
+const ZOOM_MS = 500;
+const ZOOM_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+
 function cleanupTransitionClasses(el) {
   if (!el) return;
-  el.classList.remove('view-transitioning', 'view-underlay', 'ios-ease', 'dragging');
+  el.getAnimations?.().forEach((a) => a.cancel());
+  el.classList.remove('view-transitioning', 'view-underlay', 'ios-ease', 'dragging', 'zoom-view', 'zoom-ease', 'zoom-under');
+  el.style.clipPath = '';
   el.style.transform = '';
   el.style.opacity = '';
   el.style.removeProperty('--underlay-dim');
@@ -185,7 +226,69 @@ export function switchTab(tab, direction = 'forward') {
 
   const targetScroll = direction === 'back' ? (state.scrollPositions[tab] || 0) : 0;
 
+  // ¿Zoom? Hacia delante, si se tocó una tarjeta de la pantalla actual;
+  // hacia atrás, si la vista se abrió con zoom y su tarjeta sigue ahí.
+  const origin = zoomOrigin;
+  zoomOrigin = null;
+  let zoomEl = null;
+  if (!prefersReducedMotion()) {
+    if (direction === 'forward' && origin?.isConnected && fromEl.contains(origin)) zoomEl = origin;
+    if (direction === 'back') zoomEl = findZoomCard(toEl, zoomBack[fromView]);
+  }
   if (direction === 'forward') {
+    if (zoomEl) zoomBack[tab] = zoomEl.dataset.recipeId;
+    else delete zoomBack[tab];
+  }
+
+  if (zoomEl && direction === 'forward') {
+    const rect = zoomEl.getBoundingClientRect();
+    const radius = getComputedStyle(zoomEl).borderTopLeftRadius || '18px';
+    fromEl.classList.add('view-underlay', 'zoom-under');
+    fromEl.scrollTop = currentScroll;
+    fromEl.style.setProperty('--underlay-dim', '0');
+
+    toEl.classList.remove('hidden');
+    toEl.classList.add('view-transitioning', 'zoom-view');
+    toEl.scrollTop = 0;
+    updateNavBar(toEl);
+    toEl.animate(
+      [{ clipPath: clipToRect(rect, toEl, radius) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
+      { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'forwards' }
+    );
+    fromEl.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      fromEl.classList.add('zoom-ease');
+      fromEl.style.transform = 'scale(0.94)';
+      fromEl.style.setProperty('--underlay-dim', '0.25');
+    });
+  } else if (zoomEl) {
+    toEl.classList.remove('hidden');
+    toEl.classList.add('view-underlay', 'zoom-under');
+    toEl.scrollTop = targetScroll;
+    updateNavBar(toEl);
+    // La tarjeta se mide antes de alejar la pantalla de detrás
+    const rect = zoomEl.getBoundingClientRect();
+    const radius = getComputedStyle(zoomEl).borderTopLeftRadius || '18px';
+    toEl.style.transform = 'scale(0.94)';
+    toEl.style.setProperty('--underlay-dim', '0.25');
+
+    fromEl.classList.add('view-transitioning', 'zoom-view');
+    fromEl.scrollTop = currentScroll;
+    fromEl.animate(
+      [{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: clipToRect(rect, fromEl, radius) }],
+      { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'forwards' }
+    );
+    // Se funde mientras se encoge: al final solo queda la tarjeta
+    fromEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'forwards' });
+    toEl.getBoundingClientRect();
+
+    requestAnimationFrame(() => {
+      toEl.classList.add('zoom-ease');
+      toEl.style.transform = 'scale(1)';
+      toEl.style.setProperty('--underlay-dim', '0');
+    });
+  } else if (direction === 'forward') {
     fromEl.classList.add('view-underlay');
     fromEl.scrollTop = currentScroll;
     fromEl.style.transform = 'translate3d(0, 0, 0)';
@@ -236,7 +339,7 @@ export function switchTab(tab, direction = 'forward') {
     window.scrollTo({ top: targetScroll, behavior: 'instant' });
     state.isAnimatingTransition = false;
     updateNavBar(toEl);
-  }, 400);
+  }, zoomEl ? 520 : 400);
   updateTabBar();
 }
 

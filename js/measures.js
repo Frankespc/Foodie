@@ -11,7 +11,7 @@
 // ingredients.js), y main.js espera a measuresReady antes de pintar. Sin el
 // diccionario todo sigue funcionando: solo se reconocen los números.
 
-const DATA_URL = new URL('../data/medidas.json?v=166', import.meta.url);
+const DATA_URL = new URL('../data/medidas.json?v=167', import.meta.url);
 
 // Minúsculas y sin tildes, letra por letra, para que las posiciones sigan
 // valiendo en el texto original: «Cucharadas» → «cucharadas», «galón» → «galon».
