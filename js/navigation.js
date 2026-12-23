@@ -1,5 +1,5 @@
-import { state } from './state.js?v=165';
-import { applyTranslations, t } from './i18n.js?v=165';
+import { state } from './state.js?v=166';
+import { applyTranslations, t } from './i18n.js?v=166';
 
 let beforeLeaveViewHook = null;
 
@@ -12,6 +12,16 @@ export function registerBeforeLeaveHook(fn) {
 export const ROOT_TABS = ['home', 'cocinar', 'despensa', 'ajustes'];
 
 export function updateTabBar() {
+  const bar = document.getElementById('tab-bar');
+  const i = ROOT_TABS.indexOf(state.currentView);
+  if (bar && i >= 0) {
+    // Al volver a mostrarse la barra (desde una receta) la cápsula no viaja
+    if (getComputedStyle(bar).display === 'none') {
+      bar.classList.add('no-anim');
+      requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove('no-anim')));
+    }
+    bar.style.setProperty('--tab-i', String(i));
+  }
   document.querySelectorAll('#tab-bar [data-root-tab]').forEach((btn) => {
     const active = btn.dataset.rootTab === state.currentView;
     btn.classList.toggle('active', active);
