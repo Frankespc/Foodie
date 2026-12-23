@@ -1,5 +1,5 @@
-import { state } from './state.js?v=167';
-import { applyTranslations, t } from './i18n.js?v=167';
+import { state } from './state.js?v=168';
+import { applyTranslations, t } from './i18n.js?v=168';
 
 let beforeLeaveViewHook = null;
 
@@ -166,18 +166,19 @@ function prefersReducedMotion() {
   return window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 }
 
-// clip-path que recorta la vista al rectángulo de la tarjeta
-function clipToRect(r, viewEl, radius) {
+// Transform que deja la vista del ancho de la tarjeta y en su sitio. Solo
+// se anima transform y opacidad: el iPhone lo hace con la tarjeta gráfica,
+// sin volver a pintar la página en cada fotograma (con clip-path se trababa).
+function zoomTransform(r, viewEl) {
   const v = viewEl.getBoundingClientRect();
-  const top = Math.max(0, r.top - v.top);
-  const left = Math.max(0, r.left - v.left);
-  const right = Math.max(0, v.right - r.right);
-  const bottom = Math.max(0, v.bottom - r.bottom);
-  return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radius})`;
+  const scale = Math.max(0.3, r.width / v.width);
+  const x = r.left - v.left;
+  const y = r.top - v.top;
+  return `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
 }
 
-const ZOOM_MS = 500;
-const ZOOM_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+const ZOOM_MS = 480;
+const ZOOM_EASE = 'cubic-bezier(0.25, 0.8, 0.25, 1)';
 
 function cleanupTransitionClasses(el) {
   if (!el) return;
@@ -242,7 +243,6 @@ export function switchTab(tab, direction = 'forward') {
 
   if (zoomEl && direction === 'forward') {
     const rect = zoomEl.getBoundingClientRect();
-    const radius = getComputedStyle(zoomEl).borderTopLeftRadius || '18px';
     fromEl.classList.add('view-underlay', 'zoom-under');
     fromEl.scrollTop = currentScroll;
     fromEl.style.setProperty('--underlay-dim', '0');
@@ -250,18 +250,25 @@ export function switchTab(tab, direction = 'forward') {
     toEl.classList.remove('hidden');
     toEl.classList.add('view-transitioning', 'zoom-view');
     toEl.scrollTop = 0;
+    toEl.style.opacity = '0'; // hasta que empiece la animación
     updateNavBar(toEl);
-    toEl.animate(
-      [{ clipPath: clipToRect(rect, toEl, radius) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }],
-      { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'forwards' }
-    );
-    fromEl.getBoundingClientRect();
+    const from = zoomTransform(rect, toEl);
 
-    requestAnimationFrame(() => {
+    // Se espera a que la receta esté pintada: así el primer fotograma no se pierde
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      toEl.style.opacity = '';
+      toEl.animate(
+        [
+          { transform: from, opacity: 0 },
+          { opacity: 1, offset: 0.35 },
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 }
+        ],
+        { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'both' }
+      );
       fromEl.classList.add('zoom-ease');
       fromEl.style.transform = 'scale(0.94)';
       fromEl.style.setProperty('--underlay-dim', '0.25');
-    });
+    }));
   } else if (zoomEl) {
     toEl.classList.remove('hidden');
     toEl.classList.add('view-underlay', 'zoom-under');
@@ -269,21 +276,23 @@ export function switchTab(tab, direction = 'forward') {
     updateNavBar(toEl);
     // La tarjeta se mide antes de alejar la pantalla de detrás
     const rect = zoomEl.getBoundingClientRect();
-    const radius = getComputedStyle(zoomEl).borderTopLeftRadius || '18px';
     toEl.style.transform = 'scale(0.94)';
     toEl.style.setProperty('--underlay-dim', '0.25');
 
     fromEl.classList.add('view-transitioning', 'zoom-view');
     fromEl.scrollTop = currentScroll;
-    fromEl.animate(
-      [{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: clipToRect(rect, fromEl, radius) }],
-      { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'forwards' }
-    );
-    // Se funde mientras se encoge: al final solo queda la tarjeta
-    fromEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'forwards' });
+    const to = zoomTransform(rect, fromEl);
     toEl.getBoundingClientRect();
 
     requestAnimationFrame(() => {
+      fromEl.animate(
+        [
+          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
+          { opacity: 1, offset: 0.3 },
+          { transform: to, opacity: 0 }
+        ],
+        { duration: ZOOM_MS, easing: ZOOM_EASE, fill: 'both' }
+      );
       toEl.classList.add('zoom-ease');
       toEl.style.transform = 'scale(1)';
       toEl.style.setProperty('--underlay-dim', '0');

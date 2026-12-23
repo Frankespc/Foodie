@@ -167,24 +167,38 @@ main.app-view.view-underlay.dragging::after {
   transition: transform 0.38s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.38s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* Zoom desde una tarjeta (navigation.js): la vista nueva se recorta al
-   tamaño de la tarjeta y crece hasta la pantalla; la de detrás se aleja. */
+/* Zoom desde una tarjeta (navigation.js): la vista nueva empieza del ancho
+   de la tarjeta y en su sitio, y crece hasta la pantalla; la de detrás se
+   aleja. Solo transform y opacidad, para que vaya fluido en el iPhone. */
 main.app-view.view-transitioning.zoom-view {
   box-shadow: none;
-  will-change: clip-path, opacity;
+  transform-origin: 0 0;
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  will-change: transform, opacity;
 }
 
 main.app-view.view-underlay.zoom-under {
   transform-origin: 50% 50%;
-  border-radius: var(--radius-3xl);
 }
 
 .zoom-ease {
-  transition: transform 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 0.48s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 main.app-view.zoom-under::after {
-  transition-duration: 0.5s;
+  transition-duration: 0.48s;
+}
+
+/* Durante cualquier animación de pantalla, sin desenfoques dentro de las
+   vistas que se mueven: el desenfoque se recalcula en cada fotograma y es lo
+   que más traba la animación. Vuelve al terminar (casi no se nota). */
+main.app-view.view-transitioning *,
+main.app-view.view-transitioning *::before,
+main.app-view.view-underlay *,
+main.app-view.view-underlay *::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
 
 /* =========================================================
