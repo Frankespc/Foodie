@@ -1,11 +1,11 @@
-import { state } from './state.js?v=177';
-import { applyTranslations, t } from './i18n.js?v=177';
-import { exportDB, importDB } from './db.js?v=177';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=177';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=177';
-import { ingredientsReady } from './ingredients.js?v=177';
-import { utensilsReady } from './utensils.js?v=177';
-import { measuresReady } from './measures.js?v=177';
+import { state } from './state.js?v=178';
+import { applyTranslations, t } from './i18n.js?v=178';
+import { exportDB, importDB } from './db.js?v=178';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=178';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=178';
+import { ingredientsReady } from './ingredients.js?v=178';
+import { utensilsReady } from './utensils.js?v=178';
+import { measuresReady } from './measures.js?v=178';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=177';
+} from './navigation.js?v=178';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=177';
+} from './shortcuts.js?v=178';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,11 +33,11 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=177';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=177';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=177';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=177';
-import { initSearchView } from './search-view.js?v=177';
+} from './pantry.js?v=178';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=178';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=178';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=178';
+import { initSearchView } from './search-view.js?v=178';
 import {
   renderRecipes,
   setFilter,
@@ -48,7 +48,7 @@ import {
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=177';
+} from './recipes.js?v=178';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -61,7 +61,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=177';
+} from './recipe-detail.js?v=178';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -101,6 +101,10 @@ function bindEvents() {
   // Header global (tuerca solo en Home y botones back de subvistas)
   document.querySelectorAll('[data-action="go-back"]').forEach((btn) => {
     btn.addEventListener('click', goBack);
+  });
+  // Ajustes: ya no es pestaña; la tuerca de Inicio lo abre (con ‹ para volver)
+  document.querySelectorAll('[data-action="open-settings"]').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab('ajustes'));
   });
 
   // Lupa a la derecha de las barras: con texto hace lo mismo que Intro (envía

@@ -1,16 +1,16 @@
-import { state } from './state.js?v=177';
-import { t } from './i18n.js?v=177';
-import { escapeHtml, normalizeText } from './utils.js?v=177';
-import { iconHtml } from './icons.js?v=177';
-import { getAllRecipes } from './db.js?v=177';
-import { getMissingIngredients } from './pantry.js?v=177';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=177';
-import { ingredientLines } from './organizer.js?v=177';
-import { searchRecipes } from './search.js?v=177';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=177';
-import { switchTab } from './navigation.js?v=177';
-import { openRecipeDetail } from './recipe-detail.js?v=177';
-import { openIngredientView } from './ingredient-view.js?v=177';
+import { state } from './state.js?v=178';
+import { t } from './i18n.js?v=178';
+import { escapeHtml, normalizeText } from './utils.js?v=178';
+import { iconHtml } from './icons.js?v=178';
+import { getAllRecipes } from './db.js?v=178';
+import { getMissingIngredients } from './pantry.js?v=178';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=178';
+import { ingredientLines } from './organizer.js?v=178';
+import { searchRecipes } from './search.js?v=178';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=178';
+import { switchTab } from './navigation.js?v=178';
+import { openRecipeDetail } from './recipe-detail.js?v=178';
+import { openIngredientView } from './ingredient-view.js?v=178';
 
 // =========================================================
 // BUSCAR: pestaña propia (también se abre desde el buscador de Inicio).
@@ -20,7 +20,7 @@ import { openIngredientView } from './ingredient-view.js?v=177';
 // Foodie (campos cocina y momento), que entrará por getSearchRecipes().
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=177', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=178', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
