@@ -1,4 +1,4 @@
-import { state } from './state.js?v=191';
+import { state } from './state.js?v=192';
 
 export const I18N = {
   es: {
@@ -205,8 +205,9 @@ export const I18N = {
     foodie_offline: 'Sin conexión: esta receta se descarga la primera vez que la abres',
     search_ingredients: 'Ingredientes',
     search_web: (q) => `Buscar «${q}» en internet`,
-    search_no_results: 'No hay nada con ese nombre en tus recetas ni en los ingredientes.',
-    search_categories_empty: 'Cuando guardes recetas, aquí aparecerán por categorías: con lo que tienes, por ingrediente, tipo de plato y más.',
+    search_no_results: 'No hay recetas nuevas ni ingredientes con ese nombre. Tus recetas están en el Recetario.',
+    search_new_recipes: 'Recetas para descubrir',
+    search_categories_empty: 'Ya tienes todas las recetas de Foodie que encajan con tu perfil. Pronto habrá más.',
     ingview_add: '+ Añadir a Groceries',
     ingview_not_in_dictionary: 'No está en el diccionario',
     pantry_delete: 'Borrar',
@@ -483,8 +484,9 @@ export const I18N = {
     foodie_offline: 'Offline: this recipe downloads the first time you open it',
     search_ingredients: 'Ingredients',
     search_web: (q) => `Search the web for “${q}”`,
-    search_no_results: 'Nothing with that name in your recipes or ingredients.',
-    search_categories_empty: 'Once you save recipes, they will show up here by category: with what you have, by ingredient, type of dish and more.',
+    search_no_results: 'No new recipes or ingredients with that name. Your recipes are in the Cookbook.',
+    search_new_recipes: 'Recipes to discover',
+    search_categories_empty: 'You already have every Foodie recipe that fits your profile. More are coming.',
     ingview_add: '+ Add to Groceries',
     ingview_not_in_dictionary: 'Not in the dictionary',
     pantry_delete: 'Delete',
