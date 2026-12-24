@@ -1,30 +1,31 @@
-import { state } from './state.js?v=178';
-import { t } from './i18n.js?v=178';
-import { escapeHtml, normalizeText } from './utils.js?v=178';
-import { iconHtml } from './icons.js?v=178';
-import { getAllRecipes } from './db.js?v=178';
-import { getMissingIngredients } from './pantry.js?v=178';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=178';
-import { ingredientLines } from './organizer.js?v=178';
-import { searchRecipes } from './search.js?v=178';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=178';
-import { switchTab } from './navigation.js?v=178';
-import { openRecipeDetail } from './recipe-detail.js?v=178';
-import { openIngredientView } from './ingredient-view.js?v=178';
+import { state } from './state.js?v=179';
+import { t } from './i18n.js?v=179';
+import { escapeHtml, normalizeText } from './utils.js?v=179';
+import { iconHtml } from './icons.js?v=179';
+import { getAllRecipes } from './db.js?v=179';
+import { getMissingIngredients } from './pantry.js?v=179';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=179';
+import { ingredientLines } from './organizer.js?v=179';
+import { searchRecipes } from './search.js?v=179';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=179';
+import { switchTab } from './navigation.js?v=179';
+import { openRecipeDetail } from './recipe-detail.js?v=179';
+import { openIngredientView } from './ingredient-view.js?v=179';
 
 // =========================================================
 // BUSCAR: pestaña propia (también se abre desde el buscador de Inicio).
 // Sin teclado al abrir: se ven las categorías (data/categorias.json) y se
-// decide entre explorarlas o tocar el campo y escribir. Las categorías se
+// decide entre explorarlas o tocar el campo y escribir. Al escribir salen
+// sugerencias al instante; al elegir una (o pulsar Buscar) se abre una página
+// a pantalla completa (#view-busqueda): la de la categoría o la de resultados. Las categorías se
 // llenan hoy con tus recetas; están pensadas para el futuro recetario de
 // Foodie (campos cocina y momento), que entrará por getSearchRecipes().
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=178', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=179', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
-let currentCategory = null;
 let searchTimer = 0;
 
 function loadGroups() {
@@ -117,13 +118,24 @@ function sortForCategory(list) {
     .map((x) => x.rec);
 }
 
-// ----- Pintar -----
+// ----- Pestaña: categorías y sugerencias -----
+const LUPA = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>';
+
+function countOf(cat) {
+  return recipes.filter((r) => matches(r, cat.regla || {})).length;
+}
+
+async function findCategory(id) {
+  const groups = await loadGroups();
+  return groups.flatMap((g) => g.categorias).find((c) => c.id === id) || null;
+}
+
 async function renderCategories() {
   const body = el('search-view-body');
   const groups = await loadGroups();
   const html = groups.map((g) => {
     const tiles = g.categorias
-      .map((c) => ({ c, n: recipes.filter((r) => matches(r, c.regla || {})).length }))
+      .map((c) => ({ c, n: countOf(c) }))
       .filter((x) => x.n > 0)
       .map(({ c, n }) => `
         <button type="button" class="search-tile" data-category="${escapeHtml(c.id)}" style="--tile:${escapeHtml(c.color || '#ff6b00')}">
@@ -136,31 +148,71 @@ async function renderCategories() {
   body.innerHTML = html || `<p class="search-empty">${escapeHtml(t('search_categories_empty'))}</p>`;
 }
 
-async function renderCategory(id) {
+// Sugerencias mientras se escribe: lo escrito, categorías, recetas e
+// ingredientes que coinciden. Elegir una abre su página.
+async function renderSuggestions(query) {
+  const body = el('search-view-body');
+  const nq = normalizeText(query);
   const groups = await loadGroups();
-  const cat = groups.flatMap((g) => g.categorias).find((c) => c.id === id);
-  if (!cat) return renderCategories();
-  currentCategory = id;
-  const list = sortForCategory(recipes.filter((r) => matches(r, cat.regla || {})));
-  el('search-view-body').innerHTML = `
-    <button type="button" class="search-back" data-action="search-back"><span aria-hidden="true">‹</span> ${escapeHtml(t('search_back'))}</button>
-    <div class="search-category-head" style="--tile:${escapeHtml(cat.color || '#ff6b00')}">
-      <span class="search-category-icon" aria-hidden="true">${iconHtml(cat.emoji || '🍽️')}</span>
-      <div>
-        <h2 class="search-category-title">${escapeHtml(label(cat))}</h2>
-        <p class="search-category-count">${escapeHtml(t('search_count', list.length))}</p>
-      </div>
-    </div>
-    <div class="catalog-group-items">${list.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}</div>`;
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  if ((el('search-view-input')?.value || '').trim() !== query) return; // ya escribió otra cosa
+  const row = (kind, value, icon, text, note) => `
+    <button type="button" class="search-suggest" data-suggest="${kind}" data-value="${escapeHtml(value)}">
+      <span class="search-suggest-icon" aria-hidden="true">${icon}</span>
+      <span class="search-suggest-text">${escapeHtml(text)}</span>
+      ${note ? `<span class="search-suggest-note">${escapeHtml(note)}</span>` : ''}
+    </button>`;
+  const rows = [row('term', query, LUPA, query, '')];
+  groups.flatMap((g) => g.categorias)
+    .filter((c) => normalizeText(label(c)).includes(nq) && countOf(c) > 0)
+    .slice(0, 3)
+    .forEach((c) => rows.push(row('category', c.id, iconHtml(c.emoji || '🍽️'), label(c), t('search_kind_category'))));
+  searchRecipes(recipes, query).results.slice(0, 4)
+    .forEach((r) => rows.push(row('recipe', String(r.id), iconHtml('🍽️'), r.nombre || '', t('search_kind_recipe'))));
+  suggestIngredients(query, state.currentLang === 'en' ? 'en' : 'es', 4)
+    .forEach((x) => rows.push(row('term', x.name, iconHtml(x.emoji), x.name, t('search_kind_ingredient'))));
+  body.innerHTML = `<div class="search-suggest-list">${rows.join('')}</div>`;
 }
 
-function renderResults(query) {
-  const body = el('search-view-body');
-  const found = searchRecipes(recipes, query).results.slice(0, 30);
-  const ings = suggestIngredients(query, state.currentLang === 'en' ? 'en' : 'es', 8);
+function refresh() {
+  const q = (el('search-view-input')?.value || '').trim();
+  if (q) renderSuggestions(q);
+  else renderCategories();
+}
+
+// ----- Página a pantalla completa (#view-busqueda) -----
+function showPage(titleHtml, title, bodyHtml) {
+  const view = el('view-busqueda');
+  if (!view) return;
+  view.querySelector('.nav-bar-title').textContent = title;
+  view.querySelector('.large-title').innerHTML = titleHtml;
+  el('search-page-body').innerHTML = bodyHtml;
+  switchTab('busqueda');
+}
+
+const rowsHtml = (list) => `<div class="catalog-group-items">${list.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}</div>`;
+
+async function openCategoryPage(id) {
+  const cat = await findCategory(id);
+  if (!cat) return;
+  const list = sortForCategory(recipes.filter((r) => matches(r, cat.regla || {})));
+  const color = escapeHtml(cat.color || '#ff6b00');
+  showPage(`
+    <div class="search-page-hero" style="--tile:${color}">
+      <span class="search-page-hero-icon" aria-hidden="true">${iconHtml(cat.emoji || '🍽️')}</span>
+    </div>
+    <h1>${escapeHtml(label(cat))}</h1>
+    <p class="search-page-sub">${escapeHtml(t('search_count', list.length))}</p>`,
+  label(cat),
+  list.length ? rowsHtml(list) : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`);
+}
+
+function openResultsPage(query) {
+  const q = query.trim();
+  if (!q) return;
+  const found = searchRecipes(recipes, q).results.slice(0, 50);
+  const ings = suggestIngredients(q, state.currentLang === 'en' ? 'en' : 'es', 8);
   const recipesHtml = found.length
-    ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(t('search_your_recipes'))}</h2><div class="catalog-group-items">${found.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}</div></section>`
+    ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(t('search_your_recipes'))}</h2>${rowsHtml(found)}</section>`
     : '';
   const ingsHtml = ings.length
     ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(t('search_ingredients'))}</h2><div class="search-chips">${ings.map((x) => `
@@ -169,28 +221,21 @@ function renderResults(query) {
         </button>`).join('')}</div></section>`
     : '';
   const webHtml = `
-    <button type="button" class="search-web" data-action="search-web">
+    <button type="button" class="search-web" data-action="search-web" data-query="${escapeHtml(q)}">
       <span class="search-web-icon" aria-hidden="true">🌐</span>
-      <span>${escapeHtml(t('search_web', query))}</span>
+      <span>${escapeHtml(t('search_web', q))}</span>
     </button>`;
-  body.innerHTML = (recipesHtml || ingsHtml ? '' : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`) + recipesHtml + ingsHtml + webHtml;
-}
-
-function refresh() {
-  const q = (el('search-view-input')?.value || '').trim();
-  if (q) {
-    currentCategory = null;
-    renderResults(q);
-  } else if (currentCategory) {
-    renderCategory(currentCategory);
-  } else {
-    renderCategories();
-  }
+  showPage(`
+    <p class="search-page-kicker">${escapeHtml(t('search_results_for'))}</p>
+    <h1>${escapeHtml(q)}</h1>
+    <p class="search-page-sub">${escapeHtml(t('search_count', found.length))}</p>`,
+  q,
+  (recipesHtml || ingsHtml ? '' : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`) + recipesHtml + ingsHtml + webHtml);
 }
 
 // ----- Pestaña Buscar -----
-// Al entrar se vuelven a leer las recetas (pueden haber cambiado) y se
-// conserva lo que estabas viendo: la búsqueda o la categoría.
+// Al entrar se vuelven a leer las recetas (pueden haber cambiado); lo escrito
+// se conserva.
 export async function refreshSearchView() {
   if (!el('search-view-body')) return;
   await ingredientsReady;
@@ -203,7 +248,6 @@ export async function refreshSearchView() {
 export function openSearchView() {
   const input = el('search-view-input');
   if (input) input.value = '';
-  currentCategory = null;
   updateActive();
   switchTab('buscar');
   refreshSearchView();
@@ -223,6 +267,17 @@ function searchWeb(query) {
   executeRecipeSearch();
 }
 
+// Toques en recetas, ingredientes y búsqueda web (pestaña y página)
+function handleResultClick(e) {
+  const action = e.target.closest('[data-action]');
+  if (action?.dataset.action === 'search-web') { searchWeb(action.dataset.query || ''); return true; }
+  const chip = e.target.closest('[data-ingredient-id]');
+  if (chip) { openIngredientView(chip.dataset.ingredientText, chip.dataset.ingredientId); return true; }
+  const card = e.target.closest('[data-recipe-id]');
+  if (card) { openRecipeDetail(card.dataset.recipeId); return true; }
+  return false;
+}
+
 export function initSearchView() {
   const view = el('view-buscar');
   if (!view) return;
@@ -232,31 +287,38 @@ export function initSearchView() {
   // Cancelar: borra lo escrito, cierra el teclado y vuelve a las categorías
   view.querySelector('[data-action="search-cancel"]')?.addEventListener('click', () => {
     if (input) { input.value = ''; input.blur(); }
-    currentCategory = null;
     updateActive();
     refresh();
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
+  // Buscar en el teclado: página de resultados
   el('search-view-form')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    input?.blur(); // el teclado se cierra y se ven los resultados
+    const q = (input?.value || '').trim();
+    if (!q) return;
+    input?.blur();
+    openResultsPage(q);
   });
   input?.addEventListener('focus', updateActive);
   input?.addEventListener('blur', () => setTimeout(updateActive, 0));
   input?.addEventListener('input', () => {
     updateActive();
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(refresh, 120);
+    searchTimer = setTimeout(refresh, 60);
   });
   el('search-view-body')?.addEventListener('click', (e) => {
     const tile = e.target.closest('[data-category]');
-    if (tile) { renderCategory(tile.dataset.category); return; }
-    const action = e.target.closest('[data-action]')?.dataset.action;
-    if (action === 'search-back') { currentCategory = null; renderCategories(); window.scrollTo({ top: 0, behavior: 'instant' }); return; }
-    if (action === 'search-web') { searchWeb((input?.value || '').trim()); return; }
-    const chip = e.target.closest('[data-ingredient-id]');
-    if (chip) { openIngredientView(chip.dataset.ingredientText, chip.dataset.ingredientId); return; }
-    const card = e.target.closest('[data-recipe-id]');
-    if (card) openRecipeDetail(card.dataset.recipeId);
+    if (tile) { openCategoryPage(tile.dataset.category); return; }
+    const sug = e.target.closest('[data-suggest]');
+    if (sug) {
+      input?.blur();
+      const { suggest, value } = sug.dataset;
+      if (suggest === 'category') openCategoryPage(value);
+      else if (suggest === 'recipe') openRecipeDetail(value);
+      else openResultsPage(value);
+      return;
+    }
+    handleResultClick(e);
   });
+  el('search-page-body')?.addEventListener('click', handleResultClick);
 }

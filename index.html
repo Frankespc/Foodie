@@ -14,40 +14,40 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=178" />
-  <link rel="stylesheet" href="css/base.css?v=178" />
-  <link rel="stylesheet" href="css/catalog.css?v=178" />
-  <link rel="stylesheet" href="css/poster.css?v=178" />
-  <script type="module" src="js/main.js?v=178"></script>
-  <link rel="modulepreload" href="js/state.js?v=178" />
-  <link rel="modulepreload" href="js/i18n.js?v=178" />
-  <link rel="modulepreload" href="js/utils.js?v=178" />
-  <link rel="modulepreload" href="js/navigation.js?v=178" />
-  <link rel="modulepreload" href="js/ingredients.js?v=178" />
-  <link rel="preload" href="data/ingredientes.json?v=178" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=178" />
-  <link rel="preload" href="data/utensilios.json?v=178" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=178" />
-  <link rel="preload" href="data/medidas.json?v=178" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=178" />
-  <link rel="modulepreload" href="js/grammar.js?v=178" />
-  <link rel="modulepreload" href="js/converter.js?v=178" />
-  <link rel="modulepreload" href="js/translator.js?v=178" />
-  <link rel="modulepreload" href="js/pipeline.js?v=178" />
-  <link rel="modulepreload" href="js/search.js?v=178" />
-  <link rel="modulepreload" href="js/pantry.js?v=178" />
-  <link rel="modulepreload" href="js/swipe.js?v=178" />
-  <link rel="modulepreload" href="js/ingredient-view.js?v=178" />
-  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=178" />
-  <link rel="modulepreload" href="js/home-deck.js?v=178" />
-  <link rel="modulepreload" href="js/search-view.js?v=178" />
-  <link rel="modulepreload" href="js/icons.js?v=178" />
-  <link rel="modulepreload" href="js/db.js?v=178" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=178" />
-  <link rel="modulepreload" href="js/api.js?v=178" />
-  <link rel="modulepreload" href="js/cooking.js?v=178" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=178" />
-  <link rel="modulepreload" href="js/recipes.js?v=178" />
+  <link rel="stylesheet" href="css/tokens.css?v=179" />
+  <link rel="stylesheet" href="css/base.css?v=179" />
+  <link rel="stylesheet" href="css/catalog.css?v=179" />
+  <link rel="stylesheet" href="css/poster.css?v=179" />
+  <script type="module" src="js/main.js?v=179"></script>
+  <link rel="modulepreload" href="js/state.js?v=179" />
+  <link rel="modulepreload" href="js/i18n.js?v=179" />
+  <link rel="modulepreload" href="js/utils.js?v=179" />
+  <link rel="modulepreload" href="js/navigation.js?v=179" />
+  <link rel="modulepreload" href="js/ingredients.js?v=179" />
+  <link rel="preload" href="data/ingredientes.json?v=179" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=179" />
+  <link rel="preload" href="data/utensilios.json?v=179" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=179" />
+  <link rel="preload" href="data/medidas.json?v=179" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=179" />
+  <link rel="modulepreload" href="js/grammar.js?v=179" />
+  <link rel="modulepreload" href="js/converter.js?v=179" />
+  <link rel="modulepreload" href="js/translator.js?v=179" />
+  <link rel="modulepreload" href="js/pipeline.js?v=179" />
+  <link rel="modulepreload" href="js/search.js?v=179" />
+  <link rel="modulepreload" href="js/pantry.js?v=179" />
+  <link rel="modulepreload" href="js/swipe.js?v=179" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=179" />
+  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=179" />
+  <link rel="modulepreload" href="js/home-deck.js?v=179" />
+  <link rel="modulepreload" href="js/search-view.js?v=179" />
+  <link rel="modulepreload" href="js/icons.js?v=179" />
+  <link rel="modulepreload" href="js/db.js?v=179" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=179" />
+  <link rel="modulepreload" href="js/api.js?v=179" />
+  <link rel="modulepreload" href="js/cooking.js?v=179" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=179" />
+  <link rel="modulepreload" href="js/recipes.js?v=179" />
 </head>
 <body>
 
@@ -254,6 +254,20 @@
         <button type="button" class="search-view-cancel" data-action="search-cancel" data-i18n="search_cancel">Cancelar</button>
       </div>
       <div id="search-view-body" class="search-view-body"></div>
+    </main>
+
+    <!-- VISTA: PÁGINA DE BÚSQUEDA (categoría o resultados; js/search-view.js) -->
+    <main id="view-busqueda" class="app-view hidden">
+      <header class="nav-bar">
+        <span class="nav-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <span class="nav-bar-title" aria-hidden="true"></span>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="large-title"></div>
+      <div id="search-page-body" class="search-page-body"></div>
     </main>
 
     <main id="view-ajustes" class="app-view hidden">

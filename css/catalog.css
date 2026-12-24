@@ -936,13 +936,18 @@ main.app-view.view-underlay .catalog-bottom-fade {
   --nav-mist: var(--poster-bg);
 }
 
+#view-busqueda > .nav-bar {
+  --nav-mist: var(--bg);
+}
+
 /* Receta e ingrediente: neblina con desenfoque progresivo. Safari no
    respeta una máscara sobre un desenfoque (dejaba un corte), así que el
    desenfoque se hace con cinco capas sin máscara: la más fuerte solo arriba y
    las más suaves bajan más. Cada borde pasa de un desenfoque a otro casi
    igual y no se nota; encima, un velo del fondo que se desvanece. */
 .recipe-poster-page > .nav-bar::before,
-#view-ingrediente > .nav-bar::before {
+#view-ingrediente > .nav-bar::before,
+#view-busqueda > .nav-bar::before {
   inset: 0 0 -34px 0;
   background: linear-gradient(
     to bottom,
@@ -1795,56 +1800,6 @@ main.app-view.view-underlay .catalog-bottom-fade {
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
 }
 
-.search-back {
-  margin: var(--space-2) 0 0 -4px;
-  border: none;
-  background: none;
-  padding: 6px 4px;
-  font: inherit;
-  font-size: var(--font-body);
-  color: var(--orange-text);
-  cursor: pointer;
-}
-
-.search-back span {
-  font-size: 24px;
-  line-height: 0;
-  vertical-align: -2px;
-}
-
-.search-category-head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: var(--space-3) 2px var(--space-5);
-}
-
-.search-category-icon {
-  width: 56px;
-  height: 56px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-lg);
-  background: var(--tile);
-  font-size: 32px;
-}
-
-.search-category-title {
-  margin: 0;
-  font-size: var(--font-title1);
-  font-weight: var(--weight-heavy);
-  letter-spacing: -0.5px;
-  color: var(--text);
-}
-
-.search-category-count {
-  margin: 2px 0 0;
-  font-size: var(--font-subhead);
-  color: var(--muted);
-}
-
 .search-chips {
   display: flex;
   flex-wrap: wrap;
@@ -1897,4 +1852,111 @@ main.app-view.view-underlay .catalog-bottom-fade {
   font-size: var(--font-subhead);
   line-height: 1.45;
   color: var(--muted);
+}
+
+/* Sugerencias mientras se escribe (pestaña Buscar) */
+.search-suggest-list {
+  margin-top: var(--space-2);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.search-suggest {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 50px;
+  padding: 8px 16px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+
+.search-suggest + .search-suggest::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 52px;
+  right: 0;
+  height: 0.5px;
+  background: var(--sheet-line);
+}
+
+.search-suggest:active {
+  background: var(--pill-bg);
+}
+
+.search-suggest-icon {
+  width: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.search-suggest-icon svg {
+  stroke: var(--muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  fill: none;
+}
+
+.search-suggest-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-suggest-note {
+  flex-shrink: 0;
+  font-size: var(--font-footnote);
+  color: var(--muted);
+}
+
+/* Página de categoría o resultados (#view-busqueda) */
+.search-page-hero {
+  width: 72px;
+  height: 72px;
+  margin-bottom: var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tile) 92%, #fff) 0%, var(--tile) 55%, color-mix(in srgb, var(--tile) 78%, #000) 100%);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--tile) 35%, transparent);
+}
+
+.search-page-hero-icon {
+  font-size: 42px;
+}
+
+.search-page-kicker {
+  margin: 0 0 2px;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-semibold);
+  color: var(--orange-text);
+}
+
+.search-page-sub {
+  margin: 4px 0 0;
+  font-size: var(--font-subhead);
+  color: var(--muted);
+}
+
+.search-page-body {
+  padding: var(--space-2) 0 calc(40px + env(safe-area-inset-bottom));
+}
+
+.search-page-body > .search-group:first-child {
+  margin-top: var(--space-2);
 }

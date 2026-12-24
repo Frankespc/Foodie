@@ -1,4 +1,4 @@
-import { state } from './state.js?v=178';
+import { state } from './state.js?v=179';
 
 export const I18N = {
   es: {
@@ -176,8 +176,11 @@ export const I18N = {
     ingview_search: (name) => `Buscar recetas con ${name.toLocaleLowerCase()}`,
     ingview_added: '✓ Añadido a Groceries',
     search_title: 'Buscar',
+    search_results_for: 'Resultados para',
+    search_kind_category: 'Categoría',
+    search_kind_recipe: 'Receta',
+    search_kind_ingredient: 'Ingrediente',
     search_cancel: 'Cancelar',
-    search_back: 'Categorías',
     search_count: (n) => (n === 1 ? '1 receta' : `${n} recetas`),
     search_your_recipes: 'Tus recetas',
     search_ingredients: 'Ingredientes',
@@ -430,8 +433,11 @@ export const I18N = {
     ingview_search: (name) => `Find recipes with ${name.toLocaleLowerCase()}`,
     ingview_added: '✓ Added to Groceries',
     search_title: 'Search',
+    search_results_for: 'Results for',
+    search_kind_category: 'Category',
+    search_kind_recipe: 'Recipe',
+    search_kind_ingredient: 'Ingredient',
     search_cancel: 'Cancel',
-    search_back: 'Categories',
     search_count: (n) => (n === 1 ? '1 recipe' : `${n} recipes`),
     search_your_recipes: 'Your recipes',
     search_ingredients: 'Ingredients',
