@@ -1,5 +1,5 @@
-import { t } from './i18n.js?v=189';
-import { showToast, normalizeText } from './utils.js?v=189';
+import { t } from './i18n.js?v=190';
+import { showToast, normalizeText } from './utils.js?v=190';
 
 const DB_NAME = 'RecetarioDB';
 const DB_VERSION = 1;
@@ -115,10 +115,13 @@ export function deleteRecipeFromDB(id) {
 // En iPhone/iPad (y Android) se usa la hoja de compartir: desde ahí se puede
 // "Guardar en Archivos". La descarga directa no funciona bien en la app
 // instalada en la pantalla de inicio. En ordenadores se descarga como siempre.
-export async function exportDB() {
+// La copia lleva las recetas y el perfil: { foodie: 1, recetas: [...], perfil: {...} }.
+// Las copias antiguas eran solo la lista de recetas; se siguen pudiendo importar.
+export async function exportDB(perfil = null) {
   const recipes = await getAllRecipes();
   const name = `foodie-backup-${new Date().toISOString().slice(0, 10)}.json`;
-  const file = new File([JSON.stringify(recipes, null, 2)], name, { type: 'application/json' });
+  const data = { foodie: 1, recetas: recipes, perfil };
+  const file = new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' });
   // Solo móviles y tablets: muchos portátiles con Windows también dicen tener
   // pantalla táctil. El iPad con iPadOS se presenta como "Macintosh" táctil.
   const ua = navigator.userAgent;
@@ -143,17 +146,21 @@ export async function exportDB() {
 
 // Importa una copia sin duplicar: se salta las recetas que ya tienes (mismo id
 // de origen o mismo nombre), igual que al guardar una receta de internet.
-export async function importDB(event) {
+// Si la copia trae perfil, se pasa a onProfile (que lo combina con el actual
+// y dice si cambió algo).
+export async function importDB(event, { onProfile } = {}) {
   const file = event.target?.files?.[0];
   if (!file) return 0;
   try {
-    let list;
+    let data;
     try {
-      list = JSON.parse(await file.text());
+      data = JSON.parse(await file.text());
     } catch {
-      list = null;
+      data = null;
     }
-    const valid = Array.isArray(list) && list.length > 0
+    const list = Array.isArray(data) ? data : Array.isArray(data?.recetas) ? data.recetas : null;
+    const perfil = !Array.isArray(data) && data?.perfil && typeof data.perfil === 'object' ? data.perfil : null;
+    const valid = Array.isArray(list) && (list.length > 0 || perfil)
       && list.every((r) => r && typeof r === 'object' && typeof r.nombre === 'string' && r.nombre.trim());
     if (!valid) {
       showToast(t('toast_import_invalid'));
@@ -174,7 +181,9 @@ export async function importDB(event) {
       if (item.sourceId) sourceIds.add(item.sourceId);
       added++;
     }
-    showToast(t('toast_imported', added, list.length - added));
+    const profileChanged = perfil && onProfile ? onProfile(perfil) : false;
+    const msg = list.length ? t('toast_imported', added, list.length - added) : '';
+    showToast([msg, profileChanged ? t('toast_profile_imported') : ''].filter(Boolean).join(' · ') || t('toast_imported', 0, 0));
     return added;
   } finally {
     event.target.value = '';
