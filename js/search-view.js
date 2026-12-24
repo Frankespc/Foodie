@@ -1,16 +1,16 @@
-import { state } from './state.js?v=184';
-import { t } from './i18n.js?v=184';
-import { escapeHtml, normalizeText } from './utils.js?v=184';
-import { iconHtml } from './icons.js?v=184';
-import { getAllRecipes } from './db.js?v=184';
-import { getMissingIngredients } from './pantry.js?v=184';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=184';
-import { ingredientLines } from './organizer.js?v=184';
-import { searchRecipes } from './search.js?v=184';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=184';
-import { switchTab } from './navigation.js?v=184';
-import { openRecipeDetail } from './recipe-detail.js?v=184';
-import { openIngredientView } from './ingredient-view.js?v=184';
+import { state } from './state.js?v=185';
+import { t } from './i18n.js?v=185';
+import { escapeHtml, normalizeText } from './utils.js?v=185';
+import { iconHtml } from './icons.js?v=185';
+import { getAllRecipes } from './db.js?v=185';
+import { getMissingIngredients } from './pantry.js?v=185';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=185';
+import { ingredientLines } from './organizer.js?v=185';
+import { searchRecipes } from './search.js?v=185';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=185';
+import { switchTab } from './navigation.js?v=185';
+import { openRecipeDetail } from './recipe-detail.js?v=185';
+import { openIngredientView } from './ingredient-view.js?v=185';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -22,7 +22,7 @@ import { openIngredientView } from './ingredient-view.js?v=184';
 // Foodie (campos cocina y momento), que entrará por getSearchRecipes().
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=184', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=185', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -273,15 +273,6 @@ export function initSearchView() {
   const view = el('view-buscar');
   if (!view) return;
   const tabBtn = document.querySelector('#tab-bar [data-root-tab="buscar"]');
-  // Segundo toque en la pestaña (ya estando en Buscar): arriba y teclado
-  // abierto en el campo. El foco va dentro del mismo toque para que Safari
-  // del iPhone abra el teclado. Va en captura: antes de que la barra cambie
-  // de vista.
-  tabBtn?.addEventListener('click', () => {
-    if (state.currentView !== 'buscar') return;
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    el('search-view-input')?.focus();
-  }, true);
   tabBtn?.addEventListener('click', () => setTimeout(refreshSearchView, 0));
   const input = el('search-view-input');
   // Cancelar: borra lo escrito, cierra el teclado y vuelve a las categorías
