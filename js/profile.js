@@ -1,8 +1,8 @@
-import { state } from './state.js?v=189';
-import { t } from './i18n.js?v=189';
-import { escapeHtml } from './utils.js?v=189';
-import { iconHtml } from './icons.js?v=189';
-import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=189';
+import { state } from './state.js?v=190';
+import { t } from './i18n.js?v=190';
+import { escapeHtml } from './utils.js?v=190';
+import { iconHtml } from './icons.js?v=190';
+import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=190';
 
 // =========================================================
 // PERFIL: se guarda solo en este iPhone (localStorage), sin cuenta.
@@ -33,6 +33,20 @@ function saveProfile(p) {
   renderProfileSummary();
 }
 
+// Combina un perfil de una copia de seguridad con el actual: el nombre actual
+// se queda si ya hay uno; las listas se unen. Devuelve si cambió algo.
+export function mergeProfile(incoming) {
+  const p = getProfile();
+  const before = JSON.stringify(p);
+  const list = (x) => (Array.isArray(x) ? x.filter((v) => typeof v === 'string') : []);
+  if (!p.nombre && typeof incoming.nombre === 'string') p.nombre = incoming.nombre.trim().slice(0, 30);
+  for (const k of ['dietas', 'evitar', 'cocinas']) p[k] = [...new Set([...p[k], ...list(incoming[k])])];
+  if (JSON.stringify(p) === before) return false;
+  saveProfile(p);
+  renderProfilePage();
+  return true;
+}
+
 function update(fn) {
   const p = getProfile();
   fn(p);
@@ -43,7 +57,7 @@ function update(fn) {
 let dietsPromise = null;
 function loadDiets() {
   if (!dietsPromise) {
-    dietsPromise = fetch(new URL('../data/dietas.json?v=189', import.meta.url))
+    dietsPromise = fetch(new URL('../data/dietas.json?v=190', import.meta.url))
       .then((r) => r.json()).then((d) => d.dietas || [])
       .catch(() => { dietsPromise = null; return []; });
   }
@@ -53,7 +67,7 @@ function loadDiets() {
 let cuisinesPromise = null;
 function loadCuisines() {
   if (!cuisinesPromise) {
-    cuisinesPromise = fetch(new URL('../data/categorias.json?v=189', import.meta.url))
+    cuisinesPromise = fetch(new URL('../data/categorias.json?v=190', import.meta.url))
       .then((r) => r.json())
       .then((d) => (d.grupos || []).find((g) => g.id === 'cocina')?.categorias || [])
       .catch(() => { cuisinesPromise = null; return []; });

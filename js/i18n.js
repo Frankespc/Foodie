@@ -1,4 +1,4 @@
-import { state } from './state.js?v=189';
+import { state } from './state.js?v=190';
 
 export const I18N = {
   es: {
@@ -90,7 +90,7 @@ export const I18N = {
     units_metric: 'Métricas',
     units_imperial: 'Imperiales',
     units_original: 'Originales',
-    set_import_note: 'Al importar no se duplican las recetas que ya tienes.',
+    set_import_note: 'La copia incluye tus recetas y tu perfil. Al importar no se duplican las recetas que ya tienes.',
     app_version: (v) => `Foodie · versión ${v}`,
     set_conn_title: 'Atajos de Apple',
     set_read_lbl: '1. Atajo de lectura (lee Groceries y abre Foodie)',
@@ -100,7 +100,7 @@ export const I18N = {
     set_url_desc: 'Úsalo en tu atajo de lectura seguido de ?items=',
     btn_copy_url: 'Copiar enlace base',
     set_backup_title: 'Copia de seguridad',
-    btn_export: 'Exportar recetas',
+    btn_export: 'Exportar copia',
     btn_import: 'Importar copia',
     title_home: 'Foodie',
     title_cocinar: 'Recetario',
@@ -257,6 +257,7 @@ export const I18N = {
     toast_shortcuts_saved: 'Atajo guardado',
     toast_imported: (added, skipped) => added === 0 ? `Ninguna nueva: las ${skipped} ya estaban` : `Importadas ${added}${skipped ? ` · ${skipped} ya estaban` : ''}`,
     toast_import_invalid: 'Ese archivo no es una copia de Foodie',
+    toast_profile_imported: 'Perfil restaurado',
     toast_storage_fail: 'No se pudo guardar el cambio: no queda espacio para Foodie',
     toast_db_fail: 'No se pudieron abrir tus recetas. Cierra Foodie y vuelve a abrirla',
     toast_save_fail: 'No se pudo guardar la receta. Inténtalo de nuevo',
@@ -364,7 +365,7 @@ export const I18N = {
     units_metric: 'Metric',
     units_imperial: 'Imperial',
     units_original: 'Original',
-    set_import_note: 'Importing never duplicates recipes you already have.',
+    set_import_note: 'The backup includes your recipes and your profile. Importing never duplicates recipes you already have.',
     app_version: (v) => `Foodie · version ${v}`,
     set_conn_title: 'Apple Shortcuts',
     set_read_lbl: '1. Read shortcut (reads Groceries and opens Foodie)',
@@ -374,7 +375,7 @@ export const I18N = {
     set_url_desc: 'Use it in your read shortcut followed by ?items=',
     btn_copy_url: 'Copy base URL',
     set_backup_title: 'Backup',
-    btn_export: 'Export recipes',
+    btn_export: 'Export backup',
     btn_import: 'Import backup',
     title_home: 'Foodie',
     title_cocinar: 'Cookbook',
@@ -531,6 +532,7 @@ export const I18N = {
     toast_shortcuts_saved: 'Shortcut saved',
     toast_imported: (added, skipped) => added === 0 ? `Nothing new: all ${skipped} were already here` : `Imported ${added}${skipped ? ` · ${skipped} already here` : ''}`,
     toast_import_invalid: 'That file is not a Foodie backup',
+    toast_profile_imported: 'Profile restored',
     toast_storage_fail: 'Couldn’t save the change: Foodie is out of storage',
     toast_db_fail: 'Couldn’t open your recipes. Close Foodie and open it again',
     toast_save_fail: 'Couldn’t save the recipe. Please try again',
