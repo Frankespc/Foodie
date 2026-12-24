@@ -863,6 +863,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-home > .nav-bar,
 #view-cocinar > .nav-bar,
 #view-despensa > .nav-bar,
+#view-buscar > .nav-bar,
 #view-ajustes > .nav-bar {
   pointer-events: none;
 }
@@ -874,6 +875,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-home > .nav-bar .nav-bar-title,
 #view-cocinar > .nav-bar .nav-bar-title,
 #view-despensa > .nav-bar .nav-bar-title,
+#view-buscar > .nav-bar .nav-bar-title,
 #view-ajustes > .nav-bar .nav-bar-title {
   display: none;
 }
@@ -881,6 +883,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-home > .nav-bar::before,
 #view-cocinar > .nav-bar::before,
 #view-despensa > .nav-bar::before,
+#view-buscar > .nav-bar::before,
 #view-ajustes > .nav-bar::before {
   display: none;
 }
@@ -1675,41 +1678,26 @@ main.app-view.view-underlay .catalog-bottom-fade {
   text-overflow: ellipsis;
 }
 
-.search-view {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  background: var(--bg);
-  padding: 0 var(--page-x) calc(40px + env(safe-area-inset-bottom));
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-  transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s linear 0.25s;
-}
-
-.search-view.open {
-  opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s;
-}
-
-html.search-open body {
-  overflow: hidden;
-}
-
+/* Campo de búsqueda: se queda arriba al bajar por las categorías. «Cancelar»
+   solo aparece mientras se escribe (como en el iPhone). */
 .search-view-top {
   position: sticky;
-  top: 0;
+  top: env(safe-area-inset-top);
   z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--space-3);
   margin: 0 calc(-1 * var(--page-x));
-  padding: calc(env(safe-area-inset-top) + 10px) var(--page-x) 10px;
+  padding: 8px var(--page-x) 10px;
   background: var(--bg);
+}
+
+.search-view-cancel {
+  display: none;
+}
+
+#view-buscar.search-active .search-view-cancel {
+  display: block;
 }
 
 .search-view-box {
@@ -1726,7 +1714,7 @@ html.search-open body {
   fill: none;
 }
 
-.search-view-cancel {
+.search-view-top .search-view-cancel {
   border: none;
   background: none;
   padding: 8px 2px;

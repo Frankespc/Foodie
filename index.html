@@ -14,40 +14,40 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=176" />
-  <link rel="stylesheet" href="css/base.css?v=176" />
-  <link rel="stylesheet" href="css/catalog.css?v=176" />
-  <link rel="stylesheet" href="css/poster.css?v=176" />
-  <script type="module" src="js/main.js?v=176"></script>
-  <link rel="modulepreload" href="js/state.js?v=176" />
-  <link rel="modulepreload" href="js/i18n.js?v=176" />
-  <link rel="modulepreload" href="js/utils.js?v=176" />
-  <link rel="modulepreload" href="js/navigation.js?v=176" />
-  <link rel="modulepreload" href="js/ingredients.js?v=176" />
-  <link rel="preload" href="data/ingredientes.json?v=176" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=176" />
-  <link rel="preload" href="data/utensilios.json?v=176" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=176" />
-  <link rel="preload" href="data/medidas.json?v=176" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=176" />
-  <link rel="modulepreload" href="js/grammar.js?v=176" />
-  <link rel="modulepreload" href="js/converter.js?v=176" />
-  <link rel="modulepreload" href="js/translator.js?v=176" />
-  <link rel="modulepreload" href="js/pipeline.js?v=176" />
-  <link rel="modulepreload" href="js/search.js?v=176" />
-  <link rel="modulepreload" href="js/pantry.js?v=176" />
-  <link rel="modulepreload" href="js/swipe.js?v=176" />
-  <link rel="modulepreload" href="js/ingredient-view.js?v=176" />
-  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=176" />
-  <link rel="modulepreload" href="js/home-deck.js?v=176" />
-  <link rel="modulepreload" href="js/search-view.js?v=176" />
-  <link rel="modulepreload" href="js/icons.js?v=176" />
-  <link rel="modulepreload" href="js/db.js?v=176" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=176" />
-  <link rel="modulepreload" href="js/api.js?v=176" />
-  <link rel="modulepreload" href="js/cooking.js?v=176" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=176" />
-  <link rel="modulepreload" href="js/recipes.js?v=176" />
+  <link rel="stylesheet" href="css/tokens.css?v=177" />
+  <link rel="stylesheet" href="css/base.css?v=177" />
+  <link rel="stylesheet" href="css/catalog.css?v=177" />
+  <link rel="stylesheet" href="css/poster.css?v=177" />
+  <script type="module" src="js/main.js?v=177"></script>
+  <link rel="modulepreload" href="js/state.js?v=177" />
+  <link rel="modulepreload" href="js/i18n.js?v=177" />
+  <link rel="modulepreload" href="js/utils.js?v=177" />
+  <link rel="modulepreload" href="js/navigation.js?v=177" />
+  <link rel="modulepreload" href="js/ingredients.js?v=177" />
+  <link rel="preload" href="data/ingredientes.json?v=177" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=177" />
+  <link rel="preload" href="data/utensilios.json?v=177" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=177" />
+  <link rel="preload" href="data/medidas.json?v=177" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=177" />
+  <link rel="modulepreload" href="js/grammar.js?v=177" />
+  <link rel="modulepreload" href="js/converter.js?v=177" />
+  <link rel="modulepreload" href="js/translator.js?v=177" />
+  <link rel="modulepreload" href="js/pipeline.js?v=177" />
+  <link rel="modulepreload" href="js/search.js?v=177" />
+  <link rel="modulepreload" href="js/pantry.js?v=177" />
+  <link rel="modulepreload" href="js/swipe.js?v=177" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=177" />
+  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=177" />
+  <link rel="modulepreload" href="js/home-deck.js?v=177" />
+  <link rel="modulepreload" href="js/search-view.js?v=177" />
+  <link rel="modulepreload" href="js/icons.js?v=177" />
+  <link rel="modulepreload" href="js/db.js?v=177" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=177" />
+  <link rel="modulepreload" href="js/api.js?v=177" />
+  <link rel="modulepreload" href="js/cooking.js?v=177" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=177" />
+  <link rel="modulepreload" href="js/recipes.js?v=177" />
 </head>
 <body>
 
@@ -233,6 +233,26 @@
       <div id="ingredient-body"></div>
     </main>
 
+    <!-- VISTA: BUSCAR (pestaña; js/search-view.js) -->
+    <main id="view-buscar" class="app-view hidden">
+      <header class="nav-bar">
+        <span class="header-spacer" aria-hidden="true"></span>
+        <span class="nav-bar-title" data-i18n="search_title" aria-hidden="true">Buscar</span>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="large-title">
+        <h1 data-i18n="search_title">Buscar</h1>
+      </div>
+      <div class="search-view-top">
+        <form id="search-view-form" class="catalog-search-box search-view-box" role="search">
+          <svg class="search-view-lupa" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="search" id="search-view-input" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" />
+        </form>
+        <button type="button" class="search-view-cancel" data-action="search-cancel" data-i18n="search_cancel">Cancelar</button>
+      </div>
+      <div id="search-view-body" class="search-view-body"></div>
+    </main>
+
     <main id="view-ajustes" class="app-view hidden">
       <header class="nav-bar">
         <span class="header-spacer" aria-hidden="true"></span>
@@ -348,23 +368,15 @@
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       <span data-i18n="nav_groceries">Groceries</span>
     </button>
+    <button type="button" class="tab-bar-btn" data-root-tab="buscar">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg>
+      <span data-i18n="tab_search">Buscar</span>
+    </button>
     <button type="button" class="tab-bar-btn" data-root-tab="ajustes">
       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       <span data-i18n="title_ajustes">Ajustes</span>
     </button>
   </nav>
-
-  <!-- BUSCAR: categorías y búsqueda a pantalla completa (js/search-view.js) -->
-  <div id="search-view" class="search-view" role="dialog" aria-modal="true" aria-label="Buscar" data-i18n-aria="search_title" aria-hidden="true">
-    <div class="search-view-top">
-      <form id="search-view-form" class="catalog-search-box search-view-box" role="search">
-        <svg class="search-view-lupa" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-        <input type="search" id="search-view-input" data-i18n-placeholder="rec_placeholder" placeholder="Buscar platillo o ingrediente..." enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" />
-      </form>
-      <button type="button" class="search-view-cancel" data-action="search-cancel" data-i18n="search_cancel">Cancelar</button>
-    </div>
-    <div id="search-view-body" class="search-view-body"></div>
-  </div>
 
   <!-- NUEVA RECETA: hoja que sube desde abajo (js/new-recipe-sheet.js) -->
   <div id="sheet-backdrop" class="sheet-backdrop" aria-hidden="true"></div>
