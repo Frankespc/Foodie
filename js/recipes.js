@@ -1,15 +1,15 @@
-import { state } from './state.js?v=185';
-import { t } from './i18n.js?v=185';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=185';
-import { iconHtml } from './icons.js?v=185';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=185';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=185';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=185';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=185';
-import { searchRecipes } from './search.js?v=185';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=185';
-import { renderHomeSections } from './home.js?v=185';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=185';
+import { state } from './state.js?v=186';
+import { t } from './i18n.js?v=186';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=186';
+import { iconHtml } from './icons.js?v=186';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=186';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=186';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=186';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=186';
+import { searchRecipes } from './search.js?v=186';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=186';
+import { renderHomeSections } from './home.js?v=186';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=186';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -115,13 +115,16 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [])
   const statusHtml = ready
     ? `<span class="status-ready"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</span>`
     : escapeHtml(t('status_missing', missing.length));
-  const subLine = [rec.isWeb ? escapeHtml(t('web_label')) : '', escapeHtml(metaParts.join(' · ')), statusHtml].filter(Boolean).join(' · ');
+  const originLabel = rec.isFoodie ? t('foodie_label') : rec.isWeb ? t('web_label') : '';
+  const subLine = [originLabel ? escapeHtml(originLabel) : '', escapeHtml(metaParts.join(' · ')), statusHtml].filter(Boolean).join(' · ');
 
   const mediaHtml = rec.imagen
     ? `<img class="catalog-item-thumb" ${thumbImgAttrs(rec.imagen, 52)} alt="${escapeHtml(rec.nombre)}" loading="lazy" />`
     : `<div class="catalog-item-badge" aria-hidden="true">${iconHtml('🍽️')}</div>`;
 
-  const dataAttr = rec.isWeb
+  const dataAttr = rec.isFoodie
+    ? `data-foodie-id="${escapeHtml(rec.id)}"`
+    : rec.isWeb
     ? `data-web-index="${indexInWeb}"`
     : `data-recipe-id="${rec.id}"`;
 
