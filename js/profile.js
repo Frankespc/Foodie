@@ -1,8 +1,9 @@
-import { state } from './state.js?v=190';
-import { t } from './i18n.js?v=190';
-import { escapeHtml } from './utils.js?v=190';
-import { iconHtml } from './icons.js?v=190';
-import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=190';
+import { state } from './state.js?v=191';
+import { t } from './i18n.js?v=191';
+import { escapeHtml } from './utils.js?v=191';
+import { iconHtml } from './icons.js?v=191';
+import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=191';
+import { switchTab } from './navigation.js?v=191';
 
 // =========================================================
 // PERFIL: se guarda solo en este iPhone (localStorage), sin cuenta.
@@ -57,7 +58,7 @@ function update(fn) {
 let dietsPromise = null;
 function loadDiets() {
   if (!dietsPromise) {
-    dietsPromise = fetch(new URL('../data/dietas.json?v=190', import.meta.url))
+    dietsPromise = fetch(new URL('../data/dietas.json?v=191', import.meta.url))
       .then((r) => r.json()).then((d) => d.dietas || [])
       .catch(() => { dietsPromise = null; return []; });
   }
@@ -67,7 +68,7 @@ function loadDiets() {
 let cuisinesPromise = null;
 function loadCuisines() {
   if (!cuisinesPromise) {
-    cuisinesPromise = fetch(new URL('../data/categorias.json?v=190', import.meta.url))
+    cuisinesPromise = fetch(new URL('../data/categorias.json?v=191', import.meta.url))
       .then((r) => r.json())
       .then((d) => (d.grupos || []).find((g) => g.id === 'cocina')?.categorias || [])
       .catch(() => { cuisinesPromise = null; return []; });
@@ -102,71 +103,96 @@ export async function getProfileMatcher() {
   };
 }
 
-// ----- Avatar y nombre -----
-// Avatar (Inicio y cabecera del perfil) y nombre bajo el avatar.
-export function renderProfileSummary() {
+// ----- Avatar, nombre y filas de «Mis gustos» -----
+const ingName = (id) => {
+  const ing = getIngredient(id);
+  const name = ing ? (state.currentLang === 'en' ? ing.en : ing.es) : id;
+  return name.charAt(0).toLocaleUpperCase() + name.slice(1);
+};
+
+export async function renderProfileSummary() {
   const p = getProfile();
   const initial = (p.nombre || '').trim().charAt(0).toLocaleUpperCase();
   document.querySelectorAll('[data-profile-avatar]').forEach((a) => {
     a.textContent = initial;
     a.classList.toggle('profile-avatar-empty', !initial);
   });
-  const name = document.getElementById('profile-hero-name');
-  if (name) name.textContent = p.nombre.trim() || t('profile_setup');
+  const input = document.getElementById('profile-name');
+  if (input && document.activeElement !== input) input.value = p.nombre;
+
+  // Lo elegido, a la derecha de cada fila («Vegetariano, Sin gluten»).
+  const [diets, cuisines] = await Promise.all([loadDiets(), loadCuisines(), ingredientsReady]);
+  const values = {
+    dietas: diets.filter((d) => p.dietas.includes(d.id)).map(label),
+    evitar: p.evitar.map(ingName),
+    cocinas: cuisines.filter((c) => p.cocinas.includes(c.id)).map(label),
+  };
+  for (const [kind, list] of Object.entries(values)) {
+    const el = document.querySelector(`[data-pref-value="${kind}"]`);
+    if (el) el.textContent = list.length ? list.join(', ') : t('profile_none');
+  }
 }
 
-// ----- Página Perfil -----
-export async function renderProfilePage() {
-  const body = document.getElementById('profile-body');
-  if (!body) return;
+// ----- Páginas de cada gusto -----
+let currentPref = null;
+const PREF_TITLE = { dietas: 'profile_diets', evitar: 'profile_avoid', cocinas: 'profile_cuisines' };
+
+async function renderPref() {
+  const body = document.getElementById('pref-body');
+  if (!body || !currentPref) return;
+  const title = t(PREF_TITLE[currentPref]);
+  document.getElementById('pref-title').textContent = title;
+  document.getElementById('pref-nav-title').textContent = title;
   const [diets, cuisines] = await Promise.all([loadDiets(), loadCuisines(), ingredientsReady]);
   const p = getProfile();
-  const avoidChips = p.evitar.map((id) => {
-    const ing = getIngredient(id);
-    const name = ing ? (state.currentLang === 'en' ? ing.en : ing.es) : id;
-    return `<button type="button" class="profile-chip profile-chip-on" data-avoid-remove="${escapeHtml(id)}">
-      <span>${escapeHtml(name.charAt(0).toLocaleUpperCase() + name.slice(1))}</span><span class="profile-chip-x" aria-hidden="true">×</span></button>`;
-  }).join('');
-  body.innerHTML = `
-    <div class="settings-group-title">${escapeHtml(t('profile_name'))}</div>
-    <div class="settings-group">
-      <label class="settings-row">
-        <input id="profile-name" class="profile-input" type="text" maxlength="30" autocomplete="given-name"
-          placeholder="${escapeHtml(t('profile_name_ph'))}" value="${escapeHtml(p.nombre)}">
-      </label>
-    </div>
-    <p class="settings-footnote">${escapeHtml(t('profile_name_note'))}</p>
 
-    <div class="settings-group-title">${escapeHtml(t('profile_diets'))}</div>
-    <div class="settings-group">
-      ${diets.map((d) => `
-        <label class="settings-row">
-          <span class="profile-emoji" aria-hidden="true">${iconHtml(d.emoji)}</span>
-          <span class="settings-label">${escapeHtml(label(d))}</span>
-          <input type="checkbox" switch class="profile-switch" data-diet="${escapeHtml(d.id)}" ${p.dietas.includes(d.id) ? 'checked' : ''}>
-        </label>`).join('')}
-    </div>
-    <p class="settings-footnote">${escapeHtml(t('profile_diets_note'))}</p>
+  if (currentPref === 'dietas') {
+    body.innerHTML = `
+      <div class="settings-group">
+        ${diets.map((d) => `
+          <label class="settings-row">
+            <span class="profile-emoji" aria-hidden="true">${iconHtml(d.emoji)}</span>
+            <span class="settings-label">${escapeHtml(label(d))}</span>
+            <input type="checkbox" switch class="profile-switch" data-diet="${escapeHtml(d.id)}" ${p.dietas.includes(d.id) ? 'checked' : ''}>
+          </label>`).join('')}
+      </div>
+      <p class="settings-footnote">${escapeHtml(t('profile_diets_note'))}</p>`;
+  } else if (currentPref === 'evitar') {
+    const chips = p.evitar.map((id) => `
+      <button type="button" class="profile-chip profile-chip-on" data-avoid-remove="${escapeHtml(id)}">
+        <span>${escapeHtml(ingName(id))}</span><span class="profile-chip-x" aria-hidden="true">×</span></button>`).join('');
+    body.innerHTML = `
+      <div class="settings-group profile-avoid">
+        <label class="settings-row profile-avoid-row">
+          <input id="profile-avoid-input" class="profile-input" type="text" autocomplete="off" enterkeyhint="done"
+            placeholder="${escapeHtml(t('profile_avoid_ph'))}">
+        </label>
+        <div id="profile-avoid-suggest"></div>
+      </div>
+      ${chips ? `<div class="profile-chips profile-avoid-list">${chips}</div>` : ''}
+      <p class="settings-footnote">${escapeHtml(t('profile_avoid_note'))}</p>`;
+  } else {
+    body.innerHTML = `
+      <div class="profile-chips profile-cuisines">
+        ${cuisines.map((c) => `
+          <button type="button" class="profile-chip ${p.cocinas.includes(c.id) ? 'profile-chip-on' : ''}" data-cuisine="${escapeHtml(c.id)}" aria-pressed="${p.cocinas.includes(c.id)}">
+            <span class="profile-chip-emoji" aria-hidden="true">${iconHtml(c.emoji)}</span><span>${escapeHtml(label(c))}</span>
+          </button>`).join('')}
+      </div>
+      <p class="settings-footnote">${escapeHtml(t('profile_cuisines_note'))}</p>`;
+  }
+}
 
-    <div class="settings-group-title">${escapeHtml(t('profile_avoid'))}</div>
-    <div class="settings-group profile-avoid">
-      ${avoidChips ? `<div class="profile-chips">${avoidChips}</div>` : ''}
-      <label class="settings-row profile-avoid-row">
-        <input id="profile-avoid-input" class="profile-input" type="text" autocomplete="off" enterkeyhint="done"
-          placeholder="${escapeHtml(t('profile_avoid_ph'))}">
-      </label>
-      <div id="profile-avoid-suggest"></div>
-    </div>
-    <p class="settings-footnote">${escapeHtml(t('profile_avoid_note'))}</p>
+function openPref(kind) {
+  currentPref = kind;
+  renderPref();
+  switchTab('preferencia');
+}
 
-    <div class="settings-group-title">${escapeHtml(t('profile_cuisines'))}</div>
-    <div class="profile-chips profile-cuisines">
-      ${cuisines.map((c) => `
-        <button type="button" class="profile-chip ${p.cocinas.includes(c.id) ? 'profile-chip-on' : ''}" data-cuisine="${escapeHtml(c.id)}" aria-pressed="${p.cocinas.includes(c.id)}">
-          <span class="profile-chip-emoji" aria-hidden="true">${iconHtml(c.emoji)}</span><span>${escapeHtml(label(c))}</span>
-        </button>`).join('')}
-    </div>
-    <p class="settings-footnote">${escapeHtml(t('profile_cuisines_note'))} ${escapeHtml(t('profile_private'))}</p>`;
+// Al cambiar de idioma o importar una copia.
+export function renderProfilePage() {
+  renderProfileSummary();
+  renderPref();
 }
 
 function renderAvoidSuggestions(text) {
@@ -183,19 +209,26 @@ function renderAvoidSuggestions(text) {
 
 export function initProfile() {
   renderProfileSummary();
-  renderProfilePage();
-  const body = document.getElementById('profile-body');
+
+  // Nombre: se escribe directamente bajo el avatar.
+  const nameInput = document.getElementById('profile-name');
+  let nameTimer;
+  nameInput?.addEventListener('input', () => {
+    clearTimeout(nameTimer);
+    const value = nameInput.value.trim();
+    nameTimer = setTimeout(() => update((p) => { p.nombre = value; }), 250);
+  });
+  nameInput?.addEventListener('keydown', (e) => { if (e.key === 'Enter') nameInput.blur(); });
+
+  document.querySelectorAll('[data-pref]').forEach((row) => {
+    row.addEventListener('click', () => openPref(row.dataset.pref));
+  });
+
+  const body = document.getElementById('pref-body');
   if (!body) return;
 
-  let nameTimer;
   body.addEventListener('input', (e) => {
-    if (e.target.id === 'profile-name') {
-      clearTimeout(nameTimer);
-      const value = e.target.value.trim();
-      nameTimer = setTimeout(() => update((p) => { p.nombre = value; }), 250);
-    } else if (e.target.id === 'profile-avoid-input') {
-      renderAvoidSuggestions(e.target.value);
-    }
+    if (e.target.id === 'profile-avoid-input') renderAvoidSuggestions(e.target.value);
   });
 
   body.addEventListener('change', (e) => {
@@ -213,10 +246,10 @@ export function initProfile() {
     const cuisine = e.target.closest('[data-cuisine]');
     if (add) {
       update((p) => { if (!p.evitar.includes(add.dataset.avoidAdd)) p.evitar.push(add.dataset.avoidAdd); });
-      renderProfilePage().then(() => document.getElementById('profile-avoid-input')?.focus());
+      renderPref().then(() => document.getElementById('profile-avoid-input')?.focus());
     } else if (remove) {
       update((p) => { p.evitar = p.evitar.filter((id) => id !== remove.dataset.avoidRemove); });
-      renderProfilePage();
+      renderPref();
     } else if (cuisine) {
       const id = cuisine.dataset.cuisine;
       update((p) => {
