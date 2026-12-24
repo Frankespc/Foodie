@@ -956,10 +956,64 @@ html.no-apple .apple-only {
   margin: var(--space-2) 0 var(--space-2);
 }
 
-.profile-hero-name {
+/* El nombre se escribe directamente bajo el avatar */
+.profile-hero-input {
+  width: 100%;
+  max-width: 280px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
   font-size: var(--font-title2);
   font-weight: var(--weight-bold);
-  color: var(--text);
+  text-align: center;
+  outline: none;
+  padding: 4px 0;
+  border-radius: var(--radius-sm, 10px);
+}
+
+.profile-hero-input::placeholder {
+  color: var(--muted);
+  font-weight: var(--weight-semibold);
+}
+
+.profile-hero-input:focus {
+  background: var(--card);
+}
+
+.profile-hero-note {
+  font-size: var(--font-caption);
+  color: var(--muted);
+  margin-top: -6px;
+}
+
+/* Lo elegido, a la derecha de la fila */
+[data-pref] > .settings-label {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.settings-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-callout);
+  color: var(--muted);
+}
+
+.settings-value + .settings-chevron {
+  margin-left: 0;
+}
+
+.settings-icon-red { background: #ff3b30; }
+.settings-icon-purple { background: #af52de; }
+
+.profile-avoid-list {
+  margin: var(--space-3, 12px) 2px 0;
 }
 
 /* Botón de Inicio (arriba a la derecha): el avatar */
@@ -1095,10 +1149,6 @@ html.no-apple .apple-only {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.profile-avoid > .profile-chips {
-  padding: 12px 14px 4px;
 }
 
 .profile-avoid-row + #profile-avoid-suggest:not(:empty) {

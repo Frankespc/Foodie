@@ -1,4 +1,4 @@
-import { state } from './state.js?v=190';
+import { state } from './state.js?v=191';
 
 export const I18N = {
   es: {
@@ -191,6 +191,9 @@ export const I18N = {
     profile_name: 'Nombre',
     profile_name_ph: 'Tu nombre',
     profile_name_note: 'Para saludarte en Inicio.',
+    profile_tastes: 'Mis gustos',
+    profile_tastes_note: 'Buscar oculta las recetas de Foodie que no encajan y pone primero tus cocinas. Tus recetas siempre se ven.',
+    profile_none: 'Ninguno',
     profile_diets: 'Dieta y alergias',
     profile_diets_note: 'Buscar oculta las recetas de Foodie que no encajan. Tus recetas siempre se ven.',
     profile_avoid: 'No me gusta',
@@ -466,6 +469,9 @@ export const I18N = {
     profile_name: 'Name',
     profile_name_ph: 'Your name',
     profile_name_note: 'So Home can greet you.',
+    profile_tastes: 'My tastes',
+    profile_tastes_note: 'Search hides Foodie recipes that don\'t fit and shows your cuisines first. Your own recipes always show.',
+    profile_none: 'None',
     profile_diets: 'Diet and allergies',
     profile_diets_note: 'Search hides Foodie recipes that don\'t fit. Your own recipes always show.',
     profile_avoid: 'Dislikes',

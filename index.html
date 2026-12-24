@@ -14,42 +14,42 @@
   <title>Foodie</title>
   <!-- Estilos enlazados uno a uno (no con @import) y módulos JS precargados:
        así el navegador lo pide todo a la vez en lugar de en cadena. -->
-  <link rel="stylesheet" href="css/tokens.css?v=190" />
-  <link rel="stylesheet" href="css/base.css?v=190" />
-  <link rel="stylesheet" href="css/catalog.css?v=190" />
-  <link rel="stylesheet" href="css/poster.css?v=190" />
-  <script type="module" src="js/main.js?v=190"></script>
-  <link rel="modulepreload" href="js/state.js?v=190" />
-  <link rel="modulepreload" href="js/i18n.js?v=190" />
-  <link rel="modulepreload" href="js/utils.js?v=190" />
-  <link rel="modulepreload" href="js/navigation.js?v=190" />
-  <link rel="modulepreload" href="js/ingredients.js?v=190" />
-  <link rel="preload" href="data/ingredientes.json?v=190" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/utensils.js?v=190" />
-  <link rel="preload" href="data/utensilios.json?v=190" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/measures.js?v=190" />
-  <link rel="preload" href="data/medidas.json?v=190" as="fetch" crossorigin="anonymous" />
-  <link rel="modulepreload" href="js/cleaner.js?v=190" />
-  <link rel="modulepreload" href="js/grammar.js?v=190" />
-  <link rel="modulepreload" href="js/converter.js?v=190" />
-  <link rel="modulepreload" href="js/translator.js?v=190" />
-  <link rel="modulepreload" href="js/pipeline.js?v=190" />
-  <link rel="modulepreload" href="js/search.js?v=190" />
-  <link rel="modulepreload" href="js/pantry.js?v=190" />
-  <link rel="modulepreload" href="js/swipe.js?v=190" />
-  <link rel="modulepreload" href="js/ingredient-view.js?v=190" />
-  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=190" />
-  <link rel="modulepreload" href="js/home-deck.js?v=190" />
-  <link rel="modulepreload" href="js/search-view.js?v=190" />
-  <link rel="modulepreload" href="js/foodie-recipes.js?v=190" />
-  <link rel="modulepreload" href="js/profile.js?v=190" />
-  <link rel="modulepreload" href="js/icons.js?v=190" />
-  <link rel="modulepreload" href="js/db.js?v=190" />
-  <link rel="modulepreload" href="js/wikilibros.js?v=190" />
-  <link rel="modulepreload" href="js/api.js?v=190" />
-  <link rel="modulepreload" href="js/cooking.js?v=190" />
-  <link rel="modulepreload" href="js/shortcuts.js?v=190" />
-  <link rel="modulepreload" href="js/recipes.js?v=190" />
+  <link rel="stylesheet" href="css/tokens.css?v=191" />
+  <link rel="stylesheet" href="css/base.css?v=191" />
+  <link rel="stylesheet" href="css/catalog.css?v=191" />
+  <link rel="stylesheet" href="css/poster.css?v=191" />
+  <script type="module" src="js/main.js?v=191"></script>
+  <link rel="modulepreload" href="js/state.js?v=191" />
+  <link rel="modulepreload" href="js/i18n.js?v=191" />
+  <link rel="modulepreload" href="js/utils.js?v=191" />
+  <link rel="modulepreload" href="js/navigation.js?v=191" />
+  <link rel="modulepreload" href="js/ingredients.js?v=191" />
+  <link rel="preload" href="data/ingredientes.json?v=191" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/utensils.js?v=191" />
+  <link rel="preload" href="data/utensilios.json?v=191" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/measures.js?v=191" />
+  <link rel="preload" href="data/medidas.json?v=191" as="fetch" crossorigin="anonymous" />
+  <link rel="modulepreload" href="js/cleaner.js?v=191" />
+  <link rel="modulepreload" href="js/grammar.js?v=191" />
+  <link rel="modulepreload" href="js/converter.js?v=191" />
+  <link rel="modulepreload" href="js/translator.js?v=191" />
+  <link rel="modulepreload" href="js/pipeline.js?v=191" />
+  <link rel="modulepreload" href="js/search.js?v=191" />
+  <link rel="modulepreload" href="js/pantry.js?v=191" />
+  <link rel="modulepreload" href="js/swipe.js?v=191" />
+  <link rel="modulepreload" href="js/ingredient-view.js?v=191" />
+  <link rel="modulepreload" href="js/new-recipe-sheet.js?v=191" />
+  <link rel="modulepreload" href="js/home-deck.js?v=191" />
+  <link rel="modulepreload" href="js/search-view.js?v=191" />
+  <link rel="modulepreload" href="js/foodie-recipes.js?v=191" />
+  <link rel="modulepreload" href="js/profile.js?v=191" />
+  <link rel="modulepreload" href="js/icons.js?v=191" />
+  <link rel="modulepreload" href="js/db.js?v=191" />
+  <link rel="modulepreload" href="js/wikilibros.js?v=191" />
+  <link rel="modulepreload" href="js/api.js?v=191" />
+  <link rel="modulepreload" href="js/cooking.js?v=191" />
+  <link rel="modulepreload" href="js/shortcuts.js?v=191" />
+  <link rel="modulepreload" href="js/recipes.js?v=191" />
 </head>
 <body>
 
@@ -263,6 +263,20 @@
       <div id="search-page-body" class="search-page-body"></div>
     </main>
 
+    <main id="view-preferencia" class="app-view hidden">
+      <header class="nav-bar">
+        <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
+          <span class="nav-chevron">‹</span>
+        </button>
+        <span id="pref-nav-title" class="nav-bar-title" aria-hidden="true"></span>
+        <span class="header-spacer" aria-hidden="true"></span>
+      </header>
+      <div class="large-title">
+        <h1 id="pref-title"></h1>
+      </div>
+      <div id="pref-body"></div>
+    </main>
+
     <main id="view-ajustes" class="app-view hidden">
       <header class="nav-bar">
         <button type="button" class="back-btn" data-action="go-back" data-i18n-aria="aria_back" aria-label="Volver">
@@ -278,9 +292,39 @@
       <!-- PERFIL (js/profile.js) -->
       <div class="profile-hero">
         <span class="profile-avatar profile-avatar-lg profile-avatar-empty" data-profile-avatar aria-hidden="true"></span>
-        <span id="profile-hero-name" class="profile-hero-name"></span>
+        <input id="profile-name" class="profile-hero-input" type="text" maxlength="30" autocomplete="given-name" enterkeyhint="done"
+          data-i18n-placeholder="profile_name_ph" placeholder="Tu nombre" data-i18n-aria="profile_name" aria-label="Nombre">
+        <span class="profile-hero-note" data-i18n="profile_name_note">Para saludarte en Inicio.</span>
       </div>
-      <div id="profile-body"></div>
+
+      <div class="settings-group-title" data-i18n="profile_tastes">Mis gustos</div>
+      <div class="settings-group">
+          <button type="button" class="settings-row settings-row-button" data-pref="dietas">
+            <span class="settings-icon settings-icon-green" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span class="settings-label" data-i18n="profile_diets">Dieta y alergias</span>
+            <span class="settings-value" data-pref-value="dietas"></span>
+            <svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="settings-row settings-row-button" data-pref="evitar">
+            <span class="settings-icon settings-icon-red" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></svg>
+            </span>
+            <span class="settings-label" data-i18n="profile_avoid">No me gusta</span>
+            <span class="settings-value" data-pref-value="evitar"></span>
+            <svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="settings-row settings-row-button" data-pref="cocinas">
+            <span class="settings-icon settings-icon-purple" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <span class="settings-label" data-i18n="profile_cuisines">Cocinas favoritas</span>
+            <span class="settings-value" data-pref-value="cocinas"></span>
+            <svg class="settings-chevron" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+      </div>
+      <p class="settings-footnote" data-i18n="profile_tastes_note">Buscar oculta las recetas de Foodie que no encajan y pone primero tus cocinas. Tus recetas siempre se ven.</p>
 
       <!-- GENERAL -->
       <div class="settings-group-title" data-i18n="set_group_general">General</div>
