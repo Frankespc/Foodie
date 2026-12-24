@@ -1,8 +1,8 @@
-import { state } from './state.js?v=188';
-import { t } from './i18n.js?v=188';
-import { escapeHtml } from './utils.js?v=188';
-import { iconHtml } from './icons.js?v=188';
-import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=188';
+import { state } from './state.js?v=189';
+import { t } from './i18n.js?v=189';
+import { escapeHtml } from './utils.js?v=189';
+import { iconHtml } from './icons.js?v=189';
+import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=189';
 
 // =========================================================
 // PERFIL: se guarda solo en este iPhone (localStorage), sin cuenta.
@@ -43,7 +43,7 @@ function update(fn) {
 let dietsPromise = null;
 function loadDiets() {
   if (!dietsPromise) {
-    dietsPromise = fetch(new URL('../data/dietas.json?v=188', import.meta.url))
+    dietsPromise = fetch(new URL('../data/dietas.json?v=189', import.meta.url))
       .then((r) => r.json()).then((d) => d.dietas || [])
       .catch(() => { dietsPromise = null; return []; });
   }
@@ -53,7 +53,7 @@ function loadDiets() {
 let cuisinesPromise = null;
 function loadCuisines() {
   if (!cuisinesPromise) {
-    cuisinesPromise = fetch(new URL('../data/categorias.json?v=188', import.meta.url))
+    cuisinesPromise = fetch(new URL('../data/categorias.json?v=189', import.meta.url))
       .then((r) => r.json())
       .then((d) => (d.grupos || []).find((g) => g.id === 'cocina')?.categorias || [])
       .catch(() => { cuisinesPromise = null; return []; });
@@ -88,18 +88,17 @@ export async function getProfileMatcher() {
   };
 }
 
-// ----- Ajustes: fila del perfil -----
+// ----- Avatar y nombre -----
+// Avatar (Inicio y cabecera del perfil) y nombre bajo el avatar.
 export function renderProfileSummary() {
   const p = getProfile();
-  const name = document.getElementById('profile-summary-name');
-  const sub = document.getElementById('profile-summary-sub');
-  const avatar = document.getElementById('profile-avatar');
-  if (!name) return;
-  name.textContent = p.nombre || t('profile_title');
-  const n = p.dietas.length + p.evitar.length + p.cocinas.length;
-  sub.textContent = n ? t('profile_summary', n) : t('profile_setup');
-  avatar.textContent = (p.nombre || '').trim().charAt(0).toLocaleUpperCase() || '';
-  avatar.classList.toggle('profile-avatar-empty', !p.nombre);
+  const initial = (p.nombre || '').trim().charAt(0).toLocaleUpperCase();
+  document.querySelectorAll('[data-profile-avatar]').forEach((a) => {
+    a.textContent = initial;
+    a.classList.toggle('profile-avatar-empty', !initial);
+  });
+  const name = document.getElementById('profile-hero-name');
+  if (name) name.textContent = p.nombre.trim() || t('profile_setup');
 }
 
 // ----- Página Perfil -----
@@ -153,8 +152,7 @@ export async function renderProfilePage() {
           <span class="profile-chip-emoji" aria-hidden="true">${iconHtml(c.emoji)}</span><span>${escapeHtml(label(c))}</span>
         </button>`).join('')}
     </div>
-    <p class="settings-footnote">${escapeHtml(t('profile_cuisines_note'))}</p>
-    <p class="settings-footnote profile-private">${escapeHtml(t('profile_private'))}</p>`;
+    <p class="settings-footnote">${escapeHtml(t('profile_cuisines_note'))} ${escapeHtml(t('profile_private'))}</p>`;
 }
 
 function renderAvoidSuggestions(text) {
@@ -171,6 +169,7 @@ function renderAvoidSuggestions(text) {
 
 export function initProfile() {
   renderProfileSummary();
+  renderProfilePage();
   const body = document.getElementById('profile-body');
   if (!body) return;
 

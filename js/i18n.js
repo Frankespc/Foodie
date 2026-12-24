@@ -1,4 +1,4 @@
-import { state } from './state.js?v=188';
+import { state } from './state.js?v=189';
 
 export const I18N = {
   es: {
@@ -187,8 +187,7 @@ export const I18N = {
     foodie_label: 'Foodie',
     foodie_badge: 'RECETA DE FOODIE',
     profile_title: 'Perfil',
-    profile_setup: 'Nombre, dieta y gustos',
-    profile_summary: (n) => n === 1 ? '1 preferencia' : `${n} preferencias`,
+    profile_setup: 'Tu perfil',
     profile_name: 'Nombre',
     profile_name_ph: 'Tu nombre',
     profile_name_note: 'Para saludarte en Inicio.',
@@ -462,8 +461,7 @@ export const I18N = {
     foodie_label: 'Foodie',
     foodie_badge: 'FOODIE RECIPE',
     profile_title: 'Profile',
-    profile_setup: 'Name, diet and tastes',
-    profile_summary: (n) => n === 1 ? '1 preference' : `${n} preferences`,
+    profile_setup: 'Your profile',
     profile_name: 'Name',
     profile_name_ph: 'Your name',
     profile_name_note: 'So Home can greet you.',
