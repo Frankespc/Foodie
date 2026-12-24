@@ -3,23 +3,30 @@
 /* =========================================================
    ESTÉTICA UNIFICADA: BUSCADOR, GRUPOS Y TARJETAS
    ========================================================= */
+/* El mismo buscador en todas las pantallas (Inicio, Recetario, Groceries y
+   Buscar): cápsula de cristal con la lupa a la izquierda; solo cambia la
+   frase y, a la derecha, el botón propio de cada pantalla (filtro, ＋). */
 .catalog-search-box {
   display: flex;
   align-items: center;
-  gap: 10px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 4px 8px 4px 14px;
+  gap: var(--space-2);
+  height: 50px;
+  padding: 0 7px 0 16px;
   margin-bottom: 12px;
-  box-shadow: var(--shadow);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-rim);
 }
 
-/* Barra activa mientras se escribe */
-.catalog-search-box:focus-within {
-  border-color: var(--orange-text);
-  box-shadow: 0 0 0 3px var(--soft-orange-bg);
+.search-lupa {
+  flex-shrink: 0;
+  stroke: var(--muted);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  fill: none;
 }
 
 .catalog-search-box input {
@@ -1674,7 +1681,7 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .home-search-placeholder {
   flex: 1;
   min-width: 0;
-  font-size: var(--font-body);
+  font-size: var(--font-callout);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -1696,22 +1703,6 @@ main.app-view.view-underlay .catalog-bottom-fade {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-}
-
-#view-buscar .search-view-box {
-  height: 50px;
-  padding: 0 16px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: var(--glass-blur);
-  backdrop-filter: var(--glass-blur);
-  border: 0.5px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow), var(--glass-rim);
-}
-
-#view-buscar .search-view-box:focus-within {
-  border-color: var(--glass-edge);
-  box-shadow: var(--glass-shadow), var(--glass-rim);
 }
 
 #view-buscar .search-view-cancel {
@@ -1737,14 +1728,6 @@ main.app-view.view-underlay .catalog-bottom-fade {
   flex: 1;
   margin: 0;
   gap: var(--space-2);
-}
-
-.search-view-lupa {
-  flex-shrink: 0;
-  stroke: var(--muted);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  fill: none;
 }
 
 .search-view-top .search-view-cancel {
