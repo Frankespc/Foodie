@@ -1,17 +1,18 @@
-import { state } from './state.js?v=187';
-import { t } from './i18n.js?v=187';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=187';
-import { iconHtml } from './icons.js?v=187';
-import { getAllRecipes } from './db.js?v=187';
-import { getMissingIngredients } from './pantry.js?v=187';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=187';
-import { ingredientLines } from './organizer.js?v=187';
-import { searchRecipes } from './search.js?v=187';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=187';
-import { switchTab } from './navigation.js?v=187';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=187';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=187';
-import { openIngredientView } from './ingredient-view.js?v=187';
+import { state } from './state.js?v=188';
+import { t } from './i18n.js?v=188';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=188';
+import { iconHtml } from './icons.js?v=188';
+import { getAllRecipes } from './db.js?v=188';
+import { getMissingIngredients } from './pantry.js?v=188';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=188';
+import { ingredientLines } from './organizer.js?v=188';
+import { searchRecipes } from './search.js?v=188';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=188';
+import { switchTab } from './navigation.js?v=188';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=188';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=188';
+import { getProfileMatcher } from './profile.js?v=188';
+import { openIngredientView } from './ingredient-view.js?v=188';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -23,7 +24,7 @@ import { openIngredientView } from './ingredient-view.js?v=187';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=187', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=188', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -40,11 +41,14 @@ function loadGroups() {
 }
 
 // Recetas en las que se busca: las tuyas y las del recetario de Foodie (sin
-// las que ya guardaste, que salen como tuyas).
+// las que ya guardaste, que salen como tuyas, ni las que no encajan con tu
+// perfil: dieta y lo que no te gusta). Las tuyas nunca se ocultan.
+let profile = null;
 async function getSearchRecipes() {
-  const [own, foodie] = await Promise.all([getAllRecipes(), getFoodieRecipes()]);
+  const [own, foodie, matcher] = await Promise.all([getAllRecipes(), getFoodieRecipes(), getProfileMatcher(), ingredientsReady]);
+  profile = matcher;
   const saved = new Set(own.map((r) => r.sourceId).filter(Boolean));
-  return own.concat(foodie.filter((r) => !saved.has(r.id)));
+  return own.concat(foodie.filter((r) => !saved.has(r.id) && matcher.fits(facetsOf(r))));
 }
 
 // Una receta de Foodie se descarga completa al abrirla.
@@ -129,8 +133,8 @@ function matches(rec, rule) {
 // Con lo que tienes: primero las que no necesitan nada.
 function sortForCategory(list) {
   return list
-    .map((rec) => ({ rec, missing: getMissingIngredients(rec.ingredientes || []).length }))
-    .sort((a, b) => a.missing - b.missing || (typeof b.rec.id === 'number' ? b.rec.id : 0) - (typeof a.rec.id === 'number' ? a.rec.id : 0))
+    .map((rec) => ({ rec, fav: profile?.isFavorite(rec.cocina) ? 0 : 1, missing: getMissingIngredients(rec.ingredientes || []).length }))
+    .sort((a, b) => a.fav - b.fav || a.missing - b.missing || (typeof b.rec.id === 'number' ? b.rec.id : 0) - (typeof a.rec.id === 'number' ? a.rec.id : 0))
     .map((x) => x.rec);
 }
 
@@ -150,9 +154,11 @@ async function renderCategories() {
   const body = el('search-view-body');
   const groups = await loadGroups();
   const html = groups.map((g) => {
+    const favs = profile?.favoriteCategories || new Set();
     const tiles = g.categorias
-      .map((c) => ({ c, n: countOf(c) }))
+      .map((c, i) => ({ c, n: countOf(c), order: (favs.has(c.id) ? 0 : 1000) + i }))
       .filter((x) => x.n > 0)
+      .sort((a, b) => a.order - b.order)
       .map(({ c, n }) => `
         <button type="button" class="search-tile" data-category="${escapeHtml(c.id)}" style="--tile:${escapeHtml(c.color || '#ff6b00')}">
           <span class="search-tile-name">${escapeHtml(label(c))}</span>
@@ -296,6 +302,7 @@ function handleResultClick(e) {
 }
 
 export function initSearchView() {
+  window.addEventListener('foodie-profile', () => refreshSearchView());
   const view = el('view-buscar');
   if (!view) return;
   const tabBtn = document.querySelector('#tab-bar [data-root-tab="buscar"]');

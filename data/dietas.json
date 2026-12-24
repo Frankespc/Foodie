@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "notas": "Dietas y alergias del perfil (js/profile.js). Una receta del recetario de Foodie no encaja si alguno de sus ingredientes (o el ingrediente general del que es variante) está en ingredientes o pertenece a una de las categorias del diccionario; excepto los de permitidos. Las recetas propias del usuario nunca se ocultan.",
+  "dietas": [
+    { "id": "vegetariano", "es": "Vegetariano", "en": "Vegetarian", "emoji": "🥦",
+      "categorias": ["carnes", "pescados"],
+      "ingredientes": ["caldo_pollo", "caldo_res", "salsa_pescado", "manteca_cerdo", "gelatina"] },
+    { "id": "vegano", "es": "Vegano", "en": "Vegan", "emoji": "🌱",
+      "categorias": ["carnes", "pescados", "lacteos"],
+      "ingredientes": ["caldo_pollo", "caldo_res", "salsa_pescado", "manteca_cerdo", "gelatina", "miel", "merengue", "dulce_leche", "natilla", "nutella", "chocolate_leche"] },
+    { "id": "sin_cerdo", "es": "Sin cerdo", "en": "No pork", "emoji": "🐖",
+      "ingredientes": ["cerdo", "tocino", "jamon", "chorizo", "salchicha", "longaniza", "salami", "pepperoni", "chicharron", "manteca_cerdo"] },
+    { "id": "sin_mariscos", "es": "Sin mariscos", "en": "No shellfish", "emoji": "🦐",
+      "ingredientes": ["camaron", "calamar", "pulpo", "mejillon", "almeja", "cangrejo", "langosta", "ostion", "vieira", "mariscos", "sepia", "cigala", "caracol_mar", "tinta_calamar", "surimi"] },
+    { "id": "sin_gluten", "es": "Sin gluten", "en": "Gluten-free", "emoji": "🌾",
+      "ingredientes": ["harina", "harina_leudante", "harina_integral", "pan", "pan_molde", "bolillo", "pan_rallado", "pan_hamburguesa", "tortilla_harina", "pasta", "espagueti", "macarrones", "penne", "fideo", "lasana", "cuscus", "galletas_saladas", "masa_pizza", "masa_empanada", "masa_hojaldre", "masa_quebrada", "masa_filo", "masa_wantan", "rigatoni", "farfalle", "fettuccine", "espelta", "centeno", "bulgur", "semola", "freekeh", "farina", "pretzels", "malta", "galletas", "galletas_maria", "galletas_oreo", "soletas", "salsa_soja", "cerveza", "muffins"] },
+    { "id": "sin_lacteos", "es": "Sin lácteos", "en": "Dairy-free", "emoji": "🥛",
+      "categorias": ["lacteos"],
+      "permitidos": ["huevo", "yema", "clara"],
+      "ingredientes": ["dulce_leche", "chocolate_leche", "natilla"] },
+    { "id": "sin_frutos_secos", "es": "Sin frutos secos", "en": "Nut-free", "emoji": "🥜",
+      "ingredientes": ["almendra", "nuez", "nuez_pecana", "mani", "crema_mani", "pistacho", "avellana", "maranon", "pinon", "castana", "nutella", "crocante_mani", "mazapan"] }
+  ]
+}

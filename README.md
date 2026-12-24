@@ -141,6 +141,7 @@ js/ingredient-view.js  Vista de un ingrediente: nombres, variantes y tus recetas
 js/new-recipe-sheet.js  Nueva receta como hoja que sube desde abajo (Cancelar / Guardar)
 js/home-deck.js   «Con lo que tienes» en Home: mazo de cartas que se pasa deslizando a los lados
 js/foodie-recipes.js Recetario de Foodie en Buscar: carga data/recetario/indice.json y cada receta (data/recetario/recetas/<id>.json) al abrirla. Tras añadir o cambiar recetas: node tools/recetario-indice.mjs
+js/profile.js Perfil (solo en el iPhone): nombre para el saludo, dieta y alergias (data/dietas.json), lo que no te gusta y cocinas favoritas; Buscar filtra y ordena las recetas de Foodie con él
 js/search-view.js Vista Buscar (desde Inicio): categorías de data/categorias.json y búsqueda en recetas e ingredientes
 js/ingredients.js Carga el diccionario de ingredientes y reconoce ingredientes en un texto
 js/utensils.js   Carga el diccionario de utensilios y saca los que necesita cada receta
