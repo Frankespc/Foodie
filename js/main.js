@@ -1,11 +1,11 @@
-import { state } from './state.js?v=192';
-import { applyTranslations, t } from './i18n.js?v=192';
-import { exportDB, importDB } from './db.js?v=192';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=192';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=192';
-import { ingredientsReady } from './ingredients.js?v=192';
-import { utensilsReady } from './utensils.js?v=192';
-import { measuresReady } from './measures.js?v=192';
+import { state } from './state.js?v=193';
+import { applyTranslations, t } from './i18n.js?v=193';
+import { exportDB, importDB } from './db.js?v=193';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=193';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=193';
+import { ingredientsReady } from './ingredients.js?v=193';
+import { utensilsReady } from './utensils.js?v=193';
+import { measuresReady } from './measures.js?v=193';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=192';
+} from './navigation.js?v=193';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=192';
+} from './shortcuts.js?v=193';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,11 +33,11 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=192';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=192';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=192';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=192';
-import { initSearchView } from './search-view.js?v=192';
+} from './pantry.js?v=193';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=193';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=193';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=193';
+import { initSearchView } from './search-view.js?v=193';
 import {
   renderRecipes,
   setFilter,
@@ -47,8 +47,9 @@ import {
   quickFilter,
   surpriseRecipe,
   saveRecipe,
-  refreshAll
-} from './recipes.js?v=192';
+  refreshAll,
+  deleteRecipeWithUndo
+} from './recipes.js?v=193';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -61,8 +62,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=192';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=192';
+} from './recipe-detail.js?v=193';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=193';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -195,6 +196,14 @@ function bindEvents() {
       else if (action === 'show-all') setFilter('todas');
       return;
     }
+    // «Borrar» (al deslizar una receta tuya).
+    const delRow = e.target.closest('[data-action="delete-recipe-row"]');
+    const swipeRow = e.target.closest('.swipe-row');
+    if (delRow && swipeRow) {
+      collapseRow(swipeRow, () => deleteRecipeWithUndo(swipeRow.dataset.swipeRecipeId));
+      return;
+    }
+    if (closeOpenRow()) return;
     const card = e.target.closest('.catalog-item-card');
     if (!card) return;
     if (card.dataset.recipeId) {
@@ -314,6 +323,8 @@ function bindEvents() {
   initIngredientView();
   initNewRecipeSheet();
   if (pantryList) enableSwipeToDelete(pantryList, (row) => removePantry(Number(row.dataset.pantryIndex), refreshAll));
+  const recipesList = document.getElementById('recipes-list');
+  if (recipesList) enableSwipeToDelete(recipesList, (row) => deleteRecipeWithUndo(row.dataset.swipeRecipeId));
   // Lupa de la barra: sube al campo y abre el teclado desde cualquier punto de
   // la lista (el foco tiene que ser en el mismo toque para que salga el teclado).
   document.getElementById('pantry-add-btn')?.addEventListener('click', () => {
