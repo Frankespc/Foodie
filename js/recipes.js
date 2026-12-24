@@ -1,15 +1,15 @@
-import { state } from './state.js?v=192';
-import { t } from './i18n.js?v=192';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=192';
-import { iconHtml } from './icons.js?v=192';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=192';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=192';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=192';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=192';
-import { searchRecipes } from './search.js?v=192';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=192';
-import { renderHomeSections } from './home.js?v=192';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=192';
+import { state } from './state.js?v=193';
+import { t } from './i18n.js?v=193';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=193';
+import { iconHtml } from './icons.js?v=193';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=193';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=193';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=193';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=193';
+import { searchRecipes } from './search.js?v=193';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=193';
+import { renderHomeSections } from './home.js?v=193';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=193';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -100,7 +100,8 @@ export function displayIntro(intro) {
   return originOnly ? '' : text;
 }
 
-export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = []) {
+// swipe: en el Recetario, las tuyas se borran deslizando (como en Groceries).
+export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [], { swipe = false } = {}) {
   const missing = getMissingIngredients(rec.ingredientes || []);
   const metaParts = [];
   if (rec.prepTime) metaParts.push(rec.prepTime);
@@ -128,8 +129,8 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [])
     ? `data-web-index="${indexInWeb}"`
     : `data-recipe-id="${rec.id}"`;
 
-  return `
-    <div class="catalog-item-card" ${dataAttr} role="button" tabindex="0">
+  const card = `
+    <div class="catalog-item-card${swipe ? ' swipe-card' : ''}" ${dataAttr} role="button" tabindex="0">
       ${mediaHtml}
       <div class="catalog-item-body">
         <div class="catalog-item-title">${escapeHtml(rec.nombre)}</div>
@@ -138,6 +139,44 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [])
       </div>
     </div>
   `;
+  if (!swipe || rec.isWeb) return card;
+  return `
+    <div class="swipe-row" data-swipe-recipe-id="${rec.id}">
+      <button type="button" class="swipe-delete" data-action="delete-recipe-row" tabindex="-1">${escapeHtml(t('pantry_delete'))}</button>
+      ${card}
+    </div>`;
+}
+
+// Borra una receta del Recetario; el aviso ofrece Deshacer.
+export async function deleteRecipeWithUndo(id) {
+  const recipe = await getRecipeById(Number(id));
+  if (!recipe) return;
+  try {
+    await deleteRecipeFromDB(recipe.id);
+  } catch (err) {
+    console.error('Foodie: no se pudo eliminar la receta', err);
+    showToast(t('toast_action_fail'));
+    await refreshAll();
+    return;
+  }
+  let undone = false;
+  showToast(t('toast_deleted'), {
+    label: t('toast_undo'),
+    onClick: async () => {
+      if (undone) return;
+      undone = true;
+      try {
+        await addRecipeToDB({ ...recipe });
+      } catch (err) {
+        undone = false;
+        console.error('Foodie: no se pudo restaurar la receta', err);
+        showToast(t('toast_save_fail'));
+        return;
+      }
+      await refreshAll();
+    }
+  });
+  await refreshAll();
 }
 
 // Cada pintado tiene un número: si mientras espera las recetas empieza otro
@@ -178,7 +217,7 @@ export async function renderRecipes() {
         <section>
           <div class="catalog-group-title">${escapeHtml(title)}</div>
           <div class="catalog-group-items">
-            ${results.map((r) => buildUnifiedRecipeRowHtml(r, -1, hints.get(r) || [])).join('')}
+            ${results.map((r) => buildUnifiedRecipeRowHtml(r, -1, hints.get(r) || [], { swipe: true })).join('')}
           </div>
         </section>
       `;
@@ -207,7 +246,7 @@ export async function renderRecipes() {
         <section>
           <div class="catalog-group-title">${escapeHtml(getCategoryGroupLabel(catKey))}</div>
           <div class="catalog-group-items">
-            ${items.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}
+            ${items.map((r) => buildUnifiedRecipeRowHtml(r, -1, [], { swipe: true })).join('')}
           </div>
         </section>
       `;
