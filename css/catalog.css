@@ -135,27 +135,6 @@
   text-overflow: ellipsis;
 }
 
-/* Fade inferior suave detrás de los botones flotantes */
-.catalog-bottom-fade {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, 680px);
-  /* hasta abajo: la barra de pestañas flota encima */
-  bottom: 0;
-  height: calc(60px + var(--tab-bar-h, 32px));
-  background: linear-gradient(to bottom, transparent 0%, var(--bg) 82%);
-  pointer-events: none;
-  z-index: 20;
-}
-
-main.app-view.view-transitioning .catalog-bottom-fade,
-main.app-view.view-underlay .catalog-bottom-fade {
-  left: 0;
-  transform: none;
-  width: 100%;
-}
-
 .status-pill {
   font-size: var(--font-caption2);
   font-weight: var(--weight-bold);
