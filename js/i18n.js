@@ -1,4 +1,4 @@
-import { state } from './state.js?v=175';
+import { state } from './state.js?v=176';
 
 export const I18N = {
   es: {
@@ -174,6 +174,15 @@ export const I18N = {
     ingview_no_recipes: (name) => `Ninguna receta tuya lleva ${name.toLocaleLowerCase()} todavía.`,
     ingview_search: (name) => `Buscar recetas con ${name.toLocaleLowerCase()}`,
     ingview_added: '✓ Añadido a Groceries',
+    search_title: 'Buscar',
+    search_cancel: 'Cancelar',
+    search_back: 'Categorías',
+    search_count: (n) => (n === 1 ? '1 receta' : `${n} recetas`),
+    search_your_recipes: 'Tus recetas',
+    search_ingredients: 'Ingredientes',
+    search_web: (q) => `Buscar «${q}» en internet`,
+    search_no_results: 'No hay nada con ese nombre en tus recetas ni en los ingredientes.',
+    search_categories_empty: 'Cuando guardes recetas, aquí aparecerán por categorías: con lo que tienes, por ingrediente, tipo de plato y más.',
     ingview_add: '+ Añadir a Groceries',
     ingview_not_in_dictionary: 'No está en el diccionario',
     pantry_delete: 'Borrar',
@@ -418,6 +427,15 @@ export const I18N = {
     ingview_no_recipes: (name) => `None of your recipes use ${name.toLocaleLowerCase()} yet.`,
     ingview_search: (name) => `Find recipes with ${name.toLocaleLowerCase()}`,
     ingview_added: '✓ Added to Groceries',
+    search_title: 'Search',
+    search_cancel: 'Cancel',
+    search_back: 'Categories',
+    search_count: (n) => (n === 1 ? '1 recipe' : `${n} recipes`),
+    search_your_recipes: 'Your recipes',
+    search_ingredients: 'Ingredients',
+    search_web: (q) => `Search the web for “${q}”`,
+    search_no_results: 'Nothing with that name in your recipes or ingredients.',
+    search_categories_empty: 'Once you save recipes, they will show up here by category: with what you have, by ingredient, type of dish and more.',
     ingview_add: '+ Add to Groceries',
     ingview_not_in_dictionary: 'Not in the dictionary',
     pantry_delete: 'Delete',

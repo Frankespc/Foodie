@@ -1,11 +1,11 @@
-import { state } from './state.js?v=175';
-import { applyTranslations, t } from './i18n.js?v=175';
-import { exportDB, importDB } from './db.js?v=175';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=175';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=175';
-import { ingredientsReady } from './ingredients.js?v=175';
-import { utensilsReady } from './utensils.js?v=175';
-import { measuresReady } from './measures.js?v=175';
+import { state } from './state.js?v=176';
+import { applyTranslations, t } from './i18n.js?v=176';
+import { exportDB, importDB } from './db.js?v=176';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=176';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=176';
+import { ingredientsReady } from './ingredients.js?v=176';
+import { utensilsReady } from './utensils.js?v=176';
+import { measuresReady } from './measures.js?v=176';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=175';
+} from './navigation.js?v=176';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=175';
+} from './shortcuts.js?v=176';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,22 +33,22 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=175';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=175';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=175';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=175';
+} from './pantry.js?v=176';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=176';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=176';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=176';
+import { initSearchView } from './search-view.js?v=176';
 import {
   renderRecipes,
   setFilter,
   setReadyOnly,
   updateFilterUi,
   executeRecipeSearch,
-  searchFromHome,
   quickFilter,
   surpriseRecipe,
   saveRecipe,
   refreshAll
-} from './recipes.js?v=175';
+} from './recipes.js?v=176';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -61,7 +61,7 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=175';
+} from './recipe-detail.js?v=176';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -119,11 +119,8 @@ function bindEvents() {
 
   // Home
   // Al buscar se cierra el teclado del iPhone para que no tape los resultados.
-  document.getElementById('home-search-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    document.getElementById('home-search')?.blur();
-    searchFromHome();
-  });
+  // El buscador de Inicio abre la vista Buscar (js/search-view.js)
+  initSearchView();
 
   // Los chips se vuelven a crear cuando cambia Groceries: se escucha en la fila.
   const chipsRow = document.querySelector('#view-home .home-chips-row');
