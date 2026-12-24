@@ -1,4 +1,4 @@
-import { state } from './state.js?v=185';
+import { state } from './state.js?v=186';
 
 export const I18N = {
   es: {
@@ -183,6 +183,9 @@ export const I18N = {
     search_cancel: 'Cancelar',
     search_count: (n) => (n === 1 ? '1 receta' : `${n} recetas`),
     search_your_recipes: 'Tus recetas',
+    search_from_foodie: 'Del recetario de Foodie',
+    foodie_label: 'Foodie',
+    foodie_badge: 'RECETA DE FOODIE',
     search_ingredients: 'Ingredientes',
     search_web: (q) => `Buscar «${q}» en internet`,
     search_no_results: 'No hay nada con ese nombre en tus recetas ni en los ingredientes.',
@@ -440,6 +443,9 @@ export const I18N = {
     search_cancel: 'Cancel',
     search_count: (n) => (n === 1 ? '1 recipe' : `${n} recipes`),
     search_your_recipes: 'Your recipes',
+    search_from_foodie: 'From the Foodie cookbook',
+    foodie_label: 'Foodie',
+    foodie_badge: 'FOODIE RECIPE',
     search_ingredients: 'Ingredients',
     search_web: (q) => `Search the web for “${q}”`,
     search_no_results: 'Nothing with that name in your recipes or ingredients.',

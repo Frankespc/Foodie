@@ -23,7 +23,7 @@
         { "id": "pasta", "es": "Pasta", "en": "Pasta", "emoji": "🍝", "color": "#d4a017", "regla": { "ingredientes": ["pasta"] } },
         { "id": "arroz", "es": "Arroz", "en": "Rice", "emoji": "🍚", "color": "#8e8e93", "regla": { "ingredientes": ["arroz"] } },
         { "id": "huevo", "es": "Huevo", "en": "Eggs", "emoji": "🥚", "color": "#e5a000", "regla": { "ingredientes": ["huevo"] } },
-        { "id": "vegetariana", "es": "Vegetariana", "en": "Vegetarian", "emoji": "🥦", "color": "#3a9d5d", "regla": { "sinCatIngrediente": ["carnes", "pescados"] } }
+        { "id": "vegetariana", "es": "Vegetariana", "en": "Vegetarian", "emoji": "🥦", "color": "#3a9d5d", "regla": { "sinCatIngrediente": ["carnes", "pescados"], "sinIngredientes": ["caldo_pollo", "caldo_res", "salsa_pescado", "manteca_cerdo", "gelatina"] } }
       ]
     },
     {
@@ -57,7 +57,9 @@
         { "id": "espanola", "es": "Española", "en": "Spanish", "emoji": "🥘", "color": "#d35400", "regla": { "cocina": ["espanola"] } },
         { "id": "peruana", "es": "Peruana", "en": "Peruvian", "emoji": "🐠", "color": "#b03a2e", "regla": { "cocina": ["peruana"] } },
         { "id": "asiatica", "es": "Asiática", "en": "Asian", "emoji": "🥢", "color": "#8e44ad", "regla": { "cocina": ["asiatica"] } },
-        { "id": "americana", "es": "Americana", "en": "American", "emoji": "🍔", "color": "#2c3e50", "regla": { "cocina": ["americana"] } }
+        { "id": "americana", "es": "Americana", "en": "American", "emoji": "🍔", "color": "#2c3e50", "regla": { "cocina": ["americana"] } },
+        { "id": "latinoamericana", "es": "Latinoamericana", "en": "Latin American", "emoji": "🥑", "color": "#16a085", "regla": { "cocina": ["colombiana", "caribena", "argentina", "centroamericana"] } },
+        { "id": "mediterranea", "es": "Mediterránea", "en": "Mediterranean", "emoji": "🫒", "color": "#2471a3", "regla": { "cocina": ["mediterranea"] } }
       ]
     }
   ]

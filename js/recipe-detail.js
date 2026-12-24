@@ -1,19 +1,19 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=185';
-import { t } from './i18n.js?v=185';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=185';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=185';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=185';
-import { switchTab, goBack } from './navigation.js?v=185';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=185';
-import { utensilsOfRecipe } from './utensils.js?v=185';
-import { ingredientLines, isSectionLine } from './organizer.js?v=185';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=185';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=185';
-import { stripPreparation } from './cleaner.js?v=185';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=185';
-import { rememberRecent, renderHomeSections } from './home.js?v=185';
+import { state } from './state.js?v=186';
+import { t } from './i18n.js?v=186';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=186';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=186';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=186';
+import { switchTab, goBack } from './navigation.js?v=186';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=186';
+import { utensilsOfRecipe } from './utensils.js?v=186';
+import { ingredientLines, isSectionLine } from './organizer.js?v=186';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=186';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=186';
+import { stripPreparation } from './cleaner.js?v=186';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=186';
+import { rememberRecent, renderHomeSections } from './home.js?v=186';
 
 let screenWakeLock = null;
 
@@ -228,7 +228,9 @@ export function openRecipeDetailObject(rec) {
       : POSTER_PLACEHOLDER_HTML;
   }
 
-  document.getElementById('detail-rec-cat').textContent = rec.isWeb
+  document.getElementById('detail-rec-cat').textContent = rec.isFoodie
+    ? t('foodie_badge')
+    : rec.isWeb
     ? t('web_badge')
     : (rec.categoria || 'RECETA').toUpperCase();
   document.getElementById('detail-rec-title').textContent = rec.nombre || '';
@@ -329,6 +331,7 @@ export async function saveCurrentWebRecipe() {
     const copy = { ...webRecipe, sourceId: webRecipe.id };
     delete copy.id;
     delete copy.isWeb;
+    delete copy.isFoodie;
     let newId;
     try {
       newId = await addRecipeToDB(copy);
