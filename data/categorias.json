@@ -1,0 +1,64 @@
+{
+  "_comentario": "Categorías de la vista Buscar (js/search-view.js). Cada categoría tiene una regla; una receta entra si cumple todas las claves de la regla. Claves: categoria (tipo de plato guardado), palabras (en el nombre), ingredientes (ids del diccionario, con sus variantes), catIngrediente / sinCatIngrediente (categorías del diccionario), despensa (te falta como mucho 1), maxMinutos, minPorciones, cocina y momento (campos de las recetas del futuro recetario de Foodie). Solo se muestran las categorías con al menos una receta.",
+  "grupos": [
+    {
+      "id": "ahora",
+      "es": "Para ahora",
+      "en": "Right now",
+      "categorias": [
+        { "id": "con_lo_que_tienes", "es": "Con lo que tienes", "en": "With what you have", "emoji": "🧺", "color": "#30a14e", "regla": { "despensa": true } },
+        { "id": "rapidas", "es": "En 30 minutos", "en": "In 30 minutes", "emoji": "⏱️", "color": "#f08c00", "regla": { "maxMinutos": 30 } },
+        { "id": "para_muchos", "es": "Para muchos", "en": "For a crowd", "emoji": "🎉", "color": "#5856d6", "regla": { "minPorciones": 6 } }
+      ]
+    },
+    {
+      "id": "ingrediente",
+      "es": "Por ingrediente",
+      "en": "By ingredient",
+      "categorias": [
+        { "id": "pollo", "es": "Pollo", "en": "Chicken", "emoji": "🍗", "color": "#d9822b", "regla": { "ingredientes": ["pollo", "pavo"] } },
+        { "id": "carne", "es": "Carne", "en": "Beef & lamb", "emoji": "🥩", "color": "#c0392b", "regla": { "ingredientes": ["res", "ternera", "cordero", "chivo"] } },
+        { "id": "cerdo", "es": "Cerdo", "en": "Pork", "emoji": "🥓", "color": "#e0607e", "regla": { "ingredientes": ["cerdo", "tocino", "jamon", "chorizo", "longaniza", "salchicha"] } },
+        { "id": "pescado", "es": "Pescado y mariscos", "en": "Fish & seafood", "emoji": "🐟", "color": "#1f7ae0", "regla": { "catIngrediente": ["pescados"] } },
+        { "id": "pasta", "es": "Pasta", "en": "Pasta", "emoji": "🍝", "color": "#d4a017", "regla": { "ingredientes": ["pasta"] } },
+        { "id": "arroz", "es": "Arroz", "en": "Rice", "emoji": "🍚", "color": "#8e8e93", "regla": { "ingredientes": ["arroz"] } },
+        { "id": "huevo", "es": "Huevo", "en": "Eggs", "emoji": "🥚", "color": "#e5a000", "regla": { "ingredientes": ["huevo"] } },
+        { "id": "vegetariana", "es": "Vegetariana", "en": "Vegetarian", "emoji": "🥦", "color": "#3a9d5d", "regla": { "sinCatIngrediente": ["carnes", "pescados"] } }
+      ]
+    },
+    {
+      "id": "tipo",
+      "es": "Tipo de plato",
+      "en": "Type of dish",
+      "categorias": [
+        { "id": "plato_fuerte", "es": "Platos fuertes", "en": "Main dishes", "emoji": "🍽️", "color": "#ff6b00", "regla": { "categoria": ["Plato fuerte"] } },
+        { "id": "sopas", "es": "Sopas y cremas", "en": "Soups", "emoji": "🍲", "color": "#c46a1b", "regla": { "palabras": ["sopa", "caldo", "crema", "consome", "pozole", "soup", "broth", "chowder"] } },
+        { "id": "ensaladas", "es": "Ensaladas", "en": "Salads", "emoji": "🥗", "color": "#34a853", "regla": { "categoria": ["Ensalada"] } },
+        { "id": "postres", "es": "Postres", "en": "Desserts", "emoji": "🍰", "color": "#e84393", "regla": { "categoria": ["Postre"] } }
+      ]
+    },
+    {
+      "id": "momento",
+      "es": "Momento del día",
+      "en": "Time of day",
+      "categorias": [
+        { "id": "desayuno", "es": "Desayuno", "en": "Breakfast", "emoji": "☕", "color": "#a0522d", "regla": { "momento": ["desayuno"] } },
+        { "id": "comida", "es": "Comida", "en": "Lunch", "emoji": "🍛", "color": "#e67e22", "regla": { "momento": ["comida"] } },
+        { "id": "cena", "es": "Cena", "en": "Dinner", "emoji": "🌙", "color": "#34495e", "regla": { "momento": ["cena"] } }
+      ]
+    },
+    {
+      "id": "cocina",
+      "es": "Cocinas del mundo",
+      "en": "World cuisines",
+      "categorias": [
+        { "id": "mexicana", "es": "Mexicana", "en": "Mexican", "emoji": "🌮", "color": "#2e9e4f", "regla": { "cocina": ["mexicana"] } },
+        { "id": "italiana", "es": "Italiana", "en": "Italian", "emoji": "🍕", "color": "#c0392b", "regla": { "cocina": ["italiana"] } },
+        { "id": "espanola", "es": "Española", "en": "Spanish", "emoji": "🥘", "color": "#d35400", "regla": { "cocina": ["espanola"] } },
+        { "id": "peruana", "es": "Peruana", "en": "Peruvian", "emoji": "🐠", "color": "#b03a2e", "regla": { "cocina": ["peruana"] } },
+        { "id": "asiatica", "es": "Asiática", "en": "Asian", "emoji": "🥢", "color": "#8e44ad", "regla": { "cocina": ["asiatica"] } },
+        { "id": "americana", "es": "Americana", "en": "American", "emoji": "🍔", "color": "#2c3e50", "regla": { "cocina": ["americana"] } }
+      ]
+    }
+  ]
+}
