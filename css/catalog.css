@@ -1683,16 +1683,63 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 /* Campo de búsqueda: se queda arriba al bajar por las categorías. «Cancelar»
    solo aparece mientras se escribe (como en el iPhone). */
+/* Buscar: sin título; el campo flota en cristal abajo, encima de la barra de
+   pestañas (como en iOS 26). Con el teclado abierto sube justo encima de él
+   (search-view.js pone --kb con la altura del teclado) y la barra se oculta. */
+#view-buscar > .large-title {
+  display: none;
+}
+
+#view-buscar {
+  padding-bottom: calc(160px + var(--tab-bar-h));
+}
+
 .search-view-top {
-  position: sticky;
-  top: env(safe-area-inset-top);
-  z-index: 2;
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--tab-bar-gap) + 62px + 10px);
+  z-index: 41;
+  width: min(calc(100% - 32px), 420px);
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  margin: 0 calc(-1 * var(--page-x));
-  padding: 8px var(--page-x) 10px;
-  background: var(--bg);
+  gap: var(--space-2);
+  transition: bottom 0.25s ease;
+}
+
+#view-buscar .search-view-box {
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-rim);
+}
+
+#view-buscar .search-view-box:focus-within {
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-rim);
+}
+
+#view-buscar .search-view-cancel {
+  height: 50px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 0.5px solid var(--glass-edge);
+  box-shadow: var(--glass-shadow), var(--glass-rim);
+}
+
+html.search-kb .search-view-top {
+  bottom: calc(var(--kb, 0px) + 8px);
+}
+
+html.search-kb .tab-bar {
+  display: none !important;
 }
 
 .search-view-cancel {
