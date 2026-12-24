@@ -1,15 +1,15 @@
-import { state } from './state.js?v=184';
-import { t } from './i18n.js?v=184';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=184';
-import { iconHtml } from './icons.js?v=184';
-import { getAllRecipes, addRecipeToDB } from './db.js?v=184';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=184';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=184';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=184';
-import { searchRecipes } from './search.js?v=184';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=184';
-import { renderHomeSections } from './home.js?v=184';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=184';
+import { state } from './state.js?v=185';
+import { t } from './i18n.js?v=185';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=185';
+import { iconHtml } from './icons.js?v=185';
+import { getAllRecipes, addRecipeToDB } from './db.js?v=185';
+import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=185';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=185';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=185';
+import { searchRecipes } from './search.js?v=185';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=185';
+import { renderHomeSections } from './home.js?v=185';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=185';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 

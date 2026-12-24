@@ -1,5 +1,5 @@
-import { state } from './state.js?v=184';
-import { applyTranslations, t } from './i18n.js?v=184';
+import { state } from './state.js?v=185';
+import { applyTranslations, t } from './i18n.js?v=185';
 
 let beforeLeaveViewHook = null;
 
@@ -60,6 +60,18 @@ function switchRootTab(tab) {
 
 export function initTabBar() {
   document.querySelectorAll('#tab-bar [data-root-tab]').forEach((btn) => {
+    // Segundo toque en la pestaña en la que ya estás (Recetario, Groceries,
+    // Buscar): arriba y teclado abierto en su buscador. El foco va dentro del
+    // mismo toque para que Safari del iPhone abra el teclado; en captura,
+    // antes de que la barra cambie de vista.
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.rootTab;
+      if (state.currentView !== tab) return;
+      const input = document.querySelector(`#view-${tab} .catalog-search-box input`);
+      if (!input) return;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      input.focus();
+    }, true);
     btn.addEventListener('click', () => {
       if (state.isAnimatingTransition) return;
       switchRootTab(btn.dataset.rootTab);
