@@ -1,0 +1,52 @@
+{
+  "id": "tiramisu",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 0,
+  "reposo": 360,
+  "es": {
+    "nombre": "Tiramisú",
+    "intro": "Capas de soletas empapadas en café y crema de mascarpone, espolvoreadas con cacao.",
+    "ingredientes": [
+      "4 huevos",
+      "100 g de azúcar",
+      "500 g de queso mascarpone",
+      "300 g de soletas",
+      "2 tazas de café",
+      "2 cucharadas de cacao en polvo"
+    ],
+    "pasos": [
+      "Prepara el café y déjalo enfriar.",
+      "Bate las yemas con el azúcar hasta que blanqueen e incorpora el mascarpone.",
+      "Bate las claras a punto de nieve y mézclalas con la crema en forma envolvente.",
+      "Moja rápidamente las soletas en el café y forma una capa en un molde. Cubre con la mitad de la crema.",
+      "Repite con otra capa de soletas y el resto de la crema.",
+      "Refrigera al menos 6 horas y espolvorea cacao antes de servir."
+    ],
+    "notas": "Usa huevos muy frescos, porque no se cocinan."
+  },
+  "en": {
+    "nombre": "Tiramisu",
+    "intro": "Layers of coffee-soaked ladyfingers and mascarpone cream, dusted with cocoa.",
+    "ingredientes": [
+      "4 eggs",
+      "100 g sugar",
+      "500 g mascarpone",
+      "300 g ladyfingers",
+      "2 cups coffee",
+      "2 tablespoons cocoa powder"
+    ],
+    "pasos": [
+      "Brew the coffee and let it cool.",
+      "Beat the yolks with the sugar until pale and stir in the mascarpone.",
+      "Whip the whites to stiff peaks and fold them into the cream.",
+      "Quickly dip the ladyfingers in the coffee and lay them in a dish. Cover with half the cream.",
+      "Repeat with another layer of ladyfingers and the rest of the cream.",
+      "Refrigerate at least 6 hours and dust with cocoa before serving."
+    ],
+    "notas": "Use very fresh eggs, since they aren't cooked."
+  }
+}

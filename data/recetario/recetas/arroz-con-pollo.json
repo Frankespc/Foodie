@@ -1,0 +1,64 @@
+{
+  "id": "arroz-con-pollo",
+  "cocina": "caribena",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 40,
+  "es": {
+    "nombre": "Arroz con pollo",
+    "intro": "Arroz amarillo cocido con pollo, pimiento, chícharos y sofrito: un clásico de toda Latinoamérica.",
+    "ingredientes": [
+      "1 kg de piezas de pollo",
+      "2 tazas de arroz",
+      "1 cebolla",
+      "1 pimiento rojo",
+      "3 dientes de ajo",
+      "1 cucharadita de comino",
+      "1 cucharadita de cúrcuma",
+      "4 tazas de caldo de pollo",
+      "1 taza de chícharos",
+      "3 cucharadas de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Salpimienta el pollo y dóralo en una olla grande con el aceite. Retíralo.",
+      "En la misma olla sofríe la cebolla, el pimiento y el ajo picados durante 5 minutos.",
+      "Añade el arroz, el comino y la cúrcuma y mezcla 2 minutos.",
+      "Vuelve a poner el pollo, vierte el caldo caliente y ajusta de sal.",
+      "Tapa y cocina a fuego bajo 25 minutos. Añade los chícharos, tapa de nuevo y deja reposar 5 minutos."
+    ],
+    "notas": "Unas aceitunas o un chorrito de cerveza le dan el toque caribeño."
+  },
+  "en": {
+    "nombre": "Chicken and rice",
+    "intro": "Yellow rice cooked with chicken, bell pepper, peas and sofrito: a classic all over Latin America.",
+    "ingredientes": [
+      "1 kg chicken pieces",
+      "2 cups rice",
+      "1 onion",
+      "1 red bell pepper",
+      "3 garlic cloves",
+      "1 teaspoon cumin",
+      "1 teaspoon turmeric",
+      "4 cups chicken broth",
+      "1 cup peas",
+      "3 tablespoons oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Season the chicken and brown it in a large pot with the oil. Remove it.",
+      "In the same pot, sauté the chopped onion, pepper and garlic for 5 minutes.",
+      "Add the rice, cumin and turmeric and stir for 2 minutes.",
+      "Return the chicken, pour in the hot broth and season with salt.",
+      "Cover and cook over low heat for 25 minutes. Add the peas, cover again and rest 5 minutes."
+    ],
+    "notas": "A few olives or a splash of beer give it a Caribbean touch."
+  }
+}

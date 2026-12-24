@@ -1,0 +1,50 @@
+{
+  "id": "tortilla-de-patatas",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 35,
+  "es": {
+    "nombre": "Tortilla de patatas",
+    "intro": "La tortilla española: papas y cebolla confitadas en aceite de oliva y cuajadas con huevo.",
+    "ingredientes": [
+      "600 g de papas",
+      "1 cebolla",
+      "6 huevos",
+      "1 taza de aceite de oliva",
+      "sal"
+    ],
+    "pasos": [
+      "Pela las papas y córtalas en láminas finas. Pica la cebolla.",
+      "Confítalas en el aceite a fuego medio-bajo durante 20 minutos, hasta que estén tiernas sin dorarse. Escúrrelas.",
+      "Bate los huevos con sal y mezcla las papas y la cebolla. Deja reposar 5 minutos.",
+      "Cuaja la mezcla en una sartén con una cucharada de aceite a fuego medio, 4 minutos.",
+      "Dale la vuelta con ayuda de un plato y cocina 2 o 3 minutos más."
+    ],
+    "notas": "Guarda el aceite colado: sirve para otros guisos."
+  },
+  "en": {
+    "nombre": "Spanish omelette",
+    "intro": "Tortilla española: potatoes and onion slowly cooked in olive oil and set with egg.",
+    "ingredientes": [
+      "600 g potatoes",
+      "1 onion",
+      "6 eggs",
+      "1 cup olive oil",
+      "salt"
+    ],
+    "pasos": [
+      "Peel the potatoes and slice them thinly. Chop the onion.",
+      "Cook them gently in the oil over medium-low heat for 20 minutes, until tender but not browned. Drain.",
+      "Beat the eggs with salt and fold in the potatoes and onion. Let it sit 5 minutes.",
+      "Cook the mixture in a skillet with a tablespoon of oil over medium heat for 4 minutes.",
+      "Flip it with the help of a plate and cook 2 or 3 more minutes."
+    ],
+    "notas": "Strain and keep the oil: it's great for other dishes."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "hot-cakes",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Hot cakes esponjosos",
+    "intro": "Panqueques altos y suaves para el desayuno, con mantequilla y miel de maple.",
+    "ingredientes": [
+      "1 1/2 tazas de harina",
+      "2 cucharadas de azúcar",
+      "1 cucharada de polvo para hornear",
+      "1 pizca de sal",
+      "1 1/4 tazas de leche",
+      "1 huevo",
+      "3 cucharadas de mantequilla",
+      "1 cucharadita de vainilla",
+      "1/2 taza de jarabe de maple"
+    ],
+    "pasos": [
+      "Mezcla la harina, el azúcar, el polvo para hornear y la sal.",
+      "Bate la leche con el huevo, la vainilla y 2 cucharadas de mantequilla derretida.",
+      "Une ambas mezclas sin batir de más: deben quedar algunos grumos.",
+      "Cocina porciones de 1/4 de taza en una sartén engrasada a fuego medio hasta que salgan burbujas, voltea y dora el otro lado.",
+      "Sirve con mantequilla y jarabe de maple."
+    ],
+    "notas": "Deja reposar la masa 5 minutos y saldrán más esponjosos."
+  },
+  "en": {
+    "nombre": "Fluffy pancakes",
+    "intro": "Tall, soft breakfast pancakes with butter and maple syrup.",
+    "ingredientes": [
+      "1 1/2 cups flour",
+      "2 tablespoons sugar",
+      "1 tablespoon baking powder",
+      "1 pinch salt",
+      "1 1/4 cups milk",
+      "1 egg",
+      "3 tablespoons butter",
+      "1 teaspoon vanilla",
+      "1/2 cup maple syrup"
+    ],
+    "pasos": [
+      "Mix the flour, sugar, baking powder and salt.",
+      "Whisk the milk with the egg, vanilla and 2 tablespoons of melted butter.",
+      "Combine both mixtures without overmixing: a few lumps are fine.",
+      "Cook 1/4 cup portions in a greased skillet over medium heat until bubbles appear, flip and brown the other side.",
+      "Serve with butter and maple syrup."
+    ],
+    "notas": "Rest the batter 5 minutes for fluffier pancakes."
+  }
+}

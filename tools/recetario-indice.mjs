@@ -1,0 +1,57 @@
+// Recetario de Foodie: comprueba las recetas y genera el índice.
+//
+//   node tools/recetario-indice.mjs
+//
+// Cada receta es un archivo en data/recetario/recetas/<id>.json. La app
+// descarga solo data/recetario/indice.json (nombres, ingredientes y datos
+// para las categorías y la búsqueda) y baja cada receta completa al abrirla.
+// Para añadir una receta: crea su archivo y vuelve a ejecutar este script.
+
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = join(ROOT, 'data', 'recetario', 'recetas');
+const OUT = join(ROOT, 'data', 'recetario', 'indice.json');
+const CATEGORIAS = ['Plato fuerte', 'Ensalada', 'Postre'];
+const MOMENTOS = ['desayuno', 'comida', 'cena'];
+
+const problems = [];
+const entries = [];
+for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()) {
+  let r;
+  try { r = JSON.parse(readFileSync(join(DIR, file), 'utf8')); } catch (e) { problems.push(`${file}: JSON inválido (${e.message})`); continue; }
+  const p = (msg) => problems.push(`${file}: ${msg}`);
+  if (r.id + '.json' !== file) p(`el id «${r.id}» no coincide con el nombre del archivo`);
+  if (!/^[a-z0-9-]+$/.test(r.id || '')) p('id con caracteres no válidos (solo a-z, 0-9 y -)');
+  if (!r.cocina) p('falta cocina');
+  if (!CATEGORIAS.includes(r.categoria)) p(`categoria debe ser una de: ${CATEGORIAS.join(', ')}`);
+  if (!Array.isArray(r.momento) || r.momento.some((m) => !MOMENTOS.includes(m))) p(`momento debe ser una lista de: ${MOMENTOS.join(', ')}`);
+  if (!(r.porciones > 0)) p('faltan porciones');
+  for (const k of ['prep', 'coccion', 'reposo']) if (r[k] !== undefined && !(r[k] >= 0)) p(`${k} debe ser minutos`);
+  for (const lang of ['es', 'en']) {
+    const L = r[lang];
+    if (!L) { p(`falta el idioma ${lang}`); continue; }
+    for (const k of ['nombre', 'intro']) if (!L[k]) p(`${lang}: falta ${k}`);
+    for (const k of ['ingredientes', 'pasos']) if (!Array.isArray(L[k]) || !L[k].length) p(`${lang}: faltan ${k}`);
+  }
+  if (r.es && r.en) {
+    if (r.es.ingredientes?.length !== r.en.ingredientes?.length) p('español e inglés no tienen el mismo número de ingredientes');
+    if (r.es.pasos?.length !== r.en.pasos?.length) p('español e inglés no tienen el mismo número de pasos');
+  }
+  entries.push({
+    id: r.id, cocina: r.cocina, categoria: r.categoria, momento: r.momento,
+    porciones: r.porciones, prep: r.prep, coccion: r.coccion, reposo: r.reposo, imagen: r.imagen,
+    es: { nombre: r.es?.nombre, ingredientes: r.es?.ingredientes },
+    en: { nombre: r.en?.nombre, ingredientes: r.en?.ingredientes },
+  });
+}
+
+if (problems.length) {
+  console.error(`✗ ${problems.length} problema(s):\n  ` + problems.join('\n  '));
+  process.exit(1);
+}
+const body = entries.map((e) => '    ' + JSON.stringify(e)).join(',\n');
+writeFileSync(OUT, `{\n  "version": 1,\n  "notas": "Generado por tools/recetario-indice.mjs a partir de data/recetario/recetas/. No editar a mano.",\n  "recetas": [\n${body}\n  ]\n}\n`);
+console.log(`✓ ${entries.length} recetas; índice de ${(readFileSync(OUT).length / 1024).toFixed(0)} KB`);

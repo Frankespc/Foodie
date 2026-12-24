@@ -1,0 +1,68 @@
+{
+  "id": "lomo-saltado",
+  "cocina": "peruana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "es": {
+    "nombre": "Lomo saltado",
+    "intro": "Tiras de res salteadas a fuego vivo con cebolla, jitomate y salsa de soya, servidas con papas fritas y arroz.",
+    "ingredientes": [
+      "600 g de lomo de res",
+      "1 cebolla morada",
+      "2 jitomates",
+      "1 ají amarillo",
+      "2 dientes de ajo",
+      "3 cucharadas de salsa de soya",
+      "2 cucharadas de vinagre",
+      "3 cucharadas de aceite",
+      "500 g de papas",
+      "1 manojo de cilantro",
+      "2 tazas de arroz cocido",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta las papas en bastones y fríelas hasta que estén doradas. Sálalas.",
+      "Corta la carne en tiras, salpimiéntala y dórala por tandas en un wok muy caliente con aceite.",
+      "Añade el ajo, la cebolla en gajos y el ají en tiras y saltea 1 minuto.",
+      "Agrega el jitomate en gajos, la salsa de soya y el vinagre y saltea 1 minuto más.",
+      "Apaga el fuego, añade las papas y el cilantro y mezcla.",
+      "Sirve con arroz blanco."
+    ],
+    "notas": "El secreto es el fuego muy alto: la cebolla y el jitomate deben quedar firmes."
+  },
+  "en": {
+    "nombre": "Lomo saltado",
+    "intro": "Beef strips stir-fried over high heat with onion, tomato and soy sauce, served with fries and rice.",
+    "ingredientes": [
+      "600 g beef tenderloin",
+      "1 red onion",
+      "2 tomatoes",
+      "1 aji amarillo pepper",
+      "2 garlic cloves",
+      "3 tablespoons soy sauce",
+      "2 tablespoons vinegar",
+      "3 tablespoons oil",
+      "500 g potatoes",
+      "1 bunch cilantro",
+      "2 cups cooked rice",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Cut the potatoes into sticks and fry until golden. Salt them.",
+      "Cut the beef into strips, season and sear in batches in a very hot wok with oil.",
+      "Add the garlic, onion wedges and chili strips and stir-fry for 1 minute.",
+      "Add the tomato wedges, soy sauce and vinegar and stir-fry 1 more minute.",
+      "Turn off the heat, add the fries and cilantro and toss.",
+      "Serve with white rice."
+    ],
+    "notas": "The key is very high heat: the onion and tomato should stay crisp."
+  }
+}

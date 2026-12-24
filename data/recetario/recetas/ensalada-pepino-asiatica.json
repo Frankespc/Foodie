@@ -1,0 +1,56 @@
+{
+  "id": "ensalada-pepino-asiatica",
+  "cocina": "asiatica",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 0,
+  "es": {
+    "nombre": "Ensalada de pepino asiática",
+    "intro": "Pepino crujiente aliñado con vinagre de arroz, salsa de soya, ajonjolí y un toque de chile.",
+    "ingredientes": [
+      "2 pepinos",
+      "1 diente de ajo",
+      "2 cucharadas de vinagre de arroz",
+      "1 cucharada de salsa de soya",
+      "1 cucharadita de aceite de ajonjolí",
+      "1 cucharadita de azúcar",
+      "1 cucharada de ajonjolí",
+      "1 pizca de chile en hojuelas",
+      "sal"
+    ],
+    "pasos": [
+      "Golpea los pepinos con el lado plano de un cuchillo y córtalos en trozos irregulares.",
+      "Sálalos y déjalos escurrir 10 minutos en un colador.",
+      "Mezcla el vinagre, la salsa de soya, el aceite de ajonjolí, el azúcar, el ajo rallado y el chile.",
+      "Aliña el pepino, espolvorea ajonjolí y sirve frío."
+    ],
+    "notas": "Acompaña muy bien al pollo teriyaki o al arroz frito."
+  },
+  "en": {
+    "nombre": "Asian cucumber salad",
+    "intro": "Crunchy smashed cucumber dressed with rice vinegar, soy sauce, sesame and a touch of chili.",
+    "ingredientes": [
+      "2 cucumbers",
+      "1 garlic clove",
+      "2 tablespoons rice vinegar",
+      "1 tablespoon soy sauce",
+      "1 teaspoon sesame oil",
+      "1 teaspoon sugar",
+      "1 tablespoon sesame seeds",
+      "1 pinch chili flakes",
+      "salt"
+    ],
+    "pasos": [
+      "Smash the cucumbers with the flat side of a knife and cut them into rough pieces.",
+      "Salt them and let them drain in a colander for 10 minutes.",
+      "Mix the vinegar, soy sauce, sesame oil, sugar, grated garlic and chili.",
+      "Dress the cucumber, sprinkle with sesame seeds and serve cold."
+    ],
+    "notas": "Great alongside chicken teriyaki or fried rice."
+  }
+}

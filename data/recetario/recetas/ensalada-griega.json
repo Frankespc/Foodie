@@ -1,0 +1,60 @@
+{
+  "id": "ensalada-griega",
+  "cocina": "mediterranea",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 0,
+  "es": {
+    "nombre": "Ensalada griega",
+    "intro": "Jitomate, pepino, pimiento, cebolla morada, aceitunas negras y queso feta con aceite de oliva y orégano.",
+    "ingredientes": [
+      "4 jitomates",
+      "1 pepino",
+      "1 pimiento verde",
+      "1/2 cebolla morada",
+      "100 g de aceitunas negras",
+      "200 g de queso feta",
+      "4 cucharadas de aceite de oliva",
+      "1 cucharada de vinagre de vino tinto",
+      "1 cucharadita de orégano",
+      "sal"
+    ],
+    "pasos": [
+      "Corta los jitomates en gajos, el pepino en medias lunas y el pimiento en tiras.",
+      "Corta la cebolla en aros finos.",
+      "Mezcla las verduras con las aceitunas en un tazón.",
+      "Coloca el queso feta encima, en un bloque o en cubos.",
+      "Aliña con aceite, vinagre, orégano y sal justo antes de servir."
+    ],
+    "notas": "No lleva lechuga en su versión original."
+  },
+  "en": {
+    "nombre": "Greek salad",
+    "intro": "Tomato, cucumber, bell pepper, red onion, black olives and feta with olive oil and oregano.",
+    "ingredientes": [
+      "4 tomatoes",
+      "1 cucumber",
+      "1 green bell pepper",
+      "1/2 red onion",
+      "100 g black olives",
+      "200 g feta",
+      "4 tablespoons olive oil",
+      "1 tablespoon red wine vinegar",
+      "1 teaspoon oregano",
+      "salt"
+    ],
+    "pasos": [
+      "Cut the tomatoes into wedges, the cucumber into half moons and the pepper into strips.",
+      "Slice the onion into thin rings.",
+      "Toss the vegetables with the olives in a bowl.",
+      "Place the feta on top, as a block or in cubes.",
+      "Dress with oil, vinegar, oregano and salt just before serving."
+    ],
+    "notas": "The original version has no lettuce."
+  }
+}

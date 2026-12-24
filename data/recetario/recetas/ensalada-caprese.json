@@ -1,0 +1,52 @@
+{
+  "id": "ensalada-caprese",
+  "cocina": "italiana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 0,
+  "es": {
+    "nombre": "Ensalada caprese",
+    "intro": "Rodajas de jitomate maduro y mozzarella fresca con albahaca, aceite de oliva y sal.",
+    "ingredientes": [
+      "4 jitomates",
+      "250 g de queso mozzarella fresco",
+      "1 manojo de albahaca",
+      "4 cucharadas de aceite de oliva",
+      "1 cucharada de vinagre balsámico",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta los jitomates y la mozzarella en rodajas de medio centímetro.",
+      "Acomódalos en un platón alternando jitomate, mozzarella y hojas de albahaca.",
+      "Sazona con sal y pimienta.",
+      "Rocía con el aceite de oliva y unas gotas de vinagre balsámico justo antes de servir."
+    ],
+    "notas": "Usa jitomates a temperatura ambiente: fríos pierden sabor."
+  },
+  "en": {
+    "nombre": "Caprese salad",
+    "intro": "Slices of ripe tomato and fresh mozzarella with basil, olive oil and salt.",
+    "ingredientes": [
+      "4 tomatoes",
+      "250 g fresh mozzarella",
+      "1 bunch basil",
+      "4 tablespoons olive oil",
+      "1 tablespoon balsamic vinegar",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Slice the tomatoes and mozzarella about half a centimeter thick.",
+      "Arrange them on a platter, alternating tomato, mozzarella and basil leaves.",
+      "Season with salt and pepper.",
+      "Drizzle with the olive oil and a few drops of balsamic just before serving."
+    ],
+    "notas": "Use room-temperature tomatoes: cold ones lose flavor."
+  }
+}

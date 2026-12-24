@@ -1,0 +1,66 @@
+{
+  "id": "curry-de-garbanzos",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 25,
+  "es": {
+    "nombre": "Curry de garbanzos",
+    "intro": "Garbanzos y espinacas en una salsa cremosa de jitomate, leche de coco y especias, al estilo indio.",
+    "ingredientes": [
+      "2 latas de garbanzos",
+      "1 lata de leche de coco",
+      "400 g de jitomate triturado",
+      "1 cebolla",
+      "3 dientes de ajo",
+      "1 trozo de jengibre",
+      "2 cucharaditas de curry en polvo",
+      "1 cucharadita de comino",
+      "2 tazas de espinacas",
+      "2 cucharadas de aceite",
+      "1 limón",
+      "sal",
+      "2 tazas de arroz cocido"
+    ],
+    "pasos": [
+      "Sofríe la cebolla picada en el aceite 5 minutos. Añade el ajo, el jengibre rallado, el curry y el comino y cocina 1 minuto.",
+      "Agrega el jitomate y cocina 5 minutos.",
+      "Incorpora los garbanzos escurridos y la leche de coco. Cocina 10 minutos a fuego bajo.",
+      "Añade las espinacas y cocina hasta que se marchiten. Ajusta de sal y unas gotas de limón.",
+      "Sirve con arroz o pan naan."
+    ],
+    "notas": "Es vegano y se congela muy bien."
+  },
+  "en": {
+    "nombre": "Chickpea curry",
+    "intro": "Chickpeas and spinach in a creamy tomato, coconut milk and spice sauce, Indian style.",
+    "ingredientes": [
+      "2 cans chickpeas",
+      "1 can coconut milk",
+      "400 g crushed tomatoes",
+      "1 onion",
+      "3 garlic cloves",
+      "1 piece ginger",
+      "2 teaspoons curry powder",
+      "1 teaspoon cumin",
+      "2 cups spinach",
+      "2 tablespoons oil",
+      "1 lime",
+      "salt",
+      "2 cups cooked rice"
+    ],
+    "pasos": [
+      "Sauté the chopped onion in the oil for 5 minutes. Add the garlic, grated ginger, curry and cumin and cook 1 minute.",
+      "Add the tomatoes and cook 5 minutes.",
+      "Stir in the drained chickpeas and coconut milk. Simmer for 10 minutes.",
+      "Add the spinach and cook until wilted. Season with salt and a squeeze of lime.",
+      "Serve with rice or naan."
+    ],
+    "notas": "It's vegan and freezes very well."
+  }
+}

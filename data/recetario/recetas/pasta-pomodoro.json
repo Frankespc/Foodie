@@ -1,0 +1,54 @@
+{
+  "id": "pasta-pomodoro",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 20,
+  "es": {
+    "nombre": "Pasta al pomodoro",
+    "intro": "Pasta con una salsa sencilla de jitomate, ajo, aceite de oliva y albahaca fresca.",
+    "ingredientes": [
+      "400 g de pasta corta",
+      "800 g de jitomate triturado",
+      "3 dientes de ajo",
+      "4 cucharadas de aceite de oliva",
+      "1 manojo de albahaca",
+      "50 g de queso parmesano",
+      "sal"
+    ],
+    "pasos": [
+      "Calienta el aceite a fuego bajo y dora ligeramente el ajo laminado, sin que se queme.",
+      "Añade el jitomate y sal y cocina 15 minutos a fuego medio.",
+      "Mientras, cuece la pasta en agua con sal hasta que esté al dente.",
+      "Escúrrela y mézclala con la salsa y las hojas de albahaca troceadas.",
+      "Sirve con parmesano rallado y un chorrito de aceite."
+    ],
+    "notas": "Una pizca de azúcar corrige la acidez si el jitomate está muy ácido."
+  },
+  "en": {
+    "nombre": "Pasta al pomodoro",
+    "intro": "Pasta in a simple sauce of tomato, garlic, olive oil and fresh basil.",
+    "ingredientes": [
+      "400 g short pasta",
+      "800 g crushed tomatoes",
+      "3 garlic cloves",
+      "4 tablespoons olive oil",
+      "1 bunch basil",
+      "50 g parmesan",
+      "salt"
+    ],
+    "pasos": [
+      "Warm the oil over low heat and gently cook the sliced garlic without letting it burn.",
+      "Add the tomatoes and salt and cook for 15 minutes over medium heat.",
+      "Meanwhile, cook the pasta in salted water until al dente.",
+      "Drain and toss with the sauce and torn basil leaves.",
+      "Serve with grated parmesan and a drizzle of oil."
+    ],
+    "notas": "A pinch of sugar balances very acidic tomatoes."
+  }
+}

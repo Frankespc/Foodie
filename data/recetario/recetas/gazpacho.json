@@ -1,0 +1,58 @@
+{
+  "id": "gazpacho",
+  "cocina": "espanola",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 120,
+  "es": {
+    "nombre": "Gazpacho andaluz",
+    "intro": "Sopa fría de jitomate, pepino, pimiento, ajo, aceite de oliva y vinagre, refrescante para el calor.",
+    "ingredientes": [
+      "1 kg de jitomates maduros",
+      "1 pepino",
+      "1 pimiento verde",
+      "1 diente de ajo",
+      "1/4 de cebolla",
+      "1 rebanada de pan",
+      "1/2 taza de aceite de oliva",
+      "2 cucharadas de vinagre de jerez",
+      "sal"
+    ],
+    "pasos": [
+      "Trocea los jitomates, el pepino pelado, el pimiento, el ajo y la cebolla.",
+      "Remoja el pan en un poco de agua.",
+      "Licúa todo con el pan, el vinagre y sal hasta que quede muy fino.",
+      "Con la licuadora en marcha, añade el aceite en un hilo para que emulsione.",
+      "Cuela, ajusta de sal y vinagre y refrigera al menos 2 horas. Sirve muy frío."
+    ],
+    "notas": "Acompaña con cubitos de pepino, pimiento y pan tostado."
+  },
+  "en": {
+    "nombre": "Andalusian gazpacho",
+    "intro": "A chilled soup of tomato, cucumber, bell pepper, garlic, olive oil and vinegar, perfect for hot days.",
+    "ingredientes": [
+      "1 kg ripe tomatoes",
+      "1 cucumber",
+      "1 green bell pepper",
+      "1 garlic clove",
+      "1/4 onion",
+      "1 slice bread",
+      "1/2 cup olive oil",
+      "2 tablespoons sherry vinegar",
+      "salt"
+    ],
+    "pasos": [
+      "Chop the tomatoes, peeled cucumber, pepper, garlic and onion.",
+      "Soak the bread in a little water.",
+      "Blend everything with the bread, vinegar and salt until very smooth.",
+      "With the blender running, drizzle in the oil so it emulsifies.",
+      "Strain, adjust salt and vinegar and chill at least 2 hours. Serve very cold."
+    ],
+    "notas": "Garnish with diced cucumber, pepper and croutons."
+  }
+}

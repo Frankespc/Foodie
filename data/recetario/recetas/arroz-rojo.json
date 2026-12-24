@@ -1,0 +1,57 @@
+{
+  "id": "arroz-rojo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 25,
+  "es": {
+    "nombre": "Arroz rojo a la mexicana",
+    "intro": "Arroz frito y cocido en caldo de jitomate, suelto y lleno de sabor, el acompañante de la comida mexicana.",
+    "ingredientes": [
+      "1 taza de arroz",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "2 tazas de caldo de pollo",
+      "2 cucharadas de aceite",
+      "1 zanahoria",
+      "1/2 taza de chícharos",
+      "sal"
+    ],
+    "pasos": [
+      "Enjuaga el arroz y escúrrelo bien.",
+      "Fríelo en el aceite, moviendo, hasta que esté dorado.",
+      "Licúa los jitomates con la cebolla y el ajo y cuélalos sobre el arroz. Cocina 3 minutos.",
+      "Añade el caldo caliente, la zanahoria en cubitos, los chícharos y sal.",
+      "Tapa y cocina a fuego bajo 18 minutos, sin destapar. Deja reposar 5 minutos y esponja con un tenedor."
+    ],
+    "notas": "Una ramita de cilantro y un chile serrano entero en la olla le dan aroma."
+  },
+  "en": {
+    "nombre": "Mexican red rice",
+    "intro": "Rice toasted and cooked in tomato broth until fluffy and full of flavor, the classic Mexican side.",
+    "ingredientes": [
+      "1 cup rice",
+      "2 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "2 cups chicken broth",
+      "2 tablespoons oil",
+      "1 carrot",
+      "1/2 cup peas",
+      "salt"
+    ],
+    "pasos": [
+      "Rinse the rice and drain it well.",
+      "Fry it in the oil, stirring, until golden.",
+      "Blend the tomatoes with the onion and garlic and strain them over the rice. Cook 3 minutes.",
+      "Add the hot broth, diced carrot, peas and salt.",
+      "Cover and cook over low heat for 18 minutes without lifting the lid. Rest 5 minutes and fluff with a fork."
+    ],
+    "notas": "A sprig of cilantro and a whole serrano chile in the pot add aroma."
+  }
+}

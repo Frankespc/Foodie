@@ -1,0 +1,59 @@
+{
+  "id": "pupusas",
+  "cocina": "centroamericana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 20,
+  "es": {
+    "nombre": "Pupusas de queso y frijol",
+    "intro": "Tortillas gruesas salvadoreñas rellenas de frijol y queso, cocidas en comal y servidas con curtido.",
+    "ingredientes": [
+      "2 tazas de harina de maíz",
+      "1 1/2 tazas de agua tibia",
+      "1/2 cucharadita de sal",
+      "1 taza de frijoles refritos",
+      "200 g de queso mozzarella",
+      "1/4 de col",
+      "1 zanahoria",
+      "1/4 de cebolla",
+      "1/2 taza de vinagre blanco",
+      "1 cucharadita de orégano"
+    ],
+    "pasos": [
+      "Para el curtido, mezcla la col y la zanahoria ralladas con la cebolla en rodajas, el vinagre, el orégano y sal. Reserva.",
+      "Amasa la harina con el agua y la sal hasta tener una masa suave. Divídela en 8 bolas.",
+      "Haz un hueco en cada bola, rellénala con frijol y queso, ciérrala y aplánala con cuidado.",
+      "Cocina las pupusas en un comal a fuego medio, 4 a 5 minutos por lado, hasta que tengan manchas doradas.",
+      "Sirve calientes con el curtido y salsa de jitomate."
+    ],
+    "notas": "Mójate las manos con agua y aceite para que la masa no se pegue."
+  },
+  "en": {
+    "nombre": "Bean and cheese pupusas",
+    "intro": "Thick Salvadoran corn cakes stuffed with beans and cheese, cooked on a griddle and served with tangy slaw.",
+    "ingredientes": [
+      "2 cups corn flour",
+      "1 1/2 cups warm water",
+      "1/2 teaspoon salt",
+      "1 cup refried beans",
+      "200 g mozzarella",
+      "1/4 cabbage",
+      "1 carrot",
+      "1/4 onion",
+      "1/2 cup white vinegar",
+      "1 teaspoon oregano"
+    ],
+    "pasos": [
+      "For the slaw, mix shredded cabbage and carrot with sliced onion, vinegar, oregano and salt. Set aside.",
+      "Knead the corn flour with the water and salt into a soft dough. Divide it into 8 balls.",
+      "Make a well in each ball, fill with beans and cheese, close it and flatten gently.",
+      "Cook the pupusas on a griddle over medium heat, 4 to 5 minutes per side, until golden spots appear.",
+      "Serve hot with the slaw and tomato sauce."
+    ],
+    "notas": "Wet your hands with water and oil so the dough doesn't stick."
+  }
+}

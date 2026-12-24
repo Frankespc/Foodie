@@ -1,0 +1,66 @@
+{
+  "id": "enchiladas-verdes",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 25,
+  "es": {
+    "nombre": "Enchiladas verdes de pollo",
+    "intro": "Tortillas rellenas de pollo deshebrado y bañadas en salsa de tomate verde, con crema y queso.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "2 pechugas de pollo cocidas",
+      "500 g de tomate verde",
+      "2 chiles serranos",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 manojo de cilantro",
+      "1 taza de caldo de pollo",
+      "1/2 taza de crema",
+      "100 g de queso fresco",
+      "3 cucharadas de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece los tomates verdes y los chiles en agua 10 minutos.",
+      "Licúalos con la cebolla, el ajo, el cilantro, el caldo y sal.",
+      "Cocina la salsa en una cucharada de aceite durante 10 minutos.",
+      "Pasa las tortillas por aceite caliente unos segundos para que se ablanden.",
+      "Rellénalas con el pollo deshebrado, enróllalas y acomódalas en un platón.",
+      "Báñalas con la salsa caliente y termina con crema, queso y cebolla."
+    ],
+    "notas": "Para hacerlas suizas, gratínalas al horno con queso manchego."
+  },
+  "en": {
+    "nombre": "Green chicken enchiladas",
+    "intro": "Tortillas filled with shredded chicken and covered in tangy tomatillo sauce, cream and cheese.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "2 cooked chicken breasts",
+      "500 g tomatillos",
+      "2 serrano chiles",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 bunch cilantro",
+      "1 cup chicken broth",
+      "1/2 cup cream",
+      "100 g queso fresco",
+      "3 tablespoons oil",
+      "salt"
+    ],
+    "pasos": [
+      "Boil the tomatillos and chiles in water for 10 minutes.",
+      "Blend them with the onion, garlic, cilantro, broth and salt.",
+      "Cook the sauce in a tablespoon of oil for 10 minutes.",
+      "Dip the tortillas in hot oil for a few seconds to soften them.",
+      "Fill them with shredded chicken, roll them up and arrange them on a platter.",
+      "Pour the hot sauce over them and finish with cream, cheese and onion."
+    ],
+    "notas": "For enchiladas suizas, bake them topped with melting cheese."
+  }
+}

@@ -1,17 +1,17 @@
-import { state } from './state.js?v=186';
-import { t } from './i18n.js?v=186';
-import { escapeHtml, normalizeText } from './utils.js?v=186';
-import { iconHtml } from './icons.js?v=186';
-import { getAllRecipes } from './db.js?v=186';
-import { getMissingIngredients } from './pantry.js?v=186';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=186';
-import { ingredientLines } from './organizer.js?v=186';
-import { searchRecipes } from './search.js?v=186';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=186';
-import { switchTab } from './navigation.js?v=186';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=186';
-import { getFoodieRecipes, getFoodieRecipe } from './foodie-recipes.js?v=186';
-import { openIngredientView } from './ingredient-view.js?v=186';
+import { state } from './state.js?v=187';
+import { t } from './i18n.js?v=187';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=187';
+import { iconHtml } from './icons.js?v=187';
+import { getAllRecipes } from './db.js?v=187';
+import { getMissingIngredients } from './pantry.js?v=187';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=187';
+import { ingredientLines } from './organizer.js?v=187';
+import { searchRecipes } from './search.js?v=187';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=187';
+import { switchTab } from './navigation.js?v=187';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=187';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=187';
+import { openIngredientView } from './ingredient-view.js?v=187';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -20,10 +20,10 @@ import { openIngredientView } from './ingredient-view.js?v=186';
 // sugerencias al instante; al elegir una (o pulsar Buscar) se abre una página
 // a pantalla completa (#view-busqueda): la de la categoría o la de resultados. Las categorías se
 // llenan con tus recetas y con las del recetario de Foodie
-// (js/foodie-recipes.js, data/recetario.json).
+// (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=186', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=187', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -47,8 +47,15 @@ async function getSearchRecipes() {
   return own.concat(foodie.filter((r) => !saved.has(r.id)));
 }
 
+// Una receta de Foodie se descarga completa al abrirla.
+async function openFoodieRecipe(id) {
+  const rec = await loadFoodieRecipe(id);
+  if (rec) openRecipeDetailObject(rec);
+  else showToast(t('foodie_offline'));
+}
+
 function openAnyRecipe(id) {
-  if (String(id).startsWith('foodie:')) openRecipeDetailObject(getFoodieRecipe(id));
+  if (String(id).startsWith('foodie:')) openFoodieRecipe(id);
   else openRecipeDetail(id);
 }
 
@@ -282,7 +289,7 @@ function handleResultClick(e) {
   const chip = e.target.closest('[data-ingredient-id]');
   if (chip) { openIngredientView(chip.dataset.ingredientText, chip.dataset.ingredientId); return true; }
   const fcard = e.target.closest('[data-foodie-id]');
-  if (fcard) { openRecipeDetailObject(getFoodieRecipe(fcard.dataset.foodieId)); return true; }
+  if (fcard) { openFoodieRecipe(fcard.dataset.foodieId); return true; }
   const card = e.target.closest('[data-recipe-id]');
   if (card) { openRecipeDetail(card.dataset.recipeId); return true; }
   return false;

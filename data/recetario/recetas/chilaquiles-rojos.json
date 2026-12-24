@@ -1,0 +1,63 @@
+{
+  "id": "chilaquiles-rojos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "es": {
+    "nombre": "Chilaquiles rojos",
+    "intro": "Totopos bañados en salsa roja de jitomate y chile guajillo, con crema, queso y cebolla: el desayuno mexicano por excelencia.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "4 jitomates",
+      "3 chiles guajillo",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 taza de caldo de pollo",
+      "1/2 taza de aceite",
+      "1/2 taza de crema",
+      "100 g de queso fresco",
+      "1/4 de cebolla morada",
+      "sal"
+    ],
+    "pasos": [
+      "Corta las tortillas en triángulos y fríelas en el aceite caliente hasta que estén doradas y crujientes. Escúrrelas sobre papel absorbente y sálalas.",
+      "Quita las semillas a los chiles guajillo y hidrátalos 10 minutos en agua caliente.",
+      "Licúa los jitomates, los chiles, la cebolla, el ajo y el caldo hasta obtener una salsa lisa.",
+      "Vierte la salsa en una sartén con una cucharada de aceite y cocínala 8 minutos a fuego medio. Ajusta de sal.",
+      "Añade los totopos, mezcla para cubrirlos y retira del fuego enseguida para que no se ablanden de más.",
+      "Sirve con crema, queso fresco desmoronado y aros de cebolla morada."
+    ],
+    "notas": "Un huevo estrellado o pollo deshebrado encima los convierten en un plato completo."
+  },
+  "en": {
+    "nombre": "Red chilaquiles",
+    "intro": "Crispy tortilla chips simmered in a tomato and guajillo chile sauce, topped with cream, cheese and onion: Mexico's favorite breakfast.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "4 tomatoes",
+      "3 guajillo chiles",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 cup chicken broth",
+      "1/2 cup oil",
+      "1/2 cup cream",
+      "100 g queso fresco",
+      "1/4 red onion",
+      "salt"
+    ],
+    "pasos": [
+      "Cut the tortillas into triangles and fry them in hot oil until golden and crisp. Drain on paper towels and salt them.",
+      "Seed the guajillo chiles and soak them in hot water for 10 minutes.",
+      "Blend the tomatoes, chiles, onion, garlic and broth into a smooth sauce.",
+      "Pour the sauce into a skillet with a tablespoon of oil and cook for 8 minutes over medium heat. Season with salt.",
+      "Add the chips, toss to coat and take off the heat right away so they don't get too soft.",
+      "Serve with cream, crumbled queso fresco and red onion rings."
+    ],
+    "notas": "Top with a fried egg or shredded chicken for a complete meal."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "crema-de-calabaza",
+  "cocina": "mediterranea",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 30,
+  "es": {
+    "nombre": "Crema de calabaza",
+    "intro": "Crema suave de calabaza con cebolla y un toque de nuez moscada, sin necesidad de crema.",
+    "ingredientes": [
+      "1 kg de calabaza de Castilla",
+      "1 cebolla",
+      "1 papa",
+      "2 dientes de ajo",
+      "1 litro de caldo de verduras",
+      "2 cucharadas de aceite de oliva",
+      "1 pizca de nuez moscada",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Pela la calabaza y la papa y córtalas en cubos.",
+      "Sofríe la cebolla y el ajo picados en el aceite 5 minutos.",
+      "Añade la calabaza, la papa y el caldo. Cocina 20 minutos, hasta que estén muy tiernas.",
+      "Licúa hasta obtener una crema lisa.",
+      "Sazona con sal, pimienta y nuez moscada. Sirve con un chorrito de aceite o semillas de calabaza."
+    ],
+    "notas": "Si la quieres más espesa, añade menos caldo al licuar."
+  },
+  "en": {
+    "nombre": "Pumpkin soup",
+    "intro": "A smooth pumpkin soup with onion and a touch of nutmeg, creamy without any cream.",
+    "ingredientes": [
+      "1 kg pumpkin",
+      "1 onion",
+      "1 potato",
+      "2 garlic cloves",
+      "1 liter vegetable broth",
+      "2 tablespoons olive oil",
+      "1 pinch nutmeg",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Peel the pumpkin and potato and cut them into cubes.",
+      "Sauté the chopped onion and garlic in the oil for 5 minutes.",
+      "Add the pumpkin, potato and broth. Simmer 20 minutes, until very tender.",
+      "Blend until smooth.",
+      "Season with salt, pepper and nutmeg. Serve with a drizzle of oil or pumpkin seeds."
+    ],
+    "notas": "For a thicker soup, use less broth when blending."
+  }
+}

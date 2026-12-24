@@ -1,0 +1,53 @@
+{
+  "id": "huevos-con-tocino",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 2,
+  "prep": 5,
+  "coccion": 15,
+  "es": {
+    "nombre": "Huevos revueltos con tocino y pan tostado",
+    "intro": "El desayuno americano: huevos revueltos cremosos, tocino crujiente y pan tostado con mantequilla.",
+    "ingredientes": [
+      "4 huevos",
+      "6 rebanadas de tocino",
+      "2 cucharadas de leche",
+      "1 cucharada de mantequilla",
+      "4 rebanadas de pan",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Fríe el tocino en una sartén a fuego medio hasta que esté crujiente. Escúrrelo.",
+      "Bate los huevos con la leche, sal y pimienta.",
+      "Derrite la mantequilla a fuego bajo, añade los huevos y muévelos despacio con una espátula hasta que cuajen en capas suaves.",
+      "Tuesta el pan y úntalo con mantequilla.",
+      "Sirve los huevos con el tocino y el pan."
+    ],
+    "notas": "Retira los huevos del fuego cuando aún parezcan un poco húmedos: terminan de cuajarse en el plato."
+  },
+  "en": {
+    "nombre": "Scrambled eggs with bacon and toast",
+    "intro": "The American breakfast: creamy scrambled eggs, crispy bacon and buttered toast.",
+    "ingredientes": [
+      "4 eggs",
+      "6 slices bacon",
+      "2 tablespoons milk",
+      "1 tablespoon butter",
+      "4 slices bread",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Fry the bacon in a skillet over medium heat until crisp. Drain.",
+      "Whisk the eggs with the milk, salt and pepper.",
+      "Melt the butter over low heat, add the eggs and stir slowly with a spatula until they set in soft curds.",
+      "Toast the bread and butter it.",
+      "Serve the eggs with the bacon and toast."
+    ],
+    "notas": "Take the eggs off the heat while they still look a little wet: they finish setting on the plate."
+  }
+}

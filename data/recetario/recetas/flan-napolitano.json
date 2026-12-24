@@ -1,0 +1,50 @@
+{
+  "id": "flan-napolitano",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 60,
+  "reposo": 240,
+  "es": {
+    "nombre": "Flan napolitano",
+    "intro": "Flan cremoso de leche condensada y queso crema, con caramelo dorado.",
+    "ingredientes": [
+      "1 taza de azúcar",
+      "1 lata de leche condensada",
+      "1 lata de leche evaporada",
+      "5 huevos",
+      "90 g de queso crema",
+      "1 cucharadita de vainilla"
+    ],
+    "pasos": [
+      "Derrite el azúcar en una cacerola a fuego medio, sin mover, hasta obtener un caramelo dorado. Viértelo en un molde para flan.",
+      "Licúa la leche condensada, la leche evaporada, los huevos, el queso crema y la vainilla.",
+      "Vierte la mezcla sobre el caramelo y cubre el molde con papel aluminio.",
+      "Hornea a baño María a 180 °C durante 1 hora, hasta que al insertar un cuchillo salga limpio.",
+      "Deja enfriar y refrigera al menos 4 horas antes de desmoldar."
+    ],
+    "notas": "Pasa un cuchillo por el borde y voltéalo sobre un plato con un movimiento rápido."
+  },
+  "en": {
+    "nombre": "Mexican flan",
+    "intro": "A creamy flan made with condensed milk and cream cheese, under a golden caramel.",
+    "ingredientes": [
+      "1 cup sugar",
+      "1 can condensed milk",
+      "1 can evaporated milk",
+      "5 eggs",
+      "90 g cream cheese",
+      "1 teaspoon vanilla"
+    ],
+    "pasos": [
+      "Melt the sugar in a saucepan over medium heat, without stirring, until golden caramel forms. Pour it into a flan mold.",
+      "Blend the condensed milk, evaporated milk, eggs, cream cheese and vanilla.",
+      "Pour the mixture over the caramel and cover the mold with foil.",
+      "Bake in a water bath at 180 °C (350 °F) for 1 hour, until a knife comes out clean.",
+      "Let it cool and refrigerate at least 4 hours before unmolding."
+    ],
+    "notas": "Run a knife around the edge and flip it onto a plate in one quick move."
+  }
+}

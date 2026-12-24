@@ -1,0 +1,62 @@
+{
+  "id": "empanadas-de-carne",
+  "cocina": "argentina",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 25,
+  "es": {
+    "nombre": "Empanadas de carne",
+    "intro": "Empanadas argentinas horneadas, rellenas de carne picada con cebolla, comino, pimentón, huevo y aceitunas.",
+    "ingredientes": [
+      "12 discos de masa para empanadas",
+      "500 g de carne molida de res",
+      "2 cebollas",
+      "1 pimiento rojo",
+      "1 cucharadita de comino",
+      "1 cucharadita de pimentón",
+      "2 huevos cocidos",
+      "50 g de aceitunas",
+      "2 cucharadas de aceite",
+      "1 huevo",
+      "sal"
+    ],
+    "pasos": [
+      "Sofríe las cebollas y el pimiento picados en el aceite durante 8 minutos.",
+      "Añade la carne, el comino, el pimentón y sal y cocina hasta que pierda el color rosado. Deja enfriar.",
+      "Pon una cucharada de relleno en cada disco con un trozo de huevo cocido y una aceituna.",
+      "Cierra las empanadas, pinta el borde con agua y haz el repulgue doblando el borde.",
+      "Barnízalas con huevo batido y hornea a 200 °C durante 20 a 25 minutos, hasta que estén doradas."
+    ],
+    "notas": "El relleno frío hace que las empanadas no se rompan al cerrarlas."
+  },
+  "en": {
+    "nombre": "Beef empanadas",
+    "intro": "Baked Argentine empanadas filled with ground beef, onion, cumin, paprika, egg and olives.",
+    "ingredientes": [
+      "12 rounds empanada dough",
+      "500 g ground beef",
+      "2 onions",
+      "1 red bell pepper",
+      "1 teaspoon cumin",
+      "1 teaspoon paprika",
+      "2 hard-boiled eggs",
+      "50 g olives",
+      "2 tablespoons oil",
+      "1 egg",
+      "salt"
+    ],
+    "pasos": [
+      "Sauté the chopped onions and pepper in the oil for 8 minutes.",
+      "Add the beef, cumin, paprika and salt and cook until no longer pink. Let it cool.",
+      "Place a spoonful of filling on each dough round with a piece of egg and an olive.",
+      "Fold the empanadas, brush the edge with water and crimp the border.",
+      "Brush with beaten egg and bake at 200 °C (400 °F) for 20 to 25 minutes, until golden."
+    ],
+    "notas": "A cold filling keeps the dough from tearing when you close them."
+  }
+}

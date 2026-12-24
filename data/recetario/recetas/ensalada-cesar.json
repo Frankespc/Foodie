@@ -1,0 +1,64 @@
+{
+  "id": "ensalada-cesar",
+  "cocina": "americana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 10,
+  "es": {
+    "nombre": "Ensalada César con pollo",
+    "intro": "Lechuga romana con aderezo cremoso de parmesano, crutones y pollo a la plancha. Nació en Tijuana.",
+    "ingredientes": [
+      "1 lechuga romana",
+      "2 pechugas de pollo",
+      "2 rebanadas de pan",
+      "50 g de queso parmesano",
+      "1/3 de taza de mayonesa",
+      "1 limón",
+      "1 diente de ajo",
+      "1 cucharadita de mostaza",
+      "1 cucharadita de salsa inglesa",
+      "3 cucharadas de aceite de oliva",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Salpimienta las pechugas y cocínalas a la plancha con una cucharada de aceite, 5 minutos por lado. Córtalas en tiras.",
+      "Corta el pan en cubos y dóralos en una sartén con el resto del aceite.",
+      "Mezcla la mayonesa, el jugo de limón, el ajo rallado, la mostaza, la salsa inglesa y la mitad del parmesano.",
+      "Trocea la lechuga y mézclala con el aderezo.",
+      "Sirve con el pollo, los crutones y el resto del parmesano."
+    ],
+    "notas": "El aderezo clásico lleva anchoas: añade dos picadas si te gustan."
+  },
+  "en": {
+    "nombre": "Chicken Caesar salad",
+    "intro": "Romaine lettuce with a creamy parmesan dressing, croutons and grilled chicken. It was born in Tijuana.",
+    "ingredientes": [
+      "1 romaine lettuce",
+      "2 chicken breasts",
+      "2 slices bread",
+      "50 g parmesan",
+      "1/3 cup mayonnaise",
+      "1 lemon",
+      "1 garlic clove",
+      "1 teaspoon mustard",
+      "1 teaspoon Worcestershire sauce",
+      "3 tablespoons olive oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Season the chicken and grill it with a tablespoon of oil, 5 minutes per side. Slice into strips.",
+      "Cut the bread into cubes and toast them in a skillet with the rest of the oil.",
+      "Mix the mayonnaise, lemon juice, grated garlic, mustard, Worcestershire sauce and half the parmesan.",
+      "Tear the lettuce and toss it with the dressing.",
+      "Serve with the chicken, croutons and the rest of the parmesan."
+    ],
+    "notas": "The classic dressing includes anchovies: add two, chopped, if you like them."
+  }
+}

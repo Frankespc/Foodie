@@ -1,0 +1,58 @@
+{
+  "id": "mac-and-cheese",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Macarrones con queso",
+    "intro": "Coditos en una salsa cremosa de queso cheddar, el plato reconfortante americano.",
+    "ingredientes": [
+      "300 g de coditos",
+      "40 g de mantequilla",
+      "3 cucharadas de harina",
+      "2 1/2 tazas de leche",
+      "200 g de queso cheddar",
+      "50 g de queso parmesano",
+      "1/2 cucharadita de mostaza",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Cuece los coditos en agua con sal hasta que estén al dente y escúrrelos.",
+      "Derrite la mantequilla, añade la harina y cocina 1 minuto.",
+      "Vierte la leche poco a poco, batiendo, y cocina hasta que espese.",
+      "Retira del fuego y añade los quesos rallados y la mostaza. Salpimienta.",
+      "Mezcla con la pasta y sirve. Si quieres, gratínalo 10 minutos en el horno con más queso encima."
+    ],
+    "notas": "Ralla el queso tú mismo: el que viene rallado se funde peor."
+  },
+  "en": {
+    "nombre": "Mac and cheese",
+    "intro": "Elbow macaroni in a creamy cheddar sauce, the American comfort classic.",
+    "ingredientes": [
+      "300 g elbow macaroni",
+      "40 g butter",
+      "3 tablespoons flour",
+      "2 1/2 cups milk",
+      "200 g cheddar",
+      "50 g parmesan",
+      "1/2 teaspoon mustard",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Cook the macaroni in salted water until al dente and drain.",
+      "Melt the butter, add the flour and cook 1 minute.",
+      "Whisk in the milk gradually and cook until thick.",
+      "Remove from heat and stir in the grated cheeses and mustard. Season.",
+      "Toss with the pasta and serve. If you like, bake it 10 minutes with extra cheese on top."
+    ],
+    "notas": "Grate the cheese yourself: pre-shredded cheese melts worse."
+  }
+}

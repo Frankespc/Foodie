@@ -1,0 +1,51 @@
+{
+  "id": "gambas-al-ajillo",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 5,
+  "es": {
+    "nombre": "Gambas al ajillo",
+    "intro": "Camarones cocinados en segundos en aceite de oliva con mucho ajo y guindilla.",
+    "ingredientes": [
+      "500 g de camarones",
+      "6 dientes de ajo",
+      "1 chile de árbol",
+      "1/2 taza de aceite de oliva",
+      "1 manojo de perejil",
+      "sal",
+      "pan"
+    ],
+    "pasos": [
+      "Pela los camarones, dejando la cola si quieres, y sálalos.",
+      "Calienta el aceite en una cazuela de barro o sartén con el ajo laminado y el chile, a fuego medio, hasta que el ajo empiece a dorarse.",
+      "Añade los camarones y cocina 1 o 2 minutos, hasta que se pongan rosados.",
+      "Espolvorea perejil picado y sirve en la misma cazuela con pan para mojar."
+    ],
+    "notas": "No los cocines de más o se ponen duros."
+  },
+  "en": {
+    "nombre": "Garlic shrimp",
+    "intro": "Shrimp cooked in seconds in olive oil with plenty of garlic and chili.",
+    "ingredientes": [
+      "500 g shrimp",
+      "6 garlic cloves",
+      "1 arbol chile",
+      "1/2 cup olive oil",
+      "1 bunch parsley",
+      "salt",
+      "bread"
+    ],
+    "pasos": [
+      "Peel the shrimp, leaving the tails on if you like, and salt them.",
+      "Heat the oil in a clay dish or skillet with the sliced garlic and chili over medium heat until the garlic starts to turn golden.",
+      "Add the shrimp and cook 1 or 2 minutes, until pink.",
+      "Sprinkle with chopped parsley and serve in the same dish with bread for dipping."
+    ],
+    "notas": "Don't overcook them or they turn rubbery."
+  }
+}

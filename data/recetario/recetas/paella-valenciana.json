@@ -1,0 +1,69 @@
+{
+  "id": "paella-valenciana",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 45,
+  "es": {
+    "nombre": "Paella de pollo y mariscos",
+    "intro": "Arroz con azafrán cocido en paellera con pollo, camarones, mejillones, pimiento y chícharos.",
+    "ingredientes": [
+      "400 g de arroz bomba",
+      "500 g de pollo en trozos",
+      "300 g de camarones",
+      "300 g de mejillones",
+      "1 pimiento rojo",
+      "2 jitomates",
+      "3 dientes de ajo",
+      "1 taza de chícharos",
+      "1 pizca de azafrán",
+      "1 cucharadita de pimentón",
+      "1 litro de caldo de pollo",
+      "4 cucharadas de aceite de oliva",
+      "2 limones",
+      "sal"
+    ],
+    "pasos": [
+      "Dora el pollo salado en la paellera con el aceite. Añade el pimiento en tiras y el ajo y cocina 5 minutos.",
+      "Agrega el jitomate rallado y el pimentón y cocina 3 minutos.",
+      "Incorpora el arroz y mézclalo 1 minuto. Vierte el caldo caliente con el azafrán y ajusta de sal.",
+      "Cocina a fuego medio 10 minutos sin mover. Reparte los camarones, los mejillones y los chícharos.",
+      "Cocina 8 minutos más a fuego bajo, hasta que el arroz absorba el caldo. Tapa con un paño y deja reposar 5 minutos.",
+      "Sirve con gajos de limón."
+    ],
+    "notas": "No muevas el arroz: así se forma el socarrat, la capa tostada del fondo."
+  },
+  "en": {
+    "nombre": "Chicken and seafood paella",
+    "intro": "Saffron rice cooked in a wide pan with chicken, shrimp, mussels, bell pepper and peas.",
+    "ingredientes": [
+      "400 g bomba rice",
+      "500 g chicken pieces",
+      "300 g shrimp",
+      "300 g mussels",
+      "1 red bell pepper",
+      "2 tomatoes",
+      "3 garlic cloves",
+      "1 cup peas",
+      "1 pinch saffron",
+      "1 teaspoon paprika",
+      "1 liter chicken broth",
+      "4 tablespoons olive oil",
+      "2 lemons",
+      "salt"
+    ],
+    "pasos": [
+      "Brown the salted chicken in the pan with the oil. Add the pepper strips and garlic and cook 5 minutes.",
+      "Add the grated tomato and paprika and cook 3 minutes.",
+      "Stir in the rice for 1 minute. Pour in the hot broth with the saffron and season with salt.",
+      "Cook over medium heat for 10 minutes without stirring. Scatter the shrimp, mussels and peas on top.",
+      "Cook 8 more minutes over low heat, until the rice absorbs the broth. Cover with a towel and rest 5 minutes.",
+      "Serve with lemon wedges."
+    ],
+    "notas": "Don't stir the rice: that's how the toasted crust on the bottom, the socarrat, forms."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "risotto-champinones",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 30,
+  "es": {
+    "nombre": "Risotto de champiñones",
+    "intro": "Arroz cremoso cocido poco a poco en caldo con champiñones, mantequilla y parmesano.",
+    "ingredientes": [
+      "300 g de arroz arborio",
+      "300 g de champiñones",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "1/2 taza de vino blanco",
+      "1 litro de caldo de verduras",
+      "40 g de mantequilla",
+      "60 g de queso parmesano",
+      "2 cucharadas de aceite de oliva",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Saltea los champiñones en rebanadas con la mitad del aceite hasta que se doren. Reserva.",
+      "Sofríe la cebolla y el ajo picados en el resto del aceite, añade el arroz y nácaralo 2 minutos.",
+      "Vierte el vino y deja que se evapore.",
+      "Añade el caldo caliente de un cucharón en un cucharón, moviendo y esperando a que se absorba, durante 18 minutos.",
+      "Incorpora los champiñones, la mantequilla y el parmesano fuera del fuego. Salpimienta y sirve enseguida."
+    ],
+    "notas": "El arroz debe quedar al dente y el conjunto meloso, que se extienda en el plato."
+  },
+  "en": {
+    "nombre": "Mushroom risotto",
+    "intro": "Creamy rice cooked slowly in broth with mushrooms, butter and parmesan.",
+    "ingredientes": [
+      "300 g arborio rice",
+      "300 g mushrooms",
+      "1 onion",
+      "2 garlic cloves",
+      "1/2 cup white wine",
+      "1 liter vegetable broth",
+      "40 g butter",
+      "60 g parmesan",
+      "2 tablespoons olive oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Sauté the sliced mushrooms in half the oil until browned. Set aside.",
+      "Sauté the chopped onion and garlic in the rest of the oil, add the rice and toast it for 2 minutes.",
+      "Pour in the wine and let it evaporate.",
+      "Add the hot broth one ladle at a time, stirring and letting it absorb, for 18 minutes.",
+      "Off the heat, stir in the mushrooms, butter and parmesan. Season and serve right away."
+    ],
+    "notas": "The rice should be al dente and the risotto loose enough to spread on the plate."
+  }
+}

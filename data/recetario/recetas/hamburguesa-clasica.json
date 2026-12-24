@@ -1,0 +1,61 @@
+{
+  "id": "hamburguesa-clasica",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 10,
+  "es": {
+    "nombre": "Hamburguesa clásica",
+    "intro": "Carne de res jugosa a la plancha con queso derretido, lechuga, jitomate y cebolla en pan suave.",
+    "ingredientes": [
+      "600 g de carne molida de res",
+      "4 panes para hamburguesa",
+      "4 rebanadas de queso amarillo",
+      "1 jitomate",
+      "1/2 cebolla morada",
+      "4 hojas de lechuga",
+      "4 cucharadas de mayonesa",
+      "2 cucharadas de mostaza",
+      "2 cucharadas de cátsup",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Divide la carne en 4 bolas y aplánalas en discos un poco más anchos que el pan. Haz una ligera hendidura en el centro.",
+      "Salpimienta y cocina en una plancha muy caliente 3 o 4 minutos por lado.",
+      "Pon el queso encima el último minuto para que se derrita.",
+      "Tuesta los panes en la misma plancha.",
+      "Arma con mayonesa, mostaza, cátsup, lechuga, jitomate, la carne y la cebolla."
+    ],
+    "notas": "No aplastes la carne mientras se cocina: pierde su jugo."
+  },
+  "en": {
+    "nombre": "Classic burger",
+    "intro": "A juicy griddled beef patty with melted cheese, lettuce, tomato and onion on a soft bun.",
+    "ingredientes": [
+      "600 g ground beef",
+      "4 hamburger buns",
+      "4 slices American cheese",
+      "1 tomato",
+      "1/2 red onion",
+      "4 lettuce leaves",
+      "4 tablespoons mayonnaise",
+      "2 tablespoons mustard",
+      "2 tablespoons ketchup",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Divide the beef into 4 balls and flatten them into patties slightly wider than the bun. Press a small dent in the center.",
+      "Season and cook on a very hot griddle 3 or 4 minutes per side.",
+      "Add the cheese for the last minute so it melts.",
+      "Toast the buns on the same griddle.",
+      "Assemble with mayo, mustard, ketchup, lettuce, tomato, the patty and onion."
+    ],
+    "notas": "Don't press the patty while it cooks: it loses its juice."
+  }
+}

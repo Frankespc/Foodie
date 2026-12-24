@@ -1,0 +1,58 @@
+{
+  "id": "frijoles-charros",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 30,
+  "es": {
+    "nombre": "Frijoles charros",
+    "intro": "Frijoles bayos en su caldo con tocino, chorizo, salchicha, jitomate y chile: un guiso de reunión.",
+    "ingredientes": [
+      "4 tazas de frijoles bayos cocidos con su caldo",
+      "150 g de tocino",
+      "150 g de chorizo",
+      "3 salchichas",
+      "2 jitomates",
+      "1/2 cebolla",
+      "2 chiles serranos",
+      "1 manojo de cilantro",
+      "sal"
+    ],
+    "pasos": [
+      "Pica el tocino, el chorizo y las salchichas y fríelos en una olla hasta que doren.",
+      "Añade la cebolla y los chiles picados y cocina 3 minutos.",
+      "Agrega el jitomate picado y cocina 5 minutos más.",
+      "Incorpora los frijoles con su caldo y deja hervir a fuego bajo 15 minutos.",
+      "Ajusta de sal y termina con cilantro picado."
+    ],
+    "notas": "Sirve en tazones con tortillas o como acompañante de carne asada."
+  },
+  "en": {
+    "nombre": "Charro beans",
+    "intro": "Pinto beans in their broth with bacon, chorizo, sausage, tomato and chile: a party favorite.",
+    "ingredientes": [
+      "4 cups cooked pinto beans with their broth",
+      "150 g bacon",
+      "150 g chorizo",
+      "3 sausages",
+      "2 tomatoes",
+      "1/2 onion",
+      "2 serrano chiles",
+      "1 bunch cilantro",
+      "salt"
+    ],
+    "pasos": [
+      "Chop the bacon, chorizo and sausages and fry them in a pot until browned.",
+      "Add the chopped onion and chiles and cook 3 minutes.",
+      "Add the chopped tomato and cook 5 more minutes.",
+      "Stir in the beans with their broth and simmer for 15 minutes.",
+      "Season with salt and finish with chopped cilantro."
+    ],
+    "notas": "Serve in bowls with tortillas or alongside grilled steak."
+  }
+}

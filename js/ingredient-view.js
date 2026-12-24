@@ -2,19 +2,19 @@
 // cómo se llama en cada país y en inglés, sus variantes, tus recetas que lo
 // usan (primero las que puedes cocinar ya) y añadirlo a Groceries o quitarlo.
 // Todo sale del diccionario y de tus recetas: sin internet.
-import { state } from './state.js?v=186';
-import { t } from './i18n.js?v=186';
-import { escapeHtml, normalizeText } from './utils.js?v=186';
-import { getAllRecipes } from './db.js?v=186';
-import { switchTab } from './navigation.js?v=186';
-import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=186';
-import { iconHtml } from './icons.js?v=186';
-import { getMissingIngredients, addFromGrocerySearch } from './pantry.js?v=186';
-import { findSameItem } from './search.js?v=186';
-import { getMeasure } from './measures.js?v=186';
-import { ingredientLines } from './organizer.js?v=186';
-import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=186';
-import { openRecipeDetail } from './recipe-detail.js?v=186';
+import { state } from './state.js?v=187';
+import { t } from './i18n.js?v=187';
+import { escapeHtml, normalizeText } from './utils.js?v=187';
+import { getAllRecipes } from './db.js?v=187';
+import { switchTab } from './navigation.js?v=187';
+import { getIngredient, getCategories, variantsOf, idsOf, classifyIngredientText } from './ingredients.js?v=187';
+import { iconHtml } from './icons.js?v=187';
+import { getMissingIngredients, addFromGrocerySearch } from './pantry.js?v=187';
+import { findSameItem } from './search.js?v=187';
+import { getMeasure } from './measures.js?v=187';
+import { ingredientLines } from './organizer.js?v=187';
+import { buildUnifiedRecipeRowHtml, quickFilter, refreshAll } from './recipes.js?v=187';
+import { openRecipeDetail } from './recipe-detail.js?v=187';
 
 // Lo que enseña la vista ahora: el ingrediente del diccionario (si lo hay) y
 // el texto con que se abrió («Cacahuate» en Groceries).
@@ -24,7 +24,7 @@ let current = { id: null, text: '' };
 // para que la app no tarde más en abrir: se descarga la primera vez que se
 // abre un ingrediente y el service worker lo guarda para usarlo sin internet.
 // Si falla la descarga, se vuelve a intentar la próxima vez.
-const DEFINITIONS_URL = new URL('../data/definiciones.json?v=186', import.meta.url);
+const DEFINITIONS_URL = new URL('../data/definiciones.json?v=187', import.meta.url);
 let definitionsPromise = null;
 
 function loadDefinitions() {
