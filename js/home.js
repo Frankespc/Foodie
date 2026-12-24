@@ -1,13 +1,14 @@
-import { state } from './state.js?v=187';
-import { t } from './i18n.js?v=187';
-import { escapeHtml } from './utils.js?v=187';
-import { iconHtml } from './icons.js?v=187';
-import { getAllRecipes } from './db.js?v=187';
-import { getMissingIngredients } from './pantry.js?v=187';
-import { ingredientLines } from './organizer.js?v=187';
-import { parseQuantity } from './measures.js?v=187';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=187';
-import { initHomeDeck } from './home-deck.js?v=187';
+import { state } from './state.js?v=188';
+import { t } from './i18n.js?v=188';
+import { getProfile } from './profile.js?v=188';
+import { escapeHtml } from './utils.js?v=188';
+import { iconHtml } from './icons.js?v=188';
+import { getAllRecipes } from './db.js?v=188';
+import { getMissingIngredients } from './pantry.js?v=188';
+import { ingredientLines } from './organizer.js?v=188';
+import { parseQuantity } from './measures.js?v=188';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=188';
+import { initHomeDeck } from './home-deck.js?v=188';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
@@ -42,6 +43,17 @@ function greetingKey(date = new Date()) {
   if (h >= 12 && h < 19) return 'greet_afternoon';
   return 'greet_evening';
 }
+
+// «Buenas tardes» o, con nombre en el perfil, «Buenas tardes, Ana».
+function greetingText() {
+  const name = getProfile().nombre.trim();
+  return name ? `${t(greetingKey())}, ${name}` : t(greetingKey());
+}
+
+window.addEventListener('foodie-profile', () => {
+  const greetingEl = document.getElementById('home-greeting');
+  if (greetingEl) greetingEl.textContent = greetingText();
+});
 
 // "500 g de pollo" → "Pollo": para la descripción de las tarjetas de Home.
 // «2 tazas de harina» → «Harina». La cantidad y la medida salen del
@@ -86,7 +98,7 @@ function buildHomeCookCardHtml(rec) {
 
 export async function renderHomeSections(recipes) {
   const greetingEl = document.getElementById('home-greeting');
-  if (greetingEl) greetingEl.textContent = t(greetingKey());
+  if (greetingEl) greetingEl.textContent = greetingText();
 
   const container = document.getElementById('home-sections');
   if (!container) return;
@@ -151,6 +163,6 @@ export async function renderHomeSections(recipes) {
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     const greetingEl = document.getElementById('home-greeting');
-    if (greetingEl) greetingEl.textContent = t(greetingKey());
+    if (greetingEl) greetingEl.textContent = greetingText();
   }
 });

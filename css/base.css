@@ -946,6 +946,182 @@ html.no-apple .apple-only {
   line-height: 1.4;
 }
 
+/* ----- Perfil ----- */
+.profile-summary-group {
+  margin-top: var(--space-2);
+}
+
+.profile-summary {
+  min-height: 72px;
+  gap: 14px;
+}
+
+.profile-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-round);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, var(--orange-light), var(--orange));
+  color: #ffffff;
+  font-size: var(--font-title2);
+  font-weight: var(--weight-semibold);
+}
+
+/* Sin nombre: silueta */
+.profile-avatar-empty {
+  background: linear-gradient(160deg, #b8b8bf, #8e8e93);
+}
+
+.profile-avatar-empty::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  background: #ffffff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M3 22c0-5 4-8 9-8s9 3 9 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='5'/%3E%3Cpath d='M3 22c0-5 4-8 9-8s9 3 9 8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.profile-summary-name {
+  font-size: var(--font-body);
+  font-weight: var(--weight-semibold);
+}
+
+.profile-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-body);
+  outline: none;
+  padding: 0;
+}
+
+.profile-input::placeholder {
+  color: var(--muted);
+}
+
+.profile-emoji {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.profile-emoji .emoji-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.settings-row > .profile-switch {
+  margin-left: auto;
+  flex-shrink: 0;
+  accent-color: #34c759;
+}
+
+/* Fuera del iPhone (sin interruptor nativo): interruptor dibujado */
+@supports not (-webkit-touch-callout: none) {
+  .profile-switch {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 51px;
+    height: 31px;
+    border-radius: var(--radius-pill);
+    background: var(--pill-bg);
+    border: 1px solid var(--border);
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .profile-switch::before {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+  }
+  .profile-switch:checked {
+    background: #34c759;
+    border-color: #34c759;
+  }
+  .profile-switch:checked::before {
+    transform: translateX(20px);
+  }
+}
+
+.profile-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.profile-avoid > .profile-chips {
+  padding: 12px 14px 4px;
+}
+
+.profile-avoid-row + #profile-avoid-suggest:not(:empty) {
+  border-top: 1px solid var(--border);
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-subhead);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.profile-chip:active {
+  transform: scale(0.96);
+}
+
+.profile-chip-on {
+  background: rgba(255, 107, 0, 0.12);
+  border-color: transparent;
+  color: var(--orange-text);
+}
+
+.profile-chip-x {
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0.7;
+}
+
+.profile-chip-emoji .emoji-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.profile-cuisines {
+  padding: 0 2px;
+}
+
+.profile-private {
+  margin-top: var(--space-5);
+  text-align: center;
+}
+
 .settings-version {
   text-align: center;
   font-size: var(--font-caption);
