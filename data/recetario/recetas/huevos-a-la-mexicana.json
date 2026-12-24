@@ -1,0 +1,53 @@
+{
+  "id": "huevos-a-la-mexicana",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 10,
+  "es": {
+    "nombre": "Huevos a la mexicana",
+    "intro": "Huevos revueltos con jitomate, cebolla y chile serrano: los colores de la bandera en un desayuno de diez minutos.",
+    "ingredientes": [
+      "4 huevos",
+      "1 jitomate",
+      "1/4 de cebolla",
+      "1 chile serrano",
+      "1 cucharada de aceite",
+      "sal",
+      "4 tortillas de maíz"
+    ],
+    "pasos": [
+      "Pica finamente el jitomate, la cebolla y el chile serrano.",
+      "Sofríe la cebolla y el chile en el aceite durante 2 minutos.",
+      "Añade el jitomate y cocina 3 minutos más, hasta que suelte su jugo.",
+      "Agrega los huevos batidos con sal y revuelve a fuego bajo hasta que cuajen pero sigan jugosos.",
+      "Sirve con tortillas calientes."
+    ],
+    "notas": "Quita las semillas del chile si lo prefieres menos picante."
+  },
+  "en": {
+    "nombre": "Mexican-style scrambled eggs",
+    "intro": "Eggs scrambled with tomato, onion and serrano chile: the colors of the Mexican flag in a ten-minute breakfast.",
+    "ingredientes": [
+      "4 eggs",
+      "1 tomato",
+      "1/4 onion",
+      "1 serrano chile",
+      "1 tablespoon oil",
+      "salt",
+      "4 corn tortillas"
+    ],
+    "pasos": [
+      "Finely chop the tomato, onion and serrano chile.",
+      "Sauté the onion and chile in the oil for 2 minutes.",
+      "Add the tomato and cook 3 more minutes, until it releases its juice.",
+      "Add the eggs beaten with salt and stir over low heat until set but still moist.",
+      "Serve with warm tortillas."
+    ],
+    "notas": "Seed the chile if you prefer it milder."
+  }
+}

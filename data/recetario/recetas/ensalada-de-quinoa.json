@@ -1,0 +1,57 @@
+{
+  "id": "ensalada-de-quinoa",
+  "cocina": "mediterranea",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "es": {
+    "nombre": "Ensalada de quinoa",
+    "intro": "Quinoa con garbanzos, pepino, jitomate cherry, cebolla morada y perejil, aliñada con limón.",
+    "ingredientes": [
+      "1 taza de quinoa",
+      "1 lata de garbanzos",
+      "1 pepino",
+      "200 g de jitomate cherry",
+      "1/4 de cebolla morada",
+      "1 manojo de perejil",
+      "2 limones",
+      "4 cucharadas de aceite de oliva",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Enjuaga la quinoa y cuécela en 2 tazas de agua con sal 15 minutos. Deja enfriar.",
+      "Corta el pepino en cubos, los jitomates por la mitad y la cebolla finamente.",
+      "Mezcla la quinoa con los garbanzos escurridos, las verduras y el perejil picado.",
+      "Aliña con el jugo de limón, el aceite, sal y pimienta."
+    ],
+    "notas": "Aguanta bien en el refrigerador: es buena para llevar."
+  },
+  "en": {
+    "nombre": "Quinoa salad",
+    "intro": "Quinoa with chickpeas, cucumber, cherry tomatoes, red onion and parsley, dressed with lemon.",
+    "ingredientes": [
+      "1 cup quinoa",
+      "1 can chickpeas",
+      "1 cucumber",
+      "200 g cherry tomatoes",
+      "1/4 red onion",
+      "1 bunch parsley",
+      "2 lemons",
+      "4 tablespoons olive oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Rinse the quinoa and cook it in 2 cups of salted water for 15 minutes. Let it cool.",
+      "Dice the cucumber, halve the tomatoes and finely chop the onion.",
+      "Mix the quinoa with the drained chickpeas, vegetables and chopped parsley.",
+      "Dress with the lemon juice, oil, salt and pepper."
+    ],
+    "notas": "Keeps well in the fridge: great for packed lunches."
+  }
+}

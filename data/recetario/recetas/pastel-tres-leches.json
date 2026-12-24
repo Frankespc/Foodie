@@ -1,0 +1,58 @@
+{
+  "id": "pastel-tres-leches",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 12,
+  "prep": 30,
+  "coccion": 35,
+  "reposo": 240,
+  "es": {
+    "nombre": "Pastel de tres leches",
+    "intro": "Bizcocho esponjoso empapado en leche evaporada, condensada y crema, cubierto de merengue o crema batida.",
+    "ingredientes": [
+      "5 huevos",
+      "1 taza de azúcar",
+      "1 taza de harina",
+      "1 cucharadita de polvo para hornear",
+      "1/3 de taza de leche",
+      "1 cucharadita de vainilla",
+      "1 lata de leche evaporada",
+      "1 lata de leche condensada",
+      "1 taza de crema para batir",
+      "1 pizca de canela"
+    ],
+    "pasos": [
+      "Bate los huevos con el azúcar hasta que tripliquen su volumen.",
+      "Incorpora la harina con el polvo para hornear en forma envolvente y luego la leche y la vainilla.",
+      "Hornea en un molde engrasado a 180 °C durante 30 a 35 minutos. Deja enfriar.",
+      "Pica el bizcocho con un tenedor y báñalo poco a poco con las tres leches mezcladas.",
+      "Refrigera al menos 4 horas, cubre con crema batida y espolvorea canela."
+    ],
+    "notas": "Está aún mejor al día siguiente."
+  },
+  "en": {
+    "nombre": "Tres leches cake",
+    "intro": "A light sponge cake soaked in evaporated milk, condensed milk and cream, topped with whipped cream.",
+    "ingredientes": [
+      "5 eggs",
+      "1 cup sugar",
+      "1 cup flour",
+      "1 teaspoon baking powder",
+      "1/3 cup milk",
+      "1 teaspoon vanilla",
+      "1 can evaporated milk",
+      "1 can condensed milk",
+      "1 cup heavy cream",
+      "1 pinch cinnamon"
+    ],
+    "pasos": [
+      "Beat the eggs with the sugar until tripled in volume.",
+      "Fold in the flour with the baking powder, then the milk and vanilla.",
+      "Bake in a greased pan at 180 °C (350 °F) for 30 to 35 minutes. Let it cool.",
+      "Poke the cake all over with a fork and slowly pour the three milks, mixed, over it.",
+      "Refrigerate at least 4 hours, top with whipped cream and dust with cinnamon."
+    ],
+    "notas": "It's even better the next day."
+  }
+}

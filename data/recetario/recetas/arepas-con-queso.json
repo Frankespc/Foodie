@@ -1,0 +1,52 @@
+{
+  "id": "arepas-con-queso",
+  "cocina": "colombiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "es": {
+    "nombre": "Arepas con queso",
+    "intro": "Arepas de harina de maíz precocida, doradas en sartén y rellenas de queso que se derrite.",
+    "ingredientes": [
+      "2 tazas de harina de maíz precocida",
+      "2 1/2 tazas de agua tibia",
+      "1 cucharadita de sal",
+      "1 cucharada de mantequilla",
+      "200 g de queso mozzarella",
+      "1 cucharada de aceite"
+    ],
+    "pasos": [
+      "Mezcla el agua tibia con la sal y añade la harina poco a poco, amasando hasta obtener una masa suave que no se pegue.",
+      "Deja reposar la masa 5 minutos y divídela en 8 bolas.",
+      "Aplánalas en discos de 1 cm de grosor.",
+      "Dóralas en una sartén con un poco de aceite a fuego medio, 6 a 7 minutos por lado.",
+      "Ábrelas por un costado, úntalas de mantequilla y rellénalas con el queso."
+    ],
+    "notas": "Si la masa se agrieta al aplanarla, añade un poco más de agua."
+  },
+  "en": {
+    "nombre": "Cheese arepas",
+    "intro": "Precooked cornmeal patties, pan-toasted until golden and stuffed with melting cheese.",
+    "ingredientes": [
+      "2 cups precooked cornmeal",
+      "2 1/2 cups warm water",
+      "1 teaspoon salt",
+      "1 tablespoon butter",
+      "200 g mozzarella",
+      "1 tablespoon oil"
+    ],
+    "pasos": [
+      "Mix the warm water with the salt and add the cornmeal little by little, kneading into a soft dough that doesn't stick.",
+      "Let the dough rest 5 minutes and divide it into 8 balls.",
+      "Flatten them into 1 cm thick discs.",
+      "Cook them in a skillet with a little oil over medium heat, 6 to 7 minutes per side.",
+      "Split them open on one side, spread with butter and fill with the cheese."
+    ],
+    "notas": "If the dough cracks when you flatten it, add a bit more water."
+  }
+}

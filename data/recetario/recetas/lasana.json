@@ -1,0 +1,67 @@
+{
+  "id": "lasana",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 8,
+  "prep": 40,
+  "coccion": 45,
+  "es": {
+    "nombre": "Lasaña de carne",
+    "intro": "Capas de pasta, salsa boloñesa, bechamel y queso, gratinadas al horno.",
+    "ingredientes": [
+      "12 láminas de lasaña",
+      "500 g de carne molida de res",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "800 g de jitomate triturado",
+      "50 g de mantequilla",
+      "50 g de harina",
+      "750 ml de leche",
+      "1 pizca de nuez moscada",
+      "200 g de queso mozzarella",
+      "50 g de queso parmesano",
+      "2 cucharadas de aceite de oliva",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Sofríe la cebolla y el ajo picados en el aceite, añade la carne y dórala. Agrega el jitomate, sal y pimienta y cocina 20 minutos.",
+      "Para la bechamel, derrite la mantequilla, añade la harina y cocina 1 minuto. Vierte la leche poco a poco, batiendo, hasta que espese. Sazona con sal y nuez moscada.",
+      "Cuece las láminas de lasaña según el paquete si lo necesitan.",
+      "En un refractario alterna capas de salsa de carne, pasta y bechamel. Termina con bechamel, mozzarella y parmesano.",
+      "Hornea a 190 °C durante 40 a 45 minutos y deja reposar 10 minutos antes de cortar."
+    ],
+    "notas": "Se puede armar el día anterior y hornear al momento."
+  },
+  "en": {
+    "nombre": "Beef lasagna",
+    "intro": "Layers of pasta, bolognese sauce, béchamel and cheese, baked until bubbling.",
+    "ingredientes": [
+      "12 lasagna sheets",
+      "500 g ground beef",
+      "1 onion",
+      "2 garlic cloves",
+      "800 g crushed tomatoes",
+      "50 g butter",
+      "50 g flour",
+      "750 ml milk",
+      "1 pinch nutmeg",
+      "200 g mozzarella",
+      "50 g parmesan",
+      "2 tablespoons olive oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Sauté the chopped onion and garlic in the oil, add the beef and brown it. Add the tomatoes, salt and pepper and cook 20 minutes.",
+      "For the béchamel, melt the butter, add the flour and cook 1 minute. Whisk in the milk gradually until thick. Season with salt and nutmeg.",
+      "Cook the lasagna sheets according to the package if needed.",
+      "In a baking dish, alternate layers of meat sauce, pasta and béchamel. Finish with béchamel, mozzarella and parmesan.",
+      "Bake at 190 °C (375 °F) for 40 to 45 minutes and rest 10 minutes before cutting."
+    ],
+    "notas": "You can assemble it the day before and bake it when needed."
+  }
+}

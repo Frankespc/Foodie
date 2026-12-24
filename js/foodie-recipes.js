@@ -1,25 +1,32 @@
-import { state } from './state.js?v=186';
+import { state } from './state.js?v=187';
 
 // =========================================================
-// RECETARIO DE FOODIE: recetas propias (data/recetario.json) en español e
-// inglés. Se ven en Buscar junto a las tuyas, con la etiqueta «Foodie»; se
-// abren como una receta de internet (sin guardar) y se pueden guardar en tu
-// Recetario. El archivo se descarga la primera vez que se abre Buscar y
-// queda en la caché de la app.
+// RECETARIO DE FOODIE: recetas propias en español e inglés. Se ven en Buscar
+// junto a las tuyas, con la etiqueta «Foodie», y se pueden guardar en tu
+// Recetario.
+//
+// Para que pueda crecer sin pesar más en el iPhone se descarga por partes:
+// - data/recetario/indice.json: nombre, ingredientes y datos de categorías
+//   de todas las recetas. Basta para Buscar, las categorías y lo que falta.
+// - data/recetario/recetas/<id>.json: la receta completa (introducción,
+//   pasos, notas), solo al abrirla. Queda en la caché de la app.
 // =========================================================
 
-const DATA_URL = new URL('../data/recetario.json?v=186', import.meta.url);
-let dataPromise = null;
-let built = new Map();
+const V = '?v=187';
+const INDEX_URL = new URL('../data/recetario/indice.json' + V, import.meta.url);
+const recipeUrl = (id) => new URL(`../data/recetario/recetas/${encodeURIComponent(id)}.json${V}`, import.meta.url);
 
-function load() {
-  if (!dataPromise) {
-    dataPromise = fetch(DATA_URL)
+let indexPromise = null;
+const fullCache = new Map();
+
+function loadIndex() {
+  if (!indexPromise) {
+    indexPromise = fetch(INDEX_URL)
       .then((r) => (r.ok ? r.json() : { recetas: [] }))
       .then((d) => d.recetas || [])
-      .catch(() => { dataPromise = null; return []; });
+      .catch(() => { indexPromise = null; return []; });
   }
-  return dataPromise;
+  return indexPromise;
 }
 
 // 75 → «1 h 15 min»
@@ -30,8 +37,10 @@ function minutes(n) {
   return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
 }
 
-function toRecipe(r, lang) {
-  const L = r[lang] || r.es;
+const lang = () => (state.currentLang === 'en' ? 'en' : 'es');
+
+function toRecipe(r, l) {
+  const L = r[l] || r.es;
   return {
     id: `foodie:${r.id}`,
     isWeb: true, // se abre y se guarda como una receta de internet
@@ -44,7 +53,7 @@ function toRecipe(r, lang) {
     categoria: r.categoria || 'Plato fuerte',
     cocina: r.cocina || '',
     momento: r.momento || [],
-    servings: r.porciones ? (lang === 'en' ? `${r.porciones} servings` : `${r.porciones} porciones`) : '',
+    servings: r.porciones ? (l === 'en' ? `${r.porciones} servings` : `${r.porciones} porciones`) : '',
     prepTime: minutes(r.prep),
     cookTime: minutes(r.coccion),
     restTime: minutes(r.reposo),
@@ -52,13 +61,26 @@ function toRecipe(r, lang) {
   };
 }
 
-// Las recetas de Foodie en el idioma de la app.
+// Las recetas de Foodie (versión del índice: sin pasos) en el idioma de la app.
 export async function getFoodieRecipes() {
-  const list = (await load()).map((r) => toRecipe(r, state.currentLang === 'en' ? 'en' : 'es'));
-  built = new Map(list.map((x) => [x.id, x]));
-  return list;
+  const l = lang();
+  return (await loadIndex()).map((r) => toRecipe(r, l));
 }
 
-export function getFoodieRecipe(id) {
-  return built.get(id) || null;
+// La receta completa, descargada al abrirla. null si no hay conexión y
+// nunca se abrió.
+export async function loadFoodieRecipe(id) {
+  const key = String(id).replace(/^foodie:/, '');
+  let raw = fullCache.get(key);
+  if (!raw) {
+    try {
+      const res = await fetch(recipeUrl(key));
+      if (!res.ok) return null;
+      raw = await res.json();
+      fullCache.set(key, raw);
+    } catch {
+      return null;
+    }
+  }
+  return toRecipe(raw, lang());
 }

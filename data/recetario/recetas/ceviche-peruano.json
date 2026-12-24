@@ -1,0 +1,59 @@
+{
+  "id": "ceviche-peruano",
+  "cocina": "peruana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 0,
+  "es": {
+    "nombre": "Ceviche peruano",
+    "intro": "Pescado blanco fresco curado en jugo de limón con ají, cebolla morada y cilantro, con camote y choclo.",
+    "ingredientes": [
+      "600 g de pescado blanco",
+      "12 limones",
+      "1 cebolla morada",
+      "1 ají amarillo",
+      "1 diente de ajo",
+      "1 manojo de cilantro",
+      "1 camote cocido",
+      "1 elote cocido",
+      "sal"
+    ],
+    "pasos": [
+      "Corta el pescado en cubos de 2 cm, colócalo en un tazón frío y sálalo.",
+      "Corta la cebolla en plumas finas y enjuágala en agua con hielo.",
+      "Exprime los limones sin apretar demasiado para que el jugo no amargue.",
+      "Añade al pescado el ajo rallado, el ají picado y el jugo de limón. Mezcla y deja reposar 3 minutos.",
+      "Incorpora la cebolla y el cilantro picado y ajusta de sal.",
+      "Sirve enseguida con rodajas de camote y elote."
+    ],
+    "notas": "Usa pescado muy fresco y sírvelo de inmediato: si reposa de más, se pone duro."
+  },
+  "en": {
+    "nombre": "Peruvian ceviche",
+    "intro": "Fresh white fish cured in lime juice with chili, red onion and cilantro, served with sweet potato and corn.",
+    "ingredientes": [
+      "600 g white fish",
+      "12 limes",
+      "1 red onion",
+      "1 aji amarillo pepper",
+      "1 garlic clove",
+      "1 bunch cilantro",
+      "1 cooked sweet potato",
+      "1 cooked corn cob",
+      "salt"
+    ],
+    "pasos": [
+      "Cut the fish into 2 cm cubes, place in a cold bowl and salt it.",
+      "Thinly slice the onion and rinse it in ice water.",
+      "Squeeze the limes gently so the juice doesn't turn bitter.",
+      "Add grated garlic, chopped chili and the lime juice to the fish. Toss and let it sit for 3 minutes.",
+      "Add the onion and chopped cilantro and season with salt.",
+      "Serve right away with sliced sweet potato and corn."
+    ],
+    "notas": "Use very fresh fish and serve immediately: it gets tough if it sits too long."
+  }
+}

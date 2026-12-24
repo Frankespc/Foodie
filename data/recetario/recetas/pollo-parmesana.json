@@ -1,0 +1,59 @@
+{
+  "id": "pollo-parmesana",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 25,
+  "es": {
+    "nombre": "Pollo a la parmesana",
+    "intro": "Pechugas empanizadas y doradas, cubiertas de salsa de jitomate y mozzarella gratinada.",
+    "ingredientes": [
+      "2 pechugas de pollo",
+      "1/2 taza de harina",
+      "2 huevos",
+      "1 taza de pan molido",
+      "50 g de queso parmesano",
+      "1 1/2 tazas de salsa de tomate",
+      "200 g de queso mozzarella",
+      "1/2 taza de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta las pechugas a lo largo en filetes delgados y salpimiéntalos.",
+      "Pásalos por harina, huevo batido y pan molido mezclado con el parmesano.",
+      "Fríelos en el aceite caliente 3 minutos por lado, hasta que estén dorados.",
+      "Colócalos en un refractario, cúbrelos con la salsa de tomate y la mozzarella.",
+      "Gratina en el horno a 220 °C durante 10 minutos, hasta que el queso burbujee."
+    ],
+    "notas": "Sirve con espagueti al pomodoro o una ensalada verde."
+  },
+  "en": {
+    "nombre": "Chicken parmesan",
+    "intro": "Breaded, golden chicken cutlets topped with tomato sauce and melted mozzarella.",
+    "ingredientes": [
+      "2 chicken breasts",
+      "1/2 cup flour",
+      "2 eggs",
+      "1 cup breadcrumbs",
+      "50 g parmesan",
+      "1 1/2 cups tomato sauce",
+      "200 g mozzarella",
+      "1/2 cup oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Slice the breasts lengthwise into thin cutlets and season them.",
+      "Dredge them in flour, beaten egg and breadcrumbs mixed with the parmesan.",
+      "Fry in hot oil 3 minutes per side, until golden.",
+      "Place them in a baking dish and top with the tomato sauce and mozzarella.",
+      "Bake at 220 °C (425 °F) for 10 minutes, until the cheese bubbles."
+    ],
+    "notas": "Serve with spaghetti pomodoro or a green salad."
+  }
+}

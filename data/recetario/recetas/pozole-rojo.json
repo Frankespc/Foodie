@@ -1,0 +1,66 @@
+{
+  "id": "pozole-rojo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 150,
+  "es": {
+    "nombre": "Pozole rojo",
+    "intro": "Caldo de cerdo con granos de maíz cacahuazintle y chiles secos, que cada quien termina en la mesa con lechuga, rábano y orégano.",
+    "ingredientes": [
+      "1 kg de maciza de cerdo",
+      "500 g de espinazo de cerdo",
+      "1 kg de maíz pozolero cocido",
+      "4 chiles guajillo",
+      "2 chiles ancho",
+      "1 cebolla",
+      "6 dientes de ajo",
+      "1 cucharada de orégano",
+      "sal",
+      "1/2 lechuga",
+      "8 rábanos",
+      "2 limones",
+      "tostadas"
+    ],
+    "pasos": [
+      "Cuece la carne en 4 litros de agua con media cebolla, 4 dientes de ajo y sal durante 1 hora y media, retirando la espuma.",
+      "Hidrata los chiles sin semillas en agua caliente y licúalos con el resto de la cebolla, 2 dientes de ajo y un poco de caldo.",
+      "Cuela la salsa sobre la olla y añade el maíz pozolero.",
+      "Cocina 1 hora más a fuego bajo, hasta que la carne se deshaga. Ajusta de sal.",
+      "Sirve bien caliente y que cada quien añada lechuga picada, rábano en rodajas, orégano, limón y tostadas."
+    ],
+    "notas": "Se congela muy bien sin las guarniciones."
+  },
+  "en": {
+    "nombre": "Red pozole",
+    "intro": "A hearty pork and hominy soup with dried chiles, finished at the table with lettuce, radish and oregano.",
+    "ingredientes": [
+      "1 kg pork shoulder",
+      "500 g pork bones",
+      "1 kg cooked hominy",
+      "4 guajillo chiles",
+      "2 ancho chiles",
+      "1 onion",
+      "6 garlic cloves",
+      "1 tablespoon oregano",
+      "salt",
+      "1/2 lettuce",
+      "8 radishes",
+      "2 limes",
+      "tostadas"
+    ],
+    "pasos": [
+      "Simmer the meat in 4 liters of water with half the onion, 4 garlic cloves and salt for 1½ hours, skimming the foam.",
+      "Soak the seeded chiles in hot water and blend them with the rest of the onion, 2 garlic cloves and some broth.",
+      "Strain the sauce into the pot and add the hominy.",
+      "Cook 1 more hour over low heat, until the meat falls apart. Season with salt.",
+      "Serve piping hot and let everyone add shredded lettuce, sliced radish, oregano, lime and tostadas."
+    ],
+    "notas": "Freezes very well without the garnishes."
+  }
+}

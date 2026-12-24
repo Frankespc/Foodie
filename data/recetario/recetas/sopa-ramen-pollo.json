@@ -1,0 +1,59 @@
+{
+  "id": "sopa-ramen-pollo",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Ramen de pollo casero",
+    "intro": "Fideos en un caldo de pollo aromatizado con jengibre, ajo y soya, con huevo, cebollín y espinaca.",
+    "ingredientes": [
+      "200 g de fideos ramen",
+      "1 litro de caldo de pollo",
+      "1 pechuga de pollo",
+      "2 huevos",
+      "3 cucharadas de salsa de soya",
+      "1 trozo de jengibre",
+      "2 dientes de ajo",
+      "2 cebollines",
+      "1 taza de espinacas",
+      "1 cucharadita de aceite de ajonjolí"
+    ],
+    "pasos": [
+      "Hierve el caldo con el jengibre en rodajas, el ajo machacado y la salsa de soya. Añade la pechuga y cocina 15 minutos.",
+      "Cuece los huevos 6 minutos y medio, enfríalos en agua con hielo y pélalos.",
+      "Saca la pechuga, córtala en rebanadas y cuela el caldo.",
+      "Cuece los fideos según el paquete y repártelos en tazones con las espinacas.",
+      "Vierte el caldo hirviendo, añade el pollo, el huevo partido a la mitad, el cebollín y unas gotas de aceite de ajonjolí."
+    ],
+    "notas": "Una cucharada de pasta de miso en el caldo le da más profundidad."
+  },
+  "en": {
+    "nombre": "Homemade chicken ramen",
+    "intro": "Noodles in a chicken broth scented with ginger, garlic and soy, topped with egg, scallions and spinach.",
+    "ingredientes": [
+      "200 g ramen noodles",
+      "1 liter chicken broth",
+      "1 chicken breast",
+      "2 eggs",
+      "3 tablespoons soy sauce",
+      "1 piece ginger",
+      "2 garlic cloves",
+      "2 scallions",
+      "1 cup spinach",
+      "1 teaspoon sesame oil"
+    ],
+    "pasos": [
+      "Bring the broth to a boil with the sliced ginger, crushed garlic and soy sauce. Add the chicken breast and simmer 15 minutes.",
+      "Boil the eggs for 6½ minutes, cool them in ice water and peel.",
+      "Remove the chicken, slice it and strain the broth.",
+      "Cook the noodles according to the package and divide them into bowls with the spinach.",
+      "Pour in the boiling broth and add the chicken, halved eggs, scallions and a few drops of sesame oil."
+    ],
+    "notas": "A spoonful of miso paste in the broth adds depth."
+  }
+}

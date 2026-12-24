@@ -1,0 +1,54 @@
+{
+  "id": "pasta-carbonara",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "es": {
+    "nombre": "Pasta carbonara",
+    "intro": "Espagueti con una salsa cremosa de yema de huevo, queso pecorino y tocino crujiente, sin crema.",
+    "ingredientes": [
+      "400 g de espagueti",
+      "150 g de tocino",
+      "4 yemas de huevo",
+      "1 huevo",
+      "80 g de queso pecorino",
+      "pimienta",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece el espagueti en abundante agua con sal.",
+      "Mientras, dora el tocino en tiras en una sartén sin aceite hasta que esté crujiente. Apaga el fuego.",
+      "Bate las yemas y el huevo con el queso rallado y mucha pimienta.",
+      "Escurre la pasta reservando una taza del agua de cocción y échala a la sartén del tocino.",
+      "Fuera del fuego, añade la mezcla de huevo y un chorrito del agua reservada, moviendo rápido hasta que quede cremosa."
+    ],
+    "notas": "Hazlo fuera del fuego para que el huevo no se cuaje en grumos."
+  },
+  "en": {
+    "nombre": "Pasta carbonara",
+    "intro": "Spaghetti in a silky sauce of egg yolk, pecorino cheese and crispy bacon, no cream.",
+    "ingredientes": [
+      "400 g spaghetti",
+      "150 g bacon",
+      "4 egg yolks",
+      "1 egg",
+      "80 g pecorino",
+      "pepper",
+      "salt"
+    ],
+    "pasos": [
+      "Cook the spaghetti in plenty of salted water.",
+      "Meanwhile, fry the bacon strips in a dry skillet until crisp. Turn off the heat.",
+      "Whisk the yolks and egg with the grated cheese and plenty of pepper.",
+      "Drain the pasta, saving a cup of the cooking water, and add it to the bacon skillet.",
+      "Off the heat, add the egg mixture and a splash of the reserved water, tossing quickly until creamy."
+    ],
+    "notas": "Do it off the heat so the egg doesn't scramble."
+  }
+}

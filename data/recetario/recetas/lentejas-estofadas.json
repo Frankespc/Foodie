@@ -1,0 +1,61 @@
+{
+  "id": "lentejas-estofadas",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 45,
+  "es": {
+    "nombre": "Lentejas estofadas",
+    "intro": "Lentejas guisadas con chorizo, zanahoria, papa y pimentón: un plato de cuchara reconfortante.",
+    "ingredientes": [
+      "400 g de lentejas",
+      "150 g de chorizo",
+      "1 cebolla",
+      "2 zanahorias",
+      "2 papas",
+      "2 dientes de ajo",
+      "1 jitomate",
+      "1 cucharadita de pimentón",
+      "1 hoja de laurel",
+      "2 cucharadas de aceite de oliva",
+      "sal"
+    ],
+    "pasos": [
+      "Enjuaga las lentejas.",
+      "Sofríe la cebolla, el ajo y el chorizo picados en el aceite durante 5 minutos.",
+      "Añade el jitomate rallado y el pimentón y cocina 2 minutos.",
+      "Agrega las lentejas, la zanahoria en rodajas, el laurel y 2 litros de agua. Cocina 25 minutos.",
+      "Incorpora las papas en trozos y cocina 15 minutos más. Ajusta de sal."
+    ],
+    "notas": "Sin chorizo y con caldo de verduras quedan vegetarianas."
+  },
+  "en": {
+    "nombre": "Spanish lentil stew",
+    "intro": "Lentils stewed with chorizo, carrot, potato and paprika: a comforting spoon dish.",
+    "ingredientes": [
+      "400 g lentils",
+      "150 g chorizo",
+      "1 onion",
+      "2 carrots",
+      "2 potatoes",
+      "2 garlic cloves",
+      "1 tomato",
+      "1 teaspoon paprika",
+      "1 bay leaf",
+      "2 tablespoons olive oil",
+      "salt"
+    ],
+    "pasos": [
+      "Rinse the lentils.",
+      "Sauté the chopped onion, garlic and chorizo in the oil for 5 minutes.",
+      "Add the grated tomato and paprika and cook 2 minutes.",
+      "Add the lentils, sliced carrot, bay leaf and 2 liters of water. Cook 25 minutes.",
+      "Add the potatoes in chunks and cook 15 more minutes. Season with salt."
+    ],
+    "notas": "Skip the chorizo and use vegetable broth for a vegetarian version."
+  }
+}

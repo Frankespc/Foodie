@@ -1,0 +1,67 @@
+{
+  "id": "aji-de-gallina",
+  "cocina": "peruana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 40,
+  "es": {
+    "nombre": "Ají de gallina",
+    "intro": "Pollo deshebrado en una salsa cremosa de ají amarillo, pan y nueces, con arroz, papa y huevo.",
+    "ingredientes": [
+      "2 pechugas de pollo",
+      "3 ajíes amarillos",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "4 rebanadas de pan de caja",
+      "1 taza de leche evaporada",
+      "50 g de nueces",
+      "50 g de queso parmesano",
+      "2 cucharadas de aceite",
+      "4 papas cocidas",
+      "2 huevos cocidos",
+      "2 tazas de arroz cocido",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece las pechugas en agua con sal 20 minutos, deshebra y reserva 1 taza del caldo.",
+      "Remoja el pan en la leche evaporada y licúalo con los ajíes sin semillas, las nueces y el queso.",
+      "Sofríe la cebolla y el ajo picados en el aceite hasta que estén dorados.",
+      "Añade la mezcla licuada y el caldo y cocina 10 minutos, moviendo, hasta que espese.",
+      "Incorpora el pollo y cocina 5 minutos. Ajusta de sal.",
+      "Sirve con arroz, papa en rodajas y huevo cocido."
+    ],
+    "notas": "Si la salsa queda muy espesa, aclárala con más caldo."
+  },
+  "en": {
+    "nombre": "Aji de gallina",
+    "intro": "Shredded chicken in a creamy yellow chili, bread and walnut sauce, with rice, potato and egg.",
+    "ingredientes": [
+      "2 chicken breasts",
+      "3 aji amarillo peppers",
+      "1 onion",
+      "2 garlic cloves",
+      "4 slices sandwich bread",
+      "1 cup evaporated milk",
+      "50 g walnuts",
+      "50 g parmesan",
+      "2 tablespoons oil",
+      "4 cooked potatoes",
+      "2 hard-boiled eggs",
+      "2 cups cooked rice",
+      "salt"
+    ],
+    "pasos": [
+      "Simmer the chicken breasts in salted water for 20 minutes, shred and save 1 cup of the broth.",
+      "Soak the bread in the evaporated milk and blend it with the seeded peppers, walnuts and cheese.",
+      "Sauté the chopped onion and garlic in the oil until golden.",
+      "Add the blended mixture and the broth and cook for 10 minutes, stirring, until thick.",
+      "Stir in the chicken and cook 5 minutes. Season with salt.",
+      "Serve with rice, sliced potato and hard-boiled egg."
+    ],
+    "notas": "If the sauce gets too thick, loosen it with more broth."
+  }
+}

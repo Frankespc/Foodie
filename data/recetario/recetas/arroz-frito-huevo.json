@@ -1,0 +1,55 @@
+{
+  "id": "arroz-frito-huevo",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 10,
+  "es": {
+    "nombre": "Arroz frito con huevo y verduras",
+    "intro": "Arroz salteado a fuego alto con huevo, zanahoria, chícharos y salsa de soya, listo en diez minutos.",
+    "ingredientes": [
+      "2 tazas de arroz cocido frío",
+      "2 huevos",
+      "1 zanahoria",
+      "1/2 taza de chícharos",
+      "3 cebollines",
+      "2 dientes de ajo",
+      "2 cucharadas de salsa de soya",
+      "1 cucharadita de aceite de ajonjolí",
+      "2 cucharadas de aceite"
+    ],
+    "pasos": [
+      "Calienta el aceite en un wok y saltea el ajo, la zanahoria en cubitos y los chícharos 2 minutos.",
+      "Empuja las verduras a un lado, añade los huevos batidos y revuélvelos hasta que cuajen.",
+      "Agrega el arroz y saltea a fuego alto 3 minutos, separando los granos.",
+      "Añade la salsa de soya, el aceite de ajonjolí y el cebollín picado. Mezcla y sirve."
+    ],
+    "notas": "Aprovecha cualquier resto de verduras o carne que tengas."
+  },
+  "en": {
+    "nombre": "Egg and vegetable fried rice",
+    "intro": "Rice stir-fried over high heat with egg, carrot, peas and soy sauce, ready in ten minutes.",
+    "ingredientes": [
+      "2 cups cold cooked rice",
+      "2 eggs",
+      "1 carrot",
+      "1/2 cup peas",
+      "3 scallions",
+      "2 garlic cloves",
+      "2 tablespoons soy sauce",
+      "1 teaspoon sesame oil",
+      "2 tablespoons oil"
+    ],
+    "pasos": [
+      "Heat the oil in a wok and stir-fry the garlic, diced carrot and peas for 2 minutes.",
+      "Push the vegetables aside, add the beaten eggs and scramble until set.",
+      "Add the rice and stir-fry over high heat for 3 minutes, breaking up the grains.",
+      "Add the soy sauce, sesame oil and chopped scallions. Toss and serve."
+    ],
+    "notas": "Use up any leftover vegetables or meat you have."
+  }
+}

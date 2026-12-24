@@ -1,0 +1,64 @@
+{
+  "id": "sopa-pollo-fideos",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 35,
+  "es": {
+    "nombre": "Sopa de pollo con fideos",
+    "intro": "Caldo de pollo casero con zanahoria, apio y fideos: el remedio para los días fríos.",
+    "ingredientes": [
+      "2 pechugas de pollo",
+      "2 litros de caldo de pollo",
+      "2 zanahorias",
+      "2 ramas de apio",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "150 g de fideos",
+      "1 hoja de laurel",
+      "1 manojo de perejil",
+      "1 cucharada de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Sofríe la cebolla, la zanahoria y el apio picados en el aceite 5 minutos. Añade el ajo.",
+      "Vierte el caldo, añade las pechugas y el laurel y cocina 20 minutos.",
+      "Saca el pollo, deshébralo y vuelve a ponerlo en la olla.",
+      "Agrega los fideos y cocina según el paquete.",
+      "Salpimienta y sirve con perejil picado."
+    ],
+    "notas": "Si la vas a guardar, cuece los fideos aparte para que no se inflen."
+  },
+  "en": {
+    "nombre": "Chicken noodle soup",
+    "intro": "Homemade chicken broth with carrot, celery and noodles: the cure for cold days.",
+    "ingredientes": [
+      "2 chicken breasts",
+      "2 liters chicken broth",
+      "2 carrots",
+      "2 celery stalks",
+      "1 onion",
+      "2 garlic cloves",
+      "150 g egg noodles",
+      "1 bay leaf",
+      "1 bunch parsley",
+      "1 tablespoon oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Sauté the chopped onion, carrot and celery in the oil for 5 minutes. Add the garlic.",
+      "Pour in the broth, add the chicken and bay leaf and simmer 20 minutes.",
+      "Remove the chicken, shred it and return it to the pot.",
+      "Add the noodles and cook according to the package.",
+      "Season and serve with chopped parsley."
+    ],
+    "notas": "If you'll store it, cook the noodles separately so they don't swell."
+  }
+}

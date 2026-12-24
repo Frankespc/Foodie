@@ -1,0 +1,55 @@
+{
+  "id": "brownies",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 12,
+  "prep": 15,
+  "coccion": 25,
+  "es": {
+    "nombre": "Brownies de chocolate",
+    "intro": "Cuadros de chocolate densos y húmedos por dentro, con costra brillante por fuera.",
+    "ingredientes": [
+      "200 g de chocolate amargo",
+      "150 g de mantequilla",
+      "1 taza de azúcar",
+      "3 huevos",
+      "1 cucharadita de vainilla",
+      "3/4 de taza de harina",
+      "1/4 de taza de cacao en polvo",
+      "1 pizca de sal",
+      "100 g de nueces"
+    ],
+    "pasos": [
+      "Derrite el chocolate con la mantequilla a baño María y deja entibiar.",
+      "Bate los huevos con el azúcar y la vainilla y mézclalos con el chocolate.",
+      "Incorpora la harina, el cacao y la sal tamizados, y las nueces picadas.",
+      "Vierte en un molde cuadrado con papel para hornear.",
+      "Hornea a 180 °C durante 22 a 25 minutos: el centro debe quedar un poco húmedo. Deja enfriar antes de cortar."
+    ],
+    "notas": "Si los sacas un poco antes quedan más melosos."
+  },
+  "en": {
+    "nombre": "Chocolate brownies",
+    "intro": "Dense, fudgy chocolate squares with a shiny crackly top.",
+    "ingredientes": [
+      "200 g dark chocolate",
+      "150 g butter",
+      "1 cup sugar",
+      "3 eggs",
+      "1 teaspoon vanilla",
+      "3/4 cup flour",
+      "1/4 cup cocoa powder",
+      "1 pinch salt",
+      "100 g walnuts"
+    ],
+    "pasos": [
+      "Melt the chocolate with the butter over a water bath and let it cool slightly.",
+      "Whisk the eggs with the sugar and vanilla and stir them into the chocolate.",
+      "Fold in the sifted flour, cocoa and salt, and the chopped walnuts.",
+      "Pour into a square pan lined with parchment.",
+      "Bake at 180 °C (350 °F) for 22 to 25 minutes: the center should stay slightly moist. Cool before cutting."
+    ],
+    "notas": "Take them out a little earlier for extra fudgy brownies."
+  }
+}

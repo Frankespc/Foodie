@@ -1,0 +1,64 @@
+{
+  "id": "espagueti-bolonesa",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 60,
+  "es": {
+    "nombre": "Espagueti a la boloñesa",
+    "intro": "Pasta con un ragú de carne, jitomate, zanahoria y apio cocinado a fuego lento.",
+    "ingredientes": [
+      "400 g de espagueti",
+      "400 g de carne molida de res",
+      "1 cebolla",
+      "1 zanahoria",
+      "1 rama de apio",
+      "2 dientes de ajo",
+      "800 g de jitomate triturado",
+      "1/2 taza de vino tinto",
+      "2 cucharadas de aceite de oliva",
+      "50 g de queso parmesano",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Pica finamente la cebolla, la zanahoria, el apio y el ajo y sofríelos en el aceite 8 minutos.",
+      "Añade la carne y cocina hasta que se dore, deshaciéndola con la cuchara.",
+      "Vierte el vino y deja que se evapore. Agrega el jitomate, sal y pimienta.",
+      "Cocina a fuego bajo 45 minutos, moviendo de vez en cuando.",
+      "Cuece el espagueti en agua con sal, escúrrelo y mézclalo con la salsa. Sirve con parmesano."
+    ],
+    "notas": "Cuanto más tiempo se cocina el ragú, más sabroso queda."
+  },
+  "en": {
+    "nombre": "Spaghetti bolognese",
+    "intro": "Pasta with a slow-simmered meat sauce of tomato, carrot and celery.",
+    "ingredientes": [
+      "400 g spaghetti",
+      "400 g ground beef",
+      "1 onion",
+      "1 carrot",
+      "1 celery stalk",
+      "2 garlic cloves",
+      "800 g crushed tomatoes",
+      "1/2 cup red wine",
+      "2 tablespoons olive oil",
+      "50 g parmesan",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Finely chop the onion, carrot, celery and garlic and sauté them in the oil for 8 minutes.",
+      "Add the beef and brown it, breaking it up with a spoon.",
+      "Pour in the wine and let it evaporate. Add the tomatoes, salt and pepper.",
+      "Simmer over low heat for 45 minutes, stirring occasionally.",
+      "Cook the spaghetti in salted water, drain and toss with the sauce. Serve with parmesan."
+    ],
+    "notas": "The longer the sauce simmers, the better it gets."
+  }
+}

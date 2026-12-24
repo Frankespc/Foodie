@@ -1,0 +1,64 @@
+{
+  "id": "tinga-de-pollo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "es": {
+    "nombre": "Tinga de pollo",
+    "intro": "Pollo deshebrado en salsa de jitomate con cebolla y chipotle, ideal para tostadas.",
+    "ingredientes": [
+      "3 pechugas de pollo cocidas",
+      "4 jitomates",
+      "2 chiles chipotles en adobo",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "1 cucharadita de orégano",
+      "2 cucharadas de aceite",
+      "sal",
+      "12 tostadas",
+      "1/2 taza de crema",
+      "1/2 lechuga"
+    ],
+    "pasos": [
+      "Deshebra el pollo.",
+      "Licúa los jitomates con los chipotles, el ajo y un poco de agua.",
+      "Sofríe la cebolla en rodajas finas en el aceite hasta que esté transparente.",
+      "Añade la salsa y el orégano y cocina 10 minutos.",
+      "Agrega el pollo, mezcla y cocina 5 minutos más. Ajusta de sal.",
+      "Sirve sobre tostadas con lechuga y crema."
+    ],
+    "notas": "También va muy bien en tacos o tortas."
+  },
+  "en": {
+    "nombre": "Chicken tinga",
+    "intro": "Shredded chicken in a smoky tomato and chipotle sauce with sliced onion, perfect on tostadas.",
+    "ingredientes": [
+      "3 cooked chicken breasts",
+      "4 tomatoes",
+      "2 chipotle peppers in adobo",
+      "1 onion",
+      "2 garlic cloves",
+      "1 teaspoon oregano",
+      "2 tablespoons oil",
+      "salt",
+      "12 tostadas",
+      "1/2 cup cream",
+      "1/2 lettuce"
+    ],
+    "pasos": [
+      "Shred the chicken.",
+      "Blend the tomatoes with the chipotles, garlic and a little water.",
+      "Sauté the thinly sliced onion in the oil until translucent.",
+      "Add the sauce and oregano and cook for 10 minutes.",
+      "Add the chicken, stir and cook 5 more minutes. Season with salt.",
+      "Serve on tostadas with lettuce and cream."
+    ],
+    "notas": "Also great in tacos or sandwiches."
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "id": "pad-thai",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 20,
+  "coccion": 10,
+  "es": {
+    "nombre": "Pad thai",
+    "intro": "Fideos de arroz salteados con camarones, huevo, germinado y cacahuate, en salsa de tamarindo.",
+    "ingredientes": [
+      "200 g de fideos de arroz",
+      "200 g de camarones",
+      "2 huevos",
+      "1 taza de germinado de soya",
+      "3 cebollines",
+      "2 dientes de ajo",
+      "3 cucharadas de pasta de tamarindo",
+      "2 cucharadas de salsa de pescado",
+      "1 cucharada de azúcar",
+      "3 cucharadas de cacahuates",
+      "1 limón",
+      "2 cucharadas de aceite"
+    ],
+    "pasos": [
+      "Remoja los fideos en agua caliente 8 minutos y escúrrelos.",
+      "Mezcla el tamarindo, la salsa de pescado y el azúcar.",
+      "Saltea el ajo y los camarones en el aceite 2 minutos. Empújalos a un lado y revuelve los huevos.",
+      "Añade los fideos y la salsa y saltea 2 minutos.",
+      "Incorpora el germinado y el cebollín, sirve con cacahuate picado y gajos de limón."
+    ],
+    "notas": "Con tofu en lugar de camarones y salsa de soya en lugar de salsa de pescado queda vegetariano."
+  },
+  "en": {
+    "nombre": "Pad thai",
+    "intro": "Rice noodles stir-fried with shrimp, egg, bean sprouts and peanuts in a tamarind sauce.",
+    "ingredientes": [
+      "200 g rice noodles",
+      "200 g shrimp",
+      "2 eggs",
+      "1 cup bean sprouts",
+      "3 scallions",
+      "2 garlic cloves",
+      "3 tablespoons tamarind paste",
+      "2 tablespoons fish sauce",
+      "1 tablespoon sugar",
+      "3 tablespoons peanuts",
+      "1 lime",
+      "2 tablespoons oil"
+    ],
+    "pasos": [
+      "Soak the noodles in hot water for 8 minutes and drain.",
+      "Mix the tamarind, fish sauce and sugar.",
+      "Stir-fry the garlic and shrimp in the oil for 2 minutes. Push them aside and scramble the eggs.",
+      "Add the noodles and sauce and stir-fry 2 minutes.",
+      "Toss in the sprouts and scallions and serve with chopped peanuts and lime wedges."
+    ],
+    "notas": "Use tofu instead of shrimp and soy sauce instead of fish sauce for a vegetarian version."
+  }
+}

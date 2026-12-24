@@ -1,0 +1,60 @@
+{
+  "id": "arroz-chaufa",
+  "cocina": "peruana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "es": {
+    "nombre": "Arroz chaufa",
+    "intro": "El arroz frito chino-peruano: arroz del día anterior salteado con pollo, huevo, cebollín y salsa de soya.",
+    "ingredientes": [
+      "4 tazas de arroz cocido frío",
+      "2 pechugas de pollo",
+      "3 huevos",
+      "4 cebollines",
+      "1 trozo de jengibre",
+      "2 dientes de ajo",
+      "4 cucharadas de salsa de soya",
+      "1 cucharada de aceite de ajonjolí",
+      "3 cucharadas de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Corta el pollo en cubos pequeños, sálalo y dóralo en un wok muy caliente con aceite. Reserva.",
+      "Bate los huevos, cuájalos en el wok como una tortilla fina, córtala en tiras y reserva.",
+      "Saltea el ajo y el jengibre picados 30 segundos con un poco más de aceite.",
+      "Añade el arroz y saltea a fuego alto, separando los granos, durante 3 minutos.",
+      "Incorpora el pollo, el huevo, la salsa de soya, el aceite de ajonjolí y el cebollín picado. Saltea 1 minuto y sirve."
+    ],
+    "notas": "El arroz debe estar frío y seco, si no se apelmaza."
+  },
+  "en": {
+    "nombre": "Arroz chaufa",
+    "intro": "Peruvian-Chinese fried rice: day-old rice stir-fried with chicken, egg, scallions and soy sauce.",
+    "ingredientes": [
+      "4 cups cold cooked rice",
+      "2 chicken breasts",
+      "3 eggs",
+      "4 scallions",
+      "1 piece ginger",
+      "2 garlic cloves",
+      "4 tablespoons soy sauce",
+      "1 tablespoon sesame oil",
+      "3 tablespoons oil",
+      "salt"
+    ],
+    "pasos": [
+      "Dice the chicken, salt it and brown it in a very hot wok with oil. Set aside.",
+      "Beat the eggs, cook them in the wok as a thin omelet, slice into strips and set aside.",
+      "Stir-fry the chopped garlic and ginger for 30 seconds with a little more oil.",
+      "Add the rice and stir-fry over high heat, breaking up the grains, for 3 minutes.",
+      "Add the chicken, egg, soy sauce, sesame oil and chopped scallions. Toss for 1 minute and serve."
+    ],
+    "notas": "The rice must be cold and dry or it will clump."
+  }
+}

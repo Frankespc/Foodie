@@ -1,0 +1,73 @@
+{
+  "id": "tacos-al-pastor",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "reposo": 120,
+  "es": {
+    "nombre": "Tacos al pastor",
+    "intro": "Cerdo marinado en achiote, chiles y piña, dorado a fuego alto y servido en tortilla con cebolla y cilantro.",
+    "ingredientes": [
+      "700 g de lomo de cerdo",
+      "3 chiles guajillo",
+      "2 chiles ancho",
+      "50 g de pasta de achiote",
+      "1/2 taza de jugo de piña",
+      "3 cucharadas de vinagre blanco",
+      "2 dientes de ajo",
+      "1 cucharadita de comino",
+      "1 cucharadita de orégano",
+      "4 rodajas de piña",
+      "16 tortillas de maíz",
+      "1/2 cebolla",
+      "1 manojo de cilantro",
+      "2 limones",
+      "sal"
+    ],
+    "pasos": [
+      "Hidrata los chiles sin semillas en agua caliente 10 minutos.",
+      "Licúa los chiles con el achiote, el jugo de piña, el vinagre, el ajo, el comino, el orégano y sal.",
+      "Corta el cerdo en filetes delgados, cúbrelo con la marinada y refrigéralo al menos 2 horas.",
+      "Dora la carne en una sartén muy caliente por tandas, 3 a 4 minutos por lado, y pícala.",
+      "Asa las rodajas de piña hasta que se caramelicen y córtalas en trocitos.",
+      "Sirve la carne en tortillas calientes con piña, cebolla y cilantro picados y unas gotas de limón."
+    ],
+    "notas": "Si lo marinas desde la noche anterior, queda aún más sabroso."
+  },
+  "en": {
+    "nombre": "Tacos al pastor",
+    "intro": "Pork marinated in achiote, dried chiles and pineapple, seared over high heat and served on tortillas with onion and cilantro.",
+    "ingredientes": [
+      "700 g pork loin",
+      "3 guajillo chiles",
+      "2 ancho chiles",
+      "50 g achiote paste",
+      "1/2 cup pineapple juice",
+      "3 tablespoons white vinegar",
+      "2 garlic cloves",
+      "1 teaspoon cumin",
+      "1 teaspoon oregano",
+      "4 pineapple slices",
+      "16 corn tortillas",
+      "1/2 onion",
+      "1 bunch cilantro",
+      "2 limes",
+      "salt"
+    ],
+    "pasos": [
+      "Soak the seeded chiles in hot water for 10 minutes.",
+      "Blend the chiles with the achiote, pineapple juice, vinegar, garlic, cumin, oregano and salt.",
+      "Slice the pork into thin steaks, coat with the marinade and refrigerate for at least 2 hours.",
+      "Sear the meat in batches in a very hot skillet, 3 to 4 minutes per side, then chop it.",
+      "Grill the pineapple slices until caramelized and dice them.",
+      "Serve the meat on warm tortillas with pineapple, chopped onion and cilantro and a squeeze of lime."
+    ],
+    "notas": "Marinating overnight makes it even tastier."
+  }
+}

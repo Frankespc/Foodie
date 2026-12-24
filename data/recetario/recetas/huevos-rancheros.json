@@ -1,0 +1,57 @@
+{
+  "id": "huevos-rancheros",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 15,
+  "es": {
+    "nombre": "Huevos rancheros",
+    "intro": "Huevos estrellados sobre tortilla dorada y cubiertos con salsa ranchera de jitomate y chile serrano.",
+    "ingredientes": [
+      "4 huevos",
+      "4 tortillas de maíz",
+      "3 jitomates",
+      "1 chile serrano",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "3 cucharadas de aceite",
+      "1/2 taza de frijoles refritos",
+      "sal"
+    ],
+    "pasos": [
+      "Asa los jitomates, el chile, la cebolla y el ajo en un comal hasta que se tatemen.",
+      "Licúalos con un poco de sal y cocina la salsa en una cucharada de aceite durante 5 minutos.",
+      "Dora ligeramente las tortillas en aceite y úntalas con frijoles refritos.",
+      "Fríe los huevos estrellados, con la yema suave.",
+      "Coloca un huevo sobre cada tortilla y báñalos con la salsa caliente."
+    ],
+    "notas": "Acompaña con aguacate o queso fresco."
+  },
+  "en": {
+    "nombre": "Huevos rancheros",
+    "intro": "Fried eggs on lightly crisped tortillas, smothered in a roasted tomato and serrano chile sauce.",
+    "ingredientes": [
+      "4 eggs",
+      "4 corn tortillas",
+      "3 tomatoes",
+      "1 serrano chile",
+      "1/4 onion",
+      "1 garlic clove",
+      "3 tablespoons oil",
+      "1/2 cup refried beans",
+      "salt"
+    ],
+    "pasos": [
+      "Char the tomatoes, chile, onion and garlic on a dry skillet.",
+      "Blend them with a little salt and cook the sauce in a tablespoon of oil for 5 minutes.",
+      "Lightly fry the tortillas in oil and spread them with refried beans.",
+      "Fry the eggs sunny side up, keeping the yolks runny.",
+      "Place an egg on each tortilla and spoon the hot sauce over them."
+    ],
+    "notas": "Serve with avocado or queso fresco."
+  }
+}

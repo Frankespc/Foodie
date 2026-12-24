@@ -1,0 +1,62 @@
+{
+  "id": "sopa-de-tortilla",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "es": {
+    "nombre": "Sopa de tortilla",
+    "intro": "Caldo de jitomate con chile pasilla y tiras de tortilla crujiente, aguacate, queso y crema.",
+    "ingredientes": [
+      "8 tortillas de maíz",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 litro de caldo de pollo",
+      "2 chiles pasilla",
+      "1 aguacate",
+      "100 g de queso fresco",
+      "1/4 de taza de crema",
+      "1/2 taza de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Corta las tortillas en tiras y fríelas hasta que estén crujientes. Fríe también los chiles en aros unos segundos.",
+      "Licúa los jitomates con la cebolla y el ajo.",
+      "Cocina la salsa en una cucharada de aceite durante 5 minutos.",
+      "Añade el caldo, deja hervir y cocina 10 minutos a fuego bajo. Ajusta de sal.",
+      "Sirve el caldo sobre las tiras de tortilla y añade aguacate, queso, crema y chile."
+    ],
+    "notas": "Sirve las tiras justo antes de comer para que sigan crujientes."
+  },
+  "en": {
+    "nombre": "Tortilla soup",
+    "intro": "Tomato broth with pasilla chile and crispy tortilla strips, topped with avocado, cheese and cream.",
+    "ingredientes": [
+      "8 corn tortillas",
+      "3 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 liter chicken broth",
+      "2 pasilla chiles",
+      "1 avocado",
+      "100 g queso fresco",
+      "1/4 cup cream",
+      "1/2 cup oil",
+      "salt"
+    ],
+    "pasos": [
+      "Cut the tortillas into strips and fry until crisp. Briefly fry the chiles, cut in rings, too.",
+      "Blend the tomatoes with the onion and garlic.",
+      "Cook the sauce in a tablespoon of oil for 5 minutes.",
+      "Add the broth, bring to a boil and simmer for 10 minutes. Season with salt.",
+      "Ladle the broth over the tortilla strips and add avocado, cheese, cream and chile."
+    ],
+    "notas": "Add the strips just before eating so they stay crunchy."
+  }
+}

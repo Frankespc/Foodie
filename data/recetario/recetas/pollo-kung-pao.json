@@ -1,0 +1,65 @@
+{
+  "id": "pollo-kung-pao",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 10,
+  "es": {
+    "nombre": "Pollo kung pao",
+    "intro": "Cubos de pollo salteados con cacahuate, chile seco y pimiento en una salsa agridulce y picante.",
+    "ingredientes": [
+      "600 g de pechuga de pollo",
+      "1/2 taza de cacahuates",
+      "6 chiles de árbol",
+      "1 pimiento rojo",
+      "3 cebollines",
+      "2 dientes de ajo",
+      "1 trozo de jengibre",
+      "3 cucharadas de salsa de soya",
+      "1 cucharada de vinagre de arroz",
+      "1 cucharada de azúcar",
+      "1 cucharada de fécula de maíz",
+      "2 cucharadas de aceite",
+      "2 tazas de arroz cocido"
+    ],
+    "pasos": [
+      "Corta el pollo en cubos y mézclalo con una cucharada de salsa de soya y la fécula.",
+      "Mezcla el resto de la salsa de soya con el vinagre, el azúcar y 3 cucharadas de agua.",
+      "Saltea el pollo en el aceite muy caliente 4 minutos, hasta que se dore. Retíralo.",
+      "Saltea los chiles, el ajo, el jengibre y el pimiento en cubos 1 minuto.",
+      "Vuelve a poner el pollo, añade la salsa y los cacahuates y saltea hasta que la salsa brille. Termina con cebollín y sirve con arroz."
+    ],
+    "notas": "Quita las semillas de los chiles para que pique menos."
+  },
+  "en": {
+    "nombre": "Kung pao chicken",
+    "intro": "Diced chicken stir-fried with peanuts, dried chiles and bell pepper in a sweet, sour and spicy sauce.",
+    "ingredientes": [
+      "600 g chicken breast",
+      "1/2 cup peanuts",
+      "6 arbol chiles",
+      "1 red bell pepper",
+      "3 scallions",
+      "2 garlic cloves",
+      "1 piece ginger",
+      "3 tablespoons soy sauce",
+      "1 tablespoon rice vinegar",
+      "1 tablespoon sugar",
+      "1 tablespoon cornstarch",
+      "2 tablespoons oil",
+      "2 cups cooked rice"
+    ],
+    "pasos": [
+      "Dice the chicken and toss it with a tablespoon of soy sauce and the cornstarch.",
+      "Mix the rest of the soy sauce with the vinegar, sugar and 3 tablespoons of water.",
+      "Stir-fry the chicken in very hot oil for 4 minutes, until browned. Remove it.",
+      "Stir-fry the chiles, garlic, ginger and diced pepper for 1 minute.",
+      "Return the chicken, add the sauce and peanuts and toss until glossy. Finish with scallions and serve with rice."
+    ],
+    "notas": "Seed the chiles to make it milder."
+  }
+}

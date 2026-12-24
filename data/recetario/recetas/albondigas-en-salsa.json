@@ -1,0 +1,63 @@
+{
+  "id": "albondigas-en-salsa",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 30,
+  "es": {
+    "nombre": "Albóndigas en salsa",
+    "intro": "Albóndigas de carne tiernas en una salsa de jitomate y cebolla.",
+    "ingredientes": [
+      "500 g de carne molida de res",
+      "1 huevo",
+      "1/2 taza de pan molido",
+      "2 dientes de ajo",
+      "1 manojo de perejil",
+      "1 cebolla",
+      "400 g de jitomate triturado",
+      "1/2 taza de vino blanco",
+      "1/4 de taza de harina",
+      "4 cucharadas de aceite de oliva",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Mezcla la carne con el huevo, el pan molido, un ajo picado, perejil, sal y pimienta. Forma bolitas.",
+      "Enharínalas y dóralas en el aceite por tandas. Reserva.",
+      "En la misma sartén sofríe la cebolla y el otro ajo picados 5 minutos.",
+      "Añade el vino, deja evaporar y agrega el jitomate. Cocina 10 minutos.",
+      "Vuelve a poner las albóndigas, tapa y cocina 15 minutos a fuego bajo."
+    ],
+    "notas": "Sirve con arroz blanco o papas fritas."
+  },
+  "en": {
+    "nombre": "Meatballs in tomato sauce",
+    "intro": "Tender beef meatballs simmered in a tomato and onion sauce.",
+    "ingredientes": [
+      "500 g ground beef",
+      "1 egg",
+      "1/2 cup breadcrumbs",
+      "2 garlic cloves",
+      "1 bunch parsley",
+      "1 onion",
+      "400 g crushed tomatoes",
+      "1/2 cup white wine",
+      "1/4 cup flour",
+      "4 tablespoons olive oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Mix the beef with the egg, breadcrumbs, one chopped garlic clove, parsley, salt and pepper. Shape into balls.",
+      "Dust them with flour and brown them in the oil in batches. Set aside.",
+      "In the same pan, sauté the chopped onion and the other garlic clove for 5 minutes.",
+      "Add the wine, let it evaporate and add the tomatoes. Cook 10 minutes.",
+      "Return the meatballs, cover and simmer for 15 minutes."
+    ],
+    "notas": "Serve with white rice or fries."
+  }
+}

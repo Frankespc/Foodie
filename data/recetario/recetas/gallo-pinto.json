@@ -1,0 +1,59 @@
+{
+  "id": "gallo-pinto",
+  "cocina": "centroamericana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "es": {
+    "nombre": "Gallo pinto",
+    "intro": "Arroz y frijoles negros salteados con cebolla, pimiento y cilantro: el desayuno de Costa Rica y Nicaragua.",
+    "ingredientes": [
+      "2 tazas de arroz cocido",
+      "2 tazas de frijoles negros cocidos",
+      "1/2 cebolla",
+      "1/2 pimiento rojo",
+      "2 dientes de ajo",
+      "1 manojo de cilantro",
+      "2 cucharadas de aceite",
+      "2 cucharadas de salsa inglesa",
+      "sal",
+      "4 huevos"
+    ],
+    "pasos": [
+      "Sofríe la cebolla, el pimiento y el ajo picados en el aceite durante 5 minutos.",
+      "Añade los frijoles con un poco de su caldo y cocina 3 minutos.",
+      "Incorpora el arroz y mezcla con cuidado hasta que tome color.",
+      "Agrega la salsa inglesa, el cilantro picado y sal.",
+      "Sirve con huevos fritos o revueltos."
+    ],
+    "notas": "Sale mejor con arroz y frijoles del día anterior."
+  },
+  "en": {
+    "nombre": "Gallo pinto",
+    "intro": "Rice and black beans sautéed with onion, bell pepper and cilantro: the breakfast of Costa Rica and Nicaragua.",
+    "ingredientes": [
+      "2 cups cooked rice",
+      "2 cups cooked black beans",
+      "1/2 onion",
+      "1/2 red bell pepper",
+      "2 garlic cloves",
+      "1 bunch cilantro",
+      "2 tablespoons oil",
+      "2 tablespoons Worcestershire sauce",
+      "salt",
+      "4 eggs"
+    ],
+    "pasos": [
+      "Sauté the chopped onion, pepper and garlic in the oil for 5 minutes.",
+      "Add the beans with a little of their liquid and cook 3 minutes.",
+      "Fold in the rice gently until it takes on color.",
+      "Add the Worcestershire sauce, chopped cilantro and salt.",
+      "Serve with fried or scrambled eggs."
+    ],
+    "notas": "Day-old rice and beans work best."
+  }
+}

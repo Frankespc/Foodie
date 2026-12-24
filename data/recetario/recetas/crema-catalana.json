@@ -1,0 +1,52 @@
+{
+  "id": "crema-catalana",
+  "cocina": "espanola",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 15,
+  "reposo": 180,
+  "es": {
+    "nombre": "Crema catalana",
+    "intro": "Crema de leche y yema perfumada con limón y canela, con una capa de azúcar quemado crujiente.",
+    "ingredientes": [
+      "500 ml de leche",
+      "4 yemas de huevo",
+      "100 g de azúcar",
+      "2 cucharadas de fécula de maíz",
+      "1 limón",
+      "1 rama de canela",
+      "6 cucharadas de azúcar"
+    ],
+    "pasos": [
+      "Calienta la leche con la cáscara del limón y la canela. Retira del fuego y deja infusionar 10 minutos.",
+      "Bate las yemas con el azúcar y la fécula de maíz.",
+      "Cuela la leche sobre las yemas, mezcla y vuelve todo al fuego bajo, moviendo sin parar hasta que espese.",
+      "Reparte en cazuelitas y refrigera al menos 3 horas.",
+      "Antes de servir, espolvorea una cucharada de azúcar sobre cada una y quémala con un soplete."
+    ],
+    "notas": "Sin soplete, se carameliza bajo el grill del horno muy caliente."
+  },
+  "en": {
+    "nombre": "Crema catalana",
+    "intro": "A milk and yolk custard scented with lemon and cinnamon, under a crisp burnt-sugar top.",
+    "ingredientes": [
+      "500 ml milk",
+      "4 egg yolks",
+      "100 g sugar",
+      "2 tablespoons cornstarch",
+      "1 lemon",
+      "1 cinnamon stick",
+      "6 tablespoons sugar"
+    ],
+    "pasos": [
+      "Heat the milk with the lemon peel and cinnamon. Remove from the heat and let it infuse 10 minutes.",
+      "Whisk the yolks with the sugar and cornstarch.",
+      "Strain the milk over the yolks, mix and return to low heat, stirring constantly until thick.",
+      "Pour into small dishes and refrigerate at least 3 hours.",
+      "Before serving, sprinkle a tablespoon of sugar over each and burn it with a torch."
+    ],
+    "notas": "Without a torch, caramelize it under a very hot oven broiler."
+  }
+}

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=186';
+import { state } from './state.js?v=187';
 
 export const I18N = {
   es: {
@@ -186,6 +186,7 @@ export const I18N = {
     search_from_foodie: 'Del recetario de Foodie',
     foodie_label: 'Foodie',
     foodie_badge: 'RECETA DE FOODIE',
+    foodie_offline: 'Sin conexión: esta receta se descarga la primera vez que la abres',
     search_ingredients: 'Ingredientes',
     search_web: (q) => `Buscar «${q}» en internet`,
     search_no_results: 'No hay nada con ese nombre en tus recetas ni en los ingredientes.',
@@ -446,6 +447,7 @@ export const I18N = {
     search_from_foodie: 'From the Foodie cookbook',
     foodie_label: 'Foodie',
     foodie_badge: 'FOODIE RECIPE',
+    foodie_offline: 'Offline: this recipe downloads the first time you open it',
     search_ingredients: 'Ingredients',
     search_web: (q) => `Search the web for “${q}”`,
     search_no_results: 'Nothing with that name in your recipes or ingredients.',

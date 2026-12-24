@@ -1,0 +1,62 @@
+{
+  "id": "chiles-rellenos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 30,
+  "es": {
+    "nombre": "Chiles rellenos de queso",
+    "intro": "Chiles poblanos asados, rellenos de queso, capeados con huevo y servidos en caldillo de jitomate.",
+    "ingredientes": [
+      "4 chiles poblanos",
+      "250 g de queso Oaxaca",
+      "4 huevos",
+      "1/2 taza de harina",
+      "4 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 taza de caldo de pollo",
+      "1 taza de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Asa los chiles directamente al fuego hasta que la piel se ennegrezca, guárdalos en una bolsa 10 minutos y pélalos.",
+      "Haz una abertura, retira las semillas y rellénalos con el queso. Ciérralos con un palillo.",
+      "Bate las claras a punto de nieve e incorpora las yemas y una pizca de sal.",
+      "Enharina los chiles, pásalos por el huevo y fríelos en aceite caliente hasta que doren.",
+      "Licúa los jitomates con la cebolla, el ajo y el caldo y cocina el caldillo 10 minutos con sal.",
+      "Sirve los chiles bañados en el caldillo."
+    ],
+    "notas": "También se rellenan de picadillo de carne."
+  },
+  "en": {
+    "nombre": "Cheese-stuffed chiles",
+    "intro": "Roasted poblano peppers stuffed with cheese, coated in fluffy egg batter and served in a light tomato broth.",
+    "ingredientes": [
+      "4 poblano peppers",
+      "250 g Oaxaca cheese",
+      "4 eggs",
+      "1/2 cup flour",
+      "4 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 cup chicken broth",
+      "1 cup oil",
+      "salt"
+    ],
+    "pasos": [
+      "Roast the peppers over an open flame until the skin blackens, seal them in a bag for 10 minutes and peel.",
+      "Make a slit, remove the seeds and stuff them with the cheese. Close with a toothpick.",
+      "Beat the egg whites to stiff peaks and fold in the yolks and a pinch of salt.",
+      "Dust the peppers with flour, dip them in the egg and fry in hot oil until golden.",
+      "Blend the tomatoes with the onion, garlic and broth and simmer the sauce for 10 minutes with salt.",
+      "Serve the peppers in the tomato broth."
+    ],
+    "notas": "They can also be stuffed with a ground meat picadillo."
+  }
+}

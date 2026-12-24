@@ -1,0 +1,57 @@
+{
+  "id": "pollo-teriyaki",
+  "cocina": "asiatica",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Pollo teriyaki",
+    "intro": "Muslos de pollo dorados y glaseados en una salsa brillante de soya, miel, jengibre y ajo.",
+    "ingredientes": [
+      "700 g de muslos de pollo deshuesados",
+      "1/3 de taza de salsa de soya",
+      "3 cucharadas de miel",
+      "2 cucharadas de vinagre de arroz",
+      "1 trozo de jengibre",
+      "2 dientes de ajo",
+      "1 cucharada de fécula de maíz",
+      "1 cucharada de aceite",
+      "1 cucharada de ajonjolí",
+      "2 tazas de arroz cocido"
+    ],
+    "pasos": [
+      "Mezcla la salsa de soya, la miel, el vinagre, el jengibre rallado, el ajo y la fécula disuelta en 1/4 de taza de agua.",
+      "Dora los muslos en el aceite a fuego medio-alto, 5 minutos por lado.",
+      "Vierte la salsa y cocina 5 minutos, volteando el pollo, hasta que la salsa espese y lo cubra.",
+      "Corta en tiras, espolvorea ajonjolí y sirve con arroz."
+    ],
+    "notas": "Unos floretes de brócoli al vapor lo completan."
+  },
+  "en": {
+    "nombre": "Chicken teriyaki",
+    "intro": "Seared chicken thighs glazed in a glossy sauce of soy, honey, ginger and garlic.",
+    "ingredientes": [
+      "700 g boneless chicken thighs",
+      "1/3 cup soy sauce",
+      "3 tablespoons honey",
+      "2 tablespoons rice vinegar",
+      "1 piece ginger",
+      "2 garlic cloves",
+      "1 tablespoon cornstarch",
+      "1 tablespoon oil",
+      "1 tablespoon sesame seeds",
+      "2 cups cooked rice"
+    ],
+    "pasos": [
+      "Mix the soy sauce, honey, vinegar, grated ginger, garlic and cornstarch dissolved in 1/4 cup water.",
+      "Sear the thighs in the oil over medium-high heat, 5 minutes per side.",
+      "Pour in the sauce and cook 5 minutes, turning the chicken, until the sauce thickens and coats it.",
+      "Slice, sprinkle with sesame seeds and serve with rice."
+    ],
+    "notas": "Some steamed broccoli rounds it out."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "causa-limena",
+  "cocina": "peruana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 25,
+  "reposo": 30,
+  "es": {
+    "nombre": "Causa limeña",
+    "intro": "Capas de puré de papa amarilla con ají y limón, rellenas de atún con mayonesa y aguacate. Se sirve fría.",
+    "ingredientes": [
+      "1 kg de papa amarilla",
+      "2 ajíes amarillos",
+      "3 limones",
+      "1/4 de taza de aceite",
+      "2 latas de atún",
+      "1/2 taza de mayonesa",
+      "1/4 de cebolla morada",
+      "2 aguacates",
+      "2 huevos cocidos",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece las papas con piel hasta que estén suaves, pélalas y hazlas puré en caliente.",
+      "Licúa los ajíes sin semillas con un poco de aceite y mézclalos con el puré, el jugo de limón, el resto del aceite y sal. Deja enfriar.",
+      "Mezcla el atún escurrido con la mayonesa y la cebolla finamente picada.",
+      "En un molde, pon una capa de puré, luego el atún, una capa de aguacate en láminas y otra de puré.",
+      "Refrigera 30 minutos, desmolda y decora con huevo cocido."
+    ],
+    "notas": "También se rellena de pollo deshebrado o de camarones."
+  },
+  "en": {
+    "nombre": "Causa limeña",
+    "intro": "Layers of yellow potato mash seasoned with chili and lime, filled with tuna mayo and avocado. Served cold.",
+    "ingredientes": [
+      "1 kg yellow potatoes",
+      "2 aji amarillo peppers",
+      "3 limes",
+      "1/4 cup oil",
+      "2 cans tuna",
+      "1/2 cup mayonnaise",
+      "1/4 red onion",
+      "2 avocados",
+      "2 hard-boiled eggs",
+      "salt"
+    ],
+    "pasos": [
+      "Boil the potatoes in their skins until tender, peel and mash them while hot.",
+      "Blend the seeded peppers with a little oil and mix them into the mash with the lime juice, the rest of the oil and salt. Let it cool.",
+      "Mix the drained tuna with the mayonnaise and finely chopped onion.",
+      "In a mold, layer mash, then tuna, a layer of sliced avocado and more mash.",
+      "Chill for 30 minutes, unmold and garnish with hard-boiled egg."
+    ],
+    "notas": "Shredded chicken or shrimp also work as a filling."
+  }
+}

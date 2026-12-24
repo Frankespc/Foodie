@@ -1,0 +1,62 @@
+{
+  "id": "ropa-vieja",
+  "cocina": "caribena",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 150,
+  "es": {
+    "nombre": "Ropa vieja",
+    "intro": "Falda de res cocida a fuego lento y deshebrada en salsa de jitomate con pimientos y cebolla, al estilo cubano.",
+    "ingredientes": [
+      "1 kg de falda de res",
+      "1 cebolla",
+      "1 pimiento rojo",
+      "1 pimiento verde",
+      "4 dientes de ajo",
+      "1 lata de puré de tomate",
+      "1/2 taza de vino blanco",
+      "1 cucharadita de comino",
+      "1 hoja de laurel",
+      "3 cucharadas de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece la carne en agua con sal y laurel durante 2 horas, hasta que se deshaga. Deshébrala y reserva 1 taza del caldo.",
+      "Sofríe la cebolla, los pimientos en tiras y el ajo en el aceite durante 8 minutos.",
+      "Añade el puré de tomate, el vino, el comino y el caldo reservado. Cocina 10 minutos.",
+      "Incorpora la carne y cocina 10 minutos más a fuego bajo. Ajusta de sal.",
+      "Sirve con arroz blanco, frijoles negros y plátano frito."
+    ],
+    "notas": "En olla de presión, la carne queda lista en 40 minutos."
+  },
+  "en": {
+    "nombre": "Ropa vieja",
+    "intro": "Cuban-style beef flank, slow-cooked and shredded in a tomato sauce with peppers and onion.",
+    "ingredientes": [
+      "1 kg beef flank",
+      "1 onion",
+      "1 red bell pepper",
+      "1 green bell pepper",
+      "4 garlic cloves",
+      "1 can tomato puree",
+      "1/2 cup white wine",
+      "1 teaspoon cumin",
+      "1 bay leaf",
+      "3 tablespoons oil",
+      "salt"
+    ],
+    "pasos": [
+      "Simmer the beef in salted water with the bay leaf for 2 hours, until tender. Shred it and save 1 cup of broth.",
+      "Sauté the onion, pepper strips and garlic in the oil for 8 minutes.",
+      "Add the tomato puree, wine, cumin and reserved broth. Cook 10 minutes.",
+      "Stir in the beef and simmer 10 more minutes. Season with salt.",
+      "Serve with white rice, black beans and fried plantains."
+    ],
+    "notas": "In a pressure cooker, the beef is ready in 40 minutes."
+  }
+}

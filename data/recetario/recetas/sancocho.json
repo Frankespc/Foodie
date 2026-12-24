@@ -1,0 +1,59 @@
+{
+  "id": "sancocho",
+  "cocina": "colombiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 60,
+  "es": {
+    "nombre": "Sancocho de pollo",
+    "intro": "Sopa espesa colombiana de pollo con mazorca, plátano verde, yuca y papa, perfumada con cilantro.",
+    "ingredientes": [
+      "1 kg de piezas de pollo",
+      "2 elotes",
+      "2 plátanos machos verdes",
+      "500 g de yuca",
+      "4 papas",
+      "1 cebolla",
+      "2 dientes de ajo",
+      "1 manojo de cilantro",
+      "1 cucharadita de comino",
+      "sal"
+    ],
+    "pasos": [
+      "Pon el pollo en una olla con 3 litros de agua, la cebolla, el ajo, el comino y sal. Cocina 20 minutos.",
+      "Añade los elotes en trozos y el plátano pelado y cortado. Cocina 15 minutos.",
+      "Agrega la yuca y las papas en trozos y cocina 25 minutos más, hasta que todo esté tierno.",
+      "Machaca algunos trozos de papa contra la olla para espesar el caldo.",
+      "Ajusta de sal, añade el cilantro picado y sirve con arroz y aguacate."
+    ],
+    "notas": "Para pelar el plátano verde, haz cortes a lo largo y retira la cáscara con un cuchillo."
+  },
+  "en": {
+    "nombre": "Chicken sancocho",
+    "intro": "A thick Colombian chicken soup with corn, green plantain, cassava and potato, scented with cilantro.",
+    "ingredientes": [
+      "1 kg chicken pieces",
+      "2 corn cobs",
+      "2 green plantains",
+      "500 g cassava",
+      "4 potatoes",
+      "1 onion",
+      "2 garlic cloves",
+      "1 bunch cilantro",
+      "1 teaspoon cumin",
+      "salt"
+    ],
+    "pasos": [
+      "Place the chicken in a pot with 3 liters of water, the onion, garlic, cumin and salt. Cook 20 minutes.",
+      "Add the corn in chunks and the peeled, cut plantain. Cook 15 minutes.",
+      "Add the cassava and potatoes in chunks and cook 25 more minutes, until everything is tender.",
+      "Mash a few potato pieces against the pot to thicken the broth.",
+      "Season with salt, add chopped cilantro and serve with rice and avocado."
+    ],
+    "notas": "To peel green plantain, score the skin lengthwise and pry it off with a knife."
+  }
+}
