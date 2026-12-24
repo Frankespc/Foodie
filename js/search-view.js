@@ -1,18 +1,18 @@
-import { state } from './state.js?v=191';
-import { t } from './i18n.js?v=191';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=191';
-import { iconHtml } from './icons.js?v=191';
-import { getAllRecipes } from './db.js?v=191';
-import { getMissingIngredients } from './pantry.js?v=191';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=191';
-import { ingredientLines } from './organizer.js?v=191';
-import { searchRecipes } from './search.js?v=191';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=191';
-import { switchTab } from './navigation.js?v=191';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=191';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=191';
-import { getProfileMatcher } from './profile.js?v=191';
-import { openIngredientView } from './ingredient-view.js?v=191';
+import { state } from './state.js?v=192';
+import { t } from './i18n.js?v=192';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=192';
+import { iconHtml } from './icons.js?v=192';
+import { getAllRecipes } from './db.js?v=192';
+import { getMissingIngredients } from './pantry.js?v=192';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=192';
+import { ingredientLines } from './organizer.js?v=192';
+import { searchRecipes } from './search.js?v=192';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=192';
+import { switchTab } from './navigation.js?v=192';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=192';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=192';
+import { getProfileMatcher } from './profile.js?v=192';
+import { openIngredientView } from './ingredient-view.js?v=192';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -24,7 +24,7 @@ import { openIngredientView } from './ingredient-view.js?v=191';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=191', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=192', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -40,15 +40,17 @@ function loadGroups() {
   return groupsPromise;
 }
 
-// Recetas en las que se busca: las tuyas y las del recetario de Foodie (sin
-// las que ya guardaste, que salen como tuyas, ni las que no encajan con tu
-// perfil: dieta y lo que no te gusta). Las tuyas nunca se ocultan.
+// Buscar es para descubrir algo nuevo: muestra solo recetas del recetario de
+// Foodie que aún no tienes (ni guardadas ni con el mismo nombre que una
+// tuya) y que encajan con tu perfil (dieta y lo que no te gusta). Tus
+// recetas se buscan en el Recetario.
 let profile = null;
 async function getSearchRecipes() {
   const [own, foodie, matcher] = await Promise.all([getAllRecipes(), getFoodieRecipes(), getProfileMatcher(), ingredientsReady]);
   profile = matcher;
   const saved = new Set(own.map((r) => r.sourceId).filter(Boolean));
-  return own.concat(foodie.filter((r) => !saved.has(r.id) && matcher.fits(facetsOf(r))));
+  const names = new Set(own.map((r) => normalizeText(r.nombre || '')));
+  return foodie.filter((r) => !saved.has(r.id) && !names.has(normalizeText(r.nombre)) && matcher.fits(facetsOf(r)));
 }
 
 // Una receta de Foodie se descarga completa al abrirla.
@@ -213,14 +215,10 @@ function showPage(titleHtml, title, bodyHtml) {
 
 const rowsHtml = (list) => `<div class="catalog-group-items">${list.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}</div>`;
 
-// Tus recetas primero y, aparte, las del recetario de Foodie.
 function recipeSectionsHtml(list) {
-  const own = list.filter((r) => !r.isFoodie);
-  const foodie = list.filter((r) => r.isFoodie);
-  const section = (title, items) => items.length
-    ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(title)}</h2>${rowsHtml(items)}</section>`
+  return list.length
+    ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(t('search_new_recipes'))}</h2>${rowsHtml(list)}</section>`
     : '';
-  return section(t('search_your_recipes'), own) + section(t('search_from_foodie'), foodie);
 }
 
 async function openCategoryPage(id) {
