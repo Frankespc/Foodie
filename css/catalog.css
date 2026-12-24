@@ -863,11 +863,11 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-home > .nav-bar,
 #view-cocinar > .nav-bar,
 #view-despensa > .nav-bar,
-#view-buscar > .nav-bar,
-#view-ajustes > .nav-bar {
+#view-buscar > .nav-bar {
   pointer-events: none;
 }
 
+#view-home > .nav-bar > button,
 #view-despensa > .nav-bar > button {
   pointer-events: auto;
 }
@@ -875,16 +875,14 @@ main.app-view.view-underlay .catalog-bottom-fade {
 #view-home > .nav-bar .nav-bar-title,
 #view-cocinar > .nav-bar .nav-bar-title,
 #view-despensa > .nav-bar .nav-bar-title,
-#view-buscar > .nav-bar .nav-bar-title,
-#view-ajustes > .nav-bar .nav-bar-title {
+#view-buscar > .nav-bar .nav-bar-title {
   display: none;
 }
 
 #view-home > .nav-bar::before,
 #view-cocinar > .nav-bar::before,
 #view-despensa > .nav-bar::before,
-#view-buscar > .nav-bar::before,
-#view-ajustes > .nav-bar::before {
+#view-buscar > .nav-bar::before {
   display: none;
 }
 
