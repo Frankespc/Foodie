@@ -1,16 +1,16 @@
-import { state } from './state.js?v=180';
-import { t } from './i18n.js?v=180';
-import { escapeHtml, normalizeText } from './utils.js?v=180';
-import { iconHtml } from './icons.js?v=180';
-import { getAllRecipes } from './db.js?v=180';
-import { getMissingIngredients } from './pantry.js?v=180';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=180';
-import { ingredientLines } from './organizer.js?v=180';
-import { searchRecipes } from './search.js?v=180';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=180';
-import { switchTab } from './navigation.js?v=180';
-import { openRecipeDetail } from './recipe-detail.js?v=180';
-import { openIngredientView } from './ingredient-view.js?v=180';
+import { state } from './state.js?v=181';
+import { t } from './i18n.js?v=181';
+import { escapeHtml, normalizeText } from './utils.js?v=181';
+import { iconHtml } from './icons.js?v=181';
+import { getAllRecipes } from './db.js?v=181';
+import { getMissingIngredients } from './pantry.js?v=181';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=181';
+import { ingredientLines } from './organizer.js?v=181';
+import { searchRecipes } from './search.js?v=181';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=181';
+import { switchTab } from './navigation.js?v=181';
+import { openRecipeDetail } from './recipe-detail.js?v=181';
+import { openIngredientView } from './ingredient-view.js?v=181';
 
 // =========================================================
 // BUSCAR: pestaña propia (también se abre desde el buscador de Inicio).
@@ -22,7 +22,7 @@ import { openIngredientView } from './ingredient-view.js?v=180';
 // Foodie (campos cocina y momento), que entrará por getSearchRecipes().
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=180', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=181', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -253,16 +253,6 @@ export function openSearchView() {
   refreshSearchView();
 }
 
-// Teclado abierto: el campo flotante sube justo encima de él.
-function updateKeyboard() {
-  const vv = window.visualViewport;
-  const input = el('search-view-input');
-  const open = document.activeElement === input;
-  document.documentElement.classList.toggle('search-kb', open);
-  const kb = open && vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
-  document.documentElement.style.setProperty('--kb', `${kb}px`);
-}
-
 function updateActive() {
   const input = el('search-view-input');
   const active = document.activeElement === input || Boolean(input?.value);
@@ -309,10 +299,8 @@ export function initSearchView() {
     input?.blur();
     openResultsPage(q);
   });
-  input?.addEventListener('focus', () => { updateActive(); updateKeyboard(); });
-  input?.addEventListener('blur', () => setTimeout(() => { updateActive(); updateKeyboard(); }, 0));
-  window.visualViewport?.addEventListener('resize', updateKeyboard);
-  window.visualViewport?.addEventListener('scroll', updateKeyboard);
+  input?.addEventListener('focus', updateActive);
+  input?.addEventListener('blur', () => setTimeout(updateActive, 0));
   input?.addEventListener('input', () => {
     updateActive();
     clearTimeout(searchTimer);
