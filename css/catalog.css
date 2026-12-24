@@ -167,12 +167,8 @@ main.app-view.view-underlay .catalog-bottom-fade {
 .status-pill.ok { background: var(--status-ok-bg); color: var(--status-ok-text); }
 
 /* =========================================================
-   HOME: BUSCADOR, CHIPS, TARJETAS PRINCIPALES Y SUGERENCIAS
+   HOME: CHIPS, TARJETAS PRINCIPALES Y SUGERENCIAS
    ========================================================= */
-.home-search-box {
-  margin-bottom: 12px;
-}
-
 .home-chips-row {
   display: flex;
   gap: 8px;
@@ -1668,28 +1664,9 @@ main.app-view.view-underlay .catalog-bottom-fade {
 
 
 /* =========================================================
-   BUSCAR (js/search-view.js): vista a pantalla completa con categorías
+   BUSCAR (js/search-view.js): pestaña con categorías
    ========================================================= */
-.home-search-open {
-  width: 100%;
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.home-search-placeholder {
-  flex: 1;
-  min-width: 0;
-  font-size: var(--font-callout);
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Campo de búsqueda: se queda arriba al bajar por las categorías. «Cancelar»
-   solo aparece mientras se escribe (como en el iPhone). */
+/* «Cancelar» solo aparece mientras se escribe (como en el iPhone). */
 /* Buscar: sin título; el campo flota en cristal arriba y se queda ahí al
    desplazar las categorías. */
 #view-buscar > .large-title {

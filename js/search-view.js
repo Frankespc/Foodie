@@ -1,19 +1,19 @@
-import { state } from './state.js?v=183';
-import { t } from './i18n.js?v=183';
-import { escapeHtml, normalizeText } from './utils.js?v=183';
-import { iconHtml } from './icons.js?v=183';
-import { getAllRecipes } from './db.js?v=183';
-import { getMissingIngredients } from './pantry.js?v=183';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=183';
-import { ingredientLines } from './organizer.js?v=183';
-import { searchRecipes } from './search.js?v=183';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=183';
-import { switchTab } from './navigation.js?v=183';
-import { openRecipeDetail } from './recipe-detail.js?v=183';
-import { openIngredientView } from './ingredient-view.js?v=183';
+import { state } from './state.js?v=184';
+import { t } from './i18n.js?v=184';
+import { escapeHtml, normalizeText } from './utils.js?v=184';
+import { iconHtml } from './icons.js?v=184';
+import { getAllRecipes } from './db.js?v=184';
+import { getMissingIngredients } from './pantry.js?v=184';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=184';
+import { ingredientLines } from './organizer.js?v=184';
+import { searchRecipes } from './search.js?v=184';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=184';
+import { switchTab } from './navigation.js?v=184';
+import { openRecipeDetail } from './recipe-detail.js?v=184';
+import { openIngredientView } from './ingredient-view.js?v=184';
 
 // =========================================================
-// BUSCAR: pestaña propia (también se abre desde el buscador de Inicio).
+// BUSCAR: pestaña propia.
 // Sin teclado al abrir: se ven las categorías (data/categorias.json) y se
 // decide entre explorarlas o tocar el campo y escribir. Al escribir salen
 // sugerencias al instante; al elegir una (o pulsar Buscar) se abre una página
@@ -22,7 +22,7 @@ import { openIngredientView } from './ingredient-view.js?v=183';
 // Foodie (campos cocina y momento), que entrará por getSearchRecipes().
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=183', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=184', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -244,15 +244,6 @@ export async function refreshSearchView() {
   refresh();
 }
 
-// Desde el buscador de Inicio: la pestaña Buscar, en las categorías.
-export function openSearchView() {
-  const input = el('search-view-input');
-  if (input) input.value = '';
-  updateActive();
-  switchTab('buscar');
-  refreshSearchView();
-}
-
 function updateActive() {
   const input = el('search-view-input');
   const active = document.activeElement === input || Boolean(input?.value);
@@ -281,7 +272,6 @@ function handleResultClick(e) {
 export function initSearchView() {
   const view = el('view-buscar');
   if (!view) return;
-  el('home-search-open')?.addEventListener('click', openSearchView);
   const tabBtn = document.querySelector('#tab-bar [data-root-tab="buscar"]');
   // Segundo toque en la pestaña (ya estando en Buscar): arriba y teclado
   // abierto en el campo. El foco va dentro del mismo toque para que Safari
