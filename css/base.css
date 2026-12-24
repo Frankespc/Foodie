@@ -1012,7 +1012,7 @@ html.no-apple .apple-only {
   top: 6px;
   bottom: 6px;
   left: 6px;
-  width: calc((100% - 12px) / 4);
+  width: calc((100% - 12px) / 5);
   border-radius: var(--radius-pill);
   background: var(--glass-active);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
@@ -1028,6 +1028,7 @@ html.no-apple .apple-only {
 html[data-view="home"] .tab-bar,
 html[data-view="cocinar"] .tab-bar,
 html[data-view="despensa"] .tab-bar,
+html[data-view="buscar"] .tab-bar,
 html[data-view="ajustes"] .tab-bar {
   display: flex;
 }
@@ -1078,6 +1079,7 @@ html[data-view="ajustes"] .tab-bar {
 #view-home,
 #view-cocinar,
 #view-despensa,
+#view-buscar,
 #view-ajustes {
   padding-bottom: calc(96px + var(--tab-bar-h));
 }

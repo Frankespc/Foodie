@@ -1,5 +1,5 @@
-import { state } from './state.js?v=176';
-import { applyTranslations, t } from './i18n.js?v=176';
+import { state } from './state.js?v=177';
+import { applyTranslations, t } from './i18n.js?v=177';
 
 let beforeLeaveViewHook = null;
 
@@ -9,7 +9,7 @@ export function registerBeforeLeaveHook(fn) {
 
 // Las secciones de la barra de pestañas. Ir a una de ellas empieza de
 // nuevo su pila (no se apila sobre la anterior) y no tiene «volver».
-export const ROOT_TABS = ['home', 'cocinar', 'despensa', 'ajustes'];
+export const ROOT_TABS = ['home', 'cocinar', 'despensa', 'buscar', 'ajustes'];
 
 export function updateTabBar() {
   const bar = document.getElementById('tab-bar');
