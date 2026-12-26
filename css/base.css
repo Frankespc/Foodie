@@ -1390,3 +1390,56 @@ main.app-view.tab-fade-in {
   from { opacity: 0.4; }
   to { opacity: 1; }
 }
+
+/* =========================================================
+   EASTER EGG: lluvia de comida (js/easter-egg.js)
+   ========================================================= */
+/* Tocar el título varias veces no selecciona el texto */
+#view-home > .large-title h1 {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.food-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.food-rain-piece {
+  position: absolute;
+  top: -60px;
+  line-height: 1;
+  transform: translateX(-50%);
+  animation-name: foodRainFall;
+  animation-timing-function: cubic-bezier(0.45, 0, 0.8, 0.6);
+  animation-fill-mode: both;
+  will-change: transform;
+}
+
+.food-rain-piece .emoji-icon {
+  width: 1em;
+  height: 1em;
+}
+
+@keyframes foodRainFall {
+  from { transform: translate(-50%, 0) rotate(0deg); }
+  to { transform: translate(-50%, calc(100vh + 120px)) rotate(var(--spin, 180deg)); }
+}
+
+/* Con «Reducir movimiento» activado, la comida aparece y se desvanece sin caer */
+@media (prefers-reduced-motion: reduce) {
+  .food-rain-piece {
+    top: auto;
+    bottom: 30%;
+    animation-name: foodRainFade;
+  }
+
+  @keyframes foodRainFade {
+    0%, 100% { opacity: 0; }
+    30%, 70% { opacity: 1; }
+  }
+}
