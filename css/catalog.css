@@ -847,8 +847,8 @@
 }
 
 /* Pestañas: el título grande sube justo debajo de la hora, como en la App
-   Store. La barra invisible sigue ocupando su sitio para la lupa fija de
-   Groceries, pero el contenido pasa por debajo de ella. */
+   Store. La barra invisible sigue ocupando su sitio, pero el contenido pasa
+   por debajo de ella. */
 #view-home > .nav-bar,
 #view-cocinar > .nav-bar,
 #view-despensa > .nav-bar,
@@ -856,8 +856,7 @@
   margin-bottom: -46px;
 }
 
-#view-home > .nav-bar > button,
-#view-despensa > .nav-bar > button {
+#view-home > .nav-bar > button {
   pointer-events: auto;
 }
 
@@ -1437,14 +1436,6 @@
   color: var(--muted);
 }
 
-/* Groceries: lupa en la barra */
-.nav-add-btn svg {
-  stroke: currentColor;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  fill: none;
-}
-
 /* Groceries: lo escrito no está en el diccionario */
 .pantry-unknown {
   margin: 18px 4px 0;
@@ -1475,20 +1466,6 @@
 .home-cook-placeholder .emoji-icon {
   width: 1em;
   height: 1em;
-}
-
-/* Groceries: la lupa de la barra solo aparece al bajar, cuando el buscador
-   ya no se ve (ver updateNavBar). Mientras, ocupa su sitio sin verse. */
-#pantry-add-btn {
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s;
-}
-
-#view-despensa:not(.search-out) #pantry-add-btn {
-  opacity: 0;
-  transform: scale(0.8);
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
 }
 
 /* Recetario: botón de filtro dentro del buscador y su menú (como los menús

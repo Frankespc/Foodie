@@ -1,4 +1,4 @@
-import { state } from './state.js?v=199';
+import { state } from './state.js?v=200';
 
 export const I18N = {
   es: {
@@ -215,7 +215,6 @@ export const I18N = {
     pantry_used_by: (n) => n === 1 ? 'Lo usa 1 de tus recetas' : `Lo usan ${n} de tus recetas`,
     pantry_add_many: (text) => `Añadir «${text}»`,
     pantry_not_found: (text) => `«${text}» no está en el diccionario. Revisa cómo se escribe.`,
-    aria_search_ingredient: 'Buscar o añadir ingrediente',
     pantry_in_list: 'En tu lista',
     no_recipes_title: 'No se encontraron recetas',
     empty_cookbook_title: 'Tu recetario está vacío',
@@ -493,7 +492,6 @@ export const I18N = {
     pantry_used_by: (n) => n === 1 ? 'Used in 1 of your recipes' : `Used in ${n} of your recipes`,
     pantry_add_many: (text) => `Add “${text}”`,
     pantry_not_found: (text) => `“${text}” isn’t in the dictionary. Check the spelling.`,
-    aria_search_ingredient: 'Search or add ingredient',
     pantry_in_list: 'In your list',
     no_recipes_title: 'No recipes found',
     empty_cookbook_title: 'Your cookbook is empty',
