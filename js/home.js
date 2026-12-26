@@ -1,14 +1,14 @@
-import { state } from './state.js?v=195';
-import { t } from './i18n.js?v=195';
-import { getProfile } from './profile.js?v=195';
-import { escapeHtml } from './utils.js?v=195';
-import { iconHtml } from './icons.js?v=195';
-import { getAllRecipes } from './db.js?v=195';
-import { getMissingIngredients } from './pantry.js?v=195';
-import { ingredientLines } from './organizer.js?v=195';
-import { parseQuantity } from './measures.js?v=195';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=195';
-import { initHomeDeck } from './home-deck.js?v=195';
+import { state } from './state.js?v=196';
+import { t } from './i18n.js?v=196';
+import { getProfile } from './profile.js?v=196';
+import { escapeHtml } from './utils.js?v=196';
+import { iconHtml } from './icons.js?v=196';
+import { getAllRecipes } from './db.js?v=196';
+import { getMissingIngredients } from './pantry.js?v=196';
+import { ingredientLines } from './organizer.js?v=196';
+import { parseQuantity } from './measures.js?v=196';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=196';
+import { initHomeDeck } from './home-deck.js?v=196';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
