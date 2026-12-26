@@ -1294,18 +1294,21 @@ html[data-view="buscar"] .tab-bar {
   display: flex;
 }
 
-/* «＋» de Nueva receta: abajo a la derecha, encima de la barra de pestañas
-   y alineado con su borde derecho. Solo en el Recetario. */
-.new-recipe-fab {
-  position: fixed;
-  right: max(16px, calc((100% - 420px) / 2));
-  bottom: calc(var(--tab-bar-h) + 4px);
-  z-index: 40;
-  display: none;
+/* «＋» de Nueva receta: arriba a la derecha del Recetario, a la altura del
+   título y del mismo tamaño que el perfil de Inicio. */
+#view-cocinar > .large-title {
+  position: relative;
+}
+
+.new-recipe-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: none;
   border-radius: var(--radius-round);
@@ -1316,20 +1319,16 @@ html[data-view="buscar"] .tab-bar {
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 
-.new-recipe-fab svg {
+.new-recipe-btn svg {
   fill: none;
   stroke: #ffffff;
   stroke-width: 2.6;
   stroke-linecap: round;
 }
 
-.new-recipe-fab:active {
+.new-recipe-btn:active {
   transform: scale(0.92);
   filter: brightness(0.92);
-}
-
-html[data-view="cocinar"] .new-recipe-fab {
-  display: flex;
 }
 
 .tab-bar-btn {
