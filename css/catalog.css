@@ -858,7 +858,8 @@
    Groceries, pero el contenido pasa por debajo de ella. */
 #view-home > .nav-bar,
 #view-cocinar > .nav-bar,
-#view-despensa > .nav-bar {
+#view-despensa > .nav-bar,
+#view-buscar > .nav-bar {
   margin-bottom: -46px;
 }
 
@@ -1659,12 +1660,8 @@
    BUSCAR (js/search-view.js): pestaña con categorías
    ========================================================= */
 /* «Cancelar» solo aparece mientras se escribe (como en el iPhone). */
-/* Buscar: sin título; el campo flota en cristal arriba y se queda ahí al
-   desplazar las categorías. */
-#view-buscar > .large-title {
-  display: none;
-}
-
+/* Buscar: título grande como en las otras pestañas; el campo flota en
+   cristal debajo y se queda arriba al desplazar las categorías. */
 .search-view-top {
   position: sticky;
   top: calc(env(safe-area-inset-top) + 8px);

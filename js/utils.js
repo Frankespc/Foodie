@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=196';
+import { t } from './i18n.js?v=197';
 
 export function escapeHtml(str) {
   return String(str ?? '')
