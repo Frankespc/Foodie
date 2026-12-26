@@ -12,9 +12,9 @@
 // = 240 ml). Si la receta ya da la cantidad en el otro sistema entre
 // paréntesis («8 ounces (230 grams)»), se usa esa, que es la del autor.
 
-import { normalizeText } from './utils.js?v=195';
-import { parseQuantity, getMeasure } from './measures.js?v=195';
-import { quantityText, unitName } from './grammar.js?v=195';
+import { normalizeText } from './utils.js?v=196';
+import { parseQuantity, getMeasure } from './measures.js?v=196';
+import { quantityText, unitName } from './grammar.js?v=196';
 
 export const CONVERTER_VERSION = 1;
 export const UNIT_SYSTEMS = ['metric', 'imperial', 'original'];

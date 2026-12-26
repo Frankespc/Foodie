@@ -540,6 +540,10 @@
 /* Título, saludo y pregunta con aire entre ellos */
 #view-home > .large-title {
   margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .home-greeting-block {
@@ -847,6 +851,15 @@
 #view-despensa > .nav-bar,
 #view-buscar > .nav-bar {
   pointer-events: none;
+}
+
+/* Pestañas: el título grande sube justo debajo de la hora, como en la App
+   Store. La barra invisible sigue ocupando su sitio para la lupa fija de
+   Groceries, pero el contenido pasa por debajo de ella. */
+#view-home > .nav-bar,
+#view-cocinar > .nav-bar,
+#view-despensa > .nav-bar {
+  margin-bottom: -46px;
 }
 
 #view-home > .nav-bar > button,
