@@ -1294,6 +1294,44 @@ html[data-view="buscar"] .tab-bar {
   display: flex;
 }
 
+/* «＋» de Nueva receta: abajo a la derecha, encima de la barra de pestañas
+   y alineado con su borde derecho. Solo en el Recetario. */
+.new-recipe-fab {
+  position: fixed;
+  right: max(16px, calc((100% - 420px) / 2));
+  bottom: calc(var(--tab-bar-h) + 4px);
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-round);
+  background: var(--orange-accent);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.new-recipe-fab svg {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.new-recipe-fab:active {
+  transform: scale(0.92);
+  filter: brightness(0.92);
+}
+
+html[data-view="cocinar"] .new-recipe-fab {
+  display: flex;
+}
+
 .tab-bar-btn {
   position: relative;
   flex: 1;

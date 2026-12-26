@@ -193,13 +193,6 @@
   filter: brightness(0.9);
 }
 
-/* «＋ Nueva receta» en Inicio: borde naranja, para distinguirlo de los
-   ingredientes sin competir con «Sorpréndeme». */
-.home-chip-new {
-  color: var(--orange-text);
-  border-color: var(--orange-text);
-}
-
 /* =========================================================
    SUBVISTAS: CABECERA FIJA (‹ título espacio)
    ========================================================= */

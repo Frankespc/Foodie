@@ -1,4 +1,4 @@
-import { state } from './state.js?v=197';
+import { state } from './state.js?v=198';
 
 export const I18N = {
   es: {
@@ -107,7 +107,6 @@ export const I18N = {
     title_agregar: 'Nueva receta',
     sheet_cancel: 'Cancelar',
     sheet_save: 'Guardar',
-    chip_new_recipe: '＋ Nueva receta',
     title_despensa: 'Groceries',
     title_ajustes: 'Ajustes',
     pill_recipes: (n) => `${n} ${n === 1 ? 'receta guardada' : 'recetas guardadas'}`,
@@ -386,7 +385,6 @@ export const I18N = {
     title_agregar: 'New recipe',
     sheet_cancel: 'Cancel',
     sheet_save: 'Save',
-    chip_new_recipe: '＋ New recipe',
     title_despensa: 'Groceries',
     title_ajustes: 'Settings',
     pill_recipes: (n) => `${n} ${n === 1 ? 'saved recipe' : 'saved recipes'}`,
