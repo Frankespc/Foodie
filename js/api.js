@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=203';
-import { state } from './state.js?v=203';
-import { showToast, normalizeText } from './utils.js?v=203';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=203';
-import { searchWikilibros } from './wikilibros.js?v=203';
-import { prepareRecipe } from './pipeline.js?v=203';
-import { ingredientsReady } from './ingredients.js?v=203';
-import { utensilsReady } from './utensils.js?v=203';
-import { measuresReady } from './measures.js?v=203';
+import { t } from './i18n.js?v=204';
+import { state } from './state.js?v=204';
+import { showToast, normalizeText } from './utils.js?v=204';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=204';
+import { searchWikilibros } from './wikilibros.js?v=204';
+import { prepareRecipe } from './pipeline.js?v=204';
+import { ingredientsReady } from './ingredients.js?v=204';
+import { utensilsReady } from './utensils.js?v=204';
+import { measuresReady } from './measures.js?v=204';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -745,7 +745,9 @@ export async function extractRecipeFromUrl() {
     }
     const set = (id, value) => {
       const el = document.getElementById(id);
-      if (el) el.value = value;
+      if (!el) return;
+      el.value = value;
+      el.dispatchEvent(new Event('input', { bubbles: true })); // los campos se ajustan al texto
     };
     set('rec-name', recipe.name);
     set('rec-intro', recipe.intro);

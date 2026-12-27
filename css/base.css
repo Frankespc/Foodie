@@ -545,16 +545,19 @@ html.sheet-open body {
   padding: 4px 16px calc(40px + env(safe-area-inset-bottom));
 }
 
-/* Secciones: título encima, grupo redondeado y, debajo, una nota gris */
+/* Secciones como en los formularios del iPhone: título pequeño, gris y en
+   mayúsculas encima, grupo redondeado y, debajo, una nota gris */
 .sheet-section + .sheet-section {
   margin-top: 26px;
 }
 
 .sheet-section-title {
-  margin: 0 16px 8px;
-  font-size: var(--font-subhead);
-  font-weight: var(--weight-semibold);
-  color: var(--text);
+  margin: 0 16px 7px;
+  font-size: var(--font-footnote);
+  font-weight: var(--weight-regular);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .sheet-section-note {
@@ -592,10 +595,6 @@ html.sheet-open body {
 .sheet-input::placeholder {
   color: var(--muted);
   opacity: 0.8;
-}
-
-.sheet-input-strong {
-  font-weight: var(--weight-semibold);
 }
 
 .sheet-group > * + *,
@@ -647,11 +646,16 @@ select.sheet-input-end {
   cursor: pointer;
 }
 
+/* Los campos de varias líneas crecen solos al escribir (new-recipe-sheet.js) */
+textarea.sheet-input {
+  overflow: hidden;
+}
+
 /* Enlace: campo y «Extraer» en la misma fila */
 .sheet-link {
   display: flex;
   align-items: center;
-  padding-right: 6px;
+  padding-right: 4px;
 }
 
 .sheet-link > .sheet-input {
@@ -665,17 +669,17 @@ select.sheet-input-end {
   border-top: none;
 }
 
+/* «Extraer»: solo texto de color, como los botones dentro de una fila */
 .sheet-link-btn {
   flex-shrink: 0;
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 44px;
+  padding: 0 12px;
   border: none;
-  border-radius: var(--radius-pill);
-  background: var(--soft-orange-bg);
+  background: none;
   color: var(--orange-text);
   font: inherit;
-  font-size: var(--font-subhead);
-  font-weight: var(--weight-semibold);
+  font-size: var(--font-body);
+  font-weight: var(--weight-regular);
   cursor: pointer;
 }
 
