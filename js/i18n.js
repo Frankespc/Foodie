@@ -1,4 +1,4 @@
-import { state } from './state.js?v=204';
+import { state } from './state.js?v=205';
 
 export const I18N = {
   es: {
@@ -68,6 +68,8 @@ export const I18N = {
     btn_extract: 'Extraer',
     btn_extracting: 'Extrayendo…',
     rec_photo_remove: 'Quitar foto',
+    rec_photo_add: 'Añadir foto',
+    rec_photo_fail: 'No se pudo usar esa foto',
     form_title: 'Escribir receta',
     form_name: 'Nombre del platillo (ej. Pollo al limón)',
     form_intro: 'Introducción breve: por qué funciona o perfil de sabor (opcional)',
@@ -352,6 +354,8 @@ export const I18N = {
     btn_extract: 'Extract',
     btn_extracting: 'Extracting…',
     rec_photo_remove: 'Remove photo',
+    rec_photo_add: 'Add photo',
+    rec_photo_fail: 'Could not use that photo',
     form_title: 'Write a recipe',
     form_name: 'Dish name (e.g. Lemon Garlic Chicken)',
     form_intro: 'Short intro: why it works or flavor profile (optional)',
