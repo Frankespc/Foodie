@@ -10,6 +10,17 @@ function els() {
   return { sheet: document.getElementById('view-agregar'), backdrop: document.getElementById('sheet-backdrop') };
 }
 
+// Los campos de varias líneas crecen con lo escrito, como en Notas o
+// Calendario: sin barra propia ni esquina para estirarlos.
+function fitField(el) {
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight}px`;
+}
+
+function fitAllFields() {
+  els().sheet?.querySelectorAll('textarea.sheet-input').forEach(fitField);
+}
+
 export function isNewRecipeSheetOpen() {
   return !!els().sheet?.classList.contains('open');
 }
@@ -22,6 +33,7 @@ export function openNewRecipeSheet() {
   document.getElementById('views-stage')?.style.setProperty('--sheet-origin-y', `${window.scrollY + window.innerHeight / 2}px`);
   sheet.classList.add('open');
   backdrop?.classList.add('open');
+  fitAllFields();
   sheet.setAttribute('aria-hidden', 'false');
   document.documentElement.classList.add('sheet-open');
 }
@@ -40,6 +52,10 @@ export function initNewRecipeSheet() {
   const { sheet, backdrop } = els();
   if (!sheet) return;
   sheet.querySelector('[data-action="close-sheet"]')?.addEventListener('click', closeNewRecipeSheet);
+  // Al escribir (o al rellenarse desde un enlace, que avisa con «input»)
+  sheet.addEventListener('input', (e) => {
+    if (e.target.matches('textarea.sheet-input')) fitField(e.target);
+  });
   backdrop?.addEventListener('click', closeNewRecipeSheet);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isNewRecipeSheetOpen()) closeNewRecipeSheet();
