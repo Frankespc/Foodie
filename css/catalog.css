@@ -18,7 +18,7 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 0.5px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow), var(--glass-rim);
+  box-shadow: var(--search-shadow), var(--glass-rim);
 }
 
 .search-lupa {
@@ -1673,7 +1673,7 @@
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 0.5px solid var(--glass-edge);
-  box-shadow: var(--glass-shadow), var(--glass-rim);
+  box-shadow: var(--search-shadow), var(--glass-rim);
 }
 
 .search-view-cancel {
