@@ -1632,6 +1632,13 @@
 /* «Cancelar» solo aparece mientras se escribe (como en el iPhone). */
 /* Buscar: título grande como en las otras pestañas; el campo flota en
    cristal debajo y se queda arriba al desplazar las categorías. */
+/* Sin etiqueta de recuento bajo el título: el hueco de esa etiqueta (8 px
+   de margen + 22 px de alto) deja el buscador a la misma altura que en
+   Recetario y Groceries. */
+#view-buscar > .large-title {
+  margin-bottom: 46px;
+}
+
 .search-view-top {
   position: sticky;
   top: calc(env(safe-area-inset-top) + 8px);
