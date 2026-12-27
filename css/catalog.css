@@ -1626,12 +1626,19 @@
 }
 
 /* «Listo para cocinar» en las tarjetas de recetas: verde con ✓. */
+/* «✓ Listo»: píldora verde a la derecha de la fila de una receta */
 .status-ready {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: var(--green-text);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--status-ok-bg);
+  color: var(--status-ok-text);
+  font-size: var(--font-caption);
   font-weight: var(--weight-semibold);
+  white-space: nowrap;
 }
 
 .status-ready svg {
