@@ -1,4 +1,4 @@
-import { state } from './state.js?v=206';
+import { state } from './state.js?v=207';
 
 export const I18N = {
   es: {
@@ -121,6 +121,7 @@ export const I18N = {
     pill_recipes: (n) => `${n} ${n === 1 ? 'receta guardada' : 'recetas guardadas'}`,
     pill_groceries: (n) => `${n} ${n === 1 ? 'ingrediente' : 'ingredientes'}`,
     status_ready: 'Listo para cocinar',
+    status_ready_short: 'Listo',
     status_missing: (n) => (n === 1 ? 'Falta 1 ingrediente' : `Faltan ${n} ingredientes`),
     share_notes: 'Notas',
     share_source: 'Receta original',
@@ -407,6 +408,7 @@ export const I18N = {
     pill_recipes: (n) => `${n} ${n === 1 ? 'saved recipe' : 'saved recipes'}`,
     pill_groceries: (n) => `${n} ${n === 1 ? 'item' : 'items'}`,
     status_ready: 'Ready to cook',
+    status_ready_short: 'Ready',
     status_missing: (n) => (n === 1 ? 'Missing 1 ingredient' : `Missing ${n} ingredients`),
     share_notes: 'Notes',
     share_source: 'Original recipe',

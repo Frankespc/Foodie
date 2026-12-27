@@ -1,15 +1,15 @@
-import { state } from './state.js?v=206';
-import { t } from './i18n.js?v=206';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=206';
-import { iconHtml } from './icons.js?v=206';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=206';
-import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=206';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=206';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=206';
-import { searchRecipes } from './search.js?v=206';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=206';
-import { renderHomeSections } from './home.js?v=206';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=206';
+import { state } from './state.js?v=207';
+import { t } from './i18n.js?v=207';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=207';
+import { iconHtml } from './icons.js?v=207';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=207';
+import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=207';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=207';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=207';
+import { searchRecipes } from './search.js?v=207';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=207';
+import { renderHomeSections } from './home.js?v=207';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=207';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -110,12 +110,13 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [],
 
   // Las de internet también dicen cuánto falta: así se elige la que se
   // puede cocinar con lo que hay.
-  // «Listo para cocinar» en verde con ✓: se ve de un vistazo qué se puede
-  // cocinar ya.
+  // Lista para cocinar: píldora verde «✓ Listo» a la derecha de la fila, para
+  // verla de un vistazo. Si falta algo, «Faltan N» sigue en la línea de datos.
   const ready = missing.length === 0;
-  const statusHtml = ready
-    ? `<span class="status-ready"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready'))}</span>`
-    : escapeHtml(t('status_missing', missing.length));
+  const statusHtml = ready ? '' : escapeHtml(t('status_missing', missing.length));
+  const readyPill = ready
+    ? `<span class="status-ready" title="${escapeHtml(t('status_ready'))}"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${escapeHtml(t('status_ready_short'))}</span>`
+    : '';
   const originLabel = rec.isFoodie ? t('foodie_label') : rec.isWeb ? t('web_label') : '';
   const subLine = [originLabel ? escapeHtml(originLabel) : '', escapeHtml(metaParts.join(' · ')), statusHtml].filter(Boolean).join(' · ');
 
@@ -137,6 +138,7 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [],
         <div class="catalog-item-sub">${subLine}</div>
         ${matchHints.length ? `<div class="catalog-item-match">${escapeHtml(t('search_match'))} ${matchHints.map((h) => `<strong>${escapeHtml(h)}</strong>`).join(', ')}</div>` : ''}
       </div>
+      ${readyPill}
     </div>
   `;
   if (!swipe || rec.isWeb) return card;
