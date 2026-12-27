@@ -113,6 +113,9 @@
 .catalog-item-body {
   flex: 1;
   min-width: 0;
+  /* El texto, un poco por encima del centro de la miniatura */
+  position: relative;
+  top: -3px;
 }
 
 .catalog-item-title {
@@ -1631,7 +1634,7 @@
 .status-ready {
   flex-shrink: 0;
   align-self: flex-start;
-  margin-top: 7px;
+  margin-top: 4px; /* a la altura del nombre, que sube 3 px */
   display: inline-flex;
   align-items: center;
   gap: 3px;

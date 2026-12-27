@@ -1,18 +1,18 @@
-import { state } from './state.js?v=208';
-import { t } from './i18n.js?v=208';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=208';
-import { iconHtml } from './icons.js?v=208';
-import { getAllRecipes } from './db.js?v=208';
-import { getMissingIngredients } from './pantry.js?v=208';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=208';
-import { ingredientLines } from './organizer.js?v=208';
-import { searchRecipes } from './search.js?v=208';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=208';
-import { switchTab } from './navigation.js?v=208';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=208';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=208';
-import { getProfileMatcher } from './profile.js?v=208';
-import { openIngredientView } from './ingredient-view.js?v=208';
+import { state } from './state.js?v=209';
+import { t } from './i18n.js?v=209';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=209';
+import { iconHtml } from './icons.js?v=209';
+import { getAllRecipes } from './db.js?v=209';
+import { getMissingIngredients } from './pantry.js?v=209';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=209';
+import { ingredientLines } from './organizer.js?v=209';
+import { searchRecipes } from './search.js?v=209';
+import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=209';
+import { switchTab } from './navigation.js?v=209';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=209';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=209';
+import { getProfileMatcher } from './profile.js?v=209';
+import { openIngredientView } from './ingredient-view.js?v=209';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -24,7 +24,7 @@ import { openIngredientView } from './ingredient-view.js?v=208';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=208', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=209', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
