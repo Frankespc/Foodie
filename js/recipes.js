@@ -1,15 +1,15 @@
-import { state } from './state.js?v=202';
-import { t } from './i18n.js?v=202';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=202';
-import { iconHtml } from './icons.js?v=202';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=202';
-import { searchWebRecipes, getRandomWebRecipe, setDraftRecipeImage } from './api.js?v=202';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=202';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=202';
-import { searchRecipes } from './search.js?v=202';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=202';
-import { renderHomeSections } from './home.js?v=202';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=202';
+import { state } from './state.js?v=203';
+import { t } from './i18n.js?v=203';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=203';
+import { iconHtml } from './icons.js?v=203';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=203';
+import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=203';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=203';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=203';
+import { searchRecipes } from './search.js?v=203';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=203';
+import { renderHomeSections } from './home.js?v=203';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=203';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -453,37 +453,7 @@ export function quickFilter(term, goToRecipes = false) {
   executeRecipeSearch();
 }
 
-let isLoadingSurprise = false;
 
-function setSurpriseLoading(loading) {
-  isLoadingSurprise = loading;
-  document.querySelectorAll('[data-action="surprise"]').forEach((btn) => {
-    btn.classList.toggle('is-loading', loading);
-    btn.disabled = loading;
-    btn.setAttribute('aria-busy', String(loading));
-  });
-}
-
-export async function surpriseRecipe() {
-  if (isLoadingSurprise) return;
-  setSurpriseLoading(true);
-  try {
-    const localRecipes = await getAllRecipes();
-    const webIdea = await getRandomWebRecipe();
-    if (webIdea) {
-      openRecipeDetailObject(webIdea);
-      return;
-    }
-    if (localRecipes.length > 0) {
-      const pick = localRecipes[Math.floor(Math.random() * localRecipes.length)];
-      openRecipeDetail(pick.id);
-      return;
-    }
-    showToast(t('toast_surprise_fail'));
-  } finally {
-    setSurpriseLoading(false);
-  }
-}
 
 // Modo cocina: mantener la pantalla encendida (Screen Wake Lock, iOS 16.4+).
 // Si el navegador no lo admite, el modo cocina funciona igual sin ello.

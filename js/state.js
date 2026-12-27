@@ -43,5 +43,8 @@ export const state = {
   units: loadUnits(),
   viewStack: ['home'],
   scrollPositions: {},
-  isAnimatingTransition: false
+  isAnimatingTransition: false,
+  // «Sorpréndeme»: por qué salió la receta; la vista de receta lo enseña
+  // una vez al abrirse (js/surprise.js)
+  surpriseHint: null
 };
