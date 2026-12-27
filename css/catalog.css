@@ -252,7 +252,28 @@
   }
 }
 
-/* Botones "Sorpréndeme" mientras carga */
+/* «Sorpréndeme»: el dado gira medio segundo antes de abrir la receta
+   (js/surprise.js). Solo el dado: nada de transiciones de pantalla. */
+.surprise-dice {
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.is-rolling .surprise-dice {
+  animation: diceRoll 0.55s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+
+@keyframes diceRoll {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(380deg) scale(1.3); }
+  100% { transform: rotate(720deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-rolling .surprise-dice { animation: none; }
+}
+
+/* Botones mientras carga (Leer receta de un enlace) */
 .is-loading {
   pointer-events: none;
   animation: loadingPulse 0.9s ease-in-out infinite alternate;

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=202';
+import { state } from './state.js?v=203';
 
 export const I18N = {
   es: {
@@ -7,6 +7,13 @@ export const I18N = {
     chip_beef: 'Carne',
     chip_salad: 'Ensalada',
     chip_surprise: 'Sorpréndeme',
+    surprise_label: 'Sorpresa',
+    surprise_for_desayuno: 'Para el desayuno',
+    surprise_for_comida: 'Para la comida',
+    surprise_for_cena: 'Para la cena',
+    surprise_have: (n, total) => `Tienes ${n} de ${total} ingredientes`,
+    surprise_have_all: 'Tienes todo',
+    surprise_favorite: 'De tus cocinas favoritas',
     aria_back: 'Volver',
     aria_search: 'Buscar',
     aria_filter: 'Filtrar',
@@ -254,7 +261,7 @@ export const I18N = {
     toast_pantry_removed: (item) => `Quitado: ${item}`,
     toast_pantry_exists: (item) => `${item} ya está en Groceries`,
     toast_undo: 'Deshacer',
-    toast_surprise_fail: 'No se pudo cargar una sugerencia. Revisa tu conexión.',
+    toast_surprise_fail: 'No hay ninguna receta que sugerir todavía.',
     toast_copied: 'Enlace copiado al portapapeles',
     toast_shortcuts_saved: 'Atajo guardado',
     toast_imported: (added, skipped) => added === 0 ? `Ninguna nueva: las ${skipped} ya estaban` : `Importadas ${added}${skipped ? ` · ${skipped} ya estaban` : ''}`,
@@ -284,6 +291,13 @@ export const I18N = {
     chip_beef: 'Beef',
     chip_salad: 'Salad',
     chip_surprise: 'Surprise me',
+    surprise_label: 'Surprise',
+    surprise_for_desayuno: 'For breakfast',
+    surprise_for_comida: 'For lunch',
+    surprise_for_cena: 'For dinner',
+    surprise_have: (n, total) => `You have ${n} of ${total} ingredients`,
+    surprise_have_all: 'You have everything',
+    surprise_favorite: 'From your favorite cuisines',
     aria_back: 'Back',
     aria_search: 'Search',
     aria_filter: 'Filter',
@@ -531,7 +545,7 @@ export const I18N = {
     toast_pantry_removed: (item) => `Removed: ${item}`,
     toast_pantry_exists: (item) => `${item} is already in Groceries`,
     toast_undo: 'Undo',
-    toast_surprise_fail: 'Could not load a suggestion. Check your connection.',
+    toast_surprise_fail: 'There are no recipes to suggest yet.',
     toast_copied: 'Link copied to clipboard',
     toast_shortcuts_saved: 'Shortcut saved',
     toast_imported: (added, skipped) => added === 0 ? `Nothing new: all ${skipped} were already here` : `Imported ${added}${skipped ? ` · ${skipped} already here` : ''}`,

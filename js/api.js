@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=202';
-import { state } from './state.js?v=202';
-import { showToast, normalizeText } from './utils.js?v=202';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=202';
-import { searchWikilibros } from './wikilibros.js?v=202';
-import { prepareRecipe } from './pipeline.js?v=202';
-import { ingredientsReady } from './ingredients.js?v=202';
-import { utensilsReady } from './utensils.js?v=202';
-import { measuresReady } from './measures.js?v=202';
+import { t } from './i18n.js?v=203';
+import { state } from './state.js?v=203';
+import { showToast, normalizeText } from './utils.js?v=203';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=203';
+import { searchWikilibros } from './wikilibros.js?v=203';
+import { prepareRecipe } from './pipeline.js?v=203';
+import { ingredientsReady } from './ingredients.js?v=203';
+import { utensilsReady } from './utensils.js?v=203';
+import { measuresReady } from './measures.js?v=203';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -176,16 +176,6 @@ async function fetchMealDbRecipes(raw) {
   }
 }
 
-export async function getRandomWebRecipe() {
-  try {
-    const res = await fetch('https://www.themealdb.com/api/json/v1/1/random.php');
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.meals?.[0] ? (await cleanAll([mapMealDbToRecipe(data.meals[0])]))[0] : null;
-  } catch {
-    return null;
-  }
-}
 
 // ----- Importar desde un enlace (datos schema.org/Recipe del blog) -----
 //
