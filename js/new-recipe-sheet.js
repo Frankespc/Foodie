@@ -4,7 +4,36 @@
 // cierra tocando fuera o arrastrándola hacia abajo desde su barra. Al cerrarla
 // sin guardar, lo escrito se queda para la próxima vez.
 
+import { t } from './i18n.js?v=205';
+import { showToast } from './utils.js?v=205';
+import { setDraftRecipeImage } from './api.js?v=205';
+
 const CLOSE_DISTANCE = 110; // px que hay que bajarla para que se cierre
+const PHOTO_MAX = 1280; // lado mayor de la foto guardada, en px
+const PHOTO_QUALITY = 0.82;
+
+// Foto propia (cámara o galería): se reduce y se guarda como JPEG dentro de
+// la receta, en el teléfono. Así no ocupa megas ni necesita internet.
+function shrinkPhoto(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, PHOTO_MAX / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      resolve(canvas.toDataURL('image/jpeg', PHOTO_QUALITY));
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      reject(new Error('foto ilegible'));
+    };
+    img.src = url;
+  });
+}
 
 function els() {
   return { sheet: document.getElementById('view-agregar'), backdrop: document.getElementById('sheet-backdrop') };
@@ -52,6 +81,17 @@ export function initNewRecipeSheet() {
   const { sheet, backdrop } = els();
   if (!sheet) return;
   sheet.querySelector('[data-action="close-sheet"]')?.addEventListener('click', closeNewRecipeSheet);
+  const photoInput = document.getElementById('rec-photo-input');
+  photoInput?.addEventListener('change', async () => {
+    const file = photoInput.files?.[0];
+    photoInput.value = ''; // elegir la misma foto otra vez también cuenta
+    if (!file) return;
+    try {
+      setDraftRecipeImage(await shrinkPhoto(file));
+    } catch {
+      showToast(t('rec_photo_fail'));
+    }
+  });
   // Al escribir (o al rellenarse desde un enlace, que avisa con «input»)
   sheet.addEventListener('input', (e) => {
     if (e.target.matches('textarea.sheet-input')) fitField(e.target);

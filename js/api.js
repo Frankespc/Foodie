@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=204';
-import { state } from './state.js?v=204';
-import { showToast, normalizeText } from './utils.js?v=204';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=204';
-import { searchWikilibros } from './wikilibros.js?v=204';
-import { prepareRecipe } from './pipeline.js?v=204';
-import { ingredientsReady } from './ingredients.js?v=204';
-import { utensilsReady } from './utensils.js?v=204';
-import { measuresReady } from './measures.js?v=204';
+import { t } from './i18n.js?v=205';
+import { state } from './state.js?v=205';
+import { showToast, normalizeText } from './utils.js?v=205';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=205';
+import { searchWikilibros } from './wikilibros.js?v=205';
+import { prepareRecipe } from './pipeline.js?v=205';
+import { ingredientsReady } from './ingredients.js?v=205';
+import { utensilsReady } from './utensils.js?v=205';
+import { measuresReady } from './measures.js?v=205';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -706,6 +706,8 @@ export function setDraftRecipeImage(url) {
     img.removeAttribute('src');
     box.classList.add('hidden');
   }
+  // Sin foto, el botón «Añadir foto» ocupa su sitio
+  document.getElementById('rec-photo-add')?.classList.toggle('hidden', !!state.draftImage);
 }
 
 let isExtracting = false;

@@ -1,10 +1,10 @@
-import { t } from './i18n.js?v=204';
-import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=204';
-import { hasIngredient } from './pantry.js?v=204';
-import { quantityRanges } from './measures.js?v=204';
-import { ingredientLines, isSectionLine } from './organizer.js?v=204';
-import { classifyIngredientText, idsOf, ownEmoji } from './ingredients.js?v=204';
-import { iconHtml } from './icons.js?v=204';
+import { t } from './i18n.js?v=205';
+import { escapeHtml, splitStepsIntoLines, showToast } from './utils.js?v=205';
+import { hasIngredient } from './pantry.js?v=205';
+import { quantityRanges } from './measures.js?v=205';
+import { ingredientLines, isSectionLine } from './organizer.js?v=205';
+import { classifyIngredientText, idsOf, ownEmoji } from './ingredients.js?v=205';
+import { iconHtml } from './icons.js?v=205';
 
 // =========================================================
 // MODO COCINA: vista a pantalla completa para cocinar con las manos ocupadas.
