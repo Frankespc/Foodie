@@ -1491,8 +1491,12 @@
 /* Recetario: botón de filtro dentro del buscador y su menú (como los menús
    desplegables del iPhone). Con un filtro activo, el botón se resalta y
    debajo del buscador salen pastillas para quitarlo. */
+/* El cristal (backdrop-filter) encierra el menú de filtro en la capa del
+   buscador: sin z-index propio, las filas deslizables de la lista (con
+   position: relative) se pintaban encima del menú. */
 #rec-search-form {
   position: relative;
+  z-index: 10;
 }
 
 .catalog-filter-btn {
