@@ -1,4 +1,4 @@
-import { state } from './state.js?v=218';
+import { state } from './state.js?v=219';
 
 export const I18N = {
   es: {
@@ -137,8 +137,8 @@ export const I18N = {
     greet_afternoon: 'Buenas tardes',
     greet_evening: 'Buenas noches',
     greet_question: '¿Qué cocinamos hoy?',
-    home_cook_now: 'Con lo que tienes',
-    home_your_recipes: 'Tus recetas',
+    home_today: 'Hoy toca',
+    home_have: 'Con lo que tienes',
     home_recent: 'Recientes',
     home_cook_btn: 'Cocinar',
     home_empty_title: 'Empieza tu recetario',
@@ -195,6 +195,9 @@ export const I18N = {
     search_from_foodie: 'Del recetario de Foodie',
     foodie_label: 'Foodie',
     foodie_badge: 'RECETA DE FOODIE',
+    poster_hungry: '¿HAMBRE?',
+    poster_have_all: 'Lo tienes todo',
+    poster_missing: (n) => (n === 1 ? 'Falta 1' : `Faltan ${n}`),
     shared_badge: 'RECETA COMPARTIDA',
     toast_shared_broken: 'Ese enlace de receta está incompleto',
     profile_title: 'Perfil',
@@ -426,8 +429,8 @@ export const I18N = {
     greet_afternoon: 'Good afternoon',
     greet_evening: 'Good evening',
     greet_question: 'What are we cooking today?',
-    home_cook_now: 'With what you have',
-    home_your_recipes: 'Your recipes',
+    home_today: "Today's pick",
+    home_have: 'With what you have',
     home_recent: 'Recent',
     home_cook_btn: 'Cook',
     home_empty_title: 'Start your cookbook',
@@ -484,6 +487,9 @@ export const I18N = {
     search_from_foodie: 'From the Foodie cookbook',
     foodie_label: 'Foodie',
     foodie_badge: 'FOODIE RECIPE',
+    poster_hungry: 'HUNGRY?',
+    poster_have_all: 'You have it all',
+    poster_missing: (n) => `Missing ${n}`,
     shared_badge: 'SHARED RECIPE',
     toast_shared_broken: 'That recipe link is incomplete',
     profile_title: 'Profile',

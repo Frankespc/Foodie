@@ -1,11 +1,11 @@
-import { state } from './state.js?v=218';
-import { t } from './i18n.js?v=218';
-import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=218';
-import { updateCatalogCountPill } from './navigation.js?v=218';
-import { searchTexts, findSameItem, wordForms } from './search.js?v=218';
-import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, getIngredient } from './ingredients.js?v=218';
-import { iconHtml } from './icons.js?v=218';
-import { isIngredientLine, ingredientLines } from './organizer.js?v=218';
+import { state } from './state.js?v=219';
+import { t } from './i18n.js?v=219';
+import { escapeHtml, normalizeText, showToast, storeLocal, IS_APPLE_DEVICE } from './utils.js?v=219';
+import { updateCatalogCountPill } from './navigation.js?v=219';
+import { searchTexts, findSameItem, wordForms } from './search.js?v=219';
+import { idsOf, isOnlyBasics, classifyIngredientText, getCategories, ingredientsReady, suggestIngredients, getIngredient } from './ingredients.js?v=219';
+import { iconHtml } from './icons.js?v=219';
+import { isIngredientLine, ingredientLines } from './organizer.js?v=219';
 
 // Groceries ya normalizado; se recalcula solo cuando cambia la lista.
 let preparedPantryKey = null;
@@ -159,10 +159,15 @@ export function renderHomeChips() {
     .slice(0, HOME_CHIP_LIMIT)
     .map(({ item }) => ({ term: item, label: item }));
   const chips = fromPantry.length ? fromPantry : DEFAULT_HOME_CHIPS.map((c) => ({ term: c.term, label: t(c.key) }));
-  // Primero «Sorpréndeme» (siempre a la vista), luego tus ingredientes.
-  // «Nueva receta» está en el Recetario (botón flotante).
-  row.innerHTML = `<button type="button" class="home-chip home-chip-accent" data-action="surprise"><span class="surprise-dice" aria-hidden="true">🎲</span>${escapeHtml(t('chip_surprise'))}</button>` + chips
-    .map((c) => `<button type="button" class="home-chip" data-quick-term="${escapeHtml(c.term)}">${escapeHtml(c.label)}</button>`)
+  // Solo ingredientes: «Sorpréndeme» es el botón 🎲 junto a la pregunta.
+  row.innerHTML = chips
+    .map((c) => {
+      // Solo si se reconoce el ingrediente (si no, saldría la cesta genérica)
+      const info = classifyPantryItem(c.term);
+      const emoji = info.id ? info.emoji : '';
+      const icon = emoji ? `<span class="home-chip-icon" aria-hidden="true">${iconHtml(emoji)}</span>` : '';
+      return `<button type="button" class="home-chip${icon ? ' has-icon' : ''}" data-quick-term="${escapeHtml(c.term)}">${icon}${escapeHtml(c.label)}</button>`;
+    })
     .join('');
   row.scrollLeft = 0;
   updateHomeChipsFade(row);

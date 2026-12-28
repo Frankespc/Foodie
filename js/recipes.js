@@ -1,15 +1,15 @@
-import { state } from './state.js?v=218';
-import { t } from './i18n.js?v=218';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=218';
-import { iconHtml } from './icons.js?v=218';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=218';
-import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=218';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=218';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=218';
-import { searchRecipes } from './search.js?v=218';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=218';
-import { renderHomeSections } from './home.js?v=218';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=218';
+import { state } from './state.js?v=219';
+import { t } from './i18n.js?v=219';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=219';
+import { iconHtml, dishEmoji } from './icons.js?v=219';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=219';
+import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=219';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=219';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=219';
+import { searchRecipes } from './search.js?v=219';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=219';
+import { renderHomeSections } from './home.js?v=219';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=219';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -24,16 +24,17 @@ document.addEventListener('error', (e) => {
     badge.setAttribute('aria-hidden', 'true');
     badge.innerHTML = iconHtml('🍽️');
     img.replaceWith(badge);
-  } else if (img.classList.contains('home-cook-img') || img.classList.contains('home-cook-blur')) {
+  } else if (img.classList.contains('home-cook-img')) {
+    // Sin foto, el icono del plato en su sitio
     const card = img.closest('.home-cook-card');
-    if (!card || card.querySelector('.home-cook-placeholder')) return;
-    card.querySelectorAll('.home-cook-img, .home-cook-blur').forEach((el) => el.remove());
+    const frame = img.closest('.home-cook-photo');
+    if (!card || !frame) return;
     card.classList.remove('has-photo');
     const ph = document.createElement('div');
     ph.className = 'home-cook-placeholder';
     ph.setAttribute('aria-hidden', 'true');
-    ph.innerHTML = iconHtml('🍽️');
-    card.prepend(ph);
+    ph.innerHTML = iconHtml(dishEmoji({ nombre: card.querySelector('.home-cook-title')?.textContent }), { large: true });
+    frame.replaceWith(ph);
   } else if (img.classList.contains('poster-hero-img')) {
     img.parentElement.innerHTML = POSTER_PLACEHOLDER_HTML;
   }
@@ -122,7 +123,7 @@ export function buildUnifiedRecipeRowHtml(rec, indexInWeb = -1, matchHints = [],
 
   const mediaHtml = rec.imagen
     ? `<img class="catalog-item-thumb" ${thumbImgAttrs(rec.imagen, 52)} alt="${escapeHtml(rec.nombre)}" loading="lazy" />`
-    : `<div class="catalog-item-badge" aria-hidden="true">${iconHtml('🍽️')}</div>`;
+    : `<div class="catalog-item-badge" aria-hidden="true">${iconHtml(dishEmoji(rec))}</div>`;
 
   const dataAttr = rec.isFoodie
     ? `data-foodie-id="${escapeHtml(rec.id)}"`

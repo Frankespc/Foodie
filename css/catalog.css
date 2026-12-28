@@ -186,14 +186,22 @@
   background: var(--pill-bg);
 }
 
-.home-chip-accent {
-  background: var(--orange-accent);
-  border-color: transparent;
-  color: #ffffff;
+.home-chip.has-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 9px;
 }
 
-.home-chip-accent:active {
-  filter: brightness(0.9);
+.home-chip-icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.home-chip-icon .emoji-icon {
+  width: 100%;
+  height: 100%;
 }
 
 /* =========================================================
@@ -395,12 +403,6 @@
   border-color: color-mix(in srgb, var(--orange) 45%, transparent);
 }
 
-.home-chip-accent:active {
-  background: var(--orange-accent);
-  color: #ffffff;
-  filter: brightness(0.9);
-}
-
 /* =========================================================
    NUEVA RECETA: FOTO IMPORTADA DESDE UN ENLACE
    ========================================================= */
@@ -559,7 +561,9 @@
   gap: 12px;
 }
 
+/* Saludo y pregunta ocultos, a prueba (quitar display: none para volver) */
 .home-greeting-block {
+  display: none;
   margin: 0 4px 26px;
 }
 
@@ -593,7 +597,7 @@
 
 .home-deck-stack {
   position: relative;
-  height: 380px;
+  height: 430px;
   /* sitio abajo para las cartas que asoman */
   margin-bottom: 30px;
   touch-action: pan-y;
@@ -614,13 +618,11 @@
 }
 
 /* Las de detrás solo asoman: sin texto ni botón */
-.home-deck-stack > .home-cook-card .home-cook-content,
-.home-deck-stack > .home-cook-card .home-cook-pill {
+.home-deck-stack > .home-cook-card > * {
   transition: opacity 0.25s ease;
 }
 
-.home-deck-stack > .home-cook-card[aria-hidden="true"] .home-cook-content,
-.home-deck-stack > .home-cook-card[aria-hidden="true"] .home-cook-pill {
+.home-deck-stack > .home-cook-card[aria-hidden="true"] > * {
   opacity: 0;
 }
 
@@ -660,142 +662,245 @@
   background: var(--orange);
 }
 
+/* La carta, como un pequeño póster (js/home.js): fondo naranja, el nombre en
+   letra de titular con la última palabra en claro, el plato por delante de
+   las letras y, abajo, los datos, «Cocinar» y el 🎲. */
 .home-cook-card {
+  --poster-ink: #1c0d03;
+  --poster-peach: #ffd2a8;
+  --poster-glass: rgba(255, 236, 220, 0.45);
+  --poster-glass-edge: rgba(255, 240, 225, 0.7);
   position: relative;
   border-radius: var(--radius-3xl);
   overflow: hidden;
   isolation: isolate;
-  color: #ffffff;
+  color: var(--poster-ink);
   cursor: pointer;
-  /* sin foto: el mismo degradado cálido del modo cocina */
-  background: linear-gradient(160deg, #c2620e 0%, #7a3605 60%, #a5520a 100%);
-  box-shadow: var(--shadow-float);
-  transition: transform 0.15s ease;
+  padding: 18px 18px 16px;
+  background: radial-gradient(120% 70% at 100% 0%, #ff8a3d, transparent 60%), #ff6a13;
+  box-shadow: 0 18px 40px rgba(255, 106, 19, 0.26), 0 2px 6px rgba(0, 0, 0, 0.08);
   -webkit-tap-highlight-color: transparent;
 }
 
-.home-cook-card:active .home-cook-content {
-  opacity: 0.95;
-}
-
-/* Foto a sangre */
-.home-cook-img {
+/* Palabras en contorno, muy suaves, detrás de todo */
+.home-cook-pattern {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  left: -14px;
+  right: -14px;
+  top: 150px;
   z-index: 0;
+  font-family: var(--font-display);
+  font-size: 58px;
+  line-height: 0.95;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(28, 13, 3, 0.1);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-/* La misma foto desenfocada se funde en la parte de abajo: da el tono de
-   color de cada plato detrás del texto */
-.home-cook-blur {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+/* Estado arriba: «Listo para cocinar» / «Faltan 3» */
+.home-cook-pill {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--poster-glass);
+  border: 1px solid var(--poster-glass-edge);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: var(--font-caption);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Punto de estado: verde si lo tienes todo, ámbar si falta algo */
+.home-cook-pill::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-round);
+  background: #ffd24a;
+  box-shadow: 0 0 0 1.5px rgba(28, 13, 3, 0.25);
+}
+
+.home-cook-pill.is-ready::before {
+  background: #127a3d;
+  box-shadow: none;
+}
+
+/* El nombre: js/home.js lo hace lo más grande posible (3 líneas como mucho) */
+.home-cook-title {
+  position: relative;
   z-index: 1;
-  filter: blur(22px) saturate(1.4) brightness(0.72);
-  transform: scale(1.2);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 38%, #000 66%);
-  mask-image: linear-gradient(to bottom, transparent 38%, #000 66%);
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.2px;
+  overflow-wrap: normal;
+  word-break: keep-all;
 }
 
-.home-cook-shade {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, transparent 22%, transparent 45%, rgba(0, 0, 0, 0.4) 100%);
+.home-cook-title em {
+  /* base.css pone la letra del sistema en cada elemento: aquí, la del titular */
+  font-family: inherit;
+  position: relative;
+  z-index: 3;
+  font-style: normal;
+  color: var(--poster-peach);
 }
 
-.home-cook-card:not(.has-photo) .home-cook-shade {
-  background: linear-gradient(to bottom, transparent 45%, rgba(0, 0, 0, 0.3) 100%);
-}
-
+/* El plato: su icono 3D, por delante del nombre */
 .home-cook-placeholder {
   position: absolute;
-  top: 34%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 64px;
-  z-index: 1;
-  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+  z-index: 2;
+  right: -16px;
+  bottom: 118px;
+  width: 190px;
+  height: 190px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 22px 28px rgba(90, 30, 0, 0.42));
+  pointer-events: none;
 }
 
-/* Etiqueta arriba a la izquierda */
-.home-cook-pill {
+.home-cook-placeholder .emoji-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* …o su foto, como una foto pegada en el póster */
+.home-cook-photo {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 3;
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background: rgba(0, 0, 0, 0.38);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-size: var(--font-caption);
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.1px;
+  z-index: 2;
+  right: 18px;
+  bottom: 126px;
+  width: 150px;
+  height: 150px;
+  border-radius: 22px;
+  overflow: hidden;
+  transform: rotate(4deg);
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 18px 30px rgba(90, 30, 0, 0.35);
+  pointer-events: none;
 }
 
-.home-cook-pill.is-ready {
-  background: rgba(255, 255, 255, 0.92);
-  color: #1c1c1e;
+.home-cook-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .home-cook-content {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
   z-index: 3;
-  padding: 14px;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+}
+
+.home-cook-facts {
+  margin-bottom: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.home-cook-actions {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
-.home-cook-title {
-  font-size: var(--font-title2);
-  font-weight: var(--weight-heavy);
-  line-height: 1.08;
-  letter-spacing: -0.4px;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.25);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.home-cook-desc {
-  font-size: var(--font-caption);
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.86);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
+/* «Cocinar»: oscuro, con el círculo naranja y la flecha */
 .home-cook-btn {
-  margin-top: 6px;
-  height: 42px;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 20px 0 6px;
   border: none;
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: #1c1c1e;
+  background: rgba(28, 13, 3, 0.88);
+  color: var(--poster-peach);
   font: inherit;
-  font-size: var(--font-subhead);
-  font-weight: var(--weight-bold);
   cursor: pointer;
-  transition: transform 0.15s ease, filter 0.15s ease;
+  transition: transform 0.15s ease;
 }
 
-.home-cook-btn:active {
-  transform: scale(0.97);
-  filter: brightness(0.92);
+.home-cook-btn:active,
+.home-cook-dice:active {
+  transform: scale(0.96);
+}
+
+.home-cook-btn-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-round);
+  background: #ff6a13;
+  display: grid;
+  place-items: center;
+}
+
+.home-cook-btn svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-cook-btn-icon svg {
+  stroke: var(--poster-ink);
+}
+
+.home-cook-btn-arrow {
+  flex: none;
+  stroke: var(--poster-peach);
+}
+
+.home-cook-btn-label {
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-callout);
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* 🎲 Otra idea (Sorpréndeme) */
+.home-cook-dice {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: var(--radius-round);
+  background: var(--poster-glass);
+  border: 1px solid var(--poster-glass-edge);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.home-cook-dice .surprise-dice {
+  margin-right: 0;
 }
 
 .home-empty-card {
@@ -931,6 +1036,27 @@
   line-height: 1.1;
   color: var(--text);
   overflow-wrap: anywhere;
+}
+
+/* La marca, «Foodie.», en letra de titular con el punto naranja. Esa letra
+   solo se usa aquí y en el nombre de la carta-póster de Inicio. */
+#view-home > .large-title h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 42px;
+  letter-spacing: 0.3px;
+  line-height: 1.05;
+}
+
+#view-home > .large-title h1::after {
+  content: ".";
+  color: var(--orange);
+}
+
+/* Inicio: «Con lo que tienes» y «Recientes» en el color del texto, para
+   que el naranja quede para el póster */
+#view-home .catalog-group-title {
+  color: var(--text);
 }
 
 .large-title .header-count-pill {
@@ -1486,11 +1612,6 @@
   height: 72%;
 }
 
-.home-cook-placeholder .emoji-icon {
-  width: 1em;
-  height: 1em;
-}
-
 /* Recetario: botón de filtro dentro del buscador y su menú (como los menús
    desplegables del iPhone). Con un filtro activo, el botón se resalta y
    debajo del buscador salen pastillas para quitarlo. */
@@ -1647,11 +1768,21 @@
   gap: 3px;
   padding: 4px 9px;
   border-radius: var(--radius-pill);
-  background: var(--status-ok-bg);
-  color: var(--status-ok-text);
-  font-size: var(--font-caption);
-  font-weight: var(--weight-semibold);
+  /* etiqueta de póster: oscura con texto melocotón (al revés en oscuro) */
+  background: #1c0d03;
+  color: #ffd2a8;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
   white-space: nowrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .status-ready {
+    background: #ffd2a8;
+    color: #1c0d03;
+  }
 }
 
 .status-ready svg {
