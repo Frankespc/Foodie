@@ -1,11 +1,11 @@
-import { state } from './state.js?v=215';
-import { applyTranslations, t } from './i18n.js?v=215';
-import { exportDB, importDB } from './db.js?v=215';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=215';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=215';
-import { ingredientsReady } from './ingredients.js?v=215';
-import { utensilsReady } from './utensils.js?v=215';
-import { measuresReady } from './measures.js?v=215';
+import { state } from './state.js?v=216';
+import { applyTranslations, t } from './i18n.js?v=216';
+import { exportDB, importDB } from './db.js?v=216';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=216';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=216';
+import { ingredientsReady } from './ingredients.js?v=216';
+import { utensilsReady } from './utensils.js?v=216';
+import { measuresReady } from './measures.js?v=216';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=215';
+} from './navigation.js?v=216';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=215';
+} from './shortcuts.js?v=216';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,15 +33,15 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=215';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=215';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=215';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=215';
-import { initSearchView } from './search-view.js?v=215';
-import { initEasterEgg } from './easter-egg.js?v=215';
-import { surpriseRecipe } from './surprise.js?v=215';
-import { decodeSharedRecipe } from './share.js?v=215';
-import { loadFoodieRecipe } from './foodie-recipes.js?v=215';
+} from './pantry.js?v=216';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=216';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=216';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=216';
+import { initSearchView } from './search-view.js?v=216';
+import { initEasterEgg } from './easter-egg.js?v=216';
+import { surpriseRecipe } from './surprise.js?v=216';
+import { decodeSharedRecipe } from './share.js?v=216';
+import { loadFoodieRecipe } from './foodie-recipes.js?v=216';
 import {
   renderRecipes,
   setFilter,
@@ -52,7 +52,7 @@ import {
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=215';
+} from './recipes.js?v=216';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -65,8 +65,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=215';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=215';
+} from './recipe-detail.js?v=216';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=216';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -408,6 +408,27 @@ for (const type of ['gesturestart', 'gesturechange']) {
 document.addEventListener('touchmove', (e) => {
   if (e.touches.length > 1) e.preventDefault();
 }, { passive: false });
+
+// Teclado abierto (escribiendo en un campo, en pantallas táctiles): la barra
+// de pestañas se oculta, como en las apps del iPhone. Si no, Safari la deja
+// detrás del teclado y, al deslizar un poco, la sube de golpe encima de él.
+const NOT_TYPING = ['checkbox', 'radio', 'button', 'submit', 'reset', 'file', 'range', 'color'];
+function isTextField(el) {
+  if (!el) return false;
+  if (el.isContentEditable || el.tagName === 'TEXTAREA') return true;
+  return el.tagName === 'INPUT' && !NOT_TYPING.includes(el.type);
+}
+if (window.matchMedia('(pointer: coarse)').matches) {
+  document.addEventListener('focusin', (e) => {
+    if (isTextField(e.target)) document.documentElement.classList.add('keyboard-open');
+  });
+  // Pasar de un campo a otro no la muestra un instante: se espera al foco nuevo.
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      if (!isTextField(document.activeElement)) document.documentElement.classList.remove('keyboard-open');
+    }, 0);
+  });
+}
 
 window.addEventListener('DOMContentLoaded', async () => {
   // Fuera de Apple se ocultan las opciones de Atajos (ver .apple-only).
