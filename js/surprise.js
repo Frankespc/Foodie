@@ -1,14 +1,14 @@
-import { state } from './state.js?v=211';
-import { t } from './i18n.js?v=211';
-import { normalizeText, showToast } from './utils.js?v=211';
-import { getAllRecipes } from './db.js?v=211';
-import { getMissingIngredients } from './pantry.js?v=211';
-import { ingredientsReady } from './ingredients.js?v=211';
-import { ingredientLines } from './organizer.js?v=211';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=211';
-import { getProfileMatcher } from './profile.js?v=211';
-import { facetsOf } from './search-view.js?v=211';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=211';
+import { state } from './state.js?v=212';
+import { t } from './i18n.js?v=212';
+import { normalizeText, showToast } from './utils.js?v=212';
+import { getAllRecipes } from './db.js?v=212';
+import { getMissingIngredients } from './pantry.js?v=212';
+import { ingredientsReady } from './ingredients.js?v=212';
+import { ingredientLines } from './organizer.js?v=212';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=212';
+import { getProfileMatcher } from './profile.js?v=212';
+import { facetsOf } from './search-view.js?v=212';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=212';
 
 // =========================================================
 // SORPRÉNDEME: elige una receta al instante y sin internet, entre todo el
