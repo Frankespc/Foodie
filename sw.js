@@ -91,6 +91,11 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET' || !sameOrigin(request.url)) return;
   if (request.mode === 'navigate') {
+    // Solo la página de la app se guarda para abrir sin internet. Las
+    // páginas de vista previa de las recetas (r/<id>.html) van a la red: si
+    // no, se guardarían en el sitio de la app.
+    const path = new URL(request.url).pathname;
+    if (path.startsWith(new URL('r/', self.registration.scope).pathname)) return;
     event.respondWith(networkFirstPage(event));
     return;
   }

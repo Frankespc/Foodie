@@ -1,19 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=214';
-import { t } from './i18n.js?v=214';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=214';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=214';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=214';
-import { switchTab, goBack } from './navigation.js?v=214';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=214';
-import { utensilsOfRecipe } from './utensils.js?v=214';
-import { ingredientLines, isSectionLine } from './organizer.js?v=214';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=214';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=214';
-import { stripPreparation } from './cleaner.js?v=214';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=214';
-import { rememberRecent, renderHomeSections } from './home.js?v=214';
+import { state } from './state.js?v=215';
+import { t } from './i18n.js?v=215';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=215';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=215';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=215';
+import { switchTab, goBack } from './navigation.js?v=215';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=215';
+import { utensilsOfRecipe } from './utensils.js?v=215';
+import { ingredientLines, isSectionLine } from './organizer.js?v=215';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=215';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=215';
+import { stripPreparation } from './cleaner.js?v=215';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=215';
+import { rememberRecent, renderHomeSections } from './home.js?v=215';
+import { buildShareUrl } from './share.js?v=215';
 
 let screenWakeLock = null;
 
@@ -213,6 +214,11 @@ export function openRecipeDetailObject(rec) {
   // un organizador, limpiador o traductor anterior: se rehace desde el original.
   if (needsPreparing(rec, state.currentLang, state.units)) rec = prepareRecipe(rec, state.currentLang, state.units);
   state.currentDetailRecipe = rec;
+  // El enlace para compartir se prepara ya: iOS solo abre la hoja de
+  // compartir justo después del toque, sin esperas.
+  shareLink = { rec, url: '' };
+  const forLink = shareLink;
+  buildShareUrl(rec).then((url) => { forLink.url = url; }).catch(() => {});
   servingsChoice = null;
   showOriginal = false;
   if (!rec.isWeb && rec.id !== undefined) {
@@ -230,6 +236,8 @@ export function openRecipeDetailObject(rec) {
 
   document.getElementById('detail-rec-cat').textContent = rec.isFoodie
     ? t('foodie_badge')
+    : rec.isShared
+    ? t('shared_badge')
     : rec.isWeb
     ? t('web_badge')
     : (rec.categoria || 'RECETA').toUpperCase();
@@ -341,6 +349,7 @@ export async function saveCurrentWebRecipe() {
     delete copy.id;
     delete copy.isWeb;
     delete copy.isFoodie;
+    delete copy.isShared;
     let newId;
     try {
       newId = await addRecipeToDB(copy);
@@ -421,14 +430,20 @@ function buildShareText(rec) {
   return blocks.join('\n\n');
 }
 
+// Compartir: un enlace que abre la receta en Foodie (js/share.js). Si aún no
+// está listo, el texto de siempre.
+let shareLink = null;
+
 export function shareCurrentRecipe() {
-  if (!state.currentDetailRecipe) return;
-  const text = buildShareText(state.currentDetailRecipe);
+  const rec = state.currentDetailRecipe;
+  if (!rec) return;
+  const url = shareLink?.rec === rec ? shareLink.url : '';
   if (navigator.share) {
-    navigator.share({ title: state.currentDetailRecipe.nombre, text }).catch(() => {});
+    const data = url ? { title: rec.nombre, url } : { title: rec.nombre, text: buildShareText(rec) };
+    navigator.share(data).catch(() => {});
   } else {
-    navigator.clipboard?.writeText(text).catch(() => {});
-    showToast(t('toast_shared'));
+    navigator.clipboard?.writeText(url || buildShareText(rec)).catch(() => {});
+    showToast(t(url ? 'toast_copied' : 'toast_shared'));
   }
 }
 

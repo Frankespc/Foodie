@@ -1,11 +1,11 @@
-import { state } from './state.js?v=214';
-import { applyTranslations, t } from './i18n.js?v=214';
-import { exportDB, importDB } from './db.js?v=214';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=214';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=214';
-import { ingredientsReady } from './ingredients.js?v=214';
-import { utensilsReady } from './utensils.js?v=214';
-import { measuresReady } from './measures.js?v=214';
+import { state } from './state.js?v=215';
+import { applyTranslations, t } from './i18n.js?v=215';
+import { exportDB, importDB } from './db.js?v=215';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=215';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=215';
+import { ingredientsReady } from './ingredients.js?v=215';
+import { utensilsReady } from './utensils.js?v=215';
+import { measuresReady } from './measures.js?v=215';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=214';
+} from './navigation.js?v=215';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=214';
+} from './shortcuts.js?v=215';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,13 +33,15 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=214';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=214';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=214';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=214';
-import { initSearchView } from './search-view.js?v=214';
-import { initEasterEgg } from './easter-egg.js?v=214';
-import { surpriseRecipe } from './surprise.js?v=214';
+} from './pantry.js?v=215';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=215';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=215';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=215';
+import { initSearchView } from './search-view.js?v=215';
+import { initEasterEgg } from './easter-egg.js?v=215';
+import { surpriseRecipe } from './surprise.js?v=215';
+import { decodeSharedRecipe } from './share.js?v=215';
+import { loadFoodieRecipe } from './foodie-recipes.js?v=215';
 import {
   renderRecipes,
   setFilter,
@@ -50,7 +52,7 @@ import {
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=214';
+} from './recipes.js?v=215';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -63,8 +65,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=214';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=214';
+} from './recipe-detail.js?v=215';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=215';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -448,8 +450,28 @@ window.addEventListener('DOMContentLoaded', async () => {
     console.error('Foodie: no se pudieron cargar las recetas', err);
     showToast(t('toast_db_fail'));
   }
+  openIncomingRecipe();
   requestPersistentStorage();
 });
+
+// Enlace compartido (js/share.js): ?receta=<id> abre una receta de Foodie;
+// #r=… trae una receta dentro del enlace. Se abre como una de internet, con
+// «Guardar», y la dirección se limpia para que no se vuelva a abrir.
+async function openIncomingRecipe() {
+  const foodieId = new URLSearchParams(window.location.search).get('receta');
+  const inLink = window.location.hash.match(/^#r=(.+)$/)?.[1];
+  if (!foodieId && !inLink) return;
+  window.history.replaceState({}, document.title, window.location.pathname);
+  if (foodieId) {
+    const rec = await loadFoodieRecipe(`foodie:${foodieId}`);
+    if (rec) openRecipeDetailObject(rec);
+    else showToast(t('foodie_offline'));
+    return;
+  }
+  const rec = await decodeSharedRecipe(inLink);
+  if (rec) openRecipeDetailObject(rec);
+  else showToast(t('toast_shared_broken'));
+}
 
 // Pide al navegador que no borre los datos de Foodie (recetas y Groceries)
 // cuando falte espacio o la app pase tiempo sin usarse. Safari lo concede
