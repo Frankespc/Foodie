@@ -504,7 +504,7 @@ html.cook-open body {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  overscroll-behavior: contain;
+  overscroll-behavior: none; /* sin rebote; tampoco arrastra lo de detrás */
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   padding: 18px 24px calc(24px + env(safe-area-inset-bottom));
