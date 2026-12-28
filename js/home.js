@@ -84,9 +84,8 @@ function buildHomeCookCardHtml(rec) {
         ${facts ? `<div class="home-cook-facts">${escapeHtml(facts)}</div>` : ''}
         <div class="home-cook-actions">
           <button type="button" class="home-cook-btn" data-action="cook-now" ${idAttr}>
-            <span class="home-cook-btn-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 13h12M7 13c0 3 2.2 5 5 5s5-2 5-5M9 9c0-1 .8-1.5.8-2.5S9 5 9 4M13 9c0-1 .8-1.5.8-2.5S13 5 13 4"/></svg></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 13h12M7 13c0 3 2.2 5 5 5s5-2 5-5M9 9c0-1 .8-1.5.8-2.5S9 5 9 4M13 9c0-1 .8-1.5.8-2.5S13 5 13 4"/></svg>
             <span class="home-cook-btn-label">${escapeHtml(t('home_cook_btn'))}</span>
-            <svg class="home-cook-btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <button type="button" class="home-cook-dice" data-action="surprise" aria-label="${escapeHtml(t('chip_surprise'))}"><span class="surprise-dice" aria-hidden="true">🎲</span></button>
         </div>
