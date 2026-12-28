@@ -1,9 +1,9 @@
-import { state } from './state.js?v=219';
-import { t } from './i18n.js?v=219';
-import { escapeHtml } from './utils.js?v=219';
-import { iconHtml } from './icons.js?v=219';
-import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=219';
-import { switchTab } from './navigation.js?v=219';
+import { state } from './state.js?v=220';
+import { t } from './i18n.js?v=220';
+import { escapeHtml } from './utils.js?v=220';
+import { iconHtml } from './icons.js?v=220';
+import { ingredientsReady, getIngredient, suggestIngredients } from './ingredients.js?v=220';
+import { switchTab } from './navigation.js?v=220';
 
 // =========================================================
 // PERFIL: se guarda solo en este iPhone (localStorage), sin cuenta.
@@ -58,7 +58,7 @@ function update(fn) {
 let dietsPromise = null;
 function loadDiets() {
   if (!dietsPromise) {
-    dietsPromise = fetch(new URL('../data/dietas.json?v=219', import.meta.url))
+    dietsPromise = fetch(new URL('../data/dietas.json?v=220', import.meta.url))
       .then((r) => r.json()).then((d) => d.dietas || [])
       .catch(() => { dietsPromise = null; return []; });
   }
@@ -68,7 +68,7 @@ function loadDiets() {
 let cuisinesPromise = null;
 function loadCuisines() {
   if (!cuisinesPromise) {
-    cuisinesPromise = fetch(new URL('../data/categorias.json?v=219', import.meta.url))
+    cuisinesPromise = fetch(new URL('../data/categorias.json?v=220', import.meta.url))
       .then((r) => r.json())
       .then((d) => (d.grupos || []).find((g) => g.id === 'cocina')?.categorias || [])
       .catch(() => { cuisinesPromise = null; return []; });

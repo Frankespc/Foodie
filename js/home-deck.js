@@ -4,6 +4,7 @@
 // primera, y al revés. Tocar la carta abre la receta (main.js).
 
 const SWIPE_DISTANCE = 70; // px de arrastre para pasar de carta
+const DRAG_START = 12; // px de lado antes de empezar a arrastrar (un toque tiembla)
 const PEEK = 2; // cartas que asoman detrás
 
 export function initHomeDeck(deck) {
@@ -70,6 +71,9 @@ export function initHomeDeck(deck) {
 
   stack.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    // Sobre los botones («Cocinar», el dado) no se arrastra: un toque con el
+    // dedo se mueve un poco y no debe tomarse por deslizar la carta.
+    if (e.target.closest('button')) { tracking = false; return; }
     tracking = true;
     dragging = false;
     startX = e.clientX;
@@ -82,7 +86,7 @@ export function initHomeDeck(deck) {
     const my = e.clientY - startY;
     if (!dragging) {
       if (Math.abs(my) > 10 && Math.abs(my) > Math.abs(mx)) { tracking = false; return; }
-      if (Math.abs(mx) < 8) return;
+      if (Math.abs(mx) < DRAG_START) return;
       dragging = true;
       deck.classList.add('dragging');
       stack.setPointerCapture?.(e.pointerId);

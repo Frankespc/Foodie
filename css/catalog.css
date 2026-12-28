@@ -823,14 +823,16 @@
 }
 
 /* «Cocinar»: oscuro, con el círculo naranja y la flecha */
+/* Botón normal (no parece un «deslizar para…»): icono y texto centrados */
 .home-cook-btn {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
   height: 56px;
-  padding: 0 20px 0 6px;
+  padding: 0 20px;
   border: none;
   border-radius: var(--radius-pill);
   background: rgba(28, 13, 3, 0.88);
@@ -845,37 +847,18 @@
   transform: scale(0.96);
 }
 
-.home-cook-btn-icon {
-  flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-round);
-  background: #ff6a13;
-  display: grid;
-  place-items: center;
-}
-
 .home-cook-btn svg {
+  flex: none;
   width: 22px;
   height: 22px;
   fill: none;
+  stroke: var(--poster-peach);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.home-cook-btn-icon svg {
-  stroke: var(--poster-ink);
-}
-
-.home-cook-btn-arrow {
-  flex: none;
-  stroke: var(--poster-peach);
-}
-
 .home-cook-btn-label {
-  flex: 1;
-  text-align: center;
   font-size: var(--font-callout);
   font-weight: 850;
   text-transform: uppercase;
