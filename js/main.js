@@ -1,11 +1,11 @@
-import { state } from './state.js?v=216';
-import { applyTranslations, t } from './i18n.js?v=216';
-import { exportDB, importDB } from './db.js?v=216';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=216';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=216';
-import { ingredientsReady } from './ingredients.js?v=216';
-import { utensilsReady } from './utensils.js?v=216';
-import { measuresReady } from './measures.js?v=216';
+import { state } from './state.js?v=217';
+import { applyTranslations, t } from './i18n.js?v=217';
+import { exportDB, importDB } from './db.js?v=217';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=217';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=217';
+import { ingredientsReady } from './ingredients.js?v=217';
+import { utensilsReady } from './utensils.js?v=217';
+import { measuresReady } from './measures.js?v=217';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +15,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=216';
+} from './navigation.js?v=217';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +24,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=216';
+} from './shortcuts.js?v=217';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,15 +33,15 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=216';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=216';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=216';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=216';
-import { initSearchView } from './search-view.js?v=216';
-import { initEasterEgg } from './easter-egg.js?v=216';
-import { surpriseRecipe } from './surprise.js?v=216';
-import { decodeSharedRecipe } from './share.js?v=216';
-import { loadFoodieRecipe } from './foodie-recipes.js?v=216';
+} from './pantry.js?v=217';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=217';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=217';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=217';
+import { initSearchView } from './search-view.js?v=217';
+import { initEasterEgg } from './easter-egg.js?v=217';
+import { surpriseRecipe } from './surprise.js?v=217';
+import { decodeSharedRecipe } from './share.js?v=217';
+import { loadFoodieRecipe } from './foodie-recipes.js?v=217';
 import {
   renderRecipes,
   setFilter,
@@ -52,7 +52,7 @@ import {
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=216';
+} from './recipes.js?v=217';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -65,8 +65,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=216';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=216';
+} from './recipe-detail.js?v=217';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=217';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -428,6 +428,27 @@ if (window.matchMedia('(pointer: coarse)').matches) {
       if (!isTextField(document.activeElement)) document.documentElement.classList.remove('keyboard-open');
     }, 0);
   });
+
+  // Escribiendo en un buscador, deslizar la pantalla cierra el teclado, como
+  // en las apps del iPhone. Solo en los buscadores: en el formulario de Nueva
+  // receta se desliza para revisar lo escrito. Tocar sin deslizar, o deslizar
+  // sobre el propio campo (para mover el cursor), no lo cierra.
+  const DRAG_TO_CLOSE_PX = 10;
+  let dragStart = null;
+  document.addEventListener('touchstart', (e) => {
+    const field = document.activeElement;
+    dragStart = field?.type === 'search' && e.touches.length === 1 && e.target !== field
+      ? { x: e.touches[0].clientX, y: e.touches[0].clientY }
+      : null;
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!dragStart || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - dragStart.x;
+    const dy = e.touches[0].clientY - dragStart.y;
+    if (Math.hypot(dx, dy) < DRAG_TO_CLOSE_PX) return;
+    dragStart = null;
+    if (document.activeElement?.type === 'search') document.activeElement.blur();
+  }, { passive: true });
 }
 
 window.addEventListener('DOMContentLoaded', async () => {
