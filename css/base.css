@@ -18,6 +18,36 @@ html {
   touch-action: manipulation;
 }
 
+/* Selección de texto como en las apps de Apple: la interfaz (botones,
+   pestañas, chips, títulos, filas, tarjetas) no se selecciona ni saca el
+   menú de pulsación larga; el contenido de una receta y los campos de
+   texto, sí. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+select,
+[contenteditable],
+#detail-rec-title,
+#detail-rec-intro,
+.ing-row-text,
+.ing-row-measure,
+#detail-rec-steps,
+#detail-rec-notes {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+/* La foto de la receta se puede guardar con una pulsación larga */
+.poster-hero-img {
+  -webkit-touch-callout: default;
+}
+
 body {
   margin: 0 auto;
   background: var(--bg);
