@@ -1329,6 +1329,11 @@ html.no-apple .apple-only {
   box-shadow: var(--glass-shadow), var(--glass-rim);
 }
 
+/* Con el teclado abierto no se ve (main.js pone .keyboard-open) */
+html.keyboard-open .tab-bar {
+  visibility: hidden;
+}
+
 /* Indicador de la pestaña activa: una cápsula que se desliza con muelle de
    una pestaña a otra (navigation.js pone --tab-i). */
 .tab-bar::before {
