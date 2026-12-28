@@ -7,7 +7,7 @@
 // para las categorías y la búsqueda) y baja cada receta completa al abrirla.
 // Para añadir una receta: crea su archivo y vuelve a ejecutar este script.
 
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -55,3 +55,41 @@ if (problems.length) {
 const body = entries.map((e) => '    ' + JSON.stringify(e)).join(',\n');
 writeFileSync(OUT, `{\n  "version": 1,\n  "notas": "Generado por tools/recetario-indice.mjs a partir de data/recetario/recetas/. No editar a mano.",\n  "recetas": [\n${body}\n  ]\n}\n`);
 console.log(`✓ ${entries.length} recetas; índice de ${(readFileSync(OUT).length / 1024).toFixed(0)} KB`);
+
+// Páginas para compartir (js/share.js): r/<id>.html lleva la vista previa de
+// la receta (nombre y descripción para WhatsApp o Mensajes) y abre la receta
+// en la app. Se rehacen todas y se borran las de recetas que ya no existen.
+const SITE = 'https://frankespc.github.io/Foodie/';
+const PAGES = join(ROOT, 'r');
+mkdirSync(PAGES, { recursive: true });
+const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const short = (s, n) => (s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s);
+const keep = new Set();
+for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json'))) {
+  const r = JSON.parse(readFileSync(join(DIR, file), 'utf8'));
+  const app = `../?receta=${r.id}`;
+  const desc = short(r.es.intro, 160);
+  writeFileSync(join(PAGES, `${r.id}.html`), `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<!-- Generado por tools/recetario-indice.mjs. No editar a mano. -->
+<title>${esc(r.es.nombre)} · Foodie</title>
+<meta name="description" content="${esc(desc)}" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Foodie" />
+<meta property="og:title" content="${esc(r.es.nombre)}" />
+<meta property="og:description" content="${esc(desc)}" />
+<meta property="og:image" content="${SITE}icons/icon-512.png" />
+<meta property="og:url" content="${SITE}r/${r.id}.html" />
+<meta name="twitter:card" content="summary" />
+<meta http-equiv="refresh" content="0; url=${app}" />
+<script>location.replace(${JSON.stringify(app)});</script>
+</head>
+<body><a href="${app}">${esc(r.es.nombre)} · Foodie</a></body>
+</html>
+`);
+  keep.add(`${r.id}.html`);
+}
+for (const f of readdirSync(PAGES)) if (f.endsWith('.html') && !keep.has(f)) unlinkSync(join(PAGES, f));
+console.log(`✓ ${keep.size} páginas para compartir en r/`);

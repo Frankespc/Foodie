@@ -1,4 +1,4 @@
-import { state } from './state.js?v=214';
+import { state } from './state.js?v=215';
 
 export const I18N = {
   es: {
@@ -195,6 +195,8 @@ export const I18N = {
     search_from_foodie: 'Del recetario de Foodie',
     foodie_label: 'Foodie',
     foodie_badge: 'RECETA DE FOODIE',
+    shared_badge: 'RECETA COMPARTIDA',
+    toast_shared_broken: 'Ese enlace de receta está incompleto',
     profile_title: 'Perfil',
     profile_setup: 'Tu perfil',
     profile_name: 'Nombre',
@@ -482,6 +484,8 @@ export const I18N = {
     search_from_foodie: 'From the Foodie cookbook',
     foodie_label: 'Foodie',
     foodie_badge: 'FOODIE RECIPE',
+    shared_badge: 'SHARED RECIPE',
+    toast_shared_broken: 'That recipe link is incomplete',
     profile_title: 'Profile',
     profile_setup: 'Your profile',
     profile_name: 'Name',
