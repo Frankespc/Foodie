@@ -1293,7 +1293,7 @@ html.no-apple .apple-only {
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: var(--tab-bar-gap);
+  bottom: calc(var(--tab-bar-gap) - 1px);
   z-index: 40;
   display: none;
   justify-content: space-around;
