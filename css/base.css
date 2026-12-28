@@ -18,15 +18,6 @@ html {
   touch-action: manipulation;
 }
 
-/* Sin el rebote elástico de las páginas web al llegar arriba o abajo: la
-   página se detiene en seco, como una app. Vale también para las vistas
-   mientras se deslizan entre pantallas (tienen scroll propio). */
-html,
-body,
-main.app-view {
-  overscroll-behavior: none;
-}
-
 body {
   margin: 0 auto;
   background: var(--bg);
@@ -549,7 +540,7 @@ html.sheet-open body {
 .sheet-body {
   flex: 1;
   overflow-y: auto;
-  overscroll-behavior: none; /* sin rebote; tampoco arrastra lo de detrás */
+  overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   padding: 4px 16px calc(40px + env(safe-area-inset-bottom));
 }
