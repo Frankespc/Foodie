@@ -563,7 +563,10 @@
   margin: 0 4px 26px;
 }
 
+/* Saludo («Buenas tardes, Frank») oculto, a prueba: para volver a mostrarlo,
+   quitar display: none y devolver a la pregunta margin: 4px 0 0. */
 .home-greeting {
+  display: none;
   margin: 0;
   font-size: var(--font-subhead);
   font-weight: var(--weight-medium);
@@ -571,7 +574,7 @@
 }
 
 .home-greeting-question {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: var(--font-title2);
   font-weight: var(--weight-bold);
   letter-spacing: -0.3px;
