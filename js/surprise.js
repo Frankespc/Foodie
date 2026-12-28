@@ -1,14 +1,9 @@
-import { state } from './state.js?v=217';
-import { t } from './i18n.js?v=217';
-import { normalizeText, showToast } from './utils.js?v=217';
-import { getAllRecipes } from './db.js?v=217';
-import { getMissingIngredients } from './pantry.js?v=217';
-import { ingredientsReady } from './ingredients.js?v=217';
-import { ingredientLines } from './organizer.js?v=217';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=217';
-import { getProfileMatcher } from './profile.js?v=217';
-import { facetsOf } from './search-view.js?v=217';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=217';
+import { state } from './state.js?v=219';
+import { t } from './i18n.js?v=219';
+import { showToast } from './utils.js?v=219';
+import { loadFoodieRecipe } from './foodie-recipes.js?v=219';
+import { describeAll, weightOf } from './suggest.js?v=219';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=219';
 
 // =========================================================
 // SORPRÉNDEME: elige una receta al instante y sin internet, entre todo el
@@ -21,13 +16,6 @@ const RECENT_KEY = 'foodie_surprise_recent';
 const RECENT_MAX = 12;
 const DICE_MS = 550; // lo que tarda el dado en girar
 
-function currentMeal(date = new Date()) {
-  const h = date.getHours();
-  if (h >= 5 && h < 11) return 'desayuno';
-  if (h >= 11 && h < 17) return 'comida';
-  return 'cena';
-}
-
 function getRecent() {
   try { return (JSON.parse(localStorage.getItem(RECENT_KEY)) || []).map(String); } catch { return []; }
 }
@@ -35,33 +23,6 @@ function getRecent() {
 function remember(id) {
   const ids = [String(id), ...getRecent().filter((x) => x !== String(id))].slice(0, RECENT_MAX);
   try { localStorage.setItem(RECENT_KEY, JSON.stringify(ids)); } catch {} // solo evita repetir
-}
-
-// Lo que se sabe de cada receta para elegirla y explicar por qué salió.
-function describe(rec, meal, matcher) {
-  const f = facetsOf(rec);
-  const total = ingredientLines(rec.ingredientes || []).length;
-  const missing = getMissingIngredients(rec.ingredientes || []).length;
-  return {
-    rec,
-    fits: matcher.fits(f),
-    forMeal: f.momento.includes(meal),
-    otherMeal: f.momento.length > 0 && !f.momento.includes(meal),
-    total,
-    have: Math.max(0, total - missing),
-    minutes: f.minutes,
-    favorite: !!f.cocina && matcher.isFavorite(f.cocina),
-  };
-}
-
-function weightOf(d) {
-  let w = 1;
-  if (d.forMeal) w *= 3;
-  else if (d.otherMeal) w *= 0.4;
-  // Con algo en Groceries, cuanto más tengas de la receta, más pesa
-  if (state.pantry.length && d.total) w *= 0.5 + 2.5 * (d.have / d.total);
-  if (d.favorite) w *= 1.5;
-  return w;
 }
 
 function pickWeighted(list) {
@@ -94,18 +55,9 @@ function hintOf(d, meal) {
 }
 
 async function pickSurprise() {
-  const [own, foodie, matcher] = await Promise.all([getAllRecipes(), getFoodieRecipes(), getProfileMatcher(), ingredientsReady]);
-  // Las de Foodie que ya guardaste cuentan como tuyas (no salen dos veces)
-  const saved = new Set(own.map((r) => r.sourceId).filter(Boolean));
-  const names = new Set(own.map((r) => normalizeText(r.nombre || '')));
-  const pool = [...own, ...foodie.filter((r) => !saved.has(r.id) && !names.has(normalizeText(r.nombre || '')))];
-  if (!pool.length) return null;
-
-  const meal = currentMeal();
-  const all = pool.map((rec) => describe(rec, meal, matcher));
-  // El perfil manda; si nada encaja, mejor algo que nada
-  const allowed = all.filter((d) => d.fits);
-  let candidates = allowed.length ? allowed : all;
+  const { meal, list } = await describeAll();
+  if (!list.length) return null;
+  let candidates = list;
   const recent = new Set(getRecent());
   const fresh = candidates.filter((d) => !recent.has(String(d.rec.id)));
   if (fresh.length) candidates = fresh;

@@ -1,9 +1,22 @@
+/* Letra de titular (Anton, licencia OFL: fonts/OFL.txt). Solo para titulares
+   grandes: la marca, los títulos de las pestañas, los de sección de Inicio y
+   el nombre de la receta en la carta. El resto, la letra del sistema. Va
+   dentro de la app: funciona sin internet. */
+@font-face {
+  font-family: "Foodie Display";
+  src: url("../fonts/anton.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* =========================================================
    SISTEMA DE DISEÑO: tamaños de letra, pesos, radios, sombras y espacios.
    Toda la app usa estos valores en lugar de números sueltos, para que cada
    pantalla se vea igual. Los nombres de la letra siguen la escala del iPhone.
    ========================================================= */
 :root {
+  --font-display: "Foodie Display", Impact, "Arial Narrow", sans-serif;
   /* Letra */
   --font-caption2: 11px;   /* etiquetas de la barra de pestañas, píldoras */
   --font-caption: 12px;    /* textos pequeños bajo otro texto */
