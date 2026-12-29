@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 10,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/arroz-frito-huevo.webp",
+  "foto": {
+    "autor": "Geoffreyrabbit",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_fried_rice_at_home.jpg"
+  },
   "es": {
     "nombre": "Arroz frito con huevo y verduras",
     "intro": "Arroz salteado a fuego alto con huevo, zanahoria, chícharos y salsa de soya, listo en diez minutos.",

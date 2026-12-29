@@ -7,6 +7,12 @@
   "prep": 15,
   "coccion": 60,
   "reposo": 240,
+  "imagen": "data/recetario/fotos/flan-napolitano.webp",
+  "foto": {
+    "autor": "Sharon Hahn Darlin",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Flan_Napolitano,_Restaurante_Kinich,_Izamal,_Yucatan,_Mexico.jpg"
+  },
   "es": {
     "nombre": "Flan napolitano",
     "intro": "Flan cremoso de leche condensada y queso crema, con caramelo dorado.",

@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 20,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/pad-thai.webp",
+  "foto": {
+    "autor": "Takeaway",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  },
   "es": {
     "nombre": "Pad thai",
     "intro": "Fideos de arroz salteados con camarones, huevo, germinado y cacahuate, en salsa de tamarindo.",

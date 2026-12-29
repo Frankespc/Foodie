@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 15,
   "coccion": 35,
+  "imagen": "data/recetario/fotos/sopa-pollo-fideos.webp",
+  "foto": {
+    "autor": "Eli Hodapp",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup_(cropped).jpg"
+  },
   "es": {
     "nombre": "Sopa de pollo con fideos",
     "intro": "Caldo de pollo casero con zanahoria, apio y fideos: el remedio para los días fríos.",

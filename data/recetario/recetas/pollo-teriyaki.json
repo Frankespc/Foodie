@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/pollo-teriyaki.webp",
+  "foto": {
+    "autor": "Timothy A. Gonsalves",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg"
+  },
   "es": {
     "nombre": "Pollo teriyaki",
     "intro": "Muslos de pollo dorados y glaseados en una salsa brillante de soya, miel, jengibre y ajo.",

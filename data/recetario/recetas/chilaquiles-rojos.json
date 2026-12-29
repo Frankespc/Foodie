@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/chilaquiles-rojos.webp",
+  "foto": {
+    "autor": "Ruth Hartnup",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:The_Hangover_Brunch_at_El_Camino%27s_(11407281513).jpg"
+  },
   "es": {
     "nombre": "Chilaquiles rojos",
     "intro": "Totopos bañados en salsa roja de jitomate y chile guajillo, con crema, queso y cebolla: el desayuno mexicano por excelencia.",

@@ -9,6 +9,12 @@
   "prep": 40,
   "coccion": 25,
   "reposo": 30,
+  "imagen": "data/recetario/fotos/causa-limena.webp",
+  "foto": {
+    "autor": "F Delventhal",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Causa_a_la_Lime%C3%B1a_(48836160237).jpg"
+  },
   "es": {
     "nombre": "Causa limeña",
     "intro": "Capas de puré de papa amarilla con ají y limón, rellenas de atún con mayonesa y aguacate. Se sirve fría.",

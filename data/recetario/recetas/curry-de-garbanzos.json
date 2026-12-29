@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/curry-de-garbanzos.webp",
+  "foto": {
+    "autor": "Parzeus",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chana_Masala_in_Paul%C3%ADnia,_2023-10-16.jpg"
+  },
   "es": {
     "nombre": "Curry de garbanzos",
     "intro": "Garbanzos y espinacas en una salsa cremosa de jitomate, leche de coco y especias, al estilo indio.",

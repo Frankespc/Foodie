@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 15,
   "coccion": 50,
+  "imagen": "data/recetario/fotos/chili-con-carne.webp",
+  "foto": {
+    "autor": "Carstor",
+    "licencia": "CC BY-SA 2.5",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg"
+  },
   "es": {
     "nombre": "Chili con carne",
     "intro": "Guiso texano de carne molida y frijoles rojos con jitomate, chile en polvo y comino.",

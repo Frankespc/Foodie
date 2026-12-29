@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 20,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/enchiladas-verdes.webp",
+  "foto": {
+    "autor": "Thelmadatter",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:EnchiladasDurango.jpg"
+  },
   "es": {
     "nombre": "Enchiladas verdes de pollo",
     "intro": "Tortillas rellenas de pollo deshebrado y bañadas en salsa de tomate verde, con crema y queso.",

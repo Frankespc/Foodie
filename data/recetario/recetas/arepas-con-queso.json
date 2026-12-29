@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/arepas-con-queso.webp",
+  "foto": {
+    "autor": "Jess Lander",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Arepa_de_queso_by_jslander.png"
+  },
   "es": {
     "nombre": "Arepas con queso",
     "intro": "Arepas de harina de maíz precocida, doradas en sartén y rellenas de queso que se derrite.",

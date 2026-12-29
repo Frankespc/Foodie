@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 10,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/huevos-a-la-mexicana.webp",
+  "foto": {
+    "autor": "Connie Ma",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_%C3%A0_la_Mexicana._(6571912625).jpg"
+  },
   "es": {
     "nombre": "Huevos a la mexicana",
     "intro": "Huevos revueltos con jitomate, cebolla y chile serrano: los colores de la bandera en un desayuno de diez minutos.",

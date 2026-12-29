@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 20,
   "coccion": 40,
+  "imagen": "data/recetario/fotos/arroz-con-pollo.webp",
+  "foto": {
+    "autor": "Kobako",
+    "licencia": "CC BY-SA 2.5",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Arroz-con-Pollo.jpg"
+  },
   "es": {
     "nombre": "Arroz con pollo",
     "intro": "Arroz amarillo cocido con pollo, pimiento, chícharos y sofrito: un clásico de toda Latinoamérica.",

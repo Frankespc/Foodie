@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/pollo-kung-pao.webp",
+  "foto": {
+    "autor": "Steven G. Johnson",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"
+  },
   "es": {
     "nombre": "Pollo kung pao",
     "intro": "Cubos de pollo salteados con cacahuate, chile seco y pimiento en una salsa agridulce y picante.",

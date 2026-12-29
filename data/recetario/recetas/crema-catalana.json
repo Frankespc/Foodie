@@ -7,6 +7,12 @@
   "prep": 15,
   "coccion": 15,
   "reposo": 180,
+  "imagen": "data/recetario/fotos/crema-catalana.webp",
+  "foto": {
+    "autor": "Kritzolina",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Food_in_Catalonia_06.jpg"
+  },
   "es": {
     "nombre": "Crema catalana",
     "intro": "Crema de leche y yema perfumada con limón y canela, con una capa de azúcar quemado crujiente.",

@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/hot-cakes.webp",
+  "foto": {
+    "autor": "Ajay Suresh",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Fluffy_Japanese_Pancake_-_Shibuya_(41950827231).jpg"
+  },
   "es": {
     "nombre": "Hot cakes esponjosos",
     "intro": "Panqueques altos y suaves para el desayuno, con mantequilla y miel de maple.",

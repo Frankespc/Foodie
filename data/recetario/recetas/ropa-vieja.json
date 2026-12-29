@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 20,
   "coccion": 150,
+  "imagen": "data/recetario/fotos/ropa-vieja.webp",
+  "foto": {
+    "autor": "El Mono Español",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ropa_vieja_plato_cubano_por_excelencia_2.jpg"
+  },
   "es": {
     "nombre": "Ropa vieja",
     "intro": "Falda de res cocida a fuego lento y deshebrada en salsa de jitomate con pimientos y cebolla, al estilo cubano.",

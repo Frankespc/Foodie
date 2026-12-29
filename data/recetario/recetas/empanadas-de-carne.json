@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 40,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/empanadas-de-carne.webp",
+  "foto": {
+    "autor": "Horacio Cambeiro",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_fried_beef_empanadas_from_Argentina.jpg"
+  },
   "es": {
     "nombre": "Empanadas de carne",
     "intro": "Empanadas argentinas horneadas, rellenas de carne picada con cebolla, comino, pimentón, huevo y aceitunas.",

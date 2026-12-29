@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 30,
   "coccion": 30,
+  "imagen": "data/recetario/fotos/chiles-rellenos.webp",
+  "foto": {
+    "autor": "Ruth Hartnup",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chile_en_Nogada_at_The_Mexican_Corner_(31633991651).jpg"
+  },
   "es": {
     "nombre": "Chiles rellenos de queso",
     "intro": "Chiles poblanos asados, rellenos de queso, capeados con huevo y servidos en caldillo de jitomate.",

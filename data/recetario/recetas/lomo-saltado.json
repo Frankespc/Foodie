@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 20,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/lomo-saltado.webp",
+  "foto": {
+    "autor": "WikiHes",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Lomo-saltado-perudelights.jpg"
+  },
   "es": {
     "nombre": "Lomo saltado",
     "intro": "Tiras de res salteadas a fuego vivo con cebolla, jitomate y salsa de soya, servidas con papas fritas y arroz.",

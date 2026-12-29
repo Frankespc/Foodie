@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/ensalada-de-quinoa.webp",
+  "foto": {
+    "autor": "Geoff Peters",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg"
+  },
   "es": {
     "nombre": "Ensalada de quinoa",
     "intro": "Quinoa con garbanzos, pepino, jitomate cherry, cebolla morada y perejil, aliñada con limón.",

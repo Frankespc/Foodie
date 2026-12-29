@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/mac-and-cheese.webp",
+  "foto": {
+    "autor": "Texasfoodgawker",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Original_Mac_n_Cheese_.jpg"
+  },
   "es": {
     "nombre": "Macarrones con queso",
     "intro": "Coditos en una salsa cremosa de queso cheddar, el plato reconfortante americano.",

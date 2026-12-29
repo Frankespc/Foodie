@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 10,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/huevos-rancheros.webp",
+  "foto": {
+    "autor": "Luca Nebuloni",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_Rancheros_(11494813583).jpg"
+  },
   "es": {
     "nombre": "Huevos rancheros",
     "intro": "Huevos estrellados sobre tortilla dorada y cubiertos con salsa ranchera de jitomate y chile serrano.",

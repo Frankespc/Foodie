@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 30,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/pupusas.webp",
+  "foto": {
+    "autor": "Jess Lander",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Plain_pupusas_revueltas.jpg"
+  },
   "es": {
     "nombre": "Pupusas de queso y frijol",
     "intro": "Tortillas gruesas salvadoreñas rellenas de frijol y queso, cocidas en comal y servidas con curtido.",

@@ -7,6 +7,12 @@
   "prep": 30,
   "coccion": 0,
   "reposo": 360,
+  "imagen": "data/recetario/fotos/tiramisu.webp",
+  "foto": {
+    "autor": "Sharon Chen",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg"
+  },
   "es": {
     "nombre": "Tiramisú",
     "intro": "Capas de soletas empapadas en café y crema de mascarpone, espolvoreadas con cacao.",

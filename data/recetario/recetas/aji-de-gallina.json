@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 20,
   "coccion": 40,
+  "imagen": "data/recetario/fotos/aji-de-gallina.webp",
+  "foto": {
+    "autor": "ta@keshi kimi",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Aji_de_gallina_10.jpg"
+  },
   "es": {
     "nombre": "Ají de gallina",
     "intro": "Pollo deshebrado en una salsa cremosa de ají amarillo, pan y nueces, con arroz, papa y huevo.",

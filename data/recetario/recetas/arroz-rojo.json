@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/arroz-rojo.webp",
+  "foto": {
+    "autor": "Maryam S.",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mexican_rice_and_beans.jpg"
+  },
   "es": {
     "nombre": "Arroz rojo a la mexicana",
     "intro": "Arroz frito y cocido en caldo de jitomate, suelto y lleno de sabor, el acompañante de la comida mexicana.",

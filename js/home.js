@@ -1,13 +1,13 @@
-import { state } from './state.js?v=221';
-import { t } from './i18n.js?v=221';
-import { getProfile } from './profile.js?v=221';
-import { escapeHtml, currentMeal } from './utils.js?v=221';
-import { iconHtml, dishEmoji } from './icons.js?v=221';
-import { getAllRecipes } from './db.js?v=221';
-import { getMissingIngredients } from './pantry.js?v=221';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=221';
-import { initHomeDeck } from './home-deck.js?v=221';
-import { rankForNow } from './suggest.js?v=221';
+import { state } from './state.js?v=222';
+import { t } from './i18n.js?v=222';
+import { getProfile } from './profile.js?v=222';
+import { escapeHtml, currentMeal } from './utils.js?v=222';
+import { iconHtml, dishEmoji } from './icons.js?v=222';
+import { getAllRecipes } from './db.js?v=222';
+import { getMissingIngredients } from './pantry.js?v=222';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=222';
+import { initHomeDeck } from './home-deck.js?v=222';
+import { rankForNow } from './suggest.js?v=222';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"

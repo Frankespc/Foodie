@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 30,
+  "imagen": "data/recetario/fotos/crema-de-calabaza.webp",
+  "foto": {
+    "autor": "Emnamizouni",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pumpkin_soup_.jpg"
+  },
   "es": {
     "nombre": "Crema de calabaza",
     "intro": "Crema suave de calabaza con cebolla y un toque de nuez moscada, sin necesidad de crema.",

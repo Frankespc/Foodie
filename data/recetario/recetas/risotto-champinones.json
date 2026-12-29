@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 30,
+  "imagen": "data/recetario/fotos/risotto-champinones.webp",
+  "foto": {
+    "autor": "spurekar",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mushroom_and_Leek_Risotto_(49535206656).jpg"
+  },
   "es": {
     "nombre": "Risotto de champiñones",
     "intro": "Arroz cremoso cocido poco a poco en caldo con champiñones, mantequilla y parmesano.",

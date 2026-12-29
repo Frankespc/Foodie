@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 0,
+  "imagen": "data/recetario/fotos/ensalada-pepino-asiatica.webp",
+  "foto": {
+    "autor": "Thegreatmutata",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Asian_Cucumber_Salad.jpg"
+  },
   "es": {
     "nombre": "Ensalada de pepino asiática",
     "intro": "Pepino crujiente aliñado con vinagre de arroz, salsa de soya, ajonjolí y un toque de chile.",

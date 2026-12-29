@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 35,
+  "imagen": "data/recetario/fotos/tortilla-de-patatas.webp",
+  "foto": {
+    "autor": "Tamorlan",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg"
+  },
   "es": {
     "nombre": "Tortilla de patatas",
     "intro": "La tortilla española: papas y cebolla confitadas en aceite de oliva y cuajadas con huevo.",

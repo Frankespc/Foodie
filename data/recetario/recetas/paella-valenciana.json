@@ -8,6 +8,12 @@
   "porciones": 6,
   "prep": 20,
   "coccion": 45,
+  "imagen": "data/recetario/fotos/paella-valenciana.webp",
+  "foto": {
+    "autor": "pelican",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Seafood_and_chicken_paella_(4178995802).jpg"
+  },
   "es": {
     "nombre": "Paella de pollo y mariscos",
     "intro": "Arroz con azafrán cocido en paellera con pollo, camarones, mejillones, pimiento y chícharos.",

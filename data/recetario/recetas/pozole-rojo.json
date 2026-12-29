@@ -9,6 +9,12 @@
   "porciones": 8,
   "prep": 30,
   "coccion": 150,
+  "imagen": "data/recetario/fotos/pozole-rojo.webp",
+  "foto": {
+    "autor": "Capvideo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Red_pozole_meal.jpg"
+  },
   "es": {
     "nombre": "Pozole rojo",
     "intro": "Caldo de cerdo con granos de maíz cacahuazintle y chiles secos, que cada quien termina en la mesa con lechuga, rábano y orégano.",

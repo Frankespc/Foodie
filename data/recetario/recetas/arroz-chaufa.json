@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/arroz-chaufa.webp",
+  "foto": {
+    "autor": "Dtarazona",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_chaufa_simple.JPG"
+  },
   "es": {
     "nombre": "Arroz chaufa",
     "intro": "El arroz frito chino-peruano: arroz del día anterior salteado con pollo, huevo, cebollín y salsa de soya.",

@@ -1,4 +1,4 @@
-import { state } from './state.js?v=221';
+import { state } from './state.js?v=222';
 
 export const I18N = {
   es: {
@@ -139,6 +139,8 @@ export const I18N = {
     greet_question: '¿Qué cocinamos hoy?',
     home_today: 'Hoy toca',
     home_have: 'Con lo que tienes',
+    photo_credit: 'Foto',
+    photo_author_unknown: 'Autor sin nombre',
     home_recent: 'Recientes',
     home_cook_btn: 'Cocinar',
     home_empty_title: 'Empieza tu recetario',
@@ -431,6 +433,8 @@ export const I18N = {
     greet_question: 'What are we cooking today?',
     home_today: "Today's pick",
     home_have: 'With what you have',
+    photo_credit: 'Photo',
+    photo_author_unknown: 'Unnamed author',
     home_recent: 'Recent',
     home_cook_btn: 'Cook',
     home_empty_title: 'Start your cookbook',
