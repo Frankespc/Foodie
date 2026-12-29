@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 0,
+  "imagen": "data/recetario/fotos/ensalada-griega.webp",
+  "foto": {
+    "autor": "cyclonebill",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg"
+  },
   "es": {
     "nombre": "Ensalada griega",
     "intro": "Jitomate, pepino, pimiento, cebolla morada, aceitunas negras y queso feta con aceite de oliva y orégano.",

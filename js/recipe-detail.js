@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=221';
-import { t } from './i18n.js?v=221';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=221';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=221';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=221';
-import { switchTab, goBack } from './navigation.js?v=221';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=221';
-import { utensilsOfRecipe } from './utensils.js?v=221';
-import { ingredientLines, isSectionLine } from './organizer.js?v=221';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=221';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=221';
-import { stripPreparation } from './cleaner.js?v=221';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=221';
-import { rememberRecent, renderHomeSections } from './home.js?v=221';
-import { buildShareUrl } from './share.js?v=221';
+import { state } from './state.js?v=222';
+import { t } from './i18n.js?v=222';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=222';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=222';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=222';
+import { switchTab, goBack } from './navigation.js?v=222';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=222';
+import { utensilsOfRecipe } from './utensils.js?v=222';
+import { ingredientLines, isSectionLine } from './organizer.js?v=222';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=222';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=222';
+import { stripPreparation } from './cleaner.js?v=222';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=222';
+import { rememberRecent, renderHomeSections } from './home.js?v=222';
+import { buildShareUrl } from './share.js?v=222';
 
 let screenWakeLock = null;
 
@@ -310,6 +310,16 @@ export function openRecipeDetailObject(rec) {
       .map((line, i) => `<div class="step-line"><strong>${i + 1}.</strong> ${escapeHtml(line)}</div>`)
       .join('');
     stepsEl.innerHTML = `<div class="modal-subhead">${escapeHtml(t('detail_steps'))}</div>${stepsHtml}`;
+  }
+
+  // Crédito de la foto: «Foto: Autor · CC BY-SA 4.0 · Wikimedia Commons»
+  const credit = document.getElementById('detail-photo-credit');
+  if (credit) {
+    const f = rec.imagen && rec.foto;
+    credit.classList.toggle('hidden', !f);
+    credit.innerHTML = f
+      ? `${escapeHtml(t('photo_credit'))}: ${escapeHtml(f.autor || t('photo_author_unknown'))} · ${escapeHtml(f.licencia || '')} · <a href="${escapeHtml(f.fuente || '#')}" target="_blank" rel="noopener">Wikimedia Commons</a>`
+      : '';
   }
 
   const notesCard = document.getElementById('detail-notes-card');

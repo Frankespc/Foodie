@@ -8,6 +8,12 @@
   "porciones": 6,
   "prep": 25,
   "coccion": 60,
+  "imagen": "data/recetario/fotos/sancocho.webp",
+  "foto": {
+    "autor": "Caldobasico",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sancocho_1.jpg"
+  },
   "es": {
     "nombre": "Sancocho de pollo",
     "intro": "Sopa espesa colombiana de pollo con mazorca, plátano verde, yuca y papa, perfumada con cilantro.",

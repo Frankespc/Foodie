@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 5,
+  "imagen": "data/recetario/fotos/gambas-al-ajillo.webp",
+  "foto": {
+    "autor": "Banej",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gambas_Al_Ajillo_(Spanish_Garlic_Shrimp).jpg"
+  },
   "es": {
     "nombre": "Gambas al ajillo",
     "intro": "Camarones cocinados en segundos en aceite de oliva con mucho ajo y guindilla.",

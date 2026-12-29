@@ -9,6 +9,12 @@
   "porciones": 6,
   "prep": 15,
   "coccion": 30,
+  "imagen": "data/recetario/fotos/frijoles-charros.webp",
+  "foto": {
+    "autor": "Martha Silva",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Frijoles_charros_10293.jpg"
+  },
   "es": {
     "nombre": "Frijoles charros",
     "intro": "Frijoles bayos en su caldo con tocino, chorizo, salchicha, jitomate y chile: un guiso de reunión.",

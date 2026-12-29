@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/pasta-carbonara.webp",
+  "foto": {
+    "autor": "Javier Somoza",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg"
+  },
   "es": {
     "nombre": "Pasta carbonara",
     "intro": "Espagueti con una salsa cremosa de yema de huevo, queso pecorino y tocino crujiente, sin crema.",

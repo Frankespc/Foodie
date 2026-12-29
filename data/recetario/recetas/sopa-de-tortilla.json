@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/sopa-de-tortilla.webp",
+  "foto": {
+    "autor": "Wikiwrimo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_Soup.jpg"
+  },
   "es": {
     "nombre": "Sopa de tortilla",
     "intro": "Caldo de jitomate con chile pasilla y tiras de tortilla crujiente, aguacate, queso y crema.",

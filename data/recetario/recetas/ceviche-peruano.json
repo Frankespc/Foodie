@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 25,
   "coccion": 0,
+  "imagen": "data/recetario/fotos/ceviche-peruano.webp",
+  "foto": {
+    "autor": "Waterloo1883",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ceviche_01211.jpg"
+  },
   "es": {
     "nombre": "Ceviche peruano",
     "intro": "Pescado blanco fresco curado en jugo de limón con ají, cebolla morada y cilantro, con camote y choclo.",

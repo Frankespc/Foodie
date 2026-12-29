@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 0,
+  "imagen": "data/recetario/fotos/ensalada-caprese.webp",
+  "foto": {
+    "autor": "Peachyeung316",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caprese_Salad_and_Hot_Coffee.jpg"
+  },
   "es": {
     "nombre": "Ensalada caprese",
     "intro": "Rodajas de jitomate maduro y mozzarella fresca con albahaca, aceite de oliva y sal.",

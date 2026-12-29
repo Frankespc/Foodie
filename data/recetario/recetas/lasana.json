@@ -8,6 +8,12 @@
   "porciones": 8,
   "prep": 40,
   "coccion": 45,
+  "imagen": "data/recetario/fotos/lasana.webp",
+  "foto": {
+    "autor": "Alpha",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Beef_lasagna_at_Cafe_Stax,_July_2009.jpg"
+  },
   "es": {
     "nombre": "Lasaña de carne",
     "intro": "Capas de pasta, salsa boloñesa, bechamel y queso, gratinadas al horno.",

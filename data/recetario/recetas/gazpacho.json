@@ -9,6 +9,12 @@
   "prep": 15,
   "coccion": 0,
   "reposo": 120,
+  "imagen": "data/recetario/fotos/gazpacho.webp",
+  "foto": {
+    "autor": "Bocadorada",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg"
+  },
   "es": {
     "nombre": "Gazpacho andaluz",
     "intro": "Sopa fría de jitomate, pepino, pimiento, ajo, aceite de oliva y vinagre, refrescante para el calor.",

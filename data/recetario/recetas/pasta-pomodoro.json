@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 5,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/pasta-pomodoro.webp",
+  "foto": {
+    "autor": "10Rosso",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_al_pomodoro_1-1.jpg"
+  },
   "es": {
     "nombre": "Pasta al pomodoro",
     "intro": "Pasta con una salsa sencilla de jitomate, ajo, aceite de oliva y albahaca fresca.",

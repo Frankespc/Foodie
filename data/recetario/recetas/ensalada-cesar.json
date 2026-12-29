@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/ensalada-cesar.webp",
+  "foto": {
+    "autor": "Daderot",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_Caesar_salad_-_Auckland,_New_Zealand.jpg"
+  },
   "es": {
     "nombre": "Ensalada César con pollo",
     "intro": "Lechuga romana con aderezo cremoso de parmesano, crutones y pollo a la plancha. Nació en Tijuana.",

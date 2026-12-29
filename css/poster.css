@@ -286,6 +286,19 @@
   text-align: justify;
 }
 
+/* Crédito de la foto, al final de la receta */
+.detail-photo-credit {
+  margin: 18px 4px 0;
+  font-size: var(--font-caption, 12px);
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.detail-photo-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 .detail-notes-text {
   font-size: var(--font-note);
   line-height: 1.55;

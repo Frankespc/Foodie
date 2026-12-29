@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 10,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/sopa-ramen-pollo.webp",
+  "foto": {
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Kimchi_Homely_Ramen_-_Betterday.jpg"
+  },
   "es": {
     "nombre": "Ramen de pollo casero",
     "intro": "Fideos en un caldo de pollo aromatizado con jengibre, ajo y soya, con huevo, cebollín y espinaca.",

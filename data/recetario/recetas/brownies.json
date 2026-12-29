@@ -6,6 +6,12 @@
   "porciones": 12,
   "prep": 15,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/brownies.webp",
+  "foto": {
+    "autor": "",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg"
+  },
   "es": {
     "nombre": "Brownies de chocolate",
     "intro": "Cuadros de chocolate densos y húmedos por dentro, con costra brillante por fuera.",

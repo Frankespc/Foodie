@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/tinga-de-pollo.webp",
+  "foto": {
+    "autor": "Axochilt",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tinga_de_pollo.JPG"
+  },
   "es": {
     "nombre": "Tinga de pollo",
     "intro": "Pollo deshebrado en salsa de jitomate con cebolla y chipotle, ideal para tostadas.",

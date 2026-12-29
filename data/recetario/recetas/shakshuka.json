@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/shakshuka.webp",
+  "foto": {
+    "autor": "Junbinhuang",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Shakshuka_Dish.jpg"
+  },
   "es": {
     "nombre": "Shakshuka",
     "intro": "Huevos escalfados en una salsa especiada de jitomate y pimiento, del norte de África y Oriente Medio.",

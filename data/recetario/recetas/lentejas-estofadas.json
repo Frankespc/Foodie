@@ -8,6 +8,12 @@
   "porciones": 6,
   "prep": 15,
   "coccion": 45,
+  "imagen": "data/recetario/fotos/lentejas-estofadas.webp",
+  "foto": {
+    "autor": "Horacio Cambeiro",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Guiso_argentino_de_lentejas_servido_en_plato_de_porcelana_floral_azul,_preparado_con_lentejas_marca_%E2%80%9CLa_Granja%E2%80%9D,_carne_vacuna,_zanahorias,_cebolla,_ajo,_cilantro_y_especias,_acompa%C3%B1ado_con_pan_y_galletas_saladas.jpg"
+  },
   "es": {
     "nombre": "Lentejas estofadas",
     "intro": "Lentejas guisadas con chorizo, zanahoria, papa y pimentón: un plato de cuchara reconfortante.",

@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 25,
   "coccion": 30,
+  "imagen": "data/recetario/fotos/albondigas-en-salsa.webp",
+  "foto": {
+    "autor": "Juan Emilio Prades Bel",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Meatballs_with_tomato_sauce_(Spain).jpg"
+  },
   "es": {
     "nombre": "Albóndigas en salsa",
     "intro": "Albóndigas de carne tiernas en una salsa de jitomate y cebolla.",

@@ -10,6 +10,12 @@
   "prep": 20,
   "coccion": 20,
   "reposo": 120,
+  "imagen": "data/recetario/fotos/tacos-al-pastor.webp",
+  "foto": {
+    "autor": "Larry Miller",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+  },
   "es": {
     "nombre": "Tacos al pastor",
     "intro": "Cerdo marinado en achiote, chiles y piña, dorado a fuego alto y servido en tortilla con cebolla y cilantro.",

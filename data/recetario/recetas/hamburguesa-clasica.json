@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/hamburguesa-clasica.webp",
+  "foto": {
+    "autor": "Shreveport-Bossier Convention and Tourist Bureau",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Rollin%27_in_the_Dough_Classic_Burger,_Shreveport,_LA.jpg"
+  },
   "es": {
     "nombre": "Hamburguesa clásica",
     "intro": "Carne de res jugosa a la plancha con queso derretido, lechuga, jitomate y cebolla en pan suave.",

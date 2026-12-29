@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 20,
   "coccion": 25,
+  "imagen": "data/recetario/fotos/pollo-parmesana.webp",
+  "foto": {
+    "autor": "Tristan Kenney",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_parmigiana.jpg"
+  },
   "es": {
     "nombre": "Pollo a la parmesana",
     "intro": "Pechugas empanizadas y doradas, cubiertas de salsa de jitomate y mozzarella gratinada.",

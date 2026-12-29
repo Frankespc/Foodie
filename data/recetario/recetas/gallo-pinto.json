@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/gallo-pinto.webp",
+  "foto": {
+    "autor": "Legendre17",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Costa_Rican_Gallo_Pinto.jpg"
+  },
   "es": {
     "nombre": "Gallo pinto",
     "intro": "Arroz y frijoles negros salteados con cebolla, pimiento y cilantro: el desayuno de Costa Rica y Nicaragua.",

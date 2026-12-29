@@ -80,9 +80,9 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json'))) {
 <meta property="og:site_name" content="Foodie" />
 <meta property="og:title" content="${esc(r.es.nombre)}" />
 <meta property="og:description" content="${esc(desc)}" />
-<meta property="og:image" content="${SITE}icons/icon-512.png" />
+<meta property="og:image" content="${SITE}${r.imagen || 'icons/icon-512.png'}" />
 <meta property="og:url" content="${SITE}r/${r.id}.html" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="${r.imagen ? 'summary_large_image' : 'summary'}" />
 <meta http-equiv="refresh" content="0; url=${app}" />
 <script>location.replace(${JSON.stringify(app)});</script>
 </head>

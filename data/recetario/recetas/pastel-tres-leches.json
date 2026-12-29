@@ -7,6 +7,12 @@
   "prep": 30,
   "coccion": 35,
   "reposo": 240,
+  "imagen": "data/recetario/fotos/pastel-tres-leches.webp",
+  "foto": {
+    "autor": "Hungry Dudes",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tres_Leches_Cake_(4).jpg"
+  },
   "es": {
     "nombre": "Pastel de tres leches",
     "intro": "Bizcocho esponjoso empapado en leche evaporada, condensada y crema, cubierto de merengue o crema batida.",

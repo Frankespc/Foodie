@@ -8,6 +8,12 @@
   "porciones": 2,
   "prep": 5,
   "coccion": 15,
+  "imagen": "data/recetario/fotos/huevos-con-tocino.webp",
+  "foto": {
+    "autor": "sashafatcat",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Grits1.jpg"
+  },
   "es": {
     "nombre": "Huevos revueltos con tocino y pan tostado",
     "intro": "El desayuno americano: huevos revueltos cremosos, tocino crujiente y pan tostado con mantequilla.",

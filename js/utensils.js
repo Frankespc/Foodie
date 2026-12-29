@@ -11,10 +11,10 @@
 // Se carga igual que el de ingredientes: sin top-level await (ver
 // ingredients.js), y main.js espera a utensilsReady antes de pintar.
 
-import { normalizeText } from './utils.js?v=221';
-import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=221';
+import { normalizeText } from './utils.js?v=222';
+import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=222';
 
-const DATA_URL = new URL('../data/utensilios.json?v=221', import.meta.url);
+const DATA_URL = new URL('../data/utensilios.json?v=222', import.meta.url);
 
 const byId = new Map();
 const order = new Map(); // id → posición en el diccionario, para ordenar

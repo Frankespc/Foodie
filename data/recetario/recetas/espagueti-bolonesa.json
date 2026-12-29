@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 60,
+  "imagen": "data/recetario/fotos/espagueti-bolonesa.webp",
+  "foto": {
+    "autor": "Triplec85",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_von_Unico_Tauberbischofsheim.jpg"
+  },
   "es": {
     "nombre": "Espagueti a la boloñesa",
     "intro": "Pasta con un ragú de carne, jitomate, zanahoria y apio cocinado a fuego lento.",
