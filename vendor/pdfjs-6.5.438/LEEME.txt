@@ -1,0 +1,4 @@
+pdf.js 6.5.438 (Mozilla, licencia Apache 2.0: ver LICENSE), versión «legacy»
+para Safari antiguos. Sin cambios, tomada de npm (pdfjs-dist).
+Foodie la carga solo al elegir un PDF en «Nueva receta → Desde un archivo»
+(js/import-file.js) para leer el texto de la receta.

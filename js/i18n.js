@@ -1,4 +1,4 @@
-import { state } from './state.js?v=224';
+import { state } from './state.js?v=225';
 
 export const I18N = {
   es: {
@@ -65,8 +65,11 @@ export const I18N = {
     ext_tag: 'Desde un enlace',
     file_tag: 'Desde un archivo',
     btn_choose_file: 'Elegir archivo…',
-    file_desc: 'Texto (.txt), una página web guardada (.html o .webarchive) o una receta en .json. Para una foto de una receta, usa el Texto en vivo del iPhone: copia el texto y pégalo abajo.',
+    file_desc: 'Texto (.txt), PDF, una página web guardada (.html o .webarchive) o una receta en .json. Para una foto de una receta, usa el Texto en vivo del iPhone: copia el texto y pégalo abajo.',
     toast_file_too_big: 'Ese archivo es demasiado grande (máximo 5 MB).',
+    toast_pdf_too_big: 'Ese PDF es demasiado grande (máximo 20 MB).',
+    toast_pdf_reading: 'Leyendo el PDF…',
+    toast_pdf_scanned: 'Ese PDF es una imagen escaneada y no tiene texto. Ábrelo, copia el texto con Texto en vivo y pégalo abajo.',
     toast_file_unreadable: 'No se pudo leer ese archivo.',
     toast_file_backup: 'Es una copia de seguridad: impórtala desde Ajustes.',
     toast_file_no_recipe: 'No encontré una receta en ese archivo. Puedes escribirla abajo.',
@@ -366,8 +369,11 @@ export const I18N = {
     ext_tag: 'From a link',
     file_tag: 'From a file',
     btn_choose_file: 'Choose file…',
-    file_desc: 'Text (.txt), a saved web page (.html or .webarchive) or a recipe in .json. For a photo of a recipe, use the iPhone’s Live Text: copy the text and paste it below.',
+    file_desc: 'Text (.txt), PDF, a saved web page (.html or .webarchive) or a recipe in .json. For a photo of a recipe, use the iPhone’s Live Text: copy the text and paste it below.',
     toast_file_too_big: 'That file is too big (5 MB max).',
+    toast_pdf_too_big: 'That PDF is too big (20 MB max).',
+    toast_pdf_reading: 'Reading the PDF…',
+    toast_pdf_scanned: 'That PDF is a scanned image with no text. Open it, copy the text with Live Text and paste it below.',
     toast_file_unreadable: 'That file could not be read.',
     toast_file_backup: 'That is a backup: import it from Settings.',
     toast_file_no_recipe: 'No recipe found in that file. You can write it below.',
