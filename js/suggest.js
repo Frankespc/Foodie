@@ -1,12 +1,12 @@
-import { state } from './state.js?v=245';
-import { normalizeText, currentMeal } from './utils.js?v=245';
-import { getAllRecipes } from './db.js?v=245';
-import { getMissingIngredients } from './pantry.js?v=245';
-import { ingredientsReady } from './ingredients.js?v=245';
-import { ingredientLines } from './organizer.js?v=245';
-import { getFoodieRecipes } from './foodie-recipes.js?v=245';
-import { getProfileMatcher } from './profile.js?v=245';
-import { facetsOf } from './search-view.js?v=245';
+import { state } from './state.js?v=247';
+import { normalizeText, currentMeal } from './utils.js?v=247';
+import { getAllRecipes } from './db.js?v=247';
+import { getMissingIngredients } from './pantry.js?v=247';
+import { ingredientsReady } from './ingredients.js?v=247';
+import { ingredientLines } from './organizer.js?v=247';
+import { getFoodieRecipes } from './foodie-recipes.js?v=247';
+import { getProfileMatcher } from './profile.js?v=247';
+import { facetsOf } from './search-view.js?v=247';
 
 // =========================================================
 // QUÉ TOCA AHORA: puntúa tus recetas y las del recetario de Foodie según el
@@ -43,6 +43,13 @@ export function weightOf(d) {
   return w;
 }
 
+// El momento con el que se eligió la última vez (el póster lo dice).
+let lastMeal = '';
+export function mealNow() {
+  const now = currentMeal();
+  return now === 'snack' && lastMeal === 'cena' ? 'cena' : now;
+}
+
 // Todas las candidatas, ya descritas. Las de Foodie que guardaste cuentan
 // como tuyas (no salen dos veces). El perfil manda; si nada encaja, mejor
 // algo que nada.
@@ -51,7 +58,11 @@ export async function describeAll() {
   const saved = new Set(own.map((r) => r.sourceId).filter(Boolean));
   const names = new Set(own.map((r) => normalizeText(r.nombre || '')));
   const pool = [...own, ...foodie.filter((r) => !saved.has(r.id) && !names.has(normalizeText(r.nombre || '')))];
-  const meal = currentMeal();
+  // A la hora del snack, si ninguna receta es de snack, se piensa ya en la
+  // cena: mejor «Para la cena» que una lasaña «para el snack».
+  let meal = currentMeal();
+  if (meal === 'snack' && !pool.some((r) => [].concat(r.momento || []).includes('snack'))) meal = 'cena';
+  lastMeal = meal;
   const all = pool.map((rec) => describe(rec, meal, matcher));
   const allowed = all.filter((d) => d.fits);
   return { meal, list: allowed.length ? allowed : all };

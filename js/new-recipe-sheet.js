@@ -4,10 +4,10 @@
 // cierra tocando fuera o arrastrándola hacia abajo desde su barra. Al cerrarla
 // sin guardar, lo escrito se queda para la próxima vez.
 
-import { t } from './i18n.js?v=245';
-import { showToast } from './utils.js?v=245';
-import { setDraftRecipeImage, fillRecipeForm, extractRecipeFromUrl } from './api.js?v=245';
-import { parseRecipeText } from './recipe-text.js?v=245';
+import { t } from './i18n.js?v=247';
+import { showToast } from './utils.js?v=247';
+import { setDraftRecipeImage, fillRecipeForm, extractRecipeFromUrl } from './api.js?v=247';
+import { parseRecipeText } from './recipe-text.js?v=247';
 
 const CLOSE_DISTANCE = 110; // px que hay que bajarla para que se cierre
 const PHOTO_MAX = 1280; // lado mayor de la foto guardada, en px
@@ -111,6 +111,11 @@ export function initNewRecipeSheet() {
     if (b.dataset.nrStep === 'form') document.getElementById('rec-name')?.focus();
     if (b.dataset.nrStep === 'paste') document.getElementById('nr-paste-text')?.focus();
   }));
+  // Momento del día: tocar marca o desmarca (se pueden varios).
+  document.getElementById('rec-moments')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-moment]');
+    if (b) b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  });
   // Una receta leída (enlace, archivo o texto pegado): al formulario.
   window.addEventListener('foodie-recipe-filled', () => setStep('form'));
   // Pegar el enlace copiado e importarlo de una vez.

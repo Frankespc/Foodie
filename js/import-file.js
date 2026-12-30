@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=245';
-import { state } from './state.js?v=245';
-import { showToast } from './utils.js?v=245';
-import { parseRecipeHtml, fillRecipeForm } from './api.js?v=245';
-import { parseRecipeText } from './recipe-text.js?v=245';
+import { t } from './i18n.js?v=247';
+import { state } from './state.js?v=247';
+import { showToast } from './utils.js?v=247';
+import { parseRecipeHtml, fillRecipeForm } from './api.js?v=247';
+import { parseRecipeText } from './recipe-text.js?v=247';
 
 // =========================================================
 // NUEVA RECETA DESDE UN ARCHIVO: rellena el formulario, sin internet, con

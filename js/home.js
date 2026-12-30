@@ -1,13 +1,13 @@
-import { state } from './state.js?v=245';
-import { t } from './i18n.js?v=245';
-import { getProfile } from './profile.js?v=245';
-import { escapeHtml, currentMeal } from './utils.js?v=245';
-import { iconHtml, dishEmoji } from './icons.js?v=245';
-import { getAllRecipes } from './db.js?v=245';
-import { getMissingIngredients } from './pantry.js?v=245';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=245';
-import { initHomeDeck } from './home-deck.js?v=245';
-import { rankForNow } from './suggest.js?v=245';
+import { state } from './state.js?v=247';
+import { t } from './i18n.js?v=247';
+import { getProfile } from './profile.js?v=247';
+import { escapeHtml } from './utils.js?v=247';
+import { iconHtml, dishEmoji } from './icons.js?v=247';
+import { getAllRecipes } from './db.js?v=247';
+import { getMissingIngredients } from './pantry.js?v=247';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=247';
+import { initHomeDeck } from './home-deck.js?v=247';
+import { rankForNow, mealNow } from './suggest.js?v=247';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
@@ -76,7 +76,7 @@ function buildHomeCookCardHtml(rec) {
     <div class="home-cook-card ${src ? 'has-photo' : ''}" ${idAttr} role="button" tabindex="0">
       <div class="home-cook-pattern" aria-hidden="true">${hungry} · FOODIE · ${hungry}<br>FOODIE · ${hungry} · FOODIE</div>
       <span class="home-cook-pill ${missing === 0 ? 'is-ready' : ''}">
-        <span><span class="home-cook-meal">${escapeHtml(t(`surprise_for_${currentMeal()}`))}</span> · ${escapeHtml(missing === 0 ? t('poster_have_all') : t('poster_missing', missing))}</span>
+        <span><span class="home-cook-meal">${escapeHtml(t(`surprise_for_${mealNow()}`))}</span> · ${escapeHtml(missing === 0 ? t('poster_have_all') : t('poster_missing', missing))}</span>
       </span>
       <div class="home-cook-title">${titleHtml}</div>
       ${media}
@@ -213,7 +213,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
     const greetingEl = document.getElementById('home-greeting');
     if (greetingEl) greetingEl.textContent = greetingText();
-    const meal = t(`surprise_for_${currentMeal()}`);
+    const meal = t(`surprise_for_${mealNow()}`);
     document.querySelectorAll('.home-cook-meal').forEach((el) => { el.textContent = meal; });
   }
 });

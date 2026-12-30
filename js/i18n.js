@@ -1,4 +1,4 @@
-import { state } from './state.js?v=245';
+import { state } from './state.js?v=247';
 
 export const I18N = {
   es: {
@@ -9,7 +9,13 @@ export const I18N = {
     chip_surprise: 'Sorpréndeme',
     surprise_label: 'Sorpresa',
     surprise_for_desayuno: 'Para el desayuno',
-    surprise_for_comida: 'Para la comida',
+    surprise_for_comida: 'Para el almuerzo',
+    surprise_for_snack: 'Para el snack',
+    form_lbl_moment: 'Momento',
+    moment_desayuno: 'Desayuno',
+    moment_comida: 'Almuerzo',
+    moment_snack: 'Snack',
+    moment_cena: 'Cena',
     surprise_for_cena: 'Para la cena',
     surprise_have: (n, total) => `Tienes ${n} de ${total} ingredientes`,
     surprise_have_all: 'Tienes todo',
@@ -334,6 +340,12 @@ export const I18N = {
     surprise_label: 'Surprise',
     surprise_for_desayuno: 'For breakfast',
     surprise_for_comida: 'For lunch',
+    surprise_for_snack: 'For a snack',
+    form_lbl_moment: 'Meal',
+    moment_desayuno: 'Breakfast',
+    moment_comida: 'Lunch',
+    moment_snack: 'Snack',
+    moment_cena: 'Dinner',
     surprise_for_cena: 'For dinner',
     surprise_have: (n, total) => `You have ${n} of ${total} ingredients`,
     surprise_have_all: 'You have everything',
