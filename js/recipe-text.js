@@ -1,5 +1,5 @@
-import { normalizeText } from './utils.js?v=233';
-import { isStepLine, isSectionLine } from './organizer.js?v=233';
+import { normalizeText } from './utils.js?v=234';
+import { isStepLine, isSectionLine } from './organizer.js?v=234';
 
 // =========================================================
 // LECTURA DE RECETAS DESDE TEXTO: lo comparten todos los lectores.
@@ -124,6 +124,14 @@ export function cleanStepLine(line) {
   return isJunkLine(s) ? '' : s;
 }
 
+// El nombre de una receta dentro de un documento con varias: corto, sin
+// punto final ni cantidad delante.
+function isBlockTitle(l) {
+  const s = clean(l);
+  const w = s.split(/\s+/).length;
+  return w >= 1 && w <= 8 && !/[.:;,!?]$/.test(s) && !/^[\d½¼¾⅓⅔]/.test(s) && !isStepLine(s) && !isJunkLine(s);
+}
+
 // Un paso: lo reconoce el organizador, o es una frase (sin cantidad delante,
 // 6 palabras o más y acabada en punto), o es muy larga para ser ingrediente.
 function looksLikeStep(s) {
@@ -143,6 +151,7 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
   const head = [];
   let sawHeaders = false;
   const blocks = [];
+  let blockTitle = '';
   let ingInSteps = false;
   for (const raw of all) {
     if (!raw) continue;
@@ -160,11 +169,21 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
     // «Más recetas», «Comentarios»…: lo de detrás no es la receta. (Antes de
     // la receta, un botón «Compartir» de la página no corta nada.)
     if (kind === 'skip') { if (section !== 'head') section = 'skip'; continue; }
-    // Otra vez «Ingredientes» a secas, con ingredientes ya leídos: en un blog,
-    // lo de antes era el artículo y esta es la ficha de la receta (va al final).
+    // Otra vez «Ingredientes» a secas, con ingredientes ya leídos: empieza
+    // otra receta (un recetario) o la ficha tras el artículo (un blog). Cada
+    // parte se guarda y al final se elige una. Su nombre es la línea corta de
+    // justo antes, que quedó al final de la anterior («…sírvelo frío.» /
+    // «Gazpacho» / «Ingredientes»).
     // («Ingredientes para el relleno» es otra parte de la misma: se suma.)
+    // (La primera receta se llama como la línea de justo antes de su
+    // «Ingredientes», si no es la única de arriba: esa es el título del documento.)
+    if (kind === 'ing' && !blocks.length && !out.ingredients.length && head.length >= 2 && isBlockTitle(head[head.length - 1])) blockTitle = head[head.length - 1].replace(/^#+\s*/, '');
     if (kind === 'ing' && out.ingredients.length && headingKind(raw, { strict: true }) === 'ing') {
-      blocks.push({ ingredients: out.ingredients, steps: out.steps, notes: out.notes });
+      const tail = out.notes.length ? out.notes : out.steps;
+      const last = tail[tail.length - 1];
+      const title = last && isBlockTitle(last) ? tail.pop() : '';
+      blocks.push({ ingredients: out.ingredients, steps: out.steps, notes: out.notes, title: blockTitle });
+      blockTitle = title;
       out.ingredients = [];
       out.steps = [];
       out.notes = [];
@@ -236,10 +255,33 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
     }
     else out.notes.push(raw);
   }
-  // De las partes con «Ingredientes», la última que tenga ingredientes y pasos.
-  if (blocks.length && !(out.ingredients.length && out.steps.length)) {
-    const best = [...blocks].reverse().find((b) => b.ingredients.length && b.steps.length);
-    if (best) Object.assign(out, best);
+  // Varias partes con «Ingredientes»: se queda con una.
+  let chosenTitle = '';
+  if (blocks.length) {
+    const all = [...blocks, { ingredients: out.ingredients, steps: out.steps, notes: out.notes, title: blockTitle }]
+      .filter((b) => b.ingredients.length && b.steps.length);
+    // Una receta de verdad lleva cantidades («Very ripe bananas», «Eggs» en el
+    // artículo de un blog no lo son).
+    const qty = (b) => b.ingredients.filter((l) => /^[\d½¼¾⅓⅔]/.test(l)).length;
+    const real = all.filter((b) => qty(b) >= 2);
+    const pool = real.length ? real : all;
+    // La del título del documento (o del archivo); si no, la más completa.
+    const docTitle = (head.find((l) => /^#\s+\S/.test(l)) || '').replace(/^#+\s*/, '') || String(fileName).replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+    const docWords = contentWords(docTitle);
+    const matches = (b) => {
+      const w = [...contentWords(b.title)];
+      return w.length && w.filter((x) => docWords.has(x)).length >= Math.ceil(w.length / 2);
+    };
+    const chosen = pool.find((b) => b.title && matches(b))
+      || pool.reduce((a, b) => (qty(b) + b.steps.length > qty(a) + a.steps.length ? b : a), pool[0]);
+    if (chosen) {
+      Object.assign(out, { ingredients: chosen.ingredients, steps: chosen.steps, notes: chosen.notes });
+      chosenTitle = chosen.title;
+      // Cuántas recetas distintas hay (la ficha de un blog con el mismo nombre
+      // que el artículo es la misma receta).
+      const names = new Set(real.map((b) => normalizeText(b.title || docTitle)));
+      if (names.size > 1) out.recetas = names.size;
+    }
   }
   // El nombre: el título marcado con «#» (el de la página en el texto de una
   // web), o la línea corta de arriba que más se parece a la receta (en un
@@ -262,6 +304,8 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
   }
   if (at < 0) at = head[0] && isTitle(head[0].replace(/^#+\s*/, '')) ? 0 : -1;
   out.name = at >= 0 ? clean(head[at].replace(/^#+\s*/, '')) : clean(String(fileName).replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
+  // En un documento con varias recetas, la elegida tiene su propio nombre.
+  if (out.recetas && chosenTitle) out.name = clean(chosenTitle);
   const rest = at >= 0 ? head.slice(at + 1) : head;
   if (sawHeaders) {
     // La introducción: lo que va tras el nombre, sin lo que es de la web.

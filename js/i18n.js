@@ -1,4 +1,4 @@
-import { state } from './state.js?v=233';
+import { state } from './state.js?v=234';
 
 export const I18N = {
   es: {
@@ -73,6 +73,7 @@ export const I18N = {
     toast_file_unreadable: 'No se pudo leer ese archivo.',
     toast_file_backup: 'Es una copia de seguridad: impórtala desde Ajustes.',
     toast_file_no_recipe: 'No encontré una receta en ese archivo. Puedes escribirla abajo.',
+    toast_file_several: (n, name) => `El archivo tiene ${n} recetas: se abrió «${name}». Revisa y guarda.`,
     ext_title: 'Importar desde enlace',
     ext_desc: 'Pega el enlace de una receta y la app rellena el formulario con sus ingredientes, pasos, tiempos y foto.',
     btn_extract: 'Extraer',
@@ -377,6 +378,7 @@ export const I18N = {
     toast_file_unreadable: 'That file could not be read.',
     toast_file_backup: 'That is a backup: import it from Settings.',
     toast_file_no_recipe: 'No recipe found in that file. You can write it below.',
+    toast_file_several: (n, name) => `The file has ${n} recipes: opened “${name}”. Review and save.`,
     ext_title: 'Import from link',
     ext_desc: 'Paste a recipe link and the app fills in the form with its ingredients, steps, times and photo.',
     btn_extract: 'Extract',
