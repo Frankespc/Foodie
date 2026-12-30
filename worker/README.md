@@ -34,7 +34,7 @@ Qué hace `foodie-proxy.js`:
 
 ## Dirección actual
 
-`https://foodie-app.frankmoisesalessandro1.workers.dev/` (publicado con Wrangler desde `worker/`).
+`https://foodie-app.foodie-recipe.workers.dev/` (publicado con Wrangler desde `worker/`).
 
 ## Publicarlo desde la web de Cloudflare (sin instalar nada)
 

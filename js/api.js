@@ -193,7 +193,7 @@ const EXTRACT_TIMEOUT_MS = 8000;
 
 // Intermediario propio (Cloudflare Worker, ver worker/README.md). Vacío =
 // solo los públicos.
-const RECIPE_PROXY_URL = 'https://foodie-app.frankmoisesalessandro1.workers.dev/';
+const RECIPE_PROXY_URL = 'https://foodie-app.foodie-recipe.workers.dev/';
 // Con el propio, los públicos esperan un poco: solo entran si el propio no
 // trae la receta enseguida (así se gastan menos sus cupos y la dirección
 // de la receta se comparte con menos servicios).
