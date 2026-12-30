@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=230';
-import { state } from './state.js?v=230';
-import { showToast } from './utils.js?v=230';
-import { parseRecipeHtml, fillRecipeForm } from './api.js?v=230';
-import { parseRecipeText } from './recipe-text.js?v=230';
+import { t } from './i18n.js?v=232';
+import { state } from './state.js?v=232';
+import { showToast } from './utils.js?v=232';
+import { parseRecipeHtml, fillRecipeForm } from './api.js?v=232';
+import { parseRecipeText } from './recipe-text.js?v=232';
 
 // =========================================================
 // NUEVA RECETA DESDE UN ARCHIVO: rellena el formulario, sin internet, con
@@ -108,8 +108,15 @@ export async function readPdfText(file) {
     if (line) out.push(line);
     out.push('');
   }
+  // El título del PDF (al guardar una web como PDF es el de la página, con
+  // el del sitio detrás: «Sopa de lentejas | Mi blog»), marcado como en
+  // Markdown: es el nombre de la receta.
+  const meta = await pdf.getMetadata().catch(() => null);
+  const title = String(meta?.info?.Title || '').replace(/\s+/g, ' ').trim()
+    .replace(/\s+[|–—·-]\s+[^|–—·-]+$/, '');
   pdf.destroy?.();
-  return out.join('\n');
+  const text = out.join('\n');
+  return title && !/^(?:untitled|sin t[ií]tulo|microsoft word|document)\b|\.(?:docx?|pdf|txt|html?|pages|odt)$/i.test(title) ? `# ${title}\n${text}` : text;
 }
 
 // ----- Entrada -----

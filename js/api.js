@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=230';
-import { state } from './state.js?v=230';
-import { showToast, normalizeText } from './utils.js?v=230';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=230';
-import { searchWikilibros } from './wikilibros.js?v=230';
-import { prepareRecipe } from './pipeline.js?v=230';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=230';
-import { ingredientsReady } from './ingredients.js?v=230';
-import { utensilsReady } from './utensils.js?v=230';
-import { measuresReady } from './measures.js?v=230';
+import { t } from './i18n.js?v=232';
+import { state } from './state.js?v=232';
+import { showToast, normalizeText } from './utils.js?v=232';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=232';
+import { searchWikilibros } from './wikilibros.js?v=232';
+import { prepareRecipe } from './pipeline.js?v=232';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=232';
+import { ingredientsReady } from './ingredients.js?v=232';
+import { utensilsReady } from './utensils.js?v=232';
+import { measuresReady } from './measures.js?v=232';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -626,8 +626,9 @@ export function parseRecipeHtml(html, pageUrl) {
   }
   // Último recurso: el texto visible de la página, leído como un archivo de
   // texto (el mismo lector que los .txt y los PDF), solo si trae sus títulos.
+  let asText = null;
   if (ingredients.length < 2 || steps.length < 2) {
-    const asText = parseRecipeText(visibleTextOf(doc), '', { requireHeadings: true });
+    asText = parseRecipeText(visibleTextOf(doc), '', { requireHeadings: true });
     if (asText) {
       if (ingredients.length < 2) ingredients = longest(ingredients, asText.ingredients);
       if (steps.length < 2) steps = longest(steps, asText.steps);
@@ -640,7 +641,8 @@ export function parseRecipeHtml(html, pageUrl) {
   // Sin nombre en los datos, el título de la página sin el del sitio
   // («Sopa de lentejas | Mi blog» → «Sopa de lentejas»).
   const pageTitle = (cleanText(metaContent(doc, 'og:title')) || cleanText(doc.title)).replace(/\s+[|–—·]\s+[^|–—·]+$/, '');
-  const name = cleanText(toList(recipe.name)[0]) || pageTitle;
+  // (Sin título ni datos: el título grande de la página, su H1.)
+  const name = cleanText(toList(recipe.name)[0]) || pageTitle || asText?.name || cleanText(doc.querySelector('main h1, article h1, h1')?.textContent) || '';
   return {
     name,
     intro: cleanText(toList(recipe.description)[0]) || cleanText(metaContent(doc, 'og:description', 'description')),
