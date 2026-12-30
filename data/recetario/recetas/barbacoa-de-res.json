@@ -1,0 +1,85 @@
+{
+  "id": "barbacoa-de-res",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida"
+  ],
+  "porciones": 8,
+  "prep": 25,
+  "coccion": 240,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/barbacoa-de-res.webp",
+  "foto": {
+    "autor": "Daniela Gomez",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_de_barbacoa_con_salsa_de_chile_rayado.jpg"
+  },
+  "es": {
+    "nombre": "Barbacoa de res en olla",
+    "intro": "Carne de res adobada con chiles y especias, cocida al vapor sobre hojas de aguacate hasta deshacerse; el taco del domingo.",
+    "ingredientes": [
+      "2 kg de pecho o chambarete de res",
+      "5 chiles guajillo",
+      "3 chiles ancho",
+      "1/2 cebolla blanca",
+      "6 dientes de ajo",
+      "1 cucharadita de comino",
+      "1 cucharadita de orégano seco",
+      "4 clavos de olor",
+      "1/4 de taza de vinagre de manzana",
+      "1 cucharada de sal",
+      "6 hojas de aguacate secas",
+      "3 hojas de laurel",
+      "2 tazas de agua",
+      "16 tortillas de maíz",
+      "1 cebolla blanca picada",
+      "1/2 taza de cilantro picado"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los chiles, tuéstalos 10 segundos por lado en el comal y remójalos en agua caliente 15 minutos.",
+      "Licúa los chiles escurridos con la media cebolla, el ajo, el comino, el orégano, los clavos, el vinagre, la sal y 1/2 taza del agua de remojo hasta tener un adobo espeso.",
+      "Corta la carne en trozos de 8 cm, úntala por completo con el adobo y deja reposar al menos 2 horas en la nevera (mejor toda la noche).",
+      "Pon una rejilla o vaporera en el fondo de una olla grande con las 2 tazas de agua, el laurel y la mitad de las hojas de aguacate.",
+      "Acomoda la carne sobre la rejilla, cúbrela con el resto de las hojas de aguacate y tapa bien. Sella la tapa con papel aluminio para que no escape el vapor.",
+      "Cocina a fuego bajo 4 horas, revisando cada hora que quede agua en el fondo. Está lista cuando se deshace al tocarla con un tenedor.",
+      "Deshebra la carne y mézclala con un poco del consomé que quedó en la olla.",
+      "Sirve en tortillas calientes con cebolla, cilantro, limón y salsa. El consomé, colado y con sal, se sirve aparte en tazas."
+    ],
+    "notas": "Tuesta las hojas de aguacate 5 segundos en el comal antes de usarlas para que suelten su aroma anisado. En olla exprés: 1 hora a presión. Dura 4 días en la nevera."
+  },
+  "en": {
+    "nombre": "Beef barbacoa",
+    "intro": "Beef rubbed with chiles and spices, steamed over avocado leaves until it falls apart; the Sunday taco.",
+    "ingredientes": [
+      "2 kg beef brisket or shank",
+      "5 guajillo chiles",
+      "3 ancho chiles",
+      "1/2 white onion",
+      "6 garlic cloves",
+      "1 teaspoon cumin",
+      "1 teaspoon dried oregano",
+      "4 whole cloves",
+      "1/4 cup apple cider vinegar",
+      "1 tablespoon salt",
+      "6 dried avocado leaves",
+      "3 bay leaves",
+      "2 cups water",
+      "16 corn tortillas",
+      "1 white onion, chopped",
+      "1/2 cup chopped cilantro"
+    ],
+    "pasos": [
+      "Remove the chile stems and seeds, toast 10 seconds per side on a griddle and soak in hot water for 15 minutes.",
+      "Blend the drained chiles with the half onion, garlic, cumin, oregano, cloves, vinegar, salt and 1/2 cup of the soaking water into a thick paste.",
+      "Cut the beef into 8 cm chunks, coat completely with the paste and rest at least 2 hours in the fridge (overnight is best).",
+      "Set a rack or steamer in the bottom of a large pot with the 2 cups of water, the bay leaves and half the avocado leaves.",
+      "Place the beef on the rack, cover with the rest of the avocado leaves and cover tightly. Seal the lid with foil so no steam escapes.",
+      "Cook over low heat for 4 hours, checking every hour that there is water in the bottom. It is ready when it falls apart with a fork.",
+      "Shred the beef and mix with a little of the broth left in the pot.",
+      "Serve in warm tortillas with onion, cilantro, lime and salsa. Strain and salt the broth and serve it on the side in cups."
+    ],
+    "notas": "Toast the avocado leaves for 5 seconds on the griddle before using to release their anise aroma. In a pressure cooker: 1 hour at pressure. Keeps 4 days in the fridge."
+  }
+}

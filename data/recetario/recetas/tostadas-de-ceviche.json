@@ -1,0 +1,71 @@
+{
+  "id": "tostadas-de-ceviche",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 0,
+  "reposo": 20,
+  "imagen": "data/recetario/fotos/tostadas-de-ceviche.webp",
+  "foto": {
+    "autor": "Kelpgreen.D",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tostada_de_ceviche_de_camar%C3%B3n.jpg"
+  },
+  "es": {
+    "nombre": "Tostadas de ceviche de pescado",
+    "intro": "Pescado blanco curado en limón con jitomate, cebolla, cilantro y chile, sobre tostadas con aguacate; estilo costa del Pacífico mexicano.",
+    "ingredientes": [
+      "500 g de filete de pescado blanco firme (sierra, mero o tilapia)",
+      "1 taza de jugo de limón (unos 10 limones)",
+      "1 cucharadita de sal",
+      "2 jitomates",
+      "1/2 cebolla morada",
+      "2 chiles serranos",
+      "1/2 taza de cilantro picado",
+      "1 pepino",
+      "1 aguacate",
+      "12 tostadas de maíz",
+      "salsa picante al gusto"
+    ],
+    "pasos": [
+      "Corta el pescado en cubos de 1 cm, retirando espinas y piel.",
+      "Ponlo en un recipiente de vidrio, cúbrelo con el jugo de limón y la sal y refrigera 15 a 20 minutos, moviendo a la mitad, hasta que esté blanco y opaco por fuera y apenas rosado en el centro.",
+      "Mientras, pica finamente el jitomate sin semillas, la cebolla, los chiles y el pepino pelado.",
+      "Escurre la mitad del jugo de limón para que el ceviche no quede aguado.",
+      "Mezcla el pescado con las verduras y el cilantro. Prueba y ajusta la sal.",
+      "Sirve sobre las tostadas con rebanadas de aguacate y salsa picante."
+    ],
+    "notas": "Usa pescado muy fresco y no lo dejes más de 30 minutos en el limón: se pone gomoso. Arma las tostadas justo antes de comer para que no se reblandezcan."
+  },
+  "en": {
+    "nombre": "Fish ceviche tostadas",
+    "intro": "White fish cured in lime with tomato, onion, cilantro and chile, on tostadas with avocado; Mexican Pacific coast style.",
+    "ingredientes": [
+      "500 g firm white fish fillet (mackerel, grouper or tilapia)",
+      "1 cup lime juice (about 10 limes)",
+      "1 teaspoon salt",
+      "2 tomatoes",
+      "1/2 red onion",
+      "2 serrano chiles",
+      "1/2 cup chopped cilantro",
+      "1 cucumber",
+      "1 avocado",
+      "12 corn tostadas",
+      "hot sauce to taste"
+    ],
+    "pasos": [
+      "Cut the fish into 1 cm cubes, removing bones and skin.",
+      "Put it in a glass bowl, cover with the lime juice and salt and refrigerate 15 to 20 minutes, stirring halfway, until white and opaque outside and barely pink in the center.",
+      "Meanwhile, finely chop the seeded tomato, onion, chiles and peeled cucumber.",
+      "Pour off half the lime juice so the ceviche is not watery.",
+      "Mix the fish with the vegetables and cilantro. Taste and adjust the salt.",
+      "Serve on the tostadas with avocado slices and hot sauce."
+    ],
+    "notas": "Use very fresh fish and do not leave it more than 30 minutes in the lime: it turns rubbery. Assemble the tostadas just before eating so they stay crisp."
+  }
+}

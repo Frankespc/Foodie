@@ -1,0 +1,75 @@
+{
+  "id": "tacos-de-canasta",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 15,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/tacos-de-canasta.webp",
+  "foto": {
+    "autor": "Koffermejia",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_de_canasta_en_tlaxcala.jpg"
+  },
+  "es": {
+    "nombre": "Tacos de canasta",
+    "intro": "Tacos rellenos de papa, frijol y chicharrón, bañados en manteca con chile y «sudados» en una canasta forrada; los de las bicicletas de la Ciudad de México.",
+    "ingredientes": [
+      "36 tortillas de maíz pequeñas",
+      "2 tazas de puré de papa con sal",
+      "1 1/2 tazas de frijoles refritos espesos",
+      "1 1/2 tazas de chicharrón prensado en salsa roja",
+      "4 chiles guajillo",
+      "1 diente de ajo",
+      "1/4 de cebolla",
+      "1/2 cucharadita de sal",
+      "150 g de manteca de cerdo",
+      "1 cebolla blanca picada",
+      "salsa verde al gusto"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los guajillos, remójalos en agua caliente 10 minutos y lícualos con el ajo, la cebolla, la sal y 1/4 de taza de agua. Cuela.",
+      "Derrite la manteca a fuego bajo y mézclala con la salsa de guajillo. Cocina 3 minutos y mantenla caliente.",
+      "Calienta las tortillas en el comal 15 segundos por lado para que estén flexibles.",
+      "Rellena cada tortilla con 1 cucharada de papa, frijol o chicharrón y dóblala por la mitad.",
+      "Forra una canasta o una olla con un trapo grueso y una bolsa de plástico encima del trapo.",
+      "Acomoda los tacos en capas y báñalos con cucharadas de la manteca con chile caliente, capa por capa.",
+      "Cierra la bolsa y el trapo y deja que suden al menos 30 minutos, hasta que las tortillas estén suaves y brillantes.",
+      "Sirve con cebolla picada y salsa verde."
+    ],
+    "notas": "El «sudado» es el secreto: el calor de la manteca y el encierro los ablanda. Si quedan fríos, caliéntalos 1 minuto en el comal tapados."
+  },
+  "en": {
+    "nombre": "Tacos de canasta (basket tacos)",
+    "intro": "Tacos filled with potato, beans and pressed pork, brushed with chile lard and steamed in a lined basket; the bicycle tacos of Mexico City.",
+    "ingredientes": [
+      "36 small corn tortillas",
+      "2 cups salted mashed potato",
+      "1 1/2 cups thick refried beans",
+      "1 1/2 cups chicharrón prensado in red salsa",
+      "4 guajillo chiles",
+      "1 garlic clove",
+      "1/4 onion",
+      "1/2 teaspoon salt",
+      "150 g pork lard",
+      "1 white onion, chopped",
+      "green salsa to taste"
+    ],
+    "pasos": [
+      "Remove the guajillo stems and seeds, soak in hot water for 10 minutes and blend with the garlic, onion, salt and 1/4 cup of water. Strain.",
+      "Melt the lard over low heat and stir in the guajillo sauce. Cook 3 minutes and keep warm.",
+      "Warm the tortillas on the griddle for 15 seconds per side so they are pliable.",
+      "Fill each tortilla with 1 tablespoon of potato, beans or pork and fold in half.",
+      "Line a basket or pot with a thick towel and a plastic bag on top of the towel.",
+      "Layer the tacos, brushing each layer with spoonfuls of the hot chile lard.",
+      "Close the bag and towel and let them steam for at least 30 minutes, until the tortillas are soft and glossy.",
+      "Serve with chopped onion and green salsa."
+    ],
+    "notas": "The steaming is the secret: the heat of the lard and the closed basket soften them. If they cool, warm them covered on the griddle for 1 minute."
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "caldo-de-camaron",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/caldo-de-camaron.webp",
+  "foto": {
+    "autor": "HuachinangoALaVeracruzana",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huatapecamaron.jpg"
+  },
+  "es": {
+    "nombre": "Caldo de camarón",
+    "intro": "Caldo rojo y picoso de camarón seco y fresco con chile guajillo y verduras; el clásico de mariscos y Cuaresma.",
+    "ingredientes": [
+      "100 g de camarón seco",
+      "500 g de camarón fresco con cáscara",
+      "4 chiles guajillo",
+      "2 chiles chipotles secos o en adobo",
+      "3 jitomates",
+      "1/2 cebolla",
+      "3 dientes de ajo",
+      "2 litros de agua",
+      "2 zanahorias",
+      "2 papas",
+      "1 calabacita",
+      "2 cucharadas de aceite",
+      "1 cucharadita de orégano seco",
+      "1/2 cucharadita de sal",
+      "3 limones"
+    ],
+    "pasos": [
+      "Enjuaga el camarón seco, quítale cabezas y patas y remójalo en 2 tazas de agua caliente 20 minutos.",
+      "Pela el camarón fresco, guarda las cáscaras y cabezas y hiérvelas en el litro y medio de agua restante 15 minutos. Cuela este caldo.",
+      "Quita tallos y semillas a los guajillos y tuéstalos 10 segundos por lado. Remójalos con los chipotles en agua caliente 10 minutos.",
+      "Licúa los chiles con los jitomates, la cebolla, el ajo y la mitad del camarón seco remojado. Cuela.",
+      "Fríe la salsa en el aceite a fuego medio 5 minutos, hasta que cambie a rojo oscuro.",
+      "Añade el caldo colado, el agua del remojo, el resto del camarón seco, la zanahoria y la papa en cubos y el orégano. Cocina 15 minutos.",
+      "Agrega la calabacita en cubos y cocina 5 minutos. Añade el camarón fresco y apaga el fuego en cuanto se ponga rosado, unos 2 minutos.",
+      "Prueba antes de salar: el camarón seco ya es salado. Sirve con limón, cebolla picada y tortillas tostadas."
+    ],
+    "notas": "El camarón fresco va al final para que no quede duro. El caldo de cáscaras es lo que le da el sabor profundo: no lo saltes."
+  },
+  "en": {
+    "nombre": "Mexican shrimp soup",
+    "intro": "A red, spicy broth of dried and fresh shrimp with guajillo chile and vegetables; the seafood and Lenten classic.",
+    "ingredientes": [
+      "100 g dried shrimp",
+      "500 g fresh shell-on shrimp",
+      "4 guajillo chiles",
+      "2 dried chipotle chiles or chipotles in adobo",
+      "3 tomatoes",
+      "1/2 onion",
+      "3 garlic cloves",
+      "2 liters water",
+      "2 carrots",
+      "2 potatoes",
+      "1 zucchini",
+      "2 tablespoons oil",
+      "1 teaspoon dried oregano",
+      "1/2 teaspoon salt",
+      "3 limes"
+    ],
+    "pasos": [
+      "Rinse the dried shrimp, remove heads and legs and soak in 2 cups of hot water for 20 minutes.",
+      "Peel the fresh shrimp, save the shells and heads and boil them in the remaining 1 1/2 liters of water for 15 minutes. Strain this stock.",
+      "Remove the guajillo stems and seeds and toast 10 seconds per side. Soak with the chipotles in hot water for 10 minutes.",
+      "Blend the chiles with the tomatoes, onion, garlic and half the soaked dried shrimp. Strain.",
+      "Fry the sauce in the oil over medium heat for 5 minutes, until it turns dark red.",
+      "Add the strained stock, the soaking water, the rest of the dried shrimp, the diced carrot and potato and the oregano. Cook 15 minutes.",
+      "Add the diced zucchini and cook 5 minutes. Add the fresh shrimp and turn off the heat as soon as they turn pink, about 2 minutes.",
+      "Taste before salting: dried shrimp is already salty. Serve with lime, chopped onion and toasted tortillas."
+    ],
+    "notas": "The fresh shrimp goes in last so it stays tender. The shell stock gives the soup its deep flavor: do not skip it."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "huevos-ahogados",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/huevos-ahogados.webp",
+  "foto": {
+    "autor": "Pequeño mar",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_ahogados.jpg"
+  },
+  "es": {
+    "nombre": "Huevos ahogados",
+    "intro": "Huevos escalfados en una salsa caldosa de jitomate y chile, con un toque de epazote; desayuno casero y reconfortante.",
+    "ingredientes": [
+      "8 huevos",
+      "5 jitomates",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "2 chiles serranos",
+      "2 tazas de caldo de pollo",
+      "1 rama de epazote o 4 de cilantro",
+      "1 cucharadita de sal",
+      "1 cucharada de aceite",
+      "100 g de queso fresco"
+    ],
+    "pasos": [
+      "Cuece los jitomates, la cebolla, el ajo y los chiles en agua hirviendo 8 minutos.",
+      "Lícualos con el caldo y la sal hasta que quede terso.",
+      "Calienta el aceite en una sartén honda y ancha, vierte la salsa y cocina 8 minutos a fuego medio, hasta que tome un color rojo más intenso. Añade el epazote.",
+      "Baja el fuego para que la salsa apenas burbujee. Con una cuchara, haz 8 huecos.",
+      "Casca cada huevo en una taza y deslízalo en un hueco.",
+      "Tapa y cocina 5 a 6 minutos, hasta que la clara esté blanca y firme y la yema siga líquida.",
+      "Sirve en platos hondos con la salsa, queso desmoronado y tortillas o bolillo."
+    ],
+    "notas": "Cascar los huevos primero en una taza evita que se rompan las yemas. Para yemas cocidas, deja 2 minutos más."
+  },
+  "en": {
+    "nombre": "Huevos ahogados (eggs poached in salsa)",
+    "intro": "Eggs poached in a brothy tomato and chile sauce with a touch of epazote; a comforting home breakfast.",
+    "ingredientes": [
+      "8 eggs",
+      "5 tomatoes",
+      "1/4 onion",
+      "2 garlic cloves",
+      "2 serrano chiles",
+      "2 cups chicken broth",
+      "1 sprig epazote or 4 sprigs cilantro",
+      "1 teaspoon salt",
+      "1 tablespoon oil",
+      "100 g queso fresco"
+    ],
+    "pasos": [
+      "Boil the tomatoes, onion, garlic and chiles for 8 minutes.",
+      "Blend with the broth and salt until smooth.",
+      "Heat the oil in a deep, wide skillet, pour in the sauce and cook 8 minutes over medium heat, until it turns a deeper red. Add the epazote.",
+      "Lower the heat so the sauce barely bubbles. Make 8 wells with a spoon.",
+      "Crack each egg into a cup and slide it into a well.",
+      "Cover and cook 5 to 6 minutes, until the whites are set and the yolks still runny.",
+      "Serve in bowls with the sauce, crumbled cheese and tortillas or bolillo."
+    ],
+    "notas": "Cracking the eggs into a cup first keeps the yolks from breaking. For firm yolks, cook 2 more minutes."
+  }
+}
