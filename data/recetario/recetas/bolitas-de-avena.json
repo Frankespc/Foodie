@@ -1,0 +1,54 @@
+{
+  "id": "bolitas-de-avena",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/bolitas-de-avena.webp",
+  "foto": {
+    "autor": "Toa Heftiba",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Energy_Balls_(Unsplash).jpg"
+  },
+  "es": {
+    "nombre": "Bolitas energéticas de avena",
+    "intro": "Bocados de avena, crema de cacahuate y chocolate, sin horno.",
+    "ingredientes": [
+      "1 taza de avena",
+      "1/2 taza de crema de cacahuate",
+      "1/3 de taza de miel",
+      "1/2 taza de chispas de chocolate",
+      "2 cucharadas de semillas de chía"
+    ],
+    "pasos": [
+      "Mezcla todos los ingredientes en un tazón hasta que se integren.",
+      "Refrigera la mezcla 30 minutos para que sea fácil de manejar.",
+      "Forma bolitas del tamaño de una nuez con las manos.",
+      "Guárdalas en la nevera en un recipiente cerrado."
+    ],
+    "notas": "Duran una semana en la nevera."
+  },
+  "en": {
+    "nombre": "Oat energy balls",
+    "intro": "No-bake bites of oats, peanut butter and chocolate.",
+    "ingredientes": [
+      "1 cup rolled oats",
+      "1/2 cup peanut butter",
+      "1/3 cup honey",
+      "1/2 cup chocolate chips",
+      "2 tablespoons chia seeds"
+    ],
+    "pasos": [
+      "Mix all the ingredients in a bowl until combined.",
+      "Chill the mixture for 30 minutes so it is easy to handle.",
+      "Roll into walnut-sized balls with your hands.",
+      "Store in the fridge in a closed container."
+    ],
+    "notas": "They keep for a week in the fridge."
+  }
+}

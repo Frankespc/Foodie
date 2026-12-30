@@ -1,0 +1,52 @@
+{
+  "id": "licuado-de-platano",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 2,
+  "prep": 5,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/licuado-de-platano.webp",
+  "foto": {
+    "autor": "Deepak Official Id",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Banana_Milkshake.jpg"
+  },
+  "es": {
+    "nombre": "Licuado de plátano",
+    "intro": "Plátano, leche, miel y canela batidos: cremoso y listo al momento.",
+    "ingredientes": [
+      "2 plátanos",
+      "2 tazas de leche",
+      "1 cucharada de miel",
+      "1/2 cucharadita de canela",
+      "4 cubos de hielo"
+    ],
+    "pasos": [
+      "Pela los plátanos y córtalos en trozos.",
+      "Licúa todo junto hasta que quede espumoso.",
+      "Sirve enseguida."
+    ],
+    "notas": "Con plátanos congelados queda más espeso, sin necesidad de hielo."
+  },
+  "en": {
+    "nombre": "Banana smoothie",
+    "intro": "Banana, milk, honey and cinnamon blended: creamy and ready in a minute.",
+    "ingredientes": [
+      "2 bananas",
+      "2 cups milk",
+      "1 tablespoon honey",
+      "1/2 teaspoon cinnamon",
+      "4 ice cubes"
+    ],
+    "pasos": [
+      "Peel the bananas and cut them into pieces.",
+      "Blend everything together until frothy.",
+      "Serve right away."
+    ],
+    "notas": "Frozen bananas make it thicker, no ice needed."
+  }
+}

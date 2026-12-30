@@ -1,6 +1,6 @@
-import { state } from './state.js?v=247';
-import { getAllRecipes, putRecipeToDB } from './db.js?v=247';
-import { normalizeText } from './utils.js?v=247';
+import { state } from './state.js?v=248';
+import { getAllRecipes, putRecipeToDB } from './db.js?v=248';
+import { normalizeText } from './utils.js?v=248';
 
 // =========================================================
 // RECETARIO DE FOODIE: recetas propias en español e inglés. Se ven en Buscar
@@ -14,7 +14,7 @@ import { normalizeText } from './utils.js?v=247';
 //   pasos, notas), solo al abrirla. Queda en la caché de la app.
 // =========================================================
 
-const V = '?v=247';
+const V = '?v=248';
 const INDEX_URL = new URL('../data/recetario/indice.json' + V, import.meta.url);
 const recipeUrl = (id) => new URL(`../data/recetario/recetas/${encodeURIComponent(id)}.json${V}`, import.meta.url);
 
@@ -58,6 +58,8 @@ function toRecipe(r, l) {
     servings: r.porciones ? (l === 'en' ? `${r.porciones} servings` : `${r.porciones} porciones`) : '',
     prepTime: minutes(r.prep),
     cookTime: minutes(r.coccion),
+    // 0 minutos: no se cocina (guacamole, gazpacho…); no es un dato que falte.
+    noCook: r.coccion === 0,
     restTime: minutes(r.reposo),
     imagen: r.imagen || '',
     foto: r.foto || null, // autor y licencia de la foto (se citan en la receta)

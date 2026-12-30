@@ -1,0 +1,53 @@
+{
+  "id": "fruta-con-chile",
+  "cocina": "mexicana",
+  "categoria": "Ensalada",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/fruta-con-chile.webp",
+  "foto": {
+    "autor": "Kevin212926",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mango_con_chile.jpg"
+  },
+  "es": {
+    "nombre": "Fruta con chile y limón",
+    "intro": "Mango, pepino y jícama con limón y chile en polvo, como en los puestos de la calle.",
+    "ingredientes": [
+      "1 mango",
+      "1 pepino",
+      "1/2 jícama",
+      "2 limones",
+      "2 cucharaditas de chile en polvo",
+      "sal"
+    ],
+    "pasos": [
+      "Pela la fruta y la verdura y córtalas en bastones.",
+      "Acomódalas en vasos o en un plato.",
+      "Exprime el limón por encima y espolvorea el chile en polvo y un poco de sal."
+    ],
+    "notas": "También va bien con sandía, piña o naranja."
+  },
+  "en": {
+    "nombre": "Fruit with chile and lime",
+    "intro": "Mango, cucumber and jicama with lime and chili powder, like at Mexican street stands.",
+    "ingredientes": [
+      "1 mango",
+      "1 cucumber",
+      "1/2 jicama",
+      "2 limes",
+      "2 teaspoons chili powder",
+      "salt"
+    ],
+    "pasos": [
+      "Peel the fruit and vegetables and cut them into sticks.",
+      "Arrange them in cups or on a plate.",
+      "Squeeze the lime over and sprinkle with chili powder and a little salt."
+    ],
+    "notas": "Watermelon, pineapple or orange work well too."
+  }
+}

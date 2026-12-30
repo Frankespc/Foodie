@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=247';
-import { t } from './i18n.js?v=247';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=247';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=247';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=247';
-import { switchTab, goBack } from './navigation.js?v=247';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=247';
-import { utensilsOfRecipe } from './utensils.js?v=247';
-import { ingredientLines, isSectionLine } from './organizer.js?v=247';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=247';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=247';
-import { stripPreparation } from './cleaner.js?v=247';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=247';
-import { rememberRecent, renderHomeSections } from './home.js?v=247';
-import { buildShareUrl } from './share.js?v=247';
+import { state } from './state.js?v=248';
+import { t } from './i18n.js?v=248';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=248';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=248';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=248';
+import { switchTab, goBack } from './navigation.js?v=248';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=248';
+import { utensilsOfRecipe } from './utensils.js?v=248';
+import { ingredientLines, isSectionLine } from './organizer.js?v=248';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=248';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=248';
+import { stripPreparation } from './cleaner.js?v=248';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=248';
+import { rememberRecent, renderHomeSections } from './home.js?v=248';
+import { buildShareUrl } from './share.js?v=248';
 
 let screenWakeLock = null;
 
@@ -250,9 +250,10 @@ export function openRecipeDetailObject(rec) {
   const label = (text) => { const v = text.trim(); return v.charAt(0).toLocaleUpperCase() + v.slice(1); };
   const metaItems = [
     rec.servings ? formatServings(rec.servings) : label(t('detail_servings', '')),
-    rec.prepTime ? t('detail_prep', rec.prepTime) : label(t('detail_prep', '')),
-    rec.cookTime ? t('detail_cook', rec.cookTime) : label(t('detail_cook', ''))
+    rec.prepTime ? t('detail_prep', rec.prepTime) : label(t('detail_prep', ''))
   ];
+  // Sin cocción (receta de Foodie con 0 minutos): no se muestra.
+  if (!rec.noCook || rec.cookTime) metaItems.push(rec.cookTime ? t('detail_cook', rec.cookTime) : label(t('detail_cook', '')));
   if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
 
   // Receta de «Sorpréndeme»: una línea con por qué salió (solo esa vez)

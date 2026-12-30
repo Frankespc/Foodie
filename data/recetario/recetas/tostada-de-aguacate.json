@@ -1,0 +1,54 @@
+{
+  "id": "tostada-de-aguacate",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 2,
+  "prep": 5,
+  "coccion": 3,
+  "imagen": "data/recetario/fotos/tostada-de-aguacate.webp",
+  "foto": {
+    "autor": "Jami430",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Avocado_toast_with_sesame_seeds.jpg"
+  },
+  "es": {
+    "nombre": "Tostada de aguacate",
+    "intro": "Pan tostado con aguacate, limón y un toque de chile: listo en cinco minutos.",
+    "ingredientes": [
+      "2 rebanadas de pan integral",
+      "1 aguacate",
+      "1/2 limón",
+      "sal",
+      "pimienta negra",
+      "1 pizca de hojuelas de chile"
+    ],
+    "pasos": [
+      "Tuesta el pan.",
+      "Machaca el aguacate con el jugo del limón, sal y pimienta.",
+      "Úntalo sobre el pan y termina con las hojuelas de chile."
+    ],
+    "notas": "Con un huevo encima se convierte en desayuno completo."
+  },
+  "en": {
+    "nombre": "Avocado toast",
+    "intro": "Toast with avocado, lime and a hint of chile: ready in five minutes.",
+    "ingredientes": [
+      "2 slices whole wheat bread",
+      "1 avocado",
+      "1/2 lime",
+      "salt",
+      "black pepper",
+      "1 pinch chili flakes"
+    ],
+    "pasos": [
+      "Toast the bread.",
+      "Mash the avocado with the lime juice, salt and pepper.",
+      "Spread it on the toast and finish with the chili flakes."
+    ],
+    "notas": "Top it with an egg for a full breakfast."
+  }
+}
