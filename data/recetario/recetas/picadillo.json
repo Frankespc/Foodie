@@ -1,0 +1,66 @@
+{
+  "id": "picadillo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/picadillo.webp",
+  "foto": {
+    "autor": "El Mono Español",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Picadillo_a_la_habanera_(edit).jpg"
+  },
+  "es": {
+    "nombre": "Picadillo",
+    "intro": "Carne molida guisada con papa, zanahoria y jitomate; sencillo, rendidor y de todos los días.",
+    "ingredientes": [
+      "500 g de carne molida de res",
+      "2 papas",
+      "2 zanahorias",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1/2 taza de chícharos",
+      "2 cucharadas de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta las papas y las zanahorias en cubos pequeños.",
+      "Licúa los jitomates con la cebolla y el ajo.",
+      "Dora la carne en el aceite, deshaciéndola con una cuchara.",
+      "Añade la salsa, las papas, las zanahorias, los chícharos, sal y pimienta.",
+      "Tapa y cocina 20 minutos a fuego bajo, hasta que las verduras estén suaves."
+    ],
+    "notas": "Sirve con arroz, en tacos o para rellenar chiles."
+  },
+  "en": {
+    "nombre": "Picadillo",
+    "intro": "Ground beef stewed with potato, carrot and tomato; simple, filling, everyday food.",
+    "ingredientes": [
+      "500 g ground beef",
+      "2 potatoes",
+      "2 carrots",
+      "3 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1/2 cup peas",
+      "2 tablespoons oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Cut the potatoes and carrots into small cubes.",
+      "Blend the tomatoes with the onion and garlic.",
+      "Brown the beef in the oil, breaking it up with a spoon.",
+      "Add the sauce, potatoes, carrots, peas, salt and pepper.",
+      "Cover and cook 20 minutes on low, until the vegetables are tender."
+    ],
+    "notas": "Serve with rice, in tacos or to stuff chiles."
+  }
+}

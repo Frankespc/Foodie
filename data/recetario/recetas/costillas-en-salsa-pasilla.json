@@ -1,0 +1,57 @@
+{
+  "id": "costillas-en-salsa-pasilla",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 60,
+  "es": {
+    "nombre": "Costillas de cerdo en chile pasilla",
+    "intro": "Costillitas de cerdo doradas y cocidas en una salsa oscura de chile pasilla y jitomate.",
+    "ingredientes": [
+      "1 kg de costillas de cerdo",
+      "5 chiles pasilla",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/2 cucharadita de comino",
+      "1 taza de agua",
+      "2 cucharadas de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Corta las costillas en piezas, sálalas y dóralas en el aceite.",
+      "Quita venas y semillas a los chiles, tuéstalos un momento y remójalos en agua caliente 15 minutos.",
+      "Licúa los chiles con los jitomates, la cebolla, el ajo, el comino y el agua.",
+      "Vierte la salsa sobre las costillas y llévala a hervor.",
+      "Tapa y cocina 45 minutos a fuego bajo, hasta que la carne esté suave."
+    ],
+    "notas": "Añade papas en cubos los últimos 20 minutos."
+  },
+  "en": {
+    "nombre": "Pork ribs in pasilla chile sauce",
+    "intro": "Pork ribs browned and simmered in a dark pasilla chile and tomato sauce.",
+    "ingredientes": [
+      "1 kg pork ribs",
+      "5 pasilla chiles",
+      "3 tomatoes",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/2 teaspoon cumin",
+      "1 cup water",
+      "2 tablespoons oil",
+      "salt"
+    ],
+    "pasos": [
+      "Cut the ribs into pieces, salt them and brown in the oil.",
+      "Remove the chile veins and seeds, toast briefly and soak in hot water for 15 minutes.",
+      "Blend the chiles with the tomatoes, onion, garlic, cumin and water.",
+      "Pour the sauce over the ribs and bring to a boil.",
+      "Cover and simmer 45 minutes on low, until tender."
+    ],
+    "notas": "Add diced potatoes for the last 20 minutes."
+  }
+}

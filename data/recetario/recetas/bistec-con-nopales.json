@@ -1,0 +1,64 @@
+{
+  "id": "bistec-con-nopales",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/bistec-con-nopales.webp",
+  "foto": {
+    "autor": "DeyMonHer",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Picadillo_con_nopales.jpg"
+  },
+  "es": {
+    "nombre": "Bistec con nopales",
+    "intro": "Bistec de res guisado con nopales y salsa de jitomate con chile.",
+    "ingredientes": [
+      "600 g de bistec de res",
+      "4 nopales",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "2 chiles serranos",
+      "2 cucharadas de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta los nopales en tiras, cuécelos en agua con sal 10 minutos y enjuágalos.",
+      "Corta la carne en tiras, salpimiéntala y dórala en el aceite.",
+      "Añade la cebolla, el ajo y los chiles picados y cocina 2 minutos.",
+      "Agrega el jitomate picado y cocina 5 minutos.",
+      "Incorpora los nopales y cocina 5 minutos más."
+    ],
+    "notas": "Enjuagar los nopales después de cocerlos les quita la baba."
+  },
+  "en": {
+    "nombre": "Steak with nopales",
+    "intro": "Beef steak stewed with cactus paddles and a tomato and chile sauce.",
+    "ingredientes": [
+      "600 g beef steak",
+      "4 nopales (cactus paddles)",
+      "3 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "2 serrano chiles",
+      "2 tablespoons oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Cut the nopales into strips, boil in salted water for 10 minutes and rinse.",
+      "Cut the beef into strips, season with salt and pepper and brown in the oil.",
+      "Add the chopped onion, garlic and chiles and cook 2 minutes.",
+      "Add the chopped tomato and cook 5 minutes.",
+      "Stir in the nopales and cook 5 more minutes."
+    ],
+    "notas": "Rinsing the nopales after boiling removes their slime."
+  }
+}

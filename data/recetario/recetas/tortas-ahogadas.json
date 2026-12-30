@@ -1,0 +1,69 @@
+{
+  "id": "tortas-ahogadas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/tortas-ahogadas.webp",
+  "foto": {
+    "autor": "El Gran Dee",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Torta_Ahogada_%26_Radish.jpg"
+  },
+  "es": {
+    "nombre": "Tortas ahogadas",
+    "intro": "Birote relleno de carnitas, bañado en salsa de jitomate y picante de chile de árbol; el orgullo de Guadalajara.",
+    "ingredientes": [
+      "4 birotes o bolillos",
+      "500 g de carnitas",
+      "1 taza de frijoles refritos",
+      "5 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1/2 cucharadita de orégano",
+      "15 chiles de árbol",
+      "2 cucharadas de vinagre",
+      "sal",
+      "1 cebolla morada",
+      "2 limones"
+    ],
+    "pasos": [
+      "Cuece los jitomates con la cebolla y el ajo 10 minutos y lícualos con el orégano y sal; esta es la salsa suave.",
+      "Tuesta los chiles de árbol y lícualos con el vinagre, un poco de agua y sal; esta es la salsa picante.",
+      "Abre los panes, úntalos con frijoles y rellénalos de carnitas.",
+      "Báñalos por completo con la salsa de jitomate caliente y añade salsa picante al gusto.",
+      "Sirve con cebolla morada en rodajas con limón."
+    ],
+    "notas": "El birote salado aguanta la salsa sin deshacerse; el bolillo es la mejor alternativa."
+  },
+  "en": {
+    "nombre": "Tortas ahogadas (drowned sandwiches)",
+    "intro": "Crusty rolls filled with carnitas, drowned in tomato sauce and fiery árbol chile; Guadalajara's pride.",
+    "ingredientes": [
+      "4 birote or bolillo rolls",
+      "500 g carnitas",
+      "1 cup refried beans",
+      "5 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1/2 teaspoon oregano",
+      "15 árbol chiles",
+      "2 tablespoons vinegar",
+      "salt",
+      "1 red onion",
+      "2 limes"
+    ],
+    "pasos": [
+      "Simmer the tomatoes with the onion and garlic for 10 minutes and blend with the oregano and salt; this is the mild sauce.",
+      "Toast the árbol chiles and blend with the vinegar, a little water and salt; this is the hot sauce.",
+      "Split the rolls, spread with beans and fill with carnitas.",
+      "Drown them completely in the hot tomato sauce and add hot sauce to taste.",
+      "Serve with sliced red onion and lime."
+    ],
+    "notas": "Salty birote holds the sauce without falling apart; bolillo is the best alternative."
+  }
+}

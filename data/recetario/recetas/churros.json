@@ -1,0 +1,63 @@
+{
+  "id": "churros",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/churros.webp",
+  "foto": {
+    "autor": "David Zarco",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mexican_churro.jpg"
+  },
+  "es": {
+    "nombre": "Churros con azúcar y canela",
+    "intro": "Masa frita crujiente por fuera y suave por dentro, revolcada en azúcar con canela.",
+    "ingredientes": [
+      "1 taza de agua",
+      "2 cucharadas de mantequilla",
+      "1 cucharada de azúcar",
+      "1 pizca de sal",
+      "1 taza de harina",
+      "1 huevo",
+      "1/2 taza de azúcar para revolcar",
+      "1 cucharadita de canela en polvo",
+      "aceite para freír"
+    ],
+    "pasos": [
+      "Hierve el agua con la mantequilla, el azúcar y la sal.",
+      "Retira del fuego, añade la harina de golpe y mezcla hasta formar una bola.",
+      "Deja entibiar 5 minutos e incorpora el huevo hasta que la masa quede lisa.",
+      "Pásala a una manga con duya de estrella y fríe tiras de 10 cm en aceite a 180 °C hasta que se doren.",
+      "Escúrrelos y revuélcalos en el azúcar mezclada con la canela."
+    ],
+    "notas": "Acompáñalos con chocolate caliente o cajeta."
+  },
+  "en": {
+    "nombre": "Churros with cinnamon sugar",
+    "intro": "Fried dough, crisp outside and soft inside, rolled in cinnamon sugar.",
+    "ingredientes": [
+      "1 cup water",
+      "2 tablespoons butter",
+      "1 tablespoon sugar",
+      "1 pinch salt",
+      "1 cup flour",
+      "1 egg",
+      "1/2 cup sugar for coating",
+      "1 teaspoon ground cinnamon",
+      "oil for frying"
+    ],
+    "pasos": [
+      "Bring the water to a boil with the butter, sugar and salt.",
+      "Take off the heat, add the flour all at once and stir into a ball.",
+      "Cool 5 minutes and beat in the egg until smooth.",
+      "Pipe 10 cm strips through a star tip into oil at 180 °C (350 °F) and fry until golden.",
+      "Drain and roll in the sugar mixed with cinnamon."
+    ],
+    "notas": "Serve with hot chocolate or cajeta."
+  }
+}

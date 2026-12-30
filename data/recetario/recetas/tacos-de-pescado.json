@@ -1,0 +1,70 @@
+{
+  "id": "tacos-de-pescado",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/tacos-de-pescado.webp",
+  "foto": {
+    "autor": "Alejandra Mendoza Santillan",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_de_pescado_estilo_Ensenada.jpg"
+  },
+  "es": {
+    "nombre": "Tacos de pescado estilo Baja",
+    "intro": "Pescado capeado y crujiente en tortilla, con col, crema y salsa; el clásico de Ensenada.",
+    "ingredientes": [
+      "500 g de filete de pescado blanco",
+      "1 taza de harina",
+      "1 taza de cerveza fría",
+      "1 cucharadita de mostaza",
+      "sal",
+      "aceite para freír",
+      "8 tortillas de maíz",
+      "2 tazas de col rallada",
+      "1/2 taza de crema",
+      "2 cucharadas de mayonesa",
+      "2 limones",
+      "salsa al gusto"
+    ],
+    "pasos": [
+      "Corta el pescado en tiras y sálalo.",
+      "Mezcla la harina, la cerveza, la mostaza y sal hasta tener un capeado espeso.",
+      "Pasa el pescado por el capeado y fríelo en aceite caliente hasta que se dore.",
+      "Mezcla la crema con la mayonesa y el jugo de un limón.",
+      "Sirve en tortillas calientes con col, la crema y salsa."
+    ],
+    "notas": "El agua mineral muy fría funciona en lugar de la cerveza."
+  },
+  "en": {
+    "nombre": "Baja fish tacos",
+    "intro": "Crispy battered fish in tortillas with cabbage, cream sauce and salsa; the Ensenada classic.",
+    "ingredientes": [
+      "500 g white fish fillet",
+      "1 cup flour",
+      "1 cup cold beer",
+      "1 teaspoon mustard",
+      "salt",
+      "oil for frying",
+      "8 corn tortillas",
+      "2 cups shredded cabbage",
+      "1/2 cup Mexican crema",
+      "2 tablespoons mayonnaise",
+      "2 limes",
+      "salsa to taste"
+    ],
+    "pasos": [
+      "Cut the fish into strips and salt it.",
+      "Mix the flour, beer, mustard and salt into a thick batter.",
+      "Dip the fish in the batter and fry in hot oil until golden.",
+      "Mix the crema with the mayonnaise and the juice of one lime.",
+      "Serve in warm tortillas with cabbage, the cream sauce and salsa."
+    ],
+    "notas": "Very cold sparkling water works instead of beer."
+  }
+}

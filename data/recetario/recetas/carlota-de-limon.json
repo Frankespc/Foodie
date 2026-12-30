@@ -1,0 +1,54 @@
+{
+  "id": "carlota-de-limon",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 0,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/carlota-de-limon.webp",
+  "foto": {
+    "autor": "PapiPijuan",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Carlota_de_Lim%C3%B3n_2.jpg"
+  },
+  "es": {
+    "nombre": "Carlota de limón",
+    "intro": "Postre frío de galletas María en capas con crema de leche condensada y limón; sin horno.",
+    "ingredientes": [
+      "1 lata de leche condensada",
+      "1 lata de leche evaporada",
+      "1/2 taza de jugo de limón",
+      "2 paquetes de galletas María",
+      "1 limón para rallar"
+    ],
+    "pasos": [
+      "Licúa la leche condensada con la evaporada.",
+      "Añade el jugo de limón poco a poco con la licuadora en marcha, hasta que espese.",
+      "En un molde, alterna capas de galletas y crema, terminando con crema.",
+      "Ralla la cáscara del limón por encima.",
+      "Refrigera al menos 4 horas."
+    ],
+    "notas": "Mejor de un día para otro."
+  },
+  "en": {
+    "nombre": "Lemon carlota",
+    "intro": "Icebox dessert of Maria cookies layered with condensed milk and lime cream; no baking.",
+    "ingredientes": [
+      "1 can sweetened condensed milk",
+      "1 can evaporated milk",
+      "1/2 cup lime juice",
+      "2 packs Maria cookies",
+      "1 lime for zesting"
+    ],
+    "pasos": [
+      "Blend the condensed milk with the evaporated milk.",
+      "Add the lime juice little by little with the blender running, until thick.",
+      "In a dish, alternate layers of cookies and cream, ending with cream.",
+      "Zest the lime over the top.",
+      "Chill at least 4 hours."
+    ],
+    "notas": "Best made the day before."
+  }
+}

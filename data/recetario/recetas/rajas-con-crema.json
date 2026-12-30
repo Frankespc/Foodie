@@ -1,0 +1,62 @@
+{
+  "id": "rajas-con-crema",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/rajas-con-crema.webp",
+  "foto": {
+    "autor": "Ralf Peter Reimann",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Rajas_con_Crema.jpg"
+  },
+  "es": {
+    "nombre": "Rajas poblanas con crema",
+    "intro": "Tiras de chile poblano asado con elote y cebolla en crema; suaves y llenas de sabor.",
+    "ingredientes": [
+      "4 chiles poblanos",
+      "1 taza de granos de elote",
+      "1/2 cebolla",
+      "1 diente de ajo",
+      "1 taza de crema",
+      "100 g de queso manchego",
+      "1 cucharada de mantequilla",
+      "sal"
+    ],
+    "pasos": [
+      "Asa los chiles, déjalos sudar en una bolsa 10 minutos, pélalos, quítales las semillas y córtalos en tiras.",
+      "Sofríe la cebolla en plumas y el ajo en la mantequilla 3 minutos.",
+      "Añade las rajas y el elote y cocina 3 minutos.",
+      "Agrega la crema y sal y cocina 5 minutos a fuego bajo.",
+      "Termina con el queso rallado y deja que se derrita."
+    ],
+    "notas": "Sirve en tacos, con arroz o con pollo deshebrado."
+  },
+  "en": {
+    "nombre": "Poblano strips in cream",
+    "intro": "Roasted poblano chile strips with corn and onion in cream; mild and full of flavor.",
+    "ingredientes": [
+      "4 poblano chiles",
+      "1 cup corn kernels",
+      "1/2 onion",
+      "1 garlic clove",
+      "1 cup Mexican crema",
+      "100 g manchego cheese",
+      "1 tablespoon butter",
+      "salt"
+    ],
+    "pasos": [
+      "Roast the chiles, sweat them in a bag for 10 minutes, peel, seed and cut into strips.",
+      "Sauté the sliced onion and garlic in the butter for 3 minutes.",
+      "Add the poblano strips and corn and cook 3 minutes.",
+      "Add the crema and salt and cook 5 minutes on low.",
+      "Finish with the grated cheese and let it melt."
+    ],
+    "notas": "Serve in tacos, with rice or with shredded chicken."
+  }
+}

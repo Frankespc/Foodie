@@ -1,4 +1,4 @@
-import { state } from './state.js?v=252';
+import { state } from './state.js?v=257';
 
 export const I18N = {
   es: {
@@ -51,6 +51,7 @@ export const I18N = {
     filter_main: 'Platos',
     cat_salad: 'Ensalada',
     cat_dessert: 'Postre',
+    cat_drink: 'Bebida',
     btn_cooking_mode: 'Modo cocina',
     cook_tab_ings: 'Ingredientes',
     cook_tab_steps: 'Pasos',
@@ -161,6 +162,7 @@ export const I18N = {
     group_main: 'PLATOS FUERTES',
     group_salad: 'ENSALADAS',
     group_dessert: 'POSTRES',
+    group_drink: 'BEBIDAS',
     group_web: 'SUGERENCIAS EN INTERNET',
     group_results: 'EN TU RECETARIO',
     search_match: 'Coincide con',
@@ -275,6 +277,7 @@ export const I18N = {
     empty_cat_main: 'Aún no tienes platos fuertes guardados',
     empty_cat_salad: 'Aún no tienes ensaladas guardadas',
     empty_cat_dessert: 'Aún no tienes postres guardados',
+    empty_cat_drink: 'Aún no tienes bebidas guardadas',
     btn_see_all: 'Ver todas',
     no_recipes_desc: 'Prueba buscando otro platillo o ingrediente arriba, o guarda una receta nueva.',
     no_pantry_title: 'Sin ingredientes en Groceries',
@@ -383,6 +386,7 @@ export const I18N = {
     filter_main: 'Mains',
     cat_salad: 'Salads',
     cat_dessert: 'Desserts',
+    cat_drink: 'Drinks',
     btn_cooking_mode: 'Cooking mode',
     cook_tab_ings: 'Ingredients',
     cook_tab_steps: 'Steps',
@@ -493,6 +497,7 @@ export const I18N = {
     group_main: 'MAINS',
     group_salad: 'SALADS',
     group_dessert: 'DESSERTS',
+    group_drink: 'DRINKS',
     group_web: 'WEB SUGGESTIONS',
     group_results: 'IN YOUR COOKBOOK',
     search_match: 'Matches',
@@ -607,6 +612,7 @@ export const I18N = {
     empty_cat_main: 'No mains saved yet',
     empty_cat_salad: 'No salads saved yet',
     empty_cat_dessert: 'No desserts saved yet',
+    empty_cat_drink: 'No drinks saved yet',
     btn_see_all: 'See all',
     no_recipes_desc: 'Try searching another dish or ingredient above, or add a new recipe.',
     no_pantry_title: 'No items in Groceries',

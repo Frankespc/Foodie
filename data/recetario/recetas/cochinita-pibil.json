@@ -1,0 +1,71 @@
+{
+  "id": "cochinita-pibil",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 180,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/cochinita-pibil.webp",
+  "foto": {
+    "autor": "El Nuevo Doge",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cochinita_pibil,_Mazatl%C3%A1n,_22_de_marzo_de_2023.jpg"
+  },
+  "es": {
+    "nombre": "Cochinita pibil",
+    "intro": "Cerdo marinado en achiote y naranja agria, cocido lento hasta deshacerse; clásico de Yucatán.",
+    "ingredientes": [
+      "1.5 kg de pierna o paleta de cerdo",
+      "100 g de pasta de achiote",
+      "1 taza de jugo de naranja agria",
+      "4 dientes de ajo",
+      "1 cucharadita de comino",
+      "1 cucharadita de orégano",
+      "sal",
+      "2 hojas de plátano",
+      "1 cebolla morada",
+      "2 limones",
+      "1 chile habanero"
+    ],
+    "pasos": [
+      "Licúa el achiote con el jugo de naranja, el ajo, el comino, el orégano y sal.",
+      "Corta el cerdo en trozos grandes, cúbrelo con la marinada y deja reposar al menos 4 horas en la nevera.",
+      "Forra una olla o refractario con las hojas de plátano, pon la carne con la marinada y envuélvela.",
+      "Tapa y hornea a 160 °C durante 3 horas, hasta que la carne se deshaga.",
+      "Mientras, corta la cebolla en plumas y el habanero en rodajas finas y mézclalos con el jugo de limón y sal.",
+      "Deshebra la carne en su jugo y sirve en tacos con la cebolla encurtida."
+    ],
+    "notas": "Sin naranja agria: mezcla jugo de naranja dulce con jugo de limón a partes iguales."
+  },
+  "en": {
+    "nombre": "Cochinita pibil",
+    "intro": "Pork marinated in achiote and sour orange, slow-cooked until it falls apart; a Yucatán classic.",
+    "ingredientes": [
+      "1.5 kg pork leg or shoulder",
+      "100 g achiote paste",
+      "1 cup sour orange juice",
+      "4 garlic cloves",
+      "1 teaspoon cumin",
+      "1 teaspoon oregano",
+      "salt",
+      "2 banana leaves",
+      "1 red onion",
+      "2 limes",
+      "1 habanero chile"
+    ],
+    "pasos": [
+      "Blend the achiote with the orange juice, garlic, cumin, oregano and salt.",
+      "Cut the pork into large chunks, cover with the marinade and refrigerate for at least 4 hours.",
+      "Line a pot or baking dish with the banana leaves, add the meat and marinade and wrap it up.",
+      "Cover and bake at 160 °C (320 °F) for 3 hours, until the meat falls apart.",
+      "Meanwhile, slice the onion thinly and the habanero into thin rings and toss with the lime juice and salt.",
+      "Shred the meat in its juices and serve in tacos with the pickled onion."
+    ],
+    "notas": "No sour orange: mix equal parts sweet orange juice and lime juice."
+  }
+}

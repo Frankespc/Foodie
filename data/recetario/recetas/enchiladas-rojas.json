@@ -1,0 +1,72 @@
+{
+  "id": "enchiladas-rojas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/enchiladas-rojas.webp",
+  "foto": {
+    "autor": "Dahyana Yasada R. R.",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_con_salsa_roja.jpg"
+  },
+  "es": {
+    "nombre": "Enchiladas rojas",
+    "intro": "Tortillas bañadas en salsa de chile guajillo, rellenas de pollo y cubiertas de crema y queso.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "2 tazas de pollo cocido y deshebrado",
+      "5 chiles guajillo",
+      "2 chiles ancho",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 taza de caldo de pollo",
+      "4 cucharadas de aceite",
+      "sal",
+      "1/2 taza de crema",
+      "100 g de queso fresco",
+      "2 tazas de lechuga picada"
+    ],
+    "pasos": [
+      "Quita venas y semillas a los chiles y remójalos en agua caliente 15 minutos.",
+      "Lícualos con los jitomates, la cebolla, el ajo, el caldo y sal, y fríe la salsa en una cucharada de aceite 5 minutos.",
+      "Pasa las tortillas por el aceite caliente unos segundos.",
+      "Báñalas en la salsa, rellénalas de pollo y enróllalas.",
+      "Sirve con más salsa, crema, queso, lechuga y cebolla."
+    ],
+    "notas": "Sin pollo, rellénalas solo de queso."
+  },
+  "en": {
+    "nombre": "Red enchiladas",
+    "intro": "Tortillas dipped in guajillo chile sauce, filled with chicken and topped with cream and cheese.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "2 cups cooked shredded chicken",
+      "5 guajillo chiles",
+      "2 ancho chiles",
+      "2 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 cup chicken broth",
+      "4 tablespoons oil",
+      "salt",
+      "1/2 cup Mexican crema",
+      "100 g queso fresco",
+      "2 cups shredded lettuce"
+    ],
+    "pasos": [
+      "Remove the chile veins and seeds and soak in hot water for 15 minutes.",
+      "Blend with the tomatoes, onion, garlic, broth and salt, and fry the sauce in a tablespoon of oil for 5 minutes.",
+      "Dip the tortillas in hot oil for a few seconds.",
+      "Coat them in the sauce, fill with chicken and roll up.",
+      "Serve with more sauce, crema, cheese, lettuce and onion."
+    ],
+    "notas": "For a meatless version, fill them with cheese only."
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "enfrijoladas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/enfrijoladas.webp",
+  "foto": {
+    "autor": "Dahyana Yasada R. R.",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enfrijoladas_con_queso.jpg"
+  },
+  "es": {
+    "nombre": "Enfrijoladas",
+    "intro": "Tortillas bañadas en salsa de frijol, dobladas con queso y servidas con crema y cebolla.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "2 tazas de frijoles negros cocidos con su caldo",
+      "1 chile chipotle en adobo",
+      "1/4 de cebolla",
+      "4 cucharadas de aceite",
+      "sal",
+      "150 g de queso fresco",
+      "1/2 taza de crema"
+    ],
+    "pasos": [
+      "Licúa los frijoles con su caldo, el chipotle y sal hasta tener una salsa ligera.",
+      "Calienta la salsa en una sartén con una cucharada de aceite.",
+      "Pasa las tortillas por aceite caliente unos segundos.",
+      "Báñalas en la salsa de frijol, rellénalas de queso y dóblalas.",
+      "Sirve con más salsa, crema, queso y cebolla picada."
+    ],
+    "notas": "Con huevo estrellado encima son un desayuno completo."
+  },
+  "en": {
+    "nombre": "Enfrijoladas",
+    "intro": "Tortillas dipped in bean sauce, folded with cheese and served with cream and onion.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "2 cups cooked black beans with their broth",
+      "1 chipotle chile in adobo",
+      "1/4 onion",
+      "4 tablespoons oil",
+      "salt",
+      "150 g queso fresco",
+      "1/2 cup Mexican crema"
+    ],
+    "pasos": [
+      "Blend the beans with their broth, the chipotle and salt into a light sauce.",
+      "Heat the sauce in a skillet with a tablespoon of oil.",
+      "Dip the tortillas in hot oil for a few seconds.",
+      "Coat them in the bean sauce, fill with cheese and fold.",
+      "Serve with more sauce, crema, cheese and chopped onion."
+    ],
+    "notas": "Top with a fried egg for a full breakfast."
+  }
+}

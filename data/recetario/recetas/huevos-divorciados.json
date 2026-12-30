@@ -1,0 +1,61 @@
+{
+  "id": "huevos-divorciados",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/huevos-divorciados.webp",
+  "foto": {
+    "autor": "Lunita28mx",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_divorciados_1.jpg"
+  },
+  "es": {
+    "nombre": "Huevos divorciados",
+    "intro": "Dos huevos estrellados, uno con salsa roja y otro con salsa verde, separados por frijoles.",
+    "ingredientes": [
+      "4 huevos",
+      "4 tortillas de maíz",
+      "1/2 taza de salsa roja",
+      "1/2 taza de salsa verde",
+      "1 taza de frijoles refritos",
+      "2 cucharadas de aceite",
+      "sal",
+      "50 g de queso fresco"
+    ],
+    "pasos": [
+      "Calienta los frijoles y las dos salsas por separado.",
+      "Pasa las tortillas por aceite caliente y acomoda dos en cada plato.",
+      "Fríe los huevos estrellados con sal.",
+      "Pon un huevo sobre cada tortilla.",
+      "Baña uno con salsa roja y otro con salsa verde, pon frijoles en medio y espolvorea el queso."
+    ],
+    "notas": "Acompaña con chilaquiles o papas fritas."
+  },
+  "en": {
+    "nombre": "Huevos divorciados (divorced eggs)",
+    "intro": "Two fried eggs, one with red salsa and one with green, separated by beans.",
+    "ingredientes": [
+      "4 eggs",
+      "4 corn tortillas",
+      "1/2 cup red salsa",
+      "1/2 cup green salsa",
+      "1 cup refried beans",
+      "2 tablespoons oil",
+      "salt",
+      "50 g queso fresco"
+    ],
+    "pasos": [
+      "Warm the beans and both salsas separately.",
+      "Dip the tortillas in hot oil and place two on each plate.",
+      "Fry the eggs sunny side up with salt.",
+      "Place one egg on each tortilla.",
+      "Cover one with red salsa and the other with green, put beans in between and sprinkle with cheese."
+    ],
+    "notas": "Serve with chilaquiles or fried potatoes."
+  }
+}

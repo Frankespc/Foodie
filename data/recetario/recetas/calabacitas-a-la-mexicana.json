@@ -1,0 +1,58 @@
+{
+  "id": "calabacitas-a-la-mexicana",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Calabacitas a la mexicana",
+    "intro": "Calabacitas guisadas con jitomate, elote y chile, terminadas con queso fresco.",
+    "ingredientes": [
+      "4 calabacitas",
+      "1 taza de granos de elote",
+      "2 jitomates",
+      "1/2 cebolla",
+      "1 diente de ajo",
+      "1 chile serrano",
+      "2 cucharadas de aceite",
+      "sal",
+      "100 g de queso fresco"
+    ],
+    "pasos": [
+      "Corta las calabacitas en cubos y pica el jitomate, la cebolla, el ajo y el chile.",
+      "Sofríe la cebolla, el ajo y el chile en el aceite 3 minutos.",
+      "Añade el jitomate y cocina 5 minutos.",
+      "Agrega las calabacitas, el elote y sal; tapa y cocina 10 minutos, hasta que estén tiernas.",
+      "Sirve con el queso desmoronado por encima."
+    ],
+    "notas": "Va bien como guarnición o en tacos con tortillas calientes."
+  },
+  "en": {
+    "nombre": "Mexican-style zucchini",
+    "intro": "Zucchini stewed with tomato, corn and chile, finished with queso fresco.",
+    "ingredientes": [
+      "4 zucchini",
+      "1 cup corn kernels",
+      "2 tomatoes",
+      "1/2 onion",
+      "1 garlic clove",
+      "1 serrano chile",
+      "2 tablespoons oil",
+      "salt",
+      "100 g queso fresco"
+    ],
+    "pasos": [
+      "Dice the zucchini and chop the tomato, onion, garlic and chile.",
+      "Sauté the onion, garlic and chile in the oil for 3 minutes.",
+      "Add the tomato and cook 5 minutes.",
+      "Add the zucchini, corn and salt; cover and cook 10 minutes, until tender.",
+      "Serve topped with crumbled cheese."
+    ],
+    "notas": "Great as a side or in tacos with warm tortillas."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "alambre-de-res",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/alambre-de-res.webp",
+  "foto": {
+    "autor": "Saloca",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alambre.JPG"
+  },
+  "es": {
+    "nombre": "Alambre de res",
+    "intro": "Res, tocino, pimientos y cebolla salteados y cubiertos de queso derretido, para tacos.",
+    "ingredientes": [
+      "500 g de bistec de res",
+      "150 g de tocino",
+      "1 pimiento verde",
+      "1 pimiento rojo",
+      "1 cebolla",
+      "200 g de queso Oaxaca",
+      "sal",
+      "pimienta",
+      "12 tortillas de maíz"
+    ],
+    "pasos": [
+      "Corta la carne, el tocino, los pimientos y la cebolla en cuadros.",
+      "Dora el tocino en una sartén grande.",
+      "Añade la carne salpimentada y cocina 5 minutos a fuego alto.",
+      "Agrega los pimientos y la cebolla y saltea 5 minutos.",
+      "Cubre con el queso deshebrado, tapa hasta que se derrita y sirve con tortillas calientes."
+    ],
+    "notas": "Prueba con piña asada o champiñones."
+  },
+  "en": {
+    "nombre": "Beef alambre",
+    "intro": "Beef, bacon, peppers and onion sautéed and topped with melted cheese, for tacos.",
+    "ingredientes": [
+      "500 g beef steak",
+      "150 g bacon",
+      "1 green bell pepper",
+      "1 red bell pepper",
+      "1 onion",
+      "200 g Oaxaca cheese",
+      "salt",
+      "pepper",
+      "12 corn tortillas"
+    ],
+    "pasos": [
+      "Cut the beef, bacon, peppers and onion into squares.",
+      "Brown the bacon in a large skillet.",
+      "Add the seasoned beef and cook 5 minutes over high heat.",
+      "Add the peppers and onion and sauté 5 minutes.",
+      "Top with the pulled cheese, cover until melted and serve with warm tortillas."
+    ],
+    "notas": "Try it with grilled pineapple or mushrooms."
+  }
+}

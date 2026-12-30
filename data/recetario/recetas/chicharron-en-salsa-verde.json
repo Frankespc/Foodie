@@ -1,0 +1,63 @@
+{
+  "id": "chicharron-en-salsa-verde",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/chicharron-en-salsa-verde.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicharr%C3%B3n_en_salsa_verde.jpg"
+  },
+  "es": {
+    "nombre": "Chicharrón en salsa verde",
+    "intro": "Chicharrón de cerdo que se ablanda en salsa de tomate verde; el guisado de fonda por excelencia.",
+    "ingredientes": [
+      "250 g de chicharrón de cerdo",
+      "8 tomates verdes",
+      "2 chiles serranos",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/4 de taza de cilantro",
+      "1 taza de agua",
+      "2 cucharadas de aceite",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece los tomates y los chiles en agua 5 minutos.",
+      "Lícualos con la cebolla, el ajo, el cilantro, el agua y sal.",
+      "Fríe la salsa en el aceite 5 minutos.",
+      "Añade el chicharrón en trozos y cocina 10 minutos a fuego bajo, hasta que se ablande.",
+      "Sirve con frijoles y tortillas."
+    ],
+    "notas": "Con salsa roja de guajillo y jitomate se hace igual."
+  },
+  "en": {
+    "nombre": "Pork rinds in green salsa",
+    "intro": "Pork cracklings softened in a tomatillo sauce; the quintessential fonda stew.",
+    "ingredientes": [
+      "250 g pork cracklings",
+      "8 tomatillos",
+      "2 serrano chiles",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/4 cup cilantro",
+      "1 cup water",
+      "2 tablespoons oil",
+      "salt"
+    ],
+    "pasos": [
+      "Boil the tomatillos and chiles for 5 minutes.",
+      "Blend with the onion, garlic, cilantro, water and salt.",
+      "Fry the sauce in the oil for 5 minutes.",
+      "Add the cracklings in pieces and simmer 10 minutes on low, until softened.",
+      "Serve with beans and tortillas."
+    ],
+    "notas": "Make it the same way with a red guajillo and tomato salsa."
+  }
+}

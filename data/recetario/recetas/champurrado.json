@@ -1,0 +1,56 @@
+{
+  "id": "champurrado",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 5,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/champurrado.webp",
+  "foto": {
+    "autor": "Kimberly Vardeman from Lubbock, TX, USA",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Champurrado.jpg"
+  },
+  "es": {
+    "nombre": "Champurrado",
+    "intro": "Atole espeso de masa de maíz con chocolate, piloncillo y canela; ideal con tamales.",
+    "ingredientes": [
+      "1/2 taza de masa de maíz",
+      "6 tazas de agua o leche",
+      "90 g de chocolate de mesa",
+      "100 g de piloncillo",
+      "1 raja de canela"
+    ],
+    "pasos": [
+      "Disuelve la masa en 2 tazas de agua fría, sin grumos.",
+      "Hierve el resto del líquido con la canela, el piloncillo y el chocolate hasta que se disuelvan.",
+      "Añade la masa colada poco a poco, moviendo sin parar.",
+      "Cocina 15 minutos a fuego bajo, moviendo, hasta que espese.",
+      "Sirve caliente."
+    ],
+    "notas": "Si quedan grumos, pásalo por un colador."
+  },
+  "en": {
+    "nombre": "Champurrado",
+    "intro": "Thick corn masa drink with chocolate, piloncillo and cinnamon; perfect with tamales.",
+    "ingredientes": [
+      "1/2 cup corn masa",
+      "6 cups water or milk",
+      "90 g Mexican chocolate",
+      "100 g piloncillo (raw cane sugar)",
+      "1 cinnamon stick"
+    ],
+    "pasos": [
+      "Dissolve the masa in 2 cups of cold water, with no lumps.",
+      "Bring the rest of the liquid to a boil with the cinnamon, piloncillo and chocolate until dissolved.",
+      "Add the strained masa little by little, stirring constantly.",
+      "Cook 15 minutes on low, stirring, until thick.",
+      "Serve hot."
+    ],
+    "notas": "If lumps form, pour it through a strainer."
+  }
+}

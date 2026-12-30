@@ -9,7 +9,7 @@
 // procedimiento=…}}; las más antiguas, secciones «== Ingredientes ==» y
 // «== Preparación ==». Se aceptan las dos formas.
 
-import { normalizeText } from './utils.js?v=252';
+import { normalizeText } from './utils.js?v=257';
 
 const API = 'https://es.wikibooks.org/w/api.php';
 const PAGE_URL = 'https://es.wikibooks.org/wiki/';
@@ -223,6 +223,7 @@ function parseRecipeWikitext(wikitext) {
 function guessCategory(categories, cat) {
   const text = ` ${[...categories, normalizeText(cat)].join(' ')} `;
   if (/\b(?:postres?|reposteria|dulces?|tartas?|pasteles?|galletas|helados?)\b/.test(text)) return 'Postre';
+  if (/\b(?:bebidas?|refrescos?|licuados?|batidos?)\b/.test(text)) return 'Bebida';
   if (/\bensaladas?\b/.test(text)) return 'Ensalada';
   return 'Plato fuerte';
 }

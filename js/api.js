@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=252';
-import { state } from './state.js?v=252';
-import { showToast, normalizeText } from './utils.js?v=252';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=252';
-import { searchWikilibros } from './wikilibros.js?v=252';
-import { prepareRecipe } from './pipeline.js?v=252';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=252';
-import { ingredientsReady } from './ingredients.js?v=252';
-import { utensilsReady } from './utensils.js?v=252';
-import { measuresReady } from './measures.js?v=252';
+import { t } from './i18n.js?v=257';
+import { state } from './state.js?v=257';
+import { showToast, normalizeText } from './utils.js?v=257';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=257';
+import { searchWikilibros } from './wikilibros.js?v=257';
+import { prepareRecipe } from './pipeline.js?v=257';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=257';
+import { ingredientsReady } from './ingredients.js?v=257';
+import { utensilsReady } from './utensils.js?v=257';
+import { measuresReady } from './measures.js?v=257';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -29,6 +29,7 @@ export function mapMealDbToRecipe(meal) {
   const catRaw = (meal.strCategory || '').toLowerCase();
   let categoria = 'Plato fuerte';
   if (catRaw.includes('dessert')) categoria = 'Postre';
+  else if (catRaw.includes('drink') || catRaw.includes('beverage')) categoria = 'Bebida';
   else if (catRaw.includes('side') || catRaw.includes('starter') || catRaw.includes('vegan') || catRaw.includes('vegetarian')) {
     categoria = 'Ensalada';
   }
@@ -586,6 +587,7 @@ function guessCategory(recipeObj) {
   const text = normalizeText(toList(recipeObj.recipeCategory).concat(recipeObj.name || '')
     .map((x) => (typeof x === 'object' ? x?.name || '' : x)).join(' '));
   if (/(postre|dessert|pastel|tarta|cake|galleta|cookie|helado|brownie|flan|pie\b)/.test(text)) return 'Postre';
+  if (/\b(?:bebidas?|drinks?|beverages?|smoothies?|licuados?|batidos?|aguas? frescas?|atole|champurrado|horchata|limonada|lemonade|milkshakes?)\b/.test(text)) return 'Bebida';
   if (/(ensalada|salad)/.test(text)) return 'Ensalada';
   return 'Plato fuerte';
 }

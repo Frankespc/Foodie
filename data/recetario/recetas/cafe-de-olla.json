@@ -1,0 +1,55 @@
+{
+  "id": "cafe-de-olla",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 10,
+  "reposo": 5,
+  "imagen": "data/recetario/fotos/cafe-de-olla.webp",
+  "foto": {
+    "autor": "Luisalvaz",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_de_olla_en_un_negocio_poblano.jpg"
+  },
+  "es": {
+    "nombre": "Café de olla",
+    "intro": "Café hervido en olla de barro con piloncillo y canela.",
+    "ingredientes": [
+      "4 tazas de agua",
+      "1 raja de canela",
+      "80 g de piloncillo",
+      "4 cucharadas de café molido",
+      "1 clavo de olor"
+    ],
+    "pasos": [
+      "Hierve el agua con la canela, el piloncillo y el clavo hasta que el piloncillo se disuelva.",
+      "Apaga el fuego y añade el café.",
+      "Tapa y deja reposar 5 minutos.",
+      "Cuela y sirve caliente."
+    ],
+    "notas": "Una cáscara de naranja en el hervor le da un toque cítrico."
+  },
+  "en": {
+    "nombre": "Café de olla",
+    "intro": "Coffee simmered in a clay pot with piloncillo and cinnamon.",
+    "ingredientes": [
+      "4 cups water",
+      "1 cinnamon stick",
+      "80 g piloncillo (raw cane sugar)",
+      "4 tablespoons ground coffee",
+      "1 whole clove"
+    ],
+    "pasos": [
+      "Boil the water with the cinnamon, piloncillo and clove until the piloncillo dissolves.",
+      "Turn off the heat and add the coffee.",
+      "Cover and steep 5 minutes.",
+      "Strain and serve hot."
+    ],
+    "notas": "A strip of orange peel in the pot adds a citrus note."
+  }
+}

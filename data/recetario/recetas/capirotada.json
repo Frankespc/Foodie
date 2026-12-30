@@ -1,0 +1,61 @@
+{
+  "id": "capirotada",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/capirotada.webp",
+  "foto": {
+    "autor": "Alejandro Lugo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Capirotada,_Postre.jpg"
+  },
+  "es": {
+    "nombre": "Capirotada",
+    "intro": "Pudín de pan bañado en miel de piloncillo con canela, pasas, cacahuates y queso; postre de Cuaresma.",
+    "ingredientes": [
+      "1 bolillo duro grande o 4 pequeños",
+      "200 g de piloncillo",
+      "2 tazas de agua",
+      "1 raja de canela",
+      "3 clavos de olor",
+      "1/2 taza de pasas",
+      "1/2 taza de cacahuates",
+      "150 g de queso añejo o Chihuahua",
+      "3 cucharadas de mantequilla"
+    ],
+    "pasos": [
+      "Corta el pan en rebanadas y tuéstalas con la mantequilla.",
+      "Hierve el agua con el piloncillo, la canela y los clavos 10 minutos para hacer la miel.",
+      "En un refractario, alterna capas de pan, pasas, cacahuates y queso.",
+      "Baña con la miel colada.",
+      "Hornea a 180 °C 25 minutos, tapado."
+    ],
+    "notas": "Se come tibia o fría."
+  },
+  "en": {
+    "nombre": "Capirotada (Mexican bread pudding)",
+    "intro": "Bread pudding soaked in piloncillo syrup with cinnamon, raisins, peanuts and cheese; a Lenten dessert.",
+    "ingredientes": [
+      "1 large or 4 small stale bolillo rolls",
+      "200 g piloncillo",
+      "2 cups water",
+      "1 cinnamon stick",
+      "3 whole cloves",
+      "1/2 cup raisins",
+      "1/2 cup peanuts",
+      "150 g aged or Chihuahua cheese",
+      "3 tablespoons butter"
+    ],
+    "pasos": [
+      "Slice the bread and toast the slices in the butter.",
+      "Boil the water with the piloncillo, cinnamon and cloves for 10 minutes to make the syrup.",
+      "In a baking dish, layer bread, raisins, peanuts and cheese.",
+      "Pour the strained syrup over.",
+      "Bake covered at 180 °C (350 °F) for 25 minutes."
+    ],
+    "notas": "Eat it warm or cold."
+  }
+}

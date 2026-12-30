@@ -1,0 +1,58 @@
+{
+  "id": "entomatadas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "es": {
+    "nombre": "Entomatadas",
+    "intro": "Tortillas bañadas en salsa de jitomate, dobladas con queso y servidas con crema.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "5 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 chile serrano",
+      "sal",
+      "4 cucharadas de aceite",
+      "150 g de queso fresco",
+      "1/2 taza de crema"
+    ],
+    "pasos": [
+      "Cuece los jitomates, la cebolla, el ajo y el chile en agua 10 minutos y lícualos con sal.",
+      "Fríe la salsa en una cucharada de aceite 5 minutos.",
+      "Pasa las tortillas por el aceite caliente unos segundos para que se ablanden.",
+      "Báñalas en la salsa, rellénalas de queso y dóblalas.",
+      "Sirve con más salsa, crema y queso desmoronado."
+    ],
+    "notas": "Rellénalas de pollo deshebrado para un plato más completo."
+  },
+  "en": {
+    "nombre": "Entomatadas",
+    "intro": "Tortillas dipped in tomato sauce, folded with cheese and served with crema.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "5 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 serrano chile",
+      "salt",
+      "4 tablespoons oil",
+      "150 g queso fresco",
+      "1/2 cup Mexican crema"
+    ],
+    "pasos": [
+      "Simmer the tomatoes, onion, garlic and chile in water for 10 minutes and blend with salt.",
+      "Fry the sauce in a tablespoon of oil for 5 minutes.",
+      "Dip the tortillas in hot oil for a few seconds to soften them.",
+      "Coat them in the sauce, fill with cheese and fold.",
+      "Serve with more sauce, crema and crumbled cheese."
+    ],
+    "notas": "Fill them with shredded chicken for a heartier dish."
+  }
+}

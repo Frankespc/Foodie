@@ -1,0 +1,48 @@
+{
+  "id": "agua-de-tamarindo",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 10,
+  "es": {
+    "nombre": "Agua de tamarindo",
+    "intro": "Agua fresca agridulce de pulpa de tamarindo.",
+    "ingredientes": [
+      "250 g de tamarindo con cáscara",
+      "8 tazas de agua",
+      "3/4 de taza de azúcar",
+      "hielo"
+    ],
+    "pasos": [
+      "Pela los tamarindos y quítales las fibras.",
+      "Hiérvelos en 3 tazas de agua 10 minutos, hasta que se ablanden.",
+      "Deshaz la pulpa con las manos o un tenedor y cuela, apretando para sacar todo el sabor.",
+      "Añade el resto del agua y el azúcar.",
+      "Sirve bien fría con hielo."
+    ],
+    "notas": "Con pulpa de tamarindo sin semilla es más rápido."
+  },
+  "en": {
+    "nombre": "Tamarind water",
+    "intro": "Sweet-tart drink made from tamarind pulp.",
+    "ingredientes": [
+      "250 g tamarind pods",
+      "8 cups water",
+      "3/4 cup sugar",
+      "ice"
+    ],
+    "pasos": [
+      "Peel the tamarind and remove the fibers.",
+      "Boil in 3 cups of water for 10 minutes, until soft.",
+      "Mash the pulp with your hands or a fork and strain, pressing to get all the flavor.",
+      "Add the rest of the water and the sugar.",
+      "Serve very cold over ice."
+    ],
+    "notas": "Seedless tamarind pulp is quicker."
+  }
+}

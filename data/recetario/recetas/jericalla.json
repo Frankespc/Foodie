@@ -1,0 +1,53 @@
+{
+  "id": "jericalla",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/jericalla.webp",
+  "foto": {
+    "autor": "Webladymx",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Jericalla.jpg"
+  },
+  "es": {
+    "nombre": "Jericalla",
+    "intro": "Natilla de leche, huevo, vainilla y canela con la superficie dorada; postre de Guadalajara.",
+    "ingredientes": [
+      "4 tazas de leche",
+      "1 raja de canela",
+      "1 taza de azúcar",
+      "5 huevos",
+      "1 cucharadita de vainilla"
+    ],
+    "pasos": [
+      "Hierve la leche con la canela y el azúcar; deja entibiar y retira la canela.",
+      "Bate los huevos con la vainilla e incorpóralos a la leche tibia.",
+      "Reparte en moldes individuales.",
+      "Hornea a baño María a 180 °C unos 40 minutos.",
+      "Enciende el gratinador los últimos minutos para dorar la superficie y enfría."
+    ],
+    "notas": "Se sirve fría."
+  },
+  "en": {
+    "nombre": "Jericalla",
+    "intro": "Milk, egg, vanilla and cinnamon custard with a browned top; a Guadalajara dessert.",
+    "ingredientes": [
+      "4 cups milk",
+      "1 cinnamon stick",
+      "1 cup sugar",
+      "5 eggs",
+      "1 teaspoon vanilla"
+    ],
+    "pasos": [
+      "Boil the milk with the cinnamon and sugar; let it cool slightly and remove the cinnamon.",
+      "Beat the eggs with the vanilla and stir into the warm milk.",
+      "Divide among individual ramekins.",
+      "Bake in a water bath at 180 °C (350 °F) for about 40 minutes.",
+      "Turn on the broiler for the last minutes to brown the top, then chill."
+    ],
+    "notas": "Serve cold."
+  }
+}

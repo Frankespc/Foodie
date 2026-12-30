@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'data', 'recetario', 'recetas');
 const OUT = join(ROOT, 'data', 'recetario', 'indice.json');
-const CATEGORIAS = ['Plato fuerte', 'Ensalada', 'Postre'];
+const CATEGORIAS = ['Plato fuerte', 'Ensalada', 'Postre', 'Bebida'];
 const MOMENTOS = ['desayuno', 'comida', 'snack', 'cena'];
 
 const problems = [];

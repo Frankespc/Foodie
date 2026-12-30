@@ -1,0 +1,60 @@
+{
+  "id": "pollo-en-salsa-verde",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 40,
+  "es": {
+    "nombre": "Pollo en salsa verde",
+    "intro": "Piezas de pollo cocidas en salsa de tomate verde, chile serrano y cilantro.",
+    "ingredientes": [
+      "1 kg de piezas de pollo",
+      "8 tomates verdes",
+      "2 chiles serranos",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/2 taza de cilantro",
+      "1 taza de caldo de pollo",
+      "2 cucharadas de aceite",
+      "sal",
+      "3 papas"
+    ],
+    "pasos": [
+      "Cuece el pollo en agua con sal 25 minutos; guarda el caldo.",
+      "Cuece los tomates y los chiles 5 minutos y lícualos con la cebolla, el ajo, el cilantro y el caldo.",
+      "Fríe la salsa en el aceite 5 minutos.",
+      "Añade el pollo y las papas en cubos y cocina 15 minutos, hasta que las papas estén suaves.",
+      "Rectifica la sal y sirve con arroz y tortillas."
+    ],
+    "notas": "Con calabacitas en lugar de papas también queda muy bien."
+  },
+  "en": {
+    "nombre": "Chicken in green salsa",
+    "intro": "Chicken pieces simmered in a tomatillo, serrano chile and cilantro sauce.",
+    "ingredientes": [
+      "1 kg chicken pieces",
+      "8 tomatillos",
+      "2 serrano chiles",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/2 cup cilantro",
+      "1 cup chicken broth",
+      "2 tablespoons oil",
+      "salt",
+      "3 potatoes"
+    ],
+    "pasos": [
+      "Simmer the chicken in salted water for 25 minutes; save the broth.",
+      "Boil the tomatillos and chiles for 5 minutes and blend with the onion, garlic, cilantro and broth.",
+      "Fry the sauce in the oil for 5 minutes.",
+      "Add the chicken and cubed potatoes and cook 15 minutes, until the potatoes are tender.",
+      "Adjust the salt and serve with rice and tortillas."
+    ],
+    "notas": "Zucchini instead of potatoes works great too."
+  }
+}

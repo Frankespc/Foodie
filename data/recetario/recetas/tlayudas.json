@@ -1,0 +1,62 @@
+{
+  "id": "tlayudas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/tlayudas.webp",
+  "foto": {
+    "autor": "François Calvaresi",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tlayuda_de_cecina_y_chorizo_en_Coyoac%C3%A1n.jpg"
+  },
+  "es": {
+    "nombre": "Tlayudas oaxaqueñas",
+    "intro": "Tortilla grande y crujiente con asiento, frijoles, quesillo y tasajo; la pizza de Oaxaca.",
+    "ingredientes": [
+      "4 tlayudas o tortillas grandes",
+      "4 cucharadas de asiento o manteca",
+      "1 taza de frijoles negros refritos",
+      "250 g de quesillo",
+      "400 g de tasajo o cecina",
+      "2 tazas de col rallada",
+      "1 aguacate",
+      "salsa al gusto"
+    ],
+    "pasos": [
+      "Asa el tasajo en el comal o la parrilla y córtalo en tiras.",
+      "Unta cada tlayuda con asiento y frijoles.",
+      "Cubre con quesillo deshebrado y col.",
+      "Dobla por la mitad y tuéstala en el comal o sobre la parrilla hasta que esté crujiente.",
+      "Sirve con el tasajo, aguacate y salsa."
+    ],
+    "notas": "Abiertas también se sirven, con la carne encima."
+  },
+  "en": {
+    "nombre": "Oaxacan tlayudas",
+    "intro": "A large crispy tortilla with pork lard, beans, Oaxaca cheese and dried beef; the pizza of Oaxaca.",
+    "ingredientes": [
+      "4 tlayudas or large tortillas",
+      "4 tablespoons asiento or lard",
+      "1 cup refried black beans",
+      "250 g Oaxaca cheese",
+      "400 g tasajo or cecina (dried beef)",
+      "2 cups shredded cabbage",
+      "1 avocado",
+      "salsa to taste"
+    ],
+    "pasos": [
+      "Grill the beef on a griddle or grill and slice into strips.",
+      "Spread each tlayuda with lard and beans.",
+      "Top with pulled cheese and cabbage.",
+      "Fold in half and toast on the griddle or grill until crisp.",
+      "Serve with the beef, avocado and salsa."
+    ],
+    "notas": "They are also served open, with the meat on top."
+  }
+}
