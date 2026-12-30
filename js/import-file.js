@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=233';
-import { state } from './state.js?v=233';
-import { showToast } from './utils.js?v=233';
-import { parseRecipeHtml, fillRecipeForm } from './api.js?v=233';
-import { parseRecipeText } from './recipe-text.js?v=233';
+import { t } from './i18n.js?v=234';
+import { state } from './state.js?v=234';
+import { showToast } from './utils.js?v=234';
+import { parseRecipeHtml, fillRecipeForm } from './api.js?v=234';
+import { parseRecipeText } from './recipe-text.js?v=234';
 
 // =========================================================
 // NUEVA RECETA DESDE UN ARCHIVO: rellena el formulario, sin internet, con
@@ -55,6 +55,14 @@ function isSchemaRecipe(j) {
 function parseRecipeJson(text) {
   let j;
   try { j = JSON.parse(text); } catch { return { error: 'toast_file_unreadable' }; }
+  // Una lista de recetas (schema.org): la más completa, y se dice cuántas hay.
+  if (Array.isArray(j) && j.length > 1 && j.every((x) => x && isSchemaRecipe(x))) {
+    const size = (x) => [].concat(x.recipeIngredient || x.ingredients || []).length;
+    const best = j.reduce((a, b) => (size(b) > size(a) ? b : a));
+    const html = `<script type="application/ld+json">${JSON.stringify(best).replace(/</g, '\\u003c')}</script>`;
+    const recipe = parseRecipeHtml(html, '');
+    return { recipe: recipe && { ...recipe, recetas: j.length } };
+  }
   if (Array.isArray(j) && j.length > 1) return { error: 'toast_file_backup' };
   if (Array.isArray(j)) j = j[0] || {};
   if (j && (j.foodie || Array.isArray(j.recetas))) return { error: 'toast_file_backup' };
@@ -219,5 +227,6 @@ export async function importRecipeFromFile(file) {
   if (!recipe) { showToast(t('toast_file_no_recipe')); return; }
   if (recipe.notes?.length) notes = [notes, ...recipe.notes].filter(Boolean).join('\n');
   await fillRecipeForm(recipe, notes);
-  showToast(t('toast_extract_ok'));
+  // Con varias recetas en el archivo se abre una y se dice cuál.
+  showToast(recipe.recetas > 1 ? t('toast_file_several', recipe.recetas, recipe.name) : t('toast_extract_ok'));
 }
