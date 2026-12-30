@@ -1,18 +1,23 @@
-import { t } from './i18n.js?v=224';
-import { state } from './state.js?v=224';
-import { showToast } from './utils.js?v=224';
-import { parseRecipeHtml, fillRecipeForm } from './api.js?v=224';
-import { isStepLine, isSectionLine } from './organizer.js?v=224';
+import { t } from './i18n.js?v=225';
+import { state } from './state.js?v=225';
+import { showToast } from './utils.js?v=225';
+import { parseRecipeHtml, fillRecipeForm } from './api.js?v=225';
+import { isStepLine, isSectionLine } from './organizer.js?v=225';
 
 // =========================================================
 // NUEVA RECETA DESDE UN ARCHIVO: rellena el formulario, sin internet, con
 // - texto (.txt, .md, notas exportadas): nombre, ingredientes y pasos;
 // - una página web guardada (.html, .webarchive de Safari): el mismo lector
 //   que «Desde un enlace»;
-// - una receta en .json: la de Foodie o la de otras apps (schema.org Recipe).
+// - una receta en .json: la de Foodie o la de otras apps (schema.org Recipe);
+// - un PDF con texto (no escaneado): se lee con pdf.js (vendor/), que solo
+//   se descarga la primera vez que se elige un PDF.
 // Una copia de seguridad entera se importa desde Ajustes, no aquí.
 // =========================================================
 const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_PDF_BYTES = 20 * 1024 * 1024;
+const MAX_PDF_PAGES = 12; // una receta no ocupa más; un libro entero no se lee
+const PDFJS = '../vendor/pdfjs-6.5.438/';
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const lines = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/\r?\n/)).map(clean).filter(Boolean);
@@ -55,7 +60,13 @@ export function parseRecipeText(text, fileName = '') {
     if (field) { const m = raw.match(field[1]); out[field[0]] = clean(m[m.length - 1]); continue; }
     if (section === 'head') head.push(raw);
     else if (section === 'ing') out.ingredients.push(stripMark(raw));
-    else if (section === 'steps') out.steps.push(stripMark(raw));
+    else if (section === 'steps') {
+      // Un paso partido en varias líneas (PDF, texto con saltos): si la línea
+      // no empieza con número ni viñeta y el paso anterior no acabó, se une.
+      const prev = out.steps[out.steps.length - 1];
+      if (prev && !/[.!?:]$/.test(prev) && !/^(\d+\s*[.)\-]|[-•*·]|(paso|step)\s*\d)/i.test(raw)) out.steps[out.steps.length - 1] = `${prev} ${clean(raw)}`;
+      else out.steps.push(stripMark(raw));
+    }
     else out.notes.push(raw);
   }
   // El nombre: la primera línea (sin «#»), o el nombre del archivo
@@ -135,15 +146,54 @@ async function readHtml(file) {
   return m ? m[0] : text;
 }
 
+// ----- PDF -----
+// El texto de cada página, línea a línea: pdf.js da trozos de texto con su
+// posición; los que comparten altura forman una línea y, si hay hueco entre
+// dos trozos, se separan con un espacio.
+async function readPdfText(file) {
+  const pdfjs = await import(new URL(PDFJS + 'pdf.min.mjs', import.meta.url).href);
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL(PDFJS + 'pdf.worker.min.mjs', import.meta.url).href;
+  const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
+  const out = [];
+  for (let p = 1; p <= Math.min(pdf.numPages, MAX_PDF_PAGES); p++) {
+    const page = await pdf.getPage(p);
+    const { items } = await page.getTextContent();
+    let line = '';
+    let lastY = null;
+    let lastEnd = null;
+    for (const it of items) {
+      if (typeof it.str !== 'string') continue;
+      const [, , , , x, y] = it.transform;
+      if (lastY !== null && Math.abs(y - lastY) > 2) { out.push(line); line = ''; lastEnd = null; }
+      if (line && lastEnd !== null && x > lastEnd + 1 && !/\s$/.test(line) && !/^\s/.test(it.str)) line += ' ';
+      line += it.str;
+      lastY = y;
+      lastEnd = x + (it.width || 0);
+      if (it.hasEOL) { out.push(line); line = ''; lastY = null; lastEnd = null; }
+    }
+    if (line) out.push(line);
+    out.push('');
+  }
+  pdf.destroy?.();
+  return out.join('\n');
+}
+
 // ----- Entrada -----
 export async function importRecipeFromFile(file) {
   if (!file) return;
-  if (file.size > MAX_BYTES) { showToast(t('toast_file_too_big')); return; }
   const ext = (file.name.match(/\.([^.]+)$/)?.[1] || '').toLowerCase();
+  const isPdf = ext === 'pdf' || file.type === 'application/pdf';
+  if (file.size > (isPdf ? MAX_PDF_BYTES : MAX_BYTES)) { showToast(t(isPdf ? 'toast_pdf_too_big' : 'toast_file_too_big')); return; }
   let recipe = null;
   let notes = '';
   try {
-    if (ext === 'json' || file.type === 'application/json') {
+    if (isPdf) {
+      showToast(t('toast_pdf_reading'));
+      const text = await readPdfText(file);
+      // Sin texto: es un escaneo (fotos de páginas)
+      if (text.replace(/\s+/g, '').length < 40) { showToast(t('toast_pdf_scanned')); return; }
+      recipe = parseRecipeText(text, file.name);
+    } else if (ext === 'json' || file.type === 'application/json') {
       const r = parseRecipeJson(await file.text());
       if (r.error) { showToast(t(r.error)); return; }
       recipe = r.recipe;
