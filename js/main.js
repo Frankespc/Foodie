@@ -1,12 +1,12 @@
-import { state } from './state.js?v=234';
-import { applyTranslations, t } from './i18n.js?v=234';
-import { exportDB, importDB } from './db.js?v=234';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=234';
-import { importRecipeFromFile } from './import-file.js?v=234';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=234';
-import { ingredientsReady } from './ingredients.js?v=234';
-import { utensilsReady } from './utensils.js?v=234';
-import { measuresReady } from './measures.js?v=234';
+import { state } from './state.js?v=239';
+import { applyTranslations, t } from './i18n.js?v=239';
+import { exportDB, importDB } from './db.js?v=239';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=239';
+import { importRecipeFromFile } from './import-file.js?v=239';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=239';
+import { ingredientsReady } from './ingredients.js?v=239';
+import { utensilsReady } from './utensils.js?v=239';
+import { measuresReady } from './measures.js?v=239';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -16,7 +16,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=234';
+} from './navigation.js?v=239';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -25,7 +25,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=234';
+} from './shortcuts.js?v=239';
 import {
   getMissingIngredients,
   renderPantry,
@@ -34,26 +34,25 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=234';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=234';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=234';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=234';
-import { initSearchView } from './search-view.js?v=234';
-import { initEasterEgg } from './easter-egg.js?v=234';
-import { surpriseRecipe } from './surprise.js?v=234';
-import { decodeSharedRecipe } from './share.js?v=234';
-import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=234';
+} from './pantry.js?v=239';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=239';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=239';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=239';
+import { initSearchView, openSearchResults } from './search-view.js?v=239';
+import { initEasterEgg } from './easter-egg.js?v=239';
+import { surpriseRecipe } from './surprise.js?v=239';
+import { decodeSharedRecipe } from './share.js?v=239';
+import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=239';
 import {
   renderRecipes,
   setFilter,
   setReadyOnly,
   updateFilterUi,
   executeRecipeSearch,
-  quickFilter,
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=234';
+} from './recipes.js?v=239';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -66,8 +65,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=234';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=234';
+} from './recipe-detail.js?v=239';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=239';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -142,7 +141,8 @@ function bindEvents() {
     const chip = e.target.closest('.home-chip');
     if (!chip) return;
     if (chip.dataset.action === 'surprise') surpriseRecipe();
-    else if (chip.dataset.quickTerm) quickFilter(chip.dataset.quickTerm, true);
+    // Un ingrediente de Inicio: qué cocinar con él → resultados de Buscar.
+    else if (chip.dataset.quickTerm) openSearchResults(chip.dataset.quickTerm);
   });
   document.getElementById('new-recipe-btn')?.addEventListener('click', () => openNewRecipeSheet());
   chipsRow?.addEventListener('scroll', () => updateHomeChipsFade(chipsRow), { passive: true });
@@ -188,8 +188,11 @@ function bindEvents() {
   updateFilterUi();
 
   document.getElementById('recipes-list')?.addEventListener('click', (e) => {
-    if (e.target.closest('[data-action="more-web-ideas"]')) {
-      executeRecipeSearch({ moreIdeas: true });
+    // A Buscar (recetario de Foodie e internet) con lo escrito.
+    const everywhere = e.target.closest('[data-action="search-everywhere"]');
+    if (everywhere) {
+      document.getElementById('rec-search')?.blur();
+      openSearchResults(everywhere.dataset.query || '');
       return;
     }
     // Botones de los estados vacíos
@@ -213,8 +216,6 @@ function bindEvents() {
     if (!card) return;
     if (card.dataset.recipeId) {
       openRecipeDetail(card.dataset.recipeId);
-    } else if (card.dataset.webIndex !== undefined) {
-      openRecipeDetailObject(state.webSearchResults[Number(card.dataset.webIndex)]);
     }
   });
 

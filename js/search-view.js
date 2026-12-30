@@ -1,18 +1,19 @@
-import { state } from './state.js?v=234';
-import { t } from './i18n.js?v=234';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=234';
-import { iconHtml } from './icons.js?v=234';
-import { getAllRecipes } from './db.js?v=234';
-import { getMissingIngredients } from './pantry.js?v=234';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=234';
-import { ingredientLines } from './organizer.js?v=234';
-import { searchRecipes } from './search.js?v=234';
-import { buildUnifiedRecipeRowHtml, executeRecipeSearch } from './recipes.js?v=234';
-import { switchTab } from './navigation.js?v=234';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=234';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=234';
-import { getProfileMatcher } from './profile.js?v=234';
-import { openIngredientView } from './ingredient-view.js?v=234';
+import { state } from './state.js?v=239';
+import { t } from './i18n.js?v=239';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=239';
+import { iconHtml } from './icons.js?v=239';
+import { getAllRecipes } from './db.js?v=239';
+import { getMissingIngredients } from './pantry.js?v=239';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=239';
+import { ingredientLines } from './organizer.js?v=239';
+import { searchRecipes } from './search.js?v=239';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=239';
+import { searchWebRecipes } from './api.js?v=239';
+import { switchTab } from './navigation.js?v=239';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=239';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=239';
+import { getProfileMatcher } from './profile.js?v=239';
+import { openIngredientView } from './ingredient-view.js?v=239';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -24,7 +25,7 @@ import { openIngredientView } from './ingredient-view.js?v=234';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=234', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=239', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -141,7 +142,6 @@ function sortForCategory(list) {
 }
 
 // ----- Pestaña: categorías y sugerencias -----
-const LUPA = '<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>';
 
 function countOf(cat) {
   return recipes.filter((r) => matches(r, cat.regla || {})).length;
@@ -174,27 +174,42 @@ async function renderCategories() {
 
 // Sugerencias mientras se escribe: lo escrito, categorías, recetas e
 // ingredientes que coinciden. Elegir una abre su página.
+// Al escribir, los resultados salen aquí mismo (sin hoja aparte): las
+// categorías que coinciden, recetas para descubrir, ingredientes y, al dejar
+// de escribir un momento, internet.
 async function renderSuggestions(query) {
   const body = el('search-view-body');
   const nq = normalizeText(query);
   const groups = await loadGroups();
   if ((el('search-view-input')?.value || '').trim() !== query) return; // ya escribió otra cosa
-  const row = (kind, value, icon, text, note) => `
-    <button type="button" class="search-suggest" data-suggest="${kind}" data-value="${escapeHtml(value)}">
-      <span class="search-suggest-icon" aria-hidden="true">${icon}</span>
-      <span class="search-suggest-text">${escapeHtml(text)}</span>
-      ${note ? `<span class="search-suggest-note">${escapeHtml(note)}</span>` : ''}
-    </button>`;
-  const rows = [row('term', query, LUPA, query, '')];
-  groups.flatMap((g) => g.categorias)
+  const cats = groups.flatMap((g) => g.categorias)
     .filter((c) => normalizeText(label(c)).includes(nq) && countOf(c) > 0)
     .slice(0, 3)
-    .forEach((c) => rows.push(row('category', c.id, iconHtml(c.emoji || '🍽️'), label(c), t('search_kind_category'))));
-  searchRecipes(recipes, query).results.slice(0, 4)
-    .forEach((r) => rows.push(row('recipe', String(r.id), iconHtml('🍽️'), r.nombre || '', t('search_kind_recipe'))));
-  suggestIngredients(query, state.currentLang === 'en' ? 'en' : 'es', 4)
-    .forEach((x) => rows.push(row('term', x.name, iconHtml(x.emoji), x.name, t('search_kind_ingredient'))));
-  body.innerHTML = `<div class="search-suggest-list">${rows.join('')}</div>`;
+    .map((c) => `
+    <button type="button" class="search-suggest" data-suggest="category" data-value="${escapeHtml(c.id)}">
+      <span class="search-suggest-icon" aria-hidden="true">${iconHtml(c.emoji || '🍽️')}</span>
+      <span class="search-suggest-text">${escapeHtml(label(c))}</span>
+      <span class="search-suggest-note">${escapeHtml(t('search_kind_category'))}</span>
+    </button>`);
+  const found = searchRecipes(recipes, query).results.slice(0, 50);
+  const ings = suggestIngredients(query, state.currentLang === 'en' ? 'en' : 'es', 8);
+  const catsHtml = cats.length ? `<div class="search-suggest-list">${cats.join('')}</div>` : '';
+  // Los ingredientes no son recetas (llevan a su ficha): una fila de chips arriba.
+  const ingsHtml = ings.length
+    ? `<div class="search-chips is-row" aria-label="${escapeHtml(t('search_ingredients'))}">${ings.map((x) => `
+        <button type="button" class="search-chip" data-ingredient-id="${escapeHtml(x.id)}" data-ingredient-text="${escapeHtml(x.name)}">
+          <span class="search-chip-icon" aria-hidden="true">${iconHtml(x.emoji)}</span>${escapeHtml(x.name)}
+        </button>`).join('')}</div>`
+    : '';
+  // Una sola lista de recetas: las de Foodie al instante y, cuando llegan,
+  // las de internet a continuación (al final, para que la lista no salte;
+  // cada una dice «Internet» en su línea).
+  localCount = found.length;
+  body.innerHTML = catsHtml + ingsHtml + `<section class="search-group">
+    <h2 class="search-group-title">${escapeHtml(t('search_recipes'))}</h2>
+    <div class="catalog-group-items">${found.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}<div id="search-web-slot" style="display:contents">${webSectionHtml(query)}</div></div>
+  </section>`;
+  scheduleWeb(query);
 }
 
 function refresh() {
@@ -236,31 +251,6 @@ async function openCategoryPage(id) {
   list.length ? recipeSectionsHtml(list) : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`);
 }
 
-function openResultsPage(query) {
-  const q = query.trim();
-  if (!q) return;
-  const found = searchRecipes(recipes, q).results.slice(0, 50);
-  const ings = suggestIngredients(q, state.currentLang === 'en' ? 'en' : 'es', 8);
-  const recipesHtml = found.length ? recipeSectionsHtml(found) : '';
-  const ingsHtml = ings.length
-    ? `<section class="search-group"><h2 class="search-group-title">${escapeHtml(t('search_ingredients'))}</h2><div class="search-chips">${ings.map((x) => `
-        <button type="button" class="search-chip" data-ingredient-id="${escapeHtml(x.id)}" data-ingredient-text="${escapeHtml(x.name)}">
-          <span class="search-chip-icon" aria-hidden="true">${iconHtml(x.emoji)}</span>${escapeHtml(x.name)}
-        </button>`).join('')}</div></section>`
-    : '';
-  const webHtml = `
-    <button type="button" class="search-web" data-action="search-web" data-query="${escapeHtml(q)}">
-      <span class="search-web-icon" aria-hidden="true">🌐</span>
-      <span>${escapeHtml(t('search_web', q))}</span>
-    </button>`;
-  showPage(`
-    <p class="search-page-kicker">${escapeHtml(t('search_results_for'))}</p>
-    <h1>${escapeHtml(q)}</h1>
-    <p class="search-page-sub">${escapeHtml(t('search_count', found.length))}</p>`,
-  q,
-  (recipesHtml || ingsHtml ? '' : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`) + recipesHtml + ingsHtml + webHtml);
-}
-
 // ----- Pestaña Buscar -----
 // Al entrar se vuelven a leer las recetas (pueden haber cambiado); lo escrito
 // se conserva.
@@ -278,18 +268,97 @@ function updateActive() {
   el('view-buscar')?.classList.toggle('search-active', active);
 }
 
-// Búsqueda en internet: la de siempre, en el Recetario.
-function searchWeb(query) {
-  const recInput = document.getElementById('rec-search');
-  if (recInput) recInput.value = query;
-  switchTab('cocinar');
-  executeRecipeSearch();
+// ----- Internet, dentro de la página de resultados -----
+// Se busca al dejar de escribir un momento (o al pulsar Buscar), con al
+// menos 3 letras. Mientras, tarjetas grises. Lo ya buscado sale de la caché.
+const WEB_DELAY_MS = 700;
+const WEB_MIN_CHARS = 3;
+let webTimer = 0;
+
+function scheduleWeb(q) {
+  clearTimeout(webTimer);
+  if (normalizeText(q).length < WEB_MIN_CHARS) return;
+  if (web.query === q && (web.loading || web.results.length)) return;
+  webTimer = setTimeout(() => {
+    if ((el('search-view-input')?.value || '').trim() === q) searchWeb(q);
+  }, WEB_DELAY_MS);
+}
+let web = { query: '', loading: false, results: [] };
+
+// Recetas de Foodie en la lista ahora mismo (para el aviso de «nada»).
+let localCount = 0;
+
+// Lo de internet, dentro de la lista de recetas: tarjetas grises mientras
+// carga, sus filas, o (si no hay ninguna receta) el aviso y «reintentar».
+function webSectionHtml(q) {
+  if (normalizeText(q).length < WEB_MIN_CHARS) {
+    return localCount ? '' : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`;
+  }
+  if (web.query !== q || web.loading) {
+    return '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
+  }
+  if (!web.results.length) {
+    if (localCount) return '';
+    return `<p class="search-empty">${escapeHtml(t('search_web_none'))}</p>
+    <button type="button" class="search-web" data-action="search-web" data-query="${escapeHtml(q)}">
+      <span class="search-web-icon" aria-hidden="true">↻</span>
+      <span>${escapeHtml(t('search_web_retry'))}</span>
+    </button>`;
+  }
+  // Las que se pueden cocinar ya (no falta nada) primero.
+  const order = web.results.map((r, i) => ({ r, i }));
+  const ready = order.filter(({ r }) => !getMissingIngredients(r.ingredientes || []).length);
+  const rest = order.filter(({ r }) => getMissingIngredients(r.ingredientes || []).length);
+  return [...ready, ...rest].map(({ r, i }) => buildUnifiedRecipeRowHtml(r, i)).join('');
+}
+
+function paintWeb(q, html) {
+  const slot = el('search-web-slot');
+  if (!slot || (el('search-view-input')?.value || '').trim() !== q) return;
+  slot.innerHTML = html ?? webSectionHtml(q);
+}
+
+async function searchWeb(query) {
+  const q = query.trim();
+  clearTimeout(webTimer);
+  if (normalizeText(q).length < WEB_MIN_CHARS) return;
+  web = { query: q, loading: true, results: [] };
+  paintWeb(q);
+  let results = [];
+  try { results = await searchWebRecipes(q); } catch { results = []; }
+  // Si mientras tanto se buscó otra cosa, esta respuesta ya no sirve.
+  if (web.query !== q) return;
+  web = { query: q, loading: false, results };
+  paintWeb(q);
+}
+
+// Desde fuera de Buscar (chips de Inicio, Recetario sin resultados): la
+// pestaña Buscar con eso escrito y sus resultados.
+export async function openSearchResults(query) {
+  const q = String(query || '').trim();
+  if (!q) return;
+  if (!recipes.length) {
+    await ingredientsReady;
+    recipes = await getSearchRecipes();
+    facets = new Map(recipes.map((r) => [r, facetsOf(r)]));
+  }
+  // Primero a la pestaña Buscar (con lo buscado en su campo), y encima, la
+  // página de resultados: «atrás» vuelve a Buscar, no a donde se pidió.
+  if (state.currentView !== 'buscar') switchTab('buscar');
+  const input = el('search-view-input');
+  if (input) input.value = q;
+  updateActive();
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  await renderSuggestions(q);
+  searchWeb(q);
 }
 
 // Toques en recetas, ingredientes y búsqueda web (pestaña y página)
 function handleResultClick(e) {
   const action = e.target.closest('[data-action]');
   if (action?.dataset.action === 'search-web') { searchWeb(action.dataset.query || ''); return true; }
+  const wcard = e.target.closest('[data-web-index]');
+  if (wcard) { const r = web.results[Number(wcard.dataset.webIndex)]; if (r) openRecipeDetailObject(r); return true; }
   const chip = e.target.closest('[data-ingredient-id]');
   if (chip) { openIngredientView(chip.dataset.ingredientText, chip.dataset.ingredientId); return true; }
   const fcard = e.target.closest('[data-foodie-id]');
@@ -319,7 +388,7 @@ export function initSearchView() {
     const q = (input?.value || '').trim();
     if (!q) return;
     input?.blur();
-    openResultsPage(q);
+    searchWeb(q);
   });
   input?.addEventListener('focus', updateActive);
   input?.addEventListener('blur', () => setTimeout(updateActive, 0));
@@ -337,7 +406,6 @@ export function initSearchView() {
       const { suggest, value } = sug.dataset;
       if (suggest === 'category') openCategoryPage(value);
       else if (suggest === 'recipe') openAnyRecipe(value);
-      else openResultsPage(value);
       return;
     }
     handleResultClick(e);
