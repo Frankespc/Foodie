@@ -699,6 +699,72 @@ textarea.sheet-input {
   border-top: none;
 }
 
+/* Nueva receta en pasos (new-recipe-sheet.js): solo se ve el actual.
+   «Guardar» solo en el formulario; a la izquierda, cerrar o atrás. */
+.nr-step {
+  display: none;
+}
+
+#view-agregar[data-step="choose"] .nr-choose,
+#view-agregar[data-step="paste"] .nr-paste,
+#view-agregar[data-step="form"] .nr-form {
+  display: block;
+}
+
+#view-agregar:not([data-step="form"]) #save-recipe-btn {
+  visibility: hidden;
+}
+
+#view-agregar .nr-icon-back,
+#view-agregar:not([data-step="choose"]) .nr-icon-close {
+  display: none;
+}
+
+#view-agregar:not([data-step="choose"]) .nr-icon-back {
+  display: block;
+}
+
+/* Botón de pegar dentro del campo del enlace */
+.sheet-paste-btn {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 6px;
+  border: none;
+  border-radius: var(--radius-round);
+  background: var(--orange-soft, rgba(255, 107, 0, 0.14));
+  color: var(--orange-text);
+  cursor: pointer;
+}
+
+.sheet-paste-btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-paste-btn:active {
+  opacity: 0.7;
+}
+
+/* Las filas que siguen a otra empiezan en la línea fina, como el resto */
+.sheet-group > * + .sheet-file-btn {
+  padding-left: 0;
+}
+
+.sheet-file-btn:disabled {
+  opacity: 0.6;
+}
+
+.nr-paste-text {
+  min-height: 180px;
+}
+
 /* «Extraer»: solo texto de color, como los botones dentro de una fila */
 /* «Elegir archivo…»: una fila entera que se toca, como en Ajustes */
 .sheet-file-btn {
