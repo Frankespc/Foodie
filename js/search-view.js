@@ -1,19 +1,18 @@
-import { state } from './state.js?v=239';
-import { t } from './i18n.js?v=239';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=239';
-import { iconHtml } from './icons.js?v=239';
-import { getAllRecipes } from './db.js?v=239';
-import { getMissingIngredients } from './pantry.js?v=239';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=239';
-import { ingredientLines } from './organizer.js?v=239';
-import { searchRecipes } from './search.js?v=239';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=239';
-import { searchWebRecipes } from './api.js?v=239';
-import { switchTab } from './navigation.js?v=239';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=239';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=239';
-import { getProfileMatcher } from './profile.js?v=239';
-import { openIngredientView } from './ingredient-view.js?v=239';
+import { state } from './state.js?v=243';
+import { t } from './i18n.js?v=243';
+import { escapeHtml, normalizeText, showToast } from './utils.js?v=243';
+import { iconHtml } from './icons.js?v=243';
+import { getAllRecipes } from './db.js?v=243';
+import { getMissingIngredients } from './pantry.js?v=243';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=243';
+import { ingredientLines } from './organizer.js?v=243';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=243';
+import { searchWebRecipes } from './api.js?v=243';
+import { switchTab } from './navigation.js?v=243';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=243';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=243';
+import { getProfileMatcher } from './profile.js?v=243';
+import { openIngredientView } from './ingredient-view.js?v=243';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -25,7 +24,7 @@ import { openIngredientView } from './ingredient-view.js?v=239';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=239', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=243', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -88,22 +87,40 @@ function minutesOf(text) {
 }
 
 // Lo que se sabe de cada receta para las reglas, calculado una vez.
+// ¿Es un ingrediente principal de la receta, o solo un toque (el queso de
+// unos chilaquiles)? Principal si va en mucha cantidad (150 g o más), o si
+// va entre los primeros de la lista y no en poca cantidad.
+function isMainLine(line, index, total) {
+  const n = normalizeText(line);
+  const kg = n.match(/(\d+(?:[.,]\d+)?)\s*kg\b/);
+  const g = n.match(/(\d+(?:[.,]\d+)?)\s*g\b/);
+  const grams = kg ? parseFloat(kg[1].replace(',', '.')) * 1000 : g ? parseFloat(g[1].replace(',', '.')) : 0;
+  if (grams >= 150) return true;
+  const small = (grams && grams < 100) || /\b(?:cucharad|cdta|cda|pizca|al gusto|para (?:decorar|servir|acompanar)|opcional|tbsp|tsp|teaspoon|tablespoon|pinch|to taste|to serve|garnish)/.test(n);
+  return !small && index / total <= 0.4;
+}
+
 export function facetsOf(rec) {
   const family = new Set();
+  const main = new Set();
   const cats = new Set();
   let recognized = 0;
-  for (const line of ingredientLines(rec.ingredientes || [])) {
+  const lines = ingredientLines(rec.ingredientes || []);
+  lines.forEach((line, i) => {
     const { family: fam } = idsOf(line);
     if (fam.size) recognized++;
+    const isMain = isMainLine(line, i, lines.length);
     fam.forEach((id) => {
       family.add(id);
+      if (isMain) main.add(id);
       const cat = getIngredient(id)?.cat;
       if (cat) cats.add(cat);
     });
-  }
+  });
   const times = [rec.prepTime, rec.cookTime, rec.restTime].map(minutesOf);
   return {
     family,
+    main,
     cats,
     recognized,
     minutes: times.some((x) => x > 0) ? times.reduce((a, b) => a + b, 0) : 0,
@@ -191,8 +208,29 @@ async function renderSuggestions(query) {
       <span class="search-suggest-text">${escapeHtml(label(c))}</span>
       <span class="search-suggest-note">${escapeHtml(t('search_kind_category'))}</span>
     </button>`);
-  const found = searchRecipes(recipes, query).results.slice(0, 50);
+  const short = nq.length < WEB_MIN_CHARS;
+  // Una búsqueda en internet que no encontró nada se olvida al volver a
+  // escribir lo mismo: se repite, con tarjetas grises, en vez de un «nada»
+  // que se queda de antes.
+  if (web.query === query && !web.loading && !web.results.length) web = { query: '', loading: false, results: [] };
   const ings = suggestIngredients(query, state.currentLang === 'en' ? 'en' : 'es', 8);
+  // Las recetas, por lo que se está escribiendo:
+  // 1. Las que lo tienen en el nombre: cada palabra escrita es el principio
+  //    de una palabra del nombre («quesa» → Quesadillas; «po» → Pollo…). Las
+  //    que empiezan así, primero.
+  // 2. Si lo escrito ya es un ingrediente entero («queso», «pollo»), además
+  //    las que lo llevan como ingrediente principal (no los chilaquiles, en
+  //    los que el queso va por encima). A medio escribir («quesa») no.
+  const words = nq.split(/\s+/).filter(Boolean);
+  const nameOf = (r) => facets.get(r)?.name ?? normalizeText(r.nombre || '');
+  const byName = recipes
+    .filter((r) => { const nw = nameOf(r).split(/\s+/); return words.every((q) => nw.some((w) => w.startsWith(q))); })
+    .sort((x, y) => Number(!nameOf(x).startsWith(nq)) - Number(!nameOf(y).startsWith(nq)));
+  const whole = ings.find((x) => normalizeText(x.name) === nq || normalizeText(x.main || '') === nq);
+  const byIngredient = whole
+    ? recipes.filter((r) => !byName.includes(r) && facets.get(r)?.main.has(whole.id))
+    : [];
+  const found = [...byName, ...byIngredient].slice(0, 50);
   const catsHtml = cats.length ? `<div class="search-suggest-list">${cats.join('')}</div>` : '';
   // Los ingredientes no son recetas (llevan a su ficha): una fila de chips arriba.
   const ingsHtml = ings.length
@@ -205,10 +243,20 @@ async function renderSuggestions(query) {
   // las de internet a continuación (al final, para que la lista no salte;
   // cada una dice «Internet» en su línea).
   localCount = found.length;
-  body.innerHTML = catsHtml + ingsHtml + `<section class="search-group">
+  // Si lo que sale es lo mismo que ya se ve («poll» → «pollo»), no se vuelve
+  // a pintar: sin parpadeos ni fotos que se recargan. Solo internet.
+  const key = [short, cats.join(''), ings.map((x) => x.id), found.map((r) => r.id)].join('|');
+  if (key === lastKey && el('search-web-slot')) {
+    paintWeb(query);
+    scheduleWeb(query);
+    return;
+  }
+  lastKey = key;
+  const recipesHtml = short && !found.length ? '' : `<section class="search-group">
     <h2 class="search-group-title">${escapeHtml(t('search_recipes'))}</h2>
     <div class="catalog-group-items">${found.map((r) => buildUnifiedRecipeRowHtml(r)).join('')}<div id="search-web-slot" style="display:contents">${webSectionHtml(query)}</div></div>
   </section>`;
+  body.innerHTML = catsHtml + ingsHtml + recipesHtml;
   scheduleWeb(query);
 }
 
@@ -285,15 +333,15 @@ function scheduleWeb(q) {
 }
 let web = { query: '', loading: false, results: [] };
 
-// Recetas de Foodie en la lista ahora mismo (para el aviso de «nada»).
+// Recetas de Foodie en la lista ahora mismo (para el aviso de «nada»), y
+// qué se pintó la última vez.
 let localCount = 0;
+let lastKey = '';
 
 // Lo de internet, dentro de la lista de recetas: tarjetas grises mientras
 // carga, sus filas, o (si no hay ninguna receta) el aviso y «reintentar».
 function webSectionHtml(q) {
-  if (normalizeText(q).length < WEB_MIN_CHARS) {
-    return localCount ? '' : `<p class="search-empty">${escapeHtml(t('search_no_results'))}</p>`;
-  }
+  if (normalizeText(q).length < WEB_MIN_CHARS) return '';
   if (web.query !== q || web.loading) {
     return '<div class="skeleton-card"></div><div class="skeleton-card"></div>';
   }
