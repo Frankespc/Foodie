@@ -42,7 +42,7 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith('.json')).sort()) {
   }
   entries.push({
     id: r.id, cocina: r.cocina, categoria: r.categoria, momento: r.momento,
-    porciones: r.porciones, prep: r.prep, coccion: r.coccion, reposo: r.reposo, imagen: r.imagen,
+    porciones: r.porciones, prep: r.prep, coccion: r.coccion, reposo: r.reposo, imagen: r.imagen, foto: r.foto,
     es: { nombre: r.es?.nombre, ingredientes: r.es?.ingredientes },
     en: { nombre: r.en?.nombre, ingredientes: r.en?.ingredientes },
   });
