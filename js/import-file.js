@@ -84,7 +84,7 @@ async function readHtml(file) {
 // El texto de cada página, línea a línea: pdf.js da trozos de texto con su
 // posición; los que comparten altura forman una línea y, si hay hueco entre
 // dos trozos, se separan con un espacio.
-async function readPdfText(file) {
+export async function readPdfText(file) {
   const pdfjs = await import(new URL(PDFJS + 'pdf.min.mjs', import.meta.url).href);
   pdfjs.GlobalWorkerOptions.workerSrc = new URL(PDFJS + 'pdf.worker.min.mjs', import.meta.url).href;
   const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false, disableFontFace: true }).promise;
