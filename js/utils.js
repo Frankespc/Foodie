@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=248';
+import { t } from './i18n.js?v=250';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -119,3 +119,28 @@ export function showToast(message, action = null) {
 // Los Atajos (Apple Shortcuts) solo existen en iPhone, iPad y Mac.
 // El iPad con iPadOS se presenta como "Macintosh", así que también entra.
 export const IS_APPLE_DEVICE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+
+// Minutos de un tiempo escrito a mano: «1 h 20 min», «45 minutos», «PT20M».
+export function minutesOf(text) {
+  const s = normalizeText(text || '');
+  if (!s) return 0;
+  const iso = s.match(/^pt(?:(\d+)h)?(?:(\d+)m)?/);
+  if (iso && (iso[1] || iso[2])) return Number(iso[1] || 0) * 60 + Number(iso[2] || 0);
+  let total = 0;
+  const h = s.match(/(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hora|horas|hour|hours)\b/);
+  const m = s.match(/(\d+)\s*(?:m|min|mins|minuto|minutos|minute|minutes)\b/);
+  if (h) total += Math.round(Number(h[1].replace(',', '.')) * 60);
+  if (m) total += Number(m[1]);
+  if (!h && !m) {
+    const n = s.match(/^(\d+)$/);
+    if (n) total = Number(n[1]);
+  }
+  return total;
+}
+
+// Minutos como texto: 135 → «2 h 15 min».
+export function formatMinutes(n) {
+  const h = Math.floor(n / 60);
+  const m = n % 60;
+  return [h ? `${h} h` : '', m ? `${m} min` : ''].filter(Boolean).join(' ');
+}

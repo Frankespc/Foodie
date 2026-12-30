@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=248';
-import { t } from './i18n.js?v=248';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=248';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=248';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=248';
-import { switchTab, goBack } from './navigation.js?v=248';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=248';
-import { utensilsOfRecipe } from './utensils.js?v=248';
-import { ingredientLines, isSectionLine } from './organizer.js?v=248';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=248';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=248';
-import { stripPreparation } from './cleaner.js?v=248';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=248';
-import { rememberRecent, renderHomeSections } from './home.js?v=248';
-import { buildShareUrl } from './share.js?v=248';
+import { state } from './state.js?v=250';
+import { t } from './i18n.js?v=250';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=250';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=250';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=250';
+import { switchTab, goBack } from './navigation.js?v=250';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=250';
+import { utensilsOfRecipe } from './utensils.js?v=250';
+import { ingredientLines, isSectionLine } from './organizer.js?v=250';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=250';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=250';
+import { stripPreparation } from './cleaner.js?v=250';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=250';
+import { rememberRecent, renderHomeSections } from './home.js?v=250';
+import { buildShareUrl } from './share.js?v=250';
 
 let screenWakeLock = null;
 
@@ -255,6 +255,10 @@ export function openRecipeDetailObject(rec) {
   // Sin cocción (receta de Foodie con 0 minutos): no se muestra.
   if (!rec.noCook || rec.cookTime) metaItems.push(rec.cookTime ? t('detail_cook', rec.cookTime) : label(t('detail_cook', '')));
   if (rec.restTime) metaItems.push(t('detail_rest', rec.restTime));
+  // Tiempo total (preparación + cocción + reposo), cuando hay al menos dos
+  // de esos tiempos: con uno solo, el total sería el mismo número.
+  const times = [rec.prepTime, rec.cookTime, rec.restTime].map(minutesOf).filter((x) => x > 0);
+  if (times.length >= 2) metaItems.push(t('detail_total', formatMinutes(times.reduce((a, b) => a + b, 0))));
 
   // Receta de «Sorpréndeme»: una línea con por qué salió (solo esa vez)
   const hintEl = document.getElementById('detail-surprise-hint');
@@ -267,9 +271,11 @@ export function openRecipeDetailObject(rec) {
 
   const metaEl = document.getElementById('detail-rec-meta-line');
   if (metaEl) {
+    // Cada dato lleva delante su «•»: si la línea se parte, el punto baja con
+    // el dato y no se queda colgando al final.
     metaEl.innerHTML = metaItems
-      .map((m) => `<span>${escapeHtml(m)}</span>`)
-      .join('<span class="poster-meta-sep">•</span>');
+      .map((m, i) => `<span>${i ? '<span class="poster-meta-sep">•</span>' : ''}${escapeHtml(m)}</span>`)
+      .join('');
   }
 
   // Guardar (solo recetas de internet) sigue a la vista bajo Modo cocina;
