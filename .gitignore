@@ -1,2 +1,4 @@
 # Caché local de Wrangler (contiene datos de la cuenta de Cloudflare)
 worker/.wrangler/
+# Páginas de recetas descargadas para las pruebas (contenido de otras webs)
+tools/extractor/paginas/
