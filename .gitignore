@@ -1,0 +1,2 @@
+# Caché local de Wrangler (contiene datos de la cuenta de Cloudflare)
+worker/.wrangler/

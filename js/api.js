@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=228';
-import { state } from './state.js?v=228';
-import { showToast, normalizeText } from './utils.js?v=228';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=228';
-import { searchWikilibros } from './wikilibros.js?v=228';
-import { prepareRecipe } from './pipeline.js?v=228';
-import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=228';
-import { ingredientsReady } from './ingredients.js?v=228';
-import { utensilsReady } from './utensils.js?v=228';
-import { measuresReady } from './measures.js?v=228';
+import { t } from './i18n.js?v=229';
+import { state } from './state.js?v=229';
+import { showToast, normalizeText } from './utils.js?v=229';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=229';
+import { searchWikilibros } from './wikilibros.js?v=229';
+import { prepareRecipe } from './pipeline.js?v=229';
+import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=229';
+import { ingredientsReady } from './ingredients.js?v=229';
+import { utensilsReady } from './utensils.js?v=229';
+import { measuresReady } from './measures.js?v=229';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -193,7 +193,7 @@ const EXTRACT_TIMEOUT_MS = 8000;
 
 // Intermediario propio (Cloudflare Worker, ver worker/README.md). Vacío =
 // solo los públicos.
-const RECIPE_PROXY_URL = '';
+const RECIPE_PROXY_URL = 'https://foodie-app.frankmoisesalessandro1.workers.dev/';
 // Con el propio, los públicos esperan un poco: solo entran si el propio no
 // trae la receta enseguida (así se gastan menos sus cupos y la dirección
 // de la receta se comparte con menos servicios).
