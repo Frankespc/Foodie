@@ -8,6 +8,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 60,
+  "imagen": "data/recetario/fotos/costillas-en-salsa-pasilla.webp",
+  "foto": {
+    "autor": "goodiesfirst",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://www.flickr.com/photos/49215102@N00/4592433461"
+  },
   "es": {
     "nombre": "Costillas de cerdo en chile pasilla",
     "intro": "Costillitas de cerdo doradas y cocidas en una salsa oscura de chile pasilla y jitomate.",

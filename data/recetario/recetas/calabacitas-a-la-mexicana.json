@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 10,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/calabacitas-a-la-mexicana.webp",
+  "foto": {
+    "autor": "just.peekin",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://www.flickr.com/photos/65056208@N00/4840455475"
+  },
   "es": {
     "nombre": "Calabacitas a la mexicana",
     "intro": "Calabacitas guisadas con jitomate, elote y chile, terminadas con queso fresco.",

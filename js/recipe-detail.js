@@ -1,23 +1,32 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=257';
-import { t } from './i18n.js?v=257';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=257';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=257';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=257';
-import { switchTab, goBack } from './navigation.js?v=257';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=257';
-import { utensilsOfRecipe } from './utensils.js?v=257';
-import { ingredientsOnlyInSteps } from './ingredients.js?v=257';
-import { ingredientLines, isSectionLine } from './organizer.js?v=257';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=257';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=257';
-import { stripPreparation } from './cleaner.js?v=257';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=257';
-import { rememberRecent, renderHomeSections } from './home.js?v=257';
-import { buildShareUrl } from './share.js?v=257';
+import { state } from './state.js?v=258';
+import { t } from './i18n.js?v=258';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=258';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=258';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=258';
+import { switchTab, goBack } from './navigation.js?v=258';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=258';
+import { utensilsOfRecipe } from './utensils.js?v=258';
+import { ingredientsOnlyInSteps } from './ingredients.js?v=258';
+import { ingredientLines, isSectionLine } from './organizer.js?v=258';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=258';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=258';
+import { stripPreparation } from './cleaner.js?v=258';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=258';
+import { rememberRecent, renderHomeSections } from './home.js?v=258';
+import { buildShareUrl } from './share.js?v=258';
 
 let screenWakeLock = null;
+
+// Nombre del sitio de donde viene la foto, sacado de su enlace.
+function photoSourceName(url) {
+  const host = (() => { try { return new URL(url).hostname; } catch { return ''; } })();
+  if (/flickr\.com$/.test(host)) return 'Flickr';
+  if (/unsplash\.com$/.test(host)) return 'Unsplash';
+  if (/pexels\.com$/.test(host)) return 'Pexels';
+  return 'Wikimedia Commons';
+}
 
 async function updateScreenWakeLock() {
   if (!('wakeLock' in navigator)) return;
@@ -328,12 +337,13 @@ export function openRecipeDetailObject(rec) {
   }
 
   // Crédito de la foto: «Foto: Autor · CC BY-SA 4.0 · Wikimedia Commons»
+  // (el sitio sale del enlace: Wikimedia Commons, Flickr…)
   const credit = document.getElementById('detail-photo-credit');
   if (credit) {
     const f = rec.imagen && rec.foto;
     credit.classList.toggle('hidden', !f);
     credit.innerHTML = f
-      ? `${escapeHtml(t('photo_credit'))}: ${escapeHtml(f.autor || t('photo_author_unknown'))} · ${escapeHtml(f.licencia || '')} · <a href="${escapeHtml(f.fuente || '#')}" target="_blank" rel="noopener">Wikimedia Commons</a>`
+      ? `${escapeHtml(t('photo_credit'))}: ${escapeHtml(f.autor || t('photo_author_unknown'))} · ${escapeHtml(f.licencia || '')} · <a href="${escapeHtml(f.fuente || '#')}" target="_blank" rel="noopener">${escapeHtml(photoSourceName(f.fuente))}</a>`
       : '';
   }
 
