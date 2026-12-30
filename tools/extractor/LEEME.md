@@ -16,16 +16,25 @@ node tools/probar-extractor.mjs sbs-ceviche enlace --detalle   # un caso, con lo
 
 ## Mediciones
 
-| Formato | v229 (partida) | v230 (limpiador y basura) |
-|---|---|---|
-| enlace | 13/23 (57 %) | 21/23 (91 %) |
-| sin datos | 5/17 (29 %) | 7/17 (41 %) |
-| texto | 0/23 | 0/23 |
-| pdf | 0/23 | 0/23 |
+| Formato | v229 (partida) | v230 (limpiador y basura) | v232 (nombre y final) |
+|---|---|---|---|
+| enlace | 13/23 (57 %) | 21/23 (91 %) | 21/23 (91 %) |
+| sin datos | 5/17 (29 %) | 7/17 (41 %) | 7/17 (41 %) |
+| texto | 0/23 | 0/23 | 13/23 (57 %) |
+| pdf | 0/23 | 0/23 | 5/23 (22 %) |
 
 v230: el limpiador deja las palabras del autor en su idioma; fuera «Paso 1»,
 negritas, «2count», anuncios, «Le puede interesar» y créditos; el lector de
 títulos prefiere los títulos de verdad y no usa el de la página.
+
+v232: el nombre sale del título de la página (H1) o del título del PDF; se
+para al llegar a etiquetas, otras noticias, comentarios o la tabla
+nutricional; títulos con algo detrás («Ingredientes 4 personas:»); la
+cantidad en su propia línea se une al ingrediente; en un blog, la ficha de
+la receta gana al artículo.
+
+Pendiente en texto y PDF: páginas sin títulos reconocibles (Público, Okdiario,
+El Tiempo, Kiwilimón) y PDF con el texto desordenado por columnas.
 
 ## Medición de partida (30 de diciembre de 2026, v229)
 

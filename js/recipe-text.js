@@ -1,5 +1,5 @@
-import { normalizeText } from './utils.js?v=230';
-import { isStepLine, isSectionLine } from './organizer.js?v=230';
+import { normalizeText } from './utils.js?v=232';
+import { isStepLine, isSectionLine } from './organizer.js?v=232';
 
 // =========================================================
 // LECTURA DE RECETAS DESDE TEXTO: lo comparten todos los lectores.
@@ -18,6 +18,17 @@ const ING_CORE = '(?:los |lista de )?(?:ingredientes|ingredients)|lo que necesit
 const STEP_CORE = 'elaboracion|preparacion|instrucciones|pasos?|paso a paso|modo de preparacion|procedimiento|como (?:se )?(?:hace|hacer|preparar)|asi se hace|directions|instructions|method|steps|how to make|preparation';
 const NOTE_CORE = 'notas?|consejos?|trucos?|sugerencias|tips?|notes?';
 const SKIP_CORE = 'mas recetas|recetas relacionadas|otras recetas|more recipes|related|comentarios|comments|votar|compartir|share';
+// El final de la receta en una página entera: lo que viene detrás es la web
+// (etiquetas, otras noticias, comentarios), no la receta.
+const END_CORE = 'etiquetas|tags|temas relacionados|noticias relacionadas|ultimas noticias|te puede interesar|le puede interesar|puede interesarte|lee tambien|lea tambien|notas recomendadas|te recomendamos|te quedo|comentarios de|quieres comentar|deja tu comentario|leave a comment|you may also like|you might also like|more from|newsletter|suscribete|subscribe|nutrition|nutritional|informacion nutricional|valor nutricional|valores nutricionales|abrir en la app|open in app|guarda esta receta|save this recipe';
+const END_LINE_RE = new RegExp(`^(?:${END_CORE})\\b|^(?:gracias|thank you|thanks)$|^\\d+ (?:votos|votes|valoraciones|ratings|reviews|comentarios|comments)\\b`);
+// Datos de la ficha que no son ingredientes: «Dificultad: Fácil», «40 minutos».
+const META_RE = /^(?:dificultad|difficulty|tiempo(?: total| de preparacion| de coccion)?|total time|prep time|cook time|coccion|reposo|preparacion)$|^(?:dificultad|difficulty) |^\d+ ?(?:min|minutos|minutes|h|horas?|hours?)$/;
+const NOTE_LOOSE_RE = new RegExp(`^(?:${NOTE_CORE})\\b`);
+// Un título con algo más detrás: «Ingredientes 4 personas:», «Ingredientes
+// para preparar ceviche clásico», «Receta paso a paso del ceviche».
+const ING_LOOSE_RE = new RegExp(`^(?:${ING_CORE})\\b`);
+const STEP_LOOSE_RE = new RegExp(`^(?:(?:la )?receta )?(?:${STEP_CORE})\\b`);
 
 export const ING_HEADING_RE = new RegExp(`^(?:${ING_CORE})\\b`);
 export const STEP_HEADING_RE = new RegExp(`\\b(?:${STEP_CORE})\\b`);
@@ -32,7 +43,7 @@ const NOTE_LINE_RE = strict(NOTE_CORE);
 const SKIP_LINE_RE = strict(SKIP_CORE);
 
 // 'ing' | 'steps' | 'notes' | 'skip' | null
-export function headingKind(text, { strict: isLine = false } = {}) {
+export function headingKind(text, { strict: isLine = false, loose = false } = {}) {
   const t = normalizeText(text);
   if (!t || t.length > 80) return null;
   if (isLine) {
@@ -43,6 +54,16 @@ export function headingKind(text, { strict: isLine = false } = {}) {
     if (NOTE_LINE_RE.test(t)) return 'notes';
     return null;
   }
+  if (loose) {
+    // Corto, sin punto final y sin cantidades (salvo las personas): no es
+    // un ingrediente («Necesitas 2 huevos») ni un tiempo («Preparación 15 min»).
+    if (/[.!]$/.test(String(text).trim()) || t.split(' ').length > 9) return null;
+    if (/\d/.test(t.replace(/\d+\s*(?:personas|porciones|raciones|servings|people|unidades)\b/g, ''))) return null;
+    if (ING_LOOSE_RE.test(t)) return 'ing';
+    if (STEP_LOOSE_RE.test(t)) return 'steps';
+    if (NOTE_LOOSE_RE.test(t)) return 'notes';
+    return null;
+  }
   if (SKIP_HEADING_RE.test(t)) return 'skip';
   if (ING_HEADING_RE.test(t)) return 'ing';
   if (STEP_HEADING_RE.test(t)) return 'steps';
@@ -51,6 +72,13 @@ export function headingKind(text, { strict: isLine = false } = {}) {
 }
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
+
+// Enlaces para saltar al contenido y avisos de la web: nunca son el nombre.
+const NAV_RE = /^(?:ir al|saltar al?|skip to|ir a la|es noticia|en vivo|menu|buscar|search|inicio|home|recetas|recipes|suscribete|subscribe|iniciar sesion|log ?in|sign in)\b/;
+
+// Palabras con contenido de un texto (para comparar el nombre con la receta).
+const STOP = new Set('para con los las del una unos unas por que como sus este esta esto with from that this your have will into the and for are its'.split(' '));
+const contentWords = (s) => new Set(normalizeText(s).split(' ').filter((w) => w.length > 3 && !STOP.has(w)));
 
 const FIELD = [
   ['servings', /^(porciones|raciones|rinde|personas|servings|serves|yield)\s*[:\-]\s*(.+)$/i],
@@ -63,7 +91,7 @@ const stripMark = (s) => clean(s).replace(/^(paso|step)\s*\d+\s*[:.)\-]\s*/i, ''
 // ----- Basura de las webs -----
 // Lo que nunca es parte de una receta y se cuela en sus listas: anuncios,
 // enlaces a otras noticias y créditos. Lo usan los dos lectores.
-const AD_RE = /^\[?\s*(?:publicidad|anuncio|advertisement|advertising|sponsored|patrocinado)\s*\]?$/;
+const AD_RE = /^\[?\s*(?:publicidad|anuncio|advertisement|advertising|ad|sponsored|patrocinado|guardada|saved)\s*\]?$/;
 const PROMO_RE = /^\(?\s*(?:te puede interesar|le puede interesar|puede interesarte|lee tambien|lea tambien|ver tambien|tambien te puede gustar|te recomendamos|notas recomendadas|ultimas noticias|you may also like|you might also like|read more|read next|related)\b/;
 // Un crédito al final de un paso: «…sweet potato slices.Recipe and image from
 // Peru: The Cookbook…», «Receta cortesía de Vitamix».
@@ -104,32 +132,95 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
   let section = 'head';
   const head = [];
   let sawHeaders = false;
+  const blocks = [];
   for (const raw of all) {
     if (!raw) continue;
-    const kind = headingKind(raw, { strict: true });
+    // Una página entera: lo que va tras la receta (etiquetas, otras noticias…)
+    // ya no es la receta.
+    if (section !== 'head' && out.ingredients.length && END_LINE_RE.test(normalizeText(raw))) { section = 'skip'; continue; }
+    // (El título, «# …», no es una sección aunque diga «Cómo hacer…».)
+    // Dentro de los ingredientes, solo un título de verdad o el de los pasos
+    // («Cómo hacer arepas venezolanas»): «Ingredientes para el relleno» es
+    // una parte de la lista.
+    const loose = headingKind(raw.replace(/^#+\s*/, ''), { loose: true });
+    const kind = /^#\s/.test(raw) ? null : headingKind(raw, { strict: true }) || (section !== 'ing' || !out.ingredients.length || loose !== 'ing' ? loose : null);
     if (kind === 'skip') { section = 'skip'; continue; } // «Más recetas», «Comentarios»…
+    // Otra vez «Ingredientes» a secas, con ingredientes ya leídos: en un blog,
+    // lo de antes era el artículo y esta es la ficha de la receta (va al final).
+    // («Ingredientes para el relleno» es otra parte de la misma: se suma.)
+    if (kind === 'ing' && out.ingredients.length && headingKind(raw, { strict: true }) === 'ing') {
+      blocks.push({ ingredients: out.ingredients, steps: out.steps, notes: out.notes });
+      out.ingredients = [];
+      out.steps = [];
+      out.notes = [];
+    }
     if (kind) { section = kind; sawHeaders = true; continue; }
     if (section === 'skip') continue;
+    // Un anuncio entre dos líneas no se pega al paso de antes.
+    if (section !== 'head' && isJunkLine(raw)) continue;
     const field = FIELD.find(([, re]) => re.test(raw));
     if (field) { const m = raw.match(field[1]); out[field[0]] = clean(m[m.length - 1]); continue; }
     if (section === 'head') head.push(raw);
-    else if (section === 'ing') out.ingredients.push(stripMark(raw));
+    else if (section === 'ing') {
+      const t = normalizeText(raw);
+      if (META_RE.test(t)) continue;
+      // «Para 8 unidades»: las porciones.
+      const serves = raw.match(/^(?:para|rinde|serves|makes)\s+(\d+(?:\s*-\s*\d+)?\s*(?:personas|porciones|raciones|unidades|people|servings)?)\s*:?$/i);
+      if (serves) { out.servings ||= clean(serves[1]); continue; }
+      // La cantidad en su propia línea, tras el nombre («Harina de maíz» /
+      // «300 g»): va delante del ingrediente.
+      const prev = out.ingredients[out.ingredients.length - 1];
+      if (prev && /^[\d½¼¾⅓⅔.,/\s-]+(?:\s*[\p{L}.]{1,12})?$/u.test(raw) && !/^[\d½¼¾⅓⅔]/.test(prev)) {
+        out.ingredients[out.ingredients.length - 1] = `${clean(raw)} ${prev}`;
+        continue;
+      }
+      // Un párrafo del artículo no es un ingrediente.
+      if (raw.split(/\s+/).length >= 12 && /[.!?:]$/.test(raw) && !/^[\d½¼¾⅓⅔]/.test(raw)) continue;
+      out.ingredients.push(stripMark(raw));
+    }
     else if (section === 'steps') {
       // Un paso partido en varias líneas (PDF, texto con saltos): si la línea
       // no empieza con número ni viñeta y el paso anterior no acabó, se une.
       const prev = out.steps[out.steps.length - 1];
+      // Antes del primer paso, los datos de la ficha («10 min», «Cocción»).
+      if (!prev && (META_RE.test(normalizeText(raw)) || (raw.split(/\s+/).length <= 3 && !/[.!?]$/.test(raw)))) continue;
       if (prev && !/[.!?:]$/.test(prev) && !/^(\d+\s*[.)\-]|[-•*·]|(paso|step)\s*\d)/i.test(raw)) out.steps[out.steps.length - 1] = `${prev} ${clean(raw)}`;
       else out.steps.push(stripMark(raw));
     }
     else out.notes.push(raw);
   }
-  // El nombre: la primera línea (sin «#»), o el nombre del archivo
-  const first = head[0] ? clean(head[0].replace(/^#+\s*/, '')) : '';
-  const firstIsName = first && first.split(/\s+/).length <= 12 && !isStepLine(first);
-  out.name = firstIsName ? first : clean(String(fileName).replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
-  const rest = firstIsName ? head.slice(1) : head;
+  // De las partes con «Ingredientes», la última que tenga ingredientes y pasos.
+  if (blocks.length && !(out.ingredients.length && out.steps.length)) {
+    const best = [...blocks].reverse().find((b) => b.ingredients.length && b.steps.length);
+    if (best) Object.assign(out, best);
+  }
+  // El nombre: el título marcado con «#» (el de la página en el texto de una
+  // web), o la línea corta de arriba que más se parece a la receta (en un
+  // PDF de una web la primera suele ser el nombre del sitio o un menú), o la
+  // primera línea, o el nombre del archivo.
+  const marked = head.findIndex((l) => /^#\s+\S/.test(l));
+  const recipeWords = contentWords([...out.ingredients, ...out.steps].join(' '));
+  const isTitle = (l) => {
+    const w = clean(l).split(/\s+/).length;
+    return w >= 1 && w <= 14 && !/[.:;]$/.test(l) && !isStepLine(l) && !NAV_RE.test(normalizeText(l)) && !isJunkLine(l);
+  };
+  let at = marked;
+  if (at < 0 && sawHeaders && head.length > 1) {
+    let best = 0;
+    head.slice(0, 60).forEach((l, i) => {
+      if (!isTitle(l)) return;
+      const score = [...contentWords(l)].filter((w) => recipeWords.has(w)).length;
+      if (score > best) { best = score; at = i; }
+    });
+  }
+  if (at < 0) at = head[0] && isTitle(head[0].replace(/^#+\s*/, '')) ? 0 : -1;
+  out.name = at >= 0 ? clean(head[at].replace(/^#+\s*/, '')) : clean(String(fileName).replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
+  const rest = at >= 0 ? head.slice(at + 1) : head;
   if (sawHeaders) {
-    out.intro = rest.join(' ');
+    // La introducción: lo que va tras el nombre, sin lo que es de la web.
+    // En una página entera, solo el primer párrafo de verdad.
+    const lines = rest.map((l) => l.replace(/^#+\s*/, '')).filter((l) => !isJunkLine(l) && !NAV_RE.test(normalizeText(l)));
+    out.intro = marked >= 0 || head.length > 8 ? (lines.find((l) => l.split(/\s+/).length >= 8 && /[.!?]$/.test(l)) || '') : lines.join(' ');
   } else {
     // Sin títulos: cada línea, a ingredientes o a pasos según lo que parece
     for (const l of rest) {
@@ -151,8 +242,13 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
 export function visibleTextOf(doc) {
   const body = doc.body?.cloneNode(true);
   if (!body) return '';
+  // El título de la página (el primer H1 del artículo; a menudo va dentro de
+  // un <header>, que se quita), marcado como en Markdown: es el nombre.
+  const h1 = [...body.querySelectorAll('main h1, article h1'), ...body.querySelectorAll('h1')].find((el) => !el.closest('nav') && el.textContent.trim());
+  const title = h1 ? h1.textContent.replace(/\s+/g, ' ').trim() : '';
   body.querySelectorAll('script, style, noscript, nav, aside, footer, header, form, svg, iframe, template').forEach((el) => el.remove());
   body.querySelectorAll('br').forEach((el) => el.replaceWith('\n'));
   body.querySelectorAll('p, li, h1, h2, h3, h4, h5, h6, div, tr, dt, dd, section, article, blockquote, pre').forEach((el) => el.append('\n'));
-  return body.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n');
+  const text = body.textContent.replace(/[ \t\u00a0]+/g, ' ').replace(/\n\s*\n+/g, '\n');
+  return title ? `# ${title}\n${text}` : text;
 }
