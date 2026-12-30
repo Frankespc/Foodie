@@ -24,14 +24,14 @@
 //   usa lo que entiende este módulo (analyzeLine). El orden de los tres está
 //   en pipeline.js.
 
-import { normalizeText } from './utils.js?v=229';
-import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=229';
-import { isUtensilLine } from './utensils.js?v=229';
-import { isSectionLine } from './organizer.js?v=229';
-import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=229';
-import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=229';
+import { normalizeText } from './utils.js?v=230';
+import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=230';
+import { isUtensilLine } from './utensils.js?v=230';
+import { isSectionLine } from './organizer.js?v=230';
+import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=230';
+import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=230';
 
-export const CLEANER_VERSION = 10;
+export const CLEANER_VERSION = 11;
 
 // =====================================================================
 // 1. Normalizar
@@ -50,6 +50,8 @@ const NORMALIZE_STEPS = [
   // Punto de miles: «1.000 g», «1.500 ml» son mil y mil quinientos (nadie
   // escribe «1,5 g» con tres decimales). Solo con gramos y mililitros.
   (t) => t.replace(/^(\d{1,3})\.(\d{3})(?=\s*(?:g|gr|grs|gramos|grams|ml|cc|mililitros)\b)/i, '$1$2'),
+  // «2count chiles» (algunas webs ponen «count» como medida de lo que se cuenta).
+  (t) => t.replace(/^(\d+(?:[.,]\d+)?|[½¼¾⅓⅔])\s*count\b\s*/i, '$1 '),
   // Precios: «($1.99)».
   (t) => t.replace(/\s*\(\s*\$\s*\d+(?:[.,]\d+)?\s*\)/g, ''),
   // Medida doble: «75g/3oz», «50g/1¾oz» → «75g», «50g».
@@ -315,6 +317,7 @@ export function labelTokens(rest, { hasUnit = false, lang = null } = {}) {
   }
   // Preparaciones, tamaños, usos…
   const index = getPrepIndex();
+  const prepHits = [];
   for (let i = 0; i < words.length;) {
     if (words[i].label) { i++; continue; }
     let hit = null;
@@ -326,6 +329,7 @@ export function labelTokens(rest, { hasUnit = false, lang = null } = {}) {
     }
     if (hit) {
       if (!preps.includes(hit)) preps.push(hit);
+      prepHits.push({ hit, words: words.slice(i, i + len) });
       prepWords.set(hit, words.slice(i, i + len).map((w) => w.norm).join(' '));
       for (let k = i; k < i + len; k++) words[k].label = PREP_LABEL[hit.tipo] || 'PREP';
       i += len;
@@ -361,6 +365,15 @@ export function labelTokens(rest, { hasUnit = false, lang = null } = {}) {
     else if (w.inParens) w.label = 'COMMENT';
     else w.label = 'UNKNOWN';
   }
+  // Un paréntesis con algo que no se entiende se deja entero como comentario
+  // («(from a cube is fine)», «(1 inch thick)»): sus palabras no son
+  // preparaciones de la línea (no «hot fine stock» ni «, thick and diced»).
+  const commentGroups = new Set(words.filter((w) => w.label === 'COMMENT').map((w) => w.group));
+  for (const { hit, words: ws } of prepHits) {
+    if (!ws.every((w) => w.inParens && commentGroups.has(w.group))) continue;
+    ws.forEach((w) => { w.label = 'COMMENT'; });
+    if (!prepHits.some((o) => o.hit === hit && !o.words.every((w) => w.label === 'COMMENT'))) preps.splice(preps.indexOf(hit), 1);
+  }
   const content = words.filter((w) => !['SEP', 'FILLER', 'NUM'].includes(w.label));
   const known = content.filter((w) => !['UNKNOWN', 'COMMENT', 'AMBIGUOUS'].includes(w.label));
   return { tokens, words, found, preps, prepWords, forms, measure, confidence: content.length ? known.length / content.length : 0 };
@@ -391,7 +404,8 @@ const NUM_WORD_ES = { un: 1, una: 1, medio: 0.5, media: 0.5 };
 // solo preparaciones o usos que se entiendan («, to serve»). Si no, null y
 // la línea sigue el camino normal.
 function juiceFruit(text, lang) {
-  const [fruitText, ...tail] = String(text).replace(/\.$/, '').split(',');
+  // (El tamaño de la fruta no cambia nada: «juice of 20 small lemons».)
+  const [fruitText, ...tail] = String(text).replace(/\.$/, '').replace(/^(?:small|medium|large|big|pequeñ[oa]s?|median[oa]s?|grandes?)\s+/i, '').split(',');
   const fruits = findIngredients(normalizeText(fruitText), lang);
   const f = fruits.length === 1 ? fruits[0] : null;
   if (!f || f.start !== 0 || f.ids.length !== 1 || f.len !== normalizeText(fruitText).split(' ').length) return null;
