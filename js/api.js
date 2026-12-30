@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=229';
-import { state } from './state.js?v=229';
-import { showToast, normalizeText } from './utils.js?v=229';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=229';
-import { searchWikilibros } from './wikilibros.js?v=229';
-import { prepareRecipe } from './pipeline.js?v=229';
-import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=229';
-import { ingredientsReady } from './ingredients.js?v=229';
-import { utensilsReady } from './utensils.js?v=229';
-import { measuresReady } from './measures.js?v=229';
+import { t } from './i18n.js?v=230';
+import { state } from './state.js?v=230';
+import { showToast, normalizeText } from './utils.js?v=230';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=230';
+import { searchWikilibros } from './wikilibros.js?v=230';
+import { prepareRecipe } from './pipeline.js?v=230';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=230';
+import { ingredientsReady } from './ingredients.js?v=230';
+import { utensilsReady } from './utensils.js?v=230';
+import { measuresReady } from './measures.js?v=230';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -407,14 +407,21 @@ function htmlSections(doc) {
   const all = [...(doc.body?.querySelectorAll('*') || [])];
   let ingredients = [];
   let steps = [];
-  all.forEach((el, i) => {
-    const level = headingLevel(el);
-    if (!level || el.closest('nav, aside, footer')) return;
-    const text = normalizeText(el.textContent);
-    if (!text || SKIP_HEADING_RE.test(text)) return;
-    if (!ingredients.length && ING_HEADING_RE.test(text)) ingredients = sectionItems(all, i, level);
-    else if (!steps.length && STEP_HEADING_RE.test(text) && text.length <= 80) steps = sectionItems(all, i, level);
-  });
+  // Primero los títulos que son solo eso («ELABORACIÓN:», «Ingredientes»);
+  // si no hay, los que lo dicen en una frase. Así un pie de foto («…para la
+  // preparación del cebiche») no se toma por el título de los pasos.
+  for (const strict of [true, false]) {
+    all.forEach((el, i) => {
+      const level = headingLevel(el);
+      // (El título de la página no es una sección: «…, paso a paso».)
+      if (!level || el.tagName === 'H1' || el.closest('nav, aside, footer')) return;
+      const text = normalizeText(el.textContent);
+      if (!text || SKIP_HEADING_RE.test(text)) return;
+      const kind = strict ? headingKind(el.textContent, { strict: true }) : null;
+      if (!ingredients.length && (strict ? kind === 'ing' : ING_HEADING_RE.test(text))) ingredients = sectionItems(all, i, level);
+      else if (!steps.length && (strict ? kind === 'steps' : STEP_HEADING_RE.test(text) && text.length <= 80)) steps = sectionItems(all, i, level);
+    });
+  }
   return { ingredients, steps };
 }
 
@@ -626,7 +633,8 @@ export function parseRecipeHtml(html, pageUrl) {
       if (steps.length < 2) steps = longest(steps, asText.steps);
     }
   }
-  steps = cleanSteps(steps, recipe);
+  steps = cleanSteps(steps, recipe).map(cleanStepLine).filter(Boolean);
+  ingredients = ingredients.filter((l) => !isJunkLine(l));
   // Sin datos de receta, solo se acepta si hay ingredientes y pasos claros.
   if (found ? (!ingredients.length && !steps.length) : (ingredients.length < 2 || !steps.length)) return null;
   // Sin nombre en los datos, el título de la página sin el del sitio

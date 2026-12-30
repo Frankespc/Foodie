@@ -14,6 +14,19 @@ node tools/probar-extractor.mjs sbs-ceviche enlace --detalle   # un caso, con lo
 - **Una receta sale bien** si encuentra ≥ 90 % de los ingredientes, ≥ 85 % de sus líneas son ingredientes de verdad, cubre ≥ 80 % de los pasos, acierta el nombre y no cuela basura. Se compara lo que vería el usuario: tras el organizador y el limpiador, en el idioma de la página.
 - Al arreglar un fallo, añade aquí la receta que lo motivó.
 
+## Mediciones
+
+| Formato | v229 (partida) | v230 (limpiador y basura) |
+|---|---|---|
+| enlace | 13/23 (57 %) | 21/23 (91 %) |
+| sin datos | 5/17 (29 %) | 7/17 (41 %) |
+| texto | 0/23 | 0/23 |
+| pdf | 0/23 | 0/23 |
+
+v230: el limpiador deja las palabras del autor en su idioma; fuera «Paso 1»,
+negritas, «2count», anuncios, «Le puede interesar» y créditos; el lector de
+títulos prefiere los títulos de verdad y no usa el de la página.
+
 ## Medición de partida (30 de diciembre de 2026, v229)
 
 | Formato | Bien a la primera |

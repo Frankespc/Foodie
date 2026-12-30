@@ -101,7 +101,7 @@ const CASES = [
   ['Salt and Pepper', 'en', 'es', 'Sal y pimienta negra'],
   // Normalización (etapa 1): compuestas, multiplicadas, latas, rangos, «aprox.».
   ['1 lb 2 oz Pecorino Cheese', 'en', 'es', '510 g de queso pecorino'],
-  ['1lb 4oz Minced Beef', 'en', 'en', '1 ¼ lb ground beef'],
+  ['1lb 4oz Minced Beef', 'en', 'en', '1 ¼ lb minced beef'],
   ['2 x 400g Plum Tomatoes', 'en', 'es', '800 g de tomates pera'],
   ['2 x 400g tins Chopped Tomatoes', 'en', 'es', '2 latas de tomates picados (400 g)'],
   ['1 (12 oz) can Coconut Milk', 'en', 'es', '1 lata de leche de coco (340 g)'],
@@ -153,7 +153,7 @@ const CASES = [
   // Si detrás de la fruta hay algo más, no se tira: queda sin traducir.
   ['Juice of 2 limes and 1 orange', 'en', 'es', 'Juice of 2 limes and 1 orange'],
   ['Pinch Nutmeg', 'en', 'en', 'Pinch of nutmeg'],
-  ['1/4 lb Noodles', 'en', 'en', '¼ lb pasta'],
+  ['1/4 lb Noodles', 'en', 'en', '¼ lb noodles'],
   ['2 nueces o 8 anacardos.', 'es', 'en', '2 walnuts or cashews'],
   ['2 vasos de Azúcar', 'es', 'en', '2 glasses sugar'],
   // Títulos y utensilios se dejan igual.
@@ -186,7 +186,15 @@ const CASES = [
   ['2 tblsp Worcestershire Sauce', 'en', 'en', '2 tbsp Worcestershire sauce'],
   ['100g Greek Yogurt', 'en', 'en', '100 g Greek yogurt'],
   ['200g Dark Chocolate Chips', 'en', 'en', '200 g dark chocolate chips'],
-  ['1 lb Minced Beef', 'en', 'en', '1 lb ground beef'],
+  ['1 lb Minced Beef', 'en', 'en', '1 lb minced beef'],
+  // En su idioma, el nombre es el del autor (banco de recetas reales):
+  ['1l hot vegetable stock (from a cube is fine)', 'en', 'en', '1 l hot vegetable stock (from a cube is fine)'],
+  ['10 whole peppercorns', 'en', 'en', '10 whole peppercorns'],
+  ['1/4 teaspoon each coriander seeds and aniseed', 'en', 'en', '¼ tsp each coriander seeds and aniseed'],
+  ['2 slices French bread (1 inch thick), cubed', 'en', 'en', '2 slices French bread (1 inch thick), diced'],
+  ['pinch chilli flakes', 'en', 'en', 'Pinch of chilli flakes'],
+  ['1 cinnamon stick (1/2 inch)', 'en', 'en', '1 cinnamon stick (½ inch)'],
+  ['plain yogurt and naan bread, to serve', 'en', 'en', 'Plain yogurt and naan bread, to serve'],
   ['For the sauce:', 'en', 'en', 'For the sauce:'],
   // Español con la app en inglés.
   ['4 tomates maduros', 'es', 'en', '4 ripe tomatoes'],

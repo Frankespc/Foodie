@@ -64,7 +64,7 @@ const CASES = [
 const PIPELINE = [
   ['1 lb Minced Beef', 'en', 'es', 'original', '1 libra de carne molida'],
   ['1 lb Minced Beef', 'en', 'es', 'metric', '455 g de carne molida'],
-  ['1 lb Minced Beef', 'en', 'en', 'metric', '455 g ground beef'],
+  ['1 lb Minced Beef', 'en', 'en', 'metric', '455 g minced beef'],
   ['500 g de carne molida', 'es', 'en', 'imperial', '1 lb ground beef'],
   ['For the filling:', 'en', 'es', 'metric', 'Para el relleno:'],
 ];

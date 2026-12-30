@@ -1,5 +1,5 @@
-import { normalizeText } from './utils.js?v=229';
-import { isStepLine, isSectionLine } from './organizer.js?v=229';
+import { normalizeText } from './utils.js?v=230';
+import { isStepLine, isSectionLine } from './organizer.js?v=230';
 
 // =========================================================
 // LECTURA DE RECETAS DESDE TEXTO: lo comparten todos los lectores.
@@ -60,6 +60,32 @@ const FIELD = [
 // «1.», «2)», «Paso 3:», viñetas
 const stripMark = (s) => clean(s).replace(/^(paso|step)\s*\d+\s*[:.)\-]\s*/i, '').replace(/^\d+\s*[.)\-]\s+/, '').replace(/^[-•*·▪︎◦]\s*/, '');
 
+// ----- Basura de las webs -----
+// Lo que nunca es parte de una receta y se cuela en sus listas: anuncios,
+// enlaces a otras noticias y créditos. Lo usan los dos lectores.
+const AD_RE = /^\[?\s*(?:publicidad|anuncio|advertisement|advertising|sponsored|patrocinado)\s*\]?$/;
+const PROMO_RE = /^\(?\s*(?:te puede interesar|le puede interesar|puede interesarte|lee tambien|lea tambien|ver tambien|tambien te puede gustar|te recomendamos|notas recomendadas|ultimas noticias|you may also like|you might also like|read more|read next|related)\b/;
+// Un crédito al final de un paso: «…sweet potato slices.Recipe and image from
+// Peru: The Cookbook…», «Receta cortesía de Vitamix».
+const CREDIT_RE = /(^|[.!?)]\s*)(?:recipe (?:and (?:image|photo|photograph)s? )?(?:from|courtesy of|adapted from|by)|receta (?:y fotos? )?(?:cortes[ií]a de|adaptada de|de:|por:)|receta cortes[ií]a)\b.*$/i;
+
+// ¿Es una línea basura (para ingredientes y pasos)?
+export function isJunkLine(line) {
+  const n = normalizeText(line);
+  return !n || AD_RE.test(n) || PROMO_RE.test(n) || CREDIT_RE.test(clean(line)) && !clean(line).replace(CREDIT_RE, '$1').trim();
+}
+
+// Un paso sin lo que pone la web alrededor: «Paso 1», negritas de Markdown
+// («**Abre los chiles**»), créditos al final. Sin nada útil, vacío.
+export function cleanStepLine(line) {
+  const s = clean(String(line ?? '')
+    .replace(/^\s*\*+(?=\S)(?!.*\*\*)/, '')
+    .replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').replace(/\*\*/g, '')
+    .replace(/^\s*(?:paso|step)\s*\d+\s*[:.)\-–]?\s*/i, ''))
+    .replace(CREDIT_RE, '$1').trim();
+  return isJunkLine(s) ? '' : s;
+}
+
 // Un paso: lo reconoce el organizador, o es una frase (sin cantidad delante,
 // 6 palabras o más y acabada en punto), o es muy larga para ser ingrediente.
 function looksLikeStep(s) {
@@ -114,6 +140,8 @@ export function parseRecipeText(text, fileName = '', { requireHeadings = false }
     }
   }
   if (requireHeadings && !sawHeaders) return null;
+  out.ingredients = out.ingredients.filter((l) => !isJunkLine(l));
+  out.steps = out.steps.map(cleanStepLine).filter(Boolean);
   if (!out.ingredients.length || !out.steps.length) return null;
   return out;
 }

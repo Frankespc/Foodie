@@ -5,9 +5,9 @@
 // traductor (translator.js), para escribirla en el otro. Solo depende de los
 // diccionarios.
 
-import { normalizeText } from './utils.js?v=229';
-import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=229';
-import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=229';
+import { normalizeText } from './utils.js?v=230';
+import { getIngredient, isProperEnglish, isMassEnglish } from './ingredients.js?v=230';
+import { parseQuantity, formatAmount, getMeasure } from './measures.js?v=230';
 
 export const capitalize = (s) => (s ? s.charAt(0).toLocaleUpperCase() + s.slice(1) : s);
 
@@ -185,9 +185,28 @@ export function writeIngredient(a, to) {
   const { src, approx, lab, found, words, ids, juiceOf, comments, preps, sizeOfUnit, confidence, joined, from } = a;
   if (!ids.length || confidence < 1 || !joined) return { ...writeQuantityOnly(src, a.p, from, to, ids, approx), confidence };
   let { p } = a;
-  const names = [...new Set(ids)].map((id) => getIngredient(id)?.[to]).filter(Boolean);
+  // (En su idioma, dos nombres del mismo ingrediente se dejan los dos:
+  // «culantro or coriander leaves».)
+  const names = (from === to && !juiceOf ? ids : [...new Set(ids)]).map((id) => getIngredient(id)?.[to]).filter(Boolean);
+  // En su mismo idioma, el nombre es el del autor («vegetable stock»,
+  // «peppercorns», «coriander seeds»): el limpiador no lo cambia por el del
+  // diccionario, que es para traducir. Solo se ordenan cantidad y medida.
+  // Con su forma justo detrás («coriander seeds»), y con varios nombres, con
+  // lo que lleva cada uno delante («plain yogurt and naan bread»).
+  const absorbed = new Set();
+  const own = from === to && !juiceOf && names.length === found.length
+    ? found.map((f) => {
+      let [a0, a1] = [f.start, f.start + f.len];
+      // (También la medida detrás del nombre: «1 cinnamon stick», no «1 bar cinnamon».)
+      while (a1 < words.length && (words[a1].label === 'FORM' || (words[a1].label === 'MEASURE' && !a.p.unit))) absorbed.add(words[a1++]);
+      while (found.length > 1 && a0 > 0 && ['SIZE', 'STATE'].includes(words[a0 - 1].label)) absorbed.add(words[--a0]);
+      return words.slice(a0, a1).map((w) => w.orig).filter((w, i, all) => i === 0 || w !== all[i - 1]).join(' ');
+    })
+    : null;
+  // (Lo que ya va en el nombre no se repite como preparación ni como forma.)
+  const saidIn = (x) => absorbed.size && [...absorbed].some((w) => lab.prepWords.get(x)?.split(' ').includes(w.norm));
   // «1 Garlic Clove», «1 Salmon fillet»: la medida va detrás del nombre.
-  if (!p.unit && lab.measure) p = { ...p, unit: lab.measure.unit };
+  if (!p.unit && lab.measure && ![...absorbed].some((w) => w.label === 'MEASURE')) p = { ...p, unit: lab.measure.unit };
   let { unit, amount, amountMax } = p;
   // Sin número, la medida va en plural si así venía («Leaves Mint»).
   const plural = amount === null ? (lab.measure?.plural || /^\p{L}+[^s]s\b/iu.test(src)) : (amountMax ?? amount ?? 1) > 1;
@@ -202,6 +221,13 @@ export function writeIngredient(a, to) {
   // Cada nombre en plural si así venía («habichuelas o garbanzos» →
   // «green beans or chickpeas»), salvo los incontables en inglés (pasta).
   const shown = names.map((n, k) => {
+    if (own) {
+      // En minúsculas (las mayúsculas de verdad, «Greek», las pone properWord)
+      // y en singular si se cuenta uno: «1 small Red Onions» → «red onion».
+      const phrase = own[k].toLocaleLowerCase();
+      const single = normalizeText(n).split(' ').pop();
+      return counted && !plural && names.length === 1 && normalizeText(phrase).endsWith(` ${single}s`) ? phrase.replace(/s$/, '') : phrase;
+    }
     const wasPlural = names.length > 1 && foundPlural(found[k], words, ids[k], from);
     const want = names.length > 1 ? wasPlural : namePlural;
     // Incontables (por su nombre en inglés, valen para los dos idiomas).
@@ -213,7 +239,7 @@ export function writeIngredient(a, to) {
   // Un compuesto: «caldo de pescado», «peanut oil». Con el nombre corto
   // («raiz» en el diccionario): «aceite de maní», no «aceite vegetal de maní».
   const rootOf = (id) => getIngredient(id)?.raiz?.[to] || getIngredient(id)?.[to];
-  const mod = names.length === 1 && found[0]?.mod;
+  const mod = !own && names.length === 1 && found[0]?.mod;
   if (mod) {
     const head = rootOf(ids[0]);
     const compose = (n) => (to === 'es' ? `${n} de ${rootOf(mod)}` : `${rootOf(mod)} ${n}`);
@@ -226,10 +252,10 @@ export function writeIngredient(a, to) {
   if (to === 'en') name = name.split(' ').map(properWord).join(' ');
   if (juiceOf) name = to === 'es' ? `jugo de ${name}` : `${name} juice`;
   // «Cumin seeds» → «semillas de comino»; «garlic powder» → «ajo en polvo».
-  const form = names.length === 1 && lab.forms.length === 1 ? lab.forms[0] : null;
+  const form = names.length === 1 && lab.forms.length === 1 && !(own && [...absorbed].some((w) => w.label === 'FORM')) ? lab.forms[0] : null;
   if (form) {
-    const root = !mod && getIngredient(ids[0])?.raiz?.[to];
-    const base = root || (shown[0].replace(/s$/, '') === shown[0] ? shown[0] : names[0]);
+    const root = !own && !mod && getIngredient(ids[0])?.raiz?.[to];
+    const base = own ? shown[0] : root || (shown[0].replace(/s$/, '') === shown[0] ? shown[0] : names[0]);
     // Las piezas («shank», «jarrete») van en plural si se cuentan varias.
     const many = form.pieza && namePlural;
     const formEs = many ? form.es.replace(/^\S+/, (w) => pluralEs(w)) : form.es;
@@ -250,13 +276,15 @@ export function writeIngredient(a, to) {
   const qty = quantityText(unit, amount, amountMax, to);
   // El plural según la cantidad que se escribe: 1,125 tazas se escribe «1 taza».
   const unitWord = unit ? unitName(unit, to, plural && qty !== '1') : '';
-  const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord].filter(Boolean).join(' ');
+  // «¼ tsp each coriander seeds and aniseed»: «each» importa.
+  const each = own && found.length > 1 && words.slice(0, found[0].start).some((w) => w.norm === 'each') ? 'each' : '';
+  const head = [approx ? APPROX_TEXT[to] : '', qty, unitWord, each].filter(Boolean).join(' ');
   const optional = preps.some((x) => x.tipo === 'nota');
   // Tamaño y estado (grande, rojo, fresco) antes que la forma de cortar y
   // el uso: «chile rojo picado», «2 large eggs», «, for frying».
   // El tamaño de la medida («1 lata pequeña de maíz»), si queda medida.
   const unitSize = unitWord ? sizeOfUnit : null;
-  const describe = preps.filter((x) => x !== unitSize && (x.tipo === 'tamano' || x.tipo === 'estado'));
+  const describe = preps.filter((x) => x !== unitSize && (x.tipo === 'tamano' || x.tipo === 'estado') && !saidIn(x));
   const after = preps.filter((x) => !x.tipo || x.tipo === 'uso');
   // Dos cortes o más van con «y»: «enjuagados y escurridos», «peeled and diced».
   const cuts = after.filter((x) => !x.tipo);
