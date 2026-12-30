@@ -1,0 +1,76 @@
+{
+  "id": "pescado-zarandeado",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 25,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/pescado-zarandeado.webp",
+  "foto": {
+    "autor": "El Nuevo Doge",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pescado_zarandeado,_Mazatl%C3%A1n,_31_de_enero_de_2023.jpg"
+  },
+  "es": {
+    "nombre": "Pescado zarandeado",
+    "intro": "Pescado abierto en mariposa, untado con adobo de chiles y asado a la parrilla; especialidad de Nayarit y Sinaloa.",
+    "ingredientes": [
+      "1 pescado entero de 1.5 kg (huachinango o robalo), abierto en mariposa",
+      "3 chiles guajillo",
+      "2 chiles chipotles en adobo",
+      "3 dientes de ajo",
+      "2 cucharadas de mayonesa",
+      "1 cucharada de salsa de soya",
+      "2 cucharadas de jugo de limón",
+      "1 cucharadita de sal",
+      "2 cucharadas de aceite",
+      "1 cebolla morada",
+      "1 pepino",
+      "3 limones",
+      "8 tortillas de maíz"
+    ],
+    "pasos": [
+      "Pide en la pescadería que abran el pescado en mariposa por el lomo, dejando la piel entera.",
+      "Quita tallos y semillas a los guajillos, remójalos en agua caliente 10 minutos y lícualos con los chipotles, el ajo, la mayonesa, la soya, el limón y la sal hasta tener una pasta espesa.",
+      "Seca el pescado, unta la carne con la pasta y deja reposar 15 minutos.",
+      "Calienta la parrilla o el asador a fuego medio-alto y engrasa una rejilla de doble cara con el aceite.",
+      "Coloca el pescado en la rejilla y ásalo primero por el lado de la piel 12 minutos, sin moverlo.",
+      "Voltea y asa por el lado de la carne 8 a 10 minutos, hasta que la carne esté opaca y se separe en lajas con un tenedor.",
+      "Sirve con cebolla morada y pepino en rodajas, limón y tortillas calientes."
+    ],
+    "notas": "Sin parrilla, hornéalo a 220 °C 20 minutos y gratínalo 3 minutos al final. La rejilla de doble cara evita que se rompa al voltearlo."
+  },
+  "en": {
+    "nombre": "Pescado zarandeado (grilled butterflied fish)",
+    "intro": "Butterflied whole fish brushed with a chile marinade and grilled; a specialty of Nayarit and Sinaloa.",
+    "ingredientes": [
+      "1 whole fish of 1.5 kg (red snapper or sea bass), butterflied",
+      "3 guajillo chiles",
+      "2 chipotle chiles in adobo",
+      "3 garlic cloves",
+      "2 tablespoons mayonnaise",
+      "1 tablespoon soy sauce",
+      "2 tablespoons lime juice",
+      "1 teaspoon salt",
+      "2 tablespoons oil",
+      "1 red onion",
+      "1 cucumber",
+      "3 limes",
+      "8 corn tortillas"
+    ],
+    "pasos": [
+      "Ask the fishmonger to butterfly the fish along the back, leaving the skin whole.",
+      "Remove the guajillo stems and seeds, soak in hot water for 10 minutes and blend with the chipotles, garlic, mayonnaise, soy sauce, lime juice and salt into a thick paste.",
+      "Pat the fish dry, spread the paste over the flesh and rest 15 minutes.",
+      "Heat the grill to medium-high and oil a hinged fish basket.",
+      "Place the fish in the basket and grill skin side first for 12 minutes without moving it.",
+      "Turn and grill flesh side 8 to 10 minutes, until opaque and flaking with a fork.",
+      "Serve with sliced red onion and cucumber, lime and warm tortillas."
+    ],
+    "notas": "Without a grill, bake at 220 °C (425 °F) for 20 minutes and broil 3 minutes at the end. The hinged basket keeps it from breaking when turned."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "panuchos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/panuchos.webp",
+  "foto": {
+    "autor": "Sharon Hahn Darlin",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Panuchos,_Restaurant_Santa_Maria,_Homun,_Yucatan,_Mexico.jpg"
+  },
+  "es": {
+    "nombre": "Panuchos yucatecos",
+    "intro": "Tortillas infladas rellenas de frijol, fritas y cubiertas de cochinita o pollo, lechuga, jitomate y cebolla morada.",
+    "ingredientes": [
+      "2 tazas de masa de maíz",
+      "1/2 cucharadita de sal",
+      "1 taza de frijoles negros refritos espesos",
+      "1/2 taza de aceite",
+      "2 tazas de cochinita pibil o pollo deshebrado",
+      "2 tazas de lechuga picada",
+      "2 jitomates en rodajas",
+      "1 taza de cebolla morada encurtida",
+      "1 aguacate"
+    ],
+    "pasos": [
+      "Amasa la masa con la sal y un poco de agua hasta que no se pegue a las manos.",
+      "Forma 12 bolitas y aplánalas en tortillas de 12 cm.",
+      "Cuécelas en el comal caliente 1 minuto por lado y presiona suavemente el centro con un paño en la segunda vuelta para que se inflen.",
+      "Haz un corte pequeño en el borde de cada tortilla inflada para abrir un bolsillo.",
+      "Rellena cada una con 1 cucharada de frijoles, extendiéndolos por dentro, y presiona para cerrar.",
+      "Fríe las tortillas rellenas en el aceite caliente 1 minuto por lado, hasta que estén doradas por fuera y suaves por dentro. Escúrrelas.",
+      "Cubre con la carne, lechuga, jitomate, cebolla encurtida y aguacate."
+    ],
+    "notas": "Si la tortilla no se infla, el comal está frío o la masa seca: humedécela un poco más. La cebolla encurtida es cebolla morada en plumas con jugo de naranja agria o limón y sal."
+  },
+  "en": {
+    "nombre": "Yucatán panuchos",
+    "intro": "Puffed tortillas stuffed with beans, fried and topped with cochinita or chicken, lettuce, tomato and pickled red onion.",
+    "ingredientes": [
+      "2 cups corn masa",
+      "1/2 teaspoon salt",
+      "1 cup thick refried black beans",
+      "1/2 cup oil",
+      "2 cups cochinita pibil or shredded chicken",
+      "2 cups shredded lettuce",
+      "2 tomatoes, sliced",
+      "1 cup pickled red onion",
+      "1 avocado"
+    ],
+    "pasos": [
+      "Knead the masa with the salt and a little water until it no longer sticks to your hands.",
+      "Shape 12 balls and flatten into 12 cm tortillas.",
+      "Cook on a hot griddle 1 minute per side, pressing the center gently with a towel on the second turn so they puff.",
+      "Make a small slit at the edge of each puffed tortilla to open a pocket.",
+      "Fill each with 1 tablespoon of beans, spreading them inside, and press closed.",
+      "Fry the stuffed tortillas in hot oil 1 minute per side, until golden outside and soft inside. Drain.",
+      "Top with the meat, lettuce, tomato, pickled onion and avocado."
+    ],
+    "notas": "If the tortilla does not puff, the griddle is too cool or the masa too dry: add a little water. Pickled onion is sliced red onion with sour orange or lime juice and salt."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "camarones-a-la-diabla",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/camarones-a-la-diabla.webp",
+  "foto": {
+    "autor": "Missvain",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:La_Playa_-_November_2022_-_Sarah_Stierch_05.jpg"
+  },
+  "es": {
+    "nombre": "Camarones a la diabla",
+    "intro": "Camarones salteados en una salsa roja y picante de chile guajillo, chipotle y chile de árbol.",
+    "ingredientes": [
+      "600 g de camarón grande crudo, pelado y desvenado",
+      "4 chiles guajillo",
+      "4 chiles de árbol",
+      "2 chiles chipotles en adobo",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/2 taza de caldo de pescado o agua",
+      "1 cucharadita de sal",
+      "2 cucharadas de mantequilla",
+      "1 cucharada de aceite"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los guajillos y a los chiles de árbol. Tuéstalos 10 segundos por lado y remójalos en agua caliente 10 minutos.",
+      "Licúa los chiles escurridos con los chipotles, los jitomates, la cebolla, el ajo, el caldo y la sal hasta que quede terso. Cuela.",
+      "Seca los camarones con papel y sálalos ligeramente.",
+      "Calienta el aceite y la mantequilla en una sartén grande a fuego alto. Saltea los camarones 1 minuto por lado, solo hasta que se pongan rosados, y sácalos.",
+      "En la misma sartén, cocina la salsa a fuego medio 8 minutos, hasta que espese y cambie a rojo oscuro.",
+      "Regresa los camarones y cocina 2 minutos, solo hasta que estén opacos y en forma de C.",
+      "Sirve con arroz blanco y limón."
+    ],
+    "notas": "El camarón está listo cuando forma una C; si se cierra en O, se pasó y queda duro. Para que pique menos, usa solo 1 o 2 chiles de árbol."
+  },
+  "en": {
+    "nombre": "Diabla shrimp",
+    "intro": "Shrimp sautéed in a fiery red sauce of guajillo, chipotle and árbol chiles.",
+    "ingredientes": [
+      "600 g large raw shrimp, peeled and deveined",
+      "4 guajillo chiles",
+      "4 árbol chiles",
+      "2 chipotle chiles in adobo",
+      "2 tomatoes",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/2 cup fish stock or water",
+      "1 teaspoon salt",
+      "2 tablespoons butter",
+      "1 tablespoon oil"
+    ],
+    "pasos": [
+      "Remove the stems and seeds from the guajillo and árbol chiles. Toast 10 seconds per side and soak in hot water for 10 minutes.",
+      "Blend the drained chiles with the chipotles, tomatoes, onion, garlic, stock and salt until smooth. Strain.",
+      "Pat the shrimp dry and salt lightly.",
+      "Heat the oil and butter in a large skillet over high heat. Sear the shrimp 1 minute per side, just until pink, and remove.",
+      "In the same skillet, cook the sauce over medium heat for 8 minutes, until thick and dark red.",
+      "Return the shrimp and cook 2 minutes, just until opaque and C-shaped.",
+      "Serve with white rice and lime."
+    ],
+    "notas": "Shrimp is done when it forms a C; if it curls into an O it is overcooked and tough. For less heat, use only 1 or 2 árbol chiles."
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "agua-de-pepino",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 0,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/agua-de-pepino.webp",
+  "foto": {
+    "autor": "T.Tseng",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cucumber_agua_fresca_(33543246950).jpg"
+  },
+  "es": {
+    "nombre": "Agua de pepino con limón",
+    "intro": "Agua fresca de pepino licuado con limón y un toque de menta, ligera y muy refrescante.",
+    "ingredientes": [
+      "2 pepinos grandes",
+      "6 tazas de agua fría",
+      "1/2 taza de jugo de limón (unos 5 limones)",
+      "1/2 taza de azúcar",
+      "10 hojas de menta",
+      "1 pizca de sal",
+      "hielo"
+    ],
+    "pasos": [
+      "Lava los pepinos. Si la piel es gruesa o amarga, pélalos a medias, dejando tiras de piel para el color.",
+      "Córtalos en trozos y lícualos con 2 tazas de agua, la menta y el azúcar hasta que quede muy fino, 1 minuto.",
+      "Cuela con un colador fino, apretando la pulpa para sacar todo el jugo.",
+      "Añade el resto del agua, el jugo de limón y la sal. Prueba y ajusta el azúcar.",
+      "Enfría al menos 30 minutos y sirve con hielo."
+    ],
+    "notas": "La pizca de sal resalta el sabor del pepino. Bébela el mismo día: con las horas el limón se vuelve amargo."
+  },
+  "en": {
+    "nombre": "Cucumber lime water",
+    "intro": "Cucumber agua fresca blended with lime and a touch of mint, light and very refreshing.",
+    "ingredientes": [
+      "2 large cucumbers",
+      "6 cups cold water",
+      "1/2 cup lime juice (about 5 limes)",
+      "1/2 cup sugar",
+      "10 mint leaves",
+      "1 pinch salt",
+      "ice"
+    ],
+    "pasos": [
+      "Wash the cucumbers. If the skin is thick or bitter, peel them in stripes, leaving some skin for color.",
+      "Cut into pieces and blend with 2 cups of water, the mint and sugar until very fine, 1 minute.",
+      "Strain through a fine sieve, pressing the pulp to get all the juice.",
+      "Add the rest of the water, the lime juice and salt. Taste and adjust the sugar.",
+      "Chill at least 30 minutes and serve over ice."
+    ],
+    "notas": "The pinch of salt brings out the cucumber flavor. Drink it the same day: over time the lime turns bitter."
+  }
+}

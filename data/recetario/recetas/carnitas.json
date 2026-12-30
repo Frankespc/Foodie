@@ -1,0 +1,80 @@
+{
+  "id": "carnitas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 150,
+  "imagen": "data/recetario/fotos/carnitas.webp",
+  "foto": {
+    "autor": "Tomascastelazo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Carnitas_in_Mexico.jpg"
+  },
+  "es": {
+    "nombre": "Carnitas estilo Michoacán",
+    "intro": "Cerdo cocido lentamente en su propia manteca con naranja y leche, tierno por dentro y dorado por fuera.",
+    "ingredientes": [
+      "1.5 kg de maciza o pierna de cerdo",
+      "500 g de costilla de cerdo",
+      "500 g de manteca de cerdo",
+      "1 naranja",
+      "1/2 taza de leche",
+      "4 dientes de ajo",
+      "2 hojas de laurel",
+      "1 cucharadita de orégano seco",
+      "1 cucharada de sal",
+      "1/2 taza de agua",
+      "16 tortillas de maíz",
+      "1 cebolla blanca",
+      "1/2 taza de cilantro picado",
+      "2 limones"
+    ],
+    "pasos": [
+      "Corta la maciza en trozos de unos 6 cm y la costilla en piezas. Sécalas bien con papel de cocina.",
+      "Derrite la manteca en una olla gruesa y ancha a fuego medio hasta que esté líquida y brille, sin humear.",
+      "Añade la carne, la sal y el agua. Cocina a fuego medio-bajo, sin tapar, moviendo cada 15 minutos.",
+      "A los 30 minutos, exprime la naranja sobre la carne y echa también la cáscara, el ajo, el laurel y el orégano.",
+      "Sigue cocinando 1 hora y media a fuego bajo. La carne debe hervir suavemente en la manteca, no freírse fuerte.",
+      "Agrega la leche y sube a fuego medio. Cocina 20 a 30 minutos más, moviendo, hasta que la carne esté dorada por fuera y se deshaga al apretarla con una cuchara.",
+      "Saca la carne con una espumadera, escúrrela y córtala en trozos. Retira la cáscara de naranja y el laurel.",
+      "Sirve en tortillas calientes con cebolla y cilantro picados, limón y salsa verde."
+    ],
+    "notas": "La leche ayuda a dorar: si se pega al fondo, baja el fuego y raspa. La manteca colada se guarda en la nevera y sirve para frijoles refritos. Las carnitas duran 4 días refrigeradas; recaliéntalas en sartén para que vuelvan a dorarse."
+  },
+  "en": {
+    "nombre": "Michoacán-style carnitas",
+    "intro": "Pork slowly cooked in its own lard with orange and milk, tender inside and golden outside.",
+    "ingredientes": [
+      "1.5 kg pork shoulder or leg",
+      "500 g pork ribs",
+      "500 g pork lard",
+      "1 orange",
+      "1/2 cup milk",
+      "4 garlic cloves",
+      "2 bay leaves",
+      "1 teaspoon dried oregano",
+      "1 tablespoon salt",
+      "1/2 cup water",
+      "16 corn tortillas",
+      "1 white onion",
+      "1/2 cup chopped cilantro",
+      "2 limes"
+    ],
+    "pasos": [
+      "Cut the shoulder into 6 cm chunks and the ribs into pieces. Pat them dry with paper towels.",
+      "Melt the lard in a heavy, wide pot over medium heat until liquid and shimmering, not smoking.",
+      "Add the meat, salt and water. Cook uncovered over medium-low heat, stirring every 15 minutes.",
+      "After 30 minutes, squeeze the orange over the meat and add the peel too, along with the garlic, bay leaves and oregano.",
+      "Keep cooking for 1 1/2 hours over low heat. The meat should bubble gently in the lard, not fry hard.",
+      "Add the milk and raise the heat to medium. Cook 20 to 30 more minutes, stirring, until the meat is golden outside and falls apart when pressed with a spoon.",
+      "Lift the meat out with a slotted spoon, drain and chop it. Discard the orange peel and bay leaves.",
+      "Serve in warm tortillas with chopped onion and cilantro, lime and green salsa."
+    ],
+    "notas": "The milk helps it brown: if it sticks, lower the heat and scrape. Strained lard keeps in the fridge and is great for refried beans. Carnitas keep 4 days refrigerated; reheat in a skillet so they crisp again."
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "id": "enchiladas-suizas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/enchiladas-suizas.webp",
+  "foto": {
+    "autor": "Aspensmonster",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_Suizas_at_Jardin_Corona.jpg"
+  },
+  "es": {
+    "nombre": "Enchiladas suizas",
+    "intro": "Tortillas rellenas de pollo, bañadas en salsa verde cremosa y gratinadas con queso; nacieron en Sanborns de la Ciudad de México.",
+    "ingredientes": [
+      "12 tortillas de maíz",
+      "3 tazas de pollo cocido y deshebrado",
+      "600 g de tomate verde",
+      "2 chiles serranos",
+      "1/4 de cebolla blanca",
+      "1 diente de ajo",
+      "1/2 taza de cilantro",
+      "1 taza de crema",
+      "1/2 taza de caldo de pollo",
+      "1 cucharadita de sal",
+      "3 cucharadas de aceite",
+      "200 g de queso manchego o Chihuahua rallado"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C.",
+      "Cuece los tomates y los chiles en agua hirviendo 8 minutos, hasta que los tomates cambien a verde olivo.",
+      "Lícualos con la cebolla, el ajo, el cilantro, el caldo, la crema y la sal hasta que la salsa quede tersa.",
+      "Calienta 1 cucharada de aceite en una sartén y cocina la salsa 5 minutos a fuego bajo, sin que hierva fuerte.",
+      "Pasa cada tortilla unos segundos por el resto del aceite caliente para que se vuelva flexible, sin dorarse.",
+      "Rellena cada tortilla con pollo, enróllala y acomódala en un refractario.",
+      "Baña con la salsa, cubre con el queso y hornea 12 a 15 minutos, hasta que el queso se derrita y tenga manchas doradas.",
+      "Sirve enseguida, con cebolla morada en aros si quieres."
+    ],
+    "notas": "Si la salsa se corta al calentarla, el fuego estaba muy alto: lícuala de nuevo. Puedes rellenarlas la víspera y hornearlas con la salsa justo antes de comer."
+  },
+  "en": {
+    "nombre": "Enchiladas suizas",
+    "intro": "Tortillas filled with chicken, covered in creamy green salsa and baked with cheese; born at Sanborns in Mexico City.",
+    "ingredientes": [
+      "12 corn tortillas",
+      "3 cups cooked shredded chicken",
+      "600 g tomatillos",
+      "2 serrano chiles",
+      "1/4 white onion",
+      "1 garlic clove",
+      "1/2 cup cilantro",
+      "1 cup Mexican crema",
+      "1/2 cup chicken broth",
+      "1 teaspoon salt",
+      "3 tablespoons oil",
+      "200 g grated manchego or Chihuahua cheese"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C (400 °F).",
+      "Boil the tomatillos and chiles for 8 minutes, until the tomatillos turn olive green.",
+      "Blend with the onion, garlic, cilantro, broth, crema and salt until smooth.",
+      "Heat 1 tablespoon of oil in a skillet and cook the sauce for 5 minutes over low heat without a hard boil.",
+      "Dip each tortilla in the rest of the hot oil for a few seconds so it turns pliable, without browning.",
+      "Fill each tortilla with chicken, roll it up and place in a baking dish.",
+      "Cover with the sauce, top with the cheese and bake 12 to 15 minutes, until the cheese melts and has golden spots.",
+      "Serve right away, with red onion rings if you like."
+    ],
+    "notas": "If the sauce splits when heated, the heat was too high: blend it again. You can fill them the day before and bake with the sauce just before eating."
+  }
+}
