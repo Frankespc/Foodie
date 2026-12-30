@@ -15,7 +15,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = join(ROOT, 'data', 'recetario', 'recetas');
 const OUT = join(ROOT, 'data', 'recetario', 'indice.json');
 const CATEGORIAS = ['Plato fuerte', 'Ensalada', 'Postre'];
-const MOMENTOS = ['desayuno', 'comida', 'cena'];
+const MOMENTOS = ['desayuno', 'comida', 'snack', 'cena'];
 
 const problems = [];
 const entries = [];

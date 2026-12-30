@@ -1,15 +1,15 @@
-import { state } from './state.js?v=245';
-import { t } from './i18n.js?v=245';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=245';
-import { iconHtml, dishEmoji } from './icons.js?v=245';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=245';
-import { setDraftRecipeImage } from './api.js?v=245';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=245';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=245';
-import { searchRecipes } from './search.js?v=245';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=245';
-import { renderHomeSections } from './home.js?v=245';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=245';
+import { state } from './state.js?v=247';
+import { t } from './i18n.js?v=247';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=247';
+import { iconHtml, dishEmoji } from './icons.js?v=247';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=247';
+import { setDraftRecipeImage, getFormMoments, setFormMoments } from './api.js?v=247';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=247';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=247';
+import { searchRecipes } from './search.js?v=247';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=247';
+import { renderHomeSections } from './home.js?v=247';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=247';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -383,6 +383,7 @@ export async function saveRecipe() {
   const nueva = {
     nombre,
     categoria: document.getElementById('rec-cat')?.value || 'Plato fuerte',
+    momento: getFormMoments(),
     intro: (document.getElementById('rec-intro')?.value || '').trim(),
     servings: (document.getElementById('rec-servings')?.value || '').trim(),
     prepTime: (document.getElementById('rec-prep')?.value || '').trim(),
@@ -413,6 +414,7 @@ export async function saveRecipe() {
       if (el) el.value = '';
     });
   setDraftRecipeImage('');
+  setFormMoments([]);
 
   showToast(t('toast_saved'));
   // Que la receta nueva se vea: sin filtro de otra categoría ni búsqueda.

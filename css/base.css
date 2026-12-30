@@ -724,6 +724,39 @@ textarea.sheet-input {
   display: block;
 }
 
+/* «Momento»: cuatro botones que se marcan, a la derecha de la fila */
+.sheet-row-moments {
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.moment-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  flex: 1;
+}
+
+.moment-chip {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--sheet-line);
+  border-radius: var(--radius-round);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: var(--font-subhead);
+  cursor: pointer;
+}
+
+.moment-chip[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #ffffff;
+}
+
 /* Botón de pegar dentro del campo del enlace */
 .sheet-paste-btn {
   flex: none;

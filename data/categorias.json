@@ -43,7 +43,8 @@
       "en": "Time of day",
       "categorias": [
         { "id": "desayuno", "es": "Desayuno", "en": "Breakfast", "emoji": "☕", "color": "#a0522d", "regla": { "momento": ["desayuno"] } },
-        { "id": "comida", "es": "Comida", "en": "Lunch", "emoji": "🍛", "color": "#e67e22", "regla": { "momento": ["comida"] } },
+        { "id": "comida", "es": "Almuerzo", "en": "Lunch", "emoji": "🍛", "color": "#e67e22", "regla": { "momento": ["comida"] } },
+        { "id": "snack", "es": "Snack", "en": "Snack", "emoji": "🍪", "color": "#c0392b", "regla": { "momento": ["snack"] } },
         { "id": "cena", "es": "Cena", "en": "Dinner", "emoji": "🌙", "color": "#34495e", "regla": { "momento": ["cena"] } }
       ]
     },

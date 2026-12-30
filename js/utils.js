@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=245';
+import { t } from './i18n.js?v=247';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -23,10 +23,15 @@ export function thumbImgAttrs(url, cssPx) {
 
 // Momento del día: desayuno (5–11 h), comida (11–17 h) o cena. Lo usan
 // Sorpréndeme y la carta de Inicio («Para la cena · Lo tienes todo»).
+// Momento del día: desayuno (5–11 h), almuerzo (11–16 h, «comida» en los
+// datos), snack (16–19 h) y cena.
+export const MOMENTS = ['desayuno', 'comida', 'snack', 'cena'];
+
 export function currentMeal(date = new Date()) {
-  const h = date.getHours();
+  const h = date.getHours() + date.getMinutes() / 60;
   if (h >= 5 && h < 11) return 'desayuno';
-  if (h >= 11 && h < 17) return 'comida';
+  if (h >= 11 && h < 16) return 'comida';
+  if (h >= 16 && h < 19) return 'snack';
   return 'cena';
 }
 

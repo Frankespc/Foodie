@@ -1,5 +1,5 @@
-import { normalizeText } from './utils.js?v=245';
-import { isStepLine, isSectionLine } from './organizer.js?v=245';
+import { normalizeText } from './utils.js?v=247';
+import { isStepLine, isSectionLine } from './organizer.js?v=247';
 
 // =========================================================
 // LECTURA DE RECETAS DESDE TEXTO: lo comparten todos los lectores.

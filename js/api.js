@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=245';
-import { state } from './state.js?v=245';
-import { showToast, normalizeText } from './utils.js?v=245';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=245';
-import { searchWikilibros } from './wikilibros.js?v=245';
-import { prepareRecipe } from './pipeline.js?v=245';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=245';
-import { ingredientsReady } from './ingredients.js?v=245';
-import { utensilsReady } from './utensils.js?v=245';
-import { measuresReady } from './measures.js?v=245';
+import { t } from './i18n.js?v=247';
+import { state } from './state.js?v=247';
+import { showToast, normalizeText } from './utils.js?v=247';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=247';
+import { searchWikilibros } from './wikilibros.js?v=247';
+import { prepareRecipe } from './pipeline.js?v=247';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=247';
+import { ingredientsReady } from './ingredients.js?v=247';
+import { utensilsReady } from './utensils.js?v=247';
+import { measuresReady } from './measures.js?v=247';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -350,7 +350,9 @@ function microdataRecipe(doc) {
       recipeYield: first('recipeYield', 'yield'),
       prepTime: first('prepTime'),
       cookTime: first('cookTime'),
+      totalTime: first('totalTime'),
       recipeCategory: first('recipeCategory'),
+      keywords: first('keywords'),
       recipeIngredient: props('recipeIngredient', 'ingredients').map(valueOf),
       recipeInstructions: steps,
       image: img ? (img.getAttribute('content') || img.getAttribute('src') || img.getAttribute('href') || '') : ''
@@ -588,6 +590,24 @@ function guessCategory(recipeObj) {
   return 'Plato fuerte';
 }
 
+// Momento del día a partir de lo que indica la web (categoría, etiquetas,
+// cocina) y el nombre: desayuno, almuerzo («comida»), snack o cena. Sin
+// pistas, ninguno (la receta cuenta para cualquier hora).
+const MOMENT_HINTS = [
+  ['desayuno', /\b(?:desayunos?|breakfast|brunch|pancakes?|hot ?cakes?|waffles?|tortitas|huevos revueltos|scrambled eggs|granola|avena|oatmeal|smoothie bowl)\b/],
+  ['comida', /\b(?:almuerzos?|comidas?|lunch|main (?:course|dish)|plato (?:fuerte|principal)|segundo plato|entree)\b/],
+  // Snack: algo pequeño entre comidas (botana, merienda, para picar). El
+  // postre no lo es: va al final de una comida (y ya es un tipo de plato).
+  ['snack', /\b(?:snacks?|meriendas?|botanas?|colacion(?:es)?|refrigerios?|tentempies?|picoteo|para picar|aperitivos?|appetizers?|starters?|tapas?|dips?|finger food)\b/],
+  ['cena', /\b(?:cenas?|dinner|supper|main (?:course|dish)|plato (?:fuerte|principal)|entree)\b/]
+];
+
+function guessMoments(recipeObj) {
+  const text = normalizeText([recipeObj.recipeCategory, recipeObj.keywords, recipeObj.recipeCuisine, recipeObj.name]
+    .flatMap((v) => toList(v)).map((x) => (typeof x === 'object' ? x?.name || '' : x)).join(' '));
+  return MOMENT_HINTS.filter(([, re]) => re.test(text)).map(([m]) => m);
+}
+
 function metaContent(doc, ...names) {
   for (const n of names) {
     const el = doc.querySelector(`meta[property="${n}"], meta[name="${n}"]`);
@@ -647,9 +667,11 @@ export function parseRecipeHtml(html, pageUrl) {
     name,
     intro: cleanText(toList(recipe.description)[0]) || cleanText(metaContent(doc, 'og:description', 'description')),
     servings: pickYield(recipe.recipeYield),
-    prep: formatDuration(recipe.prepTime),
+    // Solo el tiempo total (sin preparación ni cocción): como preparación.
+    prep: formatDuration(recipe.prepTime) || (recipe.cookTime ? '' : formatDuration(recipe.totalTime)),
     cook: formatDuration(recipe.cookTime),
     category: guessCategory({ ...recipe, name }),
+    momento: guessMoments({ ...recipe, name }),
     ingredients,
     steps,
     image: bestRecipeImage(doc, recipe, pageUrl, ids)
@@ -747,6 +769,17 @@ function setExtractLoading(loading) {
   label.textContent = t(loading ? 'btn_extracting' : 'nr_import_link');
 }
 
+// Momento del día en el formulario: botones que se marcan (varios a la vez).
+export function setFormMoments(list) {
+  document.querySelectorAll('#rec-moments [data-moment]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(list.includes(b.dataset.moment)));
+  });
+}
+
+export function getFormMoments() {
+  return [...document.querySelectorAll('#rec-moments [data-moment][aria-pressed="true"]')].map((b) => b.dataset.moment);
+}
+
 // Rellena el formulario de Nueva receta con una receta leída (de un enlace o
 // de un archivo): { name, intro, servings, prep, cook, category, ingredients,
 // steps, image }. notes va a las notas (el enlace de origen, si lo hay).
@@ -763,6 +796,7 @@ export async function fillRecipeForm(recipe, notes = '') {
   set('rec-prep', recipe.prep);
   set('rec-cook', recipe.cook);
   if (recipe.category) set('rec-cat', recipe.category);
+  setFormMoments(recipe.momento || []);
   // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
   // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
   // idioma de la app.
