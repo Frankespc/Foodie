@@ -1,15 +1,15 @@
-import { state } from './state.js?v=234';
-import { t } from './i18n.js?v=234';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=234';
-import { iconHtml, dishEmoji } from './icons.js?v=234';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=234';
-import { searchWebRecipes, setDraftRecipeImage } from './api.js?v=234';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=234';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=234';
-import { searchRecipes } from './search.js?v=234';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=234';
-import { renderHomeSections } from './home.js?v=234';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=234';
+import { state } from './state.js?v=239';
+import { t } from './i18n.js?v=239';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=239';
+import { iconHtml, dishEmoji } from './icons.js?v=239';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=239';
+import { setDraftRecipeImage } from './api.js?v=239';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=239';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=239';
+import { searchRecipes } from './search.js?v=239';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=239';
+import { renderHomeSections } from './home.js?v=239';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=239';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -48,7 +48,7 @@ function getCategoryGroupLabel(cat) {
 
 // Estado vacío según el caso: recetario sin recetas, categoría sin recetas o
 // búsqueda sin resultados.
-function buildEmptyStateHtml(totalRecipes, query) {
+function buildEmptyStateHtml(totalRecipes, query, rawQuery = '') {
   const card = (title, desc, actions = '') => `
     <div class="white-card empty-state-card">
       <h3 class="card-heading">${escapeHtml(title)}</h3>
@@ -68,6 +68,10 @@ function buildEmptyStateHtml(totalRecipes, query) {
   if (!query && state.currentFilter !== 'todas') {
     const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert' }[state.currentFilter] || 'no_recipes_title';
     return card(t(key), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
+  }
+  // Sin recetas tuyas de eso: a Buscar, donde están las de Foodie e internet.
+  if (query) {
+    return card(t('no_recipes_mine', rawQuery), '', `<button type="button" class="chip" data-action="search-everywhere" data-query="${escapeHtml(rawQuery)}">${escapeHtml(t('search_everywhere', rawQuery))}</button>`);
   }
   return card(t('no_recipes_title'), t('no_recipes_desc'));
 }
@@ -207,13 +211,9 @@ export async function renderRecipes() {
   const inCategory = allRecipes.filter(passesFilter);
 
   let html = '';
-  // ¿Está en el Recetario? Solo cuentan las coincidencias de verdad (todas
-  // las palabras, aunque sea con erratas); las "parecidas" no.
-  let foundLocally = false;
   if (query) {
     // Con búsqueda: una sola lista, de la más relevante a la menos (ver search.js).
     const { results, mode, hints } = searchRecipes(inCategory, rawQuery);
-    foundLocally = results.length > 0 && (mode === 'exact' || mode === 'typos');
     if (results.length > 0) {
       const title = mode === 'partial' ? t('group_partial', rawQuery.trim()) : t('group_results');
       html += `
@@ -256,66 +256,22 @@ export async function renderRecipes() {
     }
   });
 
-  // Internet solo si no está en el Recetario, o si se pidieron "más ideas".
-  // Los resultados solo se muestran si son de lo que hay escrito: al cambiar
-  // el texto desaparecen.
-  const webMatchesQuery = Boolean(query) && query === state.webSearchQuery;
-  const longEnough = query.length >= MIN_WEB_QUERY_LENGTH;
-  const askedForMore = foundLocally && state.moreIdeasQuery === query;
-  const wantsWeb = Boolean(query) && longEnough && (!foundLocally || askedForMore);
-  const webPending = wantsWeb && !webMatchesQuery;
-  // La búsqueda automática es solo para lo que no está en el Recetario.
-  if (webPending && !foundLocally) scheduleWebSearch(query);
-  else cancelScheduledWebSearch();
-
-  // Ya tienes recetas de esto: un toque para ver otras formas de hacerlo.
-  if (foundLocally && longEnough && !askedForMore) {
+  // Internet ya no se busca aquí: el Recetario es solo lo tuyo. Bajo tus
+  // resultados, un paso a Buscar (recetario de Foodie e internet).
+  if (html && query) {
     html += `
-      <button type="button" class="more-web-ideas" data-action="more-web-ideas">
-        <span>${escapeHtml(t('more_web_ideas', rawQuery.trim()))}</span>
+      <button type="button" class="more-web-ideas" data-action="search-everywhere" data-query="${escapeHtml(rawQuery.trim())}">
+        <span>${escapeHtml(t('search_everywhere', rawQuery.trim()))}</span>
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
       </button>
     `;
   }
 
-  if (wantsWeb && (webPending || state.isSearchingWeb)) {
-    html += `
-      <section>
-        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
-        <div class="catalog-group-items">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-      </section>
-    `;
-  } else if (wantsWeb && state.webSearchResults.length > 0) {
-    html += `
-      <section>
-        <div class="catalog-group-title">${escapeHtml(t('group_web'))}</div>
-        <div class="catalog-group-items">
-          ${webResultsCookableFirst().map(({ r, idx }) => buildUnifiedRecipeRowHtml(r, idx)).join('')}
-        </div>
-      </section>
-    `;
-  }
-
   if (!html) {
-    html = buildEmptyStateHtml(allRecipes.length, query);
+    html = buildEmptyStateHtml(allRecipes.length, query, rawQuery.trim());
   }
 
   listEl.innerHTML = html;
-}
-
-// Resultados de internet con las que se pueden cocinar ya (no falta nada)
-// primero; el resto mantiene el orden de relevancia. Se calcula al pintar,
-// así sigue al día si cambia Groceries. idx es su posición original.
-function webResultsCookableFirst() {
-  const ready = [];
-  const rest = [];
-  state.webSearchResults.forEach((r, idx) => {
-    (getMissingIngredients(r.ingredientes || []).length === 0 ? ready : rest).push({ r, idx });
-  });
-  return [...ready, ...rest];
 }
 
 // Filtros del Recetario (botón de filtro del buscador): una categoría y,
@@ -367,74 +323,8 @@ export function setReadyOnly(on) {
 
 
 // Búsqueda en internet automática: solo cuando lo escrito no está en el
-// Recetario, tras una pausa al escribir (o al instante con Intro / desde Home).
-const MIN_WEB_QUERY_LENGTH = 3;
-const WEB_SEARCH_DELAY_MS = 700;
-let webSearchTimer = null;
-let scheduledWebQuery = '';
-
-function scheduleWebSearch(query) {
-  if (scheduledWebQuery === query) return;
-  cancelScheduledWebSearch();
-  scheduledWebQuery = query;
-  webSearchTimer = setTimeout(() => {
-    webSearchTimer = null;
-    scheduledWebQuery = '';
-    // Solo si sigue escrito lo mismo
-    if (normalizeText(document.getElementById('rec-search')?.value || '') === query) executeRecipeSearch();
-  }, WEB_SEARCH_DELAY_MS);
-}
-
-function cancelScheduledWebSearch() {
-  if (webSearchTimer) clearTimeout(webSearchTimer);
-  webSearchTimer = null;
-  scheduledWebQuery = '';
-}
-
-// Intro, Home y la búsqueda automática. Si lo escrito está en el Recetario,
-// solo se muestran tus recetas; si no, se busca en internet. Con
-// moreIdeas (fila "Más ideas de … en internet") se busca igualmente.
-export async function executeRecipeSearch({ moreIdeas = false } = {}) {
-  cancelScheduledWebSearch();
-  const rawQuery = (document.getElementById('rec-search')?.value || '').trim();
-  if (!rawQuery) {
-    state.webSearchResults = [];
-    state.webSearchQuery = '';
-    renderRecipes();
-    return;
-  }
-
-  const inCategory = (await getAllRecipes()).filter(passesFilter);
-  const searchedQuery = normalizeText(rawQuery);
-  if (moreIdeas) {
-    state.moreIdeasQuery = searchedQuery;
-  } else {
-    const local = searchRecipes(inCategory, rawQuery);
-    if (local.results.length > 0 && (local.mode === 'exact' || local.mode === 'typos')) {
-      renderRecipes();
-      return;
-    }
-  }
-
-  if (searchedQuery.length < MIN_WEB_QUERY_LENGTH) {
-    renderRecipes();
-    return;
-  }
-  // Ya buscado (o buscándose) con resultados: no repetir. Si falló (sin
-  // conexión), Intro vuelve a intentarlo.
-  if (state.webSearchQuery === searchedQuery && (state.isSearchingWeb || state.webSearchResults.length > 0)) {
-    renderRecipes();
-    return;
-  }
-  state.webSearchQuery = searchedQuery;
-  state.isSearchingWeb = true;
-  renderRecipes();
-
-  const results = await searchWebRecipes(rawQuery);
-  // Si mientras tanto se lanzó otra búsqueda, esta respuesta ya no sirve.
-  if (state.webSearchQuery !== searchedQuery) return;
-  state.webSearchResults = results;
-  state.isSearchingWeb = false;
+// Buscar en el Recetario: solo tus recetas, al instante y sin internet.
+export async function executeRecipeSearch() {
   renderRecipes();
 }
 

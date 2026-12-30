@@ -1,4 +1,4 @@
-import { state } from './state.js?v=234';
+import { state } from './state.js?v=239';
 
 export const I18N = {
   es: {
@@ -234,6 +234,7 @@ export const I18N = {
     search_web: (q) => `Buscar «${q}» en internet`,
     search_no_results: 'No hay recetas nuevas ni ingredientes con ese nombre. Tus recetas están en el Recetario.',
     search_new_recipes: 'Recetas para descubrir',
+    search_recipes: 'Recetas',
     search_categories_empty: 'Ya tienes todas las recetas de Foodie que encajan con tu perfil. Pronto habrá más.',
     ingview_add: '+ Añadir a Groceries',
     ingview_not_in_dictionary: 'No está en el diccionario',
@@ -245,6 +246,10 @@ export const I18N = {
     pantry_not_found: (text) => `«${text}» no está en el diccionario. Revisa cómo se escribe.`,
     pantry_in_list: 'En tu lista',
     no_recipes_title: 'No se encontraron recetas',
+    no_recipes_mine: (q) => `No tienes recetas de «${q}»`,
+    search_everywhere: (q) => `Buscar «${q}» en Foodie e internet`,
+    search_web_none: 'No encontré recetas de eso. Revisa la conexión o prueba con otras palabras.',
+    search_web_retry: 'Volver a intentarlo',
     empty_cookbook_title: 'Tu recetario está vacío',
     empty_cookbook_desc: 'Guarda recetas que encuentres en internet o escribe las tuyas.',
     empty_cat_main: 'Aún no tienes platos fuertes guardados',
@@ -539,6 +544,7 @@ export const I18N = {
     search_web: (q) => `Search the web for “${q}”`,
     search_no_results: 'No new recipes or ingredients with that name. Your recipes are in the Cookbook.',
     search_new_recipes: 'Recipes to discover',
+    search_recipes: 'Recipes',
     search_categories_empty: 'You already have every Foodie recipe that fits your profile. More are coming.',
     ingview_add: '+ Add to Groceries',
     ingview_not_in_dictionary: 'Not in the dictionary',
@@ -550,6 +556,10 @@ export const I18N = {
     pantry_not_found: (text) => `“${text}” isn’t in the dictionary. Check the spelling.`,
     pantry_in_list: 'In your list',
     no_recipes_title: 'No recipes found',
+    no_recipes_mine: (q) => `You have no “${q}” recipes`,
+    search_everywhere: (q) => `Search “${q}” in Foodie and on the web`,
+    search_web_none: 'No recipes found for that. Check your connection or try other words.',
+    search_web_retry: 'Try again',
     empty_cookbook_title: 'Your cookbook is empty',
     empty_cookbook_desc: 'Save recipes you find online or write your own.',
     empty_cat_main: 'No mains saved yet',
