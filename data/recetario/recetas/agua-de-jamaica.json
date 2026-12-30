@@ -1,0 +1,57 @@
+{
+  "id": "agua-de-jamaica",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 5,
+  "coccion": 10,
+  "reposo": 10,
+  "imagen": "data/recetario/fotos/agua-de-jamaica.webp",
+  "foto": {
+    "autor": "marycarmenm",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Agua_de_jamaica.jpg"
+  },
+  "es": {
+    "nombre": "Agua de jamaica",
+    "intro": "Agua fresca de flor de jamaica, roja, ácida y refrescante.",
+    "ingredientes": [
+      "1 taza de flor de jamaica",
+      "8 tazas de agua",
+      "3/4 de taza de azúcar",
+      "1 limón",
+      "hielo"
+    ],
+    "pasos": [
+      "Hierve la jamaica en 2 tazas de agua 5 minutos.",
+      "Apaga el fuego y deja reposar 10 minutos.",
+      "Cuela y exprime bien las flores.",
+      "Añade el resto del agua, el azúcar y el jugo del limón.",
+      "Sirve bien fría con hielo."
+    ],
+    "notas": "El concentrado dura una semana en la nevera."
+  },
+  "en": {
+    "nombre": "Hibiscus water (agua de jamaica)",
+    "intro": "Hibiscus flower drink, ruby red, tart and refreshing.",
+    "ingredientes": [
+      "1 cup dried hibiscus flowers",
+      "8 cups water",
+      "3/4 cup sugar",
+      "1 lime",
+      "ice"
+    ],
+    "pasos": [
+      "Boil the hibiscus in 2 cups of water for 5 minutes.",
+      "Turn off the heat and steep 10 minutes.",
+      "Strain and squeeze the flowers well.",
+      "Add the rest of the water, the sugar and the lime juice.",
+      "Serve very cold over ice."
+    ],
+    "notas": "The concentrate keeps a week in the fridge."
+  }
+}

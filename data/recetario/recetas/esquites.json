@@ -1,0 +1,63 @@
+{
+  "id": "esquites",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/esquites.webp",
+  "foto": {
+    "autor": "Jj saezdeo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Esquites_at_Coyoacan_neighborhood_in_Mexico_City.jpg"
+  },
+  "es": {
+    "nombre": "Esquites",
+    "intro": "Granos de elote salteados con epazote, servidos en vaso con mayonesa, queso, limón y chile.",
+    "ingredientes": [
+      "4 elotes",
+      "2 cucharadas de mantequilla",
+      "1/4 de cebolla",
+      "1 chile serrano",
+      "4 hojas de epazote",
+      "sal",
+      "4 cucharadas de mayonesa",
+      "80 g de queso cotija",
+      "2 limones",
+      "chile en polvo al gusto"
+    ],
+    "pasos": [
+      "Desgrana los elotes con un cuchillo.",
+      "Derrite la mantequilla y sofríe la cebolla y el chile picados 2 minutos.",
+      "Añade los granos, el epazote, sal y un chorrito de agua; cocina 10 minutos, moviendo.",
+      "Sirve en vasos con mayonesa, queso rallado, jugo de limón y chile en polvo."
+    ],
+    "notas": "También se hacen con granos de elote congelados."
+  },
+  "en": {
+    "nombre": "Esquites (Mexican street corn cups)",
+    "intro": "Corn kernels sautéed with epazote, served in a cup with mayo, cheese, lime and chile.",
+    "ingredientes": [
+      "4 ears of corn",
+      "2 tablespoons butter",
+      "1/4 onion",
+      "1 serrano chile",
+      "4 epazote leaves",
+      "salt",
+      "4 tablespoons mayonnaise",
+      "80 g cotija cheese",
+      "2 limes",
+      "chili powder to taste"
+    ],
+    "pasos": [
+      "Cut the kernels off the cobs with a knife.",
+      "Melt the butter and sauté the chopped onion and chile for 2 minutes.",
+      "Add the kernels, epazote, salt and a splash of water; cook 10 minutes, stirring.",
+      "Serve in cups with mayo, grated cheese, lime juice and chili powder."
+    ],
+    "notas": "Frozen corn kernels work too."
+  }
+}

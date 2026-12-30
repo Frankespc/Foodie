@@ -1,0 +1,61 @@
+{
+  "id": "agua-de-horchata",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/agua-de-horchata.webp",
+  "foto": {
+    "autor": "Sharon Hahn Darlin",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Horchata,_my_drink_of_choice_in_Mexico_-_Merida_Yucatan_21_March_2021.jpg"
+  },
+  "es": {
+    "nombre": "Agua de horchata",
+    "intro": "Agua fresca de arroz remojado con canela y vainilla, dulce y cremosa.",
+    "ingredientes": [
+      "1 taza de arroz",
+      "1 raja de canela",
+      "8 tazas de agua",
+      "1/2 taza de leche evaporada",
+      "3/4 de taza de azúcar",
+      "1 cucharadita de vainilla",
+      "hielo"
+    ],
+    "pasos": [
+      "Remoja el arroz y la canela en 3 tazas de agua caliente al menos 4 horas.",
+      "Licúa el arroz con la canela y su agua hasta que quede muy fino.",
+      "Cuela y añade el resto del agua, la leche evaporada, el azúcar y la vainilla.",
+      "Mezcla bien y enfría.",
+      "Sirve con hielo y canela en polvo."
+    ],
+    "notas": "Mueve la jarra antes de servir: el arroz se asienta."
+  },
+  "en": {
+    "nombre": "Horchata",
+    "intro": "Mexican rice drink with cinnamon and vanilla, sweet and creamy.",
+    "ingredientes": [
+      "1 cup rice",
+      "1 cinnamon stick",
+      "8 cups water",
+      "1/2 cup evaporated milk",
+      "3/4 cup sugar",
+      "1 teaspoon vanilla",
+      "ice"
+    ],
+    "pasos": [
+      "Soak the rice and cinnamon in 3 cups of hot water for at least 4 hours.",
+      "Blend the rice with the cinnamon and its water until very fine.",
+      "Strain and add the rest of the water, the evaporated milk, sugar and vanilla.",
+      "Stir well and chill.",
+      "Serve over ice with ground cinnamon."
+    ],
+    "notas": "Stir the pitcher before serving: the rice settles."
+  }
+}

@@ -1,15 +1,15 @@
-import { state } from './state.js?v=252';
-import { t } from './i18n.js?v=252';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=252';
-import { iconHtml, dishEmoji } from './icons.js?v=252';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=252';
-import { setDraftRecipeImage, getFormMoments, setFormMoments } from './api.js?v=252';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=252';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=252';
-import { searchRecipes } from './search.js?v=252';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=252';
-import { renderHomeSections } from './home.js?v=252';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=252';
+import { state } from './state.js?v=257';
+import { t } from './i18n.js?v=257';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=257';
+import { iconHtml, dishEmoji } from './icons.js?v=257';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=257';
+import { setDraftRecipeImage, getFormMoments, setFormMoments } from './api.js?v=257';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=257';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=257';
+import { searchRecipes } from './search.js?v=257';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=257';
+import { renderHomeSections } from './home.js?v=257';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=257';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -43,6 +43,7 @@ document.addEventListener('error', (e) => {
 function getCategoryGroupLabel(cat) {
   if (cat === 'Ensalada') return t('group_salad');
   if (cat === 'Postre') return t('group_dessert');
+  if (cat === 'Bebida') return t('group_drink');
   return t('group_main');
 }
 
@@ -66,7 +67,7 @@ function buildEmptyStateHtml(totalRecipes, query, rawQuery = '') {
     return card(t('empty_ready'), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
   }
   if (!query && state.currentFilter !== 'todas') {
-    const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert' }[state.currentFilter] || 'no_recipes_title';
+    const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert', 'Bebida': 'empty_cat_drink' }[state.currentFilter] || 'no_recipes_title';
     return card(t(key), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
   }
   // Sin recetas tuyas de eso: a Buscar, donde están las de Foodie e internet.
@@ -227,8 +228,8 @@ export async function renderRecipes() {
     }
   }
 
-  const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre'];
-  const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [] };
+  const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre', 'Bebida'];
+  const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [], 'Bebida': [] };
 
   // Dentro de cada grupo, primero las listas para cocinar (sin perder el
   // orden de más reciente a más antigua entre ellas).
@@ -281,7 +282,7 @@ function passesFilter(rec) {
   return !state.readyOnly || getMissingIngredients(rec.ingredientes || []).length === 0;
 }
 
-const FILTER_LABEL = { 'Plato fuerte': 'filter_main', 'Ensalada': 'cat_salad', 'Postre': 'cat_dessert' };
+const FILTER_LABEL = { 'Plato fuerte': 'filter_main', 'Ensalada': 'cat_salad', 'Postre': 'cat_dessert', 'Bebida': 'cat_drink' };
 
 // Pinta el estado de los filtros: marcas del menú, punto del botón y las
 // pastillas de debajo del buscador (con ✕ para quitarlas).

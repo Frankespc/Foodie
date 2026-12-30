@@ -1,0 +1,71 @@
+{
+  "id": "caldo-tlalpeno",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/caldo-tlalpeno.webp",
+  "foto": {
+    "autor": "Luisalvaz",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_Tlalpe%C3%B1o_vegano.jpg"
+  },
+  "es": {
+    "nombre": "Caldo tlalpeño",
+    "intro": "Caldo de pollo con garbanzos, verduras y chipotle, servido con aguacate y queso.",
+    "ingredientes": [
+      "2 pechugas de pollo",
+      "1/2 cebolla",
+      "2 dientes de ajo",
+      "2 jitomates",
+      "2 chiles chipotles en adobo",
+      "1 taza de garbanzos cocidos",
+      "2 zanahorias",
+      "2 calabacitas",
+      "1 rama de epazote",
+      "sal",
+      "1 aguacate",
+      "100 g de queso fresco",
+      "2 limones"
+    ],
+    "pasos": [
+      "Cuece las pechugas en agua con la cebolla, el ajo y sal 25 minutos; deshébralas y guarda el caldo.",
+      "Licúa los jitomates y los chipotles con un poco de caldo y añádelos al caldo.",
+      "Agrega los garbanzos, las zanahorias en rodajas y el epazote; cocina 10 minutos.",
+      "Añade las calabacitas en cubos y el pollo y cocina 5 minutos más.",
+      "Sirve con aguacate, queso en cubos y limón."
+    ],
+    "notas": "Pica más o menos según los chipotles que pongas."
+  },
+  "en": {
+    "nombre": "Caldo tlalpeño (chicken chipotle soup)",
+    "intro": "Chicken soup with chickpeas, vegetables and chipotle, served with avocado and cheese.",
+    "ingredientes": [
+      "2 chicken breasts",
+      "1/2 onion",
+      "2 garlic cloves",
+      "2 tomatoes",
+      "2 chipotle chiles in adobo",
+      "1 cup cooked chickpeas",
+      "2 carrots",
+      "2 zucchini",
+      "1 sprig epazote",
+      "salt",
+      "1 avocado",
+      "100 g queso fresco",
+      "2 limes"
+    ],
+    "pasos": [
+      "Simmer the chicken in water with the onion, garlic and salt for 25 minutes; shred it and save the broth.",
+      "Blend the tomatoes and chipotles with a little broth and add to the pot.",
+      "Add the chickpeas, sliced carrots and epazote; cook 10 minutes.",
+      "Add the cubed zucchini and the chicken and cook 5 more minutes.",
+      "Serve with avocado, cubed cheese and lime."
+    ],
+    "notas": "The heat depends on how many chipotles you add."
+  }
+}

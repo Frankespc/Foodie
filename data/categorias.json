@@ -34,7 +34,8 @@
         { "id": "plato_fuerte", "es": "Platos fuertes", "en": "Main dishes", "emoji": "🍽️", "color": "#ff6b00", "regla": { "categoria": ["Plato fuerte"] } },
         { "id": "sopas", "es": "Sopas y cremas", "en": "Soups", "emoji": "🍲", "color": "#c46a1b", "regla": { "palabras": ["sopa", "caldo", "crema", "consome", "pozole", "soup", "broth", "chowder"] } },
         { "id": "ensaladas", "es": "Ensaladas", "en": "Salads", "emoji": "🥗", "color": "#34a853", "regla": { "categoria": ["Ensalada"] } },
-        { "id": "postres", "es": "Postres", "en": "Desserts", "emoji": "🍰", "color": "#e84393", "regla": { "categoria": ["Postre"] } }
+        { "id": "postres", "es": "Postres", "en": "Desserts", "emoji": "🍰", "color": "#e84393", "regla": { "categoria": ["Postre"] } },
+        { "id": "bebidas", "es": "Bebidas", "en": "Drinks", "emoji": "🥤", "color": "#00a8cc", "regla": { "categoria": ["Bebida"] } }
       ]
     },
     {

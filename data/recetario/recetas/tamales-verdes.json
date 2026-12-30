@@ -1,0 +1,62 @@
+{
+  "id": "tamales-verdes",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 12,
+  "prep": 60,
+  "coccion": 75,
+  "imagen": "data/recetario/fotos/tamales-verdes.webp",
+  "foto": {
+    "autor": "Usernet123u",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tamales_Mexicanos_sweet_corn_tamales_05.jpg"
+  },
+  "es": {
+    "nombre": "Tamales verdes de pollo",
+    "intro": "Masa de maíz batida con manteca, rellena de pollo en salsa verde y cocida al vapor en hojas de maíz.",
+    "ingredientes": [
+      "500 g de masa de maíz para tamales",
+      "150 g de manteca de cerdo",
+      "1 cucharadita de polvo para hornear",
+      "1 taza de caldo de pollo",
+      "sal",
+      "2 tazas de pollo cocido y deshebrado",
+      "1 1/2 tazas de salsa verde",
+      "16 hojas de maíz"
+    ],
+    "pasos": [
+      "Remoja las hojas de maíz en agua caliente 30 minutos.",
+      "Bate la manteca hasta que esté esponjosa; añade la masa, el polvo para hornear, sal y el caldo poco a poco, y bate 10 minutos.",
+      "Mezcla el pollo con la salsa verde.",
+      "Unta una capa de masa en cada hoja, pon pollo en el centro y dobla.",
+      "Acomoda los tamales de pie en una vaporera y cocina tapados 1 hora y cuarto, hasta que la masa se despegue de la hoja."
+    ],
+    "notas": "Una bolita de masa que flota en agua indica que ya está bien batida."
+  },
+  "en": {
+    "nombre": "Green chicken tamales",
+    "intro": "Corn masa whipped with lard, filled with chicken in green salsa and steamed in corn husks.",
+    "ingredientes": [
+      "500 g corn masa for tamales",
+      "150 g lard",
+      "1 teaspoon baking powder",
+      "1 cup chicken broth",
+      "salt",
+      "2 cups cooked shredded chicken",
+      "1 1/2 cups green salsa",
+      "16 corn husks"
+    ],
+    "pasos": [
+      "Soak the corn husks in hot water for 30 minutes.",
+      "Beat the lard until fluffy; add the masa, baking powder, salt and the broth little by little, and beat for 10 minutes.",
+      "Mix the chicken with the green salsa.",
+      "Spread a layer of masa on each husk, add chicken in the center and fold.",
+      "Stand the tamales upright in a steamer and cook covered for 1 1/4 hours, until the masa pulls away from the husk."
+    ],
+    "notas": "A small ball of masa that floats in water means it is beaten enough."
+  }
+}

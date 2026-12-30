@@ -1,0 +1,72 @@
+{
+  "id": "albondigas-en-chipotle",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/albondigas-en-chipotle.webp",
+  "foto": {
+    "autor": "Flickr 24062889@N00",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Albondigas_en_Chipotle.jpg"
+  },
+  "es": {
+    "nombre": "Albóndigas en chipotle",
+    "intro": "Albóndigas de res y cerdo con arroz dentro, en salsa de jitomate con chile chipotle.",
+    "ingredientes": [
+      "300 g de carne molida de res",
+      "200 g de carne molida de cerdo",
+      "1 huevo",
+      "1/4 de taza de arroz",
+      "1 cucharadita de comino",
+      "sal",
+      "pimienta",
+      "4 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "2 chiles chipotles en adobo",
+      "2 tazas de caldo de pollo",
+      "2 cucharadas de aceite"
+    ],
+    "pasos": [
+      "Remoja el arroz 10 minutos y escúrrelo.",
+      "Mezcla las carnes con el huevo, el arroz, el comino, sal y pimienta, y forma albóndigas del tamaño de una nuez grande.",
+      "Licúa los jitomates, la cebolla, el ajo y los chipotles con el caldo.",
+      "Fríe la salsa en el aceite 5 minutos y llévala a hervor.",
+      "Añade las albóndigas, tapa y cocina 25 minutos a fuego bajo, hasta que el arroz esté cocido."
+    ],
+    "notas": "Ajusta el picor con más o menos chipotle."
+  },
+  "en": {
+    "nombre": "Meatballs in chipotle sauce",
+    "intro": "Beef and pork meatballs with rice inside, in a tomato and chipotle sauce.",
+    "ingredientes": [
+      "300 g ground beef",
+      "200 g ground pork",
+      "1 egg",
+      "1/4 cup rice",
+      "1 teaspoon cumin",
+      "salt",
+      "pepper",
+      "4 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "2 chipotle chiles in adobo",
+      "2 cups chicken broth",
+      "2 tablespoons oil"
+    ],
+    "pasos": [
+      "Soak the rice for 10 minutes and drain.",
+      "Mix the meats with the egg, rice, cumin, salt and pepper, and shape into large walnut-sized balls.",
+      "Blend the tomatoes, onion, garlic and chipotles with the broth.",
+      "Fry the sauce in the oil for 5 minutes and bring to a boil.",
+      "Add the meatballs, cover and simmer 25 minutes on low, until the rice is cooked."
+    ],
+    "notas": "Adjust the heat with more or less chipotle."
+  }
+}

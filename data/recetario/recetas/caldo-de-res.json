@@ -1,0 +1,71 @@
+{
+  "id": "caldo-de-res",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/caldo-de-res.webp",
+  "foto": {
+    "autor": "Alejandro Pulido Flores",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_de_res_y_verduras.jpg"
+  },
+  "es": {
+    "nombre": "Caldo de res",
+    "intro": "Caldo de chambarete con elote, calabacita, zanahoria y papa; reconfortante y completo.",
+    "ingredientes": [
+      "1 kg de chambarete de res con hueso",
+      "1/2 cebolla",
+      "3 dientes de ajo",
+      "2 hojas de laurel",
+      "2 elotes",
+      "2 zanahorias",
+      "2 papas",
+      "2 calabacitas",
+      "1/4 de col",
+      "1 jitomate",
+      "sal",
+      "1/2 taza de cilantro picado",
+      "2 limones"
+    ],
+    "pasos": [
+      "Pon la carne en una olla grande con agua, la cebolla, el ajo, el laurel y sal; hierve y retira la espuma.",
+      "Cocina a fuego bajo 1 hora y media, hasta que la carne esté suave.",
+      "Añade los elotes en trozos, las zanahorias y las papas, y cocina 15 minutos.",
+      "Agrega las calabacitas, la col y el jitomate en trozos y cocina 10 minutos más.",
+      "Sirve con cilantro, limón y tortillas o arroz rojo."
+    ],
+    "notas": "En olla exprés, 40 minutos para la carne."
+  },
+  "en": {
+    "nombre": "Mexican beef soup",
+    "intro": "Beef shank broth with corn, zucchini, carrot and potato; comforting and complete.",
+    "ingredientes": [
+      "1 kg bone-in beef shank",
+      "1/2 onion",
+      "3 garlic cloves",
+      "2 bay leaves",
+      "2 ears of corn",
+      "2 carrots",
+      "2 potatoes",
+      "2 zucchini",
+      "1/4 cabbage",
+      "1 tomato",
+      "salt",
+      "1/2 cup chopped cilantro",
+      "2 limes"
+    ],
+    "pasos": [
+      "Put the beef in a large pot with water, the onion, garlic, bay leaves and salt; bring to a boil and skim.",
+      "Simmer on low for 1 1/2 hours, until the beef is tender.",
+      "Add the corn in chunks, the carrots and potatoes, and cook 15 minutes.",
+      "Add the zucchini, cabbage and tomato in chunks and cook 10 more minutes.",
+      "Serve with cilantro, lime and tortillas or red rice."
+    ],
+    "notas": "In a pressure cooker, 40 minutes for the beef."
+  }
+}

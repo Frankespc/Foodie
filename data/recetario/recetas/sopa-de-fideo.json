@@ -1,0 +1,61 @@
+{
+  "id": "sopa-de-fideo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/sopa-de-fideo.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_fideo.jpg"
+  },
+  "es": {
+    "nombre": "Sopa de fideo",
+    "intro": "Fideo dorado en caldo de jitomate: la sopa aguada de todos los días en México.",
+    "ingredientes": [
+      "200 g de fideo",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "4 tazas de caldo de pollo",
+      "2 cucharadas de aceite",
+      "sal",
+      "1 rama de cilantro"
+    ],
+    "pasos": [
+      "Dora el fideo en el aceite, moviendo, hasta que tome color.",
+      "Licúa los jitomates con la cebolla, el ajo y un poco de caldo.",
+      "Vierte la salsa sobre el fideo y cocina 3 minutos.",
+      "Añade el resto del caldo, el cilantro y sal, y cocina 10 minutos.",
+      "Sirve con limón, crema o queso al gusto."
+    ],
+    "notas": "Retira el fideo del fuego en cuanto esté dorado: se quema rápido."
+  },
+  "en": {
+    "nombre": "Mexican noodle soup",
+    "intro": "Toasted fideo noodles in tomato broth: the everyday soup in Mexico.",
+    "ingredientes": [
+      "200 g fideo noodles",
+      "3 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "4 cups chicken broth",
+      "2 tablespoons oil",
+      "salt",
+      "1 sprig cilantro"
+    ],
+    "pasos": [
+      "Toast the noodles in the oil, stirring, until golden.",
+      "Blend the tomatoes with the onion, garlic and a little broth.",
+      "Pour the sauce over the noodles and cook 3 minutes.",
+      "Add the rest of the broth, the cilantro and salt, and cook 10 minutes.",
+      "Serve with lime, crema or cheese to taste."
+    ],
+    "notas": "Take the noodles off the heat as soon as they are golden: they burn quickly."
+  }
+}

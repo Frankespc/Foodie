@@ -1,0 +1,55 @@
+{
+  "id": "quesadillas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/quesadillas.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mercado_de_Xochimilco_-_Quesadilla_frying.jpg"
+  },
+  "es": {
+    "nombre": "Quesadillas de queso Oaxaca",
+    "intro": "Tortillas de maíz dobladas con queso que se derrite y se estira, recién salidas del comal.",
+    "ingredientes": [
+      "8 tortillas de maíz",
+      "300 g de queso Oaxaca",
+      "8 hojas de epazote",
+      "salsa verde al gusto"
+    ],
+    "pasos": [
+      "Deshebra el queso en tiras finas.",
+      "Calienta un comal o sartén a fuego medio.",
+      "Pon una tortilla, cubre la mitad con queso y una hoja de epazote, y dóblala.",
+      "Cocina 2 a 3 minutos por lado, hasta que el queso se derrita y la tortilla quede dorada.",
+      "Sirve enseguida con salsa verde."
+    ],
+    "notas": "Puedes añadir flor de calabaza, champiñones o tinga de pollo."
+  },
+  "en": {
+    "nombre": "Oaxaca cheese quesadillas",
+    "intro": "Folded corn tortillas with cheese that melts and stretches, straight off the griddle.",
+    "ingredientes": [
+      "8 corn tortillas",
+      "300 g Oaxaca cheese",
+      "8 epazote leaves",
+      "green salsa to taste"
+    ],
+    "pasos": [
+      "Pull the cheese into thin strings.",
+      "Heat a griddle or skillet over medium heat.",
+      "Lay a tortilla, cover half with cheese and an epazote leaf, and fold it.",
+      "Cook 2 to 3 minutes per side, until the cheese melts and the tortilla is golden.",
+      "Serve right away with green salsa."
+    ],
+    "notas": "Add squash blossoms, mushrooms or chicken tinga."
+  }
+}

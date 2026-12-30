@@ -1,0 +1,64 @@
+{
+  "id": "milanesa-de-res",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/milanesa-de-res.webp",
+  "foto": {
+    "autor": "Dtarazona",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Milanesa_de_res_y_tallarines_al_pesto_14062011.jpg"
+  },
+  "es": {
+    "nombre": "Milanesa de res",
+    "intro": "Bistec delgado empanizado y frito hasta quedar dorado y crujiente.",
+    "ingredientes": [
+      "4 bisteces delgados de res",
+      "2 huevos",
+      "1 taza de pan molido",
+      "1/2 taza de harina",
+      "1 diente de ajo",
+      "sal",
+      "pimienta",
+      "aceite para freír",
+      "2 limones"
+    ],
+    "pasos": [
+      "Aplana los bisteces y salpimiéntalos.",
+      "Bate los huevos con el ajo picado.",
+      "Pasa cada bistec por la harina, luego por el huevo y después por el pan molido, presionando.",
+      "Fríe en aceite caliente 2 a 3 minutos por lado, hasta que se doren.",
+      "Escurre sobre papel y sirve con limón."
+    ],
+    "notas": "Acompaña con arroz, frijoles y ensalada, o en torta."
+  },
+  "en": {
+    "nombre": "Breaded beef milanesa",
+    "intro": "Thin steak breaded and fried until golden and crisp.",
+    "ingredientes": [
+      "4 thin beef steaks",
+      "2 eggs",
+      "1 cup breadcrumbs",
+      "1/2 cup flour",
+      "1 garlic clove",
+      "salt",
+      "pepper",
+      "oil for frying",
+      "2 limes"
+    ],
+    "pasos": [
+      "Pound the steaks thin and season with salt and pepper.",
+      "Beat the eggs with the minced garlic.",
+      "Dredge each steak in flour, then egg, then breadcrumbs, pressing well.",
+      "Fry in hot oil 2 to 3 minutes per side, until golden.",
+      "Drain on paper towels and serve with lime."
+    ],
+    "notas": "Serve with rice, beans and salad, or in a torta."
+  }
+}

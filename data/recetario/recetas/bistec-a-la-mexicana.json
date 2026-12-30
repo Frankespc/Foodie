@@ -1,0 +1,62 @@
+{
+  "id": "bistec-a-la-mexicana",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/bistec-a-la-mexicana.webp",
+  "foto": {
+    "autor": "Horacio Cambeiro",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Plato_de_tres_tacos_mexicanos_de_carne_vacuna_elaborados_en_Argentina.jpg"
+  },
+  "es": {
+    "nombre": "Bistec a la mexicana",
+    "intro": "Bistec picado guisado con jitomate, cebolla y chile: los colores de la bandera.",
+    "ingredientes": [
+      "600 g de bistec de res",
+      "3 jitomates",
+      "1/2 cebolla",
+      "2 chiles serranos",
+      "1 diente de ajo",
+      "2 cucharadas de aceite",
+      "sal",
+      "pimienta"
+    ],
+    "pasos": [
+      "Corta la carne en trozos pequeños y salpimiéntala.",
+      "Dórala en el aceite a fuego alto.",
+      "Añade la cebolla, el ajo y los chiles picados y cocina 3 minutos.",
+      "Agrega el jitomate picado, tapa y cocina 10 minutos.",
+      "Sirve con arroz, frijoles y tortillas."
+    ],
+    "notas": "Un chorrito de agua al final deja más caldito para las tortillas."
+  },
+  "en": {
+    "nombre": "Mexican-style steak",
+    "intro": "Chopped steak stewed with tomato, onion and chile: the colors of the flag.",
+    "ingredientes": [
+      "600 g beef steak",
+      "3 tomatoes",
+      "1/2 onion",
+      "2 serrano chiles",
+      "1 garlic clove",
+      "2 tablespoons oil",
+      "salt",
+      "pepper"
+    ],
+    "pasos": [
+      "Cut the beef into small pieces and season with salt and pepper.",
+      "Brown it in the oil over high heat.",
+      "Add the chopped onion, garlic and chiles and cook 3 minutes.",
+      "Add the chopped tomato, cover and cook 10 minutes.",
+      "Serve with rice, beans and tortillas."
+    ],
+    "notas": "A splash of water at the end leaves more sauce for the tortillas."
+  }
+}

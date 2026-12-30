@@ -1,0 +1,68 @@
+{
+  "id": "pozole-verde",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/pozole-verde.webp",
+  "foto": {
+    "autor": "Pabliotecario",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pozole_verde_preparado_estilo_Guerrero.jpg"
+  },
+  "es": {
+    "nombre": "Pozole verde",
+    "intro": "Pozole de Guerrero con maíz cacahuazintle y cerdo en un caldo de pepitas, tomate verde y chiles.",
+    "ingredientes": [
+      "1 kg de maciza y espinazo de cerdo",
+      "800 g de maíz pozolero cocido",
+      "1/2 cebolla",
+      "4 dientes de ajo",
+      "8 tomates verdes",
+      "3 chiles serranos",
+      "1/2 taza de pepitas de calabaza",
+      "1/2 taza de cilantro",
+      "2 hojas de epazote",
+      "sal",
+      "lechuga, rábanos, orégano y limón para servir"
+    ],
+    "pasos": [
+      "Cuece la carne con la cebolla, el ajo y sal en abundante agua 1 hora y media.",
+      "Tuesta las pepitas y lícualas con los tomates verdes y los chiles cocidos, el cilantro, el epazote y un poco de caldo.",
+      "Añade la salsa y el maíz a la olla y cocina 30 minutos.",
+      "Deshebra la carne y regrésala al caldo.",
+      "Sirve con lechuga, rábanos, orégano y limón."
+    ],
+    "notas": "Acompaña con tostadas y aguacate."
+  },
+  "en": {
+    "nombre": "Green pozole",
+    "intro": "Guerrero-style pozole with hominy and pork in a pumpkin seed, tomatillo and chile broth.",
+    "ingredientes": [
+      "1 kg pork shoulder and backbone",
+      "800 g cooked hominy",
+      "1/2 onion",
+      "4 garlic cloves",
+      "8 tomatillos",
+      "3 serrano chiles",
+      "1/2 cup pumpkin seeds",
+      "1/2 cup cilantro",
+      "2 epazote leaves",
+      "salt",
+      "lettuce, radishes, oregano and lime to serve"
+    ],
+    "pasos": [
+      "Simmer the pork with the onion, garlic and salt in plenty of water for 1 1/2 hours.",
+      "Toast the pumpkin seeds and blend with the boiled tomatillos and chiles, cilantro, epazote and a little broth.",
+      "Add the sauce and hominy to the pot and cook 30 minutes.",
+      "Shred the pork and return it to the broth.",
+      "Serve with lettuce, radishes, oregano and lime."
+    ],
+    "notas": "Serve with tostadas and avocado."
+  }
+}

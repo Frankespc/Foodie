@@ -1,0 +1,69 @@
+{
+  "id": "coctel-de-camaron",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/coctel-de-camaron.webp",
+  "foto": {
+    "autor": "MrXYZ9x",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Coctel_de_camaron.jpg"
+  },
+  "es": {
+    "nombre": "Cóctel de camarón",
+    "intro": "Camarones en salsa de jitomate y catsup con aguacate, cebolla y cilantro, servidos fríos en copa.",
+    "ingredientes": [
+      "500 g de camarón cocido y pelado",
+      "1 taza de jugo de tomate y almeja",
+      "1/2 taza de catsup",
+      "2 limones",
+      "1/2 cebolla",
+      "1 jitomate",
+      "1/2 taza de cilantro",
+      "1 aguacate",
+      "salsa picante al gusto",
+      "sal",
+      "galletas saladas"
+    ],
+    "pasos": [
+      "Mezcla el jugo de tomate con la catsup, el jugo de los limones, salsa picante y sal.",
+      "Pica la cebolla, el jitomate y el cilantro y añádelos.",
+      "Agrega los camarones y deja enfriar en la nevera 15 minutos.",
+      "Sirve en copas con el aguacate en cubos.",
+      "Acompaña con galletas saladas."
+    ],
+    "notas": "Un poco del agua de cocer los camarones le da más sabor."
+  },
+  "en": {
+    "nombre": "Mexican shrimp cocktail",
+    "intro": "Shrimp in a tomato and ketchup sauce with avocado, onion and cilantro, served cold in a glass.",
+    "ingredientes": [
+      "500 g cooked peeled shrimp",
+      "1 cup tomato-clam juice",
+      "1/2 cup ketchup",
+      "2 limes",
+      "1/2 onion",
+      "1 tomato",
+      "1/2 cup cilantro",
+      "1 avocado",
+      "hot sauce to taste",
+      "salt",
+      "saltine crackers"
+    ],
+    "pasos": [
+      "Mix the tomato juice with the ketchup, lime juice, hot sauce and salt.",
+      "Chop the onion, tomato and cilantro and add them.",
+      "Add the shrimp and chill for 15 minutes.",
+      "Serve in glasses with diced avocado.",
+      "Serve with saltine crackers."
+    ],
+    "notas": "A little of the shrimp cooking water adds flavor."
+  }
+}

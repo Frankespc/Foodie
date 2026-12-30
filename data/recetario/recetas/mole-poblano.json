@@ -1,0 +1,81 @@
+{
+  "id": "mole-poblano",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 90,
+  "imagen": "data/recetario/fotos/mole-poblano.webp",
+  "foto": {
+    "autor": "Melissa Doroquez",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mole_Poblano.jpg"
+  },
+  "es": {
+    "nombre": "Pollo en mole poblano",
+    "intro": "Pollo bañado en una salsa espesa de chiles secos, especias y chocolate: el plato de fiesta de Puebla.",
+    "ingredientes": [
+      "1 pollo en piezas",
+      "4 chiles anchos",
+      "4 chiles mulatos",
+      "3 chiles pasilla",
+      "2 jitomates",
+      "1/2 cebolla",
+      "3 dientes de ajo",
+      "1/4 de taza de almendras",
+      "2 cucharadas de ajonjolí",
+      "1/4 de taza de pasas",
+      "1 tortilla de maíz",
+      "1 rebanada de pan",
+      "1/2 cucharadita de canela",
+      "3 clavos de olor",
+      "60 g de chocolate de mesa",
+      "3 cucharadas de manteca",
+      "sal"
+    ],
+    "pasos": [
+      "Cuece el pollo en agua con sal, cebolla y ajo unos 35 minutos; guarda el caldo.",
+      "Quita venas y semillas a los chiles, tuéstalos un momento en el comal y remójalos en agua caliente 20 minutos.",
+      "Asa los jitomates; fríe en un poco de manteca las almendras, la mitad del ajonjolí, las pasas, la tortilla y el pan.",
+      "Licúa los chiles, el jitomate, lo frito, la canela y los clavos con caldo hasta obtener una pasta lisa.",
+      "Fríe la pasta en la manteca restante 10 minutos, moviendo; añade el chocolate y caldo hasta que espese como crema.",
+      "Cocina 30 minutos a fuego bajo, añade el pollo y sirve con el ajonjolí restante por encima."
+    ],
+    "notas": "El mole sabe mejor al día siguiente. Sirve con arroz rojo y tortillas."
+  },
+  "en": {
+    "nombre": "Chicken mole poblano",
+    "intro": "Chicken in a thick sauce of dried chiles, spices and chocolate: the festive dish of Puebla.",
+    "ingredientes": [
+      "1 chicken, cut into pieces",
+      "4 ancho chiles",
+      "4 mulato chiles",
+      "3 pasilla chiles",
+      "2 tomatoes",
+      "1/2 onion",
+      "3 garlic cloves",
+      "1/4 cup almonds",
+      "2 tablespoons sesame seeds",
+      "1/4 cup raisins",
+      "1 corn tortilla",
+      "1 slice bread",
+      "1/2 teaspoon cinnamon",
+      "3 whole cloves",
+      "60 g Mexican chocolate",
+      "3 tablespoons lard",
+      "salt"
+    ],
+    "pasos": [
+      "Simmer the chicken in salted water with onion and garlic for about 35 minutes; save the broth.",
+      "Remove the chile veins and seeds, toast them briefly on a griddle and soak in hot water for 20 minutes.",
+      "Char the tomatoes; fry the almonds, half the sesame, the raisins, tortilla and bread in a little lard.",
+      "Blend the chiles, tomato, fried ingredients, cinnamon and cloves with broth into a smooth paste.",
+      "Fry the paste in the remaining lard for 10 minutes, stirring; add the chocolate and broth until creamy and thick.",
+      "Simmer 30 minutes on low, add the chicken and serve topped with the rest of the sesame."
+    ],
+    "notas": "Mole tastes even better the next day. Serve with red rice and tortillas."
+  }
+}

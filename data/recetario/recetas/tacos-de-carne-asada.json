@@ -1,0 +1,71 @@
+{
+  "id": "tacos-de-carne-asada",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/tacos-de-carne-asada.webp",
+  "foto": {
+    "autor": "Larry Miller",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+  },
+  "es": {
+    "nombre": "Tacos de carne asada",
+    "intro": "Arrachera marinada en limón y especias, asada a fuego alto y picada para tacos.",
+    "ingredientes": [
+      "800 g de arrachera",
+      "2 limones",
+      "1 naranja",
+      "3 dientes de ajo",
+      "1 cucharadita de comino",
+      "sal",
+      "pimienta",
+      "2 cucharadas de aceite",
+      "12 tortillas de maíz",
+      "1/2 cebolla",
+      "1/2 taza de cilantro picado",
+      "salsa al gusto"
+    ],
+    "pasos": [
+      "Mezcla el jugo de los limones y la naranja con el ajo picado, el comino, sal, pimienta y el aceite.",
+      "Cubre la carne con la marinada y déjala reposar 30 minutos.",
+      "Asa la carne en una parrilla o sartén muy caliente 4 a 5 minutos por lado.",
+      "Déjala reposar 5 minutos y córtala en trozos pequeños.",
+      "Calienta las tortillas y sirve la carne con cebolla, cilantro y salsa."
+    ],
+    "notas": "Acompaña con cebollitas asadas y guacamole."
+  },
+  "en": {
+    "nombre": "Carne asada tacos",
+    "intro": "Flank steak marinated in lime and spices, grilled over high heat and chopped for tacos.",
+    "ingredientes": [
+      "800 g flank or skirt steak",
+      "2 limes",
+      "1 orange",
+      "3 garlic cloves",
+      "1 teaspoon cumin",
+      "salt",
+      "pepper",
+      "2 tablespoons oil",
+      "12 corn tortillas",
+      "1/2 onion",
+      "1/2 cup chopped cilantro",
+      "salsa to taste"
+    ],
+    "pasos": [
+      "Mix the lime and orange juice with the minced garlic, cumin, salt, pepper and oil.",
+      "Coat the steak with the marinade and let it rest 30 minutes.",
+      "Grill the steak on a very hot grill or skillet 4 to 5 minutes per side.",
+      "Rest it 5 minutes and chop into small pieces.",
+      "Warm the tortillas and serve the meat with onion, cilantro and salsa."
+    ],
+    "notas": "Serve with grilled spring onions and guacamole."
+  }
+}

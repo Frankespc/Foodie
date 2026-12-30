@@ -1,0 +1,50 @@
+{
+  "id": "chocolate-caliente-mexicano",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/chocolate-caliente-mexicano.webp",
+  "foto": {
+    "autor": "AlejandroLinaresGarcia",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:HotChoco20Noviembre.JPG"
+  },
+  "es": {
+    "nombre": "Chocolate caliente mexicano",
+    "intro": "Chocolate de mesa batido en leche con canela hasta que hace espuma.",
+    "ingredientes": [
+      "4 tazas de leche",
+      "120 g de chocolate de mesa",
+      "1 raja de canela"
+    ],
+    "pasos": [
+      "Calienta la leche con la canela sin que hierva.",
+      "Añade el chocolate en trozos y mueve hasta que se derrita.",
+      "Bátelo con molinillo o batidor hasta que haga espuma.",
+      "Sirve caliente."
+    ],
+    "notas": "Acompaña con pan dulce."
+  },
+  "en": {
+    "nombre": "Mexican hot chocolate",
+    "intro": "Mexican chocolate whisked into milk with cinnamon until foamy.",
+    "ingredientes": [
+      "4 cups milk",
+      "120 g Mexican chocolate",
+      "1 cinnamon stick"
+    ],
+    "pasos": [
+      "Heat the milk with the cinnamon without boiling.",
+      "Add the chocolate in pieces and stir until melted.",
+      "Whisk with a molinillo or whisk until foamy.",
+      "Serve hot."
+    ],
+    "notas": "Serve with Mexican sweet bread."
+  }
+}

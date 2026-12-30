@@ -1,0 +1,77 @@
+{
+  "id": "chiles-en-nogada",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 60,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/chiles-en-nogada.webp",
+  "foto": {
+    "autor": "Isaacvp",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chiles_en_Nogada_estilo_Orizaba_01.jpg"
+  },
+  "es": {
+    "nombre": "Chiles en nogada",
+    "intro": "Chiles poblanos rellenos de picadillo con frutas, bañados en salsa de nuez y granada; plato de septiembre.",
+    "ingredientes": [
+      "6 chiles poblanos",
+      "500 g de carne molida de res y cerdo",
+      "1 manzana",
+      "1 pera",
+      "1 durazno",
+      "1/4 de taza de pasas",
+      "1/4 de taza de almendras",
+      "1 jitomate",
+      "1/4 de cebolla",
+      "sal",
+      "1 taza de nuez de Castilla pelada",
+      "1 taza de leche",
+      "100 g de queso de cabra",
+      "1 cucharada de azúcar",
+      "1 granada",
+      "1/4 de taza de perejil"
+    ],
+    "pasos": [
+      "Asa los chiles, déjalos sudar en una bolsa 10 minutos, pélalos y quítales las semillas con cuidado.",
+      "Dora la carne con la cebolla, añade el jitomate picado, la fruta en cubos, las pasas, las almendras y sal; cocina 15 minutos.",
+      "Licúa la nuez con la leche, el queso y el azúcar hasta obtener una salsa tersa.",
+      "Rellena los chiles con el picadillo.",
+      "Báñalos con la nogada y decora con granos de granada y perejil."
+    ],
+    "notas": "Se sirven a temperatura ambiente. La nuez de Castilla fresca se encuentra en agosto y septiembre."
+  },
+  "en": {
+    "nombre": "Chiles en nogada",
+    "intro": "Poblano chiles stuffed with a fruity meat filling, topped with walnut sauce and pomegranate; a September dish.",
+    "ingredientes": [
+      "6 poblano chiles",
+      "500 g ground beef and pork",
+      "1 apple",
+      "1 pear",
+      "1 peach",
+      "1/4 cup raisins",
+      "1/4 cup almonds",
+      "1 tomato",
+      "1/4 onion",
+      "salt",
+      "1 cup peeled walnuts",
+      "1 cup milk",
+      "100 g goat cheese",
+      "1 tablespoon sugar",
+      "1 pomegranate",
+      "1/4 cup parsley"
+    ],
+    "pasos": [
+      "Roast the chiles, let them sweat in a bag for 10 minutes, peel them and carefully remove the seeds.",
+      "Brown the meat with the onion, add the chopped tomato, diced fruit, raisins, almonds and salt; cook 15 minutes.",
+      "Blend the walnuts with the milk, cheese and sugar into a smooth sauce.",
+      "Stuff the chiles with the filling.",
+      "Cover with the walnut sauce and garnish with pomegranate seeds and parsley."
+    ],
+    "notas": "Serve at room temperature. Fresh walnuts are in season in August and September."
+  }
+}

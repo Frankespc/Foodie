@@ -1,0 +1,64 @@
+{
+  "id": "molletes",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/molletes.webp",
+  "foto": {
+    "autor": "Locker233",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Molletes_mexicanos.jpg"
+  },
+  "es": {
+    "nombre": "Molletes",
+    "intro": "Bolillos abiertos con frijoles refritos y queso gratinado, coronados con pico de gallo.",
+    "ingredientes": [
+      "4 bolillos",
+      "1 taza de frijoles refritos",
+      "200 g de queso manchego",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "1 chile serrano",
+      "2 cucharadas de cilantro picado",
+      "1 limón",
+      "sal"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C.",
+      "Corta los bolillos a lo largo y úntalos con los frijoles.",
+      "Cúbrelos con el queso rallado y hornea 8 a 10 minutos, hasta que se gratine.",
+      "Pica el jitomate, la cebolla, el chile y el cilantro, y mézclalos con el jugo del limón y sal.",
+      "Sirve los molletes con el pico de gallo encima."
+    ],
+    "notas": "Con chorizo dorado entre los frijoles y el queso quedan aún mejor."
+  },
+  "en": {
+    "nombre": "Molletes",
+    "intro": "Open-faced rolls with refried beans and melted cheese, topped with pico de gallo.",
+    "ingredientes": [
+      "4 bolillo rolls",
+      "1 cup refried beans",
+      "200 g manchego cheese",
+      "2 tomatoes",
+      "1/4 onion",
+      "1 serrano chile",
+      "2 tablespoons chopped cilantro",
+      "1 lime",
+      "salt"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C (400 °F).",
+      "Split the rolls lengthwise and spread with the beans.",
+      "Top with the grated cheese and bake 8 to 10 minutes, until melted.",
+      "Chop the tomato, onion, chile and cilantro, and mix with the lime juice and salt.",
+      "Serve the molletes topped with the pico de gallo."
+    ],
+    "notas": "Add browned chorizo between the beans and cheese for an extra treat."
+  }
+}

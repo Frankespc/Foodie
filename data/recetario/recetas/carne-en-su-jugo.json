@@ -1,0 +1,73 @@
+{
+  "id": "carne-en-su-jugo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/carne-en-su-jugo.webp",
+  "foto": {
+    "autor": "Pablo Villaseñor",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Carne_En_Su_Jugo_.jpg"
+  },
+  "es": {
+    "nombre": "Carne en su jugo",
+    "intro": "Bistec picado en un caldo de tomate verde con frijoles y tocino; el clásico de Guadalajara.",
+    "ingredientes": [
+      "600 g de bistec de res",
+      "150 g de tocino",
+      "4 tomates verdes",
+      "2 chiles serranos",
+      "1/2 cebolla",
+      "2 dientes de ajo",
+      "1/2 taza de cilantro",
+      "2 tazas de frijoles bayos cocidos con su caldo",
+      "3 tazas de caldo de res",
+      "sal",
+      "pimienta",
+      "1 cebolla morada",
+      "4 rábanos",
+      "2 limones"
+    ],
+    "pasos": [
+      "Corta la carne en trozos pequeños y salpimiéntala.",
+      "Dora el tocino picado en una olla; retíralo y sella la carne en su grasa.",
+      "Licúa los tomates verdes, los chiles, la media cebolla, el ajo y el cilantro con un poco de caldo.",
+      "Vierte la salsa sobre la carne, añade el resto del caldo y cocina tapado 30 minutos.",
+      "Sirve en plato hondo con los frijoles calientes, el tocino, cebolla morada picada, rábanos y limón."
+    ],
+    "notas": "Acompaña con tortillas de maíz y cebollitas asadas."
+  },
+  "en": {
+    "nombre": "Carne en su jugo (beef in its juice)",
+    "intro": "Chopped steak in a tomatillo broth with beans and bacon; a Guadalajara classic.",
+    "ingredientes": [
+      "600 g beef steak",
+      "150 g bacon",
+      "4 tomatillos",
+      "2 serrano chiles",
+      "1/2 onion",
+      "2 garlic cloves",
+      "1/2 cup cilantro",
+      "2 cups cooked pinto beans with their broth",
+      "3 cups beef broth",
+      "salt",
+      "pepper",
+      "1 red onion",
+      "4 radishes",
+      "2 limes"
+    ],
+    "pasos": [
+      "Cut the beef into small pieces and season with salt and pepper.",
+      "Brown the chopped bacon in a pot; remove it and sear the beef in the fat.",
+      "Blend the tomatillos, chiles, half onion, garlic and cilantro with a little broth.",
+      "Pour the sauce over the beef, add the rest of the broth and simmer covered for 30 minutes.",
+      "Serve in bowls with the hot beans, bacon, chopped red onion, radishes and lime."
+    ],
+    "notas": "Serve with corn tortillas and grilled spring onions."
+  }
+}

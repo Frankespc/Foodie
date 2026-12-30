@@ -1,0 +1,59 @@
+{
+  "id": "papas-con-chorizo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/papas-con-chorizo.webp",
+  "foto": {
+    "autor": "Missvain",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chorizo_and_potato_tacos_-_April_2023_-_Sarah_Stierch_01.jpg"
+  },
+  "es": {
+    "nombre": "Papas con chorizo",
+    "intro": "Papas en cubos doradas con chorizo; para tacos, tortas o con huevo.",
+    "ingredientes": [
+      "4 papas",
+      "250 g de chorizo",
+      "1/4 de cebolla",
+      "1 chile serrano",
+      "sal",
+      "1 cucharada de aceite"
+    ],
+    "pasos": [
+      "Cuece las papas en cubos en agua con sal 8 minutos y escúrrelas.",
+      "Dora el chorizo sin piel en el aceite, deshaciéndolo.",
+      "Añade la cebolla y el chile picados y cocina 2 minutos.",
+      "Agrega las papas y dóralas 8 minutos, moviendo de vez en cuando.",
+      "Sirve en tacos con salsa."
+    ],
+    "notas": "El chorizo ya trae grasa y sal: prueba antes de salar."
+  },
+  "en": {
+    "nombre": "Potatoes with chorizo",
+    "intro": "Diced potatoes browned with chorizo; for tacos, tortas or with eggs.",
+    "ingredientes": [
+      "4 potatoes",
+      "250 g Mexican chorizo",
+      "1/4 onion",
+      "1 serrano chile",
+      "salt",
+      "1 tablespoon oil"
+    ],
+    "pasos": [
+      "Boil the diced potatoes in salted water for 8 minutes and drain.",
+      "Brown the skinless chorizo in the oil, breaking it up.",
+      "Add the chopped onion and chile and cook 2 minutes.",
+      "Add the potatoes and brown them for 8 minutes, stirring now and then.",
+      "Serve in tacos with salsa."
+    ],
+    "notas": "Chorizo is already fatty and salty: taste before adding salt."
+  }
+}

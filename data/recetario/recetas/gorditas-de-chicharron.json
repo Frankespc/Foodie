@@ -1,0 +1,60 @@
+{
+  "id": "gorditas-de-chicharron",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/gorditas-de-chicharron.webp",
+  "foto": {
+    "autor": "Adelarosam",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gordita_de_Chicharr%C3%B3n.jpg"
+  },
+  "es": {
+    "nombre": "Gorditas de chicharrón prensado",
+    "intro": "Tortillas gruesas de maíz infladas en el comal y rellenas de chicharrón prensado en salsa.",
+    "ingredientes": [
+      "2 tazas de masa de maíz",
+      "sal",
+      "250 g de chicharrón prensado",
+      "1/2 taza de salsa roja",
+      "1/2 taza de queso fresco",
+      "1/4 de cebolla",
+      "salsa verde al gusto"
+    ],
+    "pasos": [
+      "Amasa la masa con un poco de agua y sal.",
+      "Forma bolas y aplánalas en tortillas de 1 cm de grosor.",
+      "Cuécelas en el comal 3 minutos por lado, hasta que se inflen un poco.",
+      "Calienta el chicharrón con la salsa roja.",
+      "Ábrelas por un lado como bolsillo, rellénalas y sirve con queso, cebolla y salsa verde."
+    ],
+    "notas": "También se rellenan de frijoles, papa o queso."
+  },
+  "en": {
+    "nombre": "Pressed pork gorditas",
+    "intro": "Thick corn tortillas puffed on the griddle and stuffed with pressed pork in salsa.",
+    "ingredientes": [
+      "2 cups corn masa",
+      "salt",
+      "250 g chicharrón prensado (pressed pork)",
+      "1/2 cup red salsa",
+      "1/2 cup queso fresco",
+      "1/4 onion",
+      "green salsa to taste"
+    ],
+    "pasos": [
+      "Knead the masa with a little water and salt.",
+      "Shape balls and flatten into 1 cm thick tortillas.",
+      "Cook on a griddle 3 minutes per side, until they puff slightly.",
+      "Heat the pork with the red salsa.",
+      "Slit them open like a pocket, fill and serve with cheese, onion and green salsa."
+    ],
+    "notas": "They are also filled with beans, potato or cheese."
+  }
+}

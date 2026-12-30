@@ -1,0 +1,57 @@
+{
+  "id": "frijoles-de-la-olla",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 120,
+  "reposo": 480,
+  "imagen": "data/recetario/fotos/frijoles-de-la-olla.webp",
+  "foto": {
+    "autor": "HermanoMachucaMedia",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Frijoles_de_la_olla.jpg"
+  },
+  "es": {
+    "nombre": "Frijoles de la olla",
+    "intro": "Frijoles cocidos lento con cebolla, ajo y epazote; la base de la cocina mexicana.",
+    "ingredientes": [
+      "500 g de frijoles negros o bayos",
+      "1/2 cebolla",
+      "2 dientes de ajo",
+      "2 ramas de epazote",
+      "sal"
+    ],
+    "pasos": [
+      "Limpia los frijoles y remójalos en agua toda la noche; escúrrelos.",
+      "Ponlos en una olla con agua que los cubra 5 cm, la cebolla y el ajo.",
+      "Cocina a fuego bajo 1 hora y media, añadiendo agua caliente si hace falta.",
+      "Agrega el epazote y sal y cocina 30 minutos más, hasta que estén suaves.",
+      "Sirve en su caldo o úsalos para refritos."
+    ],
+    "notas": "Sala al final: si los salas al principio tardan más en ablandarse."
+  },
+  "en": {
+    "nombre": "Pot beans",
+    "intro": "Beans slow-cooked with onion, garlic and epazote; the foundation of Mexican cooking.",
+    "ingredientes": [
+      "500 g black or pinto beans",
+      "1/2 onion",
+      "2 garlic cloves",
+      "2 sprigs epazote",
+      "salt"
+    ],
+    "pasos": [
+      "Sort the beans and soak them overnight; drain.",
+      "Put them in a pot with water to cover by 5 cm, the onion and garlic.",
+      "Simmer on low for 1 1/2 hours, adding hot water if needed.",
+      "Add the epazote and salt and cook 30 more minutes, until tender.",
+      "Serve in their broth or use for refried beans."
+    ],
+    "notas": "Salt at the end: salting early makes them take longer to soften."
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "bunuelos",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 30,
+  "coccion": 20,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/bunuelos.webp",
+  "foto": {
+    "autor": "Tomascastelazo",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bunuelos_4_IMG_5475.jpg"
+  },
+  "es": {
+    "nombre": "Buñuelos",
+    "intro": "Discos de masa estirados muy finos, fritos y crujientes, con miel de piloncillo o azúcar y canela.",
+    "ingredientes": [
+      "2 tazas de harina",
+      "1 cucharadita de polvo para hornear",
+      "1 cucharada de azúcar",
+      "1/2 cucharadita de sal",
+      "1 huevo",
+      "2 cucharadas de mantequilla derretida",
+      "1/2 taza de agua tibia",
+      "aceite para freír",
+      "1/2 taza de azúcar",
+      "1 cucharadita de canela en polvo"
+    ],
+    "pasos": [
+      "Mezcla la harina, el polvo para hornear, el azúcar y la sal.",
+      "Añade el huevo, la mantequilla y el agua y amasa hasta tener una masa suave.",
+      "Deja reposar 30 minutos tapada y divide en 12 bolitas.",
+      "Estíralas muy finas y fríelas en aceite caliente hasta que se doren.",
+      "Escúrrelas y espolvorea con el azúcar mezclada con la canela."
+    ],
+    "notas": "También se bañan con miel de piloncillo."
+  },
+  "en": {
+    "nombre": "Buñuelos",
+    "intro": "Thinly stretched dough rounds, fried crisp and topped with piloncillo syrup or cinnamon sugar.",
+    "ingredientes": [
+      "2 cups flour",
+      "1 teaspoon baking powder",
+      "1 tablespoon sugar",
+      "1/2 teaspoon salt",
+      "1 egg",
+      "2 tablespoons melted butter",
+      "1/2 cup warm water",
+      "oil for frying",
+      "1/2 cup sugar",
+      "1 teaspoon ground cinnamon"
+    ],
+    "pasos": [
+      "Mix the flour, baking powder, sugar and salt.",
+      "Add the egg, butter and water and knead into a soft dough.",
+      "Rest covered 30 minutes and divide into 12 balls.",
+      "Roll them very thin and fry in hot oil until golden.",
+      "Drain and sprinkle with the sugar mixed with cinnamon."
+    ],
+    "notas": "They are also drizzled with piloncillo syrup."
+  }
+}

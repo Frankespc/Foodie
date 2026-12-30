@@ -1,0 +1,60 @@
+{
+  "id": "pan-de-elote",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/pan-de-elote.webp",
+  "foto": {
+    "autor": "Jruizs2k",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pan_de_elote.jpg"
+  },
+  "es": {
+    "nombre": "Pan de elote",
+    "intro": "Pastel húmedo de granos de elote frescos licuados con leche condensada y huevo.",
+    "ingredientes": [
+      "4 tazas de granos de elote",
+      "1 lata de leche condensada",
+      "4 huevos",
+      "100 g de mantequilla derretida",
+      "1/2 taza de harina",
+      "1 cucharadita de polvo para hornear",
+      "1 pizca de sal"
+    ],
+    "pasos": [
+      "Calienta el horno a 180 °C y engrasa un molde.",
+      "Licúa el elote con la leche condensada, los huevos y la mantequilla.",
+      "Añade la harina, el polvo para hornear y la sal y licúa unos segundos más.",
+      "Vierte en el molde y hornea 45 minutos, hasta que al picarlo salga limpio.",
+      "Deja enfriar antes de desmoldar."
+    ],
+    "notas": "Sabe mejor tibio, con café o atole."
+  },
+  "en": {
+    "nombre": "Mexican corn cake",
+    "intro": "A moist cake of fresh corn kernels blended with condensed milk and eggs.",
+    "ingredientes": [
+      "4 cups corn kernels",
+      "1 can sweetened condensed milk",
+      "4 eggs",
+      "100 g melted butter",
+      "1/2 cup flour",
+      "1 teaspoon baking powder",
+      "1 pinch salt"
+    ],
+    "pasos": [
+      "Heat the oven to 180 °C (350 °F) and grease a pan.",
+      "Blend the corn with the condensed milk, eggs and butter.",
+      "Add the flour, baking powder and salt and blend a few more seconds.",
+      "Pour into the pan and bake 45 minutes, until a skewer comes out clean.",
+      "Let cool before unmolding."
+    ],
+    "notas": "Best warm, with coffee or atole."
+  }
+}

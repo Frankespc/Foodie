@@ -1,0 +1,55 @@
+{
+  "id": "mangonada",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/mangonada.webp",
+  "foto": {
+    "autor": "merri",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mangonada_with_mango_ice_cream.jpg"
+  },
+  "es": {
+    "nombre": "Mangonada",
+    "intro": "Mango congelado licuado con chamoy, limón y chile en polvo, con un banderilla de tamarindo.",
+    "ingredientes": [
+      "2 tazas de mango congelado",
+      "1/2 taza de jugo de mango",
+      "1 limón",
+      "4 cucharadas de chamoy",
+      "chile en polvo al gusto",
+      "2 banderillas de tamarindo"
+    ],
+    "pasos": [
+      "Licúa el mango con el jugo de mango y el jugo del limón hasta tener un granizado espeso.",
+      "Unta el interior de los vasos con chamoy.",
+      "Sirve el mango en capas con más chamoy y chile en polvo.",
+      "Termina con chile en polvo y una banderilla de tamarindo."
+    ],
+    "notas": "Con mango fresco y hielo también sale."
+  },
+  "en": {
+    "nombre": "Mangonada",
+    "intro": "Frozen mango blended with chamoy, lime and chili powder, with a tamarind candy straw.",
+    "ingredientes": [
+      "2 cups frozen mango",
+      "1/2 cup mango juice",
+      "1 lime",
+      "4 tablespoons chamoy",
+      "chili powder to taste",
+      "2 tamarind candy straws"
+    ],
+    "pasos": [
+      "Blend the mango with the mango juice and lime juice into a thick slush.",
+      "Coat the inside of the glasses with chamoy.",
+      "Layer the mango with more chamoy and chili powder.",
+      "Finish with chili powder and a tamarind straw."
+    ],
+    "notas": "Fresh mango with ice works too."
+  }
+}
