@@ -1,0 +1,52 @@
+{
+  "id": "yogur-con-granola",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 1,
+  "prep": 5,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/yogur-con-granola.webp",
+  "foto": {
+    "autor": "Personal Creations",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Yogurt_parfait_with_granola_and_blueberries_in_shot_glasses_with_silverware_spoons_(17098581522).jpg"
+  },
+  "es": {
+    "nombre": "Yogur con granola y fruta",
+    "intro": "Un vaso de yogur con capas de granola crujiente, fresas y plátano.",
+    "ingredientes": [
+      "1 taza de yogur natural",
+      "1/2 taza de granola",
+      "1/2 taza de fresas",
+      "1/2 plátano",
+      "1 cucharada de miel"
+    ],
+    "pasos": [
+      "Lava las fresas y córtalas en trozos; corta el plátano en rodajas.",
+      "En un vaso, alterna capas de yogur, granola y fruta.",
+      "Termina con la miel por encima y sirve enseguida."
+    ],
+    "notas": "Pon la granola justo antes de comer para que siga crujiente."
+  },
+  "en": {
+    "nombre": "Yogurt with granola and fruit",
+    "intro": "A glass of yogurt layered with crunchy granola, strawberries and banana.",
+    "ingredientes": [
+      "1 cup plain yogurt",
+      "1/2 cup granola",
+      "1/2 cup strawberries",
+      "1/2 banana",
+      "1 tablespoon honey"
+    ],
+    "pasos": [
+      "Wash and chop the strawberries; slice the banana.",
+      "In a glass, alternate layers of yogurt, granola and fruit.",
+      "Drizzle the honey on top and serve right away."
+    ],
+    "notas": "Add the granola just before eating so it stays crunchy."
+  }
+}

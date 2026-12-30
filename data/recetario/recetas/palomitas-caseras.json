@@ -1,0 +1,51 @@
+{
+  "id": "palomitas-caseras",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 2,
+  "coccion": 5,
+  "imagen": "data/recetario/fotos/palomitas-caseras.webp",
+  "foto": {
+    "autor": "Alex Munsell",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_Popcorn_(Unsplash).jpg"
+  },
+  "es": {
+    "nombre": "Palomitas caseras",
+    "intro": "Palomitas en la olla, sin microondas: crujientes y con la sal justa.",
+    "ingredientes": [
+      "1/2 taza de maíz palomero",
+      "2 cucharadas de aceite",
+      "1/2 cucharadita de sal",
+      "2 cucharadas de mantequilla"
+    ],
+    "pasos": [
+      "Calienta el aceite en una olla grande con tapa con 3 granos de maíz.",
+      "Cuando revienten, añade el resto del maíz, tapa y retira del fuego 30 segundos.",
+      "Vuelve al fuego medio y mueve la olla de vez en cuando hasta que dejen de reventar.",
+      "Pásalas a un tazón, añade la mantequilla derretida y la sal, y mezcla."
+    ],
+    "notas": "Sin mantequilla quedan más ligeras; prueba también con un poco de chile en polvo."
+  },
+  "en": {
+    "nombre": "Homemade popcorn",
+    "intro": "Stovetop popcorn, no microwave: crunchy and perfectly salted.",
+    "ingredientes": [
+      "1/2 cup popcorn kernels",
+      "2 tablespoons oil",
+      "1/2 teaspoon salt",
+      "2 tablespoons butter"
+    ],
+    "pasos": [
+      "Heat the oil in a large lidded pot with 3 kernels.",
+      "When they pop, add the rest of the kernels, cover and take off the heat for 30 seconds.",
+      "Return to medium heat and shake the pot now and then until the popping stops.",
+      "Tip into a bowl, add the melted butter and the salt, and toss."
+    ],
+    "notas": "Skip the butter for a lighter snack, or try a little chili powder."
+  }
+}

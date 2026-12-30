@@ -1,0 +1,59 @@
+{
+  "id": "guacamole",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/guacamole.webp",
+  "foto": {
+    "autor": "Willis Lam",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gordo%27s_Tortilla_Chips_and_Guacamole_(33572854746).jpg"
+  },
+  "es": {
+    "nombre": "Guacamole con totopos",
+    "intro": "Aguacate machacado con jitomate, cebolla, chile y limón: la botana que se acaba primero.",
+    "ingredientes": [
+      "3 aguacates maduros",
+      "1 jitomate",
+      "1/4 de cebolla blanca",
+      "1 chile serrano",
+      "2 cucharadas de cilantro picado",
+      "1 limón",
+      "sal",
+      "200 g de totopos"
+    ],
+    "pasos": [
+      "Pica finamente el jitomate, la cebolla, el chile sin semillas y el cilantro.",
+      "Machaca la pulpa de los aguacates con un tenedor, dejando algunos trozos.",
+      "Mezcla con lo picado, el jugo del limón y sal al gusto.",
+      "Sirve enseguida con los totopos."
+    ],
+    "notas": "Deja el hueso dentro y cubre con plástico pegado a la superficie para que no se oscurezca."
+  },
+  "en": {
+    "nombre": "Guacamole with tortilla chips",
+    "intro": "Mashed avocado with tomato, onion, chile and lime: the snack that disappears first.",
+    "ingredientes": [
+      "3 ripe avocados",
+      "1 tomato",
+      "1/4 white onion",
+      "1 serrano chile",
+      "2 tablespoons chopped cilantro",
+      "1 lime",
+      "salt",
+      "200 g tortilla chips"
+    ],
+    "pasos": [
+      "Finely chop the tomato, onion, seeded chile and cilantro.",
+      "Mash the avocado flesh with a fork, leaving some chunks.",
+      "Mix in the chopped vegetables, the lime juice and salt to taste.",
+      "Serve right away with the tortilla chips."
+    ],
+    "notas": "Keep the pit in and press plastic wrap onto the surface so it does not brown."
+  }
+}

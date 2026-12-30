@@ -1,0 +1,61 @@
+{
+  "id": "hummus-con-verduras",
+  "cocina": "mediterranea",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/hummus-con-verduras.webp",
+  "foto": {
+    "autor": "Missvain",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Black_bean_hummus_and_vegetables_-_2021-11-20_-_Sarah_Stierch.jpg"
+  },
+  "es": {
+    "nombre": "Hummus con verduras",
+    "intro": "Crema de garbanzo con tahini y limón para mojar bastones de zanahoria y pepino.",
+    "ingredientes": [
+      "400 g de garbanzos cocidos",
+      "3 cucharadas de tahini",
+      "1 limón",
+      "1 diente de ajo",
+      "3 cucharadas de aceite de oliva",
+      "1/2 cucharadita de comino",
+      "sal",
+      "2 zanahorias",
+      "1 pepino"
+    ],
+    "pasos": [
+      "Escurre los garbanzos y guarda un poco del líquido.",
+      "Tritura los garbanzos con el tahini, el jugo del limón, el ajo, el comino y sal.",
+      "Añade el aceite y un chorrito del líquido hasta que quede una crema lisa.",
+      "Corta las zanahorias y el pepino en bastones y sírvelos con el hummus."
+    ],
+    "notas": "Se conserva 4 días en la nevera, tapado."
+  },
+  "en": {
+    "nombre": "Hummus with vegetables",
+    "intro": "Creamy chickpea dip with tahini and lemon for carrot and cucumber sticks.",
+    "ingredientes": [
+      "400 g cooked chickpeas",
+      "3 tablespoons tahini",
+      "1 lemon",
+      "1 garlic clove",
+      "3 tablespoons olive oil",
+      "1/2 teaspoon cumin",
+      "salt",
+      "2 carrots",
+      "1 cucumber"
+    ],
+    "pasos": [
+      "Drain the chickpeas, saving a little of the liquid.",
+      "Blend the chickpeas with the tahini, lemon juice, garlic, cumin and salt.",
+      "Add the oil and a splash of the liquid until smooth and creamy.",
+      "Cut the carrots and cucumber into sticks and serve with the hummus."
+    ],
+    "notas": "Keeps 4 days in the fridge, covered."
+  }
+}
