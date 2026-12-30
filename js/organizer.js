@@ -15,10 +15,10 @@
 // llegó (ingredientesOriginal, pasosOriginal) para volver a organizar desde
 // ahí si cambia ORGANIZER_VERSION.
 
-import { normalizeText, splitStepsIntoLines } from './utils.js?v=250';
-import { findIngredients } from './ingredients.js?v=250';
-import { isUtensilLine } from './utensils.js?v=250';
-import { getPreparations } from './measures.js?v=250';
+import { normalizeText, splitStepsIntoLines } from './utils.js?v=252';
+import { findIngredients } from './ingredients.js?v=252';
+import { isUtensilLine } from './utensils.js?v=252';
+import { getPreparations } from './measures.js?v=252';
 
 // «Para decorar», «To serve», «For frying»: un uso solo, como título.
 function isUseTitle(text) {

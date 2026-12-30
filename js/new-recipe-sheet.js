@@ -4,10 +4,10 @@
 // cierra tocando fuera o arrastrándola hacia abajo desde su barra. Al cerrarla
 // sin guardar, lo escrito se queda para la próxima vez.
 
-import { t } from './i18n.js?v=250';
-import { showToast } from './utils.js?v=250';
-import { setDraftRecipeImage, fillRecipeForm, extractRecipeFromUrl } from './api.js?v=250';
-import { parseRecipeText } from './recipe-text.js?v=250';
+import { t } from './i18n.js?v=252';
+import { showToast } from './utils.js?v=252';
+import { setDraftRecipeImage, fillRecipeForm, extractRecipeFromUrl } from './api.js?v=252';
+import { parseRecipeText } from './recipe-text.js?v=252';
 
 const CLOSE_DISTANCE = 110; // px que hay que bajarla para que se cierre
 const PHOTO_MAX = 1280; // lado mayor de la foto guardada, en px

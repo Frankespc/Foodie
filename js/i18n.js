@@ -1,4 +1,4 @@
-import { state } from './state.js?v=250';
+import { state } from './state.js?v=252';
 
 export const I18N = {
   es: {
@@ -293,6 +293,7 @@ export const I18N = {
     detail_cook: (t) => `Cocción ${t}`,
     detail_rest: (t) => `Reposo ${t}`,
     detail_total: (t) => `Total ${t}`,
+    detail_in_steps: 'También en los pasos',
     qa_save: 'Guardar',
     qa_share: 'Compartir',
     btn_send_missing: (n) => `Anotar ${n} faltante(s) en Groceries`,
@@ -624,6 +625,7 @@ export const I18N = {
     detail_cook: (t) => `Cook ${t}`,
     detail_rest: (t) => `Rest ${t}`,
     detail_total: (t) => `Total ${t}`,
+    detail_in_steps: 'Also in the steps',
     qa_save: 'Save',
     qa_share: 'Share',
     btn_send_missing: (n) => `Add ${n} missing item(s) to Groceries`,

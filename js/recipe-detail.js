@@ -1,20 +1,21 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=250';
-import { t } from './i18n.js?v=250';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=250';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=250';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=250';
-import { switchTab, goBack } from './navigation.js?v=250';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=250';
-import { utensilsOfRecipe } from './utensils.js?v=250';
-import { ingredientLines, isSectionLine } from './organizer.js?v=250';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=250';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=250';
-import { stripPreparation } from './cleaner.js?v=250';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=250';
-import { rememberRecent, renderHomeSections } from './home.js?v=250';
-import { buildShareUrl } from './share.js?v=250';
+import { state } from './state.js?v=252';
+import { t } from './i18n.js?v=252';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=252';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=252';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=252';
+import { switchTab, goBack } from './navigation.js?v=252';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=252';
+import { utensilsOfRecipe } from './utensils.js?v=252';
+import { ingredientsOnlyInSteps } from './ingredients.js?v=252';
+import { ingredientLines, isSectionLine } from './organizer.js?v=252';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=252';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=252';
+import { stripPreparation } from './cleaner.js?v=252';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=252';
+import { rememberRecent, renderHomeSections } from './home.js?v=252';
+import { buildShareUrl } from './share.js?v=252';
 
 let screenWakeLock = null;
 
@@ -173,6 +174,13 @@ function renderDetailIngredients(rec) {
       } else if (ingredientLines([line]).length) group.push(line);
     });
     flush();
+    // Básicos que solo nombran los pasos («sazona con sal y pimienta»): al
+    // final, aparte, sin contar como ingredientes que faltan.
+    const extra = ingredientsOnlyInSteps(ingredientLines(lines), rec.pasos || '', state.currentLang === 'en' ? 'en' : 'es');
+    if (extra.length) {
+      tags += `<div class="ings-section">${escapeHtml(t('detail_in_steps'))}</div><div class="ings-group ings-list">${extra
+        .map((x) => `<div class="ing-row ing-tag have"><span class="ing-row-text">${escapeHtml(capitalize(x.name))}</span></div>`).join('')}</div>`;
+    }
     // Equipo: lista como la de ingredientes, un utensilio por fila.
     const tools = utensilsOfRecipe(rec, state.currentLang)
       .map((u) => `<div class="ing-row ing-tag tool-row"><span class="ing-row-text">${escapeHtml(capitalize(u.name))}</span></div>`)
