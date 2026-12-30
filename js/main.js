@@ -1,11 +1,12 @@
-import { state } from './state.js?v=223';
-import { applyTranslations, t } from './i18n.js?v=223';
-import { exportDB, importDB } from './db.js?v=223';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=223';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=223';
-import { ingredientsReady } from './ingredients.js?v=223';
-import { utensilsReady } from './utensils.js?v=223';
-import { measuresReady } from './measures.js?v=223';
+import { state } from './state.js?v=224';
+import { applyTranslations, t } from './i18n.js?v=224';
+import { exportDB, importDB } from './db.js?v=224';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=224';
+import { importRecipeFromFile } from './import-file.js?v=224';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=224';
+import { ingredientsReady } from './ingredients.js?v=224';
+import { utensilsReady } from './utensils.js?v=224';
+import { measuresReady } from './measures.js?v=224';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -15,7 +16,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=223';
+} from './navigation.js?v=224';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -24,7 +25,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=223';
+} from './shortcuts.js?v=224';
 import {
   getMissingIngredients,
   renderPantry,
@@ -33,15 +34,15 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=223';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=223';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=223';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=223';
-import { initSearchView } from './search-view.js?v=223';
-import { initEasterEgg } from './easter-egg.js?v=223';
-import { surpriseRecipe } from './surprise.js?v=223';
-import { decodeSharedRecipe } from './share.js?v=223';
-import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=223';
+} from './pantry.js?v=224';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=224';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=224';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=224';
+import { initSearchView } from './search-view.js?v=224';
+import { initEasterEgg } from './easter-egg.js?v=224';
+import { surpriseRecipe } from './surprise.js?v=224';
+import { decodeSharedRecipe } from './share.js?v=224';
+import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=224';
 import {
   renderRecipes,
   setFilter,
@@ -52,7 +53,7 @@ import {
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=223';
+} from './recipes.js?v=224';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -65,8 +66,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=223';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=223';
+} from './recipe-detail.js?v=224';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=224';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;
@@ -293,6 +294,14 @@ function bindEvents() {
 
   // Nueva receta
   document.getElementById('extract-url-btn')?.addEventListener('click', extractRecipeFromUrl);
+  // Nueva receta desde un archivo (texto, página guardada, .json)
+  const recipeFile = document.getElementById('import-recipe-file');
+  document.getElementById('import-file-btn')?.addEventListener('click', () => recipeFile?.click());
+  recipeFile?.addEventListener('change', async () => {
+    const file = recipeFile.files?.[0];
+    recipeFile.value = ''; // el mismo archivo se puede volver a elegir
+    await importRecipeFromFile(file);
+  });
   document.getElementById('import-recipe-url')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();

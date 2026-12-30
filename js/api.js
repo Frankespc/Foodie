@@ -1,12 +1,12 @@
-import { t } from './i18n.js?v=223';
-import { state } from './state.js?v=223';
-import { showToast, normalizeText } from './utils.js?v=223';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=223';
-import { searchWikilibros } from './wikilibros.js?v=223';
-import { prepareRecipe } from './pipeline.js?v=223';
-import { ingredientsReady } from './ingredients.js?v=223';
-import { utensilsReady } from './utensils.js?v=223';
-import { measuresReady } from './measures.js?v=223';
+import { t } from './i18n.js?v=224';
+import { state } from './state.js?v=224';
+import { showToast, normalizeText } from './utils.js?v=224';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=224';
+import { searchWikilibros } from './wikilibros.js?v=224';
+import { prepareRecipe } from './pipeline.js?v=224';
+import { ingredientsReady } from './ingredients.js?v=224';
+import { utensilsReady } from './utensils.js?v=224';
+import { measuresReady } from './measures.js?v=224';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -721,6 +721,35 @@ function setExtractLoading(loading) {
   btn.textContent = t(loading ? 'btn_extracting' : 'btn_extract');
 }
 
+// Rellena el formulario de Nueva receta con una receta leída (de un enlace o
+// de un archivo): { name, intro, servings, prep, cook, category, ingredients,
+// steps, image }. notes va a las notas (el enlace de origen, si lo hay).
+export async function fillRecipeForm(recipe, notes = '') {
+  const set = (id, value) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.value = value || '';
+    el.dispatchEvent(new Event('input', { bubbles: true })); // los campos se ajustan al texto
+  };
+  set('rec-name', recipe.name);
+  set('rec-intro', recipe.intro);
+  set('rec-servings', recipe.servings);
+  set('rec-prep', recipe.prep);
+  set('rec-cook', recipe.cook);
+  if (recipe.category) set('rec-cat', recipe.category);
+  // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
+  // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
+  // idioma de la app.
+  await dictionariesReady;
+  const prepared = prepareRecipe({ ingredientes: recipe.ingredients || [], pasos: (recipe.steps || []).join('\n') }, state.currentLang, state.units);
+  set('rec-ing', prepared.ingredientes.join('\n'));
+  set('rec-steps', prepared.pasos);
+  set('rec-notes', notes);
+  setDraftRecipeImage(recipe.image || '');
+  document.getElementById('rec-name')?.removeAttribute('aria-invalid');
+  document.getElementById('rec-name')?.classList.remove('field-error');
+}
+
 export async function extractRecipeFromUrl() {
   if (isExtracting) return;
   const input = document.getElementById('import-recipe-url');
@@ -745,30 +774,7 @@ export async function extractRecipeFromUrl() {
       showToast(t(key));
       return;
     }
-    const set = (id, value) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.value = value;
-      el.dispatchEvent(new Event('input', { bubbles: true })); // los campos se ajustan al texto
-    };
-    set('rec-name', recipe.name);
-    set('rec-intro', recipe.intro);
-    set('rec-servings', recipe.servings);
-    set('rec-prep', recipe.prep);
-    set('rec-cook', recipe.cook);
-    set('rec-cat', recipe.category);
-    // Un ingrediente y un paso por línea: así los que llevan coma no se parten.
-    // Organizados (los pasos que se colaron, a los pasos) y limpios, en el
-    // idioma de la app.
-    await dictionariesReady;
-    const prepared = prepareRecipe({ ingredientes: recipe.ingredients, pasos: recipe.steps.join('\n') }, state.currentLang, state.units);
-    set('rec-ing', prepared.ingredientes.join('\n'));
-    set('rec-steps', prepared.pasos);
-    set('rec-notes', url);
-    setDraftRecipeImage(recipe.image);
-    document.getElementById('rec-name')?.removeAttribute('aria-invalid');
-    document.getElementById('rec-name')?.classList.remove('field-error');
-
+    await fillRecipeForm(recipe, url);
     showToast(t('toast_extract_ok'));
   } finally {
     setExtractLoading(false);

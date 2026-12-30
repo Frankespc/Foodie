@@ -1,4 +1,4 @@
-import { state } from './state.js?v=223';
+import { state } from './state.js?v=224';
 
 export const I18N = {
   es: {
@@ -63,6 +63,13 @@ export const I18N = {
     cook_timer_cancel: 'Quitar temporizador',
     sec_notes: 'Notas y consejos',
     ext_tag: 'Desde un enlace',
+    file_tag: 'Desde un archivo',
+    btn_choose_file: 'Elegir archivo…',
+    file_desc: 'Texto (.txt), una página web guardada (.html o .webarchive) o una receta en .json. Para una foto de una receta, usa el Texto en vivo del iPhone: copia el texto y pégalo abajo.',
+    toast_file_too_big: 'Ese archivo es demasiado grande (máximo 5 MB).',
+    toast_file_unreadable: 'No se pudo leer ese archivo.',
+    toast_file_backup: 'Es una copia de seguridad: impórtala desde Ajustes.',
+    toast_file_no_recipe: 'No encontré una receta en ese archivo. Puedes escribirla abajo.',
     ext_title: 'Importar desde enlace',
     ext_desc: 'Pega el enlace de una receta y la app rellena el formulario con sus ingredientes, pasos, tiempos y foto.',
     btn_extract: 'Extraer',
@@ -357,6 +364,13 @@ export const I18N = {
     cook_timer_cancel: 'Remove timer',
     sec_notes: 'Notes & tips',
     ext_tag: 'From a link',
+    file_tag: 'From a file',
+    btn_choose_file: 'Choose file…',
+    file_desc: 'Text (.txt), a saved web page (.html or .webarchive) or a recipe in .json. For a photo of a recipe, use the iPhone’s Live Text: copy the text and paste it below.',
+    toast_file_too_big: 'That file is too big (5 MB max).',
+    toast_file_unreadable: 'That file could not be read.',
+    toast_file_backup: 'That is a backup: import it from Settings.',
+    toast_file_no_recipe: 'No recipe found in that file. You can write it below.',
     ext_title: 'Import from link',
     ext_desc: 'Paste a recipe link and the app fills in the form with its ingredients, steps, times and photo.',
     btn_extract: 'Extract',
