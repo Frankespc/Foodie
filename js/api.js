@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=243';
-import { state } from './state.js?v=243';
-import { showToast, normalizeText } from './utils.js?v=243';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=243';
-import { searchWikilibros } from './wikilibros.js?v=243';
-import { prepareRecipe } from './pipeline.js?v=243';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=243';
-import { ingredientsReady } from './ingredients.js?v=243';
-import { utensilsReady } from './utensils.js?v=243';
-import { measuresReady } from './measures.js?v=243';
+import { t } from './i18n.js?v=245';
+import { state } from './state.js?v=245';
+import { showToast, normalizeText } from './utils.js?v=245';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=245';
+import { searchWikilibros } from './wikilibros.js?v=245';
+import { prepareRecipe } from './pipeline.js?v=245';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=245';
+import { ingredientsReady } from './ingredients.js?v=245';
+import { utensilsReady } from './utensils.js?v=245';
+import { measuresReady } from './measures.js?v=245';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -743,7 +743,8 @@ function setExtractLoading(loading) {
   if (!btn) return;
   btn.disabled = loading;
   btn.classList.toggle('is-loading', loading);
-  btn.textContent = t(loading ? 'btn_extracting' : 'btn_extract');
+  const label = btn.querySelector('.sheet-file-label') || btn;
+  label.textContent = t(loading ? 'btn_extracting' : 'nr_import_link');
 }
 
 // Rellena el formulario de Nueva receta con una receta leída (de un enlace o
@@ -773,6 +774,8 @@ export async function fillRecipeForm(recipe, notes = '') {
   setDraftRecipeImage(recipe.image || '');
   document.getElementById('rec-name')?.removeAttribute('aria-invalid');
   document.getElementById('rec-name')?.classList.remove('field-error');
+  // La hoja pasa al formulario (new-recipe-sheet.js).
+  window.dispatchEvent(new Event('foodie-recipe-filled'));
 }
 
 export async function extractRecipeFromUrl() {

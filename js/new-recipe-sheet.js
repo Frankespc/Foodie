@@ -4,9 +4,10 @@
 // cierra tocando fuera o arrastrándola hacia abajo desde su barra. Al cerrarla
 // sin guardar, lo escrito se queda para la próxima vez.
 
-import { t } from './i18n.js?v=243';
-import { showToast } from './utils.js?v=243';
-import { setDraftRecipeImage } from './api.js?v=243';
+import { t } from './i18n.js?v=245';
+import { showToast } from './utils.js?v=245';
+import { setDraftRecipeImage, fillRecipeForm, extractRecipeFromUrl } from './api.js?v=245';
+import { parseRecipeText } from './recipe-text.js?v=245';
 
 const CLOSE_DISTANCE = 110; // px que hay que bajarla para que se cierre
 const PHOTO_MAX = 1280; // lado mayor de la foto guardada, en px
@@ -50,6 +51,27 @@ function fitAllFields() {
   els().sheet?.querySelectorAll('textarea.sheet-input').forEach(fitField);
 }
 
+// Pasos de la hoja: «choose» (cómo añadirla), «paste» (pegar texto) y
+// «form» (el formulario). El botón de la izquierda cierra en el primero y
+// vuelve atrás en los otros; «Guardar» solo está en el formulario.
+const FORM_FIELDS = ['rec-name', 'rec-intro', 'rec-servings', 'rec-prep', 'rec-cook', 'rec-rest', 'rec-ing', 'rec-steps', 'rec-notes'];
+
+function setStep(step) {
+  const { sheet } = els();
+  if (!sheet) return;
+  sheet.dataset.step = step;
+  const left = sheet.querySelector('[data-action="close-sheet"]');
+  left?.setAttribute('aria-label', t(step === 'choose' ? 'sheet_cancel' : 'nr_back'));
+  sheet.querySelector('.sheet-body')?.scrollTo(0, 0);
+  if (step === 'form') fitAllFields();
+}
+
+// Con algo ya escrito (se cerró sin guardar), se vuelve al formulario.
+function hasDraft() {
+  return FORM_FIELDS.some((id) => (document.getElementById(id)?.value || '').trim())
+    || !document.getElementById('rec-photo-preview')?.classList.contains('hidden');
+}
+
 export function isNewRecipeSheetOpen() {
   return !!els().sheet?.classList.contains('open');
 }
@@ -57,7 +79,7 @@ export function isNewRecipeSheetOpen() {
 export function openNewRecipeSheet() {
   const { sheet, backdrop } = els();
   if (!sheet) return;
-  sheet.querySelector('.sheet-body')?.scrollTo(0, 0);
+  setStep(hasDraft() ? 'form' : 'choose');
   // La pantalla de detrás se aleja hacia el centro de lo que se ve.
   document.getElementById('views-stage')?.style.setProperty('--sheet-origin-y', `${window.scrollY + window.innerHeight / 2}px`);
   sheet.classList.add('open');
@@ -80,7 +102,38 @@ export function closeNewRecipeSheet() {
 export function initNewRecipeSheet() {
   const { sheet, backdrop } = els();
   if (!sheet) return;
-  sheet.querySelector('[data-action="close-sheet"]')?.addEventListener('click', closeNewRecipeSheet);
+  sheet.querySelector('[data-action="close-sheet"]')?.addEventListener('click', () => {
+    if (sheet.dataset.step === 'choose') closeNewRecipeSheet();
+    else setStep('choose');
+  });
+  sheet.querySelectorAll('[data-nr-step]').forEach((b) => b.addEventListener('click', () => {
+    setStep(b.dataset.nrStep);
+    if (b.dataset.nrStep === 'form') document.getElementById('rec-name')?.focus();
+    if (b.dataset.nrStep === 'paste') document.getElementById('nr-paste-text')?.focus();
+  }));
+  // Una receta leída (enlace, archivo o texto pegado): al formulario.
+  window.addEventListener('foodie-recipe-filled', () => setStep('form'));
+  // Pegar el enlace copiado e importarlo de una vez.
+  document.getElementById('paste-url-btn')?.addEventListener('click', async () => {
+    const input = document.getElementById('import-recipe-url');
+    try {
+      const text = (await navigator.clipboard.readText()).trim();
+      if (input && text) { input.value = text; extractRecipeFromUrl(); return; }
+    } catch { /* sin permiso: se pega a mano */ }
+    input?.focus();
+  });
+  // Pegar texto: el mismo lector que los archivos de texto.
+  document.getElementById('nr-paste-go')?.addEventListener('click', async () => {
+    const area = document.getElementById('nr-paste-text');
+    const text = (area?.value || '').trim();
+    if (!text) { area?.focus(); return; }
+    const recipe = parseRecipeText(text, '');
+    if (!recipe || !(recipe.ingredients?.length || recipe.steps?.length)) { showToast(t('nr_paste_none')); return; }
+    area.blur();
+    await fillRecipeForm(recipe);
+    area.value = '';
+    showToast(t('toast_extract_ok'));
+  });
   const photoInput = document.getElementById('rec-photo-input');
   photoInput?.addEventListener('change', async () => {
     const file = photoInput.files?.[0];
