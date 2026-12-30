@@ -1,8 +1,8 @@
-import { t } from './i18n.js?v=225';
-import { state } from './state.js?v=225';
-import { showToast } from './utils.js?v=225';
-import { parseRecipeHtml, fillRecipeForm } from './api.js?v=225';
-import { isStepLine, isSectionLine } from './organizer.js?v=225';
+import { t } from './i18n.js?v=226';
+import { state } from './state.js?v=226';
+import { showToast } from './utils.js?v=226';
+import { parseRecipeHtml, fillRecipeForm } from './api.js?v=226';
+import { parseRecipeText } from './recipe-text.js?v=226';
 
 // =========================================================
 // NUEVA RECETA DESDE UN ARCHIVO: rellena el formulario, sin internet, con
@@ -22,72 +22,6 @@ const PDFJS = '../vendor/pdfjs-6.5.438/';
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 const lines = (v) => (Array.isArray(v) ? v : String(v ?? '').split(/\r?\n/)).map(clean).filter(Boolean);
 const httpUrl = (u) => (/^https?:\/\//i.test(String(u || '')) ? String(u) : '');
-
-// ----- Texto -----
-const HEAD = (s) => clean(s).replace(/^[#*\-–—=\s]+|[#*:\-–—=\s]+$/g, '').toLocaleLowerCase();
-const ING_HEAD = /^(ingredientes|ingredients|lo que necesitas|necesitas)$/;
-const STEP_HEAD = /^(preparaci[oó]n|pasos|instrucciones|elaboraci[oó]n|procedimiento|modo de preparaci[oó]n|c[oó]mo se hace|method|directions|instructions|steps|preparation)$/;
-const NOTE_HEAD = /^(notas?|consejos?|trucos?|tips?|notes?)$/;
-const FIELD = [
-  ['servings', /^(porciones|raciones|rinde|personas|servings|serves|yield)\s*[:\-]\s*(.+)$/i],
-  ['prep', /^(tiempo de preparaci[oó]n|preparaci[oó]n|prep(aration)?( time)?)\s*[:\-]\s*(.+)$/i],
-  ['cook', /^(tiempo de cocci[oó]n|cocci[oó]n|cook(ing)?( time)?)\s*[:\-]\s*(.+)$/i],
-];
-// «1.», «2)», «Paso 3:», viñetas
-const stripMark = (s) => clean(s).replace(/^(paso|step)\s*\d+\s*[:.)\-]\s*/i, '').replace(/^\d+\s*[.)\-]\s+/, '').replace(/^[-•*·▪︎◦]\s*/, '');
-
-// Un paso: lo reconoce el organizador, o es una frase (sin cantidad delante,
-// 6 palabras o más y acabada en punto), o es muy larga para ser ingrediente.
-function looksLikeStep(s) {
-  const words = s.split(/\s+/).length;
-  if (isStepLine(s) || words > 14) return true;
-  return words >= 6 && /[.!]$/.test(s) && !/^(\d|[½¼¾⅓⅔]|un[ao]?\b|medi[ao]\b|a\b|an?\b)/i.test(s);
-}
-
-export function parseRecipeText(text, fileName = '') {
-  const all = String(text || '').split(/\r?\n/).map((l) => l.trim());
-  const out = { name: '', intro: '', servings: '', prep: '', cook: '', ingredients: [], steps: [], notes: [] };
-  let section = 'head';
-  const head = [];
-  let sawHeaders = false;
-  for (const raw of all) {
-    if (!raw) continue;
-    const h = HEAD(raw);
-    if (ING_HEAD.test(h)) { section = 'ing'; sawHeaders = true; continue; }
-    if (STEP_HEAD.test(h)) { section = 'steps'; sawHeaders = true; continue; }
-    if (NOTE_HEAD.test(h)) { section = 'notes'; sawHeaders = true; continue; }
-    const field = FIELD.find(([, re]) => re.test(raw));
-    if (field) { const m = raw.match(field[1]); out[field[0]] = clean(m[m.length - 1]); continue; }
-    if (section === 'head') head.push(raw);
-    else if (section === 'ing') out.ingredients.push(stripMark(raw));
-    else if (section === 'steps') {
-      // Un paso partido en varias líneas (PDF, texto con saltos): si la línea
-      // no empieza con número ni viñeta y el paso anterior no acabó, se une.
-      const prev = out.steps[out.steps.length - 1];
-      if (prev && !/[.!?:]$/.test(prev) && !/^(\d+\s*[.)\-]|[-•*·]|(paso|step)\s*\d)/i.test(raw)) out.steps[out.steps.length - 1] = `${prev} ${clean(raw)}`;
-      else out.steps.push(stripMark(raw));
-    }
-    else out.notes.push(raw);
-  }
-  // El nombre: la primera línea (sin «#»), o el nombre del archivo
-  const first = head[0] ? clean(head[0].replace(/^#+\s*/, '')) : '';
-  const firstIsName = first && first.split(/\s+/).length <= 12 && !isStepLine(first);
-  out.name = firstIsName ? first : clean(String(fileName).replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' '));
-  const rest = firstIsName ? head.slice(1) : head;
-  if (sawHeaders) {
-    out.intro = rest.join(' ');
-  } else {
-    // Sin títulos: cada línea, a ingredientes o a pasos según lo que parece
-    for (const l of rest) {
-      const s = stripMark(l);
-      if (isSectionLine(s)) out.ingredients.push(s);
-      else if (looksLikeStep(s)) out.steps.push(s);
-      else out.ingredients.push(s);
-    }
-  }
-  if (!out.ingredients.length || !out.steps.length) return null;
-  return out;
-}
 
 // ----- JSON -----
 function fromFoodieJson(j) {

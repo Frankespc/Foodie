@@ -1,12 +1,13 @@
-import { t } from './i18n.js?v=225';
-import { state } from './state.js?v=225';
-import { showToast, normalizeText } from './utils.js?v=225';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=225';
-import { searchWikilibros } from './wikilibros.js?v=225';
-import { prepareRecipe } from './pipeline.js?v=225';
-import { ingredientsReady } from './ingredients.js?v=225';
-import { utensilsReady } from './utensils.js?v=225';
-import { measuresReady } from './measures.js?v=225';
+import { t } from './i18n.js?v=226';
+import { state } from './state.js?v=226';
+import { showToast, normalizeText } from './utils.js?v=226';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=226';
+import { searchWikilibros } from './wikilibros.js?v=226';
+import { prepareRecipe } from './pipeline.js?v=226';
+import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=226';
+import { ingredientsReady } from './ingredients.js?v=226';
+import { utensilsReady } from './utensils.js?v=226';
+import { measuresReady } from './measures.js?v=226';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -358,9 +359,8 @@ function microdataRecipe(doc) {
 // ----- Plan B 1: secciones visibles ("Ingredientes", "Preparación"…) -----
 // Para webs cuyos datos estructurados no traen los pasos o vienen mal.
 
-const ING_HEADING_RE = /^(?:los |lista de )?(?:ingredientes|ingredients)\b/;
-const STEP_HEADING_RE = /\b(?:elaboracion|preparacion|instrucciones|pasos?|paso a paso|modo de preparacion|procedimiento|como (?:se )?(?:hace|hacer|preparar)|asi se hace|directions|instructions|method|steps|how to make)\b/;
-const SKIP_HEADING_RE = /\b(?:mas recetas|recetas relacionadas|otras recetas|more recipes|related|comentarios|comments|votar|compartir|share)\b/;
+// Los títulos de sección se reconocen igual en todos los lectores: ver
+// recipe-text.js (ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE).
 
 function headingLevel(el) {
   const m = /^H([1-6])$/.exec(el.tagName);
@@ -614,10 +614,22 @@ export function parseRecipeHtml(html, pageUrl) {
     if (ingredients.length < 2) ingredients = longest(ingredients, visible.ingredients, embedded.ingredients);
     if (steps.length < 2) steps = longest(steps, visible.steps, embedded.steps);
   }
+  // Último recurso: el texto visible de la página, leído como un archivo de
+  // texto (el mismo lector que los .txt y los PDF), solo si trae sus títulos.
+  if (ingredients.length < 2 || steps.length < 2) {
+    const asText = parseRecipeText(visibleTextOf(doc), '', { requireHeadings: true });
+    if (asText) {
+      if (ingredients.length < 2) ingredients = longest(ingredients, asText.ingredients);
+      if (steps.length < 2) steps = longest(steps, asText.steps);
+    }
+  }
   steps = cleanSteps(steps, recipe);
   // Sin datos de receta, solo se acepta si hay ingredientes y pasos claros.
   if (found ? (!ingredients.length && !steps.length) : (ingredients.length < 2 || !steps.length)) return null;
-  const name = cleanText(toList(recipe.name)[0]) || cleanText(metaContent(doc, 'og:title')) || cleanText(doc.title);
+  // Sin nombre en los datos, el título de la página sin el del sitio
+  // («Sopa de lentejas | Mi blog» → «Sopa de lentejas»).
+  const pageTitle = (cleanText(metaContent(doc, 'og:title')) || cleanText(doc.title)).replace(/\s+[|–—·]\s+[^|–—·]+$/, '');
+  const name = cleanText(toList(recipe.name)[0]) || pageTitle;
   return {
     name,
     intro: cleanText(toList(recipe.description)[0]) || cleanText(metaContent(doc, 'og:description', 'description')),
