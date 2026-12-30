@@ -1919,6 +1919,10 @@
 }
 
 /* Ingredientes al buscar: una fila que se desliza, arriba de las recetas */
+.search-suggest-list + .search-chips.is-row {
+  margin-top: var(--space-3);
+}
+
 .search-chips.is-row {
   flex-wrap: nowrap;
   overflow-x: auto;
