@@ -32,19 +32,23 @@ Qué hace `foodie-proxy.js`:
   `FoodieRecipeImporter`; si una web no quiere atenderlo, la app usa los
   proxies públicos de respaldo o avisa de que esa web bloquea la lectura.
 
+## Dirección actual
+
+`https://foodie-app.foodie-recipe.workers.dev/` (publicado con Wrangler desde `worker/`).
+
 ## Publicarlo desde la web de Cloudflare (sin instalar nada)
 
 1. Crea una cuenta gratuita en <https://dash.cloudflare.com/sign-up> y entra.
 2. En el menú, ve a **Compute (Workers) → Workers & Pages** y pulsa **Create**.
-3. Elige **Start with Hello World!**, pon de nombre `foodie-proxy` y pulsa
+3. Elige **Start with Hello World!**, pon de nombre `foodie-app` y pulsa
    **Deploy**.
 4. Pulsa **Edit code**. Borra todo el código de ejemplo y pega el contenido
    completo de [`foodie-proxy.js`](foodie-proxy.js). Pulsa **Deploy**.
 5. Copia la dirección del Worker. Es parecida a
-   `https://foodie-proxy.TU-SUBDOMINIO.workers.dev`.
+   `https://foodie-app.TU-SUBDOMINIO.workers.dev`.
 
 Para comprobarlo, abre en el navegador
-`https://foodie-proxy.TU-SUBDOMINIO.workers.dev/?url=https://example.com`.
+`https://foodie-app.TU-SUBDOMINIO.workers.dev/?url=https://example.com`.
 Debe responder **Forbidden**: la protección funciona, porque no lo pide la app.
 
 ## Alternativa: publicarlo con Wrangler (terminal)
@@ -53,7 +57,7 @@ Desde esta carpeta (`worker/`), con Node instalado:
 
 ```sh
 npx wrangler login     # abre el navegador para entrar en Cloudflare
-npx wrangler deploy    # publica foodie-proxy y muestra su dirección
+npx wrangler deploy    # publica foodie-app y muestra su dirección
 ```
 
 ## Conectarlo a la app
@@ -61,7 +65,7 @@ npx wrangler deploy    # publica foodie-proxy y muestra su dirección
 En `js/api.js`, pon la dirección en `RECIPE_PROXY_URL` (terminada en `/`):
 
 ```js
-const RECIPE_PROXY_URL = 'https://foodie-proxy.TU-SUBDOMINIO.workers.dev/';
+const RECIPE_PROXY_URL = 'https://foodie-app.TU-SUBDOMINIO.workers.dev/';
 ```
 
 …y sube el `?v=N` de la app (ver la nota de versiones). Con el Worker
