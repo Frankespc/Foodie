@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 40,
+  "imagen": "data/recetario/fotos/pollo-en-salsa-verde.webp",
+  "foto": {
+    "autor": "tanyaboza",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://www.flickr.com/photos/42007902@N04/14663021616"
+  },
   "es": {
     "nombre": "Pollo en salsa verde",
     "intro": "Piezas de pollo cocidas en salsa de tomate verde, chile serrano y cilantro.",

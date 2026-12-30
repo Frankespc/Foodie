@@ -13,10 +13,10 @@
 // limpiador, el traductor y el conversor escriben.
 // El original se guarda en ingredientesOriginal («Ver original»).
 
-import { organizeRecipe, ORGANIZER_VERSION } from './organizer.js?v=257';
-import { cleanLine, detectLanguage, CLEANER_VERSION } from './cleaner.js?v=257';
-import { translateLine, TRANSLATOR_VERSION } from './translator.js?v=257';
-import { convertLine, DEFAULT_UNITS, CONVERTER_VERSION } from './converter.js?v=257';
+import { organizeRecipe, ORGANIZER_VERSION } from './organizer.js?v=258';
+import { cleanLine, detectLanguage, CLEANER_VERSION } from './cleaner.js?v=258';
+import { translateLine, TRANSLATOR_VERSION } from './translator.js?v=258';
+import { convertLine, DEFAULT_UNITS, CONVERTER_VERSION } from './converter.js?v=258';
 
 // Una línea en el idioma de la app: limpia, traducida si hace falta y con
 // las medidas del sistema elegido.

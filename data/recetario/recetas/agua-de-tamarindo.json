@@ -9,6 +9,12 @@
   "porciones": 8,
   "prep": 15,
   "coccion": 10,
+  "imagen": "data/recetario/fotos/agua-de-tamarindo.webp",
+  "foto": {
+    "autor": "stu_spivack",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://www.flickr.com/photos/35034346243@N01/3853099826"
+  },
   "es": {
     "nombre": "Agua de tamarindo",
     "intro": "Agua fresca agridulce de pulpa de tamarindo.",

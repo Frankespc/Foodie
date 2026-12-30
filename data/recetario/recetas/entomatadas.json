@@ -9,6 +9,12 @@
   "porciones": 4,
   "prep": 15,
   "coccion": 20,
+  "imagen": "data/recetario/fotos/entomatadas.webp",
+  "foto": {
+    "autor": "SofiTrini",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Entomatadas_Rojas.jpg"
+  },
   "es": {
     "nombre": "Entomatadas",
     "intro": "Tortillas bañadas en salsa de jitomate, dobladas con queso y servidas con crema.",
