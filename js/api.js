@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=226';
-import { state } from './state.js?v=226';
-import { showToast, normalizeText } from './utils.js?v=226';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=226';
-import { searchWikilibros } from './wikilibros.js?v=226';
-import { prepareRecipe } from './pipeline.js?v=226';
-import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=226';
-import { ingredientsReady } from './ingredients.js?v=226';
-import { utensilsReady } from './utensils.js?v=226';
-import { measuresReady } from './measures.js?v=226';
+import { t } from './i18n.js?v=227';
+import { state } from './state.js?v=227';
+import { showToast, normalizeText } from './utils.js?v=227';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=227';
+import { searchWikilibros } from './wikilibros.js?v=227';
+import { prepareRecipe } from './pipeline.js?v=227';
+import { ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf } from './recipe-text.js?v=227';
+import { ingredientsReady } from './ingredients.js?v=227';
+import { utensilsReady } from './utensils.js?v=227';
+import { measuresReady } from './measures.js?v=227';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -188,7 +188,8 @@ async function fetchMealDbRecipes(raw) {
 // 3. Se normaliza todo (textos, listas, tiempos, foto) y se rellena el
 //    formulario para revisarlo antes de guardar.
 
-const EXTRACT_TIMEOUT_MS = 15000;
+// jina responde en 1–3 s: a los 8 s, mejor avisar que seguir esperando.
+const EXTRACT_TIMEOUT_MS = 8000;
 
 // Intermediario propio (Cloudflare Worker, ver worker/README.md). Vacío =
 // solo los públicos.
@@ -201,8 +202,8 @@ const PUBLIC_PROXY_DELAY_MS = RECIPE_PROXY_URL ? 1500 : 0;
 const PAGE_PROXIES = [
   ...(RECIPE_PROXY_URL ? [(url) => ({ url: `${RECIPE_PROXY_URL}?url=${encodeURIComponent(url)}` })] : []),
   (url) => ({ url: `https://cors.eu.org/${url}`, delay: PUBLIC_PROXY_DELAY_MS }),
-  (url) => ({ url: `https://r.jina.ai/${url}`, headers: { 'X-Return-Format': 'html' }, delay: PUBLIC_PROXY_DELAY_MS }),
-  (url) => ({ url: `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`, delay: PUBLIC_PROXY_DELAY_MS })
+  (url) => ({ url: `https://r.jina.ai/${url}`, headers: { 'X-Return-Format': 'html' }, delay: PUBLIC_PROXY_DELAY_MS })
+  // allorigins se quitó (dic. 2026): respondía 500/502 o no respondía.
 ];
 
 // Texto limpio: sin etiquetas HTML y con las entidades (&amp;, &#39;...)
