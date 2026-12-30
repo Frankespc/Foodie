@@ -9,7 +9,7 @@
     "nombre": "tortilla", "ingredientes": ["patatas", "huevos", "cebolla", "aceite", "sal"],
     "pasos": ["panadera", "bate cuatro", "antiadherente"], "no": ["seguimos con una receta", "etiquetas"] },
   { "id": "cookpad-es-tortilla", "url": "https://cookpad.com/es/recetas/27028362", "idioma": "es",
-    "nombre": "tortilla", "ingredientes": ["huevos", "patatas", "cebolla"],
+    "nombre": "tortilla", "ingredientes": ["huevos", "patatas", "cebolla", "aceite", "sal"],
     "pasos": ["cortamos las patatas", "lo freimos", "batir los huevos", "freir en la sarten"] },
   { "id": "directoalpaladar-mole", "url": "https://www.directoalpaladar.com/recetas-de-salsas-y-guarniciones/mole-poblano-receta-famosas-salsas-mexicanas-que-merece-su-tiempo", "idioma": "es",
     "nota": "la web repite «2count Chile seco» tres veces sin decir cuál es cada chile: el organizador quita las repetidas",

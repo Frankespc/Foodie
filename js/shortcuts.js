@@ -1,7 +1,7 @@
-import { state } from './state.js?v=232';
-import { t } from './i18n.js?v=232';
-import { showToast, storeLocal } from './utils.js?v=232';
-import { switchTab } from './navigation.js?v=232';
+import { state } from './state.js?v=233';
+import { t } from './i18n.js?v=233';
+import { showToast, storeLocal } from './utils.js?v=233';
+import { switchTab } from './navigation.js?v=233';
 
 export function getShortcutConfig() {
   try {

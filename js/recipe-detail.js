@@ -1,20 +1,20 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=232';
-import { t } from './i18n.js?v=232';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=232';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=232';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=232';
-import { switchTab, goBack } from './navigation.js?v=232';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=232';
-import { utensilsOfRecipe } from './utensils.js?v=232';
-import { ingredientLines, isSectionLine } from './organizer.js?v=232';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=232';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=232';
-import { stripPreparation } from './cleaner.js?v=232';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=232';
-import { rememberRecent, renderHomeSections } from './home.js?v=232';
-import { buildShareUrl } from './share.js?v=232';
+import { state } from './state.js?v=233';
+import { t } from './i18n.js?v=233';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE } from './utils.js?v=233';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=233';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=233';
+import { switchTab, goBack } from './navigation.js?v=233';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=233';
+import { utensilsOfRecipe } from './utensils.js?v=233';
+import { ingredientLines, isSectionLine } from './organizer.js?v=233';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=233';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=233';
+import { stripPreparation } from './cleaner.js?v=233';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=233';
+import { rememberRecent, renderHomeSections } from './home.js?v=233';
+import { buildShareUrl } from './share.js?v=233';
 
 let screenWakeLock = null;
 

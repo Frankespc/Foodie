@@ -65,21 +65,38 @@ window.probarCaso = async (caso, formatos) => {
       const out = preparar(await fn(), caso.idioma);
       res[fmt] = { ...puntuar(caso, out), salida: out };
     } catch (err) {
-      res[fmt] = { ok: false, motivo: `error: ${err.message}` };
+      res[fmt] = err.omitir ? { omitido: err.message } : { ok: false, motivo: `error: ${err.message}` };
     }
   };
   await run('enlace', () => api.parseRecipeHtml(html, pageUrl));
   if (!caso.sinDatos) await run('sin datos', () => api.parseRecipeHtml(sinDatos(html), pageUrl));
+  // Si la receta no está en el archivo (la página la crea con JavaScript, o
+  // el PDF salió en blanco), no es un fallo del lector: se omite.
+  const omitir = (motivo) => Object.assign(new Error(motivo), { omitir: true });
+  const tieneReceta = (t) => caso.ingredientes.filter((k) => norm(t).includes(norm(k))).length >= caso.ingredientes.length * 0.5;
   await run('texto', () => {
     const doc = new DOMParser().parseFromString(html, 'text/html');
-    return text.parseRecipeText(text.visibleTextOf(doc), `${caso.id}.txt`);
+    const visible = text.visibleTextOf(doc);
+    if (!tieneReceta(visible)) throw omitir('la página crea la receta con JavaScript');
+    return text.parseRecipeText(visible, `${caso.id}.txt`);
   });
   await run('pdf', async () => {
     const r = await fetch(`paginas/${caso.id}.pdf`);
     if (!r.ok) throw new Error('falta el PDF');
     const blob = await r.blob();
-    return text.parseRecipeText(await file.readPdfText(new File([blob], `${caso.id}.pdf`)), `${caso.id}.pdf`);
+    const raw = await file.readPdfText(new File([blob], `${caso.id}.pdf`));
+    if (!tieneReceta(raw)) throw omitir('el PDF salió sin la receta (aviso de cookies u otra capa encima)');
+    return text.parseRecipeText(raw, `${caso.id}.pdf`);
   });
   return res;
+};
+// El texto tal como le llega al lector de texto (para --crudo).
+window.textoCrudo = async (caso, fmt) => {
+  if (fmt === 'pdf') {
+    const blob = await (await fetch(`paginas/${caso.id}.pdf`)).blob();
+    return file.readPdfText(new File([blob], `${caso.id}.pdf`));
+  }
+  const html = await (await fetch(`paginas/${caso.id}.html`)).text();
+  return text.visibleTextOf(new DOMParser().parseFromString(html, 'text/html'));
 };
 window.bancoListo = true;

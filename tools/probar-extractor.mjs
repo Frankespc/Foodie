@@ -3,6 +3,7 @@
 //   node tools/probar-extractor.mjs        (prueba todas)
 //   node tools/probar-extractor.mjs hola-tortilla pdf   (filtra por caso o formato)
 //   node tools/probar-extractor.mjs --detalle           (enseña lo que salió)
+//   node tools/probar-extractor.mjs okdiario-arepas texto --crudo  (el texto que lee)
 //
 // Cada receta de tools/extractor/casos.json se lee de cuatro formas, como le
 // llegaría a la app: «enlace» (la página), «sin datos» (la página sin JSON-LD
@@ -21,6 +22,7 @@ const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const pages = join(root, 'tools/extractor/paginas');
 const args = process.argv.slice(2);
 const detalle = args.includes('--detalle');
+const crudo = args.includes('--crudo');
 const filtros = args.filter((a) => !a.startsWith('--'));
 const FORMATOS = ['enlace', 'sin datos', 'texto', 'pdf'];
 const formatos = filtros.filter((f) => FORMATOS.includes(f));
@@ -92,9 +94,20 @@ const pct = (x) => (x === undefined ? '  —' : `${Math.round(x * 100)}`.padStar
 const totales = Object.fromEntries(FORMATOS.map((f) => [f, { ok: 0, n: 0 }]));
 console.log(`${'caso'.padEnd(31)} ${'formato'.padEnd(9)} ok  ingr% prec% pasos%  notas`);
 try {
+  if (crudo) {
+    for (const c of casos) for (const fmt of (formatos.length ? formatos : ['texto'])) {
+      console.log(`===== ${c.id} · ${fmt}`);
+      console.log(await evaluar(`textoCrudo(${JSON.stringify(c)}, ${JSON.stringify(fmt)})`));
+    }
+    casos.length = 0;
+  }
   for (const c of casos) {
     const res = await evaluar(`probarCaso(${JSON.stringify(c)}, ${JSON.stringify(formatos.length ? formatos : null)})`);
     for (const [fmt, r] of Object.entries(res)) {
+      if (r.omitido) {
+        console.log(`${c.id.padEnd(31)} ${fmt.padEnd(9)} —   omitido: ${r.omitido}`);
+        continue;
+      }
       totales[fmt].n++;
       if (r.ok) totales[fmt].ok++;
       const notas = [r.motivo, r.nombre === false && 'nombre', r.basura?.length && `basura: ${r.basura.join(', ')}`].filter(Boolean).join('; ');
@@ -114,3 +127,4 @@ try {
 console.log('\nResumen (recetas que salen bien a la primera):');
 for (const [fmt, t] of Object.entries(totales)) if (t.n) console.log(`  ${fmt.padEnd(9)} ${t.ok}/${t.n}  (${Math.round((100 * t.ok) / t.n)} %)`);
 console.log('ok = ingredientes ≥ 90 %, precisión ≥ 85 %, pasos ≥ 80 %, nombre correcto y sin basura.');
+console.log('(Omitidas: la receta no está en ese archivo; no cuentan.)');
