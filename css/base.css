@@ -700,6 +700,36 @@ textarea.sheet-input {
 }
 
 /* «Extraer»: solo texto de color, como los botones dentro de una fila */
+/* «Elegir archivo…»: una fila entera que se toca, como en Ajustes */
+.sheet-file-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: none;
+  background: none;
+  color: var(--orange-text);
+  font: inherit;
+  font-size: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sheet-file-btn svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-file-btn:active {
+  background: var(--sheet-separator, rgba(0, 0, 0, 0.06));
+}
+
 .sheet-link-btn {
   flex-shrink: 0;
   min-height: 44px;
