@@ -1,12 +1,12 @@
-import { state } from './state.js?v=248';
-import { applyTranslations, t } from './i18n.js?v=248';
-import { exportDB, importDB } from './db.js?v=248';
-import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=248';
-import { importRecipeFromFile } from './import-file.js?v=248';
-import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=248';
-import { ingredientsReady } from './ingredients.js?v=248';
-import { utensilsReady } from './utensils.js?v=248';
-import { measuresReady } from './measures.js?v=248';
+import { state } from './state.js?v=250';
+import { applyTranslations, t } from './i18n.js?v=250';
+import { exportDB, importDB } from './db.js?v=250';
+import { extractRecipeFromUrl, setDraftRecipeImage } from './api.js?v=250';
+import { importRecipeFromFile } from './import-file.js?v=250';
+import { IS_APPLE_DEVICE, showToast, storeLocal } from './utils.js?v=250';
+import { ingredientsReady } from './ingredients.js?v=250';
+import { utensilsReady } from './utensils.js?v=250';
+import { measuresReady } from './measures.js?v=250';
 import {
   registerBeforeLeaveHook,
   updateHeaderForView,
@@ -16,7 +16,7 @@ import {
   initEdgeSwipe,
   initNavBars,
   initTabBar
-} from './navigation.js?v=248';
+} from './navigation.js?v=250';
 import {
   loadShortcutConfigUI,
   saveShortcutConfig,
@@ -25,7 +25,7 @@ import {
   sendMissingToReminders,
   copyAppUrl,
   parseIncomingUrlParams
-} from './shortcuts.js?v=248';
+} from './shortcuts.js?v=250';
 import {
   getMissingIngredients,
   renderPantry,
@@ -34,15 +34,15 @@ import {
   removePantry,
   updateHomeChipsFade,
   addMissingToPantry
-} from './pantry.js?v=248';
-import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=248';
-import { openIngredientView, initIngredientView } from './ingredient-view.js?v=248';
-import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=248';
-import { initSearchView, openSearchResults } from './search-view.js?v=248';
-import { initEasterEgg } from './easter-egg.js?v=248';
-import { surpriseRecipe } from './surprise.js?v=248';
-import { decodeSharedRecipe } from './share.js?v=248';
-import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=248';
+} from './pantry.js?v=250';
+import { enableSwipeToDelete, collapseRow, closeOpenRow } from './swipe.js?v=250';
+import { openIngredientView, initIngredientView } from './ingredient-view.js?v=250';
+import { openNewRecipeSheet, initNewRecipeSheet } from './new-recipe-sheet.js?v=250';
+import { initSearchView, openSearchResults } from './search-view.js?v=250';
+import { initEasterEgg } from './easter-egg.js?v=250';
+import { surpriseRecipe } from './surprise.js?v=250';
+import { decodeSharedRecipe } from './share.js?v=250';
+import { loadFoodieRecipe, addPhotosToSavedFoodieRecipes } from './foodie-recipes.js?v=250';
 import {
   renderRecipes,
   setFilter,
@@ -52,7 +52,7 @@ import {
   saveRecipe,
   refreshAll,
   deleteRecipeWithUndo
-} from './recipes.js?v=248';
+} from './recipes.js?v=250';
 import {
   setCookingModeState,
   toggleCookingMode,
@@ -65,8 +65,8 @@ import {
   saveCurrentWebRecipe,
   deleteCurrentRecipe,
   shareCurrentRecipe
-} from './recipe-detail.js?v=248';
-import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=248';
+} from './recipe-detail.js?v=250';
+import { initProfile, renderProfilePage, renderProfileSummary, getProfile, mergeProfile } from './profile.js?v=250';
 
 function setLanguage(lang) {
   if (lang !== 'es' && lang !== 'en') return;

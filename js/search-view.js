@@ -1,18 +1,18 @@
-import { state } from './state.js?v=248';
-import { t } from './i18n.js?v=248';
-import { escapeHtml, normalizeText, showToast } from './utils.js?v=248';
-import { iconHtml } from './icons.js?v=248';
-import { getAllRecipes } from './db.js?v=248';
-import { getMissingIngredients } from './pantry.js?v=248';
-import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=248';
-import { ingredientLines } from './organizer.js?v=248';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=248';
-import { searchWebRecipes } from './api.js?v=248';
-import { switchTab } from './navigation.js?v=248';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=248';
-import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=248';
-import { getProfileMatcher } from './profile.js?v=248';
-import { openIngredientView } from './ingredient-view.js?v=248';
+import { state } from './state.js?v=250';
+import { t } from './i18n.js?v=250';
+import { escapeHtml, normalizeText, showToast, minutesOf } from './utils.js?v=250';
+import { iconHtml } from './icons.js?v=250';
+import { getAllRecipes } from './db.js?v=250';
+import { getMissingIngredients } from './pantry.js?v=250';
+import { ingredientsReady, idsOf, getIngredient, suggestIngredients } from './ingredients.js?v=250';
+import { ingredientLines } from './organizer.js?v=250';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=250';
+import { searchWebRecipes } from './api.js?v=250';
+import { switchTab } from './navigation.js?v=250';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=250';
+import { getFoodieRecipes, loadFoodieRecipe } from './foodie-recipes.js?v=250';
+import { getProfileMatcher } from './profile.js?v=250';
+import { openIngredientView } from './ingredient-view.js?v=250';
 
 // =========================================================
 // BUSCAR: pestaña propia.
@@ -24,7 +24,7 @@ import { openIngredientView } from './ingredient-view.js?v=248';
 // (js/foodie-recipes.js, data/recetario/).
 // =========================================================
 
-const CATEGORIES_URL = new URL('../data/categorias.json?v=248', import.meta.url);
+const CATEGORIES_URL = new URL('../data/categorias.json?v=250', import.meta.url);
 let groupsPromise = null;
 let recipes = [];
 let facets = new Map();
@@ -67,24 +67,6 @@ function openAnyRecipe(id) {
 
 const el = (id) => document.getElementById(id);
 const label = (x) => (state.currentLang === 'en' ? x.en : x.es) || x.es;
-
-// Minutos de un tiempo escrito a mano: «1 h 20 min», «45 minutos», «PT20M».
-function minutesOf(text) {
-  const s = normalizeText(text || '');
-  if (!s) return 0;
-  const iso = s.match(/^pt(?:(\d+)h)?(?:(\d+)m)?/);
-  if (iso && (iso[1] || iso[2])) return Number(iso[1] || 0) * 60 + Number(iso[2] || 0);
-  let total = 0;
-  const h = s.match(/(\d+(?:[.,]\d+)?)\s*(?:h|hr|hrs|hora|horas|hour|hours)\b/);
-  const m = s.match(/(\d+)\s*(?:m|min|mins|minuto|minutos|minute|minutes)\b/);
-  if (h) total += Math.round(Number(h[1].replace(',', '.')) * 60);
-  if (m) total += Number(m[1]);
-  if (!h && !m) {
-    const n = s.match(/^(\d+)$/);
-    if (n) total = Number(n[1]);
-  }
-  return total;
-}
 
 // Lo que se sabe de cada receta para las reglas, calculado una vez.
 // ¿Es un ingrediente principal de la receta, o solo un toque (el queso de
