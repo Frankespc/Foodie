@@ -10,9 +10,9 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=250';
+import { normalizeText } from './utils.js?v=252';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=250', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=252', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -293,6 +293,49 @@ export function idsOf(text) {
     });
   }
   return { own, family };
+}
+
+// Básicos que los pasos nombran y la lista no tiene («sazona con sal y
+// pimienta» sin sal ni pimienta en la lista). Solo los básicos (sal,
+// pimienta, aceite, agua, hielo): en los pasos, otras palabras rara vez son
+// un ingrediente («el jugo del limón», «del tamaño de una nuez», «hasta que
+// quede una crema»). Cuenta la familia: «aceite de oliva» en la lista cubre
+// «el aceite» de los pasos. En el orden en que aparecen, con el nombre que
+// usan los pasos: [{ id, name }].
+export function ingredientsOnlyInSteps(ingredientLines, stepsText, lang = null) {
+  const listed = new Set();
+  const listWords = new Set();
+  for (const line of ingredientLines) {
+    for (const { ids } of findIngredients(line, lang)) ids.forEach((id) => lineageOf(id).forEach((x) => listed.add(x)));
+    normalizeText(line).split(' ').forEach((w) => listWords.add(w));
+  }
+  const words = normalizeText(stepsText || '').split(' ');
+  const out = [];
+  const seen = new Set();
+  const isBasic = (id) => lineageOf(id).some((x) => byId.get(x)?.basico);
+  const add = (id, name) => {
+    const root = rootOf(id);
+    if (seen.has(root) || listed.has(root)) return;
+    seen.add(root);
+    out.push({ id, name });
+  };
+  const found = findIngredients(stepsText || '', lang).slice();
+  // «Salpimienta», «salpimentar»: sal y pimienta en una palabra.
+  words.forEach((w, i) => {
+    if (/^salpiment|^salpimient/.test(w)) found.push({ ids: ['sal'], start: i, len: 1, name: 'sal' }, { ids: ['pimienta'], start: i, len: 1, name: 'pimienta' });
+  });
+  found.sort((a, b) => a.start - b.start);
+  for (const { ids, start, len, name } of found) {
+    if (ids.some((id) => lineageOf(id).some((x) => listed.has(x)))) continue;
+    // La misma palabra ya está en la lista: es ese ingrediente («pepper» de
+    // los pasos y «green bell pepper» de la lista).
+    if (words.slice(start, start + len).every((w) => listWords.has(w))) continue;
+    // «Sartén sin aceite», «without oil»: no se usa.
+    if (/^(?:sin|without|no)$/.test(words[start - 1] || '')) continue;
+    const id = ids.find(isBasic);
+    if (id && byId.has(id)) add(id, name || words.slice(start, start + len).join(' '));
+  }
+  return out;
 }
 
 // ----- Sugerencias al escribir (Groceries) -----
