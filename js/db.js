@@ -1,5 +1,5 @@
-import { t } from './i18n.js?v=222';
-import { showToast, normalizeText } from './utils.js?v=222';
+import { t } from './i18n.js?v=223';
+import { showToast, normalizeText } from './utils.js?v=223';
 
 const DB_NAME = 'RecetarioDB';
 const DB_VERSION = 1;
@@ -106,6 +106,11 @@ export async function getRecipeById(id) {
 
 export function addRecipeToDB(recipe) {
   return withStore('readwrite', (store) => store.add(recipe)).finally(invalidateRecipesCache);
+}
+
+// Guarda los cambios de una receta que ya existe (mismo id).
+export function putRecipeToDB(recipe) {
+  return withStore('readwrite', (store) => store.put(recipe)).finally(invalidateRecipesCache);
 }
 
 export function deleteRecipeFromDB(id) {

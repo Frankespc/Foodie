@@ -1,4 +1,6 @@
-import { state } from './state.js?v=222';
+import { state } from './state.js?v=223';
+import { getAllRecipes, putRecipeToDB } from './db.js?v=223';
+import { normalizeText } from './utils.js?v=223';
 
 // =========================================================
 // RECETARIO DE FOODIE: recetas propias en español e inglés. Se ven en Buscar
@@ -12,7 +14,7 @@ import { state } from './state.js?v=222';
 //   pasos, notas), solo al abrirla. Queda en la caché de la app.
 // =========================================================
 
-const V = '?v=222';
+const V = '?v=223';
 const INDEX_URL = new URL('../data/recetario/indice.json' + V, import.meta.url);
 const recipeUrl = (id) => new URL(`../data/recetario/recetas/${encodeURIComponent(id)}.json${V}`, import.meta.url);
 
@@ -66,6 +68,34 @@ function toRecipe(r, l) {
 export async function getFoodieRecipes() {
   const l = lang();
   return (await loadIndex()).map((r) => toRecipe(r, l));
+}
+
+// Las recetas de Foodie que guardaste antes de que el recetario tuviera
+// fotos son copias sin foto: se les pone la suya (y su crédito). Solo a las
+// que no tienen ninguna; nunca cambia una foto que pusiste tú. Devuelve
+// cuántas cambió.
+export async function addPhotosToSavedFoodieRecipes() {
+  const index = await loadIndex();
+  if (!index.length) return 0;
+  const byId = new Map(index.map((r) => [`foodie:${r.id}`, r]));
+  // Guardadas antes de tener sourceId: se reconocen por el nombre (es o en)
+  const byName = new Map();
+  for (const r of index) {
+    for (const l of ['es', 'en']) if (r[l]?.nombre) byName.set(normalizeText(r[l].nombre), r);
+  }
+  let changed = 0;
+  for (const rec of await getAllRecipes()) {
+    if (rec.imagen) continue;
+    const src = byId.get(rec.sourceId) || (!rec.sourceId && byName.get(normalizeText(rec.nombre || '')));
+    if (!src?.imagen) continue;
+    try {
+      await putRecipeToDB({ ...rec, imagen: src.imagen, foto: src.foto || null });
+      changed++;
+    } catch (err) {
+      console.error('Foodie: no se pudo poner la foto a', rec.nombre, err);
+    }
+  }
+  return changed;
 }
 
 // La receta completa, descargada al abrirla. null si no hay conexión y
