@@ -1,0 +1,65 @@
+{
+  "id": "machaca-con-huevo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/machaca-con-huevo.webp",
+  "foto": {
+    "autor": "Courtesy of Public Market of Chiapa de Corzo",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Machaca_con_huevo.JPG"
+  },
+  "es": {
+    "nombre": "Machaca con huevo",
+    "intro": "Carne seca deshebrada, guisada con jitomate, cebolla y chile y revuelta con huevo; el desayuno del norte de México.",
+    "ingredientes": [
+      "100 g de machaca (carne seca deshebrada)",
+      "6 huevos",
+      "2 jitomates",
+      "1/2 cebolla blanca",
+      "2 chiles serranos",
+      "1 cucharada de aceite",
+      "1/4 de cucharadita de sal",
+      "8 tortillas de harina",
+      "1 taza de frijoles refritos"
+    ],
+    "pasos": [
+      "Pica el jitomate, la cebolla y los chiles en cubos pequeños.",
+      "Calienta el aceite en una sartén a fuego medio y sofríe la cebolla y los chiles 3 minutos, hasta que la cebolla esté transparente.",
+      "Añade la machaca y dórala 2 minutos, moviendo, para que suelte su aroma.",
+      "Agrega el jitomate y cocina 4 minutos, hasta que suelte su jugo y se reduzca.",
+      "Bate los huevos con la sal, viértelos en la sartén y revuelve suavemente a fuego bajo 2 o 3 minutos, hasta que cuajen pero sigan jugosos.",
+      "Sirve con frijoles y tortillas de harina calientes."
+    ],
+    "notas": "La machaca es muy salada: prueba antes de añadir sal. Si está muy seca, remójala 5 minutos en agua tibia y escúrrela bien."
+  },
+  "en": {
+    "nombre": "Machaca with eggs",
+    "intro": "Shredded dried beef stewed with tomato, onion and chile and scrambled with eggs; the breakfast of northern Mexico.",
+    "ingredientes": [
+      "100 g machaca (shredded dried beef)",
+      "6 eggs",
+      "2 tomatoes",
+      "1/2 white onion",
+      "2 serrano chiles",
+      "1 tablespoon oil",
+      "1/4 teaspoon salt",
+      "8 flour tortillas",
+      "1 cup refried beans"
+    ],
+    "pasos": [
+      "Finely dice the tomato, onion and chiles.",
+      "Heat the oil in a skillet over medium heat and sauté the onion and chiles for 3 minutes, until the onion is translucent.",
+      "Add the machaca and brown it for 2 minutes, stirring, to release its aroma.",
+      "Add the tomato and cook 4 minutes, until it releases its juice and reduces.",
+      "Beat the eggs with the salt, pour into the skillet and stir gently over low heat for 2 to 3 minutes, until set but still moist.",
+      "Serve with beans and warm flour tortillas."
+    ],
+    "notas": "Machaca is very salty: taste before adding salt. If it is very dry, soak it in warm water for 5 minutes and drain well."
+  }
+}

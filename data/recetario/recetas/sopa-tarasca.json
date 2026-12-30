@@ -1,0 +1,76 @@
+{
+  "id": "sopa-tarasca",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/sopa-tarasca.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_tarasca.jpg"
+  },
+  "es": {
+    "nombre": "Sopa tarasca",
+    "intro": "Sopa de frijol y jitomate con chile ancho, servida con tiras de tortilla, crema y queso; de la región purépecha de Michoacán.",
+    "ingredientes": [
+      "3 tazas de frijoles bayos cocidos con 2 tazas de su caldo",
+      "3 jitomates",
+      "1/2 cebolla",
+      "2 dientes de ajo",
+      "2 chiles ancho",
+      "1 cucharadita de orégano seco",
+      "4 tazas de caldo de pollo o de verduras",
+      "1 cucharadita de sal",
+      "2 cucharadas de aceite",
+      "6 tortillas de maíz",
+      "1/3 de taza de aceite para freír",
+      "1/2 taza de crema",
+      "100 g de queso fresco o Cotija"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los chiles ancho. Corta uno en tiras finas y reserva; remoja el otro en agua caliente 10 minutos.",
+      "Asa los jitomates, la cebolla y el ajo en el comal 8 minutos, hasta que tengan manchas tostadas.",
+      "Licúa los frijoles con su caldo, los jitomates, la cebolla, el ajo, el chile remojado y el orégano hasta que quede muy terso.",
+      "Calienta las 2 cucharadas de aceite en una olla y vierte la mezcla colada. Cocina 5 minutos a fuego medio, moviendo.",
+      "Añade el caldo y la sal y cocina 10 minutos a fuego bajo. Debe quedar espesa pero fluida, como una crema ligera.",
+      "Corta las tortillas en tiras y fríelas en el aceite caliente hasta que estén crujientes. Fríe también las tiras de chile ancho 5 segundos, sin que se quemen.",
+      "Sirve la sopa con las tiras de tortilla, el chile frito, crema y queso desmoronado."
+    ],
+    "notas": "Si queda muy espesa, aclárala con más caldo. Las tiras de chile se queman en segundos: sácalas en cuanto cambien de color."
+  },
+  "en": {
+    "nombre": "Tarascan soup",
+    "intro": "Bean and tomato soup with ancho chile, served with tortilla strips, cream and cheese; from the Purépecha region of Michoacán.",
+    "ingredientes": [
+      "3 cups cooked pinto beans with 2 cups of their broth",
+      "3 tomatoes",
+      "1/2 onion",
+      "2 garlic cloves",
+      "2 ancho chiles",
+      "1 teaspoon dried oregano",
+      "4 cups chicken or vegetable broth",
+      "1 teaspoon salt",
+      "2 tablespoons oil",
+      "6 corn tortillas",
+      "1/3 cup oil for frying",
+      "1/2 cup Mexican crema",
+      "100 g queso fresco or cotija"
+    ],
+    "pasos": [
+      "Remove the ancho stems and seeds. Cut one into thin strips and set aside; soak the other in hot water for 10 minutes.",
+      "Roast the tomatoes, onion and garlic on the griddle for 8 minutes, until spotted.",
+      "Blend the beans with their broth, the tomatoes, onion, garlic, soaked chile and oregano until very smooth.",
+      "Heat the 2 tablespoons of oil in a pot and pour in the strained mixture. Cook 5 minutes over medium heat, stirring.",
+      "Add the broth and salt and cook 10 minutes over low heat. It should be thick but pourable, like a light cream soup.",
+      "Cut the tortillas into strips and fry in the hot oil until crisp. Fry the ancho strips for 5 seconds too, without burning.",
+      "Serve the soup with the tortilla strips, fried chile, crema and crumbled cheese."
+    ],
+    "notas": "If it is too thick, thin with more broth. The chile strips burn in seconds: remove them as soon as they change color."
+  }
+}

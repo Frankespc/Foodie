@@ -1,0 +1,60 @@
+{
+  "id": "pay-de-limon",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [],
+  "porciones": 8,
+  "prep": 25,
+  "coccion": 0,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/pay-de-limon.webp",
+  "foto": {
+    "autor": "Luisfi",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pay-de-limon-luis-figueroa.jpg"
+  },
+  "es": {
+    "nombre": "Pay de limón",
+    "intro": "Base de galleta María con un relleno cremoso de leche condensada y limón; el pay sin horno de las fiestas mexicanas.",
+    "ingredientes": [
+      "200 g de galletas María",
+      "80 g de mantequilla derretida",
+      "1 lata de leche condensada (397 g)",
+      "1 lata de leche evaporada (360 ml)",
+      "190 g de queso crema a temperatura ambiente",
+      "1/2 taza de jugo de limón (unos 6 limones)",
+      "1 limón para rallar"
+    ],
+    "pasos": [
+      "Muele las galletas hasta que queden como arena y mézclalas con la mantequilla derretida.",
+      "Presiona la mezcla en el fondo y los bordes de un molde de 23 cm con el fondo de un vaso, formando una base firme. Refrigera 15 minutos.",
+      "Licúa la leche condensada, la leche evaporada y el queso crema 1 minuto, hasta que no queden grumos.",
+      "Con la licuadora en marcha, añade el jugo de limón en un hilo: la mezcla espesará en segundos.",
+      "Vierte el relleno sobre la base y alisa la superficie.",
+      "Ralla la cáscara del limón por encima y refrigera al menos 4 horas, hasta que al cortar mantenga su forma."
+    ],
+    "notas": "El ácido del limón es lo que cuaja la leche condensada: no lo reduzcas. Ralla solo la parte verde de la cáscara; la blanca amarga. Dura 3 días en la nevera."
+  },
+  "en": {
+    "nombre": "Mexican lime pie",
+    "intro": "A Maria cookie crust with a creamy condensed milk and lime filling; the no-bake pie of Mexican parties.",
+    "ingredientes": [
+      "200 g Maria cookies",
+      "80 g melted butter",
+      "1 can sweetened condensed milk (397 g)",
+      "1 can evaporated milk (360 ml)",
+      "190 g cream cheese at room temperature",
+      "1/2 cup lime juice (about 6 limes)",
+      "1 lime for zesting"
+    ],
+    "pasos": [
+      "Grind the cookies until sandy and mix with the melted butter.",
+      "Press the mixture into the bottom and sides of a 23 cm pan with the bottom of a glass to form a firm crust. Chill 15 minutes.",
+      "Blend the condensed milk, evaporated milk and cream cheese for 1 minute, until smooth.",
+      "With the blender running, add the lime juice in a thin stream: the mixture will thicken in seconds.",
+      "Pour the filling over the crust and smooth the top.",
+      "Zest the lime over the top and chill at least 4 hours, until it holds its shape when cut."
+    ],
+    "notas": "The lime acid is what sets the condensed milk: do not reduce it. Zest only the green part of the peel; the white is bitter. Keeps 3 days in the fridge."
+  }
+}

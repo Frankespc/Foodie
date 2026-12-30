@@ -1,0 +1,59 @@
+{
+  "id": "agua-de-limon-con-chia",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 0,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/agua-de-limon-con-chia.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Agua_de_ch%C3%ADa.jpg"
+  },
+  "es": {
+    "nombre": "Agua de limón con chía",
+    "intro": "Limonada mexicana con semillas de chía hidratadas, que le dan una textura suave y la hacen más saciante.",
+    "ingredientes": [
+      "2 cucharadas de semillas de chía",
+      "6 tazas de agua fría",
+      "3/4 de taza de jugo de limón (unos 8 limones)",
+      "1/2 taza de azúcar",
+      "1 limón en rodajas",
+      "hielo"
+    ],
+    "pasos": [
+      "Mezcla la chía con 1 taza de agua y deja reposar 15 minutos, moviendo a los 5 minutos para que no se formen grumos, hasta que las semillas tengan una capa gelatinosa.",
+      "Disuelve el azúcar en el jugo de limón, moviendo hasta que no queden granos.",
+      "Mezcla el jugo con el resto del agua en una jarra.",
+      "Añade la chía hidratada y las rodajas de limón y mueve.",
+      "Enfría y sirve con hielo, moviendo la jarra antes de servir porque la chía se asienta."
+    ],
+    "notas": "Exprime los limones a mano, sin apretar la cáscara: el aceite de la piel amarga el agua. Bébela el mismo día."
+  },
+  "en": {
+    "nombre": "Lime water with chia",
+    "intro": "Mexican limeade with soaked chia seeds, which give it a soft texture and make it more filling.",
+    "ingredientes": [
+      "2 tablespoons chia seeds",
+      "6 cups cold water",
+      "3/4 cup lime juice (about 8 limes)",
+      "1/2 cup sugar",
+      "1 lime, sliced",
+      "ice"
+    ],
+    "pasos": [
+      "Mix the chia with 1 cup of water and let it rest 15 minutes, stirring after 5 minutes so it does not clump, until the seeds have a gel coating.",
+      "Dissolve the sugar in the lime juice, stirring until no grains remain.",
+      "Mix the juice with the rest of the water in a pitcher.",
+      "Add the soaked chia and the lime slices and stir.",
+      "Chill and serve over ice, stirring the pitcher before serving because the chia settles."
+    ],
+    "notas": "Squeeze the limes by hand without pressing the peel: the oil in the skin makes the water bitter. Drink it the same day."
+  }
+}

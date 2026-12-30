@@ -1,0 +1,73 @@
+{
+  "id": "chilorio",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/chilorio.webp",
+  "foto": {
+    "autor": "El Nuevo Doge",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chilorio,_Mazatl%C3%A1n,_14_de_marzo_de_2023_03.jpg"
+  },
+  "es": {
+    "nombre": "Chilorio sinaloense",
+    "intro": "Cerdo cocido y deshebrado, frito en manteca con un adobo de chile ancho y vinagre; de Sinaloa, para tacos, burritos y tortas.",
+    "ingredientes": [
+      "1 kg de maciza o paleta de cerdo",
+      "1 litro de agua",
+      "2 cucharaditas de sal",
+      "6 chiles ancho",
+      "4 dientes de ajo",
+      "1/2 cucharadita de comino",
+      "1 cucharadita de orégano seco",
+      "1/4 de taza de vinagre de manzana",
+      "1/4 de cucharadita de pimienta negra molida",
+      "3 cucharadas de manteca de cerdo",
+      "12 tortillas de harina"
+    ],
+    "pasos": [
+      "Corta la carne en trozos de 5 cm y cuécela en el agua con 1 cucharadita de sal a fuego medio-bajo 1 hora y media, hasta que se deshaga al apretarla. Guarda 1 taza del caldo.",
+      "Deja entibiar la carne y deshébrala finamente con dos tenedores.",
+      "Quita tallos y semillas a los chiles, tuéstalos 10 segundos por lado y remójalos en agua caliente 15 minutos.",
+      "Licúa los chiles con el ajo, el comino, el orégano, el vinagre, la pimienta, la otra cucharadita de sal y la taza de caldo hasta que quede terso.",
+      "Calienta la manteca en una sartén grande y fríe la carne deshebrada 5 minutos, hasta que empiece a dorarse.",
+      "Añade el adobo y cocina a fuego medio-bajo 15 a 20 minutos, moviendo, hasta que la carne absorba casi todo el líquido y quede jugosa, no seca.",
+      "Sirve en tortillas de harina calientes, como burritos o en tacos."
+    ],
+    "notas": "El vinagre hace que el chilorio dure: en un frasco cerrado aguanta 1 semana en la nevera y mejora al segundo día. Para desayunar, revuélvelo con huevo."
+  },
+  "en": {
+    "nombre": "Sinaloa chilorio",
+    "intro": "Cooked and shredded pork fried in lard with an ancho chile and vinegar sauce; from Sinaloa, for tacos, burritos and tortas.",
+    "ingredientes": [
+      "1 kg pork shoulder",
+      "1 liter water",
+      "2 teaspoons salt",
+      "6 ancho chiles",
+      "4 garlic cloves",
+      "1/2 teaspoon cumin",
+      "1 teaspoon dried oregano",
+      "1/4 cup apple cider vinegar",
+      "1/4 teaspoon ground black pepper",
+      "3 tablespoons pork lard",
+      "12 flour tortillas"
+    ],
+    "pasos": [
+      "Cut the pork into 5 cm chunks and simmer in the water with 1 teaspoon of salt over medium-low heat for 1 1/2 hours, until it falls apart when pressed. Save 1 cup of the broth.",
+      "Let the pork cool slightly and shred it finely with two forks.",
+      "Remove the chile stems and seeds, toast 10 seconds per side and soak in hot water for 15 minutes.",
+      "Blend the chiles with the garlic, cumin, oregano, vinegar, pepper, the other teaspoon of salt and the cup of broth until smooth.",
+      "Heat the lard in a large skillet and fry the shredded pork for 5 minutes, until it starts to brown.",
+      "Add the chile sauce and cook over medium-low heat for 15 to 20 minutes, stirring, until the meat absorbs almost all the liquid and is juicy, not dry.",
+      "Serve in warm flour tortillas, as burritos or in tacos."
+    ],
+    "notas": "The vinegar makes chilorio keep: in a closed jar it lasts 1 week in the fridge and is better on day two. For breakfast, scramble it with eggs."
+  }
+}

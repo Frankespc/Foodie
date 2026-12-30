@@ -1,0 +1,58 @@
+{
+  "id": "queso-fundido",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/queso-fundido.webp",
+  "foto": {
+    "autor": "MX",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Queso_fundido_con_chorizo_-_Puebla.jpg"
+  },
+  "es": {
+    "nombre": "Queso fundido con chorizo",
+    "intro": "Queso derretido y gratinado con chorizo dorado, para comer con tortillas de harina recién calentadas.",
+    "ingredientes": [
+      "150 g de chorizo",
+      "300 g de queso Oaxaca o Chihuahua",
+      "1/4 de cebolla blanca",
+      "1 chile poblano asado y pelado (opcional)",
+      "8 tortillas de harina"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C.",
+      "Dora el chorizo sin piel en una sartén que pueda ir al horno, sin aceite, a fuego medio, deshaciéndolo, unos 6 minutos. Retira la grasa sobrante.",
+      "Añade la cebolla picada y el poblano en rajas y cocina 2 minutos.",
+      "Cubre con el queso deshebrado o rallado.",
+      "Hornea 8 a 10 minutos, hasta que el queso esté derretido, burbujeante y con manchas doradas.",
+      "Sirve enseguida en la misma sartén, con tortillas de harina calientes y salsa."
+    ],
+    "notas": "Se come de inmediato: al enfriarse el queso se endurece. Sin horno, tapa la sartén a fuego bajo 5 minutos hasta que se derrita."
+  },
+  "en": {
+    "nombre": "Queso fundido with chorizo",
+    "intro": "Melted, broiled cheese with browned chorizo, eaten with freshly warmed flour tortillas.",
+    "ingredientes": [
+      "150 g Mexican chorizo",
+      "300 g Oaxaca or Chihuahua cheese",
+      "1/4 white onion",
+      "1 roasted, peeled poblano chile (optional)",
+      "8 flour tortillas"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C (400 °F).",
+      "Brown the skinless chorizo in an ovenproof skillet, without oil, over medium heat, breaking it up, about 6 minutes. Pour off the excess fat.",
+      "Add the chopped onion and poblano strips and cook 2 minutes.",
+      "Cover with the pulled or grated cheese.",
+      "Bake 8 to 10 minutes, until the cheese is melted, bubbling and spotted golden.",
+      "Serve right away in the skillet, with warm flour tortillas and salsa."
+    ],
+    "notas": "Eat it right away: the cheese firms up as it cools. Without an oven, cover the skillet over low heat for 5 minutes until melted."
+  }
+}
