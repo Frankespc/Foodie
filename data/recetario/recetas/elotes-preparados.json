@@ -1,0 +1,61 @@
+{
+  "id": "elotes-preparados",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/elotes-preparados.webp",
+  "foto": {
+    "autor": "Samiiboy",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Elote_preparado_de_Elotes_La_Purisima.jpg"
+  },
+  "es": {
+    "nombre": "Elotes preparados",
+    "intro": "Elotes cocidos o asados untados con mayonesa, queso cotija, chile en polvo y limón; el antojo de la calle.",
+    "ingredientes": [
+      "4 elotes con hoja",
+      "1 cucharada de sal",
+      "4 cucharadas de mayonesa",
+      "80 g de queso cotija rallado",
+      "2 cucharaditas de chile en polvo",
+      "2 limones",
+      "4 palitos de madera"
+    ],
+    "pasos": [
+      "Quita las hojas y los pelos a los elotes, guardando unas hojas limpias.",
+      "Hierve agua con la sal y las hojas guardadas. Cuece los elotes tapados 15 a 20 minutos, hasta que los granos estén tiernos al morderlos.",
+      "Si quieres, ásalos después en el comal o la parrilla 5 minutos, girándolos, hasta que tengan granos tostados.",
+      "Inserta un palito en la base de cada elote.",
+      "Unta cada elote con 1 cucharada de mayonesa mientras está caliente.",
+      "Rueda o espolvorea el queso para cubrirlos y termina con chile en polvo y un chorrito de limón."
+    ],
+    "notas": "El elote blanco mexicano es menos dulce que el amarillo; ambos funcionan. Si no hay cotija, usa parmesano."
+  },
+  "en": {
+    "nombre": "Mexican street corn (elotes)",
+    "intro": "Boiled or grilled corn spread with mayonnaise, cotija cheese, chili powder and lime; a street favorite.",
+    "ingredientes": [
+      "4 ears of corn in their husks",
+      "1 tablespoon salt",
+      "4 tablespoons mayonnaise",
+      "80 g grated cotija cheese",
+      "2 teaspoons chili powder",
+      "2 limes",
+      "4 wooden sticks"
+    ],
+    "pasos": [
+      "Remove the husks and silk, saving a few clean husks.",
+      "Bring water to a boil with the salt and the saved husks. Cook the corn covered for 15 to 20 minutes, until the kernels are tender to the bite.",
+      "If you like, then grill on a griddle or grill for 5 minutes, turning, until some kernels are charred.",
+      "Push a stick into the base of each ear.",
+      "Spread each ear with 1 tablespoon of mayonnaise while hot.",
+      "Roll in or sprinkle with the cheese to coat and finish with chili powder and a squeeze of lime."
+    ],
+    "notas": "Mexican white corn is less sweet than yellow; both work. If you cannot find cotija, use parmesan."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "tacos-dorados-de-papa",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/tacos-dorados-de-papa.webp",
+  "foto": {
+    "autor": "Dahyana Yasada R. R.",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_Dorados.jpg"
+  },
+  "es": {
+    "nombre": "Tacos dorados de papa",
+    "intro": "Tortillas rellenas de puré de papa, enrolladas y fritas hasta quedar crujientes, con lechuga, crema y salsa.",
+    "ingredientes": [
+      "4 papas medianas (unos 700 g)",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "50 g de queso fresco desmoronado",
+      "16 tortillas de maíz",
+      "1/2 taza de aceite",
+      "2 tazas de lechuga picada",
+      "1/2 taza de crema",
+      "1 taza de salsa roja",
+      "16 palillos"
+    ],
+    "pasos": [
+      "Cuece las papas enteras con piel en agua con sal 25 minutos, hasta que un cuchillo entre sin resistencia. Pélalas y aplástalas con la sal, la pimienta y el queso.",
+      "Calienta las tortillas en el comal 20 segundos por lado para que no se rompan al enrollar.",
+      "Pon 2 cucharadas de puré en cada tortilla, enróllala apretada y sujétala con un palillo.",
+      "Calienta el aceite en una sartén a fuego medio-alto hasta que una punta de tortilla burbujee al tocarlo.",
+      "Fríe los tacos en tandas, con la unión hacia abajo primero, 2 o 3 minutos por lado, hasta que estén dorados y crujientes.",
+      "Escúrrelos sobre papel y quita los palillos.",
+      "Sirve con lechuga, crema, salsa y más queso."
+    ],
+    "notas": "Las tortillas de un día doran mejor y absorben menos aceite. También se hacen al horno: úntalos con aceite y hornea a 220 °C 15 minutos, dándoles la vuelta a la mitad."
+  },
+  "en": {
+    "nombre": "Crispy potato tacos",
+    "intro": "Tortillas filled with mashed potato, rolled and fried until crisp, with lettuce, cream and salsa.",
+    "ingredientes": [
+      "4 medium potatoes (about 700 g)",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "50 g crumbled queso fresco",
+      "16 corn tortillas",
+      "1/2 cup oil",
+      "2 cups shredded lettuce",
+      "1/2 cup Mexican crema",
+      "1 cup red salsa",
+      "16 toothpicks"
+    ],
+    "pasos": [
+      "Boil the whole potatoes in their skins in salted water for 25 minutes, until a knife slides in easily. Peel and mash with the salt, pepper and cheese.",
+      "Warm the tortillas on the griddle for 20 seconds per side so they do not crack when rolled.",
+      "Put 2 tablespoons of mash on each tortilla, roll tightly and secure with a toothpick.",
+      "Heat the oil in a skillet over medium-high heat until a tortilla edge sizzles when dipped.",
+      "Fry the tacos in batches, seam side down first, 2 to 3 minutes per side, until golden and crisp.",
+      "Drain on paper and remove the toothpicks.",
+      "Serve with lettuce, crema, salsa and more cheese."
+    ],
+    "notas": "Day-old tortillas crisp better and absorb less oil. You can also bake them: brush with oil and bake at 220 °C (425 °F) for 15 minutes, turning halfway."
+  }
+}

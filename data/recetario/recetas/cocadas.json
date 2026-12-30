@@ -1,0 +1,57 @@
+{
+  "id": "cocadas",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 16,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/cocadas.webp",
+  "foto": {
+    "autor": "Deparpor",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cocadas_ferrol.jpg"
+  },
+  "es": {
+    "nombre": "Cocadas",
+    "intro": "Dulces de coco rallado con leche condensada y yema, dorados al horno; crujientes por fuera y suaves por dentro.",
+    "ingredientes": [
+      "300 g de coco rallado sin azúcar",
+      "1 lata de leche condensada (397 g)",
+      "2 yemas de huevo",
+      "1 cucharadita de vainilla",
+      "1 pizca de sal"
+    ],
+    "pasos": [
+      "Calienta el horno a 180 °C y forra una charola con papel para hornear.",
+      "Mezcla la leche condensada, las yemas, la vainilla y la sal en un tazón.",
+      "Añade el coco y mezcla hasta que todo quede húmedo y se pueda formar una bola que mantenga su forma.",
+      "Forma 16 montoncitos con 2 cucharas o con las manos húmedas y colócalos separados en la charola.",
+      "Hornea 20 a 25 minutos, hasta que las puntas y la base estén doradas.",
+      "Deja enfriar en la charola 15 minutos antes de despegarlas: al enfriarse se endurecen por fuera."
+    ],
+    "notas": "Se conservan 1 semana en un recipiente cerrado. Para cocadas más claras, hornéalas a 160 °C unos 5 minutos más."
+  },
+  "en": {
+    "nombre": "Cocadas (coconut candies)",
+    "intro": "Shredded coconut sweets with condensed milk and egg yolk, baked golden; crisp outside and soft inside.",
+    "ingredientes": [
+      "300 g unsweetened shredded coconut",
+      "1 can sweetened condensed milk (397 g)",
+      "2 egg yolks",
+      "1 teaspoon vanilla",
+      "1 pinch salt"
+    ],
+    "pasos": [
+      "Heat the oven to 180 °C (350 °F) and line a tray with baking paper.",
+      "Mix the condensed milk, yolks, vanilla and salt in a bowl.",
+      "Add the coconut and mix until everything is moist and a ball holds its shape.",
+      "Shape 16 mounds with 2 spoons or wet hands and space them on the tray.",
+      "Bake 20 to 25 minutes, until the tips and bottoms are golden.",
+      "Cool on the tray for 15 minutes before lifting: they firm up outside as they cool."
+    ],
+    "notas": "They keep 1 week in a closed container. For paler cocadas, bake at 160 °C (325 °F) about 5 minutes longer."
+  }
+}

@@ -1,21 +1,21 @@
 // Página de una receta: raciones, ingredientes, modo cocina, guardar,
 // borrar y compartir.
-import { state } from './state.js?v=258';
-import { t } from './i18n.js?v=258';
-import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=258';
-import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=258';
-import { hasIngredient, getMissingIngredients } from './pantry.js?v=258';
-import { switchTab, goBack } from './navigation.js?v=258';
-import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=258';
-import { utensilsOfRecipe } from './utensils.js?v=258';
-import { ingredientsOnlyInSteps } from './ingredients.js?v=258';
-import { ingredientLines, isSectionLine } from './organizer.js?v=258';
-import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=258';
-import { prepareRecipe, needsPreparing } from './pipeline.js?v=258';
-import { stripPreparation } from './cleaner.js?v=258';
-import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=258';
-import { rememberRecent, renderHomeSections } from './home.js?v=258';
-import { buildShareUrl } from './share.js?v=258';
+import { state } from './state.js?v=259';
+import { t } from './i18n.js?v=259';
+import { escapeHtml, normalizeText, splitStepsIntoLines, showToast, IS_APPLE_DEVICE, minutesOf, formatMinutes } from './utils.js?v=259';
+import { getAllRecipes, getRecipeById, addRecipeToDB, deleteRecipeFromDB } from './db.js?v=259';
+import { hasIngredient, getMissingIngredients } from './pantry.js?v=259';
+import { switchTab, goBack } from './navigation.js?v=259';
+import { openCookingOverlay, closeCookingOverlay } from './cooking.js?v=259';
+import { utensilsOfRecipe } from './utensils.js?v=259';
+import { ingredientsOnlyInSteps } from './ingredients.js?v=259';
+import { ingredientLines, isSectionLine } from './organizer.js?v=259';
+import { parseQuantity, scaleLine, formatAmount } from './measures.js?v=259';
+import { prepareRecipe, needsPreparing } from './pipeline.js?v=259';
+import { stripPreparation } from './cleaner.js?v=259';
+import { POSTER_PLACEHOLDER_HTML, displayIntro, refreshAll } from './recipes.js?v=259';
+import { rememberRecent, renderHomeSections } from './home.js?v=259';
+import { buildShareUrl } from './share.js?v=259';
 
 let screenWakeLock = null;
 

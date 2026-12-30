@@ -1,0 +1,75 @@
+{
+  "id": "huevos-motulenos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 2,
+  "prep": 15,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/huevos-motulenos.webp",
+  "foto": {
+    "autor": "Dan Cortés",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Do%C3%B1a_Evelia_Huevos_Motule%C3%B1os_-_Ruta_Sureste,_2016_-_04.jpg"
+  },
+  "es": {
+    "nombre": "Huevos motuleños",
+    "intro": "Tostadas con frijoles, huevo estrellado y salsa de jitomate, con jamón, chícharos y plátano frito; desayuno de Motul, Yucatán.",
+    "ingredientes": [
+      "4 tortillas de maíz",
+      "4 huevos",
+      "1 taza de frijoles negros refritos",
+      "3 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1/2 chile habanero",
+      "1/2 cucharadita de sal",
+      "1/2 taza de chícharos cocidos",
+      "80 g de jamón en cubos",
+      "1 plátano macho maduro",
+      "4 cucharadas de aceite",
+      "50 g de queso fresco desmoronado"
+    ],
+    "pasos": [
+      "Asa los jitomates en el comal 8 minutos, hasta que la piel se ampolle. Lícualos con la cebolla, el ajo y la sal.",
+      "Cocina la salsa en 1 cucharada de aceite 5 minutos con el habanero entero. Añade los chícharos y el jamón y calienta 2 minutos.",
+      "Corta el plátano en rodajas al sesgo y fríelas en 1 cucharada de aceite hasta que estén doradas, 2 minutos por lado.",
+      "Fríe las tortillas en el aceite restante hasta que estén crujientes, como tostadas. Escúrrelas.",
+      "Calienta los frijoles y unta cada tostada con una capa gruesa.",
+      "Fríe los huevos estrellados con la yema líquida y pon uno sobre cada tostada.",
+      "Baña con la salsa, espolvorea el queso y acompaña con el plátano frito."
+    ],
+    "notas": "Retira el habanero antes de servir si no quieres que pique. La salsa puede hacerse el día anterior."
+  },
+  "en": {
+    "nombre": "Huevos motuleños",
+    "intro": "Tostadas with beans, fried eggs and tomato sauce, with ham, peas and fried plantain; a breakfast from Motul, Yucatán.",
+    "ingredientes": [
+      "4 corn tortillas",
+      "4 eggs",
+      "1 cup refried black beans",
+      "3 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1/2 habanero chile",
+      "1/2 teaspoon salt",
+      "1/2 cup cooked peas",
+      "80 g diced ham",
+      "1 ripe plantain",
+      "4 tablespoons oil",
+      "50 g crumbled queso fresco"
+    ],
+    "pasos": [
+      "Roast the tomatoes on the griddle for 8 minutes, until the skins blister. Blend with the onion, garlic and salt.",
+      "Cook the sauce in 1 tablespoon of oil for 5 minutes with the whole habanero. Add the peas and ham and heat for 2 minutes.",
+      "Slice the plantain on the diagonal and fry in 1 tablespoon of oil until golden, 2 minutes per side.",
+      "Fry the tortillas in the remaining oil until crisp like tostadas. Drain.",
+      "Warm the beans and spread a thick layer on each tostada.",
+      "Fry the eggs with runny yolks and place one on each tostada.",
+      "Cover with the sauce, sprinkle with cheese and serve with the fried plantain."
+    ],
+    "notas": "Remove the habanero before serving if you do not want it spicy. The sauce can be made the day before."
+  }
+}

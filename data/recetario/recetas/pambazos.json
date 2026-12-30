@@ -1,0 +1,74 @@
+{
+  "id": "pambazos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/pambazos.webp",
+  "foto": {
+    "autor": "AluK4rd",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pambazo.jpg"
+  },
+  "es": {
+    "nombre": "Pambazos",
+    "intro": "Pan bañado en salsa de guajillo y dorado en el comal, relleno de papa con chorizo; antojito de la Ciudad de México.",
+    "ingredientes": [
+      "4 panes para pambazo o bolillos suaves",
+      "6 chiles guajillo",
+      "1 diente de ajo",
+      "1/4 de cebolla",
+      "1 taza de agua caliente",
+      "1 cucharadita de sal",
+      "3 papas medianas",
+      "200 g de chorizo",
+      "2 cucharadas de aceite",
+      "2 tazas de lechuga picada",
+      "1/2 taza de crema",
+      "100 g de queso fresco desmoronado"
+    ],
+    "pasos": [
+      "Pela y corta las papas en cubos de 1 cm. Cuécelas en agua con sal 8 minutos, hasta que estén suaves pero firmes, y escúrrelas.",
+      "Dora el chorizo sin piel en una sartén sin aceite, deshaciéndolo, unos 5 minutos. Añade las papas y cocina 5 minutos más.",
+      "Quita tallo, venas y semillas a los guajillos. Tuéstalos 10 segundos por lado en el comal, sin que se quemen, y remójalos en el agua caliente 15 minutos.",
+      "Licúa los chiles con su agua, el ajo, la cebolla y la sal, y cuela la salsa. Debe quedar como una crema ligera.",
+      "Abre los panes por un lado sin separarlos del todo. Pásalos por la salsa por fuera, cubriéndolos bien.",
+      "Dóralos en el comal o sartén con el aceite, a fuego medio, 2 minutos por lado, hasta que la salsa se seque y forme una capa.",
+      "Rellena con la papa con chorizo, lechuga, crema y queso."
+    ],
+    "notas": "El pan de pambazo es suave y sin corteza dura; los bolillos de un día también funcionan. No los dejes mucho tiempo en la salsa o se deshacen."
+  },
+  "en": {
+    "nombre": "Pambazos",
+    "intro": "Bread dipped in guajillo sauce and griddled, filled with potato and chorizo; a Mexico City street snack.",
+    "ingredientes": [
+      "4 pambazo rolls or soft bolillo rolls",
+      "6 guajillo chiles",
+      "1 garlic clove",
+      "1/4 onion",
+      "1 cup hot water",
+      "1 teaspoon salt",
+      "3 medium potatoes",
+      "200 g Mexican chorizo",
+      "2 tablespoons oil",
+      "2 cups shredded lettuce",
+      "1/2 cup Mexican crema",
+      "100 g crumbled queso fresco"
+    ],
+    "pasos": [
+      "Peel and cut the potatoes into 1 cm cubes. Boil in salted water for 8 minutes, until tender but firm, and drain.",
+      "Brown the skinless chorizo in a dry skillet, breaking it up, about 5 minutes. Add the potatoes and cook 5 more minutes.",
+      "Remove the guajillo stems, veins and seeds. Toast 10 seconds per side on the griddle without burning and soak in the hot water for 15 minutes.",
+      "Blend the chiles with their water, the garlic, onion and salt, and strain. It should be like a light cream.",
+      "Split the rolls on one side without separating them. Dip the outside in the sauce, coating well.",
+      "Griddle them with the oil over medium heat, 2 minutes per side, until the sauce dries into a coating.",
+      "Fill with the potato and chorizo, lettuce, crema and cheese."
+    ],
+    "notas": "Pambazo bread is soft with no hard crust; day-old bolillos work too. Do not leave them long in the sauce or they fall apart."
+  }
+}

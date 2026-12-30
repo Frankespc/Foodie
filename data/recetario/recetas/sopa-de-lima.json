@@ -1,0 +1,82 @@
+{
+  "id": "sopa-de-lima",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/sopa-de-lima.webp",
+  "foto": {
+    "autor": "Isaacvp",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_lima_yucateca_en_Mercado_Santa_Anita_de_M%C3%A9rida_03.jpg"
+  },
+  "es": {
+    "nombre": "Sopa de lima yucateca",
+    "intro": "Caldo de pollo aromatizado con lima, chile y especias, servido con tiras de tortilla crujiente; clásico de Yucatán.",
+    "ingredientes": [
+      "2 pechugas de pollo con hueso (unos 900 g)",
+      "2 litros de agua",
+      "1 cebolla blanca",
+      "1 cabeza de ajo",
+      "2 hojas de laurel",
+      "1 cucharadita de orégano seco",
+      "4 pimientas gordas",
+      "2 cucharaditas de sal",
+      "2 jitomates",
+      "1 pimiento verde",
+      "1 chile habanero",
+      "4 limas",
+      "6 tortillas de maíz",
+      "1/2 taza de aceite",
+      "1/4 de taza de cilantro picado"
+    ],
+    "pasos": [
+      "Asa en un comal la mitad de la cebolla y la cabeza de ajo cortada a lo ancho hasta que tengan manchas tostadas, unos 8 minutos.",
+      "Pon el pollo en una olla con el agua, la cebolla y el ajo asados, el laurel, el orégano, la pimienta gorda y la sal. Hierve a fuego medio-bajo 30 minutos, quitando la espuma.",
+      "Saca el pollo, deja que se entibie y deshébralo; desecha la piel y los huesos. Cuela el caldo.",
+      "Pica la otra mitad de la cebolla, los jitomates y el pimiento. Sofríelos en 1 cucharada de aceite 5 minutos, hasta que se ablanden.",
+      "Añade el caldo colado, el pollo y el habanero entero (sin romperlo, para que pique poco). Cocina 10 minutos.",
+      "Corta las tortillas en tiras finas y fríelas en el resto del aceite caliente hasta que estén doradas y crujientes, 1 o 2 minutos. Escúrrelas sobre papel.",
+      "Fuera del fuego, añade el jugo de 2 limas y 4 rodajas de lima. Prueba y ajusta la sal.",
+      "Sirve con las tiras de tortilla, cilantro y más rodajas de lima."
+    ],
+    "notas": "La lima yucateca es aromática y algo amarga; si no la encuentras, usa limón con un poco de ralladura de naranja. No hiervas la sopa después de añadir la lima: se amarga."
+  },
+  "en": {
+    "nombre": "Yucatán lime soup",
+    "intro": "Chicken broth scented with lime, chile and spices, served with crispy tortilla strips; a Yucatán classic.",
+    "ingredientes": [
+      "2 bone-in chicken breasts (about 900 g)",
+      "2 liters water",
+      "1 white onion",
+      "1 head garlic",
+      "2 bay leaves",
+      "1 teaspoon dried oregano",
+      "4 allspice berries",
+      "2 teaspoons salt",
+      "2 tomatoes",
+      "1 green bell pepper",
+      "1 habanero chile",
+      "4 limes",
+      "6 corn tortillas",
+      "1/2 cup oil",
+      "1/4 cup chopped cilantro"
+    ],
+    "pasos": [
+      "Char half the onion and the garlic head, halved crosswise, on a dry griddle until spotted, about 8 minutes.",
+      "Put the chicken in a pot with the water, the charred onion and garlic, bay leaves, oregano, allspice and salt. Simmer over medium-low heat for 30 minutes, skimming the foam.",
+      "Remove the chicken, let it cool slightly and shred it; discard skin and bones. Strain the broth.",
+      "Chop the other half of the onion, the tomatoes and the pepper. Sauté in 1 tablespoon of oil for 5 minutes, until soft.",
+      "Add the strained broth, the chicken and the whole habanero (unbroken, so it stays mild). Cook 10 minutes.",
+      "Cut the tortillas into thin strips and fry in the rest of the hot oil until golden and crisp, 1 to 2 minutes. Drain on paper.",
+      "Off the heat, add the juice of 2 limes and 4 lime slices. Taste and adjust the salt.",
+      "Serve with the tortilla strips, cilantro and more lime slices."
+    ],
+    "notas": "Yucatán lime is fragrant and slightly bitter; if you cannot find it, use regular lime with a little orange zest. Do not boil the soup once the lime is in: it turns bitter."
+  }
+}
