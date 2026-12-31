@@ -1,0 +1,62 @@
+{
+  "id": "fettuccine-alfredo",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/fettuccine-alfredo.webp",
+  "foto": {
+    "autor": "Meliciousm",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:The_Only_Original_Alfredo_Sauce_with_Butter_and_Parmesano-Reggiano_Cheese.png"
+  },
+  "es": {
+    "nombre": "Fettuccine Alfredo",
+    "intro": "Fettuccine con mantequilla y parmesano emulsionados con el agua de la pasta en una salsa sedosa; la receta romana original, sin crema.",
+    "ingredientes": [
+      "400 g de fettuccine (de preferencia al huevo)",
+      "3 litros de agua",
+      "1 cucharada de sal para el agua",
+      "100 g de mantequilla en cubos a temperatura ambiente",
+      "120 g de queso parmesano rallado muy fino",
+      "1/4 de cucharadita de pimienta negra",
+      "1 pizca de nuez moscada"
+    ],
+    "pasos": [
+      "Ralla el parmesano lo más fino posible: así se funde sin grumos.",
+      "Hierve el agua con la sal y cocina el fettuccine 1 minuto menos de lo que indica el paquete. Guarda 1 1/2 tazas del agua de cocción antes de escurrir.",
+      "Pon la mantequilla en una sartén grande a fuego bajo con 1/2 taza del agua de la pasta y mueve hasta que se derrita y forme un líquido turbio.",
+      "Añade la pasta escurrida y mezcla con pinzas 1 minuto para cubrirla.",
+      "Apaga el fuego y añade el parmesano en tres partes, con un chorrito de agua de la pasta cada vez, moviendo y levantando la pasta sin parar, hasta que la salsa esté lisa, brillante y cubra cada tira. Si queda espesa o pegajosa, más agua de la pasta.",
+      "Sazona con la pimienta y la nuez moscada y sirve de inmediato en platos calientes, con más parmesano."
+    ],
+    "notas": "La versión con crema es estadounidense; la romana solo lleva mantequilla, queso y agua. Usa parmesano de verdad recién rallado: el que viene rallado en bolsa lleva almidón y no funde. Con pollo a la plancha o champiñones salteados se vuelve más completo. No se recalienta bien."
+  },
+  "en": {
+    "nombre": "Fettuccine Alfredo",
+    "intro": "Fettuccine with butter and parmesan emulsified with pasta water into a silky sauce; the original Roman recipe, no cream.",
+    "ingredientes": [
+      "400 g fettuccine (preferably egg)",
+      "3 liters water",
+      "1 tablespoon salt for the water",
+      "100 g butter, cubed, at room temperature",
+      "120 g very finely grated parmesan",
+      "1/4 teaspoon black pepper",
+      "1 pinch of nutmeg"
+    ],
+    "pasos": [
+      "Grate the parmesan as fine as possible: this way it melts without lumps.",
+      "Boil the water with the salt and cook the fettuccine 1 minute less than the package says. Save 1 1/2 cups cooking water before draining.",
+      "Put the butter in a large skillet over low heat with 1/2 cup pasta water and stir until it melts into a cloudy liquid.",
+      "Add the drained pasta and toss with tongs 1 minute to coat.",
+      "Turn off the heat and add the parmesan in three parts, with a splash of pasta water each time, tossing and lifting the pasta constantly, until the sauce is smooth, glossy and coats every strand. If thick or sticky, more pasta water.",
+      "Season with the pepper and nutmeg and serve at once on warm plates, with more parmesan."
+    ],
+    "notas": "The cream version is American; the Roman one has only butter, cheese and water. Use real, freshly grated parmesan: pre-grated bagged cheese has starch and will not melt. With grilled chicken or sautéed mushrooms it becomes a fuller meal. It does not reheat well."
+  }
+}

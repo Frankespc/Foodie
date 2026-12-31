@@ -1,0 +1,69 @@
+{
+  "id": "pizza-margherita",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 10,
+  "reposo": 1440,
+  "imagen": "data/recetario/fotos/pizza-margherita.webp",
+  "foto": {
+    "autor": "Valerio Capello",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Eq_it-na_pizza-margherita_sep2005_sml.jpg"
+  },
+  "es": {
+    "nombre": "Pizza margherita",
+    "intro": "Masa fina de fermentación lenta con salsa de jitomate, mozzarella fresca, albahaca y aceite de oliva; la pizza napolitana más sencilla y la más difícil de superar.",
+    "ingredientes": [
+      "500 g de harina (de preferencia tipo 00)",
+      "325 ml de agua fría",
+      "1 g de levadura seca (1/3 de cucharadita)",
+      "12 g de sal (2 cucharaditas)",
+      "1 lata de jitomate pelado entero (400 g)",
+      "1/2 cucharadita de sal para la salsa",
+      "250 g de mozzarella fresca",
+      "12 hojas de albahaca",
+      "3 cucharadas de aceite de oliva",
+      "2 cucharadas de sémola o harina para estirar"
+    ],
+    "pasos": [
+      "Disuelve la levadura en el agua, añade la harina y mezcla hasta que no quede harina seca. Deja reposar 20 minutos, agrega la sal y amasa 8 a 10 minutos, hasta que la masa esté lisa y elástica.",
+      "Tapa y deja 2 horas a temperatura ambiente; luego refrigera 24 horas (hasta 72). La fermentación lenta da una masa con sabor, ligera y con burbujas en la orilla.",
+      "Saca la masa 2 horas antes, divídela en 4 bolas de unos 210 g y déjalas tapadas hasta que estén suaves e infladas. Escurre la mozzarella, córtala en trozos y déjala sobre papel 30 minutos: si está húmeda, la pizza queda aguada.",
+      "Calienta el horno a la máxima temperatura (250 a 290 °C) al menos 45 minutos con una piedra o una charola gruesa de cabeza dentro. Aplasta el jitomate con las manos con la sal y un chorrito de aceite: la salsa va cruda.",
+      "Sobre sémola, presiona cada bola desde el centro hacia fuera con los dedos, dejando 1.5 cm de orilla sin tocar, hasta tener un disco de 28 cm; no uses rodillo, que saca el aire. Cubre con 3 cucharadas de salsa, la mozzarella y un hilo de aceite.",
+      "Desliza la pizza sobre la piedra caliente y hornea 6 a 9 minutos, hasta que la orilla esté inflada con manchas tostadas y el queso burbujee. Al sacarla, añade la albahaca fresca y un hilo de aceite."
+    ],
+    "notas": "Cuanto más caliente el horno, mejor: en un horno casero, los últimos 2 minutos con el gratinador dan la orilla tostada. La masa cruda se congela en bolas hasta 3 meses; descongela en la nevera la noche anterior. Si la masa se encoge al estirarla, déjala reposar 10 minutos más."
+  },
+  "en": {
+    "nombre": "Pizza margherita",
+    "intro": "A thin, slow-fermented crust with tomato sauce, fresh mozzarella, basil and olive oil; the simplest Neapolitan pizza and the hardest to beat.",
+    "ingredientes": [
+      "500 g flour (preferably type 00)",
+      "325 ml cold water",
+      "1 g active dry yeast (1/3 teaspoon)",
+      "12 g salt (2 teaspoons)",
+      "1 can whole peeled tomatoes (400 g)",
+      "1/2 teaspoon salt for the sauce",
+      "250 g fresh mozzarella",
+      "12 basil leaves",
+      "3 tablespoons olive oil",
+      "2 tablespoons semolina or flour for stretching"
+    ],
+    "pasos": [
+      "Dissolve the yeast in the water, add the flour and mix until no dry flour remains. Rest 20 minutes, add the salt and knead 8 to 10 minutes, until smooth and elastic.",
+      "Cover and leave 2 hours at room temperature; then refrigerate 24 hours (up to 72). Slow fermentation gives a flavorful, light dough with bubbles in the rim.",
+      "Take the dough out 2 hours ahead, divide into 4 balls of about 210 g and leave covered until soft and puffy. Drain the mozzarella, tear into pieces and leave on paper 30 minutes: wet cheese makes a soggy pizza.",
+      "Heat the oven to maximum (250 to 290 °C) at least 45 minutes with a stone or heavy upside-down tray inside. Crush the tomatoes by hand with the salt and a splash of oil: the sauce goes on raw.",
+      "On semolina, press each ball from the center outward with your fingers, leaving a 1.5 cm rim untouched, into a 28 cm disc; do not use a rolling pin, which knocks out the air. Top with 3 tablespoons sauce, the mozzarella and a drizzle of oil.",
+      "Slide the pizza onto the hot stone and bake 6 to 9 minutes, until the rim is puffed with charred spots and the cheese bubbles. When it comes out, add the fresh basil and a drizzle of oil."
+    ],
+    "notas": "The hotter the oven, the better: in a home oven, finishing the last 2 minutes under the broiler gives a charred rim. Raw dough freezes in balls up to 3 months; thaw in the fridge the night before. If the dough springs back when stretching, rest it 10 more minutes."
+  }
+}

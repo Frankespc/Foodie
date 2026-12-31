@@ -1,0 +1,68 @@
+{
+  "id": "panna-cotta",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/panna-cotta.webp",
+  "foto": {
+    "autor": "Kimberly Vardeman",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_fresh_berries_(detail).jpg"
+  },
+  "es": {
+    "nombre": "Panna cotta con frutos rojos",
+    "intro": "Crema cocida suave y temblorosa con vainilla, cuajada con grenetina y servida con salsa de frutos rojos; el postre del Piamonte.",
+    "ingredientes": [
+      "2 cucharaditas de grenetina en polvo (7 g)",
+      "3 cucharadas de leche fría para hidratar",
+      "2 tazas de crema para batir (500 ml)",
+      "1/2 taza de leche",
+      "1/3 de taza de azúcar (65 g)",
+      "1 cucharadita de vainilla (o 1/2 vaina)",
+      "1 pizca de sal",
+      "2 tazas de frutos rojos frescos o congelados (fresas, frambuesas, moras)",
+      "3 cucharadas de azúcar para la salsa",
+      "1 cucharada de jugo de limón"
+    ],
+    "pasos": [
+      "Espolvorea la grenetina sobre las 3 cucharadas de leche fría y deja 5 minutos, hasta que se hinche como una esponja.",
+      "Calienta la crema, la leche, el azúcar, la vainilla y la sal a fuego medio, moviendo, hasta que el azúcar se disuelva y salgan burbujas pequeñas en la orilla, unos 4 minutos. No dejes que hierva: el hervor debilita la grenetina.",
+      "Apaga, añade la grenetina hidratada y mueve 1 minuto, hasta que se disuelva por completo y no queden grumos. Cuela.",
+      "Deja entibiar 10 minutos, moviendo de vez en cuando, para que la vainilla no se vaya al fondo. Reparte en 6 vasitos o moldes de 120 ml.",
+      "Refrigera al menos 4 horas, hasta que esté cuajada pero tiemble al mover el vaso. Mientras, cocina los frutos rojos con el azúcar y el limón 5 a 8 minutos, hasta que suelten jugo y espese un poco; déjala enfriar.",
+      "Sirve en el vaso con la salsa encima, o pasa un cuchillo por la orilla, sumerge el molde 5 segundos en agua caliente y desmóldala en un plato."
+    ],
+    "notas": "Una buena panna cotta tiembla; si queda firme como gelatina, lleva demasiada grenetina. Se conserva 3 días en la nevera tapada. Con caramelo, café o mango en lugar de frutos rojos tienes otras versiones."
+  },
+  "en": {
+    "nombre": "Panna cotta with berries",
+    "intro": "A soft, wobbly cooked cream with vanilla, set with gelatin and served with berry sauce; the dessert of Piedmont.",
+    "ingredientes": [
+      "2 teaspoons powdered gelatin (7 g)",
+      "3 tablespoons cold milk to bloom",
+      "2 cups heavy cream (500 ml)",
+      "1/2 cup milk",
+      "1/3 cup sugar (65 g)",
+      "1 teaspoon vanilla (or 1/2 bean)",
+      "1 pinch of salt",
+      "2 cups fresh or frozen berries (strawberries, raspberries, blackberries)",
+      "3 tablespoons sugar for the sauce",
+      "1 tablespoon lemon juice"
+    ],
+    "pasos": [
+      "Sprinkle the gelatin over the 3 tablespoons cold milk and leave 5 minutes, until it swells like a sponge.",
+      "Heat the cream, milk, sugar, vanilla and salt over medium heat, stirring, until the sugar dissolves and small bubbles appear at the edge, about 4 minutes. Do not let it boil: boiling weakens gelatin.",
+      "Turn off, add the bloomed gelatin and stir 1 minute, until fully dissolved with no lumps. Strain.",
+      "Let it cool 10 minutes, stirring now and then, so the vanilla does not sink. Divide among 6 glasses or 120 ml molds.",
+      "Refrigerate at least 4 hours, until set but wobbly when you move the glass. Meanwhile, cook the berries with the sugar and lemon 5 to 8 minutes, until juicy and slightly thick; let cool.",
+      "Serve in the glass with the sauce on top, or run a knife around the edge, dip the mold 5 seconds in hot water and turn out onto a plate."
+    ],
+    "notas": "A good panna cotta wobbles; if it is firm like gelatin, it has too much gelatin. It keeps 3 days covered in the fridge. With caramel, coffee or mango instead of berries you get other versions."
+  }
+}

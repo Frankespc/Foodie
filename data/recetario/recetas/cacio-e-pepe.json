@@ -1,0 +1,60 @@
+{
+  "id": "cacio-e-pepe",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/cacio-e-pepe.webp",
+  "foto": {
+    "autor": "Popo le Chien",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cacio_e_pepe.jpg"
+  },
+  "es": {
+    "nombre": "Cacio e pepe",
+    "intro": "Espagueti con una salsa cremosa hecha solo de pecorino, pimienta negra tostada y agua de la pasta; tres ingredientes y una técnica, el clásico romano.",
+    "ingredientes": [
+      "400 g de espagueti o tonnarelli",
+      "2 litros de agua",
+      "2 cucharaditas de sal para el agua",
+      "150 g de queso pecorino romano rallado muy fino",
+      "2 cucharaditas de pimienta negra en grano",
+      "1 cucharada de aceite de oliva"
+    ],
+    "pasos": [
+      "Ralla el pecorino lo más fino posible, como polvo: los trozos gruesos se aglutinan en grumos. Ponlo en un tazón.",
+      "Machaca la pimienta gruesa en un mortero o con el fondo de una olla y tuéstala en una sartén grande seca a fuego medio 1 a 2 minutos, hasta que huela.",
+      "Hierve el agua con la sal (poca agua y poca sal: el agua queda más almidonada y el pecorino ya es salado) y cocina la pasta 2 minutos menos de lo que indica el paquete.",
+      "Añade a la sartén de la pimienta el aceite y 1/2 taza del agua de la pasta. Pasa la pasta con unas pinzas y cocina 2 minutos a fuego medio, moviendo, hasta que esté al dente y quede poco líquido.",
+      "Mientras, mezcla el pecorino con 1/3 de taza de agua de la pasta tibia (no hirviendo) hasta tener una pasta cremosa. El agua muy caliente hace que el queso se vuelva chicloso.",
+      "Apaga el fuego, espera 30 segundos y añade la crema de pecorino, moviendo y sacudiendo la sartén sin parar, hasta que la salsa sea lisa y cubra la pasta. Si está espesa, más agua de la pasta de cucharada en cucharada. Sirve de inmediato con más pimienta."
+    ],
+    "notas": "El enemigo es el calor: con la sartén al fuego, el queso se corta en hebras. Si pasa, añade un poco de agua tibia y bate con fuerza. Sin pecorino, usa la mitad de parmesano, que funde más fácil. No se recalienta: hazla al momento."
+  },
+  "en": {
+    "nombre": "Cacio e pepe",
+    "intro": "Spaghetti with a creamy sauce of just pecorino, toasted black pepper and pasta water; three ingredients and one technique, the Roman classic.",
+    "ingredientes": [
+      "400 g spaghetti or tonnarelli",
+      "2 liters water",
+      "2 teaspoons salt for the water",
+      "150 g very finely grated pecorino romano",
+      "2 teaspoons black peppercorns",
+      "1 tablespoon olive oil"
+    ],
+    "pasos": [
+      "Grate the pecorino as fine as possible, like powder: coarse pieces clump. Put it in a bowl.",
+      "Crack the pepper coarsely in a mortar or with the bottom of a pot and toast it in a large dry skillet over medium heat 1 to 2 minutes, until fragrant.",
+      "Boil the water with the salt (little water and little salt: the water gets starchier and pecorino is already salty) and cook the pasta 2 minutes less than the package says.",
+      "Add the oil and 1/2 cup pasta water to the pepper skillet. Move the pasta over with tongs and cook 2 minutes over medium heat, tossing, until al dente with little liquid left.",
+      "Meanwhile, mix the pecorino with 1/3 cup warm (not boiling) pasta water into a creamy paste. Very hot water makes the cheese stringy.",
+      "Turn off the heat, wait 30 seconds and add the pecorino cream, stirring and shaking the pan constantly, until the sauce is smooth and coats the pasta. If thick, more pasta water a tablespoon at a time. Serve at once with more pepper."
+    ],
+    "notas": "Heat is the enemy: with the pan on the burner, the cheese splits into strings. If it happens, add a little warm water and stir hard. Without pecorino, use half parmesan, which melts more easily. It does not reheat: make it to order."
+  }
+}

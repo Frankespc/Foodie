@@ -1,0 +1,68 @@
+{
+  "id": "pasta-al-pesto",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 12,
+  "imagen": "data/recetario/fotos/pasta-al-pesto.webp",
+  "foto": {
+    "autor": "Pastalovers",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Trofie_al_pesto_.jpg"
+  },
+  "es": {
+    "nombre": "Pasta al pesto genovés",
+    "intro": "Pasta con salsa cruda de albahaca, piñones, ajo, parmesano y aceite de oliva, ligada con el agua de la pasta; el plato de Liguria.",
+    "ingredientes": [
+      "2 tazas de hojas de albahaca bien apretadas (60 g)",
+      "1/3 de taza de piñones (40 g)",
+      "1 diente de ajo",
+      "60 g de queso parmesano rallado fino",
+      "20 g de queso pecorino rallado",
+      "1/2 taza de aceite de oliva extra virgen",
+      "1/4 de cucharadita de sal para el pesto",
+      "400 g de pasta corta (trofie, fusilli) o espagueti",
+      "1 cucharada de sal para el agua",
+      "4 litros de agua"
+    ],
+    "pasos": [
+      "Tuesta los piñones en una sartén seca a fuego medio-bajo 3 a 4 minutos, moviendo, hasta que estén apenas dorados. Déjalos enfriar: calientes oscurecen el pesto.",
+      "Lava y seca muy bien la albahaca; el agua lo vuelve aguado. Usa solo hojas, sin tallos.",
+      "Licúa o procesa el ajo, los piñones y la sal hasta tener una pasta. Añade la albahaca y la mitad del aceite y procesa con pulsos cortos, raspando las paredes, sin dejar que se caliente: el calor de las cuchillas la oscurece y amarga.",
+      "Pasa a un tazón y mezcla a mano los quesos y el resto del aceite hasta tener una salsa espesa y verde brillante.",
+      "Hierve el agua con la sal y cocina la pasta 1 minuto menos de lo que indica el paquete. Guarda 1 taza del agua de cocción antes de escurrir.",
+      "En un tazón grande, fuera del fuego, mezcla la pasta con el pesto y 3 a 5 cucharadas del agua de la pasta, hasta que la salsa quede cremosa y cubra cada pieza. Nunca calientes el pesto en la sartén: se oscurece y pierde aroma. Sirve con más parmesano."
+    ],
+    "notas": "Para que no se oxide, cubre el pesto guardado con una capa fina de aceite: dura 5 días en la nevera y 3 meses congelado (sin el queso; añádelo al usarlo). En Liguria se cuecen papa en cubos y ejotes junto con la pasta. Con nuez en lugar de piñones queda más económico."
+  },
+  "en": {
+    "nombre": "Pasta with Genovese pesto",
+    "intro": "Pasta with a raw sauce of basil, pine nuts, garlic, parmesan and olive oil, bound with pasta water; the dish of Liguria.",
+    "ingredientes": [
+      "2 cups tightly packed basil leaves (60 g)",
+      "1/3 cup pine nuts (40 g)",
+      "1 garlic clove",
+      "60 g finely grated parmesan",
+      "20 g grated pecorino",
+      "1/2 cup extra virgin olive oil",
+      "1/4 teaspoon salt for the pesto",
+      "400 g short pasta (trofie, fusilli) or spaghetti",
+      "1 tablespoon salt for the water",
+      "4 liters water"
+    ],
+    "pasos": [
+      "Toast the pine nuts in a dry skillet over medium-low heat 3 to 4 minutes, stirring, until barely golden. Let cool: hot, they darken the pesto.",
+      "Wash and dry the basil very well; water makes it runny. Use leaves only, no stems.",
+      "Blend or process the garlic, pine nuts and salt into a paste. Add the basil and half the oil and pulse briefly, scraping the sides, without letting it heat up: blade heat darkens and embitters it.",
+      "Transfer to a bowl and stir in the cheeses and the rest of the oil by hand into a thick, bright green sauce.",
+      "Boil the water with the salt and cook the pasta 1 minute less than the package says. Save 1 cup of the cooking water before draining.",
+      "In a large bowl, off the heat, toss the pasta with the pesto and 3 to 5 tablespoons of pasta water, until the sauce is creamy and coats every piece. Never heat pesto in the pan: it darkens and loses aroma. Serve with more parmesan."
+    ],
+    "notas": "To keep it from oxidizing, cover stored pesto with a thin layer of oil: it keeps 5 days in the fridge and 3 months frozen (without the cheese; add it when using). In Liguria, diced potato and green beans are boiled with the pasta. Walnuts instead of pine nuts make it more affordable."
+  }
+}

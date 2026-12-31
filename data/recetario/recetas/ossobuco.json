@@ -1,0 +1,81 @@
+{
+  "id": "ossobuco",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 150,
+  "imagen": "data/recetario/fotos/ossobuco.webp",
+  "foto": {
+    "autor": "juantiagues",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Osobuco_-_2010-10-20_2.jpg"
+  },
+  "es": {
+    "nombre": "Ossobuco a la milanesa",
+    "intro": "Rodajas de chamorro de ternera con su tuétano, cocidas lentamente en vino blanco, caldo y verduras hasta que se separan del hueso, terminadas con gremolata de limón; el plato de Milán.",
+    "ingredientes": [
+      "4 rodajas de chamorro de ternera de 4 cm de grosor (unos 1.4 kg)",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "1/3 de taza de harina",
+      "3 cucharadas de aceite de oliva",
+      "30 g de mantequilla",
+      "1 cebolla picada fina",
+      "1 zanahoria picada fina",
+      "1 rama de apio picada fina",
+      "2 dientes de ajo picados",
+      "1 taza de vino blanco",
+      "1 taza de jitomate pelado picado",
+      "1 1/2 tazas de caldo de res",
+      "2 hojas de laurel",
+      "1 cucharada de ralladura de limón",
+      "3 cucharadas de perejil picado fino",
+      "1 diente de ajo picado muy fino para la gremolata"
+    ],
+    "pasos": [
+      "Haz 2 o 3 cortes pequeños en la membrana que rodea cada rodaja: así no se curvan al cocerse. Átalas con hilo alrededor para que la carne no se separe del hueso. Sazona con la sal y la pimienta y pásalas por harina, sacudiendo el exceso.",
+      "Calienta el aceite en una olla ancha a fuego medio-alto y dora las rodajas 4 a 5 minutos por lado, hasta que tengan una costra dorada. Sácalas.",
+      "Baja a fuego medio, añade la mantequilla, la cebolla, la zanahoria y el apio y cocina 8 minutos, hasta que estén suaves. Agrega el ajo 1 minuto. Vierte el vino y raspa el fondo; deja reducir a la mitad, 3 minutos.",
+      "Añade el jitomate, el caldo y el laurel, y regresa la carne en una sola capa, con el tuétano hacia arriba: el líquido debe llegar a dos tercios de su altura. Tapa y cocina a fuego muy bajo 1 hora y 45 minutos a 2 horas, volteándolas con cuidado a la mitad, hasta que la carne se separe del hueso con un tenedor.",
+      "Mezcla la ralladura, el perejil y el ajo para la gremolata.",
+      "Saca las rodajas, quita el hilo y, si la salsa está aguada, redúcela 5 minutos sin tapa. Sirve con la salsa, la gremolata espolvoreada encima y risotto a la milanesa o puré. El tuétano se come con una cucharita."
+    ],
+    "notas": "La gremolata cruda al final es lo que le da frescura a un guiso tan rico: no la omitas. Si queda dura, le falta tiempo. Está aún mejor al día siguiente; se conserva 3 días en la nevera y 3 meses congelado. En horno, a 160 °C el mismo tiempo."
+  },
+  "en": {
+    "nombre": "Ossobuco alla milanese",
+    "intro": "Veal shank slices with their marrow, slowly braised in white wine, broth and vegetables until they come off the bone, finished with lemon gremolata; the dish of Milan.",
+    "ingredientes": [
+      "4 veal shank slices, 4 cm thick (about 1.4 kg)",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "1/3 cup flour",
+      "3 tablespoons olive oil",
+      "30 g butter",
+      "1 onion, finely chopped",
+      "1 carrot, finely chopped",
+      "1 celery stalk, finely chopped",
+      "2 garlic cloves, chopped",
+      "1 cup white wine",
+      "1 cup chopped peeled tomato",
+      "1 1/2 cups beef broth",
+      "2 bay leaves",
+      "1 tablespoon grated lemon zest",
+      "3 tablespoons finely chopped parsley",
+      "1 garlic clove, very finely chopped for the gremolata"
+    ],
+    "pasos": [
+      "Make 2 or 3 small cuts in the membrane around each slice: this keeps them from curling. Tie string around them so the meat stays on the bone. Season with the salt and pepper and dredge in flour, shaking off the excess.",
+      "Heat the oil in a wide pot over medium-high heat and brown the slices 4 to 5 minutes per side, until golden-crusted. Remove.",
+      "Lower to medium, add the butter, onion, carrot and celery and cook 8 minutes, until soft. Add the garlic 1 minute. Pour in the wine and scrape the bottom; reduce by half, 3 minutes.",
+      "Add the tomato, broth and bay leaves and return the meat in a single layer, marrow side up: the liquid should come two-thirds of the way up. Cover and cook over very low heat 1 hour 45 minutes to 2 hours, turning carefully halfway, until the meat comes off the bone with a fork.",
+      "Mix the zest, parsley and garlic for the gremolata.",
+      "Remove the slices, untie them and, if the sauce is thin, reduce it 5 minutes uncovered. Serve with the sauce, the gremolata sprinkled on top and risotto alla milanese or mashed potatoes. Eat the marrow with a small spoon."
+    ],
+    "notas": "The raw gremolata at the end is what lifts such a rich stew: do not skip it. If it is tough, it needs more time. It is even better the next day; it keeps 3 days in the fridge and 3 months frozen. In the oven, at 160 °C for the same time."
+  }
+}

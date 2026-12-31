@@ -1,0 +1,65 @@
+{
+  "id": "focaccia",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 25,
+  "reposo": 960,
+  "imagen": "data/recetario/fotos/focaccia.webp",
+  "foto": {
+    "autor": "Parkerman & Christie from San Diego, USA",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Rosemary_Focaccia.jpg"
+  },
+  "es": {
+    "nombre": "Focaccia genovesa",
+    "intro": "Pan plano esponjoso y lleno de burbujas, con la base crujiente de aceite de oliva, sal en escamas y romero; el pan de Liguria.",
+    "ingredientes": [
+      "500 g de harina",
+      "400 ml de agua tibia",
+      "1 1/2 cucharaditas de levadura seca (5 g)",
+      "2 cucharaditas de sal (12 g)",
+      "6 cucharadas de aceite de oliva extra virgen",
+      "1 cucharadita de sal en escamas",
+      "2 ramas de romero",
+      "10 jitomates cherry partidos a la mitad (opcional)"
+    ],
+    "pasos": [
+      "Mezcla la harina, el agua, la levadura y la sal en un tazón grande con una cuchara hasta que no quede harina seca: será una masa muy húmeda y pegajosa, así debe ser. Añade 1 cucharada del aceite y mezcla.",
+      "Tapa y deja 30 minutos. Con la mano mojada, toma un lado de la masa, estíralo hacia arriba y dóblalo encima; gira el tazón y repite 4 veces. Haz estos pliegues 3 veces más cada 30 minutos: dan estructura sin amasar.",
+      "Tapa y refrigera de 12 a 24 horas. La fermentación lenta da las burbujas grandes y el sabor.",
+      "Unta un molde de 23 x 33 cm con 3 cucharadas del aceite. Pasa la masa, voltéala para cubrirla de aceite y déjala 2 a 3 horas a temperatura ambiente, hasta que llene el molde y esté inflada y con burbujas. Si no llega a las esquinas, estírala suavemente a la mitad del tiempo.",
+      "Calienta el horno a 230 °C. Con los dedos aceitados, presiona la masa hasta el fondo para hacer hoyuelos por toda la superficie. Rocía el resto del aceite, el romero, los jitomates y la sal en escamas.",
+      "Hornea 22 a 25 minutos, hasta que esté dorada por arriba y crujiente por abajo (levanta una esquina para ver). Déjala 5 minutos en el molde y pásala a una rejilla para que la base no se humedezca."
+    ],
+    "notas": "No le tengas miedo a la masa pegajosa: añadir harina le quita las burbujas. Se conserva 2 días envuelta a temperatura ambiente; recaliéntala 5 minutos en el horno. Congelada en trozos dura 2 meses. Abierta por la mitad es un pan muy bueno para sándwiches."
+  },
+  "en": {
+    "nombre": "Genovese focaccia",
+    "intro": "A fluffy flatbread full of bubbles, with an olive oil crisp base, flaky salt and rosemary; the bread of Liguria.",
+    "ingredientes": [
+      "500 g flour",
+      "400 ml warm water",
+      "1 1/2 teaspoons active dry yeast (5 g)",
+      "2 teaspoons salt (12 g)",
+      "6 tablespoons extra virgin olive oil",
+      "1 teaspoon flaky salt",
+      "2 sprigs rosemary",
+      "10 cherry tomatoes, halved (optional)"
+    ],
+    "pasos": [
+      "Mix the flour, water, yeast and salt in a large bowl with a spoon until no dry flour remains: it will be a very wet, sticky dough, as it should be. Add 1 tablespoon of the oil and mix.",
+      "Cover and leave 30 minutes. With a wet hand, grab one side of the dough, stretch it up and fold it over; turn the bowl and repeat 4 times. Do these folds 3 more times every 30 minutes: they build structure without kneading.",
+      "Cover and refrigerate 12 to 24 hours. Slow fermentation gives the big bubbles and flavor.",
+      "Coat a 23 x 33 cm pan with 3 tablespoons of the oil. Turn the dough in, flip it to coat in oil and leave 2 to 3 hours at room temperature, until it fills the pan and is puffy and bubbly. If it does not reach the corners, gently stretch it halfway through.",
+      "Heat the oven to 230 °C. With oiled fingers, press down to the bottom to make dimples all over. Drizzle the rest of the oil, rosemary, tomatoes and flaky salt.",
+      "Bake 22 to 25 minutes, until golden on top and crisp underneath (lift a corner to check). Leave 5 minutes in the pan and move to a rack so the base stays crisp."
+    ],
+    "notas": "Do not fear the sticky dough: adding flour kills the bubbles. It keeps 2 days wrapped at room temperature; reheat 5 minutes in the oven. Frozen in pieces it lasts 2 months. Split in half it makes great sandwich bread."
+  }
+}
