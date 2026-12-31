@@ -1,0 +1,77 @@
+{
+  "id": "panzanella",
+  "cocina": "italiana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 10,
+  "reposo": 20,
+  "imagen": "data/recetario/fotos/panzanella.webp",
+  "foto": {
+    "autor": "Glen MacLarty",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Panzanella_of_sorts.jpg"
+  },
+  "es": {
+    "nombre": "Panzanella toscana",
+    "intro": "Ensalada de pan tostado con jitomate maduro, pepino, cebolla morada y albahaca, que absorbe el jugo del jitomate y el aderezo; la ensalada de verano de la Toscana.",
+    "ingredientes": [
+      "250 g de pan rústico o baguette del día anterior en cubos de 2.5 cm",
+      "4 cucharadas de aceite de oliva para el pan",
+      "1/4 de cucharadita de sal para el pan",
+      "700 g de jitomates maduros en trozos",
+      "1 cucharadita de sal para el jitomate",
+      "1 pepino en medias lunas",
+      "1/2 cebolla morada en plumas finas",
+      "1 cucharada de alcaparras",
+      "12 hojas de albahaca",
+      "2 cucharadas de vinagre de vino tinto",
+      "1 diente de ajo picado muy fino",
+      "1/2 cucharadita de mostaza",
+      "1/4 de taza de aceite de oliva extra virgen",
+      "1/4 de cucharadita de pimienta"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C. Mezcla el pan con el aceite y la sal, extiéndelo en una charola y hornea 10 a 12 minutos, moviéndolo a la mitad, hasta que esté dorado y crujiente por fuera pero algo suave por dentro. Déjalo enfriar.",
+      "Pon los jitomates en un colador sobre un tazón, mezcla con la sal y deja 15 minutos: soltarán un jugo muy sabroso que será la base del aderezo.",
+      "Remoja la cebolla en agua fría 10 minutos para suavizar su sabor y escúrrela.",
+      "Bate el jugo del jitomate con el vinagre, el ajo, la mostaza, el aceite y la pimienta.",
+      "En un tazón grande, mezcla el pan, el jitomate, el pepino, la cebolla, las alcaparras y la albahaca en trozos. Añade el aderezo y mezcla bien.",
+      "Deja reposar 15 a 20 minutos antes de servir, para que el pan absorba el jugo y se ablande un poco por fuera sin deshacerse."
+    ],
+    "notas": "Es la manera toscana de aprovechar el pan duro: el pan fresco se vuelve papilla. Solo vale la pena con jitomate maduro de temporada. Con mozzarella, atún o anchoas queda como plato único. No se guarda: el pan se empapa."
+  },
+  "en": {
+    "nombre": "Tuscan panzanella",
+    "intro": "A salad of toasted bread with ripe tomato, cucumber, red onion and basil that soaks up the tomato juice and dressing; the summer salad of Tuscany.",
+    "ingredientes": [
+      "250 g day-old rustic bread or baguette, in 2.5 cm cubes",
+      "4 tablespoons olive oil for the bread",
+      "1/4 teaspoon salt for the bread",
+      "700 g ripe tomatoes, in chunks",
+      "1 teaspoon salt for the tomato",
+      "1 cucumber, in half-moons",
+      "1/2 red onion, thinly sliced",
+      "1 tablespoon capers",
+      "12 basil leaves",
+      "2 tablespoons red wine vinegar",
+      "1 garlic clove, very finely chopped",
+      "1/2 teaspoon mustard",
+      "1/4 cup extra virgin olive oil",
+      "1/4 teaspoon pepper"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C. Toss the bread with the oil and salt, spread on a tray and bake 10 to 12 minutes, stirring halfway, until golden and crisp outside but a bit soft inside. Let cool.",
+      "Put the tomatoes in a colander over a bowl, toss with the salt and leave 15 minutes: they release a very flavorful juice that becomes the base of the dressing.",
+      "Soak the onion in cold water 10 minutes to mellow it and drain.",
+      "Whisk the tomato juice with the vinegar, garlic, mustard, oil and pepper.",
+      "In a large bowl, toss the bread, tomato, cucumber, onion, capers and torn basil. Add the dressing and toss well.",
+      "Rest 15 to 20 minutes before serving, so the bread soaks up the juice and softens a little outside without falling apart."
+    ],
+    "notas": "It is the Tuscan way to use stale bread: fresh bread turns to mush. Only worth making with ripe, in-season tomatoes. With mozzarella, tuna or anchovies it makes a full meal. It does not keep: the bread gets soggy."
+  }
+}

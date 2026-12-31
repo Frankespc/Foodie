@@ -1,0 +1,66 @@
+{
+  "id": "penne-arrabbiata",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 25,
+  "es": {
+    "nombre": "Penne all'arrabbiata",
+    "intro": "Pasta romana «enojada»: salsa de jitomate con mucho ajo y chile, sin queso o con muy poco.",
+    "ingredientes": [
+      "400 g de penne rigate",
+      "4 cucharadas de aceite de oliva",
+      "4 dientes de ajo en láminas",
+      "1 cucharadita de chile en hojuelas (o 2 chiles de árbol secos desmoronados)",
+      "800 g de jitomate triturado",
+      "1/2 cucharadita de sal",
+      "1 cucharada de sal gruesa para el agua",
+      "3 cucharadas de perejil picado",
+      "30 g de queso pecorino rallado (opcional)"
+    ],
+    "pasos": [
+      "En una sartén amplia, calienta el aceite con el ajo y el chile a fuego medio-bajo. Cocina 3 minutos moviendo: el ajo debe quedar dorado pálido y el aceite teñirse de rojo. Si el ajo se oscurece, amarga: empieza de nuevo.",
+      "Agrega el jitomate y la sal. Cocina a fuego medio 15 a 20 minutos, moviendo de vez en cuando, hasta que la salsa espese, deje de verse aguada y el aceite brille en la superficie.",
+      "Mientras, cuece el penne en 4 litros de agua hirviendo con la sal gruesa, 1 minuto menos de lo que indica el paquete. Reserva 1 taza del agua de cocción.",
+      "Pasa el penne a la sartén y mezcla 1 a 2 minutos a fuego alto, agregando agua de la pasta a chorritos, hasta que la salsa se pegue a cada pieza y entre en las rayas.",
+      "Prueba el picante: si quieres más, añade una pizca de chile ahora, no al final del todo, para que se reparta.",
+      "Apaga, añade el perejil y sirve de inmediato, con un poco de pecorino si lo usas."
+    ],
+    "notas": "El penne «rigate» (con rayas) retiene mejor la salsa que el liso. El picante del chile en hojuelas varía mucho entre marcas: empieza con la mitad la primera vez. La salsa se guarda 4 días en el refrigerador."
+  },
+  "en": {
+    "nombre": "Penne all'arrabbiata",
+    "intro": "Roman \"angry\" pasta: tomato sauce with plenty of garlic and chili, with little or no cheese.",
+    "ingredientes": [
+      "400 g penne rigate",
+      "4 tablespoons olive oil",
+      "4 garlic cloves, sliced",
+      "1 teaspoon chili flakes (or 2 crumbled dried árbol chiles)",
+      "800 g crushed tomato",
+      "1/2 teaspoon salt",
+      "1 tablespoon coarse salt for the water",
+      "3 tablespoons chopped parsley",
+      "30 g grated pecorino cheese (optional)"
+    ],
+    "pasos": [
+      "In a wide skillet, warm the oil with the garlic and chili over medium-low heat. Cook 3 minutes, stirring: the garlic should be pale gold and the oil tinted red. If the garlic darkens it turns bitter: start over.",
+      "Add the tomato and salt. Cook over medium heat 15 to 20 minutes, stirring now and then, until the sauce thickens, no longer looks watery and the oil shines on the surface.",
+      "Meanwhile, cook the penne in 4 liters of boiling water with the coarse salt, 1 minute less than the package says. Save 1 cup of the cooking water.",
+      "Move the penne into the skillet and toss 1 to 2 minutes over high heat, adding pasta water a splash at a time, until the sauce clings to every piece and gets into the ridges.",
+      "Taste for heat: if you want more, add a pinch of chili now, not at the very end, so it spreads.",
+      "Turn off the heat, add the parsley and serve right away, with a little pecorino if using."
+    ],
+    "notas": "Penne \"rigate\" (ridged) holds sauce better than smooth penne. The heat of chili flakes varies a lot by brand: start with half the first time. The sauce keeps 4 days in the fridge."
+  },
+  "imagen": "data/recetario/fotos/penne-arrabbiata.webp",
+  "foto": {
+    "autor": "Benoît Prieur",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Penne_all%27arrabbiata_-_Pizzeria_Bella_Italia_(Cr%C3%A9pieux-la-Pape).jpg"
+  }
+}

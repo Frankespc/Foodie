@@ -1,0 +1,67 @@
+{
+  "id": "biscotti",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 30,
+  "prep": 20,
+  "coccion": 45,
+  "reposo": 15,
+  "es": {
+    "nombre": "Biscotti de almendra (cantucci)",
+    "intro": "Galletas toscanas horneadas dos veces, secas y crujientes, con almendras enteras. Para mojar en café o en vino dulce.",
+    "ingredientes": [
+      "2 1/4 tazas de harina (280 g)",
+      "3/4 de taza de azúcar (150 g)",
+      "1 cucharadita de polvo para hornear",
+      "1 pizca de sal",
+      "3 huevos",
+      "1 cucharadita de extracto de vainilla",
+      "Ralladura de 1 naranja",
+      "1 1/4 tazas de almendras enteras con piel (180 g)",
+      "1 cucharada de harina para la mesa"
+    ],
+    "pasos": [
+      "Precalienta el horno a 180 °C y cubre una charola con papel para hornear. Tuesta las almendras en otra charola 8 minutos, hasta que huelan y estén apenas doradas por dentro; déjalas enfriar.",
+      "En un tazón mezcla la harina, el azúcar, el polvo para hornear y la sal. En otro, bate los huevos con la vainilla y la ralladura de naranja.",
+      "Vierte los huevos sobre la harina y mezcla con una espátula hasta formar una masa pegajosa. Añade las almendras y mezcla con las manos enharinadas: no amases de más o los biscotti quedan duros en lugar de crujientes.",
+      "Sobre la mesa enharinada, divide la masa en 2 y forma 2 troncos de 5 cm de ancho y 2 cm de alto. Ponlos en la charola separados 8 cm, porque se extienden.",
+      "Hornea 25 minutos, hasta que estén dorados, firmes al tocarlos y con grietas finas encima. Déjalos enfriar 15 minutos y baja el horno a 160 °C.",
+      "Corta los troncos en diagonal en rebanadas de 1.5 cm con un cuchillo de sierra, en un solo movimiento firme. Acomódalas acostadas y hornea 10 minutos, voltea y hornea 8 a 10 minutos más, hasta que estén secas y doradas por ambos lados. Se terminan de endurecer al enfriarse."
+    ],
+    "notas": "Si se desmoronan al cortarlos, les faltó reposo o el cuchillo no tiene sierra. Se guardan 1 mes en un frasco cerrado. Puedes cambiar la naranja por anís o la almendra por pistache y chispas de chocolate."
+  },
+  "en": {
+    "nombre": "Almond biscotti (cantucci)",
+    "intro": "Tuscan cookies baked twice, dry and crunchy, with whole almonds. For dipping in coffee or sweet wine.",
+    "ingredientes": [
+      "2 1/4 cups flour (280 g)",
+      "3/4 cup sugar (150 g)",
+      "1 teaspoon baking powder",
+      "1 pinch of salt",
+      "3 eggs",
+      "1 teaspoon vanilla extract",
+      "Zest of 1 orange",
+      "1 1/4 cups whole skin-on almonds (180 g)",
+      "1 tablespoon flour for the counter"
+    ],
+    "pasos": [
+      "Preheat the oven to 180 °C and line a baking sheet with parchment. Toast the almonds on another sheet 8 minutes, until fragrant and barely golden inside; let them cool.",
+      "In a bowl mix the flour, sugar, baking powder and salt. In another, beat the eggs with the vanilla and orange zest.",
+      "Pour the eggs over the flour and mix with a spatula into a sticky dough. Add the almonds and mix with floured hands: do not overwork it or the biscotti turn hard instead of crisp.",
+      "On the floured counter, divide the dough in 2 and shape 2 logs 5 cm wide and 2 cm tall. Place them on the sheet 8 cm apart, because they spread.",
+      "Bake 25 minutes, until golden, firm to the touch and finely cracked on top. Let them cool 15 minutes and lower the oven to 160 °C.",
+      "Slice the logs on the diagonal into 1.5 cm slices with a serrated knife, in one firm motion. Lay them flat and bake 10 minutes, flip and bake 8 to 10 more, until dry and golden on both sides. They finish hardening as they cool."
+    ],
+    "notas": "If they crumble when cut, they needed more rest or the knife is not serrated. They keep 1 month in a closed jar. You can swap the orange for anise or the almonds for pistachios and chocolate chips."
+  },
+  "imagen": "data/recetario/fotos/biscotti.webp",
+  "foto": {
+    "autor": "Matteo Bertini",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:I_cantuccini.jpg"
+  }
+}

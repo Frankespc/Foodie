@@ -1,0 +1,82 @@
+{
+  "id": "pollo-cacciatore",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 60,
+  "imagen": "data/recetario/fotos/pollo-cacciatore.webp",
+  "foto": {
+    "autor": "Evan Joshua Swigart (TheCulinaryGeek)",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_cacciatore_(cropped).jpg"
+  },
+  "es": {
+    "nombre": "Pollo a la cazadora (cacciatore)",
+    "intro": "Piezas de pollo doradas y guisadas lentamente con jitomate, pimiento, champiñones, vino, aceitunas y romero; el guiso rústico del campo italiano.",
+    "ingredientes": [
+      "1.2 kg de muslos y piernas de pollo con piel y hueso",
+      "1 1/2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "1/4 de taza de harina",
+      "3 cucharadas de aceite de oliva",
+      "1 cebolla en plumas",
+      "1 pimiento rojo en tiras",
+      "200 g de champiñones en láminas",
+      "4 dientes de ajo picados",
+      "1/2 taza de vino tinto o blanco",
+      "1 lata de jitomate pelado picado (400 g)",
+      "1/2 taza de caldo de pollo",
+      "1 rama de romero",
+      "1 cucharadita de orégano seco",
+      "1/3 de taza de aceitunas negras",
+      "1 cucharada de alcaparras",
+      "2 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Seca el pollo con papel, sazónalo con la sal y la pimienta y pásalo por harina, sacudiendo el exceso.",
+      "Calienta el aceite en una olla ancha a fuego medio-alto y dora el pollo con la piel hacia abajo 6 a 8 minutos, sin moverlo, hasta que la piel esté dorada y crujiente; voltéalo y dora 3 minutos más. Sácalo.",
+      "Quita parte de la grasa dejando 2 cucharadas. Cocina la cebolla, el pimiento y los champiñones 8 minutos a fuego medio, hasta que estén suaves y los champiñones hayan soltado su agua. Añade el ajo 1 minuto.",
+      "Vierte el vino y raspa el fondo; deja reducir 2 minutos. Añade el jitomate, el caldo, el romero y el orégano.",
+      "Regresa el pollo con la piel hacia arriba, sin cubrirla con la salsa para que no se ablande. Tapa y cocina a fuego bajo 30 minutos; destapa, añade las aceitunas y las alcaparras y cocina 10 a 15 minutos más, hasta que el pollo esté suave y llegue a 74 °C junto al hueso y la salsa espese.",
+      "Saca el romero, prueba de sal y sirve con perejil, acompañado de pan, polenta o pasta."
+    ],
+    "notas": "La carne oscura con hueso aguanta el guiso sin secarse; con pechuga, reduce el tiempo a 20 minutos. Está mejor al día siguiente; se conserva 4 días en la nevera y 3 meses congelado."
+  },
+  "en": {
+    "nombre": "Chicken cacciatore",
+    "intro": "Chicken pieces browned and slowly braised with tomato, pepper, mushrooms, wine, olives and rosemary; the rustic stew of the Italian countryside.",
+    "ingredientes": [
+      "1.2 kg bone-in, skin-on chicken thighs and drumsticks",
+      "1 1/2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "1/4 cup flour",
+      "3 tablespoons olive oil",
+      "1 onion, thinly sliced",
+      "1 red bell pepper, in strips",
+      "200 g mushrooms, sliced",
+      "4 garlic cloves, chopped",
+      "1/2 cup red or white wine",
+      "1 can chopped peeled tomatoes (400 g)",
+      "1/2 cup chicken broth",
+      "1 sprig rosemary",
+      "1 teaspoon dried oregano",
+      "1/3 cup black olives",
+      "1 tablespoon capers",
+      "2 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "Pat the chicken dry, season with the salt and pepper and dredge in flour, shaking off the excess.",
+      "Heat the oil in a wide pot over medium-high heat and brown the chicken skin side down 6 to 8 minutes, without moving it, until the skin is golden and crisp; flip and brown 3 minutes more. Remove.",
+      "Pour off some fat, leaving 2 tablespoons. Cook the onion, pepper and mushrooms 8 minutes over medium heat, until soft and the mushrooms have released their water. Add the garlic 1 minute.",
+      "Pour in the wine and scrape the bottom; reduce 2 minutes. Add the tomato, broth, rosemary and oregano.",
+      "Return the chicken skin side up, without covering the skin with sauce so it stays crisp. Cover and cook over low heat 30 minutes; uncover, add the olives and capers and cook 10 to 15 minutes more, until the chicken is tender and reaches 74 °C near the bone and the sauce thickens.",
+      "Remove the rosemary, taste for salt and serve with parsley, alongside bread, polenta or pasta."
+    ],
+    "notas": "Bone-in dark meat stands up to braising without drying; with breast, cut the time to 20 minutes. It is better the next day; it keeps 4 days in the fridge and 3 months frozen."
+  }
+}

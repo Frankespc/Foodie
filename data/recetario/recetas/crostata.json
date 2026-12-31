@@ -1,0 +1,71 @@
+{
+  "id": "crostata",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 25,
+  "coccion": 35,
+  "reposo": 60,
+  "es": {
+    "nombre": "Crostata de mermelada",
+    "intro": "Tarta italiana casera de masa quebrada de mantequilla con limón, rellena de mermelada y cubierta con tiras en enrejado.",
+    "ingredientes": [
+      "2 tazas de harina (250 g)",
+      "1/2 taza de azúcar (100 g)",
+      "1 pizca de sal",
+      "1 cucharadita de polvo para hornear",
+      "125 g de mantequilla fría en cubos",
+      "1 huevo",
+      "1 yema",
+      "Ralladura de 1 limón amarillo",
+      "1 1/2 tazas de mermelada de chabacano o de frutos rojos (unos 450 g)",
+      "1 cucharada de leche para barnizar",
+      "1 cucharadita de mantequilla para el molde"
+    ],
+    "pasos": [
+      "Mezcla la harina, el azúcar, la sal y el polvo para hornear. Añade la mantequilla y frota con la punta de los dedos hasta que parezca arena gruesa, sin trozos más grandes que un chícharo.",
+      "Agrega el huevo, la yema y la ralladura y junta rápido hasta formar una masa lisa; no la amases, solo lo justo para que se una. Si está muy suave, refrigérala; si se desmorona, añade 1 cucharada de agua fría. Forma un disco, envuélvelo y refrigera 1 hora.",
+      "Precalienta el horno a 180 °C y engrasa un molde de tarta de 24 cm. Reserva 1/3 de la masa. Estira el resto entre dos hojas de papel para hornear a 4 mm de grosor y forra el molde, cubriendo también las paredes. Pica el fondo con un tenedor.",
+      "Unta la mermelada en una capa pareja. Si está muy espesa, caliéntala 30 segundos para extenderla mejor.",
+      "Estira la masa reservada, corta tiras de 1.5 cm y colócalas encima en diagonal formando un enrejado; presiona los extremos contra la orilla. Barniza las tiras con la leche.",
+      "Hornea 30 a 35 minutos, hasta que la masa esté dorada y la mermelada burbujee entre las tiras. Deja enfriar por completo en el molde antes de desmoldar: caliente, la mermelada está líquida y la masa se rompe."
+    ],
+    "notas": "Usa una mermelada espesa y de buena calidad: si es muy líquida, se sale y empapa la masa. Se guarda 4 días tapada a temperatura ambiente. También se rellena con crema de avellana y chocolate o con crema pastelera y fruta."
+  },
+  "en": {
+    "nombre": "Jam crostata",
+    "intro": "A homemade Italian tart of lemony butter shortcrust, filled with jam and topped with a lattice.",
+    "ingredientes": [
+      "2 cups flour (250 g)",
+      "1/2 cup sugar (100 g)",
+      "1 pinch of salt",
+      "1 teaspoon baking powder",
+      "125 g cold butter, cubed",
+      "1 egg",
+      "1 egg yolk",
+      "Zest of 1 lemon",
+      "1 1/2 cups apricot or mixed berry jam (about 450 g)",
+      "1 tablespoon milk for brushing",
+      "1 teaspoon butter for the pan"
+    ],
+    "pasos": [
+      "Mix the flour, sugar, salt and baking powder. Add the butter and rub it in with your fingertips until it looks like coarse sand, with no pieces larger than a pea.",
+      "Add the egg, yolk and zest and quickly bring it together into a smooth dough; do not knead it, just enough to hold. If it is very soft, chill it; if it crumbles, add 1 tablespoon of cold water. Shape a disc, wrap it and refrigerate 1 hour.",
+      "Preheat the oven to 180 °C and grease a 24 cm tart pan. Set aside 1/3 of the dough. Roll the rest between two sheets of parchment to 4 mm thick and line the pan, covering the sides too. Prick the base with a fork.",
+      "Spread the jam in an even layer. If it is very thick, warm it 30 seconds so it spreads better.",
+      "Roll out the reserved dough, cut 1.5 cm strips and lay them diagonally on top in a lattice; press the ends against the edge. Brush the strips with the milk.",
+      "Bake 30 to 35 minutes, until the crust is golden and the jam bubbles between the strips. Let it cool completely in the pan before unmolding: hot, the jam is runny and the crust breaks."
+    ],
+    "notas": "Use a thick, good-quality jam: if it is very runny, it leaks and soaks the crust. It keeps 4 days covered at room temperature. It can also be filled with chocolate hazelnut spread or with pastry cream and fruit."
+  },
+  "imagen": "data/recetario/fotos/crostata.webp",
+  "foto": {
+    "autor": "ilaria",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Crostata_limone_e_zenzero_3.jpg"
+  }
+}

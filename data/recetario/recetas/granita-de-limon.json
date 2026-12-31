@@ -1,0 +1,58 @@
+{
+  "id": "granita-de-limon",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 240,
+  "es": {
+    "nombre": "Granita siciliana de limón",
+    "intro": "Hielo raspado de limón, fresco y ácido, que se forma raspando con un tenedor mientras se congela. Solo lleva agua, azúcar y limón.",
+    "ingredientes": [
+      "2 tazas de agua (500 ml)",
+      "3/4 de taza de azúcar (150 g)",
+      "Ralladura de 2 limones amarillos",
+      "1 taza de jugo de limón amarillo recién exprimido (unos 6 limones)",
+      "Hojas de hierbabuena para servir"
+    ],
+    "pasos": [
+      "Calienta el agua con el azúcar y la ralladura a fuego medio, moviendo, hasta que el azúcar se disuelva por completo y el agua se vea transparente, unos 3 minutos. No necesita hervir.",
+      "Retira del fuego, añade el jugo de limón y deja enfriar 20 minutos. Cuela para quitar la ralladura, si prefieres una granita más fina.",
+      "Vierte en un recipiente metálico o de vidrio poco profundo (unos 20 × 30 cm), para que la capa tenga 2 a 3 cm. Mételo al congelador.",
+      "A los 45 minutos, cuando las orillas empiecen a congelarse, ráspalas con un tenedor hacia el centro y mezcla bien.",
+      "Repite cada 30 minutos durante unas 3 horas, raspando todo el contenido, hasta que la granita sea un hielo esponjoso de cristales sueltos y sin bloques duros.",
+      "Sirve de inmediato en vasos fríos con hojas de hierbabuena. Si se endureció en el congelador, déjala 5 minutos fuera y vuelve a rasparla."
+    ],
+    "notas": "Si no raspas con frecuencia, se forma un bloque de hielo: entonces rómpelo en trozos y pásalo unos segundos por la licuadora. En Sicilia se desayuna con un brioche. Se guarda 1 semana congelada; ráspala antes de servir."
+  },
+  "en": {
+    "nombre": "Sicilian lemon granita",
+    "intro": "A fresh, tart lemon shaved ice, formed by scraping with a fork as it freezes. It is just water, sugar and lemon.",
+    "ingredientes": [
+      "2 cups water (500 ml)",
+      "3/4 cup sugar (150 g)",
+      "Zest of 2 lemons",
+      "1 cup freshly squeezed lemon juice (about 6 lemons)",
+      "Mint leaves to serve"
+    ],
+    "pasos": [
+      "Heat the water with the sugar and zest over medium heat, stirring, until the sugar dissolves completely and the water looks clear, about 3 minutes. It does not need to boil.",
+      "Remove from the heat, add the lemon juice and let it cool 20 minutes. Strain out the zest if you prefer a finer granita.",
+      "Pour into a shallow metal or glass dish (about 20 × 30 cm), so the layer is 2 to 3 cm deep. Put it in the freezer.",
+      "After 45 minutes, when the edges start to freeze, scrape them toward the center with a fork and mix well.",
+      "Repeat every 30 minutes for about 3 hours, scraping everything, until the granita is fluffy ice with loose crystals and no hard blocks.",
+      "Serve right away in chilled glasses with mint leaves. If it hardened in the freezer, leave it out 5 minutes and scrape it again."
+    ],
+    "notas": "If you do not scrape often, it turns into a block of ice: break it into pieces and pulse it a few seconds in the blender. In Sicily it is eaten for breakfast with a brioche. It keeps 1 week frozen; scrape it before serving."
+  },
+  "imagen": "data/recetario/fotos/granita-de-limon.webp",
+  "foto": {
+    "autor": "DinaBenedettoFerrandina",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Granita_Siciliana_al_Limone.jpg"
+  }
+}

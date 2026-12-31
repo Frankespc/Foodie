@@ -1,0 +1,80 @@
+{
+  "id": "pasta-e-fagioli",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/pasta-e-fagioli.webp",
+  "foto": {
+    "autor": "Spinoziano",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_e_fagioli_cannellini.jpg"
+  },
+  "es": {
+    "nombre": "Pasta e fagioli",
+    "intro": "Sopa espesa de frijol y pasta pequeña con jitomate, romero y ajo, en parte licuada para que quede cremosa; la comida humilde y reconfortante de toda Italia.",
+    "ingredientes": [
+      "3 cucharadas de aceite de oliva",
+      "100 g de panceta o tocino picado",
+      "1 cebolla picada",
+      "1 zanahoria picada fina",
+      "1 rama de apio picada fina",
+      "3 dientes de ajo picados",
+      "1 rama de romero",
+      "1/4 de cucharadita de hojuelas de chile",
+      "2 cucharadas de pasta de tomate",
+      "2 latas de frijol blanco escurrido (800 g)",
+      "1.2 litros de caldo de pollo o caldo de verduras",
+      "1 corteza de queso parmesano (opcional)",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "150 g de pasta pequeña (ditalini, coditos)",
+      "40 g de queso parmesano rallado"
+    ],
+    "pasos": [
+      "Calienta 2 cucharadas del aceite en una olla a fuego medio y cocina la panceta 5 minutos, hasta que suelte la grasa y empiece a dorarse.",
+      "Añade la cebolla, la zanahoria y el apio y cocina 8 minutos, hasta que estén suaves. Agrega el ajo, el romero y el chile 1 minuto, y la pasta de tomate 1 minuto más, moviendo.",
+      "Añade el frijol, el caldo, la corteza de queso, la sal y la pimienta. Cuando hierva, baja el fuego y cocina 15 minutos.",
+      "Saca el romero y la corteza. Toma 2 tazas de la sopa, licúalas y regrésalas a la olla: así se vuelve cremosa sin crema.",
+      "Sube a fuego medio, añade la pasta y cocina 8 a 10 minutos, moviendo seguido para que no se pegue, hasta que esté al dente. Debe quedar espesa, casi como un guiso; si se espesa demasiado, añade agua caliente. Prueba de sal.",
+      "Sirve con el parmesano y un hilo de aceite de oliva crudo."
+    ],
+    "notas": "Con frijol seco, remoja 250 g toda la noche y cuécelo 1 hora antes de empezar. La pasta sigue absorbiendo caldo: al recalentar, añade agua. Se conserva 4 días en la nevera. Sin panceta y con caldo de verduras queda vegetariana."
+  },
+  "en": {
+    "nombre": "Pasta e fagioli",
+    "intro": "A thick bean and small pasta soup with tomato, rosemary and garlic, partly blended so it is creamy; the humble, comforting meal of all Italy.",
+    "ingredientes": [
+      "3 tablespoons olive oil",
+      "100 g pancetta or bacon, chopped",
+      "1 onion, chopped",
+      "1 carrot, finely chopped",
+      "1 celery stalk, finely chopped",
+      "3 garlic cloves, chopped",
+      "1 sprig rosemary",
+      "1/4 teaspoon chili flakes",
+      "2 tablespoons tomato paste",
+      "2 cans white beans, drained (800 g)",
+      "1.2 liters chicken or vegetable broth",
+      "1 parmesan rind (optional)",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "150 g small pasta (ditalini, elbows)",
+      "40 g grated parmesan"
+    ],
+    "pasos": [
+      "Heat 2 tablespoons of the oil in a pot over medium heat and cook the pancetta 5 minutes, until it renders its fat and starts to brown.",
+      "Add the onion, carrot and celery and cook 8 minutes, until soft. Add the garlic, rosemary and chili 1 minute, and the tomato paste 1 minute more, stirring.",
+      "Add the beans, broth, parmesan rind, salt and pepper. Once boiling, lower the heat and simmer 15 minutes.",
+      "Remove the rosemary and rind. Take 2 cups of the soup, blend them and return to the pot: this makes it creamy without cream.",
+      "Raise to medium, add the pasta and cook 8 to 10 minutes, stirring often so it does not stick, until al dente. It should be thick, almost a stew; if too thick, add hot water. Taste for salt.",
+      "Serve with the parmesan and a drizzle of raw olive oil."
+    ],
+    "notas": "With dried beans, soak 250 g overnight and cook 1 hour before starting. The pasta keeps soaking up broth: when reheating, add water. It keeps 4 days in the fridge. Without pancetta and with vegetable broth it is vegetarian."
+  }
+}

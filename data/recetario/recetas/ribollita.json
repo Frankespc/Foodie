@@ -1,0 +1,78 @@
+{
+  "id": "ribollita",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 75,
+  "es": {
+    "nombre": "Ribollita toscana",
+    "intro": "Sopa campesina de Toscana con frijol blanco, verduras, col negra y pan del día anterior, tan espesa que casi se come con tenedor.",
+    "ingredientes": [
+      "5 cucharadas de aceite de oliva",
+      "1 cebolla picada",
+      "2 zanahorias picadas",
+      "2 ramas de apio picadas",
+      "3 dientes de ajo picados",
+      "400 g de jitomate triturado",
+      "300 g de kale (col rizada) o cavolo nero, sin el tallo grueso",
+      "1/4 de col en tiras finas",
+      "2 latas de frijol blanco escurrido (800 g)",
+      "1.5 litros de caldo de verduras",
+      "1 rama de romero",
+      "1 1/2 cucharaditas de sal",
+      "1/4 de cucharadita de pimienta",
+      "200 g de pan rústico del día anterior en rebanadas",
+      "40 g de queso parmesano rallado"
+    ],
+    "pasos": [
+      "En una olla grande, calienta 3 cucharadas de aceite a fuego medio y sofríe la cebolla, la zanahoria y el apio 10 a 12 minutos, moviendo, hasta que estén suaves y la cebolla translúcida, sin dorarse. Añade el ajo y cocina 1 minuto más.",
+      "Agrega el jitomate y cocina 5 minutos, hasta que se oscurezca un poco. Añade el kale picado y la col y mezcla hasta que se marchiten, unos 3 minutos.",
+      "Licúa o aplasta con un tenedor la mitad de los frijoles con 1 taza de caldo hasta tener un puré. Agrega a la olla el puré, los frijoles enteros, el resto del caldo, el romero, la sal y la pimienta.",
+      "Hierve, baja a fuego bajo y cocina tapado 45 minutos, moviendo de vez en cuando, hasta que la col esté muy suave. Retira el romero.",
+      "Tuesta ligeramente el pan. Acomoda capas de pan y sopa en la olla (o en una cazuela), termina con sopa y deja reposar 10 minutos fuera del fuego: el pan se deshace y la sopa queda espesa.",
+      "Sirve en platos hondos con el parmesano y un buen chorro de aceite de oliva crudo por encima."
+    ],
+    "notas": "«Ribollita» significa «recocida»: es aún mejor al día siguiente, recalentada en una sartén con un poco de aceite hasta que se forme una costra en el fondo. Se guarda 4 días en el refrigerador. Sin queso, es vegana."
+  },
+  "en": {
+    "nombre": "Tuscan ribollita",
+    "intro": "A Tuscan peasant soup with white beans, vegetables, black kale and day-old bread, so thick it is almost eaten with a fork.",
+    "ingredientes": [
+      "5 tablespoons olive oil",
+      "1 onion, chopped",
+      "2 carrots, chopped",
+      "2 celery stalks, chopped",
+      "3 garlic cloves, chopped",
+      "400 g crushed tomato",
+      "300 g kale or cavolo nero, thick stems removed",
+      "1/4 cabbage, thinly sliced",
+      "2 cans white beans, drained (800 g)",
+      "1.5 liters vegetable broth",
+      "1 sprig rosemary",
+      "1 1/2 teaspoons salt",
+      "1/4 teaspoon pepper",
+      "200 g day-old rustic bread, sliced",
+      "40 g grated parmesan cheese"
+    ],
+    "pasos": [
+      "In a large pot, heat 3 tablespoons of oil over medium heat and sauté the onion, carrot and celery 10 to 12 minutes, stirring, until soft and the onion is translucent, without browning. Add the garlic and cook 1 more minute.",
+      "Add the tomato and cook 5 minutes, until it darkens a little. Add the chopped kale and the cabbage and stir until wilted, about 3 minutes.",
+      "Blend or mash half the beans with 1 cup of broth into a purée. Add the purée, the whole beans, the rest of the broth, the rosemary, salt and pepper to the pot.",
+      "Bring to a boil, lower to low heat and cook covered 45 minutes, stirring now and then, until the cabbage is very soft. Remove the rosemary.",
+      "Lightly toast the bread. Layer bread and soup in the pot (or a casserole), finish with soup and let it rest 10 minutes off the heat: the bread breaks down and the soup turns thick.",
+      "Serve in deep bowls with the parmesan and a generous drizzle of raw olive oil."
+    ],
+    "notas": "\"Ribollita\" means \"reboiled\": it is even better the next day, reheated in a skillet with a little oil until a crust forms on the bottom. It keeps 4 days in the fridge. Without cheese, it is vegan."
+  },
+  "imagen": "data/recetario/fotos/ribollita.webp",
+  "foto": {
+    "autor": "Ta4e Negodue",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ribollita_Siena.jpg"
+  }
+}

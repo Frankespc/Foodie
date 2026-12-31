@@ -1,0 +1,82 @@
+{
+  "id": "polenta-con-hongos",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/polenta-con-hongos.webp",
+  "foto": {
+    "autor": "Arnaud 25",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Polenta_aux_c%C3%A8pes.jpg"
+  },
+  "es": {
+    "nombre": "Polenta cremosa con hongos",
+    "intro": "Polenta suave con mantequilla y parmesano, cubierta con hongos salteados con ajo, tomillo y vino; un plato del norte de Italia para los días fríos.",
+    "ingredientes": [
+      "1 litro de agua",
+      "1/2 litro de leche",
+      "1 1/2 cucharaditas de sal para la polenta",
+      "1 taza de polenta (sémola de maíz, 170 g)",
+      "40 g de mantequilla para la polenta",
+      "60 g de queso parmesano rallado",
+      "20 g de hongos secos (porcini)",
+      "1/2 taza de agua caliente para los hongos secos",
+      "2 cucharadas de aceite de oliva",
+      "20 g de mantequilla para los hongos",
+      "500 g de champiñones y otros hongos en láminas",
+      "3 dientes de ajo picados",
+      "1 cucharadita de tomillo fresco",
+      "1/4 de taza de vino blanco",
+      "1/2 cucharadita de sal para los hongos",
+      "1/4 de cucharadita de pimienta",
+      "2 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Remoja los hongos secos en el agua caliente 20 minutos. Sácalos, pícalos y cuela el líquido con papel: es un caldo muy sabroso.",
+      "Hierve el agua, la leche y la sal. Añade la polenta en un chorro fino, batiendo sin parar para que no se hagan grumos. Baja a fuego mínimo y cocina 30 a 40 minutos (5 a 8 si es instantánea), moviendo cada 5 minutos con una pala y raspando el fondo, hasta que esté espesa, suave y se separe de las paredes. Si se espesa de más, añade agua caliente.",
+      "Mientras, calienta el aceite y la mantequilla en una sartén grande a fuego alto. Añade los champiñones en una sola capa, sin moverlos 3 minutos, para que se doren en lugar de cocerse en su jugo; luego saltéalos 4 a 5 minutos más, hasta que estén dorados.",
+      "Añade los hongos secos picados, el ajo y el tomillo y saltea 1 minuto. Vierte el vino y el líquido de los hongos y cocina 3 minutos, hasta que casi se evapore. Sazona con la sal y la pimienta.",
+      "Retira la polenta del fuego e incorpora la mantequilla y el parmesano. Prueba de sal: debe quedar como un puré suelto que cae de la cuchara.",
+      "Sirve la polenta en platos hondos, cubre con los hongos y espolvorea perejil y más parmesano."
+    ],
+    "notas": "La polenta espesa mucho al enfriarse; la que sobre se extiende en una charola, se corta en rectángulos y se dora a la plancha al día siguiente. Sin hongos secos también queda bien, con caldo de verduras en lugar del líquido. Los hongos se conservan 3 días en la nevera."
+  },
+  "en": {
+    "nombre": "Creamy polenta with mushrooms",
+    "intro": "Soft polenta with butter and parmesan, topped with mushrooms sautéed with garlic, thyme and wine; a northern Italian dish for cold days.",
+    "ingredientes": [
+      "1 liter water",
+      "1/2 liter milk",
+      "1 1/2 teaspoons salt for the polenta",
+      "1 cup polenta (cornmeal, 170 g)",
+      "40 g butter for the polenta",
+      "60 g grated parmesan",
+      "20 g dried mushrooms (porcini)",
+      "1/2 cup hot water for the dried mushrooms",
+      "2 tablespoons olive oil",
+      "20 g butter for the mushrooms",
+      "500 g mushrooms and other fungi, sliced",
+      "3 garlic cloves, chopped",
+      "1 teaspoon fresh thyme",
+      "1/4 cup white wine",
+      "1/2 teaspoon salt for the mushrooms",
+      "1/4 teaspoon pepper",
+      "2 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "Soak the dried mushrooms in the hot water 20 minutes. Lift them out, chop and strain the liquid through paper: it is a very flavorful broth.",
+      "Bring the water, milk and salt to a boil. Pour in the polenta in a thin stream, whisking constantly so no lumps form. Lower to minimum and cook 30 to 40 minutes (5 to 8 if instant), stirring every 5 minutes with a spoon and scraping the bottom, until thick, smooth and pulling away from the sides. If too thick, add hot water.",
+      "Meanwhile, heat the oil and butter in a large skillet over high heat. Add the mushrooms in a single layer without moving them 3 minutes, so they brown instead of stewing in their juice; then sauté 4 to 5 minutes more, until golden.",
+      "Add the chopped dried mushrooms, garlic and thyme and sauté 1 minute. Pour in the wine and mushroom liquid and cook 3 minutes, until almost evaporated. Season with the salt and pepper.",
+      "Take the polenta off the heat and stir in the butter and parmesan. Taste for salt: it should be like a loose purée that falls from the spoon.",
+      "Serve the polenta in shallow bowls, top with the mushrooms and sprinkle with parsley and more parmesan."
+    ],
+    "notas": "Polenta thickens a lot as it cools; spread leftovers on a tray, cut into rectangles and griddle them the next day. Without dried mushrooms it is still good, with vegetable broth instead of the liquid. The mushrooms keep 3 days in the fridge."
+  }
+}

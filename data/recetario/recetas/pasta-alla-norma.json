@@ -1,0 +1,71 @@
+{
+  "id": "pasta-alla-norma",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 35,
+  "reposo": 30,
+  "es": {
+    "nombre": "Pasta alla Norma",
+    "intro": "El clásico de Catania: berenjena frita, salsa de jitomate con albahaca y ricotta salada rallada encima.",
+    "ingredientes": [
+      "2 berenjenas medianas (unos 700 g)",
+      "1 cucharada de sal para la berenjena",
+      "1 taza de aceite para freír",
+      "400 g de pasta corta (rigatoni o penne)",
+      "3 cucharadas de aceite de oliva",
+      "2 dientes de ajo machacados",
+      "800 g de jitomate triturado",
+      "1/2 cucharadita de sal",
+      "10 hojas de albahaca",
+      "1 cucharada de sal gruesa para el agua",
+      "80 g de ricotta salata rallada (o queso pecorino)"
+    ],
+    "pasos": [
+      "Corta las berenjenas en cubos de 2 cm, mézclalas con la sal y déjalas en un colador 30 minutos. Sacarán gotas de agua oscura: así absorben menos aceite y pierden el amargor. Sécalas muy bien con un trapo.",
+      "Calienta el aceite para freír en una sartén a fuego medio-alto (unos 175 °C: un cubo de berenjena burbujea fuerte al entrar). Fríe en 2 o 3 tandas, sin amontonar, 5 a 6 minutos, hasta que estén doradas por fuera y cremosas por dentro. Escurre sobre papel.",
+      "En otra sartén, calienta el aceite de oliva con el ajo a fuego medio 2 minutos, hasta que huela y apenas dore; retíralo. Agrega el jitomate y la sal y cocina 15 a 20 minutos a fuego medio-bajo, hasta que la salsa espese y cambie a un rojo más oscuro. Al final añade la mitad de la albahaca en trozos.",
+      "Cuece la pasta en 4 litros de agua hirviendo con la sal gruesa, 1 minuto menos de lo que indica el paquete. Reserva 1/2 taza del agua de cocción.",
+      "Pasa la pasta a la salsa con 2/3 de la berenjena y mezcla 1 minuto a fuego medio, agregando agua de la pasta si se ve seca, hasta que la salsa se pegue a la pasta.",
+      "Sirve con el resto de la berenjena encima, la ricotta salata rallada y el resto de la albahaca."
+    ],
+    "notas": "La ricotta salata es un queso firme y salado, no la ricotta fresca de los cannoli; el pecorino es el mejor sustituto. Para una versión más ligera, hornea la berenjena a 220 °C con 3 cucharadas de aceite 25 minutos, volteándola a la mitad."
+  },
+  "en": {
+    "nombre": "Pasta alla Norma",
+    "intro": "The Catania classic: fried eggplant, tomato sauce with basil and grated salted ricotta on top.",
+    "ingredientes": [
+      "2 medium eggplants (about 700 g)",
+      "1 tablespoon salt for the eggplant",
+      "1 cup oil for frying",
+      "400 g short pasta (rigatoni or penne)",
+      "3 tablespoons olive oil",
+      "2 garlic cloves, crushed",
+      "800 g crushed tomato",
+      "1/2 teaspoon salt",
+      "10 basil leaves",
+      "1 tablespoon coarse salt for the water",
+      "80 g grated ricotta salata (or pecorino cheese)"
+    ],
+    "pasos": [
+      "Cut the eggplants into 2 cm cubes, toss them with the salt and leave them in a colander 30 minutes. They will release drops of dark water: that way they absorb less oil and lose their bitterness. Dry them very well with a towel.",
+      "Heat the frying oil in a skillet over medium-high heat (about 175 °C: an eggplant cube bubbles hard when it goes in). Fry in 2 or 3 batches, without crowding, 5 to 6 minutes, until golden outside and creamy inside. Drain on paper.",
+      "In another skillet, warm the olive oil with the garlic over medium heat 2 minutes, until fragrant and barely golden; remove it. Add the tomato and salt and cook 15 to 20 minutes over medium-low heat, until the sauce thickens and turns a deeper red. At the end add half the basil, torn.",
+      "Cook the pasta in 4 liters of boiling water with the coarse salt, 1 minute less than the package says. Save 1/2 cup of the cooking water.",
+      "Move the pasta into the sauce with 2/3 of the eggplant and toss 1 minute over medium heat, adding pasta water if it looks dry, until the sauce clings to the pasta.",
+      "Serve with the rest of the eggplant on top, the grated ricotta salata and the remaining basil."
+    ],
+    "notas": "Ricotta salata is a firm, salty cheese, not the fresh ricotta used in cannoli; pecorino is the best substitute. For a lighter version, bake the eggplant at 220 °C with 3 tablespoons of oil for 25 minutes, turning it halfway."
+  },
+  "imagen": "data/recetario/fotos/pasta-alla-norma.webp",
+  "foto": {
+    "autor": "Paoletta S.",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_alla_Norma_(2563876877).jpg"
+  }
+}

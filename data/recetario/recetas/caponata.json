@@ -1,0 +1,78 @@
+{
+  "id": "caponata",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 40,
+  "reposo": 60,
+  "es": {
+    "nombre": "Caponata siciliana",
+    "intro": "Guiso agridulce de berenjena con apio, jitomate, aceitunas, alcaparras y piñones. Se sirve a temperatura ambiente, de entrada o con pan.",
+    "ingredientes": [
+      "2 berenjenas grandes (unos 900 g) en cubos de 2 cm",
+      "1 cucharada de sal para la berenjena",
+      "3/4 de taza de aceite de oliva",
+      "1 cebolla morada en cubos",
+      "3 ramas de apio en trozos de 1 cm",
+      "400 g de jitomate triturado",
+      "1/2 taza de aceitunas verdes sin hueso, en mitades",
+      "2 cucharadas de alcaparras escurridas",
+      "3 cucharadas de pasas",
+      "2 cucharadas de piñones",
+      "4 cucharadas de vinagre de vino tinto",
+      "1 1/2 cucharadas de azúcar",
+      "1/2 cucharadita de sal",
+      "10 hojas de albahaca"
+    ],
+    "pasos": [
+      "Mezcla la berenjena con la sal y déjala en un colador 30 minutos. Sécala muy bien con un trapo.",
+      "Calienta 1/2 taza del aceite en una sartén amplia a fuego medio-alto y fríe la berenjena en 2 tandas, 6 a 8 minutos, hasta que esté dorada y suave al picarla. Escurre sobre papel.",
+      "En la misma sartén con el aceite restante, sofríe la cebolla y el apio a fuego medio 8 minutos, hasta que la cebolla esté suave y el apio conserve algo de crujiente.",
+      "Agrega el jitomate y cocina 8 minutos, hasta que espese. Añade las aceitunas, las alcaparras, las pasas y los piñones y cocina 2 minutos más.",
+      "Disuelve el azúcar en el vinagre, viértelo y deja que hierva 1 minuto: el olor fuerte del vinagre se suaviza. Regresa la berenjena, añade la sal, mezcla con cuidado y cocina 5 minutos a fuego bajo. Prueba: debe quedar en equilibrio entre ácido y dulce; ajusta con vinagre o azúcar.",
+      "Apaga, añade la albahaca en trozos y deja reposar al menos 1 hora antes de servir, a temperatura ambiente."
+    ],
+    "notas": "Sabe mucho mejor al día siguiente, cuando los sabores se asientan. Se guarda 5 días en el refrigerador; sácala 30 minutos antes de servir. Va muy bien sobre pan tostado, con pescado a la plancha o con queso fresco."
+  },
+  "en": {
+    "nombre": "Sicilian caponata",
+    "intro": "A sweet-and-sour eggplant stew with celery, tomato, olives, capers and pine nuts. Served at room temperature, as a starter or with bread.",
+    "ingredientes": [
+      "2 large eggplants (about 900 g), in 2 cm cubes",
+      "1 tablespoon salt for the eggplant",
+      "3/4 cup olive oil",
+      "1 red onion, cubed",
+      "3 celery stalks, in 1 cm pieces",
+      "400 g crushed tomato",
+      "1/2 cup pitted green olives, halved",
+      "2 tablespoons drained capers",
+      "3 tablespoons raisins",
+      "2 tablespoons pine nuts",
+      "4 tablespoons red wine vinegar",
+      "1 1/2 tablespoons sugar",
+      "1/2 teaspoon salt",
+      "10 basil leaves"
+    ],
+    "pasos": [
+      "Toss the eggplant with the salt and leave it in a colander 30 minutes. Dry it very well with a towel.",
+      "Heat 1/2 cup of the oil in a wide skillet over medium-high heat and fry the eggplant in 2 batches, 6 to 8 minutes, until golden and soft when pierced. Drain on paper.",
+      "In the same skillet with the remaining oil, sauté the onion and celery over medium heat 8 minutes, until the onion is soft and the celery keeps some crunch.",
+      "Add the tomato and cook 8 minutes, until thick. Add the olives, capers, raisins and pine nuts and cook 2 more minutes.",
+      "Dissolve the sugar in the vinegar, pour it in and let it boil 1 minute: the sharp vinegar smell softens. Return the eggplant, add the salt, stir gently and cook 5 minutes over low heat. Taste: it should balance sour and sweet; adjust with vinegar or sugar.",
+      "Turn off the heat, add the torn basil and let it rest at least 1 hour before serving, at room temperature."
+    ],
+    "notas": "It tastes much better the next day, once the flavors settle. It keeps 5 days in the fridge; take it out 30 minutes before serving. It is great on toast, with grilled fish or with fresh cheese."
+  },
+  "imagen": "data/recetario/fotos/caponata.webp",
+  "foto": {
+    "autor": "Auregann",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caponata_nissena.jpg"
+  }
+}

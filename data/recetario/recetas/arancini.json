@@ -1,0 +1,83 @@
+{
+  "id": "arancini",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 50,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/arancini.webp",
+  "foto": {
+    "autor": "Gmelfi",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Arancini_002.jpg"
+  },
+  "es": {
+    "nombre": "Arancini sicilianos",
+    "intro": "Bolas de risotto de azafrán rellenas de ragú y mozzarella, empanizadas y fritas hasta quedar doradas y crujientes; la comida callejera de Sicilia.",
+    "ingredientes": [
+      "1.2 litros de caldo de pollo",
+      "1/2 cucharadita de hebras de azafrán",
+      "30 g de mantequilla",
+      "1 1/2 tazas de arroz arborio (300 g)",
+      "50 g de queso parmesano rallado",
+      "1/2 cucharadita de sal",
+      "1 huevo para el arroz",
+      "1 cucharada de aceite de oliva",
+      "150 g de carne molida de res",
+      "1/2 cebolla picada fina",
+      "1/2 taza de salsa de tomate (puré)",
+      "1/3 de taza de chícharos",
+      "150 g de mozzarella en cubitos",
+      "1/2 taza de harina",
+      "2 huevos para empanizar",
+      "2 tazas de pan molido",
+      "1 litro de aceite para freír"
+    ],
+    "pasos": [
+      "Cuece el arroz como un risotto: tuéstalo en la mantequilla, añade el caldo caliente con el azafrán de cucharón en cucharón y cocina 18 minutos, hasta que esté suave y espeso, más seco que un risotto normal. Mezcla el parmesano, la sal y 1 huevo, extiéndelo en una charola y refrigera al menos 2 horas, hasta que esté frío y firme: tibio no se puede formar.",
+      "Para el ragú, calienta el aceite y dora la carne con la cebolla 8 minutos. Añade la salsa de tomate y los chícharos y cocina 10 minutos, hasta que esté espeso y sin líquido. Déjalo enfriar.",
+      "Con las manos mojadas, toma unos 3 cucharadas de arroz, aplánalo en la palma, pon 1 cucharadita de ragú y un cubito de mozzarella en el centro y cierra formando una bola de 6 cm, apretando bien para que no quede aire.",
+      "Pasa cada bola por harina, huevo batido y pan molido, presionando para que se adhiera. Refrigera 15 minutos: así no se abren al freír.",
+      "Calienta el aceite a 175 °C en una olla honda (un trocito de pan debe dorarse en 40 segundos). Fríe 3 o 4 a la vez, 4 a 5 minutos, girándolas, hasta que estén doradas por todos lados y calientes en el centro.",
+      "Escúrrelos sobre papel y sirve calientes, con el queso del centro todavía derretido."
+    ],
+    "notas": "Son ideales para aprovechar risotto del día anterior. Si el aceite está frío, absorben grasa y se abren; si está muy caliente, se doran por fuera con el centro frío. Crudos y empanizados se congelan hasta 2 meses; fríelos sin descongelar, 2 minutos más. También se hornean a 200 °C 25 minutos, rociados con aceite."
+  },
+  "en": {
+    "nombre": "Sicilian arancini",
+    "intro": "Saffron risotto balls filled with ragù and mozzarella, breaded and fried until golden and crisp; the street food of Sicily.",
+    "ingredientes": [
+      "1.2 liters chicken broth",
+      "1/2 teaspoon saffron threads",
+      "30 g butter",
+      "1 1/2 cups arborio rice (300 g)",
+      "50 g grated parmesan",
+      "1/2 teaspoon salt",
+      "1 egg for the rice",
+      "1 tablespoon olive oil",
+      "150 g ground beef",
+      "1/2 onion, finely chopped",
+      "1/2 cup tomato sauce (purée)",
+      "1/3 cup peas",
+      "150 g mozzarella, diced",
+      "1/2 cup flour",
+      "2 eggs for breading",
+      "2 cups breadcrumbs",
+      "1 liter oil for frying"
+    ],
+    "pasos": [
+      "Cook the rice like a risotto: toast it in the butter, add the hot broth with the saffron a ladle at a time and cook 18 minutes, until tender and thick, drier than a normal risotto. Mix in the parmesan, salt and 1 egg, spread on a tray and refrigerate at least 2 hours, until cold and firm: warm, it will not hold a shape.",
+      "For the ragù, heat the oil and brown the meat with the onion 8 minutes. Add the tomato sauce and peas and cook 10 minutes, until thick with no liquid. Let cool.",
+      "With wet hands, take about 3 tablespoons of rice, flatten it in your palm, put 1 teaspoon ragù and a cube of mozzarella in the center and close into a 6 cm ball, pressing well so no air remains.",
+      "Roll each ball in flour, beaten egg and breadcrumbs, pressing so it sticks. Chill 15 minutes: this keeps them from opening while frying.",
+      "Heat the oil to 175 °C in a deep pot (a bread cube should brown in 40 seconds). Fry 3 or 4 at a time, 4 to 5 minutes, turning, until golden all over and hot in the center.",
+      "Drain on paper and serve hot, with the cheese in the center still melted."
+    ],
+    "notas": "They are perfect for using up yesterday's risotto. If the oil is cool, they soak up fat and split; if too hot, they brown outside with a cold center. Raw and breaded they freeze up to 2 months; fry from frozen, 2 minutes longer. They also bake at 200 °C for 25 minutes, sprayed with oil."
+  }
+}
