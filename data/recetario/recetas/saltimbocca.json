@@ -1,0 +1,68 @@
+{
+  "id": "saltimbocca",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/saltimbocca.webp",
+  "foto": {
+    "autor": "Fanny Schertzer",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Saltimbocca_cooked_(3).jpg"
+  },
+  "es": {
+    "nombre": "Saltimbocca a la romana",
+    "intro": "Escalopas finas de ternera con prosciutto y salvia, doradas en mantequilla y bañadas en una salsa de vino blanco; su nombre significa «salta a la boca».",
+    "ingredientes": [
+      "8 escalopas de ternera delgadas (unos 500 g)",
+      "8 rebanadas de prosciutto",
+      "8 hojas de salvia",
+      "1/4 de cucharadita de pimienta",
+      "1/4 de taza de harina",
+      "2 cucharadas de aceite de oliva",
+      "40 g de mantequilla",
+      "1/2 taza de vino blanco",
+      "1/4 de taza de caldo de pollo",
+      "1 pizca de sal"
+    ],
+    "pasos": [
+      "Pon cada escalopa entre dos hojas de plástico y golpéala con un mazo o el fondo de una sartén hasta dejarla de 5 mm de grosor pareja: así se cocina en segundos y queda tierna.",
+      "Sazona con la pimienta (no con sal: el prosciutto ya es salado). Cubre cada una con una rebanada de prosciutto y una hoja de salvia, y sujétalas con un palillo.",
+      "Pasa solo el lado de la carne por harina y sacude el exceso.",
+      "Calienta el aceite y la mitad de la mantequilla en una sartén grande a fuego medio-alto. Cocina las escalopas con el prosciutto hacia abajo 1 minuto, hasta que esté crujiente, voltéalas y cocina 1 a 2 minutos más, hasta que la carne ya no esté rosada. Hazlo en tandas y pásalas a un plato caliente.",
+      "Vierte el vino en la sartén y raspa el fondo; deja reducir a la mitad, 1 a 2 minutos. Añade el caldo y reduce 1 minuto más.",
+      "Apaga, añade el resto de la mantequilla fría y mueve hasta que la salsa espese y brille. Prueba de sal, quita los palillos y baña las escalopas con la salsa. Sirve de inmediato."
+    ],
+    "notas": "La ternera se pasa en segundos: más de 3 minutos en total y se seca. Con pechuga de pollo aplanada o lomo de cerdo queda muy bien. Acompaña con papas asadas, espinacas salteadas o puré."
+  },
+  "en": {
+    "nombre": "Saltimbocca alla romana",
+    "intro": "Thin veal cutlets with prosciutto and sage, browned in butter and finished with a white wine sauce; its name means \"jumps in the mouth\".",
+    "ingredientes": [
+      "8 thin veal cutlets (about 500 g)",
+      "8 slices prosciutto",
+      "8 sage leaves",
+      "1/4 teaspoon pepper",
+      "1/4 cup flour",
+      "2 tablespoons olive oil",
+      "40 g butter",
+      "1/2 cup white wine",
+      "1/4 cup chicken broth",
+      "1 pinch of salt"
+    ],
+    "pasos": [
+      "Put each cutlet between two sheets of plastic and pound with a mallet or the bottom of a skillet to an even 5 mm: this way it cooks in seconds and stays tender.",
+      "Season with the pepper (not salt: prosciutto is already salty). Top each with a slice of prosciutto and a sage leaf and secure with a toothpick.",
+      "Dredge only the meat side in flour and shake off the excess.",
+      "Heat the oil and half the butter in a large skillet over medium-high heat. Cook the cutlets prosciutto side down 1 minute, until crisp, flip and cook 1 to 2 minutes more, until the meat is no longer pink. Work in batches and move to a warm plate.",
+      "Pour the wine into the skillet and scrape the bottom; reduce by half, 1 to 2 minutes. Add the broth and reduce 1 minute more.",
+      "Turn off, add the rest of the cold butter and stir until the sauce thickens and shines. Taste for salt, remove the toothpicks and spoon the sauce over the cutlets. Serve at once."
+    ],
+    "notas": "Veal overcooks in seconds: more than 3 minutes total and it dries out. Pounded chicken breast or pork loin works very well. Serve with roast potatoes, sautéed spinach or mashed potatoes."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "spaghetti-puttanesca",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Espagueti a la puttanesca",
+    "intro": "Salsa napolitana de despensa: jitomate, aceitunas, alcaparras, anchoa y chile. Intensa, salada y lista en lo que se cuece la pasta.",
+    "ingredientes": [
+      "400 g de espagueti",
+      "4 cucharadas de aceite de oliva",
+      "3 dientes de ajo en láminas",
+      "4 filetes de anchoa",
+      "1/2 cucharadita de chile en hojuelas",
+      "1 lata de jitomates enteros pelados (800 g)",
+      "1/2 taza de aceitunas negras sin hueso, partidas a la mitad",
+      "2 cucharadas de alcaparras escurridas",
+      "1 cucharada de sal gruesa para el agua",
+      "3 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Pon a hervir 4 litros de agua. Mientras, aplasta los jitomates con las manos en un tazón, dejando trozos del tamaño de una uva.",
+      "En una sartén amplia a fuego medio-bajo calienta el aceite con el ajo, las anchoas y el chile. Mueve 2 a 3 minutos aplastando las anchoas con la pala: están listas cuando se deshacen en el aceite y el ajo apenas toma color dorado pálido.",
+      "Agrega los jitomates con su jugo, las aceitunas y las alcaparras. Cocina a fuego medio 12 a 15 minutos, moviendo de vez en cuando, hasta que la salsa espese y el aceite empiece a separarse en las orillas. Prueba antes de salar: anchoa, aceituna y alcaparra ya dan mucha sal.",
+      "Cuando el agua hierva a borbotones, añade la sal gruesa y el espagueti. Cuécelo 1 minuto menos de lo que indica el paquete: debe quedar firme al centro.",
+      "Reserva 1 taza del agua de cocción y pasa la pasta escurrida directamente a la sartén. Mezcla a fuego alto 1 a 2 minutos, agregando agua de la pasta a chorritos, hasta que la salsa cubra cada hebra y se vea brillante, no aguada.",
+      "Apaga, añade el perejil, mezcla y sirve de inmediato con un chorrito de aceite de oliva crudo por encima."
+    ],
+    "notas": "No lleva queso: el sabor salado ya viene de la anchoa. Si no te gusta la anchoa, déjala fuera y añade 1 cucharada más de alcaparras. Las aceitunas tipo Gaeta o Kalamata dan el sabor más auténtico."
+  },
+  "en": {
+    "nombre": "Spaghetti alla puttanesca",
+    "intro": "A Neapolitan pantry sauce: tomato, olives, capers, anchovy and chili. Bold, salty and ready while the pasta cooks.",
+    "ingredientes": [
+      "400 g spaghetti",
+      "4 tablespoons olive oil",
+      "3 garlic cloves, sliced",
+      "4 anchovy fillets",
+      "1/2 teaspoon chili flakes",
+      "1 can whole peeled tomatoes (800 g)",
+      "1/2 cup pitted black olives, halved",
+      "2 tablespoons drained capers",
+      "1 tablespoon coarse salt for the water",
+      "3 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "Bring 4 liters of water to a boil. Meanwhile, crush the tomatoes by hand in a bowl, leaving grape-sized pieces.",
+      "In a wide skillet over medium-low heat, warm the oil with the garlic, anchovies and chili. Stir 2 to 3 minutes, mashing the anchovies with the spatula: they are ready when they melt into the oil and the garlic is barely pale gold.",
+      "Add the tomatoes with their juice, the olives and the capers. Cook over medium heat 12 to 15 minutes, stirring now and then, until the sauce thickens and the oil starts separating at the edges. Taste before salting: anchovy, olive and caper are already salty.",
+      "When the water is at a rolling boil, add the coarse salt and the spaghetti. Cook it 1 minute less than the package says: it should be firm at the center.",
+      "Save 1 cup of the cooking water and move the drained pasta straight into the skillet. Toss over high heat 1 to 2 minutes, adding pasta water a splash at a time, until the sauce coats every strand and looks glossy, not watery.",
+      "Turn off the heat, add the parsley, toss and serve right away with a drizzle of raw olive oil."
+    ],
+    "notas": "It has no cheese: the salty flavor already comes from the anchovy. If you do not like anchovy, leave it out and add 1 more tablespoon of capers. Gaeta or Kalamata olives give the most authentic flavor."
+  },
+  "imagen": "data/recetario/fotos/spaghetti-puttanesca.webp",
+  "foto": {
+    "autor": "Popo le Chien",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_Puttanesca.jpg"
+  }
+}

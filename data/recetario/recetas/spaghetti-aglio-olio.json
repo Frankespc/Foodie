@@ -1,0 +1,64 @@
+{
+  "id": "spaghetti-aglio-olio",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/spaghetti-aglio-olio.webp",
+  "foto": {
+    "autor": "Bairuilong",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio_KB.jpg"
+  },
+  "es": {
+    "nombre": "Espagueti aglio, olio e peperoncino",
+    "intro": "Espagueti con ajo dorado en aceite de oliva, chile seco y perejil, ligado con el agua de la pasta; el plato de medianoche de Italia, listo en 15 minutos.",
+    "ingredientes": [
+      "400 g de espagueti",
+      "4 litros de agua",
+      "1 cucharada de sal para el agua",
+      "1/2 taza de aceite de oliva extra virgen",
+      "6 dientes de ajo en láminas finas",
+      "1/2 a 1 cucharadita de hojuelas de chile",
+      "3 cucharadas de perejil picado",
+      "30 g de queso parmesano rallado (opcional)"
+    ],
+    "pasos": [
+      "Hierve el agua con la sal y cocina el espagueti 2 minutos menos de lo que indica el paquete.",
+      "Mientras, pon el aceite y el ajo en una sartén grande fría y calienta a fuego medio-bajo. Cocina 3 a 5 minutos, moviendo, hasta que el ajo esté dorado pálido. Empezar en frío lo dora parejo; si se pone café oscuro, amarga y hay que empezar de nuevo.",
+      "Añade el chile y apaga el fuego enseguida para que no se queme.",
+      "Pasa el espagueti con unas pinzas a la sartén, junto con 1/2 taza del agua de cocción.",
+      "Cocina a fuego alto 1 a 2 minutos, moviendo y sacudiendo la sartén sin parar, hasta que el agua y el aceite formen una salsa ligera y turbia que cubra la pasta. Si se seca, más agua de la pasta.",
+      "Añade el perejil, mezcla y sirve de inmediato, con parmesano si quieres (en Roma se sirve sin queso)."
+    ],
+    "notas": "El secreto es emulsionar el aceite con el agua almidonada: sin ese paso, la pasta queda grasosa. Con camarones salteados o anchoas derretidas en el aceite se vuelve más completo. Se come al momento."
+  },
+  "en": {
+    "nombre": "Spaghetti aglio, olio e peperoncino",
+    "intro": "Spaghetti with garlic golden in olive oil, dried chili and parsley, bound with pasta water; Italy's midnight dish, ready in 15 minutes.",
+    "ingredientes": [
+      "400 g spaghetti",
+      "4 liters water",
+      "1 tablespoon salt for the water",
+      "1/2 cup extra virgin olive oil",
+      "6 garlic cloves, thinly sliced",
+      "1/2 to 1 teaspoon chili flakes",
+      "3 tablespoons chopped parsley",
+      "30 g grated parmesan (optional)"
+    ],
+    "pasos": [
+      "Boil the water with the salt and cook the spaghetti 2 minutes less than the package says.",
+      "Meanwhile, put the oil and garlic in a large cold skillet and heat over medium-low. Cook 3 to 5 minutes, stirring, until the garlic is pale golden. Starting cold browns it evenly; if it goes dark brown, it turns bitter and you must start over.",
+      "Add the chili and turn off the heat right away so it does not burn.",
+      "Move the spaghetti with tongs into the skillet, along with 1/2 cup cooking water.",
+      "Cook over high heat 1 to 2 minutes, tossing and shaking the pan constantly, until the water and oil form a light, cloudy sauce that coats the pasta. If it dries, more pasta water.",
+      "Add the parsley, toss and serve at once, with parmesan if you like (in Rome it is served without cheese)."
+    ],
+    "notas": "The secret is emulsifying the oil with the starchy water: without that step, the pasta is greasy. With sautéed shrimp or anchovies melted in the oil it becomes a fuller dish. Eat it at once."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "frittata-de-verduras",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "reposo": 5,
+  "imagen": "data/recetario/fotos/frittata-de-verduras.webp",
+  "foto": {
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Frittata_-_Bam%27s_Kitchen_2024-04-02.jpg"
+  },
+  "es": {
+    "nombre": "Frittata de verduras",
+    "intro": "Tortilla gruesa italiana de huevo con calabacita, pimiento, cebolla, espinaca y parmesano, cuajada en la sartén y terminada en el horno; perfecta para aprovechar lo que haya en la nevera.",
+    "ingredientes": [
+      "8 huevos",
+      "1/4 de taza de leche",
+      "50 g de queso parmesano rallado",
+      "3/4 de cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 cucharadas de aceite de oliva",
+      "1 cebolla en plumas finas",
+      "1 calabacita en medias lunas finas",
+      "1 pimiento rojo en tiras",
+      "2 tazas de espinaca",
+      "6 hojas de albahaca",
+      "100 g de queso de cabra o mozzarella en trozos (opcional)"
+    ],
+    "pasos": [
+      "Calienta el horno a 190 °C. Bate los huevos con la leche, el parmesano, la sal y la pimienta solo hasta integrar, sin hacer espuma.",
+      "En una sartén antiadherente de 25 cm que pueda ir al horno, calienta el aceite a fuego medio y cocina la cebolla 5 minutos. Añade la calabacita y el pimiento y cocina 6 a 8 minutos, hasta que estén suaves y hayan soltado su agua: si quedan húmedas, la frittata queda aguada.",
+      "Agrega la espinaca y mueve 1 minuto, hasta que se marchite. Extiende las verduras parejas y añade la albahaca.",
+      "Baja el fuego a medio-bajo, vierte el huevo y reparte el queso encima. Cocina 3 a 4 minutos sin mover, hasta que las orillas estén cuajadas pero el centro siga líquido.",
+      "Pasa la sartén al horno 10 a 12 minutos, hasta que el centro esté firme al tocarlo, sin huevo líquido, y la superficie apenas dorada. Si se infla mucho, se pasó.",
+      "Deja reposar 5 minutos, pasa una espátula por la orilla y deslízala a un plato. Córtala en rebanadas y sírvela caliente o a temperatura ambiente."
+    ],
+    "notas": "A diferencia de la tortilla española, no se voltea: se termina en el horno. Sirve para aprovechar pasta, papa cocida o verduras asadas del día anterior. Se conserva 3 días en la nevera y está muy buena fría, en un sándwich."
+  },
+  "en": {
+    "nombre": "Vegetable frittata",
+    "intro": "A thick Italian egg omelet with zucchini, pepper, onion, spinach and parmesan, set in the skillet and finished in the oven; perfect for using up whatever is in the fridge.",
+    "ingredientes": [
+      "8 eggs",
+      "1/4 cup milk",
+      "50 g grated parmesan",
+      "3/4 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 tablespoons olive oil",
+      "1 onion, thinly sliced",
+      "1 zucchini, in thin half-moons",
+      "1 red bell pepper, in strips",
+      "2 cups spinach",
+      "6 basil leaves",
+      "100 g goat cheese or mozzarella, in pieces (optional)"
+    ],
+    "pasos": [
+      "Heat the oven to 190 °C. Whisk the eggs with the milk, parmesan, salt and pepper just until combined, without making foam.",
+      "In a 25 cm ovenproof nonstick skillet, heat the oil over medium heat and cook the onion 5 minutes. Add the zucchini and pepper and cook 6 to 8 minutes, until soft and they have released their water: if wet, the frittata turns watery.",
+      "Add the spinach and stir 1 minute, until wilted. Spread the vegetables evenly and add the basil.",
+      "Lower the heat to medium-low, pour in the egg and scatter the cheese on top. Cook 3 to 4 minutes without stirring, until the edges are set but the center is still liquid.",
+      "Move the skillet to the oven 10 to 12 minutes, until the center is firm to the touch with no liquid egg and the top barely golden. If it puffs a lot, it is overcooked.",
+      "Rest 5 minutes, run a spatula around the edge and slide it onto a plate. Cut into wedges and serve warm or at room temperature."
+    ],
+    "notas": "Unlike the Spanish tortilla, it is not flipped: it finishes in the oven. It is good for using up yesterday's pasta, boiled potato or roasted vegetables. It keeps 3 days in the fridge and is very good cold, in a sandwich."
+  }
+}

@@ -10,10 +10,10 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=271';
-import { getForms } from './measures.js?v=271';
+import { normalizeText } from './utils.js?v=272';
+import { getForms, getPreparations } from './measures.js?v=272';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=271', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=272', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -218,8 +218,8 @@ export function findIngredients(text, lang = null) {
     }
     i += len || 1;
   }
-  found = dropFormWords(found, words);
-  if (!formHeads) return found; // sin las formas aún: no se guarda
+  found = dropPrepWords(dropFormWords(found, words), words);
+  if (!formHeads || !prepWords) return found; // sin las formas aún: no se guarda
   if (findCache.size > 3000) findCache.clear();
   findCache.set(cacheKey, found);
   return found;
@@ -243,6 +243,46 @@ function dropFormWords(found, words) {
     && words[start + 1] === 'de'
     && keysOfWord(words[start]).some((k) => formHeads.has(k))
     && found.some((o) => o.start === start + 2)));
+}
+
+// Palabras que no son ingredientes aunque lo parezcan, según lo que las rodea:
+// - «zanahoria en cubitos», «cebolla en plumas»: con el «en» de antes forman
+//   una preparación del diccionario de medidas (un corte), no un cubito de
+//   caldo ni una pasta;
+// - «almendras tostadas», «cerveza clara»: justo detrás de un ingrediente
+//   dicho en español, una palabra de preparación («tostado», «claro»…) es un
+//   adjetivo (en inglés va delante: «corn tostadas» sí son tostadas);
+// - «sal para el caldo», «salt for the broth»: lo que sigue a «para el» o
+//   «for the» dice para qué es, y ese ingrediente ya tiene su propia línea.
+let prepWords = null;
+let prepAdjectives = null;
+function dropPrepWords(found, words) {
+  if (!prepWords) {
+    const preps = getPreparations();
+    if (!preps.length) return found;
+    prepWords = new Set();
+    prepAdjectives = new Set();
+    preps.forEach((p) => [p.es, ...Object.keys(p.es_alt || {})].forEach((name) => {
+      const n = normalizeText(name);
+      const m = n.match(/^en (\S+)$/);
+      if (m) keysOfWord(m[1]).forEach((k) => prepWords.add(k));
+      if (/^\S+$/.test(n)) {
+        const forms = n.endsWith('o') ? [n, n.slice(0, -1) + 'a'] : [n];
+        forms.forEach((w) => [w, w + 's', w + 'es'].forEach((x) => prepAdjectives.add(x)));
+      }
+    }));
+  }
+  const spanishEnds = new Set(found
+    .filter(({ start, len }) => lookupPhrase(words.slice(start, start + len), phraseIndexByLang.es))
+    .map(({ start, len }) => start + len));
+  return found.filter(({ start, len }) => {
+    if (len === 1 && start > 0 && words[start - 1] === 'en'
+      && keysOfWord(words[start]).some((k) => prepWords.has(k))) return false;
+    if (len === 1 && spanishEnds.has(start) && prepAdjectives.has(words[start])) return false;
+    if (start > 1 && ((words[start - 2] === 'para' && /^(el|la|los|las)$/.test(words[start - 1]))
+      || (words[start - 2] === 'for' && words[start - 1] === 'the'))) return false;
+    return true;
+  });
 }
 
 // Id de una sola palabra (ya normalizada), o undefined. Para la búsqueda:

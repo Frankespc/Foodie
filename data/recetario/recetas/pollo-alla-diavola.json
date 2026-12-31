@@ -1,0 +1,61 @@
+{
+  "id": "pollo-alla-diavola",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 45,
+  "reposo": 120,
+  "es": {
+    "nombre": "Pollo alla diavola",
+    "intro": "Pollo abierto en mariposa, marinado con limón, ajo, romero y mucho chile, asado al horno hasta que la piel cruje.",
+    "ingredientes": [
+      "1 pollo de 1.5 kg",
+      "1/3 de taza de aceite de oliva",
+      "1/4 de taza de jugo de limón amarillo",
+      "Ralladura de 1 limón amarillo",
+      "4 dientes de ajo picados",
+      "1 1/2 cucharaditas de chile en hojuelas",
+      "1 cucharadita de pimienta negra molida gruesa",
+      "2 cucharaditas de sal",
+      "2 ramas de romero picado"
+    ],
+    "pasos": [
+      "Abre el pollo en mariposa: con unas tijeras de cocina, corta a lo largo de ambos lados del espinazo y retíralo. Voltea el pollo con la piel hacia arriba y presiona fuerte sobre la pechuga con la palma hasta que oigas crujir el hueso y quede plano.",
+      "Mezcla el aceite, el jugo y la ralladura de limón, el ajo, el chile, la pimienta, la sal y el romero.",
+      "Seca el pollo con papel, haz cortes de 1 cm en las piernas y frótalo por ambos lados con la marinada, también bajo la piel de la pechuga. Refrigera al menos 2 horas o toda la noche.",
+      "Saca el pollo 30 minutos antes. Precalienta el horno a 220 °C. Acomódalo con la piel hacia arriba en una charola y pon encima otra charola con algo pesado (un sartén de hierro o latas), para que se mantenga plano y dore parejo.",
+      "Hornea 25 minutos, quita el peso y hornea 15 a 20 minutos más, hasta que la piel esté dorada y crujiente y el jugo salga transparente al picar el muslo (74 °C en la parte más gruesa).",
+      "Reposa 10 minutos tapado holgadamente antes de cortar en piezas. Sirve con los jugos de la charola y gajos de limón."
+    ],
+    "notas": "También se hace a la parrilla, a fuego medio, con la piel hacia abajo primero 15 minutos y luego 20 del otro lado, bajo una tapa. Ajusta el chile a tu gusto: el nombre («a la diabla») viene de lo picante. Va bien con papas asadas o una ensalada verde."
+  },
+  "en": {
+    "nombre": "Pollo alla diavola",
+    "intro": "A spatchcocked chicken marinated with lemon, garlic, rosemary and plenty of chili, roasted until the skin crackles.",
+    "ingredientes": [
+      "1 chicken of 1.5 kg",
+      "1/3 cup olive oil",
+      "1/4 cup lemon juice",
+      "Zest of 1 lemon",
+      "4 garlic cloves, chopped",
+      "1 1/2 teaspoons chili flakes",
+      "1 teaspoon coarsely ground black pepper",
+      "2 teaspoons salt",
+      "2 sprigs rosemary, chopped"
+    ],
+    "pasos": [
+      "Spatchcock the chicken: with kitchen shears, cut along both sides of the backbone and remove it. Turn the chicken skin side up and press hard on the breast with your palm until you hear the bone crack and it lies flat.",
+      "Mix the oil, lemon juice and zest, garlic, chili, pepper, salt and rosemary.",
+      "Pat the chicken dry, make 1 cm slashes in the legs and rub it on both sides with the marinade, also under the breast skin. Refrigerate at least 2 hours or overnight.",
+      "Take the chicken out 30 minutes ahead. Preheat the oven to 220 °C. Place it skin side up on a baking sheet and set another sheet on top with something heavy (a cast-iron skillet or cans), so it stays flat and browns evenly.",
+      "Roast 25 minutes, remove the weight and roast 15 to 20 more minutes, until the skin is golden and crisp and the juices run clear when you pierce the thigh (74 °C at the thickest part).",
+      "Rest 10 minutes loosely covered before cutting into pieces. Serve with the pan juices and lemon wedges."
+    ],
+    "notas": "It can also be grilled over medium heat, skin side down first for 15 minutes and then 20 on the other side, under a lid. Adjust the chili to taste: the name (\"devil's style\") comes from the heat. It goes well with roast potatoes or a green salad."
+  }
+}

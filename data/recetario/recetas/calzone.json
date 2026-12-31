@@ -1,0 +1,75 @@
+{
+  "id": "calzone",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 20,
+  "reposo": 90,
+  "es": {
+    "nombre": "Calzone de jamón y ricotta",
+    "intro": "Pizza cerrada en media luna, rellena de ricotta, mozzarella y jamón, horneada hasta que la masa queda dorada y crujiente.",
+    "ingredientes": [
+      "500 g de harina",
+      "325 ml de agua tibia",
+      "7 g de levadura seca instantánea",
+      "2 cucharaditas de sal",
+      "2 cucharadas de aceite de oliva",
+      "250 g de queso ricotta",
+      "200 g de mozzarella rallada",
+      "150 g de jamón cocido en cubitos",
+      "30 g de queso parmesano rallado",
+      "1/4 de cucharadita de pimienta",
+      "1/2 taza de salsa de tomate",
+      "1 huevo batido para barnizar",
+      "2 cucharadas de sémola o harina para estirar"
+    ],
+    "pasos": [
+      "Mezcla la harina, la levadura y la sal. Agrega el agua y el aceite y amasa 10 minutos, hasta que la masa esté lisa y elástica: al estirar un trozo, se vuelve una membrana fina sin romperse. Tápala y déjala reposar 1 1/2 horas en un lugar tibio, hasta que doble su tamaño.",
+      "Mientras, mezcla la ricotta, la mozzarella, el jamón, el parmesano y la pimienta. El relleno debe quedar espeso; si la ricotta suelta líquido, escúrrela antes en un colador.",
+      "Precalienta el horno a 250 °C con una charola dentro, al menos 30 minutos. Divide la masa en 4 bolas y estira cada una con los dedos sobre la sémola, hasta un disco de 22 cm.",
+      "Unta 2 cucharadas de salsa de tomate en la mitad de cada disco, dejando 2 cm de orilla libre. Pon encima 1/4 del relleno.",
+      "Dobla la masa sobre el relleno formando una media luna, presiona las orillas, dóblalas hacia arriba y aprieta con un tenedor para sellar bien. Haz 2 cortes pequeños encima para que salga el vapor y barniza con el huevo.",
+      "Pasa los calzones a la charola caliente y hornea 15 a 20 minutos, hasta que estén muy dorados y suenen huecos al golpear la base. Reposa 5 minutos antes de cortar: el relleno sale hirviendo."
+    ],
+    "notas": "Si se abren en el horno, las orillas no estaban bien selladas o tenían relleno. Sirve con más salsa de tomate caliente para mojar. Se congelan horneados hasta 2 meses; recalienta a 200 °C 15 minutos."
+  },
+  "en": {
+    "nombre": "Ham and ricotta calzone",
+    "intro": "A pizza folded into a half-moon, filled with ricotta, mozzarella and ham, baked until the dough is golden and crisp.",
+    "ingredientes": [
+      "500 g flour",
+      "325 ml warm water",
+      "7 g instant dry yeast",
+      "2 teaspoons salt",
+      "2 tablespoons olive oil",
+      "250 g ricotta cheese",
+      "200 g grated mozzarella",
+      "150 g cooked ham, diced",
+      "30 g grated parmesan cheese",
+      "1/4 teaspoon pepper",
+      "1/2 cup tomato sauce",
+      "1 beaten egg for brushing",
+      "2 tablespoons semolina or flour for stretching"
+    ],
+    "pasos": [
+      "Mix the flour, yeast and salt. Add the water and oil and knead 10 minutes, until the dough is smooth and elastic: when you stretch a piece it becomes a thin membrane without tearing. Cover and let it rise 1 1/2 hours somewhere warm, until doubled.",
+      "Meanwhile, mix the ricotta, mozzarella, ham, parmesan and pepper. The filling should be thick; if the ricotta releases liquid, drain it first in a sieve.",
+      "Preheat the oven to 250 °C with a baking sheet inside, at least 30 minutes. Divide the dough into 4 balls and stretch each with your fingers over the semolina into a 22 cm disc.",
+      "Spread 2 tablespoons of tomato sauce on half of each disc, leaving a 2 cm border. Top with 1/4 of the filling.",
+      "Fold the dough over the filling into a half-moon, press the edges, fold them up and crimp with a fork to seal well. Cut 2 small slits on top to let steam out and brush with the egg.",
+      "Move the calzones to the hot baking sheet and bake 15 to 20 minutes, until deep golden and they sound hollow when you tap the base. Rest 5 minutes before cutting: the filling comes out boiling."
+    ],
+    "notas": "If they open in the oven, the edges were not well sealed or had filling on them. Serve with more hot tomato sauce for dipping. Baked, they freeze up to 2 months; reheat at 200 °C for 15 minutes."
+  },
+  "imagen": "data/recetario/fotos/calzone.webp",
+  "foto": {
+    "autor": "Mario56",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Calzone_Tradition_%2B_poivrons.JPG"
+  }
+}

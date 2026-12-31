@@ -1,0 +1,71 @@
+{
+  "id": "spaghetti-vongole",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "reposo": 60,
+  "imagen": "data/recetario/fotos/spaghetti-vongole.webp",
+  "foto": {
+    "autor": "Usuario de Flickr, retocada por AM",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg"
+  },
+  "es": {
+    "nombre": "Espagueti alle vongole",
+    "intro": "Espagueti con almejas abiertas al vapor en vino blanco, ajo, chile y perejil, ligado con su propio jugo; el plato de la costa de Nápoles.",
+    "ingredientes": [
+      "1 kg de almejas pequeñas",
+      "1 cucharada de sal para purgar las almejas",
+      "400 g de espagueti",
+      "4 litros de agua",
+      "2 cucharaditas de sal para el agua",
+      "1/3 de taza de aceite de oliva extra virgen",
+      "4 dientes de ajo en láminas",
+      "1/4 de cucharadita de hojuelas de chile",
+      "1/2 taza de vino blanco",
+      "4 cucharadas de perejil picado",
+      "1 cucharada de mantequilla"
+    ],
+    "pasos": [
+      "Remoja las almejas 1 hora en agua fría con la sal para que suelten la arena, cambiando el agua a la mitad. Tira las que estén rotas o abiertas y no se cierren al golpearlas.",
+      "Hierve el agua con la sal (poca: las almejas son saladas) y cocina el espagueti 3 minutos menos de lo que indica el paquete.",
+      "Mientras, en una sartén grande con tapa, calienta el aceite con el ajo a fuego medio 2 minutos, hasta que apenas se dore. Añade el chile y las almejas escurridas, sube el fuego, vierte el vino y tapa.",
+      "Cocina 3 a 5 minutos, sacudiendo la sartén, hasta que las almejas se abran. Sácalas a un tazón conforme se abren y tira las que sigan cerradas. Si el jugo tiene arena, cuélalo con un paño.",
+      "Pasa el espagueti al jugo de las almejas con la mitad del perejil y cocina 2 a 3 minutos a fuego alto, moviendo, hasta que la pasta absorba el jugo y quede al dente. Añade agua de la pasta si se seca.",
+      "Regresa las almejas, añade la mantequilla y el resto del perejil y mezcla 30 segundos, hasta que la salsa brille. Sirve de inmediato, sin queso."
+    ],
+    "notas": "Terminar la pasta en el jugo de las almejas es lo que le da todo el sabor. En Italia no se pone queso a los mariscos. Con almejas de lata (2 latas) también se puede: añade su jugo y las almejas solo al final para calentarlas."
+  },
+  "en": {
+    "nombre": "Spaghetti alle vongole",
+    "intro": "Spaghetti with clams steamed open in white wine, garlic, chili and parsley, bound with their own juice; the dish of the Naples coast.",
+    "ingredientes": [
+      "1 kg small clams",
+      "1 tablespoon salt for purging the clams",
+      "400 g spaghetti",
+      "4 liters water",
+      "2 teaspoons salt for the water",
+      "1/3 cup extra virgin olive oil",
+      "4 garlic cloves, sliced",
+      "1/4 teaspoon chili flakes",
+      "1/2 cup white wine",
+      "4 tablespoons chopped parsley",
+      "1 tablespoon butter"
+    ],
+    "pasos": [
+      "Soak the clams 1 hour in cold water with the salt so they release sand, changing the water halfway. Discard any broken ones or open ones that do not close when tapped.",
+      "Boil the water with the salt (little: clams are salty) and cook the spaghetti 3 minutes less than the package says.",
+      "Meanwhile, in a large lidded skillet, heat the oil with the garlic over medium heat 2 minutes, until barely golden. Add the chili and drained clams, raise the heat, pour in the wine and cover.",
+      "Cook 3 to 5 minutes, shaking the pan, until the clams open. Lift them into a bowl as they open and discard any that stay shut. If the juice is sandy, strain it through a cloth.",
+      "Move the spaghetti into the clam juice with half the parsley and cook 2 to 3 minutes over high heat, tossing, until the pasta absorbs the juice and is al dente. Add pasta water if it dries.",
+      "Return the clams, add the butter and the rest of the parsley and toss 30 seconds, until the sauce is glossy. Serve at once, without cheese."
+    ],
+    "notas": "Finishing the pasta in the clam juice is what gives it all its flavor. In Italy, cheese is not put on seafood. Canned clams (2 cans) also work: add their juice, and the clams only at the end to warm them."
+  }
+}

@@ -2,11 +2,11 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**268 recetas** · 16 sin foto
+**292 recetas** · 17 sin foto
 
 - Mexicana: 168
 - Estadounidense: 48
-- Italiana: 20
+- Italiana: 44
 - Asiática: 8
 - Española: 7
 - Peruana: 5
@@ -139,34 +139,58 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Malteada de chocolate · `malteada-de-chocolate` · snack
 - Té helado dulce del sur · `te-helado` · almuerzo, snack
 
-## Italiana (20)
+## Italiana (44)
 
-### Plato fuerte (17)
+### Plato fuerte (35)
 
+- Arancini sicilianos · `arancini` · snack, cena
 - Berenjenas a la parmesana · `berenjenas-a-la-parmesana` · almuerzo, cena
 - Bruschetta de jitomate · `bruschetta` · snack
 - Bucatini a la amatriciana · `bucatini-amatriciana` · almuerzo, cena
 - Cacio e pepe · `cacio-e-pepe` · almuerzo, cena
+- Calzone de jamón y ricotta · `calzone` · almuerzo, cena
+- Caponata siciliana · `caponata` · almuerzo, snack, cena
 - Espagueti a la boloñesa · `espagueti-bolonesa` · almuerzo, cena
+- Espagueti a la puttanesca · `spaghetti-puttanesca` · almuerzo, cena
+- Espagueti aglio, olio e peperoncino · `spaghetti-aglio-olio` · almuerzo, cena
+- Espagueti alle vongole · `spaghetti-vongole` · almuerzo, cena
 - Fettuccine Alfredo · `fettuccine-alfredo` · almuerzo, cena
 - Focaccia genovesa · `focaccia` · almuerzo, snack
+- Frittata de verduras · `frittata-de-verduras` · desayuno, cena
 - Gnocchi de papa con mantequilla y salvia · `gnocchi-de-papa` · almuerzo, cena
 - Lasaña de carne · `lasana` · almuerzo
 - Minestrone · `minestrone` · almuerzo, cena
 - Ossobuco a la milanesa · `ossobuco` · almuerzo
 - Pasta al pesto genovés · `pasta-al-pesto` · almuerzo, cena
 - Pasta al pomodoro · `pasta-pomodoro` · almuerzo, cena
+- Pasta alla Norma · `pasta-alla-norma` · almuerzo, cena
 - Pasta carbonara · `pasta-carbonara` · almuerzo, cena
+- Pasta e fagioli · `pasta-e-fagioli` · almuerzo, cena
+- Penne all'arrabbiata · `penne-arrabbiata` · almuerzo, cena
 - Pizza margherita · `pizza-margherita` · almuerzo, cena
+- Polenta cremosa con hongos · `polenta-con-hongos` · almuerzo, cena
+- Pollo a la cazadora (cacciatore) · `pollo-cacciatore` · almuerzo, cena
 - Pollo a la parmesana · `pollo-parmesana` · cena
+- Pollo alla diavola · `pollo-alla-diavola` · almuerzo, cena · sin foto
+- Ribollita toscana · `ribollita` · almuerzo, cena
+- Risotto a la milanesa · `risotto-milanesa` · almuerzo, cena
 - Risotto de champiñones · `risotto-champinones` · cena
+- Saltimbocca a la romana · `saltimbocca` · almuerzo, cena
+- Scaloppine al limón · `scaloppine-al-limone` · almuerzo, cena
+- Sopa stracciatella · `stracciatella` · almuerzo, cena
 
-### Ensalada (1)
+### Ensalada (2)
 
 - Ensalada caprese · `ensalada-caprese` · almuerzo, cena
+- Panzanella toscana · `panzanella` · almuerzo, cena
 
-### Postre (2)
+### Postre (7)
 
+- Affogato al café · `affogato` · snack
+- Biscotti de almendra (cantucci) · `biscotti` · desayuno, snack
+- Cannoli sicilianos · `cannoli` · snack
+- Crostata de mermelada · `crostata` · desayuno, snack
+- Granita siciliana de limón · `granita-de-limon` · snack
 - Panna cotta con frutos rojos · `panna-cotta` · snack
 - Tiramisú · `tiramisu` · snack
 

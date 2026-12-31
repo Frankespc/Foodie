@@ -1,0 +1,68 @@
+{
+  "id": "stracciatella",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 15,
+  "es": {
+    "nombre": "Sopa stracciatella",
+    "intro": "Caldo romano con hebras de huevo batido con parmesano, espinaca y nuez moscada. Lista en 15 minutos.",
+    "ingredientes": [
+      "1.5 litros de caldo de pollo",
+      "3 huevos",
+      "40 g de queso parmesano rallado",
+      "2 cucharadas de sémola o pan molido",
+      "1 pizca de nuez moscada",
+      "1/4 de cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 tazas de espinaca picada",
+      "1 cucharada de perejil picado",
+      "1 limón amarillo en gajos para servir"
+    ],
+    "pasos": [
+      "Calienta el caldo en una olla a fuego medio hasta que hierva suavemente. Prueba y ajusta de sal: la sopa depende casi por completo del sabor del caldo.",
+      "En un tazón, bate los huevos con el parmesano, la sémola, la nuez moscada, la sal y la pimienta hasta que no queden grumos de queso.",
+      "Agrega la espinaca al caldo y cocina 2 minutos, hasta que se marchite y tenga un verde vivo.",
+      "Baja el fuego para que el caldo apenas burbujee. Vierte el huevo en un chorro delgado mientras mueves el caldo en círculos lentos con un tenedor.",
+      "Deja quieto 30 segundos y vuelve a mover suavemente: el huevo forma hebras finas y suaves («stracci», trapitos). Si el caldo hierve fuerte, el huevo se hace grumos duros.",
+      "Apaga, añade el perejil y sirve de inmediato con un gajo de limón y más parmesano."
+    ],
+    "notas": "Con caldo casero queda mucho mejor que con cubito. Para hacerla más llenadora, cuece 1/2 taza de pasta pequeña (estrellitas o municiones) en el caldo antes de añadir el huevo. Se come al momento: recalentada, el huevo se endurece."
+  },
+  "en": {
+    "nombre": "Stracciatella soup",
+    "intro": "A Roman broth with strands of egg beaten with parmesan, spinach and nutmeg. Ready in 15 minutes.",
+    "ingredientes": [
+      "1.5 liters chicken broth",
+      "3 eggs",
+      "40 g grated parmesan cheese",
+      "2 tablespoons semolina or breadcrumbs",
+      "1 pinch of nutmeg",
+      "1/4 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 cups chopped spinach",
+      "1 tablespoon chopped parsley",
+      "1 lemon in wedges to serve"
+    ],
+    "pasos": [
+      "Heat the broth in a pot over medium heat until it simmers gently. Taste and adjust the salt: the soup depends almost entirely on the flavor of the broth.",
+      "In a bowl, beat the eggs with the parmesan, semolina, nutmeg, salt and pepper until no lumps of cheese remain.",
+      "Add the spinach to the broth and cook 2 minutes, until wilted and bright green.",
+      "Lower the heat so the broth barely bubbles. Pour in the egg in a thin stream while stirring the broth in slow circles with a fork.",
+      "Leave it 30 seconds and stir gently again: the egg forms soft, thin strands (\"stracci\", little rags). If the broth boils hard, the egg turns into hard lumps.",
+      "Turn off the heat, add the parsley and serve right away with a lemon wedge and more parmesan."
+    ],
+    "notas": "It is much better with homemade broth than with a bouillon cube. To make it heartier, cook 1/2 cup of small pasta (stars or pastina) in the broth before adding the egg. Eat it right away: reheated, the egg toughens."
+  },
+  "imagen": "data/recetario/fotos/stracciatella.webp",
+  "foto": {
+    "autor": "Mike.lifeguard",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Straciatella_-_bowl.JPG"
+  }
+}

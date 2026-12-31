@@ -1,0 +1,70 @@
+{
+  "id": "scaloppine-al-limone",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "es": {
+    "nombre": "Scaloppine al limón",
+    "intro": "Escalopas delgadas de ternera enharinadas y doradas, con una salsa rápida de limón, mantequilla y alcaparras.",
+    "ingredientes": [
+      "8 escalopas de ternera delgadas (unos 500 g)",
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1/2 taza de harina",
+      "2 cucharadas de aceite de oliva",
+      "50 g de mantequilla fría en cubos",
+      "1/2 taza de vino blanco",
+      "1/2 taza de caldo de pollo",
+      "1/4 de taza de jugo de limón amarillo (unos 2 limones)",
+      "1 cucharada de alcaparras escurridas (opcional)",
+      "2 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Si las escalopas tienen más de 5 mm, aplánalas entre dos hojas de plástico con un rodillo hasta que queden parejas. Sazónalas con la sal y la pimienta.",
+      "Pasa cada escalopa por la harina justo antes de cocinarla y sacude bien el exceso: debe quedar solo un velo fino. Si se enharinan antes, la harina se humedece y no doran.",
+      "Calienta el aceite y 1 cubo de mantequilla en una sartén amplia a fuego medio-alto, hasta que la mantequilla deje de hacer espuma. Dora las escalopas en tandas, 1 a 1 1/2 minutos por lado, hasta que tengan color dorado. Pásalas a un plato y cúbrelas con papel aluminio.",
+      "En la misma sartén, vierte el vino y raspa el fondo con la pala. Hierve 2 minutos, hasta que se reduzca a la mitad. Añade el caldo, el jugo de limón y las alcaparras y hierve 3 minutos más.",
+      "Baja el fuego al mínimo y añade la mantequilla fría restante, un cubo a la vez, moviendo la sartén: la salsa espesa y se vuelve brillante. Si hierve fuerte en este punto, se corta.",
+      "Regresa las escalopas con su jugo, dales la vuelta en la salsa 30 segundos para calentarlas, espolvorea el perejil y sirve de inmediato."
+    ],
+    "notas": "Funciona igual con pechuga de pollo o lomo de cerdo en filetes delgados; el pollo necesita 2 minutos por lado. Acompaña con puré, arroz blanco o verduras al vapor. No recalienta bien: hazlas al momento."
+  },
+  "en": {
+    "nombre": "Scaloppine al limone",
+    "intro": "Thin, floured veal cutlets browned in the pan, with a quick lemon, butter and caper sauce.",
+    "ingredientes": [
+      "8 thin veal cutlets (about 500 g)",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1/2 cup flour",
+      "2 tablespoons olive oil",
+      "50 g cold butter, cubed",
+      "1/2 cup white wine",
+      "1/2 cup chicken broth",
+      "1/4 cup lemon juice (about 2 lemons)",
+      "1 tablespoon drained capers (optional)",
+      "2 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "If the cutlets are thicker than 5 mm, flatten them between two sheets of plastic with a rolling pin until even. Season them with the salt and pepper.",
+      "Dredge each cutlet in flour right before cooking and shake off the excess well: it should be just a thin veil. Floured too early, the flour turns damp and will not brown.",
+      "Heat the oil and 1 cube of butter in a wide skillet over medium-high heat, until the butter stops foaming. Brown the cutlets in batches, 1 to 1 1/2 minutes per side, until golden. Move them to a plate and cover with foil.",
+      "In the same skillet, pour in the wine and scrape the bottom with the spatula. Boil 2 minutes, until reduced by half. Add the broth, lemon juice and capers and boil 3 more minutes.",
+      "Lower the heat to the minimum and add the remaining cold butter one cube at a time, swirling the pan: the sauce thickens and turns glossy. If it boils hard at this point, it breaks.",
+      "Return the cutlets with their juices, turn them in the sauce 30 seconds to warm, sprinkle with parsley and serve right away."
+    ],
+    "notas": "It works the same with chicken breast or thin pork loin cutlets; chicken needs 2 minutes per side. Serve with mashed potatoes, white rice or steamed vegetables. It does not reheat well: cook it to order."
+  },
+  "imagen": "data/recetario/fotos/scaloppine-al-limone.webp",
+  "foto": {
+    "autor": "Xocolatl",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Scaloppine_al_limone.jpg"
+  }
+}

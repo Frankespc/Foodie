@@ -1,0 +1,57 @@
+{
+  "id": "affogato",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 5,
+  "imagen": "data/recetario/fotos/affogato.webp",
+  "foto": {
+    "autor": "VR38DETT",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Affogato.JPG"
+  },
+  "es": {
+    "nombre": "Affogato al café",
+    "intro": "Una bola de helado de vainilla «ahogada» en un espresso recién hecho y muy caliente; el postre italiano más rápido, entre bebida y helado.",
+    "ingredientes": [
+      "4 bolas de helado de vainilla o fior di latte",
+      "4 tazas pequeñas de café espresso recién hecho (unos 120 ml en total)",
+      "2 cucharadas de chocolate amargo rallado",
+      "1 cucharada de almendras tostadas picadas (opcional)",
+      "4 galletas de almendra o barquillos para acompañar"
+    ],
+    "pasos": [
+      "Mete 4 vasos o tazas de vidrio al congelador 10 minutos: así el helado no se derrite antes de tiempo.",
+      "Saca el helado 3 minutos antes para que se pueda formar una bola redonda y firme.",
+      "Pon una bola de helado en cada vaso frío.",
+      "Prepara el café espresso justo antes de servir; tiene que estar muy caliente y cargado. Sin cafetera de espresso, usa café de cafetera italiana (moka) o 1 cucharadita de café instantáneo disuelta en 30 ml de agua hirviendo por porción.",
+      "Lleva los vasos a la mesa y vierte el café caliente sobre el helado frente a los invitados.",
+      "Espolvorea el chocolate y las almendras y sirve de inmediato con una cucharita y una galleta, para comerlo mientras se mezcla el frío y el calor."
+    ],
+    "notas": "Para adultos, añade 1 cucharada de licor de almendra o de café sobre el helado. Con helado de avellana, chocolate o pistache tienes otras versiones. Se come al momento: en 2 minutos el helado se derrite."
+  },
+  "en": {
+    "nombre": "Affogato",
+    "intro": "A scoop of vanilla ice cream \"drowned\" in a freshly made, very hot espresso; the quickest Italian dessert, between a drink and an ice cream.",
+    "ingredientes": [
+      "4 scoops vanilla (or fior di latte) ice cream",
+      "4 small cups freshly made espresso coffee (about 120 ml in total)",
+      "2 tablespoons grated dark chocolate",
+      "1 tablespoon chopped toasted almonds (optional)",
+      "4 almond biscuits or wafers to serve"
+    ],
+    "pasos": [
+      "Put 4 glasses or glass cups in the freezer 10 minutes: this keeps the ice cream from melting too soon.",
+      "Take the ice cream out 3 minutes ahead so you can scoop a round, firm ball.",
+      "Put a scoop of ice cream in each cold glass.",
+      "Make the espresso right before serving; it must be very hot and strong. Without an espresso machine, use moka pot coffee or 1 teaspoon instant coffee dissolved in 30 ml boiling water per serving.",
+      "Bring the glasses to the table and pour the hot coffee over the ice cream in front of your guests.",
+      "Sprinkle the chocolate and almonds and serve at once with a teaspoon and a biscuit, to eat while the cold and heat mix."
+    ],
+    "notas": "For adults, add 1 tablespoon almond or coffee liqueur over the ice cream. Hazelnut, chocolate or pistachio ice cream make other versions. Eat it at once: in 2 minutes the ice cream melts."
+  }
+}

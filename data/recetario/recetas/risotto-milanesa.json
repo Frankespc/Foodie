@@ -1,0 +1,66 @@
+{
+  "id": "risotto-milanesa",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/risotto-milanesa.webp",
+  "foto": {
+    "autor": "Number55",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Risotto_alla_Milanese.JPG"
+  },
+  "es": {
+    "nombre": "Risotto a la milanesa",
+    "intro": "Arroz cremoso con azafrán, caldo, mantequilla y parmesano, de color dorado intenso; el acompañante clásico del ossobuco y un plato en sí mismo.",
+    "ingredientes": [
+      "1.2 litros de caldo de pollo o de res",
+      "1/2 cucharadita de hebras de azafrán",
+      "2 cucharadas de aceite de oliva",
+      "60 g de mantequilla fría en cubos",
+      "1 cebolla pequeña picada muy fina",
+      "1 1/2 tazas de arroz arborio o carnaroli (300 g)",
+      "1/2 taza de vino blanco",
+      "60 g de queso parmesano rallado",
+      "1/2 cucharadita de sal"
+    ],
+    "pasos": [
+      "Calienta el caldo en una olla y mantenlo apenas hirviendo a fuego bajo: el caldo frío detiene la cocción y el arroz queda disparejo. Remoja el azafrán en 1/2 taza del caldo caliente.",
+      "En una olla ancha, calienta el aceite y 15 g de la mantequilla a fuego medio y cocina la cebolla 5 minutos, hasta que esté transparente, sin dorarse.",
+      "Añade el arroz sin lavar (su almidón es lo que da la cremosidad) y tuéstalo 2 minutos, moviendo, hasta que los granos estén brillantes y algo translúcidos en las orillas. Vierte el vino y mueve hasta que se evapore.",
+      "Añade el caldo de cucharón en cucharón, moviendo seguido, y espera a que el arroz casi lo absorba antes de añadir más. A los 10 minutos, agrega el azafrán con su caldo.",
+      "Cocina en total 17 a 19 minutos, hasta que el grano esté suave por fuera pero con un punto firme al centro y el risotto fluya como una ola al sacudir la olla («all'onda»). Si te quedas sin caldo, usa agua caliente.",
+      "Apaga el fuego, añade la mantequilla fría restante, el parmesano y la sal, y bate con fuerza 1 minuto (la «mantecatura»): así queda cremoso y brillante. Tapa 2 minutos y sirve de inmediato en platos calientes."
+    ],
+    "notas": "El risotto no espera: sírvelo en cuanto esté listo, porque sigue espesando. Con el risotto sobrante se hacen arancini. Sin azafrán, una pizca de cúrcuma da color pero no el mismo sabor."
+  },
+  "en": {
+    "nombre": "Risotto alla milanese",
+    "intro": "Creamy saffron rice with broth, butter and parmesan, a deep golden color; the classic partner of ossobuco and a dish on its own.",
+    "ingredientes": [
+      "1.2 liters chicken or beef broth",
+      "1/2 teaspoon saffron threads",
+      "2 tablespoons olive oil",
+      "60 g cold butter, cubed",
+      "1 small onion, very finely chopped",
+      "1 1/2 cups arborio or carnaroli rice (300 g)",
+      "1/2 cup white wine",
+      "60 g grated parmesan",
+      "1/2 teaspoon salt"
+    ],
+    "pasos": [
+      "Heat the broth in a pot and keep it barely simmering over low heat: cold broth stops the cooking and the rice turns out uneven. Soak the saffron in 1/2 cup of the hot broth.",
+      "In a wide pot, heat the oil and 15 g of the butter over medium heat and cook the onion 5 minutes, until translucent, without browning.",
+      "Add the unwashed rice (its starch gives the creaminess) and toast 2 minutes, stirring, until the grains are glossy and slightly translucent at the edges. Pour in the wine and stir until it evaporates.",
+      "Add the broth a ladle at a time, stirring often, and wait until the rice almost absorbs it before adding more. At 10 minutes, add the saffron with its broth.",
+      "Cook 17 to 19 minutes in total, until the grain is tender outside with a firm bite in the center and the risotto flows like a wave when you shake the pot (\"all'onda\"). If you run out of broth, use hot water.",
+      "Turn off the heat, add the rest of the cold butter, the parmesan and salt, and beat hard 1 minute (the \"mantecatura\"): this makes it creamy and glossy. Cover 2 minutes and serve at once on warm plates."
+    ],
+    "notas": "Risotto does not wait: serve it as soon as it is ready, as it keeps thickening. Leftover risotto makes arancini. Without saffron, a pinch of turmeric gives color but not the same flavor."
+  }
+}
