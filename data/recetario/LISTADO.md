@@ -2,12 +2,12 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**256 recetas** · 16 sin foto
+**268 recetas** · 16 sin foto
 
 - Mexicana: 168
 - Estadounidense: 48
+- Italiana: 20
 - Asiática: 8
-- Italiana: 8
 - Española: 7
 - Peruana: 5
 - Mediterránea: 5
@@ -139,14 +139,25 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Malteada de chocolate · `malteada-de-chocolate` · snack
 - Té helado dulce del sur · `te-helado` · almuerzo, snack
 
-## Italiana (8)
+## Italiana (20)
 
-### Plato fuerte (6)
+### Plato fuerte (17)
 
+- Berenjenas a la parmesana · `berenjenas-a-la-parmesana` · almuerzo, cena
+- Bruschetta de jitomate · `bruschetta` · snack
+- Bucatini a la amatriciana · `bucatini-amatriciana` · almuerzo, cena
+- Cacio e pepe · `cacio-e-pepe` · almuerzo, cena
 - Espagueti a la boloñesa · `espagueti-bolonesa` · almuerzo, cena
+- Fettuccine Alfredo · `fettuccine-alfredo` · almuerzo, cena
+- Focaccia genovesa · `focaccia` · almuerzo, snack
+- Gnocchi de papa con mantequilla y salvia · `gnocchi-de-papa` · almuerzo, cena
 - Lasaña de carne · `lasana` · almuerzo
+- Minestrone · `minestrone` · almuerzo, cena
+- Ossobuco a la milanesa · `ossobuco` · almuerzo
+- Pasta al pesto genovés · `pasta-al-pesto` · almuerzo, cena
 - Pasta al pomodoro · `pasta-pomodoro` · almuerzo, cena
 - Pasta carbonara · `pasta-carbonara` · almuerzo, cena
+- Pizza margherita · `pizza-margherita` · almuerzo, cena
 - Pollo a la parmesana · `pollo-parmesana` · cena
 - Risotto de champiñones · `risotto-champinones` · cena
 
@@ -154,8 +165,9 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 - Ensalada caprese · `ensalada-caprese` · almuerzo, cena
 
-### Postre (1)
+### Postre (2)
 
+- Panna cotta con frutos rojos · `panna-cotta` · snack
 - Tiramisú · `tiramisu` · snack
 
 ## Mediterránea (5)

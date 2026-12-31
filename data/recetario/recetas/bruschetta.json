@@ -1,0 +1,64 @@
+{
+  "id": "bruschetta",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/bruschetta.webp",
+  "foto": {
+    "autor": "Abi Porter",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tomato_and_basil_bruschetta_(4925749658).jpg"
+  },
+  "es": {
+    "nombre": "Bruschetta de jitomate",
+    "intro": "Pan tostado frotado con ajo y cubierto con jitomate picado, albahaca y aceite de oliva; la entrada clásica de la Toscana y el Lacio.",
+    "ingredientes": [
+      "500 g de jitomates maduros",
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "8 hojas de albahaca",
+      "4 cucharadas de aceite de oliva extra virgen",
+      "1 cucharadita de vinagre balsámico (opcional)",
+      "1 baguette o pan rústico",
+      "2 dientes de ajo pelados y partidos a la mitad"
+    ],
+    "pasos": [
+      "Corta los jitomates a la mitad y quita las semillas con una cucharita: así la bruschetta no queda aguada. Pícalos en cubos de 1 cm.",
+      "Mezcla el jitomate con la sal, la pimienta, la albahaca en tiras, 3 cucharadas del aceite y el vinagre, y deja reposar 15 minutos para que suelte sabor. Escurre el líquido antes de servir.",
+      "Corta el pan en rebanadas diagonales de 1.5 cm.",
+      "Tuesta el pan en un sartén de rayas, en el horno a 220 °C o en el tostador, 2 a 3 minutos por lado, hasta que esté dorado y crujiente por fuera pero algo suave por dentro.",
+      "En cuanto salga, frota cada rebanada caliente con el corte del ajo: la superficie rasposa lo raspa y lo perfuma. Rocía con el resto del aceite.",
+      "Pon una cucharada de jitomate sobre cada pan justo antes de servir, para que no se humedezca."
+    ],
+    "notas": "Es una receta de temporada: con jitomate de verano, maduro y rojo, no necesita nada más. Con jitomate cherry partido en cuartos también sale muy bien. Otras versiones: con frijol blanco y romero, o con champiñones salteados."
+  },
+  "en": {
+    "nombre": "Tomato bruschetta",
+    "intro": "Toasted bread rubbed with garlic and topped with chopped tomato, basil and olive oil; the classic starter of Tuscany and Lazio.",
+    "ingredientes": [
+      "500 g ripe tomatoes",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "8 basil leaves",
+      "4 tablespoons extra virgin olive oil",
+      "1 teaspoon balsamic vinegar (optional)",
+      "1 baguette or rustic loaf",
+      "2 garlic cloves, peeled and halved"
+    ],
+    "pasos": [
+      "Halve the tomatoes and scoop out the seeds with a teaspoon: this keeps the bruschetta from going soggy. Dice into 1 cm cubes.",
+      "Mix the tomato with the salt, pepper, sliced basil, 3 tablespoons of the oil and the vinegar, and rest 15 minutes to draw out flavor. Drain the liquid before serving.",
+      "Cut the bread into 1.5 cm diagonal slices.",
+      "Toast the bread on a grill pan, in a 220 °C oven or in the toaster, 2 to 3 minutes per side, until golden and crisp outside but a bit soft inside.",
+      "As soon as it comes out, rub each hot slice with the cut garlic: the rough surface grates and perfumes it. Drizzle with the rest of the oil.",
+      "Spoon the tomato onto each slice right before serving, so it does not get soggy."
+    ],
+    "notas": "It is a seasonal recipe: with ripe, red summer tomatoes it needs nothing more. Quartered cherry tomatoes also work very well. Other versions: with white beans and rosemary, or with sautéed mushrooms."
+  }
+}

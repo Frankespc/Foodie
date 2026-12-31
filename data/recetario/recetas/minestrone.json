@@ -1,0 +1,84 @@
+{
+  "id": "minestrone",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/minestrone.webp",
+  "foto": {
+    "autor": "Katrin Morenz from Aachen, Deutschland",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg"
+  },
+  "es": {
+    "nombre": "Minestrone",
+    "intro": "Sopa espesa de verduras de temporada con frijol blanco y pasta pequeña, terminada con aceite de oliva y parmesano; la sopa de casa de toda Italia.",
+    "ingredientes": [
+      "3 cucharadas de aceite de oliva",
+      "1 cebolla picada",
+      "2 zanahorias en cubitos",
+      "2 ramas de apio en cubitos",
+      "3 dientes de ajo picados",
+      "2 calabacitas en cubitos",
+      "1 papa en cubitos",
+      "1 taza de ejotes en trozos de 2 cm",
+      "1 lata de jitomate picado (400 g)",
+      "1.5 litros de caldo de verduras",
+      "1 corteza de queso parmesano (opcional)",
+      "1 1/2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "1 lata de frijol blanco escurrido (400 g)",
+      "2 tazas de col o espinaca picada",
+      "100 g de pasta pequeña (ditalini, coditos)",
+      "6 hojas de albahaca",
+      "40 g de queso parmesano rallado"
+    ],
+    "pasos": [
+      "Calienta el aceite en una olla grande a fuego medio y cocina la cebolla, la zanahoria y el apio 8 a 10 minutos, moviendo, hasta que estén suaves y dorados en las orillas. Esta base da casi todo el sabor: no la apresures. Añade el ajo 1 minuto.",
+      "Agrega la calabacita, la papa y los ejotes, y cocina 3 minutos.",
+      "Añade el jitomate, el caldo, la corteza de parmesano, la sal y la pimienta. Cuando hierva, baja el fuego y cocina 20 minutos con hervor suave, hasta que la papa esté suave.",
+      "Incorpora el frijol y la col y cocina 5 minutos.",
+      "Añade la pasta y cocina 8 a 10 minutos, moviendo de vez en cuando, hasta que esté al dente. Si la sopa espesa demasiado, agrega agua caliente. Saca la corteza de queso y prueba de sal.",
+      "Sirve en tazones con albahaca picada, parmesano y un hilo de aceite de oliva crudo."
+    ],
+    "notas": "La corteza del parmesano le da cuerpo y sabor: guarda las cortezas en el congelador para esto. Si la vas a guardar, cuece la pasta aparte: en la sopa se hincha y la absorbe. Se conserva 4 días en la nevera y 3 meses congelada sin la pasta. Cambia las verduras según la temporada."
+  },
+  "en": {
+    "nombre": "Minestrone",
+    "intro": "A thick soup of seasonal vegetables with white beans and small pasta, finished with olive oil and parmesan; the home soup of all Italy.",
+    "ingredientes": [
+      "3 tablespoons olive oil",
+      "1 onion, chopped",
+      "2 carrots, diced",
+      "2 celery stalks, diced",
+      "3 garlic cloves, chopped",
+      "2 zucchini, diced",
+      "1 potato, diced",
+      "1 cup green beans in 2 cm pieces",
+      "1 can diced tomato (400 g)",
+      "1.5 liters vegetable broth",
+      "1 parmesan rind (optional)",
+      "1 1/2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "1 can white beans, drained (400 g)",
+      "2 cups chopped cabbage or spinach",
+      "100 g small pasta (ditalini, elbows)",
+      "6 basil leaves",
+      "40 g grated parmesan"
+    ],
+    "pasos": [
+      "Heat the oil in a large pot over medium heat and cook the onion, carrot and celery 8 to 10 minutes, stirring, until soft and golden at the edges. This base gives most of the flavor: do not rush it. Add the garlic 1 minute.",
+      "Add the zucchini, potato and green beans and cook 3 minutes.",
+      "Add the tomato, broth, parmesan rind, salt and pepper. Once boiling, lower the heat and simmer gently 20 minutes, until the potato is tender.",
+      "Stir in the beans and cabbage and cook 5 minutes.",
+      "Add the pasta and cook 8 to 10 minutes, stirring now and then, until al dente. If the soup gets too thick, add hot water. Remove the rind and taste for salt.",
+      "Serve in bowls with chopped basil, parmesan and a drizzle of raw olive oil."
+    ],
+    "notas": "The parmesan rind adds body and flavor: save rinds in the freezer for this. If storing, cook the pasta separately: in the soup it swells and soaks it up. It keeps 4 days in the fridge and 3 months frozen without the pasta. Change the vegetables with the season."
+  }
+}

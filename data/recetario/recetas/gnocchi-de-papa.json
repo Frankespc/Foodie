@@ -1,0 +1,70 @@
+{
+  "id": "gnocchi-de-papa",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 40,
+  "coccion": 60,
+  "imagen": "data/recetario/fotos/gnocchi-de-papa.webp",
+  "foto": {
+    "autor": "Joy",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Making_mashed_potato_gnocchi_-_9368109488.jpg"
+  },
+  "es": {
+    "nombre": "Gnocchi de papa con mantequilla y salvia",
+    "intro": "Ñoquis suaves de papa y harina, apenas cocidos y salteados en mantequilla dorada con salvia y parmesano; un plato del norte de Italia.",
+    "ingredientes": [
+      "1 kg de papas harinosas del mismo tamaño",
+      "1 cucharada de sal gruesa para la charola",
+      "1 huevo",
+      "1 cucharadita de sal para la masa",
+      "1 1/4 tazas de harina (unos 160 g) y más para la mesa",
+      "1 cucharada de sal para el agua",
+      "4 litros de agua",
+      "80 g de mantequilla",
+      "12 hojas de salvia",
+      "50 g de queso parmesano rallado",
+      "1/4 de cucharadita de pimienta"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C. Pincha las papas con un tenedor, ponlas sobre la sal gruesa en una charola y hornéalas enteras 50 a 60 minutos, hasta que un cuchillo entre sin resistencia. Asadas, en vez de hervidas, quedan secas y piden menos harina: gnocchi más ligeros.",
+      "Pélalas en caliente (con un trapo) y pásalas por un pasapurés o prensapapas sobre la mesa. Extiende el puré y deja que salga el vapor 5 minutos.",
+      "Haz un hueco, añade el huevo batido, la sal y casi toda la harina, y junta con las manos o una espátula solo hasta formar una masa suave que apenas se pegue. Amasar de más o añadir mucha harina los vuelve duros como goma.",
+      "Divide en 4, rueda cada parte en un cordón de 2 cm de grosor sobre la mesa enharinada y corta trozos de 2 cm. Si quieres las rayas que retienen la salsa, ruédalos sobre un tenedor. Ponlos en una charola enharinada sin que se toquen.",
+      "Hierve el agua con la sal y cocina los gnocchi en tandas: cuando suban a la superficie, espera 30 segundos y sácalos con una espumadera. Mientras, derrite la mantequilla en una sartén grande a fuego medio hasta que haga espuma, se dore y huela a avellana, 3 a 4 minutos; añade la salvia 30 segundos, hasta que esté crujiente.",
+      "Pasa los gnocchi a la sartén con 2 cucharadas del agua de cocción y saltea 1 a 2 minutos para cubrirlos. Sirve con el parmesano y la pimienta."
+    ],
+    "notas": "Prueba cocer un gnocchi antes de cortarlos todos: si se deshace, añade un poco más de harina. Crudos se congelan en la charola y luego en bolsa hasta 2 meses; se cuecen sin descongelar, 1 minuto más. También quedan muy bien con salsa de jitomate o pesto."
+  },
+  "en": {
+    "nombre": "Potato gnocchi with brown butter and sage",
+    "intro": "Tender potato and flour dumplings, barely cooked and tossed in browned butter with sage and parmesan; a dish from northern Italy.",
+    "ingredientes": [
+      "1 kg floury potatoes of similar size",
+      "1 tablespoon coarse salt for the tray",
+      "1 egg",
+      "1 teaspoon salt for the dough",
+      "1 1/4 cups flour (about 160 g) plus more for the counter",
+      "1 tablespoon salt for the water",
+      "4 liters water",
+      "80 g butter",
+      "12 sage leaves",
+      "50 g grated parmesan",
+      "1/4 teaspoon pepper"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C. Prick the potatoes with a fork, set them on the coarse salt on a tray and bake whole 50 to 60 minutes, until a knife slides in easily. Baked rather than boiled, they stay dry and need less flour: lighter gnocchi.",
+      "Peel them hot (with a towel) and pass through a ricer or food mill onto the counter. Spread the purée and let the steam escape 5 minutes.",
+      "Make a well, add the beaten egg, salt and most of the flour and bring together with your hands or a scraper just until it forms a soft dough that barely sticks. Overworking or too much flour makes them rubbery.",
+      "Divide into 4, roll each into a 2 cm thick rope on the floured counter and cut 2 cm pieces. For ridges that hold sauce, roll them over a fork. Set on a floured tray without touching.",
+      "Boil the water with the salt and cook the gnocchi in batches: when they float, wait 30 seconds and lift out with a slotted spoon. Meanwhile, melt the butter in a large skillet over medium heat until it foams, browns and smells nutty, 3 to 4 minutes; add the sage 30 seconds, until crisp.",
+      "Move the gnocchi to the skillet with 2 tablespoons cooking water and toss 1 to 2 minutes to coat. Serve with the parmesan and pepper."
+    ],
+    "notas": "Test-cook one gnocchi before cutting them all: if it falls apart, add a little more flour. Raw, they freeze on the tray then in a bag up to 2 months; cook from frozen, 1 minute longer. They are also great with tomato sauce or pesto."
+  }
+}

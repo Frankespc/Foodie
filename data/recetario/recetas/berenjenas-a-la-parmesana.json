@@ -1,0 +1,69 @@
+{
+  "id": "berenjenas-a-la-parmesana",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 60,
+  "reposo": 20,
+  "imagen": "data/recetario/fotos/berenjenas-a-la-parmesana.webp",
+  "foto": {
+    "autor": "Karen and Brad Emerson",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Eggplant_parmesan_(3849722245).jpg"
+  },
+  "es": {
+    "nombre": "Berenjenas a la parmesana",
+    "intro": "Capas de berenjena dorada, salsa de jitomate con albahaca, mozzarella y parmesano gratinadas al horno; la parmigiana del sur de Italia.",
+    "ingredientes": [
+      "3 berenjenas grandes (1.2 kg)",
+      "2 cucharaditas de sal para las berenjenas",
+      "1/2 taza de aceite de oliva",
+      "1 cebolla picada fina",
+      "2 dientes de ajo picados",
+      "2 latas de jitomate pelado (800 g)",
+      "1/2 cucharadita de sal para la salsa",
+      "10 hojas de albahaca",
+      "300 g de mozzarella en rebanadas finas",
+      "80 g de queso parmesano rallado"
+    ],
+    "pasos": [
+      "Corta las berenjenas a lo largo en rebanadas de 1 cm. Ponlas en capas en un colador, espolvoreando la sal, y déjalas 30 minutos: sueltan agua y absorben menos aceite. Sécalas muy bien con papel.",
+      "Calienta el horno a 220 °C. Barniza las rebanadas por ambos lados con 6 cucharadas del aceite, acomódalas en charolas y hornea 20 a 25 minutos, volteándolas a la mitad, hasta que estén suaves y doradas. Baja el horno a 190 °C.",
+      "Mientras, calienta el resto del aceite y cocina la cebolla 6 minutos a fuego medio; añade el ajo 1 minuto. Agrega el jitomate aplastado y la sal, y cocina 15 a 20 minutos, hasta que espese. Añade la mitad de la albahaca.",
+      "En un refractario de 23 x 33 cm, extiende una capa fina de salsa. Alterna capas de berenjena, salsa, mozzarella, parmesano y unas hojas de albahaca, hasta hacer 3 o 4 pisos. Termina con salsa, mozzarella y parmesano.",
+      "Hornea 30 a 35 minutos, hasta que burbujee en las orillas y la superficie esté dorada.",
+      "Deja reposar 20 minutos antes de cortar: así las capas se asientan y no se desarma."
+    ],
+    "notas": "Hornear las berenjenas en lugar de freírlas la hace más ligera; la versión tradicional las fríe en aceite. Si la mozzarella es fresca, escúrrela antes para que no quede aguada. Está mejor al día siguiente; se conserva 4 días en la nevera y se congela hasta 3 meses."
+  },
+  "en": {
+    "nombre": "Eggplant parmigiana",
+    "intro": "Layers of golden eggplant, tomato and basil sauce, mozzarella and parmesan baked until bubbly; the parmigiana of southern Italy.",
+    "ingredientes": [
+      "3 large eggplants (1.2 kg)",
+      "2 teaspoons salt for the eggplant",
+      "1/2 cup olive oil",
+      "1 onion, finely chopped",
+      "2 garlic cloves, chopped",
+      "2 cans peeled tomatoes (800 g)",
+      "1/2 teaspoon salt for the sauce",
+      "10 basil leaves",
+      "300 g mozzarella, thinly sliced",
+      "80 g grated parmesan"
+    ],
+    "pasos": [
+      "Cut the eggplants lengthwise into 1 cm slices. Layer them in a colander, sprinkling with the salt, and leave 30 minutes: they release water and absorb less oil. Pat very dry with paper.",
+      "Heat the oven to 220 °C. Brush the slices on both sides with 6 tablespoons of the oil, arrange on trays and bake 20 to 25 minutes, turning halfway, until soft and golden. Lower the oven to 190 °C.",
+      "Meanwhile, heat the rest of the oil and cook the onion 6 minutes over medium heat; add the garlic 1 minute. Add the crushed tomatoes and salt and cook 15 to 20 minutes, until thick. Add half the basil.",
+      "In a 23 x 33 cm dish, spread a thin layer of sauce. Alternate layers of eggplant, sauce, mozzarella, parmesan and a few basil leaves, making 3 or 4 layers. Finish with sauce, mozzarella and parmesan.",
+      "Bake 30 to 35 minutes, until bubbling at the edges and golden on top.",
+      "Rest 20 minutes before cutting: the layers set and it does not fall apart."
+    ],
+    "notas": "Baking the eggplant instead of frying makes it lighter; the traditional version fries it in oil. If the mozzarella is fresh, drain it first so it is not watery. It is better the next day; it keeps 4 days in the fridge and freezes up to 3 months."
+  }
+}
