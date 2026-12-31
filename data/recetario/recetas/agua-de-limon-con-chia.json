@@ -2,10 +2,7 @@
   "id": "agua-de-limon-con-chia",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "comida",
-    "snack"
-  ],
+  "momento": ["comida"],
   "porciones": 6,
   "prep": 10,
   "coccion": 0,

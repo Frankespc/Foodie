@@ -2,10 +2,7 @@
   "id": "agua-de-jamaica",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "comida",
-    "snack"
-  ],
+  "momento": ["comida"],
   "porciones": 8,
   "prep": 5,
   "coccion": 10,

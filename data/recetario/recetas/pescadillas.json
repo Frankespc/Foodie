@@ -1,0 +1,69 @@
+{
+  "id": "pescadillas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 25,
+  "es": {
+    "nombre": "Pescadillas acapulqueñas",
+    "intro": "Quesadillas doradas de la costa de Guerrero, rellenas de pescado guisado con jitomate, aceitunas y chile. Se fríen hasta quedar crujientes.",
+    "ingredientes": [
+      "500 g de filete de pescado blanco (sierra o tilapia)",
+      "2 cucharadas de aceite para el guiso",
+      "1/2 cebolla picada",
+      "2 dientes de ajo picados",
+      "2 jitomates picados",
+      "1/4 de taza de aceitunas verdes picadas",
+      "1 chile serrano picado",
+      "1/4 de cucharadita de orégano seco",
+      "1/2 cucharadita de sal",
+      "16 tortillas de maíz",
+      "1 taza de aceite para freír",
+      "2 tazas de col en tiras finas",
+      "1 taza de salsa verde"
+    ],
+    "pasos": [
+      "Pon el pescado en una olla con agua apenas hirviendo y una pizca de sal, 6 a 8 minutos, hasta que se separe en lajas al presionarlo. Escúrrelo, déjalo entibiar y desmenúzalo quitando espinas.",
+      "En una sartén, calienta el aceite del guiso a fuego medio y sofríe la cebolla 4 minutos, hasta que esté transparente. Añade el ajo y el chile 1 minuto.",
+      "Agrega el jitomate y cocina 6 minutos, hasta que se deshaga y casi no quede líquido. Añade el pescado, las aceitunas, el orégano y la sal y cocina 3 minutos, moviendo, hasta que esté seco: si queda jugoso, las pescadillas se rompen al freírse.",
+      "Calienta las tortillas en un comal para que estén flexibles. Pon 2 cucharadas de relleno en una mitad, dóblalas y sujétalas con un palillo si se abren.",
+      "Calienta el aceite para freír en una sartén a fuego medio-alto (175 °C: una orilla de tortilla burbujea fuerte al entrar). Fríe las pescadillas 1 1/2 a 2 minutos por lado, hasta que estén doradas y crujientes, y escúrrelas sobre papel.",
+      "Sirve de inmediato con la col y la salsa verde."
+    ],
+    "notas": "El relleno se hace la víspera y se guarda 2 días en el refrigerador. Para no freírlas, dóralas en el comal con un poco de aceite, 3 minutos por lado. Quedan muy bien con atún de lata bien escurrido."
+  },
+  "en": {
+    "nombre": "Acapulco-style pescadillas",
+    "intro": "Golden quesadillas from the Guerrero coast, filled with fish stewed with tomato, olives and chili. Fried until crisp.",
+    "ingredientes": [
+      "500 g white fish fillet (sierra or tilapia)",
+      "2 tablespoons oil for the filling",
+      "1/2 onion, chopped",
+      "2 garlic cloves, chopped",
+      "2 tomatoes, chopped",
+      "1/4 cup chopped green olives",
+      "1 serrano chile, chopped",
+      "1/4 teaspoon dried oregano",
+      "1/2 teaspoon salt",
+      "16 corn tortillas",
+      "1 cup oil for frying",
+      "2 cups thinly sliced cabbage",
+      "1 cup green salsa"
+    ],
+    "pasos": [
+      "Put the fish in a pot of barely simmering water with a pinch of salt, 6 to 8 minutes, until it flakes when pressed. Drain, let it cool slightly and flake it, removing bones.",
+      "In a skillet, heat the filling oil over medium heat and sauté the onion 4 minutes, until translucent. Add the garlic and chile 1 minute.",
+      "Add the tomato and cook 6 minutes, until it breaks down and almost no liquid remains. Add the fish, olives, oregano and salt and cook 3 minutes, stirring, until dry: if it stays juicy, the pescadillas break when fried.",
+      "Warm the tortillas on a griddle so they are pliable. Put 2 tablespoons of filling on one half, fold them and secure with a toothpick if they open.",
+      "Heat the frying oil in a skillet over medium-high heat (175 °C: a tortilla edge bubbles hard when it goes in). Fry the pescadillas 1 1/2 to 2 minutes per side, until golden and crisp, and drain on paper.",
+      "Serve right away with the cabbage and green salsa."
+    ],
+    "notas": "The filling can be made the day before and keeps 2 days in the fridge. To avoid frying, brown them on the griddle with a little oil, 3 minutes per side. They are very good with well-drained canned tuna."
+  }
+}

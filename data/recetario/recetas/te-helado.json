@@ -2,10 +2,7 @@
   "id": "te-helado",
   "cocina": "americana",
   "categoria": "Bebida",
-  "momento": [
-    "comida",
-    "snack"
-  ],
+  "momento": ["comida"],
   "porciones": 8,
   "prep": 10,
   "coccion": 5,

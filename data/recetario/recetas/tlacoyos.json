@@ -1,0 +1,69 @@
+{
+  "id": "tlacoyos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 25,
+  "es": {
+    "nombre": "Tlacoyos de frijol",
+    "intro": "Antojito del centro de México: óvalos gruesos de masa rellenos de frijol, cocidos en comal y cubiertos con nopales, salsa y queso.",
+    "ingredientes": [
+      "500 g de masa de maíz",
+      "1/2 cucharadita de sal para la masa",
+      "1 taza de frijoles refritos bien espesos",
+      "2 nopales limpios en tiras (unos 200 g)",
+      "1/4 de cucharadita de sal para los nopales",
+      "1/2 taza de salsa verde",
+      "1/2 taza de queso fresco desmoronado",
+      "1/4 de cebolla picada fina",
+      "2 cucharadas de cilantro picado",
+      "1 cucharada de aceite"
+    ],
+    "pasos": [
+      "Amasa la masa con la sal 2 minutos. Debe sentirse como plastilina: si se agrieta en las orillas al aplastar una bolita, añade agua de cucharada en cucharada. Divide en 8 bolas.",
+      "Aplana una bola en la palma hasta un disco de 1 cm. Pon 1 cucharada de frijol en el centro, cierra la masa sobre el relleno y dale forma de óvalo de 12 cm de largo y 1 cm de grueso, presionando con los dedos. Cúbrelos con un trapo mientras haces los demás.",
+      "Calienta un comal a fuego medio. Cuece los tlacoyos 4 a 5 minutos por lado, hasta que tengan manchas tostadas y la masa se sienta firme y suene hueca al darle golpecitos. Si se queman antes, baja el fuego.",
+      "Mientras, cuece los nopales en el comal o en una sartén con el aceite y la sal, 8 a 10 minutos, moviendo, hasta que suelten su baba y esta se seque por completo.",
+      "Al sacar los tlacoyos, presiona el centro con los dedos para hacerle un hueco poco profundo, donde se acomoda la cobertura.",
+      "Cubre cada tlacoyo con salsa, nopales, queso, cebolla y cilantro, y sirve de inmediato."
+    ],
+    "notas": "En los mercados se hacen con masa de maíz azul, igual de fácil. También se rellenan de requesón o de haba. Se guardan cocidos 2 días en el refrigerador; recaliéntalos en el comal 3 minutos por lado."
+  },
+  "en": {
+    "nombre": "Bean tlacoyos",
+    "intro": "A central Mexican street snack: thick ovals of masa filled with beans, cooked on a griddle and topped with nopales, salsa and cheese.",
+    "ingredientes": [
+      "500 g corn masa",
+      "1/2 teaspoon salt for the masa",
+      "1 cup very thick refried beans",
+      "2 cleaned nopal paddles, in strips (about 200 g)",
+      "1/4 teaspoon salt for the nopales",
+      "1/2 cup green salsa",
+      "1/2 cup crumbled queso fresco",
+      "1/4 onion, finely chopped",
+      "2 tablespoons chopped cilantro",
+      "1 tablespoon oil"
+    ],
+    "pasos": [
+      "Knead the masa with the salt 2 minutes. It should feel like modeling clay: if the edges crack when you flatten a ball, add water a spoonful at a time. Divide into 8 balls.",
+      "Flatten a ball in your palm into a 1 cm disc. Put 1 tablespoon of beans in the center, close the masa over the filling and shape it into an oval 12 cm long and 1 cm thick, pressing with your fingers. Keep them covered with a towel while you shape the rest.",
+      "Heat a griddle over medium heat. Cook the tlacoyos 4 to 5 minutes per side, until spotted with toasty marks and the masa feels firm and sounds hollow when tapped. If they burn first, lower the heat.",
+      "Meanwhile, cook the nopales on the griddle or in a skillet with the oil and salt, 8 to 10 minutes, stirring, until they release their slime and it dries up completely.",
+      "When the tlacoyos come off, press the center with your fingers to make a shallow dip to hold the topping.",
+      "Top each tlacoyo with salsa, nopales, cheese, onion and cilantro, and serve right away."
+    ],
+    "notas": "In markets they are made with blue corn masa, just as easy. They are also filled with ricotta-style requesón or fava beans. Cooked, they keep 2 days in the fridge; reheat on the griddle 3 minutes per side."
+  },
+  "imagen": "data/recetario/fotos/tlacoyos.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tlacoyo_de_frijol_con_nopales_01.jpg"
+  }
+}

@@ -2,10 +2,7 @@
   "id": "cafe-de-olla",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "desayuno",
-    "snack"
-  ],
+  "momento": ["desayuno"],
   "porciones": 4,
   "prep": 5,
   "coccion": 10,
