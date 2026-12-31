@@ -1,0 +1,82 @@
+{
+  "id": "red-velvet",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 30,
+  "coccion": 30,
+  "reposo": 90,
+  "imagen": "data/recetario/fotos/red-velvet.webp",
+  "foto": {
+    "autor": "~Twon~ (Flickr)",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Red_velvet_cake_slice.jpg"
+  },
+  "es": {
+    "nombre": "Pastel red velvet",
+    "intro": "Pastel suave de color rojo intenso con un toque de cacao y suero de leche, relleno y cubierto con betún de queso crema; un clásico del sur de Estados Unidos.",
+    "ingredientes": [
+      "2 1/2 tazas de harina (310 g)",
+      "1 1/2 tazas de azúcar (300 g)",
+      "2 cucharadas de cacao en polvo sin azúcar",
+      "1 cucharadita de bicarbonato de sodio",
+      "1 cucharadita de sal",
+      "1 1/2 tazas de aceite de sabor neutro",
+      "1 taza de suero de leche a temperatura ambiente",
+      "2 huevos a temperatura ambiente",
+      "1 cucharada de colorante rojo en gel",
+      "1 cucharadita de vainilla",
+      "1 cucharadita de vinagre blanco",
+      "1 cucharadita de mantequilla y 1 cucharada de harina para los moldes",
+      "340 g de queso crema a temperatura ambiente",
+      "170 g de mantequilla a temperatura ambiente",
+      "4 tazas de azúcar glas (480 g)",
+      "2 cucharaditas de vainilla para el betún",
+      "1 pizca de sal para el betún"
+    ],
+    "pasos": [
+      "Calienta el horno a 175 °C. Engrasa y enharina dos moldes redondos de 23 cm y forra el fondo con papel.",
+      "Cierne la harina, el azúcar, el cacao, el bicarbonato y la sal en un tazón grande.",
+      "En otro tazón bate el aceite, el suero de leche, los huevos, el colorante, la vainilla y el vinagre hasta que el color sea parejo. El vinagre y el suero reaccionan con el bicarbonato y hacen la miga suave.",
+      "Vierte lo líquido sobre lo seco y bate a velocidad baja solo hasta integrar, sin grumos de harina. Reparte en los moldes y alisa.",
+      "Hornea 28 a 32 minutos, hasta que el centro regrese al presionarlo y un palillo salga limpio. Déjalos 10 minutos en el molde, desmolda y deja que se enfríen por completo sobre una rejilla, 1 hora.",
+      "Para el betún, bate el queso crema y la mantequilla 2 minutos, añade el azúcar glas en tres partes, la vainilla y la sal, y bate hasta que esté esponjoso. Nivela los pasteles cortando el copete (guarda las migas), rellena, cubre todo y decora con las migas rojas. Refrigera 30 minutos antes de cortar."
+    ],
+    "notas": "El colorante en gel da un rojo intenso con poca cantidad; el líquido necesita el doble y puede aguar la masa. Sin suero de leche, mezcla 1 taza de leche con 1 cucharada de jugo de limón y deja 5 minutos. Se conserva 5 días en la nevera; sácalo 30 minutos antes de servir."
+  },
+  "en": {
+    "nombre": "Red velvet cake",
+    "intro": "A soft, deep red cake with a hint of cocoa and buttermilk, filled and covered with cream cheese frosting; a Southern American classic.",
+    "ingredientes": [
+      "2 1/2 cups flour (310 g)",
+      "1 1/2 cups sugar (300 g)",
+      "2 tablespoons unsweetened cocoa powder",
+      "1 teaspoon baking soda",
+      "1 teaspoon salt",
+      "1 1/2 cups neutral oil",
+      "1 cup buttermilk at room temperature",
+      "2 eggs at room temperature",
+      "1 tablespoon red gel food coloring",
+      "1 teaspoon vanilla",
+      "1 teaspoon white vinegar",
+      "1 teaspoon butter and 1 tablespoon flour for the pans",
+      "340 g cream cheese at room temperature",
+      "170 g butter at room temperature",
+      "4 cups powdered sugar (480 g)",
+      "2 teaspoons vanilla for the frosting",
+      "1 pinch of salt for the frosting"
+    ],
+    "pasos": [
+      "Heat the oven to 175 °C. Grease and flour two 23 cm round pans and line the bottoms with paper.",
+      "Sift the flour, sugar, cocoa, baking soda and salt into a large bowl.",
+      "In another bowl whisk the oil, buttermilk, eggs, coloring, vanilla and vinegar until the color is even. The vinegar and buttermilk react with the baking soda and make the crumb tender.",
+      "Pour the wet into the dry and beat on low just until combined, with no lumps of flour. Divide between the pans and smooth.",
+      "Bake 28 to 32 minutes, until the center springs back when pressed and a toothpick comes out clean. Leave 10 minutes in the pans, unmold and cool completely on a rack, 1 hour.",
+      "For the frosting, beat the cream cheese and butter 2 minutes, add the powdered sugar in three parts, the vanilla and salt, and beat until fluffy. Level the cakes by trimming the domes (save the crumbs), fill, frost all over and decorate with the red crumbs. Refrigerate 30 minutes before cutting."
+    ],
+    "notas": "Gel coloring gives an intense red with little quantity; liquid coloring needs twice as much and can thin the batter. Without buttermilk, mix 1 cup milk with 1 tablespoon lemon juice and wait 5 minutes. It keeps 5 days in the fridge; take it out 30 minutes before serving."
+  }
+}

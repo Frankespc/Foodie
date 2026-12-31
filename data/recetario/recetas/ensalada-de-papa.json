@@ -1,0 +1,75 @@
+{
+  "id": "ensalada-de-papa",
+  "cocina": "americana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 15,
+  "reposo": 60,
+  "imagen": "data/recetario/fotos/ensalada-de-papa.webp",
+  "foto": {
+    "autor": "Ocdp",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Potato_salad_001.jpg"
+  },
+  "es": {
+    "nombre": "Ensalada de papa estilo americano",
+    "intro": "Papa cocida con huevo, apio, cebolla y pepinillo en un aderezo cremoso de mayonesa y mostaza; el acompañamiento infaltable de las parrilladas en Estados Unidos.",
+    "ingredientes": [
+      "1 kg de papas cerosas (blancas o rojas) en cubos de 2 cm",
+      "1 cucharada de sal para el agua",
+      "2 cucharadas de vinagre de manzana",
+      "3 huevos",
+      "3/4 de taza de mayonesa",
+      "1 cucharada de mostaza",
+      "2 ramas de apio picadas finas",
+      "1/4 de cebolla morada picada fina",
+      "1/4 de taza de pepinillos picados",
+      "1/2 cucharadita de sal para el aderezo",
+      "1/4 de cucharadita de pimienta",
+      "1/2 cucharadita de páprika",
+      "2 cucharadas de cebollín picado"
+    ],
+    "pasos": [
+      "Pon las papas en una olla con agua fría que las cubra 3 cm y la sal. Calienta y, cuando hierva, cocina 8 a 10 minutos, hasta que un cuchillo entre sin resistencia pero no se deshagan. Empezar en agua fría las cuece parejas.",
+      "Escurre y, aún calientes, rocíalas con el vinagre y mezcla con cuidado: la papa caliente absorbe el vinagre y queda sazonada por dentro. Déjalas enfriar extendidas en una charola.",
+      "Cuece los huevos 10 minutos desde que el agua hierve, pásalos a agua con hielo 5 minutos, pélalos y pícalos.",
+      "Mezcla la mayonesa, la mostaza, la sal y la pimienta en un tazón grande.",
+      "Añade las papas frías, el huevo, el apio, la cebolla y los pepinillos, y mezcla con una espátula sin aplastar. Prueba de sal: la papa fría pide más de lo que parece.",
+      "Refrigera al menos 1 hora para que se integren los sabores. Sirve con páprika y cebollín por encima."
+    ],
+    "notas": "Mezcla el aderezo solo con las papas frías: calientes, la mayonesa se corta y queda grasosa. Las papas cerosas mantienen su forma; las harinosas se deshacen. Se conserva 3 días en la nevera; no la dejes más de 2 horas al sol en un día de campo."
+  },
+  "en": {
+    "nombre": "American potato salad",
+    "intro": "Boiled potato with egg, celery, onion and pickle in a creamy mayonnaise and mustard dressing; the must-have side at American cookouts.",
+    "ingredientes": [
+      "1 kg waxy potatoes (white or red), in 2 cm cubes",
+      "1 tablespoon salt for the water",
+      "2 tablespoons apple cider vinegar",
+      "3 eggs",
+      "3/4 cup mayonnaise",
+      "1 tablespoon mustard",
+      "2 celery stalks, finely chopped",
+      "1/4 red onion, finely chopped",
+      "1/4 cup chopped pickles",
+      "1/2 teaspoon salt for the dressing",
+      "1/4 teaspoon pepper",
+      "1/2 teaspoon paprika",
+      "2 tablespoons chopped chives"
+    ],
+    "pasos": [
+      "Put the potatoes in a pot with cold water covering them by 3 cm and the salt. Heat and, once boiling, cook 8 to 10 minutes, until a knife slides in without resistance but they do not fall apart. Starting in cold water cooks them evenly.",
+      "Drain and, while hot, sprinkle with the vinegar and toss gently: hot potato absorbs the vinegar and is seasoned inside. Let cool spread on a tray.",
+      "Boil the eggs 10 minutes from when the water boils, move to ice water 5 minutes, peel and chop.",
+      "Mix the mayonnaise, mustard, salt and pepper in a large bowl.",
+      "Add the cold potatoes, egg, celery, onion and pickles and fold with a spatula without mashing. Taste for salt: cold potato needs more than you think.",
+      "Refrigerate at least 1 hour so the flavors blend. Serve with paprika and chives on top."
+    ],
+    "notas": "Only dress cold potatoes: hot, the mayonnaise breaks and turns greasy. Waxy potatoes hold their shape; floury ones fall apart. It keeps 3 days in the fridge; do not leave it more than 2 hours in the sun at a picnic."
+  }
+}

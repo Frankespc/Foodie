@@ -1,0 +1,80 @@
+{
+  "id": "pay-de-calabaza",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 60,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/pay-de-calabaza.webp",
+  "foto": {
+    "autor": "Kimberly Vardeman",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pumpkin_pie_with_whipped_cream.jpg"
+  },
+  "es": {
+    "nombre": "Pay de calabaza",
+    "intro": "Relleno cremoso de puré de calabaza con leche evaporada, huevo y especias sobre masa quebrada; el postre de Acción de Gracias.",
+    "ingredientes": [
+      "1 1/4 tazas de harina",
+      "1/2 cucharadita de sal para la masa",
+      "1 cucharadita de azúcar para la masa",
+      "115 g de mantequilla muy fría en cubos",
+      "3 a 4 cucharadas de agua con hielo",
+      "425 g de puré de calabaza (1 lata, o calabaza de Castilla asada y licuada)",
+      "3/4 de taza de azúcar mascabado (150 g)",
+      "2 huevos",
+      "1 taza de leche evaporada",
+      "1 1/2 cucharaditas de canela",
+      "1/2 cucharadita de jengibre molido",
+      "1/4 de cucharadita de nuez moscada",
+      "1/8 de cucharadita de clavo molido",
+      "1/2 cucharadita de sal para el relleno",
+      "1 taza de crema para batir",
+      "1 cucharada de azúcar glas"
+    ],
+    "pasos": [
+      "Mezcla la harina, la sal y el azúcar, frota la mantequilla fría con los dedos hasta tener migas del tamaño de chícharos y añade el agua con hielo de cucharada en cucharada hasta que la masa se junte al apretarla. Forma un disco, envuélvelo y refrigera 1 hora.",
+      "Estira la masa a 3 mm y forra un molde de pay de 23 cm; dobla la orilla hacia dentro y pellízcala. Refrigera 20 minutos. Calienta el horno a 200 °C.",
+      "Pincha la base con un tenedor, cúbrela con papel aluminio y llénala de frijoles crudos o arroz como peso. Hornea 15 minutos, quita el peso y hornea 5 minutos más, hasta que la base se vea seca y apenas dorada: así no queda cruda bajo el relleno.",
+      "Baja el horno a 175 °C. Bate el puré de calabaza con el azúcar, los huevos, la leche evaporada, las especias y la sal hasta que esté liso. Si usas calabaza casera, escúrrela antes en un colador 30 minutos para que no quede aguada.",
+      "Vierte el relleno en la base y hornea 45 a 55 minutos, hasta que las orillas estén firmes y el centro apenas tiemble al mover el molde; un cuchillo a 3 cm de la orilla debe salir limpio. Si se agrieta, se pasó de horno.",
+      "Déjalo enfriar por completo, al menos 4 horas (mejor en la nevera). Sirve con la crema batida con el azúcar glas."
+    ],
+    "notas": "Las orillas de la masa se doran antes que el relleno: cúbrelas con una tira de aluminio a la mitad del horneado. Se conserva 4 días en la nevera tapado. La calabaza de Castilla asada da un relleno más claro y menos dulce que el puré de lata."
+  },
+  "en": {
+    "nombre": "Pumpkin pie",
+    "intro": "A creamy filling of pumpkin purée with evaporated milk, egg and spices in a flaky crust; the Thanksgiving dessert.",
+    "ingredientes": [
+      "1 1/4 cups flour",
+      "1/2 teaspoon salt for the crust",
+      "1 teaspoon sugar for the crust",
+      "115 g very cold butter, cubed",
+      "3 to 4 tablespoons ice water",
+      "425 g pumpkin purée (1 can, or roasted blended pumpkin)",
+      "3/4 cup brown sugar (150 g)",
+      "2 eggs",
+      "1 cup evaporated milk",
+      "1 1/2 teaspoons cinnamon",
+      "1/2 teaspoon ground ginger",
+      "1/4 teaspoon nutmeg",
+      "1/8 teaspoon ground cloves",
+      "1/2 teaspoon salt for the filling",
+      "1 cup heavy cream",
+      "1 tablespoon powdered sugar"
+    ],
+    "pasos": [
+      "Mix the flour, salt and sugar, rub in the cold butter with your fingers until you have pea-sized crumbs and add the ice water a tablespoon at a time until the dough holds when squeezed. Shape into a disc, wrap and refrigerate 1 hour.",
+      "Roll the dough to 3 mm and line a 23 cm pie pan; fold the edge under and crimp. Chill 20 minutes. Heat the oven to 200 °C.",
+      "Prick the base with a fork, line with foil and fill with dried beans or rice as weights. Bake 15 minutes, remove the weights and bake 5 more minutes, until the base looks dry and barely golden: this keeps it from being raw under the filling.",
+      "Lower the oven to 175 °C. Whisk the pumpkin purée with the sugar, eggs, evaporated milk, spices and salt until smooth. If using homemade pumpkin, drain it in a sieve 30 minutes first so it is not watery.",
+      "Pour the filling into the crust and bake 45 to 55 minutes, until the edges are set and the center barely jiggles when you shake the pan; a knife 3 cm from the edge should come out clean. If it cracks, it is overbaked.",
+      "Let it cool completely, at least 4 hours (better in the fridge). Serve with the cream whipped with the powdered sugar."
+    ],
+    "notas": "The crust edges brown before the filling: cover them with a strip of foil halfway through. It keeps 4 days in the fridge covered. Roasted Castile pumpkin gives a lighter, less sweet filling than canned purée."
+  }
+}

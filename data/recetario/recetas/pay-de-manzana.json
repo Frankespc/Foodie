@@ -1,0 +1,78 @@
+{
+  "id": "pay-de-manzana",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 45,
+  "coccion": 60,
+  "reposo": 180,
+  "imagen": "data/recetario/fotos/pay-de-manzana.webp",
+  "foto": {
+    "autor": "Shisma",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Apple_pie_24.jpg"
+  },
+  "es": {
+    "nombre": "Pay de manzana",
+    "intro": "Masa quebrada de mantequilla con relleno de manzana, canela y azúcar, horneado hasta dorarse y burbujear; el postre más estadounidense de todos.",
+    "ingredientes": [
+      "2 1/2 tazas de harina",
+      "1 cucharadita de sal",
+      "1 cucharada de azúcar para la masa",
+      "225 g de mantequilla muy fría en cubos",
+      "6 a 8 cucharadas de agua con hielo",
+      "1.2 kg de manzanas firmes y ácidas (unas 6), peladas y en láminas de 5 mm",
+      "1/2 taza de azúcar",
+      "1/4 de taza de azúcar mascabado",
+      "2 cucharadas de jugo de limón",
+      "3 cucharadas de fécula de maíz",
+      "1 1/2 cucharaditas de canela",
+      "1/4 de cucharadita de nuez moscada",
+      "1 pizca de sal para el relleno",
+      "1 huevo batido",
+      "1 cucharada de azúcar para espolvorear"
+    ],
+    "pasos": [
+      "Mezcla la harina, la sal y el azúcar. Añade la mantequilla fría y frótala con los dedos o un cortador hasta tener migas con trozos del tamaño de chícharos. Agrega el agua con hielo de cucharada en cucharada, mezclando con un tenedor, hasta que la masa se junte al apretarla. Divídela en dos discos, envuélvelos y refrigera 1 hora.",
+      "Mezcla las manzanas con los azúcares, el limón, la fécula, la canela, la nuez moscada y la sal. Déjalas reposar 20 minutos y escurre el jugo que suelten (si no, la base queda cruda y aguada).",
+      "Calienta el horno a 220 °C con la rejilla en la parte baja. Estira un disco en un círculo de 30 cm y 3 mm de grosor y forra un molde de pay de 23 cm, dejando que cuelgue la orilla.",
+      "Rellena con las manzanas, apilándolas un poco más altas en el centro (bajan al hornear). Estira el otro disco, cubre el pay, recorta, une las orillas doblándolas hacia dentro y séllalas con un tenedor o pellizcándolas. Haz 4 cortes en la tapa para que salga el vapor.",
+      "Pinta con el huevo y espolvorea el azúcar. Hornea 20 minutos a 220 °C, baja a 190 °C y hornea 40 a 45 minutos más, hasta que la masa esté bien dorada y el jugo burbujee espeso por los cortes. Si las orillas se doran antes, cúbrelas con aluminio.",
+      "Déjalo enfriar al menos 3 horas antes de cortar: el relleno necesita ese tiempo para cuajar. Sirve tibio o frío, con helado de vainilla."
+    ],
+    "notas": "La mantequilla tiene que estar fría en todo momento: los trocitos que quedan forman capas hojaldradas al hornear. Mezcla variedades (Granny Smith con una más dulce) para mejor sabor. Se conserva 2 días a temperatura ambiente tapado y 5 días en la nevera."
+  },
+  "en": {
+    "nombre": "Apple pie",
+    "intro": "Flaky butter crust with an apple, cinnamon and sugar filling, baked until golden and bubbling; the most American dessert of all.",
+    "ingredientes": [
+      "2 1/2 cups flour",
+      "1 teaspoon salt",
+      "1 tablespoon sugar for the crust",
+      "225 g very cold butter, cubed",
+      "6 to 8 tablespoons ice water",
+      "1.2 kg firm, tart apples (about 6), peeled and sliced 5 mm",
+      "1/2 cup sugar",
+      "1/4 cup brown sugar",
+      "2 tablespoons lemon juice",
+      "3 tablespoons cornstarch",
+      "1 1/2 teaspoons cinnamon",
+      "1/4 teaspoon nutmeg",
+      "1 pinch of salt for the filling",
+      "1 beaten egg",
+      "1 tablespoon sugar for sprinkling"
+    ],
+    "pasos": [
+      "Mix the flour, salt and sugar. Add the cold butter and rub it in with your fingers or a pastry cutter until you have crumbs with pea-sized pieces. Add the ice water a tablespoon at a time, mixing with a fork, until the dough holds together when squeezed. Divide into two discs, wrap and refrigerate 1 hour.",
+      "Toss the apples with the sugars, lemon, cornstarch, cinnamon, nutmeg and salt. Let rest 20 minutes and drain off the juice they release (otherwise the bottom stays raw and soggy).",
+      "Heat the oven to 220 °C with the rack low. Roll one disc into a 30 cm circle 3 mm thick and line a 23 cm pie pan, letting the edge hang over.",
+      "Fill with the apples, mounding them a little higher in the center (they sink as they bake). Roll the other disc, cover the pie, trim, fold the edges under and seal with a fork or by crimping. Cut 4 slits in the top for steam.",
+      "Brush with egg and sprinkle with sugar. Bake 20 minutes at 220 °C, lower to 190 °C and bake 40 to 45 more minutes, until the crust is deep golden and thick juice bubbles through the slits. If the edges brown early, cover with foil.",
+      "Let cool at least 3 hours before cutting: the filling needs that time to set. Serve warm or cold, with vanilla ice cream."
+    ],
+    "notas": "The butter must stay cold throughout: the little pieces form flaky layers in the oven. Mix varieties (Granny Smith with a sweeter one) for better flavor. It keeps 2 days at room temperature covered and 5 days in the fridge."
+  }
+}

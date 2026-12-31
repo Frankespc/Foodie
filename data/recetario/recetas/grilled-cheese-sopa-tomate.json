@@ -1,0 +1,76 @@
+{
+  "id": "grilled-cheese-sopa-tomate",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/grilled-cheese-sopa-tomate.webp",
+  "foto": {
+    "autor": "jeffreyw",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich_with_roasted_tomato_soup.jpg"
+  },
+  "es": {
+    "nombre": "Grilled cheese con sopa de tomate",
+    "intro": "Sándwich de pan dorado en mantequilla con queso derretido, para mojar en una sopa cremosa de jitomate asado; el almuerzo reconfortante de los días fríos en Estados Unidos.",
+    "ingredientes": [
+      "1 kg de jitomates maduros partidos a la mitad",
+      "1 cebolla en cuartos",
+      "4 dientes de ajo con piel",
+      "3 cucharadas de aceite de oliva",
+      "1 cucharadita de sal para la sopa",
+      "1/4 de cucharadita de pimienta",
+      "2 tazas de caldo de verduras o de pollo",
+      "1 cucharadita de azúcar",
+      "1/4 de taza de crema para batir",
+      "6 hojas de albahaca",
+      "8 rebanadas de pan de caja",
+      "3 cucharadas de mantequilla a temperatura ambiente",
+      "200 g de queso cheddar rallado",
+      "4 rebanadas de queso amarillo"
+    ],
+    "pasos": [
+      "Calienta el horno a 220 °C. Pon los jitomates con el corte hacia arriba, la cebolla y el ajo en una charola, rocía con el aceite, la sal y la pimienta, y asa 30 a 35 minutos, hasta que los jitomates estén arrugados y con orillas oscuras.",
+      "Pela el ajo y licúa todo con el caldo y el azúcar hasta que esté liso. Pasa a una olla, calienta 5 minutos a fuego medio, añade la crema y la albahaca y apaga. Prueba de sal: si está ácida, una pizca más de azúcar.",
+      "Para los sándwiches, unta una cara de cada rebanada de pan con mantequilla, hasta las orillas.",
+      "Arma con la mantequilla hacia fuera: pan, la mitad del cheddar, una rebanada de queso amarillo, el resto del cheddar repartido y pan.",
+      "Cocina en una sartén a fuego medio-bajo 3 a 4 minutos por lado, presionando ligeramente con la espátula, hasta que el pan esté dorado y crujiente y el queso derretido por completo. A fuego alto se quema el pan antes de que se funda el queso.",
+      "Corta en diagonal y sirve de inmediato con un tazón de sopa caliente para mojar."
+    ],
+    "notas": "Mezclar un queso que funde muy bien (amarillo o mozzarella) con otro de sabor (cheddar) da el mejor resultado. La sopa se conserva 4 días en la nevera y 3 meses congelada sin la crema. Con jitomate de lata (800 g) se puede hacer sin asar: cocina 20 minutos con la cebolla y el ajo."
+  },
+  "en": {
+    "nombre": "Grilled cheese with tomato soup",
+    "intro": "A sandwich of butter-toasted bread with melted cheese, for dipping in a creamy roasted tomato soup; the comforting American lunch for cold days.",
+    "ingredientes": [
+      "1 kg ripe tomatoes, halved",
+      "1 onion, quartered",
+      "4 garlic cloves, unpeeled",
+      "3 tablespoons olive oil",
+      "1 teaspoon salt for the soup",
+      "1/4 teaspoon pepper",
+      "2 cups vegetable or chicken broth",
+      "1 teaspoon sugar",
+      "1/4 cup heavy cream",
+      "6 basil leaves",
+      "8 slices sandwich bread",
+      "3 tablespoons butter at room temperature",
+      "200 g grated cheddar",
+      "4 slices American cheese"
+    ],
+    "pasos": [
+      "Heat the oven to 220 °C. Put the tomatoes cut side up, the onion and garlic on a tray, drizzle with the oil, salt and pepper and roast 30 to 35 minutes, until the tomatoes are wrinkled with dark edges.",
+      "Peel the garlic and blend everything with the broth and sugar until smooth. Transfer to a pot, heat 5 minutes over medium heat, add the cream and basil and turn off. Taste for salt: if acidic, a pinch more sugar.",
+      "For the sandwiches, butter one side of each slice of bread, to the edges.",
+      "Assemble buttered side out: bread, half the cheddar, a slice of American cheese, the rest of the cheddar spread out and bread.",
+      "Cook in a skillet over medium-low heat 3 to 4 minutes per side, pressing lightly with the spatula, until the bread is golden and crisp and the cheese fully melted. Over high heat the bread burns before the cheese melts.",
+      "Cut diagonally and serve at once with a bowl of hot soup for dipping."
+    ],
+    "notas": "Mixing a great melting cheese (American or mozzarella) with a flavorful one (cheddar) gives the best result. The soup keeps 4 days in the fridge and 3 months frozen without the cream. With canned tomato (800 g) you can skip roasting: simmer 20 minutes with the onion and garlic."
+  }
+}

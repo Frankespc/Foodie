@@ -56,6 +56,25 @@ const body = entries.map((e) => '    ' + JSON.stringify(e)).join(',\n');
 writeFileSync(OUT, `{\n  "version": 1,\n  "notas": "Generado por tools/recetario-indice.mjs a partir de data/recetario/recetas/. No editar a mano.",\n  "recetas": [\n${body}\n  ]\n}\n`);
 console.log(`✓ ${entries.length} recetas; índice de ${(readFileSync(OUT).length / 1024).toFixed(0)} KB`);
 
+// Listado legible (data/recetario/LISTADO.md): todas las recetas por cocina
+// y tipo, para consultar antes de añadir una nueva y no repetir platos.
+const COCINAS = { americana: 'Estadounidense', argentina: 'Argentina', asiatica: 'Asiática', caribena: 'Caribeña', centroamericana: 'Centroamericana', colombiana: 'Colombiana', espanola: 'Española', italiana: 'Italiana', mediterranea: 'Mediterránea', mexicana: 'Mexicana', peruana: 'Peruana' };
+const MOM = { desayuno: 'desayuno', comida: 'almuerzo', snack: 'snack', cena: 'cena' };
+const porCocina = {};
+for (const e of entries) (porCocina[e.cocina] ||= []).push(e);
+let md = `# Listado del recetario\n\nGenerado por \`tools/recetario-indice.mjs\`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.\n\n**${entries.length} recetas** · ${entries.filter((e) => !e.imagen).length} sin foto\n\n`;
+md += Object.keys(porCocina).sort((a, b) => porCocina[b].length - porCocina[a].length).map((c) => `- ${COCINAS[c] || c}: ${porCocina[c].length}`).join('\n') + '\n';
+for (const c of Object.keys(porCocina).sort((a, b) => (COCINAS[a] || a).localeCompare(COCINAS[b] || b, 'es'))) {
+  md += `\n## ${COCINAS[c] || c} (${porCocina[c].length})\n`;
+  for (const cat of CATEGORIAS) {
+    const list = porCocina[c].filter((e) => e.categoria === cat).sort((a, b) => a.es.nombre.localeCompare(b.es.nombre, 'es'));
+    if (!list.length) continue;
+    md += `\n### ${cat} (${list.length})\n\n`;
+    md += list.map((e) => `- ${e.es.nombre} · \`${e.id}\` · ${e.momento.map((m) => MOM[m]).join(', ') || '—'}${e.imagen ? '' : ' · sin foto'}`).join('\n') + '\n';
+  }
+}
+writeFileSync(join(ROOT, 'data', 'recetario', 'LISTADO.md'), md);
+
 // Páginas para compartir (js/share.js): r/<id>.html lleva la vista previa de
 // la receta (nombre y descripción para WhatsApp o Mensajes) y abre la receta
 // en la app. Se rehacen todas y se borran las de recetas que ya no existen.

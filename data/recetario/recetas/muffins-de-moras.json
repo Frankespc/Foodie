@@ -1,0 +1,70 @@
+{
+  "id": "muffins-de-moras",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 15,
+  "coccion": 22,
+  "imagen": "data/recetario/fotos/muffins-de-moras.webp",
+  "foto": {
+    "autor": "SKopp",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Blueberry_muffins,_whole_and_partial.jpg"
+  },
+  "es": {
+    "nombre": "Muffins de moras azules",
+    "intro": "Muffins altos y esponjosos llenos de moras azules, con costra crujiente de azúcar; el desayuno de cafetería de Estados Unidos.",
+    "ingredientes": [
+      "2 tazas de harina (250 g)",
+      "3/4 de taza de azúcar (150 g)",
+      "2 cucharaditas de polvo para hornear",
+      "1/2 cucharadita de sal",
+      "2 huevos",
+      "1/2 taza de aceite de sabor neutro",
+      "3/4 de taza de leche",
+      "1 cucharadita de vainilla",
+      "1 cucharadita de ralladura de limón",
+      "1 1/2 tazas de moras azules (unos 225 g)",
+      "2 cucharadas de azúcar para encima"
+    ],
+    "pasos": [
+      "Calienta el horno a 220 °C y forra un molde de 12 muffins con capacillos.",
+      "Mezcla la harina, el azúcar, el polvo para hornear y la sal en un tazón. Separa 1 cucharada de esta mezcla y revuélvela con las moras: así no se hunden al fondo.",
+      "En otro tazón bate los huevos, el aceite, la leche, la vainilla y la ralladura.",
+      "Vierte lo líquido sobre lo seco y mezcla con una espátula solo hasta que no se vea harina seca; la masa debe quedar espesa y con grumos. Incorpora las moras con 2 o 3 movimientos. Batir de más hace muffins duros y con túneles.",
+      "Llena los capacillos hasta el borde (así suben con copete) y espolvorea el azúcar encima.",
+      "Hornea 5 minutos a 220 °C, baja a 190 °C sin abrir el horno y hornea 15 a 17 minutos más, hasta que estén dorados y un palillo en el centro salga limpio o con migas secas. Déjalos 5 minutos en el molde y pásalos a una rejilla."
+    ],
+    "notas": "El golpe de calor inicial es lo que les da el copete alto. Con moras congeladas, úsalas sin descongelar y añade 3 minutos al horneado. Se conservan 3 días en un recipiente cerrado y 3 meses congelados."
+  },
+  "en": {
+    "nombre": "Blueberry muffins",
+    "intro": "Tall, fluffy muffins loaded with blueberries, with a crunchy sugar top; the American coffee-shop breakfast.",
+    "ingredientes": [
+      "2 cups flour (250 g)",
+      "3/4 cup sugar (150 g)",
+      "2 teaspoons baking powder",
+      "1/2 teaspoon salt",
+      "2 eggs",
+      "1/2 cup neutral oil",
+      "3/4 cup milk",
+      "1 teaspoon vanilla",
+      "1 teaspoon grated lemon zest",
+      "1 1/2 cups blueberries (about 225 g)",
+      "2 tablespoons sugar for topping"
+    ],
+    "pasos": [
+      "Heat the oven to 220 °C and line a 12-cup muffin pan with liners.",
+      "Mix the flour, sugar, baking powder and salt in a bowl. Set aside 1 tablespoon of the mixture and toss it with the blueberries: this keeps them from sinking.",
+      "In another bowl whisk the eggs, oil, milk, vanilla and zest.",
+      "Pour the wet into the dry and fold with a spatula just until no dry flour shows; the batter should be thick and lumpy. Fold in the blueberries with 2 or 3 strokes. Overmixing makes tough, tunneled muffins.",
+      "Fill the liners to the brim (so they dome) and sprinkle the sugar on top.",
+      "Bake 5 minutes at 220 °C, lower to 190 °C without opening the oven and bake 15 to 17 more minutes, until golden and a toothpick in the center comes out clean or with dry crumbs. Leave 5 minutes in the pan and move to a rack."
+    ],
+    "notas": "The initial blast of heat is what gives them a tall dome. With frozen blueberries, use them unthawed and add 3 minutes. They keep 3 days in a closed container and 3 months frozen."
+  }
+}

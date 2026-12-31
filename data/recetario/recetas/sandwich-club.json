@@ -1,0 +1,70 @@
+{
+  "id": "sandwich-club",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 20,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/sandwich-club.webp",
+  "foto": {
+    "autor": "Peachyeung316",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Club_sandwiches_in_hong_kong.jpg"
+  },
+  "es": {
+    "nombre": "Sándwich club",
+    "intro": "Tres pisos de pan tostado con pavo, jamón, tocino crujiente, lechuga, jitomate y mayonesa, cortado en triángulos; el clásico de las cafeterías de hotel.",
+    "ingredientes": [
+      "6 rebanadas de pan de caja",
+      "4 rebanadas de tocino",
+      "3 cucharadas de mayonesa",
+      "150 g de pechuga de pavo en rebanadas",
+      "100 g de jamón en rebanadas",
+      "2 rebanadas de queso amarillo o suizo",
+      "4 hojas de lechuga",
+      "1 jitomate en rodajas finas",
+      "1 pizca de sal para el jitomate",
+      "1 pizca de pimienta",
+      "8 palillos de madera"
+    ],
+    "pasos": [
+      "Cocina el tocino en una sartén fría a fuego medio 8 a 10 minutos, volteándolo, hasta que esté dorado y crujiente. Escúrrelo sobre papel.",
+      "Tuesta las 6 rebanadas de pan hasta que estén doradas y firmes: el pan tostado sostiene los pisos sin aplastarse.",
+      "Seca las hojas de lechuga y sazona las rodajas de jitomate con la sal y la pimienta.",
+      "Unta una cara de cada rebanada con mayonesa. Primer piso: pan, pavo, queso y lechuga. Cubre con otra rebanada, con la mayonesa hacia arriba.",
+      "Segundo piso: jamón, tocino y jitomate. Tapa con la última rebanada, mayonesa hacia abajo.",
+      "Clava 4 palillos, uno cerca de cada esquina, presiona un poco y corta en diagonal en 4 triángulos con un cuchillo de sierra. Sirve con papas fritas y pepinillos."
+    ],
+    "notas": "Con pollo asado en lugar de pavo queda igual de bueno. Arma el sándwich justo antes de comer para que el pan siga crujiente. Avisa de los palillos al servirlo."
+  },
+  "en": {
+    "nombre": "Club sandwich",
+    "intro": "Three layers of toast with turkey, ham, crisp bacon, lettuce, tomato and mayonnaise, cut into triangles; the classic of hotel coffee shops.",
+    "ingredientes": [
+      "6 slices sandwich bread",
+      "4 slices bacon",
+      "3 tablespoons mayonnaise",
+      "150 g sliced turkey breast",
+      "100 g sliced ham",
+      "2 slices American or Swiss cheese",
+      "4 lettuce leaves",
+      "1 tomato, thinly sliced",
+      "1 pinch of salt for the tomato",
+      "1 pinch of pepper",
+      "8 wooden toothpicks"
+    ],
+    "pasos": [
+      "Cook the bacon in a cold skillet over medium heat 8 to 10 minutes, turning, until golden and crisp. Drain on paper.",
+      "Toast the 6 slices of bread until golden and firm: toast holds the layers without squashing.",
+      "Dry the lettuce leaves and season the tomato slices with the salt and pepper.",
+      "Spread one side of each slice with mayonnaise. First layer: bread, turkey, cheese and lettuce. Top with another slice, mayonnaise side up.",
+      "Second layer: ham, bacon and tomato. Cover with the last slice, mayonnaise side down.",
+      "Insert 4 toothpicks, one near each corner, press gently and cut diagonally into 4 triangles with a serrated knife. Serve with fries and pickles."
+    ],
+    "notas": "With roast chicken instead of turkey it is just as good. Assemble right before eating so the toast stays crisp. Warn about the toothpicks when serving."
+  }
+}

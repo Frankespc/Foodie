@@ -1,0 +1,82 @@
+{
+  "id": "ensalada-cobb",
+  "cocina": "americana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/ensalada-cobb.webp",
+  "foto": {
+    "autor": "Daderot",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cobb_salad_with_apples,_walnuts,_etc_-_Massachusetts.jpg"
+  },
+  "es": {
+    "nombre": "Ensalada Cobb",
+    "intro": "Lechuga con hileras de pollo, tocino, huevo duro, aguacate, jitomate y queso azul, con vinagreta de mostaza; nacida en un restaurante de Hollywood.",
+    "ingredientes": [
+      "2 pechugas de pollo sin hueso",
+      "1/2 cucharadita de sal para el pollo",
+      "1/4 de cucharadita de pimienta",
+      "1 cucharada de aceite",
+      "6 rebanadas de tocino",
+      "4 huevos",
+      "1 lechuga romana picada",
+      "2 tazas de berros o lechuga mixta",
+      "2 jitomates en cubos",
+      "1 aguacate en cubos",
+      "60 g de queso azul desmoronado",
+      "2 cebollines picados",
+      "3 cucharadas de vinagre de vino tinto",
+      "1 cucharadita de mostaza Dijon",
+      "1 diente de ajo rallado",
+      "1/2 cucharadita de sal para la vinagreta",
+      "6 cucharadas de aceite de oliva"
+    ],
+    "pasos": [
+      "Pon los huevos en una olla con agua fría, lleva a hervor y cuécelos 10 minutos. Pásalos a agua con hielo 5 minutos (así la yema no se pone verde y se pelan fácil), pélalos y pícalos.",
+      "Cocina el tocino en una sartén fría a fuego medio 8 a 10 minutos, volteando, hasta que esté crujiente. Escúrrelo sobre papel y desmorónalo.",
+      "Sazona el pollo con la sal y la pimienta y cocínalo en el aceite a fuego medio-alto 5 a 6 minutos por lado, hasta que esté dorado y llegue a 74 °C en el centro. Deja reposar 5 minutos y córtalo en cubos.",
+      "Para la vinagreta, bate el vinagre, la mostaza, el ajo y la sal, y añade el aceite en un chorro fino, batiendo hasta que espese.",
+      "En un platón amplio extiende la lechuga y los berros. Acomoda encima, en hileras paralelas, el pollo, el tocino, el huevo, el aguacate, el jitomate y el queso azul. Espolvorea el cebollín.",
+      "Lleva la ensalada a la mesa así, para que se vean las hileras, y mézclala con la vinagreta justo antes de servir."
+    ],
+    "notas": "Corta el aguacate al final para que no se oscurezca. Todos los ingredientes pueden prepararse 1 día antes y guardarse por separado en la nevera. Si no te gusta el queso azul, usa cheddar en cubos."
+  },
+  "en": {
+    "nombre": "Cobb salad",
+    "intro": "Lettuce with rows of chicken, bacon, hard-boiled egg, avocado, tomato and blue cheese, with a mustard vinaigrette; born in a Hollywood restaurant.",
+    "ingredientes": [
+      "2 boneless chicken breasts",
+      "1/2 teaspoon salt for the chicken",
+      "1/4 teaspoon pepper",
+      "1 tablespoon oil",
+      "6 slices bacon",
+      "4 eggs",
+      "1 head romaine, chopped",
+      "2 cups watercress or mixed greens",
+      "2 tomatoes, diced",
+      "1 avocado, diced",
+      "60 g blue cheese, crumbled",
+      "2 green onions, chopped",
+      "3 tablespoons red wine vinegar",
+      "1 teaspoon Dijon mustard",
+      "1 garlic clove, grated",
+      "1/2 teaspoon salt for the vinaigrette",
+      "6 tablespoons olive oil"
+    ],
+    "pasos": [
+      "Put the eggs in a pot of cold water, bring to a boil and cook 10 minutes. Transfer to ice water 5 minutes (the yolk stays yellow and they peel easily), peel and chop.",
+      "Cook the bacon in a cold skillet over medium heat 8 to 10 minutes, turning, until crisp. Drain on paper and crumble.",
+      "Season the chicken with the salt and pepper and cook in the oil over medium-high heat 5 to 6 minutes per side, until golden and 74 °C in the center. Rest 5 minutes and dice.",
+      "For the vinaigrette, whisk the vinegar, mustard, garlic and salt and add the oil in a thin stream, whisking until thickened.",
+      "On a wide platter spread the lettuce and watercress. Arrange on top, in parallel rows, the chicken, bacon, egg, avocado, tomato and blue cheese. Sprinkle with green onion.",
+      "Bring the salad to the table like this, so the rows show, and toss with the vinaigrette just before serving."
+    ],
+    "notas": "Cut the avocado last so it does not darken. Everything can be prepared 1 day ahead and stored separately in the fridge. If you do not like blue cheese, use diced cheddar."
+  }
+}

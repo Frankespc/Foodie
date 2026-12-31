@@ -1,0 +1,65 @@
+{
+  "id": "limonada",
+  "cocina": "americana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 60,
+  "imagen": "data/recetario/fotos/limonada.webp",
+  "foto": {
+    "autor": "Shisma",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Lemonade_2.jpg"
+  },
+  "es": {
+    "nombre": "Limonada estilo americano",
+    "intro": "Limonada de limón amarillo endulzada con jarabe, fresca y equilibrada entre ácido y dulce; la bebida de los puestos de verano en Estados Unidos.",
+    "ingredientes": [
+      "1 taza de azúcar (200 g)",
+      "1 taza de agua para el jarabe",
+      "1 taza de jugo de limón amarillo recién exprimido (6 a 8 limones)",
+      "5 tazas de agua fría",
+      "1 cucharada de ralladura de limón amarillo",
+      "3 tazas de hielo",
+      "1 limón amarillo en rodajas",
+      "8 hojas de menta"
+    ],
+    "pasos": [
+      "Para el jarabe, calienta el azúcar con 1 taza de agua a fuego medio, moviendo, 3 a 4 minutos, solo hasta que el azúcar se disuelva y el líquido esté transparente. No necesita hervir.",
+      "Apaga, añade la ralladura y deja enfriar por completo, 30 minutos: la ralladura le da aroma sin amargar. Cuélalo.",
+      "Exprime los limones a temperatura ambiente; rodarlos sobre la mesa presionando con la mano antes de cortarlos da más jugo. Cuela las semillas y la pulpa.",
+      "En una jarra grande, mezcla el jarabe, el jugo de limón y el agua fría. Prueba: si está muy ácida, añade agua; si está plana, un chorrito más de limón.",
+      "Refrigera al menos 30 minutos.",
+      "Sirve en vasos con hielo, rodajas de limón y una hoja de menta."
+    ],
+    "notas": "El jarabe se disuelve parejo en el agua fría; el azúcar directo queda en el fondo. Con limón verde (el común en México) también sale muy bien, pero más ácida: usa 3/4 de taza de jugo. Con fresas licuadas o lavanda en el jarabe tienes otras versiones. Sin hielo se conserva 5 días en la nevera."
+  },
+  "en": {
+    "nombre": "Classic American lemonade",
+    "intro": "Lemonade made with lemons and sweetened with syrup, fresh and balanced between tart and sweet; the drink of American summer stands.",
+    "ingredientes": [
+      "1 cup sugar (200 g)",
+      "1 cup water for the syrup",
+      "1 cup freshly squeezed lemon juice (6 to 8 lemons)",
+      "5 cups cold water",
+      "1 tablespoon grated lemon zest",
+      "3 cups ice",
+      "1 lemon, sliced",
+      "8 mint leaves"
+    ],
+    "pasos": [
+      "For the syrup, heat the sugar with 1 cup water over medium heat, stirring, 3 to 4 minutes, just until the sugar dissolves and the liquid is clear. It does not need to boil.",
+      "Turn off, add the zest and let it cool completely, 30 minutes: the zest adds aroma without bitterness. Strain.",
+      "Squeeze the lemons at room temperature; rolling them on the counter while pressing with your hand before cutting yields more juice. Strain out seeds and pulp.",
+      "In a large pitcher, mix the syrup, lemon juice and cold water. Taste: if too tart, add water; if flat, a splash more lemon.",
+      "Refrigerate at least 30 minutes.",
+      "Serve in glasses with ice, lemon slices and a mint leaf."
+    ],
+    "notas": "Syrup blends evenly into cold water; plain sugar sinks to the bottom. With limes it also works, but tarter: use 3/4 cup juice. Blended strawberries or lavender in the syrup make other versions. Without ice it keeps 5 days in the fridge."
+  }
+}

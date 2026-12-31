@@ -1,0 +1,69 @@
+{
+  "id": "waffles",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/waffles.webp",
+  "foto": {
+    "autor": "Legoktm",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Waffle_with_maple_syrup.jpeg"
+  },
+  "es": {
+    "nombre": "Waffles crujientes",
+    "intro": "Waffles dorados y crujientes por fuera y esponjosos por dentro, con claras batidas, servidos con mantequilla, jarabe de maple y fruta.",
+    "ingredientes": [
+      "2 tazas de harina",
+      "2 cucharadas de azúcar",
+      "1 cucharada de polvo para hornear",
+      "1/2 cucharadita de sal",
+      "2 huevos separados",
+      "1 3/4 tazas de leche",
+      "1/2 taza de mantequilla derretida (115 g)",
+      "1 cucharadita de vainilla",
+      "1 cucharadita de aceite para la wafflera",
+      "1/2 taza de jarabe de maple",
+      "1 taza de fresas o moras"
+    ],
+    "pasos": [
+      "Calienta la wafflera. En un tazón grande mezcla la harina, el azúcar, el polvo para hornear y la sal.",
+      "En otro tazón bate las yemas con la leche, la mantequilla derretida tibia y la vainilla.",
+      "Bate las claras en un tazón limpio hasta que formen picos firmes que no se caen al voltear el tazón.",
+      "Vierte lo líquido sobre lo seco y mezcla solo hasta que no se vea harina seca (con grumos está bien). Incorpora las claras en dos partes con una espátula, con movimientos envolventes, sin perder el aire.",
+      "Engrasa la wafflera con una brocha, vierte la mezcla hasta cubrir tres cuartos de la placa y cierra. Cocina 4 a 5 minutos, sin abrir antes, hasta que deje de salir vapor y el waffle esté dorado y se despegue solo.",
+      "Ponlos sobre una rejilla en el horno a 90 °C, sin apilar (se ablandan), mientras haces los demás. Sirve con mantequilla, jarabe de maple y fruta."
+    ],
+    "notas": "La mantequilla abundante es lo que los hace crujientes. Se congelan hasta 2 meses separados con papel; recaliéntalos directo en el tostador. Sin wafflera, esta misma mezcla sirve para hot cakes."
+  },
+  "en": {
+    "nombre": "Crispy waffles",
+    "intro": "Golden waffles, crisp outside and fluffy inside thanks to whipped egg whites, served with butter, maple syrup and fruit.",
+    "ingredientes": [
+      "2 cups flour",
+      "2 tablespoons sugar",
+      "1 tablespoon baking powder",
+      "1/2 teaspoon salt",
+      "2 eggs, separated",
+      "1 3/4 cups milk",
+      "1/2 cup melted butter (115 g)",
+      "1 teaspoon vanilla",
+      "1 teaspoon oil for the waffle iron",
+      "1/2 cup maple syrup",
+      "1 cup strawberries or berries"
+    ],
+    "pasos": [
+      "Heat the waffle iron. In a large bowl mix the flour, sugar, baking powder and salt.",
+      "In another bowl whisk the yolks with the milk, warm melted butter and vanilla.",
+      "Beat the whites in a clean bowl to stiff peaks that do not slide when the bowl is tipped.",
+      "Pour the wet into the dry and mix just until no dry flour shows (lumps are fine). Fold in the whites in two parts with a spatula, gently, without losing the air.",
+      "Brush the iron with oil, pour batter to cover three quarters of the plate and close. Cook 4 to 5 minutes, without opening early, until the steam stops and the waffle is golden and releases easily.",
+      "Keep them on a rack in a 90 °C oven, not stacked (they soften), while you make the rest. Serve with butter, maple syrup and fruit."
+    ],
+    "notas": "Plenty of butter is what makes them crisp. They freeze up to 2 months separated with paper; reheat straight in the toaster. Without a waffle iron, the same batter makes pancakes."
+  }
+}

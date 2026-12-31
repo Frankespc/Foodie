@@ -1,0 +1,83 @@
+{
+  "id": "pulled-pork",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 300,
+  "reposo": 720,
+  "imagen": "data/recetario/fotos/pulled-pork.webp",
+  "foto": {
+    "autor": "Infrogmation of New Orleans",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pulled_pork_sandwich_-_%22Naked%22.jpg"
+  },
+  "es": {
+    "nombre": "Sándwich de pulled pork",
+    "intro": "Paleta de cerdo con especias cocida a fuego lento hasta deshebrarse, mezclada con salsa barbecue y servida en pan con ensalada de col; un clásico de las Carolinas.",
+    "ingredientes": [
+      "2 kg de paleta de cerdo sin hueso",
+      "1 cucharada de sal",
+      "2 cucharadas de azúcar mascabado",
+      "1 cucharada de páprika ahumada",
+      "2 cucharaditas de pimienta negra",
+      "2 cucharaditas de ajo en polvo",
+      "1 cucharadita de comino",
+      "1 taza de caldo de pollo",
+      "1/4 de taza de vinagre de manzana",
+      "1 1/2 tazas de salsa barbecue",
+      "8 panes para hamburguesa",
+      "1/4 de repollo picado fino",
+      "1 zanahoria rallada",
+      "1/3 de taza de mayonesa",
+      "1 cucharada de vinagre de manzana para la ensalada",
+      "1 cucharadita de azúcar para la ensalada",
+      "1/4 de cucharadita de sal para la ensalada"
+    ],
+    "pasos": [
+      "Mezcla la sal, el azúcar, la páprika, la pimienta, el ajo y el comino y frota toda la carne con la mezcla. Envuélvela en plástico y refrigera toda la noche: la sal penetra y la carne queda sazonada hasta el centro.",
+      "Calienta el horno a 150 °C. Pon la carne en una olla de hierro u olla para horno con el caldo y el vinagre, tapa bien y hornea 4 horas y 30 minutos a 5 horas, hasta que un tenedor la deshaga sin esfuerzo y el hueso de la paleta (si lo tiene) salga limpio.",
+      "Destapa los últimos 30 minutos para que se dore la superficie.",
+      "Saca la carne a una tabla, déjala reposar 15 minutos y deshébrala con dos tenedores, quitando la grasa dura. Quita la grasa del líquido de la olla y mezcla 1/2 taza de ese jugo y la salsa barbecue con la carne.",
+      "Para la ensalada de col, mezcla el repollo y la zanahoria con la mayonesa, el vinagre, el azúcar y la sal, y deja reposar 15 minutos para que se suavice.",
+      "Tuesta los panes, pon una porción generosa de carne y encima la ensalada de col. Sirve con más salsa al lado."
+    ],
+    "notas": "En olla de cocción lenta, 8 a 10 horas en bajo. En olla exprés, 1 hora y 30 minutos. La carne deshebrada se conserva 4 días en la nevera y 3 meses congelada con su jugo. También sirve para tacos, nachos o papas al horno."
+  },
+  "en": {
+    "nombre": "Pulled pork sandwich",
+    "intro": "Spiced pork shoulder slow-cooked until it shreds, tossed in barbecue sauce and served on a bun with coleslaw; a Carolina classic.",
+    "ingredientes": [
+      "2 kg boneless pork shoulder",
+      "1 tablespoon salt",
+      "2 tablespoons brown sugar",
+      "1 tablespoon smoked paprika",
+      "2 teaspoons black pepper",
+      "2 teaspoons garlic powder",
+      "1 teaspoon cumin",
+      "1 cup chicken broth",
+      "1/4 cup apple cider vinegar",
+      "1 1/2 cups barbecue sauce",
+      "8 hamburger buns",
+      "1/4 cabbage, finely shredded",
+      "1 carrot, grated",
+      "1/3 cup mayonnaise",
+      "1 tablespoon apple cider vinegar for the slaw",
+      "1 teaspoon sugar for the slaw",
+      "1/4 teaspoon salt for the slaw"
+    ],
+    "pasos": [
+      "Mix the salt, sugar, paprika, pepper, garlic and cumin and rub it all over the meat. Wrap in plastic and refrigerate overnight: the salt penetrates and the meat is seasoned to the center.",
+      "Heat the oven to 150 °C. Put the meat in a Dutch oven with the broth and vinegar, cover tightly and bake 4 hours 30 minutes to 5 hours, until a fork shreds it effortlessly and any bone comes out clean.",
+      "Uncover for the last 30 minutes to brown the top.",
+      "Move the meat to a board, rest 15 minutes and shred with two forks, discarding hard fat. Skim the fat off the pot juices and mix 1/2 cup of those juices and the barbecue sauce into the meat.",
+      "For the slaw, toss the cabbage and carrot with the mayonnaise, vinegar, sugar and salt and let it rest 15 minutes to soften.",
+      "Toast the buns, pile on a generous portion of meat and top with slaw. Serve with extra sauce on the side."
+    ],
+    "notas": "In a slow cooker, 8 to 10 hours on low. In a pressure cooker, 1 hour 30 minutes. Shredded meat keeps 4 days in the fridge and 3 months frozen with its juices. It also works for tacos, nachos or baked potatoes."
+  }
+}

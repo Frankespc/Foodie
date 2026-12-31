@@ -1,0 +1,79 @@
+{
+  "id": "shrimp-and-grits",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/shrimp-and-grits.webp",
+  "foto": {
+    "autor": "Jason Riedy",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Shrimp_and_grits_at_the_Green_Goddess.jpg"
+  },
+  "es": {
+    "nombre": "Camarones con grits",
+    "intro": "Sémola de maíz cremosa con queso cheddar, cubierta con camarones salteados con tocino, ajo y limón; un clásico de Carolina del Sur.",
+    "ingredientes": [
+      "4 tazas de agua",
+      "1 cucharadita de sal para los grits",
+      "1 taza de grits (sémola de maíz gruesa)",
+      "1 taza de leche",
+      "30 g de mantequilla",
+      "100 g de queso cheddar rallado",
+      "100 g de tocino picado",
+      "500 g de camarones pelados y desvenados",
+      "1/2 cucharadita de sal para los camarones",
+      "1/2 cucharadita de páprika",
+      "1/4 de cucharadita de cayena",
+      "3 dientes de ajo picados",
+      "1/4 de taza de caldo de pollo",
+      "1 cucharada de jugo de limón",
+      "3 cebollines picados"
+    ],
+    "pasos": [
+      "Hierve el agua con la sal. Añade los grits en un chorro fino, batiendo sin parar para que no se formen grumos.",
+      "Baja a fuego mínimo, tapa y cocina 25 a 30 minutos, moviendo cada 5 minutos y raspando el fondo, hasta que estén suaves y espesos. Añade la leche poco a poco si se espesan de más: deben quedar como un puré suelto.",
+      "Apaga e incorpora la mantequilla y el cheddar hasta que se derritan. Prueba de sal y tapa para mantenerlos calientes.",
+      "Cocina el tocino en una sartén a fuego medio 6 a 8 minutos, hasta que esté crujiente. Sácalo y deja 2 cucharadas de grasa en la sartén.",
+      "Sazona los camarones con la sal, la páprika y la cayena. Sube el fuego a medio-alto y cocínalos 1 a 2 minutos por lado, hasta que estén rosados y formen una C. Añade el ajo 30 segundos, el caldo y el limón, y raspa el fondo 30 segundos para hacer una salsita.",
+      "Sirve los grits en platos hondos con los camarones y su salsa encima, el tocino y el cebollín."
+    ],
+    "notas": "Usa grits de molienda gruesa o polenta; los instantáneos quedan pastosos. Los grits espesan mucho al enfriarse: afloja con leche caliente al recalentar. Los camarones se pasan rápido: si se cierran en O, quedan gomosos."
+  },
+  "en": {
+    "nombre": "Shrimp and grits",
+    "intro": "Creamy cheddar grits topped with shrimp sautéed with bacon, garlic and lemon; a South Carolina classic.",
+    "ingredientes": [
+      "4 cups water",
+      "1 teaspoon salt for the grits",
+      "1 cup grits (coarse ground)",
+      "1 cup milk",
+      "30 g butter",
+      "100 g grated cheddar",
+      "100 g bacon, chopped",
+      "500 g peeled, deveined shrimp",
+      "1/2 teaspoon salt for the shrimp",
+      "1/2 teaspoon paprika",
+      "1/4 teaspoon cayenne",
+      "3 garlic cloves, chopped",
+      "1/4 cup chicken broth",
+      "1 tablespoon lemon juice",
+      "3 green onions, chopped"
+    ],
+    "pasos": [
+      "Bring the water to a boil with the salt. Pour in the grits in a thin stream, whisking constantly so no lumps form.",
+      "Lower to minimum, cover and cook 25 to 30 minutes, stirring every 5 minutes and scraping the bottom, until tender and thick. Add the milk little by little if they get too thick: they should be like a loose purée.",
+      "Turn off and stir in the butter and cheddar until melted. Taste for salt and cover to keep warm.",
+      "Cook the bacon in a skillet over medium heat 6 to 8 minutes, until crisp. Remove and leave 2 tablespoons fat in the pan.",
+      "Season the shrimp with the salt, paprika and cayenne. Raise to medium-high and cook 1 to 2 minutes per side, until pink and curled into a C. Add the garlic 30 seconds, the broth and lemon, and scrape the bottom 30 seconds to make a little sauce.",
+      "Serve the grits in shallow bowls with the shrimp and sauce on top, the bacon and green onion."
+    ],
+    "notas": "Use coarse-ground grits or polenta; instant grits turn pasty. Grits thicken a lot as they cool: loosen with hot milk when reheating. Shrimp overcook fast: if they close into an O, they turn rubbery."
+  }
+}

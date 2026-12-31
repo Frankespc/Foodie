@@ -1,0 +1,73 @@
+{
+  "id": "biscuits-con-gravy",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/biscuits-con-gravy.webp",
+  "foto": {
+    "autor": "jeffreyw",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Biscuits_and_sausage_gravy_(8006401964).jpg"
+  },
+  "es": {
+    "nombre": "Biscuits con gravy",
+    "intro": "Panecillos esponjosos de mantequilla y suero de leche bañados en una salsa blanca cremosa con salchicha y pimienta; el desayuno del sur de Estados Unidos.",
+    "ingredientes": [
+      "2 tazas de harina",
+      "1 cucharada de polvo para hornear",
+      "1/2 cucharadita de bicarbonato de sodio",
+      "1 cucharadita de sal para los biscuits",
+      "1 cucharadita de azúcar",
+      "115 g de mantequilla muy fría en cubos",
+      "3/4 de taza de suero de leche frío",
+      "2 cucharadas de mantequilla derretida",
+      "300 g de salchicha de cerdo cruda (sin tripa)",
+      "3 cucharadas de harina para la salsa",
+      "2 1/2 tazas de leche",
+      "1/2 cucharadita de sal para la salsa",
+      "1 cucharadita de pimienta negra"
+    ],
+    "pasos": [
+      "Calienta el horno a 220 °C. Mezcla la harina, el polvo para hornear, el bicarbonato, la sal y el azúcar. Añade la mantequilla fría y frótala con los dedos hasta tener migas con trozos del tamaño de chícharos.",
+      "Vierte el suero de leche y mezcla con un tenedor solo hasta que se junte una masa pegajosa. Pásala a la mesa enharinada, aplánala a 2 cm, dóblala en tres como carta y aplánala otra vez; repite 2 veces. Así se forman las capas.",
+      "Aplana a 2.5 cm y corta círculos de 6 cm presionando recto hacia abajo, sin girar el cortador (girarlo sella las orillas y no suben). Ponlos juntos, tocándose, en una charola con papel, y hornea 13 a 15 minutos, hasta que estén altos y dorados. Píntalos con mantequilla derretida.",
+      "Para la salsa, dora la salchicha en una sartén a fuego medio 6 a 8 minutos, deshaciéndola, hasta que no quede rosa. No quites la grasa: es la base de la salsa.",
+      "Espolvorea la harina sobre la salchicha y mueve 1 a 2 minutos. Añade la leche poco a poco, moviendo, y cocina 5 a 7 minutos a fuego medio, hasta que espese y cubra la cuchara. Sazona con la sal y mucha pimienta.",
+      "Abre los biscuits por la mitad y báñalos con la salsa caliente. Sirve de inmediato."
+    ],
+    "notas": "La mantequilla y el suero muy fríos son lo que los hace subir en capas. Sin suero de leche, mezcla 3/4 de taza de leche con 2 cucharaditas de jugo de limón y deja reposar 5 minutos. Los biscuits se congelan crudos hasta 3 meses y se hornean sin descongelar, 3 minutos más. La salsa espesa al enfriarse: afloja con leche."
+  },
+  "en": {
+    "nombre": "Biscuits and gravy",
+    "intro": "Fluffy butter and buttermilk biscuits smothered in a creamy white sausage and black pepper gravy; the breakfast of the American South.",
+    "ingredientes": [
+      "2 cups flour",
+      "1 tablespoon baking powder",
+      "1/2 teaspoon baking soda",
+      "1 teaspoon salt for the biscuits",
+      "1 teaspoon sugar",
+      "115 g very cold butter, cubed",
+      "3/4 cup cold buttermilk",
+      "2 tablespoons melted butter",
+      "300 g raw pork sausage (casings removed)",
+      "3 tablespoons flour for the gravy",
+      "2 1/2 cups milk",
+      "1/2 teaspoon salt for the gravy",
+      "1 teaspoon black pepper"
+    ],
+    "pasos": [
+      "Heat the oven to 220 °C. Mix the flour, baking powder, baking soda, salt and sugar. Add the cold butter and rub it in with your fingers until you have crumbs with pea-sized pieces.",
+      "Pour in the buttermilk and mix with a fork just until a sticky dough comes together. Turn onto a floured surface, pat to 2 cm, fold in thirds like a letter and pat again; repeat 2 times. This builds the layers.",
+      "Pat to 2.5 cm and cut 6 cm rounds pressing straight down, without twisting the cutter (twisting seals the edges and they will not rise). Set them close, touching, on a lined tray and bake 13 to 15 minutes, until tall and golden. Brush with melted butter.",
+      "For the gravy, brown the sausage in a skillet over medium heat 6 to 8 minutes, breaking it up, until no pink remains. Do not drain the fat: it is the base of the gravy.",
+      "Sprinkle the flour over the sausage and stir 1 to 2 minutes. Add the milk gradually, stirring, and cook 5 to 7 minutes over medium heat, until thick and coating the spoon. Season with the salt and plenty of pepper.",
+      "Split the biscuits and spoon the hot gravy over them. Serve at once."
+    ],
+    "notas": "Very cold butter and buttermilk are what make them rise in layers. Without buttermilk, mix 3/4 cup milk with 2 teaspoons lemon juice and let it sit 5 minutes. Biscuits freeze raw up to 3 months and bake from frozen, 3 minutes longer. The gravy thickens as it cools: loosen with milk."
+  }
+}

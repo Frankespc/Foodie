@@ -1,0 +1,70 @@
+{
+  "id": "cheesecake",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 30,
+  "coccion": 75,
+  "reposo": 480,
+  "imagen": "data/recetario/fotos/cheesecake.webp",
+  "foto": {
+    "autor": "zingyyellow",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Baked_cheesecake_with_raspberries_and_blueberries.jpg"
+  },
+  "es": {
+    "nombre": "Cheesecake estilo Nueva York",
+    "intro": "Pastel de queso crema denso y cremoso sobre una base de galleta con mantequilla, horneado despacio; el clásico de las cafeterías de Nueva York.",
+    "ingredientes": [
+      "200 g de galletas María o graham",
+      "80 g de mantequilla derretida",
+      "2 cucharadas de azúcar para la base",
+      "900 g de queso crema a temperatura ambiente",
+      "1 taza de azúcar (200 g)",
+      "2 cucharadas de harina",
+      "1 pizca de sal",
+      "1 cucharada de jugo de limón",
+      "2 cucharaditas de vainilla",
+      "4 huevos a temperatura ambiente",
+      "1 taza de crema ácida a temperatura ambiente"
+    ],
+    "pasos": [
+      "Calienta el horno a 175 °C. Muele las galletas y mézclalas con la mantequilla y el azúcar hasta que parezca arena húmeda. Presiónala en el fondo de un molde desmontable de 23 cm con el fondo de un vaso y hornea 10 minutos. Deja enfriar y baja el horno a 160 °C.",
+      "Bate el queso crema a velocidad baja 2 minutos, hasta que esté liso y sin grumos, raspando las paredes. Añade el azúcar, la harina y la sal y bate 1 minuto.",
+      "Añade el limón, la vainilla y los huevos de uno en uno, batiendo a velocidad baja solo hasta integrar cada uno; agrega la crema ácida. Batir rápido mete aire, y el aire hace que se infle y se agriete.",
+      "Envuelve el exterior del molde con dos capas de papel aluminio, vierte la mezcla y ponlo dentro de una charola honda. Vierte agua caliente en la charola hasta la mitad del molde (baño María): el vapor evita las grietas.",
+      "Hornea 70 a 75 minutos, hasta que las orillas estén firmes y el centro, de unos 8 cm, todavía tiemble como gelatina al mover el molde. Apaga el horno, entreabre la puerta y déjalo dentro 1 hora.",
+      "Sácalo, pasa un cuchillo por la orilla y refrigéralo al menos 8 horas, mejor toda la noche, antes de desmoldar. Corta con un cuchillo caliente y seco entre cada corte."
+    ],
+    "notas": "Todo a temperatura ambiente: el queso frío deja grumos. Si se agrieta, cúbrelo con fruta o mermelada. Se conserva 5 días en la nevera y se congela hasta 2 meses en porciones."
+  },
+  "en": {
+    "nombre": "New York cheesecake",
+    "intro": "A dense, creamy cream cheese cake on a buttery cookie crust, baked slowly; the classic of New York diners.",
+    "ingredientes": [
+      "200 g Maria or graham crackers",
+      "80 g melted butter",
+      "2 tablespoons sugar for the crust",
+      "900 g cream cheese at room temperature",
+      "1 cup sugar (200 g)",
+      "2 tablespoons flour",
+      "1 pinch of salt",
+      "1 tablespoon lemon juice",
+      "2 teaspoons vanilla",
+      "4 eggs at room temperature",
+      "1 cup sour cream at room temperature"
+    ],
+    "pasos": [
+      "Heat the oven to 175 °C. Grind the crackers and mix with the butter and sugar until like wet sand. Press into the bottom of a 23 cm springform pan with the bottom of a glass and bake 10 minutes. Let cool and lower the oven to 160 °C.",
+      "Beat the cream cheese on low 2 minutes, until smooth and lump-free, scraping the sides. Add the sugar, flour and salt and beat 1 minute.",
+      "Add the lemon, vanilla and eggs one at a time, beating on low just until each is combined; add the sour cream. Fast beating adds air, and air makes it puff and crack.",
+      "Wrap the outside of the pan in two layers of foil, pour in the batter and set it in a deep roasting pan. Pour hot water into the pan halfway up the mold (water bath): the steam prevents cracks.",
+      "Bake 70 to 75 minutes, until the edges are set and the center, about 8 cm, still jiggles like gelatin when you shake the pan. Turn off the oven, prop the door open and leave it inside 1 hour.",
+      "Remove, run a knife around the edge and refrigerate at least 8 hours, ideally overnight, before unmolding. Cut with a hot, dry knife between each slice."
+    ],
+    "notas": "Everything at room temperature: cold cheese leaves lumps. If it cracks, top it with fruit or jam. It keeps 5 days in the fridge and freezes up to 2 months in slices."
+  }
+}

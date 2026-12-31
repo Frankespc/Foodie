@@ -1,0 +1,82 @@
+{
+  "id": "clam-chowder",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/clam-chowder.webp",
+  "foto": {
+    "autor": "Jon Sullivan",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Quail_07_bg_041506.jpg"
+  },
+  "es": {
+    "nombre": "Clam chowder",
+    "intro": "Sopa cremosa de almejas con papa, tocino, cebolla y apio; el plato emblema de Nueva Inglaterra.",
+    "ingredientes": [
+      "1 kg de almejas frescas (o 2 latas de almejas picadas con su jugo)",
+      "1 taza de agua",
+      "100 g de tocino picado",
+      "30 g de mantequilla",
+      "1 cebolla picada",
+      "2 ramas de apio picadas",
+      "2 dientes de ajo picados",
+      "3 cucharadas de harina",
+      "1 1/2 tazas de jugo de almeja o caldo de pescado",
+      "500 g de papas en cubos de 1.5 cm",
+      "1 hoja de laurel",
+      "1/2 cucharadita de tomillo seco",
+      "1 1/2 tazas de leche",
+      "1/2 taza de crema para batir",
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Lava las almejas tallándolas y desecha las que estén abiertas y no se cierren al golpearlas. Ponlas en una olla con el agua, tapa y cocina a fuego alto 5 a 7 minutos, hasta que se abran. Desecha las que no se abrieron, saca la carne, pícala y cuela el caldo por un trapo para quitar la arena.",
+      "En una olla gruesa, cocina el tocino a fuego medio 6 minutos, hasta que esté dorado. Añade la mantequilla, la cebolla y el apio, y cocina 6 minutos, hasta que estén suaves; agrega el ajo 1 minuto.",
+      "Espolvorea la harina y mueve 2 minutos sin que se dore. Añade poco a poco el caldo de las almejas y el jugo extra, moviendo para que no se hagan grumos.",
+      "Agrega las papas, el laurel y el tomillo. Cocina tapado a fuego medio-bajo 15 minutos, hasta que las papas estén suaves al pincharlas.",
+      "Añade la leche y la crema y calienta 5 minutos sin que hierva (la leche se corta). Agrega las almejas picadas y calienta 2 minutos: si hierven más, se ponen gomosas.",
+      "Saca el laurel, sazona con la sal y la pimienta (prueba antes: el jugo de almeja es salado) y sirve con perejil y galletas saladas."
+    ],
+    "notas": "Si la quieres más espesa, aplasta unas papas contra la olla o déjala reposar 10 minutos: espesa al entibiarse. Se conserva 3 días en la nevera; recaliéntala a fuego bajo sin hervir. Tradicionalmente se sirve dentro de un pan de masa madre ahuecado."
+  },
+  "en": {
+    "nombre": "Clam chowder",
+    "intro": "A creamy clam soup with potato, bacon, onion and celery; the signature dish of New England.",
+    "ingredientes": [
+      "1 kg fresh clams (or 2 cans chopped clams with juice)",
+      "1 cup water",
+      "100 g bacon, chopped",
+      "30 g butter",
+      "1 onion, chopped",
+      "2 celery stalks, chopped",
+      "2 garlic cloves, chopped",
+      "3 tablespoons flour",
+      "1 1/2 cups clam juice or fish stock",
+      "500 g potatoes, in 1.5 cm cubes",
+      "1 bay leaf",
+      "1/2 teaspoon dried thyme",
+      "1 1/2 cups milk",
+      "1/2 cup heavy cream",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "Scrub the clams and discard any that are open and do not close when tapped. Put them in a pot with the water, cover and cook over high heat 5 to 7 minutes, until open. Discard any that did not open, remove the meat, chop it and strain the broth through a cloth to remove grit.",
+      "In a heavy pot, cook the bacon over medium heat 6 minutes, until golden. Add the butter, onion and celery and cook 6 minutes, until soft; add the garlic 1 minute.",
+      "Sprinkle in the flour and stir 2 minutes without browning. Gradually add the clam broth and extra juice, stirring so no lumps form.",
+      "Add the potatoes, bay leaf and thyme. Cook covered over medium-low heat 15 minutes, until the potatoes are tender when pierced.",
+      "Add the milk and cream and heat 5 minutes without boiling (milk curdles). Add the chopped clams and heat 2 minutes: boiled longer, they turn rubbery.",
+      "Remove the bay leaf, season with the salt and pepper (taste first: clam juice is salty) and serve with parsley and oyster crackers."
+    ],
+    "notas": "For a thicker chowder, mash some potatoes against the pot or let it rest 10 minutes: it thickens as it cools. It keeps 3 days in the fridge; reheat over low heat without boiling. Traditionally it is served in a hollowed sourdough bread bowl."
+  }
+}

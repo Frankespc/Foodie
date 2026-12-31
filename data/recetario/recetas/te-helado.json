@@ -1,0 +1,63 @@
+{
+  "id": "te-helado",
+  "cocina": "americana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 10,
+  "coccion": 5,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/te-helado.webp",
+  "foto": {
+    "autor": "MzScarlett / A.K.A. Michelle from Missouri",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ice_Tea_(2571858493).jpg"
+  },
+  "es": {
+    "nombre": "Té helado dulce del sur",
+    "intro": "Té negro bien cargado, endulzado mientras está caliente y servido con mucho hielo y limón; la bebida de todos los días en el sur de Estados Unidos.",
+    "ingredientes": [
+      "8 tazas de agua",
+      "6 bolsitas de té negro",
+      "1/8 de cucharadita de bicarbonato de sodio",
+      "3/4 de taza de azúcar (150 g)",
+      "4 tazas de hielo",
+      "1 limón amarillo en rodajas",
+      "8 hojas de menta"
+    ],
+    "pasos": [
+      "Hierve 4 tazas del agua y apaga el fuego.",
+      "Añade las bolsitas de té y el bicarbonato, tapa y deja reposar 5 a 6 minutos, no más: con más tiempo el té amarga. El bicarbonato suaviza los taninos y evita que se enturbie.",
+      "Saca las bolsitas sin exprimirlas (exprimirlas suelta amargor) y añade el azúcar mientras el té está caliente, moviendo hasta que se disuelva por completo.",
+      "Añade las otras 4 tazas de agua fría y deja enfriar a temperatura ambiente 30 minutos.",
+      "Pasa a una jarra y refrigera al menos 1 hora y 30 minutos. Meterlo caliente en la nevera lo enturbia.",
+      "Sirve en vasos llenos de hielo con rodajas de limón y menta."
+    ],
+    "notas": "En el sur se toma muy dulce; si lo prefieres menos, empieza con 1/2 taza de azúcar. Con unas rodajas de durazno en la jarra tienes té de durazno. Se conserva 3 días en la nevera; después pierde sabor. Mezclado mitad y mitad con limonada es un «Arnold Palmer»."
+  },
+  "en": {
+    "nombre": "Southern sweet iced tea",
+    "intro": "Strong black tea, sweetened while hot and served over lots of ice with lemon; the everyday drink of the American South.",
+    "ingredientes": [
+      "8 cups water",
+      "6 black tea bags",
+      "1/8 teaspoon baking soda",
+      "3/4 cup sugar (150 g)",
+      "4 cups ice",
+      "1 lemon, sliced",
+      "8 mint leaves"
+    ],
+    "pasos": [
+      "Boil 4 cups of the water and turn off the heat.",
+      "Add the tea bags and baking soda, cover and steep 5 to 6 minutes, no longer: longer makes it bitter. The baking soda softens the tannins and keeps it from clouding.",
+      "Remove the bags without squeezing (squeezing releases bitterness) and add the sugar while the tea is hot, stirring until fully dissolved.",
+      "Add the other 4 cups of cold water and let it cool at room temperature 30 minutes.",
+      "Pour into a pitcher and refrigerate at least 1 hour 30 minutes. Putting it hot in the fridge clouds it.",
+      "Serve in glasses full of ice with lemon slices and mint."
+    ],
+    "notas": "In the South it is drunk very sweet; for less, start with 1/2 cup sugar. A few peach slices in the pitcher make peach tea. It keeps 3 days in the fridge; after that it loses flavor. Mixed half and half with lemonade it is an \"Arnold Palmer\"."
+  }
+}

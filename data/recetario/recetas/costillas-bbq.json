@@ -1,0 +1,70 @@
+{
+  "id": "costillas-bbq",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 180,
+  "imagen": "data/recetario/fotos/costillas-bbq.webp",
+  "foto": {
+    "autor": "Pannet",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pork-ribs_01.jpg"
+  },
+  "es": {
+    "nombre": "Costillas BBQ al horno",
+    "intro": "Costillas de cerdo con una mezcla seca de especias, horneadas despacio hasta quedar tiernas y glaseadas con salsa barbecue; el sabor de las parrillas estadounidenses en casa.",
+    "ingredientes": [
+      "1.5 kg de costillas de cerdo (baby back o cargadas)",
+      "1 cucharada de azúcar mascabado",
+      "2 cucharaditas de sal",
+      "2 cucharaditas de páprika ahumada",
+      "1 cucharadita de pimienta negra",
+      "1 cucharadita de ajo en polvo",
+      "1 cucharadita de cebolla en polvo",
+      "1/2 cucharadita de mostaza en polvo",
+      "1/4 de cucharadita de cayena",
+      "1 taza de salsa barbecue",
+      "2 cucharadas de vinagre de manzana"
+    ],
+    "pasos": [
+      "Calienta el horno a 150 °C. Voltea las costillas y quita la membrana blanca del lado del hueso: levanta una esquina con un cuchillo, sujétala con papel y jálala de un tirón. Sin ella, la carne queda más tierna y toma más sabor.",
+      "Mezcla el azúcar, la sal, la páprika, la pimienta, el ajo, la cebolla, la mostaza y la cayena, y frota las costillas por ambos lados con toda la mezcla.",
+      "Envuélvelas bien en papel aluminio, con la carne hacia arriba, sellando las orillas para que no escape el vapor, y ponlas en una charola.",
+      "Hornea 2 horas y 30 minutos, hasta que la carne se haya encogido dejando ver 1 cm de hueso en las puntas y un palillo entre dos huesos entre sin resistencia.",
+      "Mezcla la salsa barbecue con el vinagre. Abre el aluminio, sube el horno a 220 °C (o usa el gratinador), barniza las costillas con la mitad de la salsa y hornea 10 minutos; barniza otra vez y hornea 10 minutos más, hasta que la salsa esté pegajosa y con orillas caramelizadas, sin quemarse.",
+      "Deja reposar 5 minutos, corta entre los huesos y sirve con el resto de la salsa, ensalada de col y pan de elote."
+    ],
+    "notas": "El calor bajo y el vapor encerrado son los que las ablandan; no subas el horno para ir más rápido. Para terminar en el asador, dales 4 a 5 minutos por lado a fuego medio con la salsa. Se conservan 4 días en la nevera; recaliéntalas envueltas en aluminio a 160 °C 20 minutos."
+  },
+  "en": {
+    "nombre": "Oven-baked BBQ ribs",
+    "intro": "Pork ribs with a dry spice rub, slow-baked until tender and glazed with barbecue sauce; the flavor of American smokehouses at home.",
+    "ingredientes": [
+      "1.5 kg pork ribs (baby back or spare ribs)",
+      "1 tablespoon brown sugar",
+      "2 teaspoons salt",
+      "2 teaspoons smoked paprika",
+      "1 teaspoon black pepper",
+      "1 teaspoon garlic powder",
+      "1 teaspoon onion powder",
+      "1/2 teaspoon mustard powder",
+      "1/4 teaspoon cayenne",
+      "1 cup barbecue sauce",
+      "2 tablespoons apple cider vinegar"
+    ],
+    "pasos": [
+      "Heat the oven to 150 °C. Turn the ribs over and remove the white membrane on the bone side: lift a corner with a knife, grip it with paper and pull it off in one go. Without it, the meat is more tender and takes more flavor.",
+      "Mix the sugar, salt, paprika, pepper, garlic, onion, mustard and cayenne and rub the ribs on both sides with all of it.",
+      "Wrap them tightly in foil, meat side up, sealing the edges so no steam escapes, and set on a tray.",
+      "Bake 2 hours 30 minutes, until the meat has shrunk to show 1 cm of bone at the ends and a toothpick slides between two bones with no resistance.",
+      "Mix the barbecue sauce with the vinegar. Open the foil, raise the oven to 220 °C (or use the broiler), brush the ribs with half the sauce and bake 10 minutes; brush again and bake 10 more minutes, until sticky with caramelized edges, without burning.",
+      "Rest 5 minutes, cut between the bones and serve with the rest of the sauce, coleslaw and cornbread."
+    ],
+    "notas": "Low heat and trapped steam are what make them tender; do not raise the oven to go faster. To finish on the grill, give them 4 to 5 minutes per side over medium heat with the sauce. They keep 4 days in the fridge; reheat wrapped in foil at 160 °C 20 minutes."
+  }
+}

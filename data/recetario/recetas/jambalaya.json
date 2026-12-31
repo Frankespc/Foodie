@@ -1,0 +1,86 @@
+{
+  "id": "jambalaya",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/jambalaya.webp",
+  "foto": {
+    "autor": "Arnold Gatilao",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Jambalaya_-_3315899200.jpg"
+  },
+  "es": {
+    "nombre": "Jambalaya",
+    "intro": "Arroz guisado en una sola olla con pollo, salchicha ahumada, camarón, pimiento, cebolla, apio, tomate y especias cajún; el plato criollo de Luisiana.",
+    "ingredientes": [
+      "2 cucharadas de aceite",
+      "250 g de salchicha ahumada (andouille o kielbasa) en rodajas",
+      "400 g de muslo de pollo sin hueso en cubos",
+      "1 cucharadita de sal para el pollo",
+      "1 cebolla picada",
+      "1 pimiento verde picado",
+      "2 ramas de apio picadas",
+      "3 dientes de ajo picados",
+      "2 cucharaditas de páprika ahumada",
+      "1 cucharadita de tomillo seco",
+      "1 cucharadita de orégano seco",
+      "1/2 cucharadita de cayena",
+      "1 1/2 tazas de arroz de grano largo",
+      "400 g de jitomate picado de lata",
+      "3 tazas de caldo de pollo",
+      "1 hoja de laurel",
+      "1/2 cucharadita de sal para el arroz",
+      "300 g de camarones pelados",
+      "3 cebollines picados"
+    ],
+    "pasos": [
+      "Calienta el aceite en una olla gruesa amplia a fuego medio-alto y dora la salchicha 4 minutos, hasta que suelte grasa. Sácala. Sazona el pollo con la sal y dóralo en esa grasa 5 minutos; sácalo.",
+      "Baja a fuego medio y cocina la cebolla, el pimiento y el apio (la «santísima trinidad» cajún) 6 a 8 minutos, raspando el fondo, hasta que estén suaves. Añade el ajo, la páprika, el tomillo, el orégano y la cayena y mueve 1 minuto.",
+      "Agrega el arroz y mueve 2 minutos para que se cubra de grasa y especias.",
+      "Añade el jitomate con su jugo, el caldo, el laurel y la sal, y regresa el pollo y la salchicha. Cuando hierva, baja al mínimo, tapa y cocina 20 minutos sin destapar.",
+      "Destapa, pon los camarones encima del arroz, tapa de nuevo y cocina 5 a 7 minutos, hasta que los camarones estén rosados y el arroz haya absorbido el líquido.",
+      "Apaga y deja reposar tapado 5 minutos. Saca el laurel, esponja con un tenedor, prueba de sal y sirve con cebollín y salsa picante."
+    ],
+    "notas": "La versión criolla lleva tomate; la cajún no, y es más oscura. Si el arroz está duro cuando se acaba el líquido, añade 1/4 de taza de caldo y cocina 5 minutos más tapado. Se conserva 3 días en la nevera."
+  },
+  "en": {
+    "nombre": "Jambalaya",
+    "intro": "One-pot rice with chicken, smoked sausage, shrimp, pepper, onion, celery, tomato and Cajun spices; the Creole dish of Louisiana.",
+    "ingredientes": [
+      "2 tablespoons oil",
+      "250 g smoked sausage (andouille or kielbasa), sliced",
+      "400 g boneless chicken thigh, cubed",
+      "1 teaspoon salt for the chicken",
+      "1 onion, chopped",
+      "1 green bell pepper, chopped",
+      "2 celery stalks, chopped",
+      "3 garlic cloves, chopped",
+      "2 teaspoons smoked paprika",
+      "1 teaspoon dried thyme",
+      "1 teaspoon dried oregano",
+      "1/2 teaspoon cayenne",
+      "1 1/2 cups long-grain rice",
+      "400 g canned diced tomato",
+      "3 cups chicken broth",
+      "1 bay leaf",
+      "1/2 teaspoon salt for the rice",
+      "300 g peeled shrimp",
+      "3 green onions, chopped"
+    ],
+    "pasos": [
+      "Heat the oil in a wide heavy pot over medium-high heat and brown the sausage 4 minutes, until it renders fat. Remove. Season the chicken with the salt and brown it in that fat 5 minutes; remove.",
+      "Lower to medium and cook the onion, pepper and celery (the Cajun \"holy trinity\") 6 to 8 minutes, scraping the bottom, until soft. Add the garlic, paprika, thyme, oregano and cayenne and stir 1 minute.",
+      "Add the rice and stir 2 minutes to coat in fat and spices.",
+      "Add the tomato with its juice, the broth, bay leaf and salt, and return the chicken and sausage. Once boiling, lower to minimum, cover and cook 20 minutes without lifting the lid.",
+      "Uncover, set the shrimp on top of the rice, cover again and cook 5 to 7 minutes, until the shrimp are pink and the rice has absorbed the liquid.",
+      "Turn off and rest covered 5 minutes. Remove the bay leaf, fluff with a fork, taste for salt and serve with green onion and hot sauce."
+    ],
+    "notas": "The Creole version has tomato; the Cajun one does not and is darker. If the rice is still hard when the liquid is gone, add 1/4 cup broth and cook 5 more minutes covered. It keeps 3 days in the fridge."
+  }
+}

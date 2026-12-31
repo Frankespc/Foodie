@@ -1,0 +1,70 @@
+{
+  "id": "pay-de-nuez",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 60,
+  "reposo": 180,
+  "imagen": "data/recetario/fotos/pay-de-nuez.webp",
+  "foto": {
+    "autor": "Joe Hakim",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pecan_pie,_November_2010.jpg"
+  },
+  "es": {
+    "nombre": "Pay de nuez (pecan pie)",
+    "intro": "Relleno de caramelo con huevo, mantequilla y vainilla cubierto de nueces pecanas tostadas, sobre masa quebrada; el postre clásico del sur de Estados Unidos.",
+    "ingredientes": [
+      "1 1/4 tazas de harina",
+      "1/2 cucharadita de sal para la masa",
+      "115 g de mantequilla muy fría en cubos",
+      "3 a 4 cucharadas de agua con hielo",
+      "2 tazas de nuez pecana en mitades (220 g)",
+      "3 huevos",
+      "1 taza de jarabe de maíz claro o jarabe de maple",
+      "3/4 de taza de azúcar mascabado (150 g)",
+      "60 g de mantequilla derretida",
+      "1 cucharadita de vainilla",
+      "1/4 de cucharadita de sal para el relleno"
+    ],
+    "pasos": [
+      "Mezcla la harina y la sal, frota la mantequilla fría con los dedos hasta tener migas del tamaño de chícharos y añade el agua con hielo de cucharada en cucharada hasta que la masa se junte. Forma un disco, envuélvelo y refrigera 1 hora.",
+      "Estira a 3 mm, forra un molde de pay de 23 cm, dobla la orilla y pellízcala. Refrigera 20 minutos mientras calientas el horno a 175 °C.",
+      "Tuesta las nueces en una charola 6 a 8 minutos, hasta que huelan y estén un tono más oscuras. Déjalas enfriar y repártelas sobre la masa.",
+      "Bate los huevos en un tazón, sin hacer espuma. Añade la miel, el azúcar, la mantequilla derretida, la vainilla y la sal, y mezcla hasta que el azúcar se disuelva. Vierte sobre las nueces: subirán a la superficie.",
+      "Hornea 50 a 60 minutos, hasta que las orillas estén firmes e infladas y el centro se mueva apenas como gelatina al mover el molde. Si las nueces o la orilla se oscurecen antes, cúbrelo con aluminio.",
+      "Déjalo enfriar por completo, al menos 3 horas, a temperatura ambiente: el relleno termina de cuajar al enfriarse. Si lo cortas caliente, escurre."
+    ],
+    "notas": "Está listo cuando el centro tiembla un poco, no cuando está firme; si se pasa, el relleno se vuelve granuloso. Sírvelo con crema batida o helado de vainilla. Se conserva 4 días tapado en la nevera y 3 meses congelado."
+  },
+  "en": {
+    "nombre": "Pecan pie",
+    "intro": "A caramel filling of egg, butter and vanilla topped with toasted pecans, in a flaky crust; the classic dessert of the American South.",
+    "ingredientes": [
+      "1 1/4 cups flour",
+      "1/2 teaspoon salt for the crust",
+      "115 g very cold butter, cubed",
+      "3 to 4 tablespoons ice water",
+      "2 cups pecan halves (220 g)",
+      "3 eggs",
+      "1 cup light corn syrup or maple syrup",
+      "3/4 cup brown sugar (150 g)",
+      "60 g melted butter",
+      "1 teaspoon vanilla",
+      "1/4 teaspoon salt for the filling"
+    ],
+    "pasos": [
+      "Mix the flour and salt, rub in the cold butter with your fingers until you have pea-sized crumbs and add the ice water a tablespoon at a time until the dough holds. Shape into a disc, wrap and refrigerate 1 hour.",
+      "Roll to 3 mm, line a 23 cm pie pan, fold the edge under and crimp. Chill 20 minutes while you heat the oven to 175 °C.",
+      "Toast the pecans on a tray 6 to 8 minutes, until fragrant and a shade darker. Let cool and scatter over the crust.",
+      "Whisk the eggs in a bowl without making foam. Add the syrup, sugar, melted butter, vanilla and salt and mix until the sugar dissolves. Pour over the pecans: they will float to the top.",
+      "Bake 50 to 60 minutes, until the edges are set and puffed and the center wobbles slightly like gelatin when you shake the pan. If the pecans or crust darken first, tent with foil.",
+      "Let it cool completely, at least 3 hours, at room temperature: the filling finishes setting as it cools. Cut hot, it runs."
+    ],
+    "notas": "It is done when the center still jiggles a little, not when firm; overbaked, the filling turns grainy. Serve with whipped cream or vanilla ice cream. It keeps 4 days covered in the fridge and 3 months frozen."
+  }
+}

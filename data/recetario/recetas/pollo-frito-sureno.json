@@ -1,0 +1,75 @@
+{
+  "id": "pollo-frito-sureno",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 30,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/pollo-frito-sureno.webp",
+  "foto": {
+    "autor": "T.Tseng",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Fried_chicken_(25163375255).jpg"
+  },
+  "es": {
+    "nombre": "Pollo frito sureño",
+    "intro": "Piezas de pollo marinadas en suero de leche, empanizadas en harina especiada y fritas hasta quedar crujientes y jugosas; el clásico del sur de Estados Unidos.",
+    "ingredientes": [
+      "1.2 kg de piezas de pollo con hueso y piel (muslos y piernas)",
+      "2 tazas de suero de leche (buttermilk)",
+      "2 cucharaditas de sal para la marinada",
+      "1 cucharadita de salsa picante",
+      "2 tazas de harina",
+      "1 cucharada de fécula de maíz",
+      "1 1/2 cucharaditas de sal para la harina",
+      "1 cucharadita de pimienta negra",
+      "2 cucharaditas de páprika",
+      "1 cucharadita de ajo en polvo",
+      "1 cucharadita de cebolla en polvo",
+      "1/2 cucharadita de cayena",
+      "1 litro de aceite para freír"
+    ],
+    "pasos": [
+      "Mezcla el suero de leche con la sal y la salsa picante, sumerge el pollo y refrigéralo tapado al menos 4 horas, mejor toda la noche. El ácido del suero ablanda la carne y la sal la sazona por dentro.",
+      "En un tazón amplio mezcla la harina, la fécula, la sal, la pimienta, la páprika, el ajo, la cebolla en polvo y la cayena. Añade 3 cucharadas del suero de la marinada y frota con los dedos: se forman grumitos que dan la costra crujiente.",
+      "Saca las piezas dejando escurrir el exceso, pásalas por la harina presionando para que se pegue bien por todos lados y déjalas reposar 10 minutos sobre una rejilla, hasta que la harina se vea húmeda: así no se cae al freír.",
+      "Calienta el aceite en una olla gruesa o sartén honda a 165 °C (mide con termómetro o mete un palo de madera: debe burbujear con fuerza). El aceite debe cubrir el pollo a la mitad como mínimo.",
+      "Fríe en tandas sin amontonar, 12 a 15 minutos, volteando cada 3 a 4 minutos, hasta que esté dorado oscuro y el centro de la parte más gruesa llegue a 74 °C, o el jugo salga transparente al pincharlo junto al hueso. Mantén el aceite entre 150 y 165 °C.",
+      "Escúrrelo sobre una rejilla, no sobre papel (se humedece por abajo), y déjalo reposar 5 minutos antes de servir."
+    ],
+    "notas": "Si el pollo se dora demasiado rápido y sigue crudo junto al hueso, termínalo 10 minutos en el horno a 180 °C. Con pechuga, córtala en dos para que se cueza parejo. Se come caliente o frío, al día siguiente; recalienta en el horno a 200 °C 15 minutos para que vuelva a crujir."
+  },
+  "en": {
+    "nombre": "Southern fried chicken",
+    "intro": "Chicken pieces marinated in buttermilk, coated in spiced flour and fried until crisp and juicy; the classic of the American South.",
+    "ingredientes": [
+      "1.2 kg bone-in, skin-on chicken pieces (thighs and drumsticks)",
+      "2 cups buttermilk",
+      "2 teaspoons salt for the marinade",
+      "1 teaspoon hot sauce",
+      "2 cups flour",
+      "1 tablespoon cornstarch",
+      "1 1/2 teaspoons salt for the flour",
+      "1 teaspoon black pepper",
+      "2 teaspoons paprika",
+      "1 teaspoon garlic powder",
+      "1 teaspoon onion powder",
+      "1/2 teaspoon cayenne",
+      "1 liter oil for frying"
+    ],
+    "pasos": [
+      "Mix the buttermilk with the salt and hot sauce, submerge the chicken and refrigerate covered at least 4 hours, ideally overnight. The acid in the buttermilk tenderizes and the salt seasons it inside.",
+      "In a wide bowl mix the flour, cornstarch, salt, pepper, paprika, garlic and onion powder and cayenne. Add 3 tablespoons of the marinade and rub with your fingers: little clumps form that give the crisp crust.",
+      "Lift out the pieces letting the excess drip, dredge in the flour pressing so it sticks all over and rest 10 minutes on a rack, until the flour looks damp: this way it does not fall off when frying.",
+      "Heat the oil in a heavy pot or deep skillet to 165 °C (use a thermometer or a wooden spoon handle: it should bubble strongly). The oil should come at least halfway up the chicken.",
+      "Fry in batches without crowding, 12 to 15 minutes, turning every 3 to 4 minutes, until deep golden and the thickest part reaches 74 °C, or the juices run clear when pierced near the bone. Keep the oil between 150 and 165 °C.",
+      "Drain on a rack, not on paper (it gets soggy underneath), and rest 5 minutes before serving."
+    ],
+    "notas": "If the chicken browns too fast and is still raw near the bone, finish it 10 minutes in a 180 °C oven. With breast, cut it in two so it cooks evenly. It is eaten hot or cold the next day; reheat in a 200 °C oven 15 minutes to crisp again."
+  }
+}
