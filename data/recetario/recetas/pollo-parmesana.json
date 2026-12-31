@@ -6,8 +6,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 25,
+  "prep": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/pollo-parmesana.webp",
   "foto": {
     "autor": "Tristan Kenney",
@@ -16,50 +16,56 @@
   },
   "es": {
     "nombre": "Pollo a la parmesana",
-    "intro": "Pechugas empanizadas y doradas, cubiertas de salsa de jitomate y mozzarella gratinada.",
+    "intro": "Filetes de pechuga empanizados con pan y parmesano, fritos, cubiertos con salsa de tomate y mozzarella y gratinados; el clásico italoamericano.",
     "ingredientes": [
-      "2 pechugas de pollo",
+      "2 pechugas de pollo grandes sin hueso (unos 700 g)",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
       "1/2 taza de harina",
       "2 huevos",
       "1 taza de pan molido",
-      "50 g de queso parmesano",
-      "1 1/2 tazas de salsa de tomate",
-      "200 g de queso mozzarella",
-      "1/2 taza de aceite",
-      "sal",
-      "pimienta"
+      "50 g de queso parmesano rallado",
+      "1/2 cucharadita de orégano seco",
+      "1/2 taza de aceite para freír",
+      "1 1/2 tazas de salsa de tomate (pomodoro)",
+      "200 g de queso mozzarella rallado",
+      "6 hojas de albahaca"
     ],
     "pasos": [
-      "Corta las pechugas a lo largo en filetes delgados y salpimiéntalos.",
-      "Pásalos por harina, huevo batido y pan molido mezclado con el parmesano.",
-      "Fríelos en el aceite caliente 3 minutos por lado, hasta que estén dorados.",
-      "Colócalos en un refractario, cúbrelos con la salsa de tomate y la mozzarella.",
-      "Gratina en el horno a 220 °C durante 10 minutos, hasta que el queso burbujee."
+      "Calienta el horno a 220 °C. Corta cada pechuga a la mitad horizontalmente para tener 4 filetes. Ponlos entre plásticos y aplánalos con un mazo hasta 1 cm de grosor parejo. Sazónalos con la sal y la pimienta.",
+      "Prepara tres platos: harina; huevos batidos; y pan molido mezclado con el parmesano y el orégano. Pasa cada filete por harina, huevo y pan, presionando para que se pegue.",
+      "Calienta el aceite en una sartén amplia a fuego medio-alto, a unos 175 °C. Fríe los filetes 3 minutos por lado, hasta que estén dorados y crujientes. Escúrrelos sobre una rejilla (aún no tienen que estar cocidos del todo).",
+      "Extiende 1/2 taza de la salsa en un refractario y acomoda los filetes encima. Cubre cada uno con salsa en el centro, sin tapar las orillas para que sigan crujientes, y con la mozzarella.",
+      "Hornea 12 a 15 minutos, hasta que el queso esté derretido y con manchas doradas y el pollo esté cocido: al cortarlo en la parte más gruesa, el jugo sale transparente (74 °C).",
+      "Decora con albahaca y sirve con espagueti al pomodoro o ensalada verde."
     ],
-    "notas": "Sirve con espagueti al pomodoro o una ensalada verde."
+    "notas": "Aplanar el pollo a un grosor parejo es lo que evita que se seque por fuera y quede crudo dentro. Los filetes empanizados crudos se congelan hasta 2 meses. Se conserva 3 días en la nevera; recaliéntalo en el horno para que no se ablande el empanizado."
   },
   "en": {
     "nombre": "Chicken parmesan",
-    "intro": "Breaded, golden chicken cutlets topped with tomato sauce and melted mozzarella.",
+    "intro": "Chicken breast cutlets breaded with crumbs and parmesan, fried, topped with tomato sauce and mozzarella and baked; the Italian-American classic.",
     "ingredientes": [
-      "2 chicken breasts",
+      "2 large boneless chicken breasts (about 700 g)",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
       "1/2 cup flour",
       "2 eggs",
       "1 cup breadcrumbs",
-      "50 g parmesan",
-      "1 1/2 cups tomato sauce",
-      "200 g mozzarella",
-      "1/2 cup oil",
-      "salt",
-      "pepper"
+      "50 g grated parmesan",
+      "1/2 teaspoon dried oregano",
+      "1/2 cup oil for frying",
+      "1 1/2 cups tomato sauce (pomodoro)",
+      "200 g grated mozzarella",
+      "6 basil leaves"
     ],
     "pasos": [
-      "Slice the breasts lengthwise into thin cutlets and season them.",
-      "Dredge them in flour, beaten egg and breadcrumbs mixed with the parmesan.",
-      "Fry in hot oil 3 minutes per side, until golden.",
-      "Place them in a baking dish and top with the tomato sauce and mozzarella.",
-      "Bake at 220 °C (425 °F) for 10 minutes, until the cheese bubbles."
+      "Heat the oven to 220 °C. Slice each breast in half horizontally to get 4 cutlets. Place between plastic and pound with a mallet to an even 1 cm. Season with the salt and pepper.",
+      "Set up three plates: flour; beaten eggs; and breadcrumbs mixed with the parmesan and oregano. Dredge each cutlet in flour, egg and crumbs, pressing so they stick.",
+      "Heat the oil in a wide skillet over medium-high heat to about 175 °C. Fry the cutlets 3 minutes per side, until golden and crisp. Drain on a rack (they need not be fully cooked yet).",
+      "Spread 1/2 cup of the sauce in a baking dish and set the cutlets on top. Top each with sauce in the center, leaving the edges uncovered so they stay crisp, and with the mozzarella.",
+      "Bake 12 to 15 minutes, until the cheese is melted and golden in spots and the chicken is cooked: cut at the thickest part, the juices run clear (74 °C).",
+      "Garnish with basil and serve with spaghetti pomodoro or a green salad."
     ],
-    "notas": "Serve with spaghetti pomodoro or a green salad."
+    "notas": "Pounding the chicken to an even thickness keeps it from drying outside while staying raw inside. Raw breaded cutlets freeze up to 2 months. It keeps 3 days in the fridge; reheat in the oven so the coating does not go soggy."
   }
 }

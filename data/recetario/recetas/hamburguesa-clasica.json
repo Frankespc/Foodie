@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 10,
+  "coccion": 12,
   "imagen": "data/recetario/fotos/hamburguesa-clasica.webp",
   "foto": {
     "autor": "Shreveport-Bossier Convention and Tourist Bureau",
@@ -16,52 +16,58 @@
   },
   "es": {
     "nombre": "Hamburguesa clásica",
-    "intro": "Carne de res jugosa a la plancha con queso derretido, lechuga, jitomate y cebolla en pan suave.",
+    "intro": "Carne de res jugosa dorada en sartén o parrilla con queso derretido, en pan tostado con lechuga, jitomate, cebolla y salsas.",
     "ingredientes": [
-      "600 g de carne molida de res",
+      "600 g de carne molida de res con 20 % de grasa",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
       "4 panes para hamburguesa",
-      "4 rebanadas de queso amarillo",
-      "1 jitomate",
-      "1/2 cebolla morada",
+      "1 cucharada de mantequilla",
+      "4 rebanadas de queso amarillo o cheddar",
+      "1 jitomate en rodajas",
+      "1/2 cebolla morada en aros finos",
       "4 hojas de lechuga",
       "4 cucharadas de mayonesa",
       "2 cucharadas de mostaza",
       "2 cucharadas de cátsup",
-      "sal",
-      "pimienta"
+      "8 rodajas de pepinillo (opcional)"
     ],
     "pasos": [
-      "Divide la carne en 4 bolas y aplánalas en discos un poco más anchos que el pan. Haz una ligera hendidura en el centro.",
-      "Salpimienta y cocina en una plancha muy caliente 3 o 4 minutos por lado.",
-      "Pon el queso encima el último minuto para que se derrita.",
-      "Tuesta los panes en la misma plancha.",
-      "Arma con mayonesa, mostaza, cátsup, lechuga, jitomate, la carne y la cebolla."
+      "Divide la carne en 4 porciones de 150 g. Forma discos de 1.5 cm de grosor y 1 cm más anchos que el pan, sin apretar mucho. Haz un hueco con el pulgar en el centro: así no se inflan como pelota al cocinarse.",
+      "Refrigera las carnes 15 minutos para que no se deshagan. Sazónalas con sal y pimienta por ambos lados justo antes de cocinar, no antes.",
+      "Unta el interior de los panes con la mantequilla y tuéstalos en la sartén o parrilla a fuego medio 1 minuto, hasta que estén dorados.",
+      "Calienta una sartén de hierro o la parrilla a fuego alto hasta que humee. Cocina las carnes 3 a 4 minutos sin moverlas ni aplastarlas, hasta que tengan costra oscura; voltéalas una sola vez.",
+      "Pon el queso encima, tapa y cocina 2 a 3 minutos más, hasta que el queso se derrita. Para término medio, la carne debe ceder un poco al presionarla; bien cocida, el jugo sale transparente.",
+      "Unta los panes con mayonesa, mostaza y cátsup, y arma con lechuga, carne con queso, jitomate, cebolla y pepinillos."
     ],
-    "notas": "No aplastes la carne mientras se cocina: pierde su jugo."
+    "notas": "La carne con algo de grasa es la que queda jugosa; la muy magra se seca. No la aplastes con la espátula en la sartén: pierde el jugo. La carne molida debe cocinarse por completo si no es de tu confianza (71 °C en el centro). Las carnes formadas se congelan hasta 3 meses separadas con papel."
   },
   "en": {
     "nombre": "Classic burger",
-    "intro": "A juicy griddled beef patty with melted cheese, lettuce, tomato and onion on a soft bun.",
+    "intro": "A juicy beef patty seared in a skillet or on the grill with melted cheese, on a toasted bun with lettuce, tomato, onion and sauces.",
     "ingredientes": [
-      "600 g ground beef",
+      "600 g ground beef with 20% fat",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
       "4 hamburger buns",
-      "4 slices American cheese",
-      "1 tomato",
-      "1/2 red onion",
+      "1 tablespoon butter",
+      "4 slices American or cheddar cheese",
+      "1 tomato, sliced",
+      "1/2 red onion, in thin rings",
       "4 lettuce leaves",
       "4 tablespoons mayonnaise",
       "2 tablespoons mustard",
       "2 tablespoons ketchup",
-      "salt",
-      "pepper"
+      "8 pickle slices (optional)"
     ],
     "pasos": [
-      "Divide the beef into 4 balls and flatten them into patties slightly wider than the bun. Press a small dent in the center.",
-      "Season and cook on a very hot griddle 3 or 4 minutes per side.",
-      "Add the cheese for the last minute so it melts.",
-      "Toast the buns on the same griddle.",
-      "Assemble with mayo, mustard, ketchup, lettuce, tomato, the patty and onion."
+      "Divide the meat into 4 portions of 150 g. Shape into patties 1.5 cm thick and 1 cm wider than the bun, without packing too hard. Press a dimple in the center with your thumb: this keeps them from puffing into balls as they cook.",
+      "Chill the patties 15 minutes so they hold together. Season both sides with salt and pepper just before cooking, not earlier.",
+      "Butter the cut sides of the buns and toast in the skillet or on the grill over medium heat 1 minute, until golden.",
+      "Heat a cast-iron skillet or grill over high heat until smoking. Cook the patties 3 to 4 minutes without moving or pressing, until darkly crusted; flip only once.",
+      "Put the cheese on top, cover and cook 2 to 3 more minutes, until melted. For medium, the meat should give slightly when pressed; well done, the juices run clear.",
+      "Spread the buns with mayonnaise, mustard and ketchup and build with lettuce, cheesy patty, tomato, onion and pickles."
     ],
-    "notas": "Don't press the patty while it cooks: it loses its juice."
+    "notas": "Beef with some fat stays juicy; very lean beef dries out. Do not press it with the spatula in the pan: it loses its juice. Cook ground beef through if you are unsure of its source (71 °C in the center). Shaped patties freeze up to 3 months separated with paper."
   }
 }

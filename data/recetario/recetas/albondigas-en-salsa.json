@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 25,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/albondigas-en-salsa.webp",
   "foto": {
     "autor": "Juan Emilio Prades Bel",
@@ -16,54 +16,64 @@
   },
   "es": {
     "nombre": "Albóndigas en salsa",
-    "intro": "Albóndigas de carne tiernas en una salsa de jitomate y cebolla.",
+    "intro": "Albóndigas de carne con ajo y perejil, doradas y cocidas en salsa de tomate con vino blanco; un guiso casero español para mojar pan.",
     "ingredientes": [
-      "500 g de carne molida de res",
+      "500 g de carne molida de res (o mitad cerdo)",
       "1 huevo",
       "1/2 taza de pan molido",
-      "2 dientes de ajo",
-      "1 manojo de perejil",
-      "1 cebolla",
-      "400 g de jitomate triturado",
-      "1/2 taza de vino blanco",
+      "3 cucharadas de leche",
+      "2 dientes de ajo picados finos",
+      "3 cucharadas de perejil picado",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
       "1/4 de taza de harina",
       "4 cucharadas de aceite de oliva",
-      "sal",
-      "pimienta"
+      "1 cebolla picada fina",
+      "400 g de jitomate triturado",
+      "1/2 taza de vino blanco",
+      "1/2 taza de caldo o agua",
+      "1/2 cucharadita de sal para la salsa",
+      "1 hoja de laurel"
     ],
     "pasos": [
-      "Mezcla la carne con el huevo, el pan molido, un ajo picado, perejil, sal y pimienta. Forma bolitas.",
-      "Enharínalas y dóralas en el aceite por tandas. Reserva.",
-      "En la misma sartén sofríe la cebolla y el otro ajo picados 5 minutos.",
-      "Añade el vino, deja evaporar y agrega el jitomate. Cocina 10 minutos.",
-      "Vuelve a poner las albóndigas, tapa y cocina 15 minutos a fuego bajo."
+      "Remoja el pan molido en la leche 5 minutos. Mézclalo con la carne, el huevo, el ajo, el perejil, la sal y la pimienta, con las manos y solo hasta integrar. Forma unas 20 albóndigas del tamaño de una nuez grande y pásalas por la harina, sacudiendo el exceso.",
+      "Calienta el aceite en una cazuela amplia a fuego medio-alto. Dora las albóndigas en dos tandas, 4 a 5 minutos, girándolas, hasta que tengan costra dorada por todos lados (por dentro siguen crudas). Sácalas.",
+      "En el mismo aceite, a fuego medio, cocina la cebolla 8 minutos, raspando el fondo, hasta que esté suave y dorada.",
+      "Añade el vino y deja hervir 2 minutos, hasta que se evapore el olor a alcohol. Agrega el tomate, el caldo, la sal y el laurel y cocina 8 minutos, hasta que la salsa espese un poco.",
+      "Regresa las albóndigas, tapa y cocina a fuego bajo 15 minutos, moviendo la cazuela con cuidado, hasta que estén cocidas por dentro: al partir una, no debe verse rosada.",
+      "Saca el laurel, prueba de sal y sirve con pan, arroz blanco o papas fritas."
     ],
-    "notas": "Sirve con arroz blanco o papas fritas."
+    "notas": "La harina ayuda a que se doren y espesa la salsa. Para una salsa más fina, licúa la cebolla con el tomate antes de volver a añadir las albóndigas. Se conservan 4 días en la nevera y 3 meses congeladas; están mejor al día siguiente."
   },
   "en": {
     "nombre": "Meatballs in tomato sauce",
-    "intro": "Tender beef meatballs simmered in a tomato and onion sauce.",
+    "intro": "Meatballs with garlic and parsley, browned and simmered in tomato sauce with white wine; a Spanish home-style stew for dipping bread.",
     "ingredientes": [
-      "500 g ground beef",
+      "500 g ground beef (or half pork)",
       "1 egg",
       "1/2 cup breadcrumbs",
-      "2 garlic cloves",
-      "1 bunch parsley",
-      "1 onion",
-      "400 g crushed tomatoes",
-      "1/2 cup white wine",
+      "3 tablespoons milk",
+      "2 garlic cloves, finely chopped",
+      "3 tablespoons chopped parsley",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
       "1/4 cup flour",
       "4 tablespoons olive oil",
-      "salt",
-      "pepper"
+      "1 onion, finely chopped",
+      "400 g crushed tomato",
+      "1/2 cup white wine",
+      "1/2 cup broth or water",
+      "1/2 teaspoon salt for the sauce",
+      "1 bay leaf"
     ],
     "pasos": [
-      "Mix the beef with the egg, breadcrumbs, one chopped garlic clove, parsley, salt and pepper. Shape into balls.",
-      "Dust them with flour and brown them in the oil in batches. Set aside.",
-      "In the same pan, sauté the chopped onion and the other garlic clove for 5 minutes.",
-      "Add the wine, let it evaporate and add the tomatoes. Cook 10 minutes.",
-      "Return the meatballs, cover and simmer for 15 minutes."
+      "Soak the breadcrumbs in the milk 5 minutes. Mix with the meat, egg, garlic, parsley, salt and pepper, by hand and just until combined. Form about 20 meatballs the size of a large walnut and dredge in flour, shaking off the excess.",
+      "Heat the oil in a wide pot over medium-high heat. Brown the meatballs in two batches, 4 to 5 minutes, turning, until crusted all over (still raw inside). Remove.",
+      "In the same oil, over medium heat, cook the onion 8 minutes, scraping the bottom, until soft and golden.",
+      "Add the wine and boil 2 minutes, until the alcohol smell is gone. Add the tomato, broth, salt and bay leaf and cook 8 minutes, until the sauce thickens slightly.",
+      "Return the meatballs, cover and cook over low heat 15 minutes, gently swirling the pot, until cooked through: a split meatball should not be pink.",
+      "Remove the bay leaf, taste for salt and serve with bread, white rice or fries."
     ],
-    "notas": "Serve with white rice or fries."
+    "notas": "The flour helps them brown and thickens the sauce. For a smoother sauce, blend the onion with the tomato before returning the meatballs. They keep 4 days in the fridge and 3 months frozen; they are better the next day."
   }
 }

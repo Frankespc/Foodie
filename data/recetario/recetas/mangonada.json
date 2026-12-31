@@ -16,40 +16,48 @@
   },
   "es": {
     "nombre": "Mangonada",
-    "intro": "Mango congelado licuado con chamoy, limón y chile en polvo, con un banderilla de tamarindo.",
+    "intro": "Granizado espeso de mango con limón, servido en capas con chamoy y chile en polvo y una banderilla de tamarindo; dulce, ácido y picosito.",
     "ingredientes": [
-      "2 tazas de mango congelado",
-      "1/2 taza de jugo de mango",
-      "1 limón",
-      "4 cucharadas de chamoy",
-      "chile en polvo al gusto",
+      "3 tazas de mango en cubos congelado (unos 450 g)",
+      "1/2 taza de jugo o néctar de mango",
+      "2 cucharadas de jugo de limón",
+      "1 cucharada de azúcar (opcional)",
+      "6 cucharadas de chamoy",
+      "2 cucharaditas de chile en polvo con limón (tipo Tajín)",
+      "1/2 taza de mango fresco en cubos",
       "2 banderillas de tamarindo"
     ],
     "pasos": [
-      "Licúa el mango con el jugo de mango y el jugo del limón hasta tener un granizado espeso.",
-      "Unta el interior de los vasos con chamoy.",
-      "Sirve el mango en capas con más chamoy y chile en polvo.",
-      "Termina con chile en polvo y una banderilla de tamarindo."
+      "Unta el borde de dos vasos con chamoy y pásalo por chile en polvo extendido en un plato. Vierte una cucharada de chamoy en el interior de cada vaso y gíralo para que cubra las paredes.",
+      "Pon en la licuadora el jugo de mango, el limón y el azúcar, y encima el mango congelado.",
+      "Licúa a velocidad baja y sube poco a poco, deteniendo y empujando con una cuchara, 1 a 2 minutos, hasta tener un granizado espeso que apenas se mueva. Si las aspas no giran, añade jugo de cucharada en cucharada: si añades mucho, queda líquido.",
+      "Llena los vasos en capas: granizado, un chorrito de chamoy y una pizca de chile en polvo, y repite.",
+      "Corona con el mango fresco, más chamoy y chile en polvo, y clava una banderilla de tamarindo.",
+      "Sirve de inmediato con popote ancho o cuchara."
     ],
-    "notas": "Con mango fresco y hielo también sale."
+    "notas": "El mango congelado es lo que la hace espesa sin hielo, que la aguaría; congela tus propios cubos de mango maduro en una sola capa. La mangonada no espera: se derrite en 10 minutos. El chamoy es una salsa agridulce de chabacano o mango con chile; se consigue en tiendas latinas."
   },
   "en": {
     "nombre": "Mangonada",
-    "intro": "Frozen mango blended with chamoy, lime and chili powder, with a tamarind candy straw.",
+    "intro": "A thick mango slush with lime, served in layers with chamoy and chili powder and a tamarind straw; sweet, tart and a little spicy.",
     "ingredientes": [
-      "2 cups frozen mango",
-      "1/2 cup mango juice",
-      "1 lime",
-      "4 tablespoons chamoy",
-      "chili powder to taste",
+      "3 cups frozen mango cubes (about 450 g)",
+      "1/2 cup mango juice or nectar",
+      "2 tablespoons lime juice",
+      "1 tablespoon sugar (optional)",
+      "6 tablespoons chamoy",
+      "2 teaspoons chili-lime seasoning (Tajín type)",
+      "1/2 cup fresh mango cubes",
       "2 tamarind candy straws"
     ],
     "pasos": [
-      "Blend the mango with the mango juice and lime juice into a thick slush.",
-      "Coat the inside of the glasses with chamoy.",
-      "Layer the mango with more chamoy and chili powder.",
-      "Finish with chili powder and a tamarind straw."
+      "Spread chamoy on the rim of two glasses and dip in chili seasoning spread on a plate. Pour a tablespoon of chamoy into each glass and swirl to coat the sides.",
+      "Put the mango juice, lime and sugar in the blender, with the frozen mango on top.",
+      "Blend on low and increase gradually, stopping to push down with a spoon, 1 to 2 minutes, until you have a thick slush that barely moves. If the blades do not turn, add juice a tablespoon at a time: too much makes it runny.",
+      "Fill the glasses in layers: slush, a drizzle of chamoy and a pinch of chili seasoning, then repeat.",
+      "Top with the fresh mango, more chamoy and chili seasoning, and stick in a tamarind straw.",
+      "Serve right away with a wide straw or spoon."
     ],
-    "notas": "Fresh mango with ice works too."
+    "notas": "Frozen mango makes it thick without ice, which would water it down; freeze your own ripe mango cubes in a single layer. A mangonada does not wait: it melts in 10 minutes. Chamoy is a sweet-sour apricot or mango sauce with chile; find it in Latin stores."
   }
 }

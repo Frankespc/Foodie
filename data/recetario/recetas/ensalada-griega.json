@@ -17,50 +17,54 @@
   },
   "es": {
     "nombre": "Ensalada griega",
-    "intro": "Jitomate, pepino, pimiento, cebolla morada, aceitunas negras y queso feta con aceite de oliva y orégano.",
+    "intro": "Jitomate, pepino, pimiento, cebolla morada y aceitunas con un bloque de queso feta, aceite de oliva y orégano; la horiatiki de las tabernas griegas.",
     "ingredientes": [
-      "4 jitomates",
+      "4 jitomates maduros",
       "1 pepino",
       "1 pimiento verde",
       "1/2 cebolla morada",
-      "100 g de aceitunas negras",
-      "200 g de queso feta",
-      "4 cucharadas de aceite de oliva",
+      "100 g de aceitunas negras (tipo kalamata)",
+      "200 g de queso feta en un bloque",
+      "4 cucharadas de aceite de oliva extra virgen",
       "1 cucharada de vinagre de vino tinto",
-      "1 cucharadita de orégano",
-      "sal"
+      "1 cucharadita de orégano seco",
+      "1/4 de cucharadita de sal",
+      "1/4 de cucharadita de pimienta"
     ],
     "pasos": [
-      "Corta los jitomates en gajos, el pepino en medias lunas y el pimiento en tiras.",
-      "Corta la cebolla en aros finos.",
-      "Mezcla las verduras con las aceitunas en un tazón.",
-      "Coloca el queso feta encima, en un bloque o en cubos.",
-      "Aliña con aceite, vinagre, orégano y sal justo antes de servir."
+      "Corta los jitomates en gajos irregulares grandes, quitando el centro duro del rabo.",
+      "Pela el pepino a rayas, pártelo a lo largo y córtalo en medias lunas gruesas de 1 cm.",
+      "Corta el pimiento en aros finos sin semillas y la cebolla en plumas muy delgadas. Si la cebolla pica mucho, remójala 5 minutos en agua fría y escúrrela.",
+      "Pon todas las verduras y las aceitunas en un tazón amplio, sazona con la sal y la pimienta, añade el vinagre y la mitad del aceite, y mezcla con suavidad.",
+      "Pasa la ensalada a un platón y pon encima el bloque de feta entero o en dos trozos grandes.",
+      "Rocía el feta con el resto del aceite, espolvorea el orégano frotándolo entre los dedos y sirve con pan para mojar los jugos."
     ],
-    "notas": "No lleva lechuga en su versión original."
+    "notas": "La sal va con cuidado: el feta y las aceitunas ya son salados. La ensalada griega original no lleva lechuga. Se come recién hecha; si sobra, se guarda 1 día en la nevera, aunque el pepino se ablanda. Va muy bien con pan pita y pollo o cordero asado."
   },
   "en": {
     "nombre": "Greek salad",
-    "intro": "Tomato, cucumber, bell pepper, red onion, black olives and feta with olive oil and oregano.",
+    "intro": "Tomato, cucumber, green pepper, red onion and olives with a slab of feta, olive oil and oregano; the horiatiki of Greek tavernas.",
     "ingredientes": [
-      "4 tomatoes",
+      "4 ripe tomatoes",
       "1 cucumber",
       "1 green bell pepper",
       "1/2 red onion",
-      "100 g black olives",
-      "200 g feta",
-      "4 tablespoons olive oil",
+      "100 g black olives (kalamata type)",
+      "200 g feta cheese in a block",
+      "4 tablespoons extra-virgin olive oil",
       "1 tablespoon red wine vinegar",
-      "1 teaspoon oregano",
-      "salt"
+      "1 teaspoon dried oregano",
+      "1/4 teaspoon salt",
+      "1/4 teaspoon pepper"
     ],
     "pasos": [
-      "Cut the tomatoes into wedges, the cucumber into half moons and the pepper into strips.",
-      "Slice the onion into thin rings.",
-      "Toss the vegetables with the olives in a bowl.",
-      "Place the feta on top, as a block or in cubes.",
-      "Dress with oil, vinegar, oregano and salt just before serving."
+      "Cut the tomatoes into large irregular wedges, removing the hard core at the stem.",
+      "Peel the cucumber in stripes, halve lengthwise and cut into thick 1 cm half-moons.",
+      "Cut the pepper into thin seeded rings and the onion into very thin slices. If the onion is sharp, soak it 5 minutes in cold water and drain.",
+      "Put all the vegetables and olives in a wide bowl, season with the salt and pepper, add the vinegar and half the oil and toss gently.",
+      "Transfer the salad to a platter and set the whole block of feta, or two large pieces, on top.",
+      "Drizzle the feta with the rest of the oil, sprinkle the oregano by rubbing it between your fingers and serve with bread to mop up the juices."
     ],
-    "notas": "The original version has no lettuce."
+    "notas": "Go easy on salt: feta and olives are already salty. The original Greek salad has no lettuce. Eat it fresh; leftovers keep 1 day in the fridge, though the cucumber softens. Great with pita and grilled chicken or lamb."
   }
 }

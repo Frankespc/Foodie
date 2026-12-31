@@ -2,7 +2,9 @@
   "id": "tiramisu",
   "cocina": "italiana",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 8,
   "prep": 30,
   "coccion": 0,
@@ -15,44 +17,48 @@
   },
   "es": {
     "nombre": "Tiramisú",
-    "intro": "Capas de soletas empapadas en café y crema de mascarpone, espolvoreadas con cacao.",
+    "intro": "Capas de soletas mojadas en café y una crema de mascarpone con yemas y azúcar, espolvoreadas con cacao; el postre sin horno del Véneto.",
     "ingredientes": [
-      "4 huevos",
+      "4 huevos muy frescos",
       "100 g de azúcar",
-      "500 g de queso mascarpone",
-      "300 g de soletas",
-      "2 tazas de café",
-      "2 cucharadas de cacao en polvo"
+      "500 g de queso mascarpone frío",
+      "300 g de soletas (savoiardi)",
+      "2 tazas de café espresso o café fuerte, frío",
+      "2 cucharadas de licor de café o marsala (opcional)",
+      "1 pizca de sal",
+      "2 cucharadas de cacao en polvo sin azúcar"
     ],
     "pasos": [
-      "Prepara el café y déjalo enfriar.",
-      "Bate las yemas con el azúcar hasta que blanqueen e incorpora el mascarpone.",
-      "Bate las claras a punto de nieve y mézclalas con la crema en forma envolvente.",
-      "Moja rápidamente las soletas en el café y forma una capa en un molde. Cubre con la mitad de la crema.",
-      "Repite con otra capa de soletas y el resto de la crema.",
-      "Refrigera al menos 6 horas y espolvorea cacao antes de servir."
+      "Separa las yemas de las claras con cuidado de que no caiga nada de yema en las claras. Mezcla el café frío con el licor en un plato hondo.",
+      "Bate las yemas con el azúcar 4 a 5 minutos, hasta que estén pálidas, espesas y caigan en un listón. Añade el mascarpone y bate a velocidad baja solo hasta que esté liso: si bates de más, se corta.",
+      "En un tazón limpio y seco, bate las claras con la sal hasta que formen picos firmes que no se caen al voltear el tazón.",
+      "Incorpora las claras a la crema de mascarpone en tres partes con una espátula, con movimientos envolventes, para no perder el aire.",
+      "Moja cada soleta en el café 1 a 2 segundos por lado (si se empapa, se deshace) y forma una capa en un molde de 20 x 30 cm. Cubre con la mitad de la crema. Repite con otra capa de soletas y el resto de la crema.",
+      "Tapa y refrigera al menos 6 horas, mejor toda la noche, hasta que esté firme. Espolvorea el cacao con un colador justo antes de servir."
     ],
-    "notas": "Usa huevos muy frescos, porque no se cocinan."
+    "notas": "Lleva huevo crudo: usa huevos muy frescos de confianza, o pasteurizados. Si prefieres no usar claras, sustitúyelas por 200 ml de crema para batir montada. Se conserva 3 días en la nevera. El cacao se pone al final o se humedece y se oscurece."
   },
   "en": {
     "nombre": "Tiramisu",
-    "intro": "Layers of coffee-soaked ladyfingers and mascarpone cream, dusted with cocoa.",
+    "intro": "Layers of coffee-dipped ladyfingers and a cream of mascarpone with egg yolks and sugar, dusted with cocoa; the no-bake dessert of the Veneto.",
     "ingredientes": [
-      "4 eggs",
+      "4 very fresh eggs",
       "100 g sugar",
-      "500 g mascarpone",
-      "300 g ladyfingers",
-      "2 cups coffee",
-      "2 tablespoons cocoa powder"
+      "500 g cold mascarpone",
+      "300 g ladyfingers (savoiardi)",
+      "2 cups espresso or strong coffee, cold",
+      "2 tablespoons coffee liqueur or marsala (optional)",
+      "1 pinch of salt",
+      "2 tablespoons unsweetened cocoa powder"
     ],
     "pasos": [
-      "Brew the coffee and let it cool.",
-      "Beat the yolks with the sugar until pale and stir in the mascarpone.",
-      "Whip the whites to stiff peaks and fold them into the cream.",
-      "Quickly dip the ladyfingers in the coffee and lay them in a dish. Cover with half the cream.",
-      "Repeat with another layer of ladyfingers and the rest of the cream.",
-      "Refrigerate at least 6 hours and dust with cocoa before serving."
+      "Separate the yolks from the whites, making sure no yolk gets into the whites. Mix the cold coffee with the liqueur in a shallow dish.",
+      "Beat the yolks with the sugar 4 to 5 minutes, until pale, thick and falling in a ribbon. Add the mascarpone and beat on low just until smooth: overbeaten, it splits.",
+      "In a clean, dry bowl, beat the whites with the salt to stiff peaks that do not slide when the bowl is tipped.",
+      "Fold the whites into the mascarpone cream in three parts with a spatula, lifting gently, so you do not lose the air.",
+      "Dip each ladyfinger in the coffee 1 to 2 seconds per side (soaked, it falls apart) and make a layer in a 20 x 30 cm dish. Cover with half the cream. Repeat with another layer of ladyfingers and the rest of the cream.",
+      "Cover and refrigerate at least 6 hours, ideally overnight, until firm. Dust with cocoa through a sieve just before serving."
     ],
-    "notas": "Use very fresh eggs, since they aren't cooked."
+    "notas": "It contains raw egg: use very fresh, trusted eggs, or pasteurized ones. If you prefer not to use the whites, replace them with 200 ml whipped cream. It keeps 3 days in the fridge. Add the cocoa at the end or it gets damp and dark."
   }
 }

@@ -17,48 +17,52 @@
   },
   "es": {
     "nombre": "Milanesa de res",
-    "intro": "Bistec delgado empanizado y frito hasta quedar dorado y crujiente.",
+    "intro": "Bistec delgado empanizado con pan molido y frito hasta quedar dorado y crujiente; se sirve con limón, ensalada o arroz, o en torta.",
     "ingredientes": [
-      "4 bisteces delgados de res",
-      "2 huevos",
-      "1 taza de pan molido",
+      "4 bisteces de res delgados (bola o pulpa, unos 600 g)",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
       "1/2 taza de harina",
-      "1 diente de ajo",
-      "sal",
-      "pimienta",
-      "aceite para freír",
-      "2 limones"
+      "2 huevos",
+      "1 diente de ajo machacado",
+      "1 cucharada de leche",
+      "1 1/2 tazas de pan molido",
+      "1 taza de aceite para freír",
+      "2 limones en cuartos"
     ],
     "pasos": [
-      "Aplana los bisteces y salpimiéntalos.",
-      "Bate los huevos con el ajo picado.",
-      "Pasa cada bistec por la harina, luego por el huevo y después por el pan molido, presionando.",
-      "Fríe en aceite caliente 2 a 3 minutos por lado, hasta que se doren.",
-      "Escurre sobre papel y sirve con limón."
+      "Pon cada bistec entre dos hojas de plástico y golpéalo con un mazo o el fondo de una sartén, del centro hacia afuera, hasta que tenga 3 a 4 mm de grosor parejo. Sazónalos por ambos lados con la sal y la pimienta.",
+      "Prepara tres platos hondos: uno con la harina, otro con los huevos batidos con el ajo y la leche, y otro con el pan molido.",
+      "Pasa cada bistec por la harina y sacude el exceso; luego por el huevo, dejando escurrir; y al final por el pan molido, presionando con la palma para que se pegue bien por ambos lados. Déjalos en un plato 10 minutos para que el empanizado se asiente y no se desprenda al freír.",
+      "Calienta el aceite en una sartén amplia a fuego medio-alto, unos 175 °C: está listo cuando una pizca de pan molido burbujea de inmediato y se dora en unos 30 segundos.",
+      "Fríe las milanesas de una o dos en una, 2 a 3 minutos por lado, hasta que estén doradas y crujientes. Si el pan se oscurece antes del minuto, baja el fuego.",
+      "Escúrrelas sobre papel absorbente o una rejilla y sirve enseguida con limón, ensalada, arroz o papas."
     ],
-    "notas": "Acompaña con arroz, frijoles y ensalada, o en torta."
+    "notas": "La carne fina se cocina en el tiempo que tarda en dorarse el pan; no la frías de más o queda seca. Puedes empanizarlas con 1 día de anticipación y guardarlas en la nevera separadas con plástico, o congelarlas crudas hasta 2 meses. En torta, con frijoles, aguacate, jitomate y chiles en vinagre, es la clásica torta de milanesa."
   },
   "en": {
     "nombre": "Breaded beef milanesa",
-    "intro": "Thin steak breaded and fried until golden and crisp.",
+    "intro": "Thin beef steak coated in breadcrumbs and fried until golden and crisp; served with lime, salad or rice, or in a torta.",
     "ingredientes": [
-      "4 thin beef steaks",
-      "2 eggs",
-      "1 cup breadcrumbs",
+      "4 thin beef steaks (round, about 600 g)",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
       "1/2 cup flour",
-      "1 garlic clove",
-      "salt",
-      "pepper",
-      "oil for frying",
-      "2 limes"
+      "2 eggs",
+      "1 garlic clove, crushed",
+      "1 tablespoon milk",
+      "1 1/2 cups breadcrumbs",
+      "1 cup oil for frying",
+      "2 limes, quartered"
     ],
     "pasos": [
-      "Pound the steaks thin and season with salt and pepper.",
-      "Beat the eggs with the minced garlic.",
-      "Dredge each steak in flour, then egg, then breadcrumbs, pressing well.",
-      "Fry in hot oil 2 to 3 minutes per side, until golden.",
-      "Drain on paper towels and serve with lime."
+      "Place each steak between two sheets of plastic and pound with a mallet or the bottom of a pan, from the center out, until evenly 3 to 4 mm thick. Season both sides with the salt and pepper.",
+      "Set up three shallow dishes: one with the flour, one with the eggs beaten with the garlic and milk, and one with the breadcrumbs.",
+      "Dredge each steak in flour and shake off the excess; then in egg, letting it drip; and finally in breadcrumbs, pressing with your palm so they stick well on both sides. Rest them on a plate 10 minutes so the coating sets and does not fall off while frying.",
+      "Heat the oil in a wide skillet over medium-high heat, about 175 °C: it is ready when a pinch of breadcrumbs bubbles at once and browns in about 30 seconds.",
+      "Fry the milanesas one or two at a time, 2 to 3 minutes per side, until golden and crisp. If the crumbs darken before a minute, lower the heat.",
+      "Drain on paper towels or a rack and serve right away with lime, salad, rice or potatoes."
     ],
-    "notas": "Serve with rice, beans and salad, or in a torta."
+    "notas": "Thin meat cooks in the time the crumbs take to brown; do not overfry or it dries out. You can bread them 1 day ahead and keep them in the fridge separated with plastic, or freeze them raw up to 2 months. In a torta with beans, avocado, tomato and pickled chiles, it is the classic torta de milanesa."
   }
 }

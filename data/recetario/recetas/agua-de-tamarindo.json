@@ -7,8 +7,8 @@
     "snack"
   ],
   "porciones": 8,
-  "prep": 15,
-  "coccion": 10,
+  "prep": 20,
+  "coccion": 15,
   "imagen": "data/recetario/fotos/agua-de-tamarindo.webp",
   "foto": {
     "autor": "stu_spivack",
@@ -17,38 +17,40 @@
   },
   "es": {
     "nombre": "Agua de tamarindo",
-    "intro": "Agua fresca agridulce de pulpa de tamarindo.",
+    "intro": "Agua fresca de pulpa de tamarindo cocida y colada, agridulce y de color café claro; una de las aguas clásicas de las fondas.",
     "ingredientes": [
-      "250 g de tamarindo con cáscara",
-      "8 tazas de agua",
+      "250 g de tamarindo con cáscara (unas 15 vainas)",
+      "2 litros de agua",
       "3/4 de taza de azúcar",
-      "hielo"
+      "3 tazas de hielo"
     ],
     "pasos": [
-      "Pela los tamarindos y quítales las fibras.",
-      "Hiérvelos en 3 tazas de agua 10 minutos, hasta que se ablanden.",
-      "Deshaz la pulpa con las manos o un tenedor y cuela, apretando para sacar todo el sabor.",
-      "Añade el resto del agua y el azúcar.",
-      "Sirve bien fría con hielo."
+      "Pela los tamarindos: rompe la cáscara con los dedos y quita también las hebras duras que recorren la pulpa.",
+      "Pon la pulpa con sus semillas en una olla con 3 tazas del agua. Hierve a fuego medio 10 a 15 minutos, hasta que la pulpa esté muy suave y empiece a separarse de las semillas.",
+      "Deja que se entibie lo suficiente para tocarla. Con las manos limpias o un tenedor, deshaz la pulpa en el agua hasta que las semillas queden limpias.",
+      "Cuela a una jarra, presionando con una cuchara para pasar toda la pulpa. Tira las semillas y las fibras.",
+      "Añade el azúcar y el resto del agua fría y mueve hasta que se disuelva.",
+      "Prueba y ajusta el azúcar: el tamarindo varía mucho de acidez. Sirve con hielo, moviendo antes de servir cada vaso porque la pulpa se asienta."
     ],
-    "notas": "Con pulpa de tamarindo sin semilla es más rápido."
+    "notas": "Con 200 g de pulpa de tamarindo sin semilla (se vende en bloque) te saltas el pelado: disuélvela en 3 tazas de agua caliente 10 minutos. El agua se conserva 3 días en la nevera. Con un poco de chile en polvo y chamoy en el borde del vaso queda como en los puestos."
   },
   "en": {
-    "nombre": "Tamarind water",
-    "intro": "Sweet-tart drink made from tamarind pulp.",
+    "nombre": "Tamarind agua fresca",
+    "intro": "A fruit water of cooked, strained tamarind pulp, sweet and sour and light brown; one of the classic aguas of Mexican diners.",
     "ingredientes": [
-      "250 g tamarind pods",
-      "8 cups water",
+      "250 g tamarind pods in their shells (about 15 pods)",
+      "2 liters water",
       "3/4 cup sugar",
-      "ice"
+      "3 cups ice"
     ],
     "pasos": [
-      "Peel the tamarind and remove the fibers.",
-      "Boil in 3 cups of water for 10 minutes, until soft.",
-      "Mash the pulp with your hands or a fork and strain, pressing to get all the flavor.",
-      "Add the rest of the water and the sugar.",
-      "Serve very cold over ice."
+      "Shell the tamarinds: crack the shell with your fingers and also remove the tough strings running along the pulp.",
+      "Put the pulp with its seeds in a pot with 3 cups of the water. Boil over medium heat 10 to 15 minutes, until the pulp is very soft and starts to separate from the seeds.",
+      "Let it cool enough to touch. With clean hands or a fork, break up the pulp in the water until the seeds are clean.",
+      "Strain into a pitcher, pressing with a spoon to push through all the pulp. Discard the seeds and fibers.",
+      "Add the sugar and the rest of the cold water and stir until dissolved.",
+      "Taste and adjust the sugar: tamarind varies a lot in tartness. Serve over ice, stirring before pouring each glass because the pulp settles."
     ],
-    "notas": "Seedless tamarind pulp is quicker."
+    "notas": "With 200 g seedless tamarind pulp (sold in blocks) you skip the shelling: dissolve it in 3 cups of hot water 10 minutes. The agua keeps 3 days in the fridge. With a little chili powder and chamoy on the rim, it tastes like street stands."
   }
 }

@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 25,
-  "coccion": 15,
+  "prep": 30,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/flautas-de-pollo.webp",
   "foto": {
     "autor": "El Sabor de Jalisco",
@@ -17,46 +17,50 @@
   },
   "es": {
     "nombre": "Flautas de pollo",
-    "intro": "Tortillas enrolladas con pollo deshebrado, fritas crujientes y servidas con crema, lechuga y salsa.",
+    "intro": "Tortillas enrolladas con pollo deshebrado y fritas hasta quedar crujientes, servidas con lechuga, crema, queso y salsa verde.",
     "ingredientes": [
       "12 tortillas de maíz",
-      "2 tazas de pollo cocido y deshebrado",
-      "aceite para freír",
-      "2 tazas de lechuga picada",
+      "2 1/2 tazas de pollo cocido y deshebrado (unos 400 g)",
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de comino molido",
+      "1 taza de aceite para freír",
+      "2 tazas de lechuga picada fina",
       "1/2 taza de crema",
-      "100 g de queso fresco",
-      "salsa verde al gusto",
-      "sal"
+      "100 g de queso fresco desmoronado",
+      "1 taza de salsa verde"
     ],
     "pasos": [
-      "Calienta las tortillas para que no se rompan.",
-      "Pon pollo con un poco de sal en cada tortilla y enróllala apretando; sujeta con un palillo.",
-      "Fríe las flautas en aceite caliente hasta que estén doradas y crujientes.",
-      "Escúrrelas sobre papel.",
-      "Sirve con lechuga, crema, queso desmoronado y salsa verde."
+      "Mezcla el pollo con la sal y el comino. Si está seco, añade 2 cucharadas de caldo: así no queda áspero.",
+      "Calienta las tortillas en el comal 15 segundos por lado, o envueltas en un trapo húmedo 30 segundos en el microondas, hasta que estén flexibles. Frías se rompen al enrollarlas.",
+      "Pon 2 cucharadas de pollo en línea en un extremo de cada tortilla y enróllala bien apretada. Sujeta con un palillo, o acomódalas con la unión hacia abajo para que no se abran.",
+      "Calienta el aceite en una sartén a fuego medio-alto, unos 180 °C: una orilla de tortilla debe burbujear al instante. Fríe las flautas de 4 en 4, empezando con la unión hacia abajo, 3 a 4 minutos, volteándolas, hasta que estén doradas y suenen huecas al golpearlas.",
+      "Escúrrelas de pie o sobre papel absorbente y quita los palillos.",
+      "Sirve enseguida sobre lechuga, con crema, queso y salsa verde por encima."
     ],
-    "notas": "También se hacen de papa o de res deshebrada."
+    "notas": "Con tortillas del día anterior se enrollan mejor y absorben menos aceite. Se pueden armar con anticipación y congelar crudas hasta 2 meses; se fríen sin descongelar, 1 minuto más. Rellenas de papa o de barbacoa se hacen igual. En el horno a 220 °C, barnizadas con aceite, quedan crujientes en unos 15 minutos."
   },
   "en": {
     "nombre": "Chicken flautas",
-    "intro": "Rolled tortillas filled with shredded chicken, fried crisp and served with cream, lettuce and salsa.",
+    "intro": "Tortillas rolled around shredded chicken and fried until crisp, served with lettuce, crema, cheese and green salsa.",
     "ingredientes": [
       "12 corn tortillas",
-      "2 cups cooked shredded chicken",
-      "oil for frying",
-      "2 cups shredded lettuce",
+      "2 1/2 cups cooked shredded chicken (about 400 g)",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon ground cumin",
+      "1 cup oil for frying",
+      "2 cups finely shredded lettuce",
       "1/2 cup Mexican crema",
-      "100 g queso fresco",
-      "green salsa to taste",
-      "salt"
+      "100 g queso fresco, crumbled",
+      "1 cup green salsa"
     ],
     "pasos": [
-      "Warm the tortillas so they do not crack.",
-      "Place chicken with a little salt on each tortilla and roll tightly; secure with a toothpick.",
-      "Fry the flautas in hot oil until golden and crisp.",
-      "Drain on paper towels.",
-      "Serve with lettuce, crema, crumbled cheese and green salsa."
+      "Mix the chicken with the salt and cumin. If it is dry, add 2 tablespoons broth so it is not stringy.",
+      "Warm the tortillas on the griddle 15 seconds per side, or wrapped in a damp towel 30 seconds in the microwave, until pliable. Cold ones crack when rolled.",
+      "Put 2 tablespoons chicken in a line at one end of each tortilla and roll it up tightly. Secure with a toothpick, or set them seam side down so they do not unroll.",
+      "Heat the oil in a skillet over medium-high heat, about 180 °C: the edge of a tortilla should bubble at once. Fry the flautas 4 at a time, seam side down first, 3 to 4 minutes, turning, until golden and they sound hollow when tapped.",
+      "Drain them standing up or on paper towels and remove the toothpicks.",
+      "Serve right away on lettuce, topped with crema, cheese and green salsa."
     ],
-    "notas": "They are also made with potato or shredded beef."
+    "notas": "Day-old tortillas roll better and absorb less oil. They can be rolled ahead and frozen raw up to 2 months; fry from frozen, 1 minute longer. Potato or barbacoa fillings work the same way. In a 220 °C oven, brushed with oil, they get crisp in about 15 minutes."
   }
 }

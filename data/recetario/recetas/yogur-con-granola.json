@@ -17,36 +17,44 @@
   },
   "es": {
     "nombre": "Yogur con granola y fruta",
-    "intro": "Un vaso de yogur con capas de granola crujiente, fresas y plátano.",
+    "intro": "Capas de yogur natural, fruta fresca y granola crujiente con un hilo de miel; un desayuno o snack listo en cinco minutos.",
     "ingredientes": [
-      "1 taza de yogur natural",
+      "1 taza de yogur natural o griego",
       "1/2 taza de granola",
-      "1/2 taza de fresas",
-      "1/2 plátano",
-      "1 cucharada de miel"
+      "1/2 taza de fresas en cuartos",
+      "1/2 plátano en rodajas",
+      "1 cucharada de miel",
+      "1 cucharada de semillas de chía o nueces picadas (opcional)"
     ],
     "pasos": [
-      "Lava las fresas y córtalas en trozos; corta el plátano en rodajas.",
-      "En un vaso, alterna capas de yogur, granola y fruta.",
-      "Termina con la miel por encima y sirve enseguida."
+      "Lava las fresas, quítales el rabito y córtalas en cuartos. Corta el plátano en rodajas justo antes de armar para que no se oscurezca.",
+      "Pon la mitad del yogur en el fondo de un vaso o tazón.",
+      "Añade la mitad de la fruta y la mitad de la granola.",
+      "Cubre con el resto del yogur y luego el resto de la fruta.",
+      "Pon la granola restante encima al final, para que siga crujiente.",
+      "Termina con la miel y las semillas, y sirve de inmediato."
     ],
-    "notas": "Pon la granola justo antes de comer para que siga crujiente."
+    "notas": "La granola se ablanda al contacto con el yogur: si lo preparas para llevar, lleva la granola aparte. El yogur griego es más espeso y tiene más proteína; el natural es más ligero. Con mango, moras, manzana o durazno se hace igual según la temporada."
   },
   "en": {
     "nombre": "Yogurt with granola and fruit",
-    "intro": "A glass of yogurt layered with crunchy granola, strawberries and banana.",
+    "intro": "Layers of plain yogurt, fresh fruit and crunchy granola with a drizzle of honey; a breakfast or snack ready in five minutes.",
     "ingredientes": [
-      "1 cup plain yogurt",
+      "1 cup plain or Greek yogurt",
       "1/2 cup granola",
-      "1/2 cup strawberries",
-      "1/2 banana",
-      "1 tablespoon honey"
+      "1/2 cup strawberries, quartered",
+      "1/2 banana, sliced",
+      "1 tablespoon honey",
+      "1 tablespoon chia seeds or chopped walnuts (optional)"
     ],
     "pasos": [
-      "Wash and chop the strawberries; slice the banana.",
-      "In a glass, alternate layers of yogurt, granola and fruit.",
-      "Drizzle the honey on top and serve right away."
+      "Wash and hull the strawberries and cut into quarters. Slice the banana just before assembling so it does not darken.",
+      "Put half the yogurt in the bottom of a glass or bowl.",
+      "Add half the fruit and half the granola.",
+      "Cover with the rest of the yogurt and then the rest of the fruit.",
+      "Put the remaining granola on top last, so it stays crunchy.",
+      "Finish with the honey and seeds and serve right away."
     ],
-    "notas": "Add the granola just before eating so it stays crunchy."
+    "notas": "Granola softens on contact with yogurt: if packing it to go, carry the granola separately. Greek yogurt is thicker and higher in protein; plain is lighter. With mango, berries, apple or peach it works the same according to the season."
   }
 }

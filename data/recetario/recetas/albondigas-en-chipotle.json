@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 25,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/albondigas-en-chipotle.webp",
   "foto": {
     "autor": "Flickr 24062889@N00",
@@ -17,56 +17,64 @@
   },
   "es": {
     "nombre": "Albóndigas en chipotle",
-    "intro": "Albóndigas de res y cerdo con arroz dentro, en salsa de jitomate con chile chipotle.",
+    "intro": "Albóndigas de res y cerdo con arroz, cocidas en salsa de jitomate con chipotle; un guisado casero ahumado y algo picante.",
     "ingredientes": [
       "300 g de carne molida de res",
       "200 g de carne molida de cerdo",
       "1 huevo",
-      "1/4 de taza de arroz",
-      "1 cucharadita de comino",
-      "sal",
-      "pimienta",
-      "4 jitomates",
-      "1/4 de cebolla",
+      "1/4 de taza de arroz blanco",
+      "2 cucharadas de cebolla rallada",
+      "1/2 cucharadita de comino molido",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
+      "4 jitomates maduros",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
       "2 chiles chipotles en adobo",
-      "2 tazas de caldo de pollo",
-      "2 cucharadas de aceite"
+      "2 1/2 tazas de caldo de pollo",
+      "1/2 cucharadita de sal para la salsa",
+      "2 cucharadas de aceite",
+      "1 rama de hierbabuena (opcional)"
     ],
     "pasos": [
-      "Remoja el arroz 10 minutos y escúrrelo.",
-      "Mezcla las carnes con el huevo, el arroz, el comino, sal y pimienta, y forma albóndigas del tamaño de una nuez grande.",
-      "Licúa los jitomates, la cebolla, el ajo y los chipotles con el caldo.",
-      "Fríe la salsa en el aceite 5 minutos y llévala a hervor.",
-      "Añade las albóndigas, tapa y cocina 25 minutos a fuego bajo, hasta que el arroz esté cocido."
+      "Remoja el arroz en agua caliente 10 minutos y escúrrelo bien.",
+      "En un tazón mezcla las carnes con el huevo, el arroz, la cebolla rallada, el comino, la sal y la pimienta, con las manos y solo hasta integrar (si amasas de más quedan duras). Con las manos húmedas, forma unas 20 albóndigas del tamaño de una nuez grande.",
+      "Licúa los jitomates con la cebolla, el ajo, los chipotles, 1 taza del caldo y la sal hasta que esté terso.",
+      "Calienta el aceite en una cazuela amplia a fuego medio-alto. Vierte la salsa con cuidado y fríela 5 minutos, moviendo, hasta que se oscurezca un poco. Añade el resto del caldo y la hierbabuena y lleva a hervor.",
+      "Baja a fuego medio-bajo y mete las albóndigas una por una, sin moverlas los primeros 5 minutos para que no se deshagan. Tapa y cocina 25 minutos, moviendo la cazuela con cuidado a la mitad.",
+      "Están listas cuando el arroz de una albóndiga partida está suave. Saca la hierbabuena, prueba de sal y sirve con arroz y tortillas."
     ],
-    "notas": "Ajusta el picor con más o menos chipotle."
+    "notas": "Si la salsa espesa demasiado, añade caldo caliente. Para menos picante usa un solo chipotle. Se conservan 4 días en la nevera y 3 meses congeladas con su salsa. Con calabacitas o papas en cubos en la salsa queda un guisado completo."
   },
   "en": {
     "nombre": "Meatballs in chipotle sauce",
-    "intro": "Beef and pork meatballs with rice inside, in a tomato and chipotle sauce.",
+    "intro": "Beef and pork meatballs with rice, cooked in tomato-chipotle sauce; a smoky, slightly spicy home-style stew.",
     "ingredientes": [
       "300 g ground beef",
       "200 g ground pork",
       "1 egg",
-      "1/4 cup rice",
-      "1 teaspoon cumin",
-      "salt",
-      "pepper",
-      "4 tomatoes",
-      "1/4 onion",
+      "1/4 cup white rice",
+      "2 tablespoons grated onion",
+      "1/2 teaspoon ground cumin",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
+      "4 ripe tomatoes",
+      "1/4 white onion",
       "1 garlic clove",
       "2 chipotle chiles in adobo",
-      "2 cups chicken broth",
-      "2 tablespoons oil"
+      "2 1/2 cups chicken broth",
+      "1/2 teaspoon salt for the sauce",
+      "2 tablespoons oil",
+      "1 mint sprig (optional)"
     ],
     "pasos": [
-      "Soak the rice for 10 minutes and drain.",
-      "Mix the meats with the egg, rice, cumin, salt and pepper, and shape into large walnut-sized balls.",
-      "Blend the tomatoes, onion, garlic and chipotles with the broth.",
-      "Fry the sauce in the oil for 5 minutes and bring to a boil.",
-      "Add the meatballs, cover and simmer 25 minutes on low, until the rice is cooked."
+      "Soak the rice in hot water 10 minutes and drain well.",
+      "In a bowl mix the meats with the egg, rice, grated onion, cumin, salt and pepper, by hand and just until combined (overmixing makes them tough). With wet hands, form about 20 meatballs the size of a large walnut.",
+      "Blend the tomatoes with the onion, garlic, chipotles, 1 cup of the broth and the salt until smooth.",
+      "Heat the oil in a wide pot over medium-high heat. Carefully pour in the sauce and fry 5 minutes, stirring, until it darkens slightly. Add the rest of the broth and the mint and bring to a boil.",
+      "Lower to medium-low and add the meatballs one by one, without stirring for the first 5 minutes so they do not break. Cover and cook 25 minutes, gently swirling the pot halfway.",
+      "They are done when the rice in a split meatball is soft. Remove the mint, taste for salt and serve with rice and tortillas."
     ],
-    "notas": "Adjust the heat with more or less chipotle."
+    "notas": "If the sauce gets too thick, add hot broth. For less heat use one chipotle. They keep 4 days in the fridge and 3 months frozen in their sauce. With zucchini or potato cubes in the sauce it becomes a complete stew."
   }
 }

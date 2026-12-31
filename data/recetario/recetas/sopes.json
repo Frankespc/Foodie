@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 30,
-  "coccion": 20,
+  "prep": 35,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/sopes.webp",
   "foto": {
     "autor": "Gerardolagunes",
@@ -17,46 +17,52 @@
   },
   "es": {
     "nombre": "Sopes",
-    "intro": "Discos gruesos de masa de maíz con borde, cubiertos de frijoles, lechuga, queso y crema.",
+    "intro": "Discos gruesos de masa de maíz con orilla pellizcada, dorados y cubiertos de frijoles, lechuga, queso, crema y salsa; un antojito de mercado.",
     "ingredientes": [
-      "2 tazas de masa de maíz",
+      "500 g de masa de maíz fresca (unas 2 tazas)",
+      "1/2 cucharadita de sal",
+      "1/4 de taza de agua tibia",
+      "3 cucharadas de aceite o manteca de cerdo",
       "1 taza de frijoles refritos",
-      "2 tazas de lechuga picada",
-      "100 g de queso fresco",
+      "2 tazas de lechuga picada fina",
+      "100 g de queso fresco desmoronado",
       "1/2 taza de crema",
-      "salsa roja al gusto",
-      "sal",
-      "3 cucharadas de aceite"
+      "1/2 taza de salsa roja",
+      "1/4 de cebolla blanca picada fina"
     ],
     "pasos": [
-      "Amasa la masa con un poco de agua y sal hasta que no se pegue.",
-      "Forma bolas del tamaño de un huevo y aplánalas en discos de 1 cm de grosor.",
-      "Cuécelos en el comal 2 minutos por lado y, aún calientes, pellizca el borde para formar una orilla.",
-      "Dóralos en una sartén con el aceite.",
-      "Úntalos con frijoles y cúbrelos con lechuga, queso desmoronado, crema y salsa."
+      "Amasa la masa con la sal y el agua tibia 2 minutos, hasta que esté suave y una bolita aplastada no se agriete en las orillas. Tápala con un trapo húmedo.",
+      "Divide en 12 bolas del tamaño de una nuez grande y aplánalas entre dos plásticos en discos de 8 cm y 7 mm de grosor.",
+      "Calienta un comal a fuego medio. Cuece los discos 2 minutos por lado, hasta que la masa ya no se vea cruda y tenga manchas claras.",
+      "Retíralos y, todavía calientes (protege tus dedos con un trapo), pellizca la orilla todo alrededor para formar un borde de 1 cm que contenga el relleno.",
+      "Calienta el aceite en una sartén a fuego medio y dora los sopes por la base 2 a 3 minutos, echándoles un poco de aceite caliente por dentro con una cuchara, hasta que estén crujientes por abajo y suaves por dentro.",
+      "Úntalos con frijoles calientes y cubre con lechuga, queso, crema, cebolla y salsa. Sirve enseguida."
     ],
-    "notas": "Añade tinga de pollo o carne deshebrada para un plato más completo."
+    "notas": "Si la masa se agrieta al pellizcar, estaba seca: añade agua y vuelve a amasar. Los sopes cocidos en comal (sin dorar) se pueden hacer con horas de anticipación, tapados, y dorarse al momento. Se cubren también con tinga, chorizo con papa o bistec."
   },
   "en": {
     "nombre": "Sopes",
-    "intro": "Thick corn masa rounds with a pinched rim, topped with beans, lettuce, cheese and cream.",
+    "intro": "Thick corn masa discs with a pinched rim, browned and topped with beans, lettuce, cheese, crema and salsa; a Mexican market snack.",
     "ingredientes": [
-      "2 cups corn masa",
+      "500 g fresh corn masa (about 2 cups)",
+      "1/2 teaspoon salt",
+      "1/4 cup warm water",
+      "3 tablespoons oil or lard",
       "1 cup refried beans",
-      "2 cups shredded lettuce",
-      "100 g queso fresco",
+      "2 cups finely shredded lettuce",
+      "100 g queso fresco, crumbled",
       "1/2 cup Mexican crema",
-      "red salsa to taste",
-      "salt",
-      "3 tablespoons oil"
+      "1/2 cup red salsa",
+      "1/4 white onion, finely chopped"
     ],
     "pasos": [
-      "Knead the masa with a little water and salt until it no longer sticks.",
-      "Shape egg-sized balls and flatten them into 1 cm thick rounds.",
-      "Cook on a griddle 2 minutes per side and, while hot, pinch the edge to form a rim.",
-      "Fry them in a skillet with the oil until golden.",
-      "Spread with beans and top with lettuce, crumbled cheese, crema and salsa."
+      "Knead the masa with the salt and warm water 2 minutes, until soft and a flattened ball does not crack at the edges. Cover with a damp towel.",
+      "Divide into 12 balls the size of a large walnut and flatten between two sheets of plastic into 8 cm discs 7 mm thick.",
+      "Heat a griddle over medium heat. Cook the discs 2 minutes per side, until the masa no longer looks raw and has pale spots.",
+      "Take them off and, while still hot (protect your fingers with a towel), pinch the edge all around to form a 1 cm rim that holds the toppings.",
+      "Heat the oil in a skillet over medium heat and brown the sopes on the bottom 2 to 3 minutes, spooning a little hot oil inside, until crisp underneath and soft inside.",
+      "Spread with hot beans and top with lettuce, cheese, crema, onion and salsa. Serve right away."
     ],
-    "notas": "Add chicken tinga or shredded beef for a heartier dish."
+    "notas": "If the masa cracks when pinched, it was dry: add water and knead again. Griddle-cooked sopes (not yet browned) can be made hours ahead, covered, and browned at the last minute. They are also topped with tinga, potato with chorizo or steak."
   }
 }

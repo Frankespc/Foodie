@@ -8,7 +8,7 @@
   ],
   "porciones": 6,
   "prep": 15,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/frijoles-charros.webp",
   "foto": {
     "autor": "Martha Silva",
@@ -17,48 +17,54 @@
   },
   "es": {
     "nombre": "Frijoles charros",
-    "intro": "Frijoles bayos en su caldo con tocino, chorizo, salchicha, jitomate y chile: un guiso de reunión.",
+    "intro": "Frijoles bayos en su caldo con tocino, chorizo, salchicha, jitomate y chile; el acompañamiento norteño de la carne asada.",
     "ingredientes": [
-      "4 tazas de frijoles bayos cocidos con su caldo",
+      "4 tazas de frijoles bayos o pintos cocidos con 2 tazas de su caldo",
       "150 g de tocino",
-      "150 g de chorizo",
+      "150 g de chorizo rojo",
       "3 salchichas",
-      "2 jitomates",
-      "1/2 cebolla",
-      "2 chiles serranos",
-      "1 manojo de cilantro",
-      "sal"
+      "2 jitomates maduros picados",
+      "1/2 cebolla blanca picada",
+      "2 chiles serranos picados",
+      "1 diente de ajo picado",
+      "1 taza de agua",
+      "1/2 cucharadita de sal",
+      "1/2 taza de cilantro picado"
     ],
     "pasos": [
-      "Pica el tocino, el chorizo y las salchichas y fríelos en una olla hasta que doren.",
-      "Añade la cebolla y los chiles picados y cocina 3 minutos.",
-      "Agrega el jitomate picado y cocina 5 minutos más.",
-      "Incorpora los frijoles con su caldo y deja hervir a fuego bajo 15 minutos.",
-      "Ajusta de sal y termina con cilantro picado."
+      "Pica el tocino en trozos de 1 cm y ponlo en una olla, en frío. Calienta a fuego medio y cocínalo 6 minutos, moviendo, hasta que suelte su grasa y esté dorado.",
+      "Añade el chorizo sin piel, desmoronado, y las salchichas en rodajas. Cocina 5 minutos, hasta que el chorizo esté cocido y las salchichas doradas. Si hay mucha grasa, retira la mitad.",
+      "Agrega la cebolla, el ajo y los chiles y cocina 3 minutos, hasta que la cebolla esté transparente.",
+      "Añade el jitomate y cocina 5 minutos, moviendo, hasta que se deshaga.",
+      "Incorpora los frijoles con su caldo y el agua. Cuando hierva, baja el fuego y cocina 15 minutos, para que los frijoles tomen el sabor. Deben quedar caldosos.",
+      "Prueba de sal (las carnes ya traen) y termina con el cilantro picado. Sirve en tazones."
     ],
-    "notas": "Sirve en tazones con tortillas o como acompañante de carne asada."
+    "notas": "Están mejor al día siguiente; se conservan 4 días en la nevera y 3 meses congelados. Si les añades 1 taza de cerveza en lugar del agua, se convierten en frijoles borrachos. Con frijoles de lata, usa 3 latas con su líquido. Se sirven con carne asada, tortillas de harina y guacamole."
   },
   "en": {
     "nombre": "Charro beans",
-    "intro": "Pinto beans in their broth with bacon, chorizo, sausage, tomato and chile: a party favorite.",
+    "intro": "Pinto beans in their broth with bacon, chorizo, hot dogs, tomato and chile; the northern Mexican side for carne asada.",
     "ingredientes": [
-      "4 cups cooked pinto beans with their broth",
+      "4 cups cooked bayo or pinto beans with 2 cups of their broth",
       "150 g bacon",
-      "150 g chorizo",
-      "3 sausages",
-      "2 tomatoes",
-      "1/2 onion",
-      "2 serrano chiles",
-      "1 bunch cilantro",
-      "salt"
+      "150 g Mexican red chorizo",
+      "3 hot dogs",
+      "2 ripe tomatoes, chopped",
+      "1/2 white onion, chopped",
+      "2 serrano chiles, chopped",
+      "1 garlic clove, chopped",
+      "1 cup water",
+      "1/2 teaspoon salt",
+      "1/2 cup chopped cilantro"
     ],
     "pasos": [
-      "Chop the bacon, chorizo and sausages and fry them in a pot until browned.",
-      "Add the chopped onion and chiles and cook 3 minutes.",
-      "Add the chopped tomato and cook 5 more minutes.",
-      "Stir in the beans with their broth and simmer for 15 minutes.",
-      "Season with salt and finish with chopped cilantro."
+      "Chop the bacon into 1 cm pieces and put it in a cold pot. Heat over medium heat and cook 6 minutes, stirring, until it renders its fat and is golden.",
+      "Add the chorizo, casing removed and crumbled, and the hot dogs in slices. Cook 5 minutes, until the chorizo is cooked and the hot dogs browned. If there is a lot of fat, spoon off half.",
+      "Add the onion, garlic and chiles and cook 3 minutes, until the onion is translucent.",
+      "Add the tomato and cook 5 minutes, stirring, until it breaks down.",
+      "Stir in the beans with their broth and the water. Once boiling, lower the heat and simmer 15 minutes so the beans absorb the flavor. They should be brothy.",
+      "Taste for salt (the meats already have some) and finish with the chopped cilantro. Serve in bowls."
     ],
-    "notas": "Serve in bowls with tortillas or alongside grilled steak."
+    "notas": "They are better the next day; they keep 4 days in the fridge and 3 months frozen. Use 1 cup beer instead of the water and they become frijoles borrachos. With canned beans, use 3 cans with their liquid. Serve with carne asada, flour tortillas and guacamole."
   }
 }

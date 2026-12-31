@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/bistec-con-nopales.webp",
   "foto": {
     "autor": "DeyMonHer",
@@ -17,48 +17,56 @@
   },
   "es": {
     "nombre": "Bistec con nopales",
-    "intro": "Bistec de res guisado con nopales y salsa de jitomate con chile.",
+    "intro": "Tiras de bistec doradas y guisadas con nopales tiernos, jitomate y chile serrano; un guisado de comida corrida, para tacos.",
     "ingredientes": [
-      "600 g de bistec de res",
-      "4 nopales",
-      "3 jitomates",
-      "1/4 de cebolla",
-      "1 diente de ajo",
-      "2 chiles serranos",
-      "2 cucharadas de aceite",
-      "sal",
-      "pimienta"
+      "600 g de bistec de res delgado",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
+      "4 nopales tiernos limpios (unos 400 g)",
+      "1 cucharadita de sal para los nopales",
+      "3 jitomates maduros picados",
+      "1/4 de cebolla blanca picada",
+      "1 diente de ajo picado",
+      "2 chiles serranos picados",
+      "3 cucharadas de aceite",
+      "1/2 taza de agua",
+      "1/4 de cucharadita de sal para la salsa"
     ],
     "pasos": [
-      "Corta los nopales en tiras, cuécelos en agua con sal 10 minutos y enjuágalos.",
-      "Corta la carne en tiras, salpimiéntala y dórala en el aceite.",
-      "Añade la cebolla, el ajo y los chiles picados y cocina 2 minutos.",
-      "Agrega el jitomate picado y cocina 5 minutos.",
-      "Incorpora los nopales y cocina 5 minutos más."
+      "Corta los nopales en tiras de 1 cm. Cuécelos en agua hirviendo con la sal 8 a 10 minutos, hasta que cambien de verde brillante a verde olivo. Escúrrelos y enjuágalos con agua fría para quitarles la baba.",
+      "Seca la carne, córtala en tiras de 1 cm y sazónala con la sal y la pimienta.",
+      "Calienta 2 cucharadas del aceite en una sartén amplia a fuego alto. Dora la carne en dos tandas, sin moverla el primer minuto, 3 minutos por tanda, hasta que tenga costra. Sácala.",
+      "Baja a fuego medio, añade el aceite restante y sofríe la cebolla, el ajo y los chiles 3 minutos, hasta que la cebolla esté transparente. Agrega el jitomate y la sal y cocina 5 minutos, hasta que se deshaga.",
+      "Regresa la carne y añade los nopales y el agua. Tapa y cocina a fuego bajo 10 minutos, hasta que la carne esté suave y la salsa espesa.",
+      "Prueba de sal y sirve con arroz, frijoles y tortillas calientes."
     ],
-    "notas": "Enjuagar los nopales después de cocerlos les quita la baba."
+    "notas": "Si los nopales siguen con baba después de cocerlos, enjuágalos otra vez. También puedes asarlos enteros en el comal hasta que cambien de color y luego cortarlos: así no sueltan baba. Se conserva 3 días en la nevera. Con salsa verde en lugar de jitomate se hace la versión «en verde»."
   },
   "en": {
     "nombre": "Steak with nopales",
-    "intro": "Beef steak stewed with cactus paddles and a tomato and chile sauce.",
+    "intro": "Strips of steak browned and stewed with tender cactus paddles, tomato and serrano chile; a home-style stew for tacos.",
     "ingredientes": [
-      "600 g beef steak",
-      "4 nopales (cactus paddles)",
-      "3 tomatoes",
-      "1/4 onion",
-      "1 garlic clove",
-      "2 serrano chiles",
-      "2 tablespoons oil",
-      "salt",
-      "pepper"
+      "600 g thin beef steak",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
+      "4 tender cleaned nopales (about 400 g)",
+      "1 teaspoon salt for the nopales",
+      "3 ripe tomatoes, chopped",
+      "1/4 white onion, chopped",
+      "1 garlic clove, chopped",
+      "2 serrano chiles, chopped",
+      "3 tablespoons oil",
+      "1/2 cup water",
+      "1/4 teaspoon salt for the sauce"
     ],
     "pasos": [
-      "Cut the nopales into strips, boil in salted water for 10 minutes and rinse.",
-      "Cut the beef into strips, season with salt and pepper and brown in the oil.",
-      "Add the chopped onion, garlic and chiles and cook 2 minutes.",
-      "Add the chopped tomato and cook 5 minutes.",
-      "Stir in the nopales and cook 5 more minutes."
+      "Cut the nopales into 1 cm strips. Boil them in salted water 8 to 10 minutes, until they turn from bright green to olive green. Drain and rinse with cold water to remove the slime.",
+      "Pat the meat dry, cut into 1 cm strips and season with the salt and pepper.",
+      "Heat 2 tablespoons of the oil in a wide skillet over high heat. Brown the meat in two batches, without moving it the first minute, 3 minutes per batch, until crusted. Set aside.",
+      "Lower to medium heat, add the remaining oil and sauté the onion, garlic and chiles 3 minutes, until the onion is translucent. Add the tomato and salt and cook 5 minutes, until it breaks down.",
+      "Return the meat and add the nopales and water. Cover and cook over low heat 10 minutes, until the meat is tender and the sauce thick.",
+      "Taste for salt and serve with rice, beans and warm tortillas."
     ],
-    "notas": "Rinsing the nopales after boiling removes their slime."
+    "notas": "If the nopales are still slimy after cooking, rinse again. You can also grill them whole on the griddle until they change color and then cut them: that way they release no slime. It keeps 3 days in the fridge. With green salsa instead of tomato you get the \"en verde\" version."
   }
 }

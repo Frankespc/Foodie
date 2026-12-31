@@ -8,7 +8,7 @@
   ],
   "porciones": 6,
   "prep": 20,
-  "coccion": 40,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/arroz-con-pollo.webp",
   "foto": {
     "autor": "Kobako",
@@ -17,54 +17,64 @@
   },
   "es": {
     "nombre": "Arroz con pollo",
-    "intro": "Arroz amarillo cocido con pollo, pimiento, chícharos y sofrito: un clásico de toda Latinoamérica.",
+    "intro": "Pollo dorado y arroz cocidos juntos en caldo con sofrito de cebolla, pimiento y ajo, cúrcuma y chícharos; el plato de olla del Caribe.",
     "ingredientes": [
-      "1 kg de piezas de pollo",
-      "2 tazas de arroz",
-      "1 cebolla",
-      "1 pimiento rojo",
-      "3 dientes de ajo",
-      "1 cucharadita de comino",
-      "1 cucharadita de cúrcuma",
-      "4 tazas de caldo de pollo",
-      "1 taza de chícharos",
+      "1 kg de muslos y piernas de pollo",
+      "1 1/2 cucharaditas de sal para el pollo",
+      "1/2 cucharadita de pimienta",
+      "1 cucharadita de comino molido",
       "3 cucharadas de aceite",
-      "sal",
-      "pimienta"
+      "1 cebolla picada",
+      "1 pimiento rojo picado",
+      "3 dientes de ajo picados",
+      "2 cucharadas de pasta de tomate",
+      "1 cucharadita de cúrcuma",
+      "2 tazas de arroz de grano largo",
+      "4 tazas de caldo de pollo caliente",
+      "1/2 cucharadita de sal para el arroz",
+      "1 taza de chícharos",
+      "1/4 de taza de aceitunas verdes (opcional)",
+      "2 cucharadas de cilantro picado"
     ],
     "pasos": [
-      "Salpimienta el pollo y dóralo en una olla grande con el aceite. Retíralo.",
-      "En la misma olla sofríe la cebolla, el pimiento y el ajo picados durante 5 minutos.",
-      "Añade el arroz, el comino y la cúrcuma y mezcla 2 minutos.",
-      "Vuelve a poner el pollo, vierte el caldo caliente y ajusta de sal.",
-      "Tapa y cocina a fuego bajo 25 minutos. Añade los chícharos, tapa de nuevo y deja reposar 5 minutos."
+      "Sazona el pollo con la sal, la pimienta y el comino. Calienta el aceite en una olla ancha y pesada a fuego medio-alto y dóralo con la piel hacia abajo 6 minutos, sin moverlo, y 3 minutos del otro lado, hasta que la piel esté dorada. Sácalo.",
+      "En la grasa que queda, cocina la cebolla y el pimiento a fuego medio 6 minutos, raspando el fondo, hasta que estén suaves. Añade el ajo, la pasta de tomate y la cúrcuma y cocina 1 minuto.",
+      "Enjuaga el arroz y escúrrelo. Añádelo a la olla y mueve 2 minutos para que se cubra de sofrito.",
+      "Vierte el caldo caliente y la sal, y acomoda el pollo encima, hundiéndolo un poco. Cuando hierva, baja al fuego mínimo, tapa y cocina 20 minutos sin destapar.",
+      "Esparce los chícharos y las aceitunas por encima, tapa y cocina 5 a 8 minutos más, hasta que el arroz esté suave, haya absorbido el líquido y el pollo esté cocido (sin jugo rosado junto al hueso).",
+      "Apaga, deja reposar tapado 10 minutos, esponja con un tenedor y sirve con cilantro."
     ],
-    "notas": "Unas aceitunas o un chorrito de cerveza le dan el toque caribeño."
+    "notas": "Con pechuga se seca: si la usas, dórala y añádela a mitad de la cocción. Si el arroz sigue duro al final, añade 1/4 de taza de caldo caliente y tapa 5 minutos más. Se conserva 4 días en la nevera; recaliéntalo con un chorrito de caldo."
   },
   "en": {
     "nombre": "Chicken and rice",
-    "intro": "Yellow rice cooked with chicken, bell pepper, peas and sofrito: a classic all over Latin America.",
+    "intro": "Browned chicken and rice cooked together in broth with an onion, pepper and garlic sofrito, turmeric and peas; the one-pot dish of the Caribbean.",
     "ingredientes": [
-      "1 kg chicken pieces",
-      "2 cups rice",
-      "1 onion",
-      "1 red bell pepper",
-      "3 garlic cloves",
-      "1 teaspoon cumin",
-      "1 teaspoon turmeric",
-      "4 cups chicken broth",
-      "1 cup peas",
+      "1 kg chicken thighs and drumsticks",
+      "1 1/2 teaspoons salt for the chicken",
+      "1/2 teaspoon pepper",
+      "1 teaspoon ground cumin",
       "3 tablespoons oil",
-      "salt",
-      "pepper"
+      "1 onion, chopped",
+      "1 red bell pepper, chopped",
+      "3 garlic cloves, chopped",
+      "2 tablespoons tomato paste",
+      "1 teaspoon turmeric",
+      "2 cups long-grain rice",
+      "4 cups hot chicken broth",
+      "1/2 teaspoon salt for the rice",
+      "1 cup peas",
+      "1/4 cup green olives (optional)",
+      "2 tablespoons chopped cilantro"
     ],
     "pasos": [
-      "Season the chicken and brown it in a large pot with the oil. Remove it.",
-      "In the same pot, sauté the chopped onion, pepper and garlic for 5 minutes.",
-      "Add the rice, cumin and turmeric and stir for 2 minutes.",
-      "Return the chicken, pour in the hot broth and season with salt.",
-      "Cover and cook over low heat for 25 minutes. Add the peas, cover again and rest 5 minutes."
+      "Season the chicken with the salt, pepper and cumin. Heat the oil in a wide heavy pot over medium-high heat and brown it skin side down 6 minutes without moving, and 3 minutes on the other side, until the skin is golden. Remove.",
+      "In the remaining fat, cook the onion and pepper over medium heat 6 minutes, scraping the bottom, until soft. Add the garlic, tomato paste and turmeric and cook 1 minute.",
+      "Rinse and drain the rice. Add it to the pot and stir 2 minutes to coat in the sofrito.",
+      "Pour in the hot broth and salt and nestle the chicken on top. Once boiling, lower to the minimum, cover and cook 20 minutes without lifting the lid.",
+      "Scatter the peas and olives on top, cover and cook 5 to 8 more minutes, until the rice is tender, has absorbed the liquid and the chicken is cooked (no pink juice near the bone).",
+      "Turn off, let it rest covered 10 minutes, fluff with a fork and serve with cilantro."
     ],
-    "notas": "A few olives or a splash of beer give it a Caribbean touch."
+    "notas": "Breast dries out: if using it, brown it and add it halfway through. If the rice is still firm at the end, add 1/4 cup hot broth and cover 5 more minutes. It keeps 4 days in the fridge; reheat with a splash of broth."
   }
 }

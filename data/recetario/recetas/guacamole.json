@@ -6,7 +6,7 @@
     "snack"
   ],
   "porciones": 4,
-  "prep": 10,
+  "prep": 15,
   "coccion": 0,
   "imagen": "data/recetario/fotos/guacamole.webp",
   "foto": {
@@ -16,44 +16,48 @@
   },
   "es": {
     "nombre": "Guacamole con totopos",
-    "intro": "Aguacate machacado con jitomate, cebolla, chile y limón: la botana que se acaba primero.",
+    "intro": "Aguacate machacado con jitomate, cebolla, chile serrano, cilantro y limón; la salsa más famosa de México, con totopos para picar.",
     "ingredientes": [
-      "3 aguacates maduros",
-      "1 jitomate",
+      "3 aguacates maduros (unos 600 g)",
+      "1 jitomate sin semillas",
       "1/4 de cebolla blanca",
       "1 chile serrano",
-      "2 cucharadas de cilantro picado",
-      "1 limón",
-      "sal",
+      "3 cucharadas de cilantro picado",
+      "2 cucharadas de jugo de limón",
+      "3/4 de cucharadita de sal",
       "200 g de totopos"
     ],
     "pasos": [
-      "Pica finamente el jitomate, la cebolla, el chile sin semillas y el cilantro.",
-      "Machaca la pulpa de los aguacates con un tenedor, dejando algunos trozos.",
-      "Mezcla con lo picado, el jugo del limón y sal al gusto.",
-      "Sirve enseguida con los totopos."
+      "Elige aguacates que cedan un poco al apretarlos con el pulgar, sin estar aguados. Si al quitar el rabito se ve verde debajo, están en su punto; si se ve café, están pasados.",
+      "Pica muy fino la cebolla, el chile (sin semillas si lo quieres suave) y el cilantro. Ponlos en un tazón o molcajete con la sal y machácalos un poco con un tenedor o el tejolote para que suelten su jugo.",
+      "Parte los aguacates, quita el hueso y saca la pulpa con una cuchara. Añádela al tazón con el jugo de limón.",
+      "Machaca con el tenedor o el tejolote hasta tener un puré con trocitos, sin dejarlo como papilla.",
+      "Pica el jitomate en cubitos y añádelo al final, mezclando con suavidad para que no suelte agua.",
+      "Prueba y ajusta de sal y limón. Sirve enseguida con los totopos."
     ],
-    "notas": "Deja el hueso dentro y cubre con plástico pegado a la superficie para que no se oscurezca."
+    "notas": "El guacamole se oscurece al contacto con el aire. Si lo preparas antes, cubre la superficie con plástico pegado, sin dejar aire, y refrigera hasta 4 horas; la capa de arriba se puede retirar si se pone café. El hueso dentro no lo evita: lo que protege es el limón y no dejar aire. Para picante, usa 2 serranos o un jalapeño."
   },
   "en": {
     "nombre": "Guacamole with tortilla chips",
-    "intro": "Mashed avocado with tomato, onion, chile and lime: the snack that disappears first.",
+    "intro": "Mashed avocado with tomato, onion, serrano chile, cilantro and lime; Mexico's most famous dip, with chips for snacking.",
     "ingredientes": [
-      "3 ripe avocados",
-      "1 tomato",
+      "3 ripe avocados (about 600 g)",
+      "1 seeded tomato",
       "1/4 white onion",
       "1 serrano chile",
-      "2 tablespoons chopped cilantro",
-      "1 lime",
-      "salt",
+      "3 tablespoons chopped cilantro",
+      "2 tablespoons lime juice",
+      "3/4 teaspoon salt",
       "200 g tortilla chips"
     ],
     "pasos": [
-      "Finely chop the tomato, onion, seeded chile and cilantro.",
-      "Mash the avocado flesh with a fork, leaving some chunks.",
-      "Mix in the chopped vegetables, the lime juice and salt to taste.",
-      "Serve right away with the tortilla chips."
+      "Choose avocados that give slightly when pressed with your thumb, without feeling mushy. If it is green under the stem when you pull it off, it is ready; if brown, it is overripe.",
+      "Finely chop the onion, chile (seeded for a milder dip) and cilantro. Put them in a bowl or molcajete with the salt and crush lightly with a fork or the pestle to release their juices.",
+      "Halve the avocados, remove the pit and scoop out the flesh with a spoon. Add it to the bowl with the lime juice.",
+      "Mash with the fork or pestle until you have a chunky purée, not a smooth paste.",
+      "Dice the tomato and add it last, folding gently so it does not release water.",
+      "Taste and adjust salt and lime. Serve right away with the chips."
     ],
-    "notas": "Keep the pit in and press plastic wrap onto the surface so it does not brown."
+    "notas": "Guacamole darkens on contact with air. If making ahead, press plastic wrap onto the surface with no air and refrigerate up to 4 hours; scrape off the top if it browns. Leaving the pit in does not prevent it: lime and no air do. For more heat, use 2 serranos or a jalapeño."
   }
 }

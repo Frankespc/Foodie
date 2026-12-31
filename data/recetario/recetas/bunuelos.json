@@ -7,7 +7,7 @@
   ],
   "porciones": 12,
   "prep": 30,
-  "coccion": 20,
+  "coccion": 25,
   "reposo": 30,
   "imagen": "data/recetario/fotos/bunuelos.webp",
   "foto": {
@@ -17,7 +17,7 @@
   },
   "es": {
     "nombre": "Buñuelos",
-    "intro": "Discos de masa estirados muy finos, fritos y crujientes, con miel de piloncillo o azúcar y canela.",
+    "intro": "Discos de masa estirados muy finos y fritos hasta quedar dorados y crujientes, con azúcar y canela o con miel de piloncillo; el dulce de las posadas.",
     "ingredientes": [
       "2 tazas de harina",
       "1 cucharadita de polvo para hornear",
@@ -26,22 +26,23 @@
       "1 huevo",
       "2 cucharadas de mantequilla derretida",
       "1/2 taza de agua tibia",
-      "aceite para freír",
-      "1/2 taza de azúcar",
-      "1 cucharadita de canela en polvo"
+      "2 tazas de aceite para freír",
+      "1/2 taza de azúcar para espolvorear",
+      "1 cucharadita de canela molida"
     ],
     "pasos": [
-      "Mezcla la harina, el polvo para hornear, el azúcar y la sal.",
-      "Añade el huevo, la mantequilla y el agua y amasa hasta tener una masa suave.",
-      "Deja reposar 30 minutos tapada y divide en 12 bolitas.",
-      "Estíralas muy finas y fríelas en aceite caliente hasta que se doren.",
-      "Escúrrelas y espolvorea con el azúcar mezclada con la canela."
+      "Mezcla en un tazón la harina, el polvo para hornear, el azúcar y la sal. Haz un hueco en el centro y añade el huevo y la mantequilla.",
+      "Incorpora el agua tibia poco a poco, mezclando con la mano, y amasa 5 minutos sobre la mesa, hasta que la masa esté lisa, elástica y no se pegue a los dedos.",
+      "Divide en 12 bolitas, barnízalas con un poco de aceite, tápalas con un trapo y déjalas reposar 30 minutos. Así el gluten se relaja y se estiran sin encogerse.",
+      "Estira cada bolita con el rodillo y luego con las manos, sobre la rodilla cubierta con un trapo como se hace tradicionalmente, hasta un disco de unos 20 cm tan fino que casi se transparente.",
+      "Calienta el aceite en una sartén amplia a 180 °C: un trocito de masa debe subir y burbujear de inmediato. Fríe cada buñuelo 30 a 45 segundos por lado, hasta que esté dorado claro y lleno de burbujas. Escúrrelo de pie.",
+      "Mezcla el azúcar con la canela y espolvoréalos todavía calientes, para que se pegue."
     ],
-    "notas": "También se bañan con miel de piloncillo."
+    "notas": "Si la masa se encoge al estirarla, déjala reposar 10 minutos más. Fritos sin azúcar se conservan crujientes 1 semana en una lata. Para la miel, hierve 200 g de piloncillo con 1 taza de agua, una raja de canela y una cáscara de naranja 10 minutos, y báñalos al servir."
   },
   "en": {
     "nombre": "Buñuelos",
-    "intro": "Thinly stretched dough rounds, fried crisp and topped with piloncillo syrup or cinnamon sugar.",
+    "intro": "Discs of dough stretched very thin and fried until golden and crisp, with cinnamon sugar or piloncillo syrup; the treat of Mexican posadas.",
     "ingredientes": [
       "2 cups flour",
       "1 teaspoon baking powder",
@@ -50,17 +51,18 @@
       "1 egg",
       "2 tablespoons melted butter",
       "1/2 cup warm water",
-      "oil for frying",
-      "1/2 cup sugar",
+      "2 cups oil for frying",
+      "1/2 cup sugar for dusting",
       "1 teaspoon ground cinnamon"
     ],
     "pasos": [
-      "Mix the flour, baking powder, sugar and salt.",
-      "Add the egg, butter and water and knead into a soft dough.",
-      "Rest covered 30 minutes and divide into 12 balls.",
-      "Roll them very thin and fry in hot oil until golden.",
-      "Drain and sprinkle with the sugar mixed with cinnamon."
+      "Mix the flour, baking powder, sugar and salt in a bowl. Make a well in the center and add the egg and butter.",
+      "Add the warm water little by little, mixing by hand, and knead 5 minutes on the counter, until the dough is smooth, elastic and does not stick to your fingers.",
+      "Divide into 12 balls, brush with a little oil, cover with a towel and rest 30 minutes. This relaxes the gluten so they stretch without shrinking.",
+      "Roll out each ball with a rolling pin and then stretch by hand, over a towel-covered knee as is traditional, into a disc about 20 cm so thin it is almost see-through.",
+      "Heat the oil in a wide skillet to 180 °C: a scrap of dough should rise and bubble at once. Fry each buñuelo 30 to 45 seconds per side, until light golden and full of bubbles. Drain standing up.",
+      "Mix the sugar with the cinnamon and sprinkle them while still hot so it sticks."
     ],
-    "notas": "They are also drizzled with piloncillo syrup."
+    "notas": "If the dough shrinks when stretched, let it rest 10 more minutes. Fried without sugar they stay crisp 1 week in a tin. For the syrup, boil 200 g piloncillo with 1 cup water, a cinnamon stick and an orange peel 10 minutes, and pour over to serve."
   }
 }

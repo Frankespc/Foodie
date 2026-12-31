@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 6,
-  "prep": 5,
-  "coccion": 20,
+  "prep": 10,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/champurrado.webp",
   "foto": {
     "autor": "Kimberly Vardeman from Lubbock, TX, USA",
@@ -17,40 +17,44 @@
   },
   "es": {
     "nombre": "Champurrado",
-    "intro": "Atole espeso de masa de maíz con chocolate, piloncillo y canela; ideal con tamales.",
+    "intro": "Atole espeso de masa de maíz con chocolate de mesa, piloncillo y canela; la bebida caliente de los tamales y las posadas.",
     "ingredientes": [
-      "1/2 taza de masa de maíz",
-      "6 tazas de agua o leche",
-      "90 g de chocolate de mesa",
+      "3/4 de taza de masa de maíz fresca (unos 150 g)",
+      "6 tazas de agua (o mitad agua y mitad leche)",
       "100 g de piloncillo",
-      "1 raja de canela"
+      "2 tabletas de chocolate de mesa (unos 180 g)",
+      "1 raja de canela de 10 cm",
+      "1 pizca de sal"
     ],
     "pasos": [
-      "Disuelve la masa en 2 tazas de agua fría, sin grumos.",
-      "Hierve el resto del líquido con la canela, el piloncillo y el chocolate hasta que se disuelvan.",
-      "Añade la masa colada poco a poco, moviendo sin parar.",
-      "Cocina 15 minutos a fuego bajo, moviendo, hasta que espese.",
-      "Sirve caliente."
+      "Desbarata la masa en 2 tazas del agua, fría, con las manos o con la licuadora 20 segundos, hasta que no quede ningún grumo. Cuélala.",
+      "Pon el resto del agua en una olla con la canela, el piloncillo y la sal y calienta a fuego medio 8 minutos, moviendo, hasta que el piloncillo se disuelva.",
+      "Añade el chocolate en trozos y mueve 3 minutos, hasta que se derrita por completo.",
+      "Baja el fuego a medio-bajo. Vierte la masa colada en un chorro delgado, moviendo sin parar con un batidor o un molinillo para que no se formen grumos.",
+      "Cocina 12 a 15 minutos, moviendo constantemente y raspando el fondo, hasta que espese y cubra el dorso de una cuchara. Si deja de moverse, la masa se pega y se quema.",
+      "Saca la canela, bátelo con el molinillo para hacerle espuma y sirve muy caliente."
     ],
-    "notas": "Si quedan grumos, pásalo por un colador."
+    "notas": "Si no tienes masa fresca, usa 1/2 taza de harina de maíz para tortillas disuelta en agua. Espesa más al enfriarse: para recalentarlo, añade un chorrito de agua o leche. Si te quedan grumos, pásalo por un colador antes de servir. Se conserva 2 días en la nevera."
   },
   "en": {
     "nombre": "Champurrado",
-    "intro": "Thick corn masa drink with chocolate, piloncillo and cinnamon; perfect with tamales.",
+    "intro": "A thick corn masa drink with Mexican table chocolate, piloncillo and cinnamon; the hot drink for tamales and posadas.",
     "ingredientes": [
-      "1/2 cup corn masa",
-      "6 cups water or milk",
-      "90 g Mexican chocolate",
-      "100 g piloncillo (raw cane sugar)",
-      "1 cinnamon stick"
+      "3/4 cup fresh corn masa (about 150 g)",
+      "6 cups water (or half water and half milk)",
+      "100 g piloncillo",
+      "2 tablets Mexican table chocolate (about 180 g)",
+      "1 cinnamon stick, 10 cm",
+      "1 pinch of salt"
     ],
     "pasos": [
-      "Dissolve the masa in 2 cups of cold water, with no lumps.",
-      "Bring the rest of the liquid to a boil with the cinnamon, piloncillo and chocolate until dissolved.",
-      "Add the strained masa little by little, stirring constantly.",
-      "Cook 15 minutes on low, stirring, until thick.",
-      "Serve hot."
+      "Break up the masa in 2 cups of the cold water, with your hands or in the blender for 20 seconds, until no lumps remain. Strain it.",
+      "Put the rest of the water in a pot with the cinnamon, piloncillo and salt and heat over medium heat 8 minutes, stirring, until the piloncillo dissolves.",
+      "Add the chocolate in pieces and stir 3 minutes, until fully melted.",
+      "Lower the heat to medium-low. Pour in the strained masa in a thin stream, stirring constantly with a whisk or molinillo so no lumps form.",
+      "Cook 12 to 15 minutes, stirring constantly and scraping the bottom, until it thickens and coats the back of a spoon. If you stop stirring, the masa sticks and burns.",
+      "Remove the cinnamon, froth it with the molinillo and serve very hot."
     ],
-    "notas": "If lumps form, pour it through a strainer."
+    "notas": "Without fresh masa, use 1/2 cup masa harina dissolved in water. It thickens as it cools: to reheat, add a splash of water or milk. If lumps remain, pour it through a sieve before serving. It keeps 2 days in the fridge."
   }
 }

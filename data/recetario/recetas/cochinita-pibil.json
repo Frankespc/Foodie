@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 6,
-  "prep": 20,
+  "prep": 25,
   "coccion": 180,
   "reposo": 240,
   "imagen": "data/recetario/fotos/cochinita-pibil.webp",
@@ -18,54 +18,60 @@
   },
   "es": {
     "nombre": "Cochinita pibil",
-    "intro": "Cerdo marinado en achiote y naranja agria, cocido lento hasta deshacerse; clásico de Yucatán.",
+    "intro": "Cerdo marinado en achiote y naranja agria, envuelto en hoja de plátano y cocido despacio hasta deshacerse, con cebolla morada encurtida y habanero; el clásico de Yucatán.",
     "ingredientes": [
-      "1.5 kg de pierna o paleta de cerdo",
+      "1.5 kg de pierna o paleta de cerdo en trozos de 8 cm",
       "100 g de pasta de achiote",
-      "1 taza de jugo de naranja agria",
+      "1 taza de jugo de naranja agria (o 2/3 de naranja dulce y 1/3 de limón)",
       "4 dientes de ajo",
       "1 cucharadita de comino",
       "1 cucharadita de orégano",
-      "sal",
-      "2 hojas de plátano",
-      "1 cebolla morada",
-      "2 limones",
-      "1 chile habanero"
+      "1/4 de cucharadita de pimienta gorda molida",
+      "2 cucharaditas de sal",
+      "2 hojas de plátano grandes",
+      "1 cebolla morada en plumas finas",
+      "1 chile habanero en rodajas finas",
+      "1/2 taza de jugo de limón",
+      "1/2 cucharadita de sal para la cebolla",
+      "18 tortillas de maíz"
     ],
     "pasos": [
-      "Licúa el achiote con el jugo de naranja, el ajo, el comino, el orégano y sal.",
-      "Corta el cerdo en trozos grandes, cúbrelo con la marinada y deja reposar al menos 4 horas en la nevera.",
-      "Forra una olla o refractario con las hojas de plátano, pon la carne con la marinada y envuélvela.",
-      "Tapa y hornea a 160 °C durante 3 horas, hasta que la carne se deshaga.",
-      "Mientras, corta la cebolla en plumas y el habanero en rodajas finas y mézclalos con el jugo de limón y sal.",
-      "Deshebra la carne en su jugo y sirve en tacos con la cebolla encurtida."
+      "Licúa la pasta de achiote desmoronada con el jugo de naranja, el ajo, el comino, el orégano, la pimienta gorda y la sal, hasta que no queden grumos de achiote.",
+      "Pon el cerdo en un tazón, cúbrelo con la marinada, frotándola bien, y refrigéralo tapado al menos 4 horas, mejor toda la noche.",
+      "Pasa las hojas de plátano por la flama unos segundos de cada lado, hasta que cambien a verde brillante y se vuelvan flexibles. Forra con ellas un refractario o una olla para horno, dejando que cuelguen por los lados.",
+      "Pon la carne con toda la marinada sobre las hojas y envuélvela con las puntas. Tapa con papel aluminio bien sellado o con la tapa: el vapor encerrado es lo que la hace tan suave.",
+      "Hornea a 160 °C 3 horas, hasta que la carne se deshaga al presionarla con un tenedor. Mientras, mezcla la cebolla, el habanero, el limón y la sal, y deja que se encurta al menos 30 minutos: se pondrá rosa brillante.",
+      "Deshebra la carne en su jugo dentro del refractario, para que lo absorba. Sirve en tacos o tortas con la cebolla encurtida."
     ],
-    "notas": "Sin naranja agria: mezcla jugo de naranja dulce con jugo de limón a partes iguales."
+    "notas": "Tradicionalmente se cocina en un pib (horno bajo tierra); el horno doméstico tapado imita ese vapor. Con olla de cocción lenta, 8 horas en bajo. El habanero pica muchísimo: usa guantes. La cochinita se conserva 4 días en la nevera y 3 meses congelada, con su jugo."
   },
   "en": {
     "nombre": "Cochinita pibil",
-    "intro": "Pork marinated in achiote and sour orange, slow-cooked until it falls apart; a Yucatán classic.",
+    "intro": "Pork marinated in achiote and sour orange, wrapped in banana leaf and slowly cooked until falling apart, with pickled red onion and habanero; the Yucatán classic.",
     "ingredientes": [
-      "1.5 kg pork leg or shoulder",
+      "1.5 kg pork leg or shoulder, in 8 cm pieces",
       "100 g achiote paste",
-      "1 cup sour orange juice",
+      "1 cup sour orange juice (or 2/3 orange and 1/3 lime)",
       "4 garlic cloves",
       "1 teaspoon cumin",
       "1 teaspoon oregano",
-      "salt",
-      "2 banana leaves",
-      "1 red onion",
-      "2 limes",
-      "1 habanero chile"
+      "1/4 teaspoon ground allspice",
+      "2 teaspoons salt",
+      "2 large banana leaves",
+      "1 red onion, thinly sliced",
+      "1 habanero chile, thinly sliced",
+      "1/2 cup lime juice",
+      "1/2 teaspoon salt for the onion",
+      "18 corn tortillas"
     ],
     "pasos": [
-      "Blend the achiote with the orange juice, garlic, cumin, oregano and salt.",
-      "Cut the pork into large chunks, cover with the marinade and refrigerate for at least 4 hours.",
-      "Line a pot or baking dish with the banana leaves, add the meat and marinade and wrap it up.",
-      "Cover and bake at 160 °C (320 °F) for 3 hours, until the meat falls apart.",
-      "Meanwhile, slice the onion thinly and the habanero into thin rings and toss with the lime juice and salt.",
-      "Shred the meat in its juices and serve in tacos with the pickled onion."
+      "Blend the crumbled achiote paste with the orange juice, garlic, cumin, oregano, allspice and salt, until no lumps of achiote remain.",
+      "Put the pork in a bowl, cover with the marinade, rubbing it in well, and refrigerate covered at least 4 hours, ideally overnight.",
+      "Pass the banana leaves over the flame a few seconds per side, until bright green and pliable. Line a baking dish or ovenproof pot with them, letting them hang over the sides.",
+      "Put the meat with all the marinade on the leaves and wrap with the ends. Cover with tightly sealed foil or the lid: the trapped steam is what makes it so tender.",
+      "Bake at 160 °C 3 hours, until the meat falls apart when pressed with a fork. Meanwhile, mix the onion, habanero, lime and salt and let it pickle at least 30 minutes: it turns bright pink.",
+      "Shred the meat in its juices right in the dish so it absorbs them. Serve in tacos or tortas with the pickled onion."
     ],
-    "notas": "No sour orange: mix equal parts sweet orange juice and lime juice."
+    "notas": "Traditionally it is cooked in a pib (underground oven); a covered home oven imitates that steam. In a slow cooker, 8 hours on low. Habanero is extremely hot: wear gloves. Cochinita keeps 4 days in the fridge and 3 months frozen, with its juice."
   }
 }

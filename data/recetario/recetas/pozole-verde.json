@@ -8,7 +8,7 @@
   ],
   "porciones": 6,
   "prep": 30,
-  "coccion": 120,
+  "coccion": 150,
   "imagen": "data/recetario/fotos/pozole-verde.webp",
   "foto": {
     "autor": "Pabliotecario",
@@ -17,52 +17,68 @@
   },
   "es": {
     "nombre": "Pozole verde",
-    "intro": "Pozole de Guerrero con maíz cacahuazintle y cerdo en un caldo de pepitas, tomate verde y chiles.",
+    "intro": "Caldo de maíz pozolero y cerdo con salsa de tomate verde y pepita tostada, de Guerrero; se sirve con lechuga, rábano, orégano y limón.",
     "ingredientes": [
-      "1 kg de maciza y espinazo de cerdo",
-      "800 g de maíz pozolero cocido",
-      "1/2 cebolla",
+      "1 kg de maciza y espinazo de cerdo en trozos",
+      "3 litros de agua",
+      "1/2 cebolla blanca",
       "4 dientes de ajo",
-      "8 tomates verdes",
+      "1 cucharada de sal para el caldo",
+      "800 g de maíz pozolero cocido y escurrido",
+      "8 tomates verdes (unos 500 g)",
       "3 chiles serranos",
-      "1/2 taza de pepitas de calabaza",
+      "1/2 taza de pepitas de calabaza peladas",
       "1/2 taza de cilantro",
-      "2 hojas de epazote",
-      "sal",
-      "lechuga, rábanos, orégano y limón para servir"
+      "4 hojas de epazote",
+      "1 cucharada de aceite",
+      "1 cucharadita de sal para la salsa",
+      "2 tazas de lechuga picada fina",
+      "6 rábanos en rodajas",
+      "2 cucharadas de orégano seco",
+      "3 limones en cuartos",
+      "12 tostadas"
     ],
     "pasos": [
-      "Cuece la carne con la cebolla, el ajo y sal en abundante agua 1 hora y media.",
-      "Tuesta las pepitas y lícualas con los tomates verdes y los chiles cocidos, el cilantro, el epazote y un poco de caldo.",
-      "Añade la salsa y el maíz a la olla y cocina 30 minutos.",
-      "Deshebra la carne y regrésala al caldo.",
-      "Sirve con lechuga, rábanos, orégano y limón."
+      "Pon la carne en una olla grande con el agua, la cebolla, el ajo y la sal. Hierve, quita la espuma con cuidado, baja el fuego y cocina 1 1/2 horas con la olla tapada a medias, hasta que la carne se deshebre con un tenedor.",
+      "Mientras, tuesta las pepitas en una sartén seca a fuego medio-bajo 3 a 4 minutos, moviendo, hasta que se inflen, empiecen a tronar y estén apenas doradas. Si se doran mucho, la salsa amarga.",
+      "Cuece los tomates sin cáscara y los chiles en agua 8 minutos, hasta que estén verde olivo. Licúalos con las pepitas, el cilantro, el epazote, la sal y 1 taza del caldo hasta que esté terso.",
+      "Calienta el aceite en una sartén a fuego medio y fríe la salsa 5 minutos, moviendo, hasta que espese y se oscurezca un poco. Viértela a la olla junto con el maíz.",
+      "Saca la carne, deshébrala o córtala en trozos, quita huesos y regrésala a la olla. Cocina todo a fuego bajo 30 minutos para que el maíz tome el sabor. Prueba de sal.",
+      "Sirve muy caliente, y en la mesa añade lechuga, rábano, orégano frotado entre las manos y limón, con tostadas al lado."
     ],
-    "notas": "Acompaña con tostadas y aguacate."
+    "notas": "El maíz pozolero precocido de bolsa o lata funciona bien: enjuágalo antes. En Guerrero se acompaña con chicharrón, aguacate y a veces huevo cocido. Se conserva 4 días en la nevera y 3 meses congelado; los acompañamientos se preparan al momento."
   },
   "en": {
     "nombre": "Green pozole",
-    "intro": "Guerrero-style pozole with hominy and pork in a pumpkin seed, tomatillo and chile broth.",
+    "intro": "A broth of hominy and pork with tomatillo and toasted pumpkin-seed sauce, from Guerrero; served with lettuce, radish, oregano and lime.",
     "ingredientes": [
-      "1 kg pork shoulder and backbone",
-      "800 g cooked hominy",
-      "1/2 onion",
+      "1 kg pork shoulder and backbone, in pieces",
+      "3 liters water",
+      "1/2 white onion",
       "4 garlic cloves",
-      "8 tomatillos",
+      "1 tablespoon salt for the broth",
+      "800 g cooked hominy, drained",
+      "8 tomatillos (about 500 g)",
       "3 serrano chiles",
-      "1/2 cup pumpkin seeds",
+      "1/2 cup hulled pumpkin seeds",
       "1/2 cup cilantro",
-      "2 epazote leaves",
-      "salt",
-      "lettuce, radishes, oregano and lime to serve"
+      "4 epazote leaves",
+      "1 tablespoon oil",
+      "1 teaspoon salt for the sauce",
+      "2 cups finely shredded lettuce",
+      "6 radishes, sliced",
+      "2 tablespoons dried oregano",
+      "3 limes, quartered",
+      "12 tostadas"
     ],
     "pasos": [
-      "Simmer the pork with the onion, garlic and salt in plenty of water for 1 1/2 hours.",
-      "Toast the pumpkin seeds and blend with the boiled tomatillos and chiles, cilantro, epazote and a little broth.",
-      "Add the sauce and hominy to the pot and cook 30 minutes.",
-      "Shred the pork and return it to the broth.",
-      "Serve with lettuce, radishes, oregano and lime."
+      "Put the meat in a large pot with the water, onion, garlic and salt. Bring to a boil, skim carefully, lower the heat and cook 1 1/2 hours half covered, until the meat shreds with a fork.",
+      "Meanwhile, toast the pumpkin seeds in a dry skillet over medium-low heat 3 to 4 minutes, stirring, until they puff, start to pop and are barely golden. If too dark, the sauce turns bitter.",
+      "Cook the husked tomatillos and chiles in water 8 minutes, until olive green. Blend with the seeds, cilantro, epazote, salt and 1 cup of the broth until smooth.",
+      "Heat the oil in a skillet over medium heat and fry the sauce 5 minutes, stirring, until it thickens and darkens slightly. Pour it into the pot with the hominy.",
+      "Remove the meat, shred or cut it, discard bones and return it to the pot. Simmer everything 30 minutes so the hominy absorbs the flavor. Taste for salt.",
+      "Serve very hot, and at the table add lettuce, radish, oregano rubbed between your palms and lime, with tostadas on the side."
     ],
-    "notas": "Serve with tostadas and avocado."
+    "notas": "Precooked hominy from a bag or can works well: rinse it first. In Guerrero it comes with chicharrón, avocado and sometimes hard-boiled egg. It keeps 4 days in the fridge and 3 months frozen; prepare the toppings fresh."
   }
 }

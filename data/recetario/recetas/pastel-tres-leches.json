@@ -2,11 +2,13 @@
   "id": "pastel-tres-leches",
   "cocina": "mexicana",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 12,
   "prep": 30,
   "coccion": 35,
-  "reposo": 240,
+  "reposo": 360,
   "imagen": "data/recetario/fotos/pastel-tres-leches.webp",
   "foto": {
     "autor": "Hungry Dudes",
@@ -15,50 +17,58 @@
   },
   "es": {
     "nombre": "Pastel de tres leches",
-    "intro": "Bizcocho esponjoso empapado en leche evaporada, condensada y crema, cubierto de merengue o crema batida.",
+    "intro": "Bizcocho esponjoso empapado en leche evaporada, condensada y entera, cubierto con crema batida; el pastel de los cumpleaños mexicanos.",
     "ingredientes": [
-      "5 huevos",
+      "5 huevos a temperatura ambiente",
       "1 taza de azúcar",
       "1 taza de harina",
-      "1 cucharadita de polvo para hornear",
-      "1/3 de taza de leche",
+      "1 1/2 cucharaditas de polvo para hornear",
+      "1 pizca de sal",
+      "1/3 de taza de leche para el bizcocho",
       "1 cucharadita de vainilla",
-      "1 lata de leche evaporada",
-      "1 lata de leche condensada",
-      "1 taza de crema para batir",
-      "1 pizca de canela"
+      "1 lata de leche evaporada (360 ml)",
+      "1 lata de leche condensada (387 g)",
+      "1/2 taza de leche entera para bañar",
+      "1 taza de crema para batir, muy fría",
+      "2 cucharadas de azúcar glas",
+      "1 pizca de canela molida"
     ],
     "pasos": [
-      "Bate los huevos con el azúcar hasta que tripliquen su volumen.",
-      "Incorpora la harina con el polvo para hornear en forma envolvente y luego la leche y la vainilla.",
-      "Hornea en un molde engrasado a 180 °C durante 30 a 35 minutos. Deja enfriar.",
-      "Pica el bizcocho con un tenedor y báñalo poco a poco con las tres leches mezcladas.",
-      "Refrigera al menos 4 horas, cubre con crema batida y espolvorea canela."
+      "Calienta el horno a 180 °C. Engrasa y enharina un molde rectangular de 23 x 33 cm. Cierne la harina con el polvo para hornear y la sal.",
+      "Bate los huevos con el azúcar a velocidad alta 6 a 8 minutos, hasta que la mezcla esté pálida, haya triplicado su volumen y al levantar el batidor caiga en un listón que se queda marcado unos segundos encima.",
+      "Incorpora la harina en tres partes con una espátula, con movimientos envolventes de abajo hacia arriba, solo hasta que no se vea harina, para no bajar el aire. Añade la leche y la vainilla de la misma forma.",
+      "Vierte en el molde y hornea 30 a 35 minutos, hasta que esté dorado, regrese al presionarlo con el dedo y un palillo salga limpio. Deja enfriar 20 minutos.",
+      "Mezcla la leche evaporada, la condensada y la leche entera. Pica todo el bizcocho con un tenedor y vierte las leches poco a poco con un cucharón, en tres veces, esperando a que absorba. Tapa y refrigera al menos 6 horas, mejor toda la noche.",
+      "Bate la crema fría con el azúcar glas hasta que forme picos suaves. Cúbrelo y espolvorea canela al servir."
     ],
-    "notas": "Está aún mejor al día siguiente."
+    "notas": "Al principio parecerá demasiada leche: el bizcocho la absorbe toda al reposar en la nevera. Si el bizcocho queda denso, los huevos estaban fríos o se perdió aire al mezclar. Se conserva 4 días en la nevera. Con fresas o duraznos en almíbar encima queda como en las pastelerías."
   },
   "en": {
     "nombre": "Tres leches cake",
-    "intro": "A light sponge cake soaked in evaporated milk, condensed milk and cream, topped with whipped cream.",
+    "intro": "A light sponge cake soaked in evaporated, condensed and whole milk, topped with whipped cream; the Mexican birthday cake.",
     "ingredientes": [
-      "5 eggs",
+      "5 eggs at room temperature",
       "1 cup sugar",
       "1 cup flour",
-      "1 teaspoon baking powder",
-      "1/3 cup milk",
+      "1 1/2 teaspoons baking powder",
+      "1 pinch of salt",
+      "1/3 cup milk for the cake",
       "1 teaspoon vanilla",
-      "1 can evaporated milk",
-      "1 can condensed milk",
-      "1 cup heavy cream",
-      "1 pinch cinnamon"
+      "1 can evaporated milk (360 ml)",
+      "1 can sweetened condensed milk (387 g)",
+      "1/2 cup whole milk for soaking",
+      "1 cup very cold heavy cream",
+      "2 tablespoons powdered sugar",
+      "1 pinch of ground cinnamon"
     ],
     "pasos": [
-      "Beat the eggs with the sugar until tripled in volume.",
-      "Fold in the flour with the baking powder, then the milk and vanilla.",
-      "Bake in a greased pan at 180 °C (350 °F) for 30 to 35 minutes. Let it cool.",
-      "Poke the cake all over with a fork and slowly pour the three milks, mixed, over it.",
-      "Refrigerate at least 4 hours, top with whipped cream and dust with cinnamon."
+      "Heat the oven to 180 °C. Grease and flour a 23 x 33 cm baking pan. Sift the flour with the baking powder and salt.",
+      "Beat the eggs with the sugar on high 6 to 8 minutes, until pale, tripled in volume and the mixture falls from the beater in a ribbon that stays on top for a few seconds.",
+      "Fold in the flour in three parts with a spatula, lifting from the bottom, just until no flour shows, so you do not lose air. Add the milk and vanilla the same way.",
+      "Pour into the pan and bake 30 to 35 minutes, until golden, it springs back when pressed and a toothpick comes out clean. Cool 20 minutes.",
+      "Mix the evaporated, condensed and whole milk. Prick the whole cake with a fork and ladle the milks over slowly, in three rounds, letting it absorb. Cover and refrigerate at least 6 hours, ideally overnight.",
+      "Whip the cold cream with the powdered sugar to soft peaks. Spread over the cake and dust with cinnamon to serve."
     ],
-    "notas": "It's even better the next day."
+    "notas": "At first it will seem like too much milk: the cake absorbs it all as it rests in the fridge. If the cake is dense, the eggs were cold or air was lost while folding. It keeps 4 days in the fridge. Topped with strawberries or canned peaches it looks like a bakery cake."
   }
 }

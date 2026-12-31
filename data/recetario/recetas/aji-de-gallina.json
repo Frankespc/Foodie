@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 40,
+  "prep": 25,
+  "coccion": 45,
   "imagen": "data/recetario/fotos/aji-de-gallina.webp",
   "foto": {
     "autor": "ta@keshi kimi",
@@ -16,58 +16,66 @@
   },
   "es": {
     "nombre": "Ají de gallina",
-    "intro": "Pollo deshebrado en una salsa cremosa de ají amarillo, pan y nueces, con arroz, papa y huevo.",
+    "intro": "Pollo deshebrado en una crema espesa de ají amarillo, pan remojado en leche, nueces y queso; un clásico de Lima, con papa, huevo y arroz.",
     "ingredientes": [
-      "2 pechugas de pollo",
-      "3 ajíes amarillos",
-      "1 cebolla",
-      "2 dientes de ajo",
-      "4 rebanadas de pan de caja",
+      "2 pechugas de pollo con hueso (unos 800 g)",
+      "1.5 litros de agua",
+      "2 cucharaditas de sal para el caldo",
+      "4 rebanadas de pan de caja sin orillas",
       "1 taza de leche evaporada",
-      "50 g de nueces",
-      "50 g de queso parmesano",
+      "3 cucharadas de pasta de ají amarillo",
       "2 cucharadas de aceite",
-      "4 papas cocidas",
+      "1 cebolla picada fina",
+      "2 dientes de ajo picados",
+      "1/2 cucharadita de comino molido",
+      "50 g de nueces",
+      "50 g de queso parmesano rallado",
+      "1/2 cucharadita de sal para la salsa",
+      "4 papas amarillas cocidas",
       "2 huevos cocidos",
-      "2 tazas de arroz cocido",
-      "sal"
+      "8 aceitunas negras",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Cuece las pechugas en agua con sal 20 minutos, deshebra y reserva 1 taza del caldo.",
-      "Remoja el pan en la leche evaporada y licúalo con los ajíes sin semillas, las nueces y el queso.",
-      "Sofríe la cebolla y el ajo picados en el aceite hasta que estén dorados.",
-      "Añade la mezcla licuada y el caldo y cocina 10 minutos, moviendo, hasta que espese.",
-      "Incorpora el pollo y cocina 5 minutos. Ajusta de sal.",
-      "Sirve con arroz, papa en rodajas y huevo cocido."
+      "Cuece el pollo en el agua con la sal a fuego bajo 25 minutos, quitando la espuma, hasta que no esté rosado junto al hueso. Déjalo entibiar en el caldo, deshébralo fino y guarda 1 taza de caldo.",
+      "Remoja el pan en la leche evaporada 5 minutos y licúalo con las nueces hasta tener una pasta lisa.",
+      "Calienta el aceite en una cazuela a fuego medio y cocina la cebolla 8 minutos, moviendo, hasta que esté suave y dorada clara. Añade el ajo, el comino y la pasta de ají y cocina 3 minutos más, hasta que huela intenso y el aceite tome color amarillo.",
+      "Agrega la pasta de pan y el caldo reservado y cocina a fuego bajo 8 minutos, moviendo sin parar porque se pega, hasta que espese como una crema que cubre la cuchara.",
+      "Añade el pollo, el queso y la sal y cocina 3 minutos más. Si queda muy espeso, afloja con un poco de caldo. Prueba de sal.",
+      "Sirve sobre las papas en rodajas, con medio huevo, aceitunas y arroz blanco al lado."
     ],
-    "notas": "Si la salsa queda muy espesa, aclárala con más caldo."
+    "notas": "La pasta de ají amarillo se compra en tiendas latinas; da color y un picor suave y afrutado. Si no la consigues, licúa 1 chile güero sin semillas con 1/2 cucharadita de cúrcuma, aunque no sabe igual. Se conserva 3 días en la nevera; al recalentar, añade un poco de leche."
   },
   "en": {
     "nombre": "Aji de gallina",
-    "intro": "Shredded chicken in a creamy yellow chili, bread and walnut sauce, with rice, potato and egg.",
+    "intro": "Shredded chicken in a thick cream of yellow aji pepper, milk-soaked bread, walnuts and cheese; a Lima classic, with potato, egg and rice.",
     "ingredientes": [
-      "2 chicken breasts",
-      "3 aji amarillo peppers",
-      "1 onion",
-      "2 garlic cloves",
-      "4 slices sandwich bread",
+      "2 bone-in chicken breasts (about 800 g)",
+      "1.5 liters water",
+      "2 teaspoons salt for the broth",
+      "4 slices sandwich bread, crusts removed",
       "1 cup evaporated milk",
-      "50 g walnuts",
-      "50 g parmesan",
+      "3 tablespoons aji amarillo paste",
       "2 tablespoons oil",
-      "4 cooked potatoes",
+      "1 onion, finely chopped",
+      "2 garlic cloves, chopped",
+      "1/2 teaspoon ground cumin",
+      "50 g walnuts",
+      "50 g grated parmesan",
+      "1/2 teaspoon salt for the sauce",
+      "4 cooked yellow potatoes",
       "2 hard-boiled eggs",
-      "2 cups cooked rice",
-      "salt"
+      "8 black olives",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Simmer the chicken breasts in salted water for 20 minutes, shred and save 1 cup of the broth.",
-      "Soak the bread in the evaporated milk and blend it with the seeded peppers, walnuts and cheese.",
-      "Sauté the chopped onion and garlic in the oil until golden.",
-      "Add the blended mixture and the broth and cook for 10 minutes, stirring, until thick.",
-      "Stir in the chicken and cook 5 minutes. Season with salt.",
-      "Serve with rice, sliced potato and hard-boiled egg."
+      "Simmer the chicken in the water with the salt over low heat 25 minutes, skimming, until no longer pink near the bone. Let it cool in the broth, shred finely and save 1 cup broth.",
+      "Soak the bread in the evaporated milk 5 minutes and blend with the walnuts into a smooth paste.",
+      "Heat the oil in a pot over medium heat and cook the onion 8 minutes, stirring, until soft and light golden. Add the garlic, cumin and aji paste and cook 3 more minutes, until fragrant and the oil turns yellow.",
+      "Add the bread paste and the reserved broth and cook over low heat 8 minutes, stirring constantly as it sticks, until thick like a cream that coats the spoon.",
+      "Add the chicken, cheese and salt and cook 3 more minutes. If too thick, loosen with a little broth. Taste for salt.",
+      "Serve over sliced potatoes, with half an egg, olives and white rice alongside."
     ],
-    "notas": "If the sauce gets too thick, loosen it with more broth."
+    "notas": "Aji amarillo paste is sold in Latin stores; it adds color and a mild, fruity heat. Without it, blend 1 seeded güero chile with 1/2 teaspoon turmeric, though it is not the same. It keeps 3 days in the fridge; add a little milk when reheating."
   }
 }

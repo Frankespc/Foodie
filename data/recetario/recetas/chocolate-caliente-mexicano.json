@@ -17,34 +17,38 @@
   },
   "es": {
     "nombre": "Chocolate caliente mexicano",
-    "intro": "Chocolate de mesa batido en leche con canela hasta que hace espuma.",
+    "intro": "Leche caliente con chocolate de mesa y canela, batida con molinillo hasta formar mucha espuma; se acompaña con pan dulce.",
     "ingredientes": [
-      "4 tazas de leche",
-      "120 g de chocolate de mesa",
-      "1 raja de canela"
+      "1 litro de leche entera",
+      "2 tabletas de chocolate de mesa (unos 180 g)",
+      "1 raja de canela de 10 cm",
+      "1 pizca de sal"
     ],
     "pasos": [
-      "Calienta la leche con la canela sin que hierva.",
-      "Añade el chocolate en trozos y mueve hasta que se derrita.",
-      "Bátelo con molinillo o batidor hasta que haga espuma.",
-      "Sirve caliente."
+      "Pon la leche, la canela y la sal en una olla a fuego medio. Caliéntala hasta que salgan burbujitas en la orilla y humee, unos 6 minutos, sin dejar que hierva: si hierve, se forma nata y puede derramarse.",
+      "Mientras, parte las tabletas de chocolate en trozos pequeños con un cuchillo, para que se derritan rápido y parejo.",
+      "Baja el fuego al mínimo, añade el chocolate y mueve 2 a 3 minutos, hasta que se disuelva por completo y no quede nada pegado en el fondo.",
+      "Saca la canela. Bate con el molinillo girándolo entre las palmas de las manos, o con un batidor de globo, 1 a 2 minutos, hasta que se forme una capa gruesa de espuma.",
+      "Sirve de inmediato en tazas, con la espuma encima."
     ],
-    "notas": "Acompaña con pan dulce."
+    "notas": "El chocolate de mesa ya trae azúcar y canela: prueba antes de añadir más azúcar. Con 1 tableta por litro queda más ligero, como el de las fondas. Con agua en lugar de leche es el chocolate tradicional de Oaxaca, más intenso. Si no tienes molinillo, licúa 10 segundos con cuidado, con la tapa sujeta con un trapo."
   },
   "en": {
     "nombre": "Mexican hot chocolate",
-    "intro": "Mexican chocolate whisked into milk with cinnamon until foamy.",
+    "intro": "Hot milk with Mexican table chocolate and cinnamon, whisked with a molinillo until very frothy; served with pan dulce.",
     "ingredientes": [
-      "4 cups milk",
-      "120 g Mexican chocolate",
-      "1 cinnamon stick"
+      "1 liter whole milk",
+      "2 tablets Mexican table chocolate (about 180 g)",
+      "1 cinnamon stick, 10 cm",
+      "1 pinch of salt"
     ],
     "pasos": [
-      "Heat the milk with the cinnamon without boiling.",
-      "Add the chocolate in pieces and stir until melted.",
-      "Whisk with a molinillo or whisk until foamy.",
-      "Serve hot."
+      "Put the milk, cinnamon and salt in a pot over medium heat. Heat until small bubbles appear at the edge and it steams, about 6 minutes, without letting it boil: if it boils, a skin forms and it can spill over.",
+      "Meanwhile, chop the chocolate tablets into small pieces with a knife so they melt quickly and evenly.",
+      "Lower the heat to minimum, add the chocolate and stir 2 to 3 minutes, until fully dissolved and nothing sticks to the bottom.",
+      "Remove the cinnamon. Whisk with the molinillo by rolling it between your palms, or with a balloon whisk, 1 to 2 minutes, until a thick layer of foam forms.",
+      "Serve right away in cups, with the foam on top."
     ],
-    "notas": "Serve with Mexican sweet bread."
+    "notas": "Table chocolate already has sugar and cinnamon: taste before adding more sugar. With 1 tablet per liter it is lighter, like in diners. Made with water instead of milk it is Oaxaca's traditional, more intense chocolate. Without a molinillo, blend 10 seconds carefully, holding the lid down with a towel."
   }
 }

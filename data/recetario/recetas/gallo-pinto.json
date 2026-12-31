@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/gallo-pinto.webp",
   "foto": {
     "autor": "Legendre17",
@@ -16,50 +16,56 @@
   },
   "es": {
     "nombre": "Gallo pinto",
-    "intro": "Arroz y frijoles negros salteados con cebolla, pimiento y cilantro: el desayuno de Costa Rica y Nicaragua.",
+    "intro": "Arroz y frijoles negros salteados con cebolla, pimiento, ajo, cilantro y salsa inglesa, con huevo frito; el desayuno de Costa Rica y Nicaragua.",
     "ingredientes": [
-      "2 tazas de arroz cocido",
+      "2 tazas de arroz blanco cocido del día anterior",
       "2 tazas de frijoles negros cocidos",
-      "1/2 cebolla",
-      "1/2 pimiento rojo",
-      "2 dientes de ajo",
-      "1 manojo de cilantro",
+      "1/2 taza del caldo de los frijoles",
       "2 cucharadas de aceite",
-      "2 cucharadas de salsa inglesa",
-      "sal",
-      "4 huevos"
+      "1/2 cebolla picada fina",
+      "1/2 pimiento rojo picado fino",
+      "2 dientes de ajo picados",
+      "2 cucharadas de salsa inglesa (o salsa Lizano)",
+      "1/2 cucharadita de sal",
+      "1/2 taza de cilantro picado",
+      "4 huevos",
+      "1/4 de cucharadita de sal para los huevos"
     ],
     "pasos": [
-      "Sofríe la cebolla, el pimiento y el ajo picados en el aceite durante 5 minutos.",
-      "Añade los frijoles con un poco de su caldo y cocina 3 minutos.",
-      "Incorpora el arroz y mezcla con cuidado hasta que tome color.",
-      "Agrega la salsa inglesa, el cilantro picado y sal.",
-      "Sirve con huevos fritos o revueltos."
+      "Calienta el aceite en una sartén grande a fuego medio. Cocina la cebolla y el pimiento 5 minutos, hasta que estén suaves; añade el ajo 1 minuto más.",
+      "Agrega los frijoles con el caldo y la salsa inglesa y cocina 3 a 4 minutos, hasta que el caldo se reduzca a la mitad y se ponga oscuro.",
+      "Añade el arroz y mezcla con una pala, de abajo hacia arriba, hasta que todos los granos se tiñan de café. Usa arroz frío del día anterior: el recién hecho se apelmaza.",
+      "Cocina 5 minutos a fuego medio, moviendo de vez en cuando, hasta que esté caliente y algo tostado por debajo. Añade la sal y el cilantro y prueba.",
+      "Fríe los huevos en otra sartén a fuego medio-bajo 3 a 4 minutos, hasta que la clara esté cuajada y la yema todavía suave. Sálalos.",
+      "Sirve el gallo pinto con un huevo encima, y si quieres con plátano maduro frito, crema y tortillas."
     ],
-    "notas": "Sale mejor con arroz y frijoles del día anterior."
+    "notas": "La salsa Lizano es la de Costa Rica: es más dulce y especiada que la inglesa. En Nicaragua se hace con frijol rojo. Se conserva 3 días en la nevera y se recalienta en la sartén. La proporción tradicional es la misma cantidad de arroz que de frijoles."
   },
   "en": {
     "nombre": "Gallo pinto",
-    "intro": "Rice and black beans sautéed with onion, bell pepper and cilantro: the breakfast of Costa Rica and Nicaragua.",
+    "intro": "Rice and black beans sautéed with onion, pepper, garlic, cilantro and Worcestershire, with a fried egg; the breakfast of Costa Rica and Nicaragua.",
     "ingredientes": [
-      "2 cups cooked rice",
+      "2 cups day-old cooked white rice",
       "2 cups cooked black beans",
-      "1/2 onion",
-      "1/2 red bell pepper",
-      "2 garlic cloves",
-      "1 bunch cilantro",
+      "1/2 cup bean broth",
       "2 tablespoons oil",
-      "2 tablespoons Worcestershire sauce",
-      "salt",
-      "4 eggs"
+      "1/2 onion, finely chopped",
+      "1/2 red bell pepper, finely chopped",
+      "2 garlic cloves, chopped",
+      "2 tablespoons Worcestershire sauce (or Lizano sauce)",
+      "1/2 teaspoon salt",
+      "1/2 cup chopped cilantro",
+      "4 eggs",
+      "1/4 teaspoon salt for the eggs"
     ],
     "pasos": [
-      "Sauté the chopped onion, pepper and garlic in the oil for 5 minutes.",
-      "Add the beans with a little of their liquid and cook 3 minutes.",
-      "Fold in the rice gently until it takes on color.",
-      "Add the Worcestershire sauce, chopped cilantro and salt.",
-      "Serve with fried or scrambled eggs."
+      "Heat the oil in a large skillet over medium heat. Cook the onion and pepper 5 minutes, until soft; add the garlic 1 more minute.",
+      "Add the beans with their broth and the Worcestershire and cook 3 to 4 minutes, until the broth reduces by half and darkens.",
+      "Add the rice and fold with a spatula, from the bottom up, until every grain is tinted brown. Use cold day-old rice: freshly cooked rice clumps.",
+      "Cook 5 minutes over medium heat, stirring now and then, until hot and a little toasted underneath. Add the salt and cilantro and taste.",
+      "Fry the eggs in another skillet over medium-low heat 3 to 4 minutes, until the whites are set and the yolks still soft. Salt them.",
+      "Serve the gallo pinto with an egg on top, and if you like with fried ripe plantain, crema and tortillas."
     ],
-    "notas": "Day-old rice and beans work best."
+    "notas": "Lizano sauce is Costa Rica's: sweeter and spicier than Worcestershire. In Nicaragua it is made with red beans. It keeps 3 days in the fridge and reheats in the skillet. The traditional ratio is equal parts rice and beans."
   }
 }

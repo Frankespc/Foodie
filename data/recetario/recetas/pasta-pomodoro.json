@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 5,
-  "coccion": 20,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/pasta-pomodoro.webp",
   "foto": {
     "autor": "10Rosso",
@@ -17,44 +17,50 @@
   },
   "es": {
     "nombre": "Pasta al pomodoro",
-    "intro": "Pasta con una salsa sencilla de jitomate, ajo, aceite de oliva y albahaca fresca.",
+    "intro": "Pasta en una salsa sencilla de jitomate cocido con ajo, aceite de oliva y albahaca, terminada con parmesano; el clásico italiano de todos los días.",
     "ingredientes": [
-      "400 g de pasta corta",
-      "800 g de jitomate triturado",
-      "3 dientes de ajo",
-      "4 cucharadas de aceite de oliva",
-      "1 manojo de albahaca",
-      "50 g de queso parmesano",
-      "sal"
+      "400 g de pasta corta (penne o rigatoni)",
+      "1 cucharada de sal gruesa para el agua",
+      "4 cucharadas de aceite de oliva extra virgen",
+      "3 dientes de ajo en láminas",
+      "1 pizca de chile en hojuelas (opcional)",
+      "800 g de jitomate triturado o pelado de lata",
+      "3/4 de cucharadita de sal para la salsa",
+      "1 manojo de albahaca fresca",
+      "50 g de queso parmesano rallado"
     ],
     "pasos": [
-      "Calienta el aceite a fuego bajo y dora ligeramente el ajo laminado, sin que se queme.",
-      "Añade el jitomate y sal y cocina 15 minutos a fuego medio.",
-      "Mientras, cuece la pasta en agua con sal hasta que esté al dente.",
-      "Escúrrela y mézclala con la salsa y las hojas de albahaca troceadas.",
-      "Sirve con parmesano rallado y un chorrito de aceite."
+      "Pon a calentar 4 litros de agua para la pasta.",
+      "En una sartén amplia, calienta el aceite con el ajo a fuego medio-bajo, partiendo de frío. Cocina 2 a 3 minutos, hasta que el ajo esté dorado claro y huela; si se dora oscuro, amarga: empieza de nuevo. Añade el chile.",
+      "Vierte el jitomate (salpica) y la sal. Cocina a fuego medio 15 a 20 minutos, moviendo de vez en cuando, hasta que la salsa espese, cambie a un rojo más oscuro y el aceite se vea en la superficie.",
+      "Mientras, añade la sal gruesa al agua hirviendo y cuece la pasta 1 minuto menos de lo que indica el paquete. Guarda 1 taza del agua de cocción y escurre.",
+      "Pasa la pasta a la sartén con la salsa, añade 1/4 de taza del agua de cocción y mezcla a fuego medio 1 a 2 minutos, hasta que la salsa se adhiera a la pasta y brille. Si se seca, añade más agua.",
+      "Apaga, añade la albahaca en hojas rotas con las manos y sirve con parmesano y un chorrito de aceite crudo."
     ],
-    "notas": "Una pizca de azúcar corrige la acidez si el jitomate está muy ácido."
+    "notas": "El agua de cocción tiene almidón y es lo que une la salsa con la pasta: no la tires. Los jitomates pelados de lata, aplastados con la mano, suelen dar mejor salsa que los frescos fuera de temporada. La salsa sola se conserva 5 días en la nevera y 3 meses congelada."
   },
   "en": {
     "nombre": "Pasta al pomodoro",
-    "intro": "Pasta in a simple sauce of tomato, garlic, olive oil and fresh basil.",
+    "intro": "Pasta in a simple sauce of cooked tomato with garlic, olive oil and basil, finished with parmesan; the everyday Italian classic.",
     "ingredientes": [
-      "400 g short pasta",
-      "800 g crushed tomatoes",
-      "3 garlic cloves",
-      "4 tablespoons olive oil",
-      "1 bunch basil",
-      "50 g parmesan",
-      "salt"
+      "400 g short pasta (penne or rigatoni)",
+      "1 tablespoon coarse salt for the water",
+      "4 tablespoons extra-virgin olive oil",
+      "3 garlic cloves, sliced",
+      "1 pinch of chili flakes (optional)",
+      "800 g crushed or whole canned tomatoes",
+      "3/4 teaspoon salt for the sauce",
+      "1 bunch fresh basil",
+      "50 g grated parmesan"
     ],
     "pasos": [
-      "Warm the oil over low heat and gently cook the sliced garlic without letting it burn.",
-      "Add the tomatoes and salt and cook for 15 minutes over medium heat.",
-      "Meanwhile, cook the pasta in salted water until al dente.",
-      "Drain and toss with the sauce and torn basil leaves.",
-      "Serve with grated parmesan and a drizzle of oil."
+      "Bring 4 liters of water to a boil for the pasta.",
+      "In a wide skillet, heat the oil with the garlic over medium-low heat, starting cold. Cook 2 to 3 minutes, until the garlic is light golden and fragrant; if it browns dark, it is bitter: start over. Add the chili.",
+      "Pour in the tomato (it spatters) and the salt. Cook over medium heat 15 to 20 minutes, stirring now and then, until the sauce thickens, turns deeper red and oil shows on the surface.",
+      "Meanwhile, add the coarse salt to the boiling water and cook the pasta 1 minute less than the package says. Save 1 cup cooking water and drain.",
+      "Transfer the pasta to the skillet with the sauce, add 1/4 cup cooking water and toss over medium heat 1 to 2 minutes, until the sauce clings to the pasta and looks glossy. If it dries, add more water.",
+      "Turn off, tear in the basil by hand and serve with parmesan and a drizzle of raw oil."
     ],
-    "notas": "A pinch of sugar balances very acidic tomatoes."
+    "notas": "The starchy cooking water is what binds the sauce to the pasta: do not throw it out. Canned whole tomatoes, crushed by hand, often make better sauce than out-of-season fresh ones. The sauce alone keeps 5 days in the fridge and 3 months frozen."
   }
 }

@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 10,
-  "coccion": 10,
+  "prep": 15,
+  "coccion": 12,
   "imagen": "data/recetario/fotos/molletes.webp",
   "foto": {
     "autor": "Locker233",
@@ -17,48 +17,52 @@
   },
   "es": {
     "nombre": "Molletes",
-    "intro": "Bolillos abiertos con frijoles refritos y queso gratinado, coronados con pico de gallo.",
+    "intro": "Bolillos abiertos untados con frijoles refritos y gratinados con queso, coronados con pico de gallo; el desayuno o la cena rápida de las cafeterías.",
     "ingredientes": [
       "4 bolillos",
+      "2 cucharadas de mantequilla",
       "1 taza de frijoles refritos",
-      "200 g de queso manchego",
-      "2 jitomates",
-      "1/4 de cebolla",
+      "200 g de queso manchego o Chihuahua rallado",
+      "2 jitomates sin semillas",
+      "1/4 de cebolla blanca",
       "1 chile serrano",
       "2 cucharadas de cilantro picado",
-      "1 limón",
-      "sal"
+      "1 cucharada de jugo de limón",
+      "1/4 de cucharadita de sal"
     ],
     "pasos": [
-      "Calienta el horno a 200 °C.",
-      "Corta los bolillos a lo largo y úntalos con los frijoles.",
-      "Cúbrelos con el queso rallado y hornea 8 a 10 minutos, hasta que se gratine.",
-      "Pica el jitomate, la cebolla, el chile y el cilantro, y mézclalos con el jugo del limón y sal.",
-      "Sirve los molletes con el pico de gallo encima."
+      "Calienta el horno a 200 °C. Corta los bolillos a lo largo y quita un poco de migajón del centro para que quepa más relleno.",
+      "Unta el pan con la mantequilla y tuéstalo en una charola 4 minutos, hasta que las orillas estén apenas doradas. Así no se humedece con los frijoles.",
+      "Calienta los frijoles para que se unten con facilidad y extiende una capa generosa sobre cada mitad, hasta las orillas.",
+      "Cubre con el queso y hornea 6 a 8 minutos, hasta que el queso se derrita y tenga manchas doradas.",
+      "Mientras, pica muy fino el jitomate, la cebolla, el chile y el cilantro y mézclalos con el limón y la sal.",
+      "Sirve los molletes calientes con el pico de gallo encima."
     ],
-    "notas": "Con chorizo dorado entre los frijoles y el queso quedan aún mejor."
+    "notas": "Si los frijoles están muy espesos, añade un poco de agua al calentarlos. Con chorizo frito sobre los frijoles quedan muy completos. En el horno tostador o en una sartén tapada a fuego bajo también funcionan. La versión dulce lleva mantequilla, azúcar y canela."
   },
   "en": {
     "nombre": "Molletes",
-    "intro": "Open-faced rolls with refried beans and melted cheese, topped with pico de gallo.",
+    "intro": "Split bolillo rolls spread with refried beans and broiled with cheese, topped with pico de gallo; the quick breakfast or supper of Mexican coffee shops.",
     "ingredientes": [
       "4 bolillo rolls",
+      "2 tablespoons butter",
       "1 cup refried beans",
-      "200 g manchego cheese",
-      "2 tomatoes",
-      "1/4 onion",
+      "200 g manchego or Chihuahua cheese, grated",
+      "2 seeded tomatoes",
+      "1/4 white onion",
       "1 serrano chile",
       "2 tablespoons chopped cilantro",
-      "1 lime",
-      "salt"
+      "1 tablespoon lime juice",
+      "1/4 teaspoon salt"
     ],
     "pasos": [
-      "Heat the oven to 200 °C (400 °F).",
-      "Split the rolls lengthwise and spread with the beans.",
-      "Top with the grated cheese and bake 8 to 10 minutes, until melted.",
-      "Chop the tomato, onion, chile and cilantro, and mix with the lime juice and salt.",
-      "Serve the molletes topped with the pico de gallo."
+      "Heat the oven to 200 °C. Split the rolls lengthwise and pull out a little of the soft crumb to fit more filling.",
+      "Spread the bread with the butter and toast on a sheet 4 minutes, until the edges are barely golden. This keeps the beans from making it soggy.",
+      "Warm the beans so they spread easily and spread a generous layer on each half, to the edges.",
+      "Cover with the cheese and bake 6 to 8 minutes, until the cheese melts and has golden spots.",
+      "Meanwhile, finely chop the tomato, onion, chile and cilantro and mix with the lime and salt.",
+      "Serve the molletes hot with the pico de gallo on top."
     ],
-    "notas": "Add browned chorizo between the beans and cheese for an extra treat."
+    "notas": "If the beans are very thick, add a little water when heating. Fried chorizo over the beans makes them heartier. A toaster oven or a covered skillet over low heat also works. The sweet version has butter, sugar and cinnamon."
   }
 }

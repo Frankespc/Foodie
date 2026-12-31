@@ -17,52 +17,64 @@
   },
   "es": {
     "nombre": "Ropa vieja",
-    "intro": "Falda de res cocida a fuego lento y deshebrada en salsa de jitomate con pimientos y cebolla, al estilo cubano.",
+    "intro": "Falda de res cocida hasta deshebrarse y guisada en un sofrito de pimientos, cebolla, ajo, tomate y comino; el plato nacional de Cuba.",
     "ingredientes": [
       "1 kg de falda de res",
-      "1 cebolla",
-      "1 pimiento rojo",
-      "1 pimiento verde",
-      "4 dientes de ajo",
-      "1 lata de puré de tomate",
-      "1/2 taza de vino blanco",
-      "1 cucharadita de comino",
+      "2 litros de agua",
       "1 hoja de laurel",
+      "1 1/2 cucharaditas de sal para la carne",
       "3 cucharadas de aceite",
-      "sal"
+      "1 cebolla en tiras",
+      "1 pimiento rojo en tiras",
+      "1 pimiento verde en tiras",
+      "4 dientes de ajo picados",
+      "1 cucharadita de comino molido",
+      "1 cucharadita de orégano seco",
+      "1/2 taza de vino blanco seco",
+      "1 lata de puré de tomate (unos 400 g)",
+      "1/2 cucharadita de sal para el guiso",
+      "1/4 de taza de aceitunas verdes (opcional)",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Cuece la carne en agua con sal y laurel durante 2 horas, hasta que se deshaga. Deshébrala y reserva 1 taza del caldo.",
-      "Sofríe la cebolla, los pimientos en tiras y el ajo en el aceite durante 8 minutos.",
-      "Añade el puré de tomate, el vino, el comino y el caldo reservado. Cocina 10 minutos.",
-      "Incorpora la carne y cocina 10 minutos más a fuego bajo. Ajusta de sal.",
-      "Sirve con arroz blanco, frijoles negros y plátano frito."
+      "Pon la carne en una olla con el agua, el laurel y la sal. Cuando hierva, quita la espuma, baja el fuego, tapa y cocina 1 hora y 30 minutos a 2 horas, hasta que la carne se separe en hebras al jalarla con dos tenedores. En olla exprés, 45 minutos.",
+      "Saca la carne, guarda 1 taza del caldo y deja que se entibie. Deshébrala a lo largo de la fibra en tiras finas, como trapos viejos (de ahí su nombre).",
+      "Calienta el aceite en una sartén amplia a fuego medio y cocina la cebolla y los pimientos 8 a 10 minutos, hasta que estén suaves y dulces. Añade el ajo, el comino y el orégano y mueve 1 minuto.",
+      "Vierte el vino y cocina 2 minutos, hasta que se reduzca a la mitad. Añade el puré de tomate, la sal y el caldo reservado, y cocina 5 minutos.",
+      "Agrega la carne deshebrada y las aceitunas, mezcla y cocina a fuego bajo 15 a 20 minutos, moviendo de vez en cuando, hasta que la carne absorba la salsa y quede jugosa pero no caldosa. Prueba de sal.",
+      "Sirve con arroz blanco, frijoles negros y plátano maduro frito."
     ],
-    "notas": "En olla de presión, la carne queda lista en 40 minutos."
+    "notas": "La falda es el corte ideal porque se deshebra en tiras largas; el chambarete también sirve. Está mejor al día siguiente; se conserva 4 días en la nevera y 3 meses congelada. El caldo que sobra es una buena base para sopa."
   },
   "en": {
     "nombre": "Ropa vieja",
-    "intro": "Cuban-style beef flank, slow-cooked and shredded in a tomato sauce with peppers and onion.",
+    "intro": "Flank steak simmered until it shreds and stewed in a sofrito of peppers, onion, garlic, tomato and cumin; the national dish of Cuba.",
     "ingredientes": [
-      "1 kg beef flank",
-      "1 onion",
-      "1 red bell pepper",
-      "1 green bell pepper",
-      "4 garlic cloves",
-      "1 can tomato puree",
-      "1/2 cup white wine",
-      "1 teaspoon cumin",
+      "1 kg flank steak",
+      "2 liters water",
       "1 bay leaf",
+      "1 1/2 teaspoons salt for the meat",
       "3 tablespoons oil",
-      "salt"
+      "1 onion, in strips",
+      "1 red bell pepper, in strips",
+      "1 green bell pepper, in strips",
+      "4 garlic cloves, chopped",
+      "1 teaspoon ground cumin",
+      "1 teaspoon dried oregano",
+      "1/2 cup dry white wine",
+      "1 can tomato purée (about 400 g)",
+      "1/2 teaspoon salt for the stew",
+      "1/4 cup green olives (optional)",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Simmer the beef in salted water with the bay leaf for 2 hours, until tender. Shred it and save 1 cup of broth.",
-      "Sauté the onion, pepper strips and garlic in the oil for 8 minutes.",
-      "Add the tomato puree, wine, cumin and reserved broth. Cook 10 minutes.",
-      "Stir in the beef and simmer 10 more minutes. Season with salt.",
-      "Serve with white rice, black beans and fried plantains."
+      "Put the meat in a pot with the water, bay leaf and salt. Once boiling, skim, lower the heat, cover and cook 1 hour 30 minutes to 2 hours, until the meat pulls into shreds with two forks. In a pressure cooker, 45 minutes.",
+      "Remove the meat, save 1 cup of the broth and let it cool slightly. Shred along the grain into thin strips, like old rags (hence the name).",
+      "Heat the oil in a wide skillet over medium heat and cook the onion and peppers 8 to 10 minutes, until soft and sweet. Add the garlic, cumin and oregano and stir 1 minute.",
+      "Pour in the wine and cook 2 minutes, until reduced by half. Add the tomato purée, salt and reserved broth and cook 5 minutes.",
+      "Add the shredded meat and olives, mix and cook over low heat 15 to 20 minutes, stirring now and then, until the meat absorbs the sauce and is juicy but not soupy. Taste for salt.",
+      "Serve with white rice, black beans and fried ripe plantain."
     ],
-    "notas": "In a pressure cooker, the beef is ready in 40 minutes."
+    "notas": "Flank is ideal because it shreds into long strips; shank also works. It is better the next day; it keeps 4 days in the fridge and 3 months frozen. Leftover broth makes a good soup base."
   }
 }

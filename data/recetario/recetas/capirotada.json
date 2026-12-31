@@ -2,60 +2,69 @@
   "id": "capirotada",
   "cocina": "mexicana",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 8,
-  "prep": 20,
-  "coccion": 40,
+  "prep": 25,
+  "coccion": 45,
   "imagen": "data/recetario/fotos/capirotada.webp",
   "foto": {
     "autor": "Alejandro Lugo",
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Capirotada,_Postre.jpg"
   },
+  "reposo": 30,
   "es": {
     "nombre": "Capirotada",
-    "intro": "Pudín de pan bañado en miel de piloncillo con canela, pasas, cacahuates y queso; postre de Cuaresma.",
+    "intro": "Pan duro bañado en miel de piloncillo con canela y clavo, en capas con pasas, cacahuates y queso, horneado; el postre de la Cuaresma.",
     "ingredientes": [
-      "1 bolillo duro grande o 4 pequeños",
-      "200 g de piloncillo",
-      "2 tazas de agua",
-      "1 raja de canela",
+      "4 bolillos del día anterior (unos 300 g)",
+      "4 cucharadas de mantequilla derretida",
+      "250 g de piloncillo",
+      "3 tazas de agua",
+      "1 raja de canela de 10 cm",
       "3 clavos de olor",
       "1/2 taza de pasas",
-      "1/2 taza de cacahuates",
-      "150 g de queso añejo o Chihuahua",
-      "3 cucharadas de mantequilla"
+      "1/2 taza de cacahuates pelados",
+      "1/4 de taza de nuez picada",
+      "150 g de queso añejo o Chihuahua rallado",
+      "1 plátano macho maduro en rodajas (opcional)"
     ],
     "pasos": [
-      "Corta el pan en rebanadas y tuéstalas con la mantequilla.",
-      "Hierve el agua con el piloncillo, la canela y los clavos 10 minutos para hacer la miel.",
-      "En un refractario, alterna capas de pan, pasas, cacahuates y queso.",
-      "Baña con la miel colada.",
-      "Hornea a 180 °C 25 minutos, tapado."
+      "Calienta el horno a 180 °C. Corta los bolillos en rebanadas de 1.5 cm, barnízalas por ambos lados con la mantequilla y tuéstalas en una charola 8 a 10 minutos, volteándolas a la mitad, hasta que estén doradas y secas. Así absorben la miel sin deshacerse.",
+      "Mientras, pon el agua, el piloncillo, la canela y los clavos en una olla y hierve a fuego medio 10 a 12 minutos, hasta que el piloncillo se disuelva y la miel espese un poco, como un jarabe ligero. Cuélala.",
+      "Engrasa un refractario de unos 20 x 30 cm. Acomoda una capa de pan, y encima reparte un tercio de las pasas, los cacahuates, la nuez, el plátano y el queso.",
+      "Repite hasta formar tres capas, terminando con queso.",
+      "Vierte la miel caliente poco a poco sobre todo el refractario, para que todo el pan se moje por igual. Deja reposar 10 minutos para que la absorba.",
+      "Tapa con papel aluminio y hornea 20 minutos; destapa y hornea 10 minutos más, hasta que el queso se derrita y las orillas burbujeen. Deja reposar 20 minutos antes de servir."
     ],
-    "notas": "Se come tibia o fría."
+    "notas": "Usa pan duro: el fresco se deshace con la miel. Se come tibia o fría, y al día siguiente está aún mejor. Se conserva 4 días en la nevera, tapada. En el norte se le añaden grageas de colores encima; hay quien añade jitomate y cebolla a la miel, como en la receta antigua."
   },
   "en": {
     "nombre": "Capirotada (Mexican bread pudding)",
-    "intro": "Bread pudding soaked in piloncillo syrup with cinnamon, raisins, peanuts and cheese; a Lenten dessert.",
+    "intro": "Stale bread soaked in piloncillo syrup with cinnamon and clove, layered with raisins, peanuts and cheese, then baked; the Lenten dessert.",
     "ingredientes": [
-      "1 large or 4 small stale bolillo rolls",
-      "200 g piloncillo",
-      "2 cups water",
-      "1 cinnamon stick",
-      "3 whole cloves",
+      "4 day-old bolillo rolls (about 300 g)",
+      "4 tablespoons melted butter",
+      "250 g piloncillo",
+      "3 cups water",
+      "1 cinnamon stick, 10 cm",
+      "3 cloves",
       "1/2 cup raisins",
-      "1/2 cup peanuts",
-      "150 g aged or Chihuahua cheese",
-      "3 tablespoons butter"
+      "1/2 cup shelled peanuts",
+      "1/4 cup chopped walnuts",
+      "150 g añejo or Chihuahua cheese, grated",
+      "1 ripe plantain, sliced (optional)"
     ],
     "pasos": [
-      "Slice the bread and toast the slices in the butter.",
-      "Boil the water with the piloncillo, cinnamon and cloves for 10 minutes to make the syrup.",
-      "In a baking dish, layer bread, raisins, peanuts and cheese.",
-      "Pour the strained syrup over.",
-      "Bake covered at 180 °C (350 °F) for 25 minutes."
+      "Heat the oven to 180 °C. Cut the rolls into 1.5 cm slices, brush both sides with the butter and toast on a sheet 8 to 10 minutes, turning halfway, until golden and dry. This way they absorb the syrup without falling apart.",
+      "Meanwhile, put the water, piloncillo, cinnamon and cloves in a pot and boil over medium heat 10 to 12 minutes, until the piloncillo dissolves and the syrup thickens slightly, like a light syrup. Strain it.",
+      "Grease a baking dish of about 20 x 30 cm. Lay down a layer of bread, then scatter a third of the raisins, peanuts, walnuts, plantain and cheese.",
+      "Repeat to make three layers, ending with cheese.",
+      "Pour the hot syrup slowly over the whole dish so all the bread is soaked evenly. Let it stand 10 minutes to absorb.",
+      "Cover with foil and bake 20 minutes; uncover and bake 10 more minutes, until the cheese melts and the edges bubble. Let it rest 20 minutes before serving."
     ],
-    "notas": "Eat it warm or cold."
+    "notas": "Use stale bread: fresh bread dissolves in the syrup. It is eaten warm or cold, and it is even better the next day. It keeps 4 days in the fridge, covered. In northern Mexico it is topped with colored sprinkles; some add tomato and onion to the syrup, as in the old recipe."
   }
 }

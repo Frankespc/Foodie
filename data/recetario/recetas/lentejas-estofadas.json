@@ -7,7 +7,7 @@
   ],
   "porciones": 6,
   "prep": 15,
-  "coccion": 45,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/lentejas-estofadas.webp",
   "foto": {
     "autor": "Horacio Cambeiro",
@@ -16,52 +16,58 @@
   },
   "es": {
     "nombre": "Lentejas estofadas",
-    "intro": "Lentejas guisadas con chorizo, zanahoria, papa y pimentón: un plato de cuchara reconfortante.",
+    "intro": "Lentejas guisadas con chorizo, zanahoria, papa y un sofrito con pimentón; el plato de cuchara de las casas españolas.",
     "ingredientes": [
-      "400 g de lentejas",
-      "150 g de chorizo",
-      "1 cebolla",
-      "2 zanahorias",
-      "2 papas",
-      "2 dientes de ajo",
-      "1 jitomate",
-      "1 cucharadita de pimentón",
-      "1 hoja de laurel",
+      "400 g de lentejas pardinas",
+      "150 g de chorizo español en rodajas",
       "2 cucharadas de aceite de oliva",
-      "sal"
+      "1 cebolla picada",
+      "1 pimiento verde picado",
+      "2 dientes de ajo picados",
+      "1 jitomate rallado",
+      "1 cucharadita de páprika dulce",
+      "2 zanahorias en rodajas",
+      "2 papas en trozos",
+      "1 hoja de laurel",
+      "1.5 litros de agua o caldo",
+      "1 1/2 cucharaditas de sal"
     ],
     "pasos": [
-      "Enjuaga las lentejas.",
-      "Sofríe la cebolla, el ajo y el chorizo picados en el aceite durante 5 minutos.",
-      "Añade el jitomate rallado y el pimentón y cocina 2 minutos.",
-      "Agrega las lentejas, la zanahoria en rodajas, el laurel y 2 litros de agua. Cocina 25 minutos.",
-      "Incorpora las papas en trozos y cocina 15 minutos más. Ajusta de sal."
+      "Extiende las lentejas, retira piedritas y enjuágalas. Las pardinas no necesitan remojo.",
+      "Calienta el aceite en una olla a fuego medio y dora el chorizo 2 minutos, hasta que suelte su grasa roja. Añade la cebolla y el pimiento y cocina 6 minutos, hasta que estén suaves; agrega el ajo 1 minuto.",
+      "Añade el jitomate rallado y cocina 3 minutos. Retira del fuego, añade la páprika y mueve 10 segundos: si se quema, amarga todo el guiso.",
+      "Agrega las lentejas, la zanahoria, el laurel y el agua fría. Cuando hierva, baja el fuego, tapa a medias y cocina 20 minutos con un hervor suave.",
+      "Añade las papas y la sal, y cocina 15 a 20 minutos más, hasta que las lentejas estén tiernas y enteras y la papa suave. Aplasta unos trozos de papa contra la olla para espesar el caldo.",
+      "Saca el laurel, prueba de sal y deja reposar 5 minutos antes de servir."
     ],
-    "notas": "Sin chorizo y con caldo de verduras quedan vegetarianas."
+    "notas": "Están mejor al día siguiente; espesan al enfriarse, así que añade agua al recalentar. Se conservan 4 días en la nevera y 3 meses congeladas. Sin chorizo y con un poco de comino son vegetarianas. Unas gotas de vinagre al servir avivan el sabor."
   },
   "en": {
     "nombre": "Spanish lentil stew",
-    "intro": "Lentils stewed with chorizo, carrot, potato and paprika: a comforting spoon dish.",
+    "intro": "Lentils stewed with chorizo, carrot, potato and a paprika sofrito; the spoon dish of Spanish homes.",
     "ingredientes": [
-      "400 g lentils",
-      "150 g chorizo",
-      "1 onion",
-      "2 carrots",
-      "2 potatoes",
-      "2 garlic cloves",
-      "1 tomato",
-      "1 teaspoon paprika",
-      "1 bay leaf",
+      "400 g pardina (brown) lentils",
+      "150 g Spanish chorizo, sliced",
       "2 tablespoons olive oil",
-      "salt"
+      "1 onion, chopped",
+      "1 green bell pepper, chopped",
+      "2 garlic cloves, chopped",
+      "1 tomato, grated",
+      "1 teaspoon sweet paprika",
+      "2 carrots, sliced",
+      "2 potatoes, in chunks",
+      "1 bay leaf",
+      "1.5 liters water or broth",
+      "1 1/2 teaspoons salt"
     ],
     "pasos": [
-      "Rinse the lentils.",
-      "Sauté the chopped onion, garlic and chorizo in the oil for 5 minutes.",
-      "Add the grated tomato and paprika and cook 2 minutes.",
-      "Add the lentils, sliced carrot, bay leaf and 2 liters of water. Cook 25 minutes.",
-      "Add the potatoes in chunks and cook 15 more minutes. Season with salt."
+      "Spread the lentils out, remove stones and rinse. Pardina lentils need no soaking.",
+      "Heat the oil in a pot over medium heat and brown the chorizo 2 minutes, until it releases its red fat. Add the onion and pepper and cook 6 minutes, until soft; add the garlic 1 minute.",
+      "Add the grated tomato and cook 3 minutes. Take off the heat, add the paprika and stir 10 seconds: if it burns, the whole stew turns bitter.",
+      "Add the lentils, carrot, bay leaf and cold water. Once boiling, lower the heat, half cover and simmer 20 minutes gently.",
+      "Add the potatoes and salt and cook 15 to 20 more minutes, until the lentils are tender but whole and the potato soft. Mash a few potato pieces against the pot to thicken the broth.",
+      "Remove the bay leaf, taste for salt and let it rest 5 minutes before serving."
     ],
-    "notas": "Skip the chorizo and use vegetable broth for a vegetarian version."
+    "notas": "They are better the next day; they thicken as they cool, so add water when reheating. They keep 4 days in the fridge and 3 months frozen. Without chorizo and with a little cumin they are vegetarian. A few drops of vinegar at the table brighten the flavor."
   }
 }

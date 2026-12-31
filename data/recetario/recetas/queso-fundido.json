@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/queso-fundido.webp",
   "foto": {
     "autor": "MX",
@@ -17,42 +17,44 @@
   },
   "es": {
     "nombre": "Queso fundido con chorizo",
-    "intro": "Queso derretido y gratinado con chorizo dorado, para comer con tortillas de harina recién calentadas.",
+    "intro": "Queso derretido y gratinado con chorizo dorado y rajas de poblano, servido burbujeante en la sartén con tortillas de harina; el entrante de las taquerías norteñas.",
     "ingredientes": [
-      "150 g de chorizo",
+      "150 g de chorizo rojo",
       "300 g de queso Oaxaca o Chihuahua",
-      "1/4 de cebolla blanca",
+      "1/4 de cebolla blanca picada",
       "1 chile poblano asado y pelado (opcional)",
-      "8 tortillas de harina"
+      "8 tortillas de harina",
+      "1/2 taza de salsa roja o verde"
     ],
     "pasos": [
-      "Calienta el horno a 200 °C.",
-      "Dora el chorizo sin piel en una sartén que pueda ir al horno, sin aceite, a fuego medio, deshaciéndolo, unos 6 minutos. Retira la grasa sobrante.",
-      "Añade la cebolla picada y el poblano en rajas y cocina 2 minutos.",
-      "Cubre con el queso deshebrado o rallado.",
-      "Hornea 8 a 10 minutos, hasta que el queso esté derretido, burbujeante y con manchas doradas.",
-      "Sirve enseguida en la misma sartén, con tortillas de harina calientes y salsa."
+      "Calienta el horno a 200 °C. Deshebra o ralla el queso: si lo pones en trozos grandes, se derrite disparejo.",
+      "Quita la piel al chorizo. Cocínalo en una sartén de hierro u otra que pueda ir al horno, sin aceite, a fuego medio, 6 minutos, deshaciéndolo con la pala, hasta que suelte su grasa y esté cocido.",
+      "Retira casi toda la grasa con una cuchara, dejando 1 cucharada. Añade la cebolla y el poblano en tiras, y cocina 2 minutos, hasta que la cebolla esté suave.",
+      "Aparta la mitad del chorizo. Cubre el resto con el queso y pon el chorizo apartado encima.",
+      "Hornea 8 a 10 minutos, hasta que el queso esté derretido por completo, burbujee en las orillas y tenga manchas doradas. Mientras, calienta las tortillas en un comal.",
+      "Sirve en la misma sartén (está muy caliente: ponla sobre una tabla), con las tortillas y la salsa; cada quien toma queso con la tortilla."
     ],
-    "notas": "Se come de inmediato: al enfriarse el queso se endurece. Sin horno, tapa la sartén a fuego bajo 5 minutos hasta que se derrita."
+    "notas": "Sin horno, tapa la sartén a fuego bajo 5 minutos hasta que el queso se derrita. Se come al momento: al enfriarse se endurece; si pasa, vuélvelo a calentar. Con champiñones salteados en lugar de chorizo es vegetariano. Con tortillas de maíz también funciona."
   },
   "en": {
     "nombre": "Queso fundido with chorizo",
-    "intro": "Melted, broiled cheese with browned chorizo, eaten with freshly warmed flour tortillas.",
+    "intro": "Melted, browned cheese with crisped chorizo and poblano strips, served bubbling in the skillet with flour tortillas; the starter of northern Mexican taquerías.",
     "ingredientes": [
-      "150 g Mexican chorizo",
+      "150 g Mexican red chorizo",
       "300 g Oaxaca or Chihuahua cheese",
-      "1/4 white onion",
-      "1 roasted, peeled poblano chile (optional)",
-      "8 flour tortillas"
+      "1/4 white onion, chopped",
+      "1 roasted and peeled poblano chile (optional)",
+      "8 flour tortillas",
+      "1/2 cup red or green salsa"
     ],
     "pasos": [
-      "Heat the oven to 200 °C (400 °F).",
-      "Brown the skinless chorizo in an ovenproof skillet, without oil, over medium heat, breaking it up, about 6 minutes. Pour off the excess fat.",
-      "Add the chopped onion and poblano strips and cook 2 minutes.",
-      "Cover with the pulled or grated cheese.",
-      "Bake 8 to 10 minutes, until the cheese is melted, bubbling and spotted golden.",
-      "Serve right away in the skillet, with warm flour tortillas and salsa."
+      "Heat the oven to 200 °C. Shred or grate the cheese: large chunks melt unevenly.",
+      "Remove the casing from the chorizo. Cook it in a cast-iron or other ovenproof skillet, without oil, over medium heat 6 minutes, breaking it up with the spatula, until it releases its fat and is cooked.",
+      "Spoon off almost all the fat, leaving 1 tablespoon. Add the onion and the poblano in strips and cook 2 minutes, until the onion is soft.",
+      "Set aside half the chorizo. Cover the rest with the cheese and scatter the reserved chorizo on top.",
+      "Bake 8 to 10 minutes, until the cheese is fully melted, bubbling at the edges and golden in spots. Meanwhile, warm the tortillas on a griddle.",
+      "Serve in the skillet (it is very hot: set it on a board), with the tortillas and salsa; everyone scoops cheese with a tortilla."
     ],
-    "notas": "Eat it right away: the cheese firms up as it cools. Without an oven, cover the skillet over low heat for 5 minutes until melted."
+    "notas": "Without an oven, cover the skillet over low heat 5 minutes until the cheese melts. Eat at once: it hardens as it cools; if it does, reheat. With sautéed mushrooms instead of chorizo it is vegetarian. Corn tortillas work too."
   }
 }

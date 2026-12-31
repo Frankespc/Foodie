@@ -7,18 +7,20 @@
   ],
   "porciones": 6,
   "prep": 30,
-  "coccion": 180,
+  "coccion": 200,
   "imagen": "data/recetario/fotos/birria.webp",
   "foto": {
     "autor": "Janeefun",
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Birria_de_Mexico.jpg"
   },
+  "reposo": 120,
   "es": {
     "nombre": "Birria de res",
-    "intro": "Carne cocida lento en un caldo de chiles secos y especias; se sirve en plato hondo o en tacos dorados.",
+    "intro": "Carne de res marinada en adobo de chiles guajillo y ancho con especias y cocida despacio hasta deshacerse, servida en su consomé; el guiso de fiesta de Jalisco.",
     "ingredientes": [
-      "1.5 kg de chambarete o costilla de res",
+      "1.5 kg de chambarete o costilla de res en trozos grandes",
+      "2 cucharaditas de sal para la carne",
       "4 chiles guajillo",
       "3 chiles ancho",
       "2 jitomates",
@@ -27,30 +29,32 @@
       "1 cucharadita de comino",
       "1 cucharadita de orégano",
       "3 clavos de olor",
-      "1 raja de canela",
-      "2 hojas de laurel",
+      "1 raja de canela de 5 cm",
       "2 cucharadas de vinagre",
-      "sal",
-      "1 cebolla blanca",
+      "1 cucharadita de sal para el adobo",
+      "2 hojas de laurel",
+      "1.5 litros de agua",
+      "1 cebolla blanca picada",
       "1/2 taza de cilantro picado",
-      "2 limones",
-      "tortillas de maíz"
+      "2 limones en cuartos",
+      "12 tortillas de maíz"
     ],
     "pasos": [
-      "Quita venas y semillas a los chiles y remójalos en agua caliente 20 minutos.",
-      "Licúalos con el jitomate, la media cebolla, el ajo, el comino, el orégano, los clavos, la canela, el vinagre y sal.",
-      "Corta la carne en trozos, cúbrela con la salsa y deja reposar 2 horas si tienes tiempo.",
-      "Pon la carne en una olla con el laurel y agua hasta cubrir; cocina tapada a fuego bajo 3 horas, hasta que se deshaga.",
-      "Deshebra la carne y sirve con su caldo, cebolla y cilantro picados y limón.",
-      "Para tacos, moja las tortillas en la grasa del caldo, rellénalas y dóralas en el comal."
+      "Quita rabos, venas y semillas a los chiles. Tuéstalos en un comal a fuego medio 15 segundos por lado, solo hasta que suelten aroma (si humean, amargan). Remójalos en agua caliente 20 minutos, hasta que estén suaves.",
+      "Asa los jitomates, la media cebolla y el ajo en el comal 8 minutos, hasta que tengan manchas negras. Licúa con los chiles escurridos, el comino, el orégano, los clavos, la canela, el vinagre, la sal del adobo y 1 taza del agua del remojo, hasta que esté muy liso. Cuela.",
+      "Sala la carne con las 2 cucharaditas de sal, cúbrela con el adobo y refrigérala al menos 2 horas, mejor toda la noche.",
+      "Pon la carne con todo el adobo en una olla gruesa con el laurel y el agua. Cuando hierva, baja al mínimo, tapa y cocina 3 horas, moviendo cada 45 minutos, hasta que la carne se deshaga con un tenedor. En olla exprés, 1 hora.",
+      "Saca la carne y deshébrala. Quita con un cucharón la grasa roja de la superficie del caldo y guárdala para los tacos. Prueba el consomé de sal.",
+      "Sirve la carne en plato hondo con el consomé, cebolla, cilantro y limón. Para tacos, moja las tortillas en la grasa, rellénalas y dóralas en el comal 1 minuto por lado, hasta que crujan."
     ],
-    "notas": "En olla exprés, 50 minutos después de que suba la presión."
+    "notas": "Con mezcla de carnes (res y chivo, o costilla y chambarete) queda más sabrosa. El consomé es lo más rico: sirve un vasito al lado para mojar los tacos. Se conserva 4 días en la nevera y 3 meses congelada, con su caldo."
   },
   "en": {
     "nombre": "Beef birria",
-    "intro": "Beef slow-cooked in a broth of dried chiles and spices; served in a bowl or in crispy tacos.",
+    "intro": "Beef marinated in a guajillo and ancho chile adobo with spices and slowly cooked until falling apart, served in its consommé; the festive stew of Jalisco.",
     "ingredientes": [
-      "1.5 kg beef shank or short ribs",
+      "1.5 kg beef shank or short ribs, in large pieces",
+      "2 teaspoons salt for the meat",
       "4 guajillo chiles",
       "3 ancho chiles",
       "2 tomatoes",
@@ -58,24 +62,25 @@
       "5 garlic cloves",
       "1 teaspoon cumin",
       "1 teaspoon oregano",
-      "3 whole cloves",
-      "1 cinnamon stick",
-      "2 bay leaves",
+      "3 cloves",
+      "1 cinnamon stick, 5 cm",
       "2 tablespoons vinegar",
-      "salt",
-      "1 white onion",
+      "1 teaspoon salt for the adobo",
+      "2 bay leaves",
+      "1.5 liters water",
+      "1 white onion, chopped",
       "1/2 cup chopped cilantro",
-      "2 limes",
-      "corn tortillas"
+      "2 limes, quartered",
+      "12 corn tortillas"
     ],
     "pasos": [
-      "Remove the chile veins and seeds and soak in hot water for 20 minutes.",
-      "Blend with the tomato, half onion, garlic, cumin, oregano, cloves, cinnamon, vinegar and salt.",
-      "Cut the meat into chunks, cover with the sauce and let it rest 2 hours if you have time.",
-      "Put the meat in a pot with the bay leaves and water to cover; simmer covered on low for 3 hours, until tender.",
-      "Shred the meat and serve with its broth, chopped onion and cilantro and lime.",
-      "For tacos, dip the tortillas in the fat from the broth, fill them and crisp them on the griddle."
+      "Remove stems, veins and seeds from the chiles. Toast them on a comal over medium heat 15 seconds per side, just until fragrant (if they smoke, they turn bitter). Soak in hot water 20 minutes, until soft.",
+      "Char the tomatoes, half onion and garlic on the comal 8 minutes, until spotted black. Blend with the drained chiles, cumin, oregano, cloves, cinnamon, vinegar, adobo salt and 1 cup of the soaking water until very smooth. Strain.",
+      "Salt the meat with the 2 teaspoons salt, cover with the adobo and refrigerate at least 2 hours, ideally overnight.",
+      "Put the meat with all the adobo in a heavy pot with the bay leaves and water. Once boiling, lower to minimum, cover and cook 3 hours, stirring every 45 minutes, until the meat falls apart with a fork. In a pressure cooker, 1 hour.",
+      "Remove the meat and shred it. Ladle the red fat off the surface of the broth and save it for tacos. Taste the consommé for salt.",
+      "Serve the meat in a deep bowl with the consommé, onion, cilantro and lime. For tacos, dip tortillas in the fat, fill and crisp on the comal 1 minute per side."
     ],
-    "notas": "In a pressure cooker, 50 minutes once it reaches pressure."
+    "notas": "A mix of meats (beef and goat, or ribs and shank) is tastier. The consommé is the best part: serve a small cup alongside for dipping tacos. It keeps 4 days in the fridge and 3 months frozen, with its broth."
   }
 }

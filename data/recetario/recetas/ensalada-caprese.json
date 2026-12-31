@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 10,
+  "prep": 15,
   "coccion": 0,
   "imagen": "data/recetario/fotos/ensalada-caprese.webp",
   "foto": {
@@ -17,42 +17,46 @@
   },
   "es": {
     "nombre": "Ensalada caprese",
-    "intro": "Rodajas de jitomate maduro y mozzarella fresca con albahaca, aceite de oliva y sal.",
+    "intro": "Rodajas de jitomate maduro y mozzarella fresca con albahaca, aceite de oliva y sal; la ensalada italiana con los colores de la bandera.",
     "ingredientes": [
-      "4 jitomates",
-      "250 g de queso mozzarella fresco",
-      "1 manojo de albahaca",
-      "4 cucharadas de aceite de oliva",
-      "1 cucharada de vinagre balsámico",
-      "sal",
-      "pimienta"
+      "4 jitomates bola muy maduros (unos 700 g)",
+      "250 g de mozzarella fresca (fior di latte o búfala)",
+      "1 manojo de albahaca fresca (unas 20 hojas)",
+      "4 cucharadas de aceite de oliva extra virgen",
+      "1 cucharada de vinagre balsámico (opcional)",
+      "1/2 cucharadita de sal en escamas o sal de mar",
+      "1/4 de cucharadita de pimienta negra recién molida"
     ],
     "pasos": [
-      "Corta los jitomates y la mozzarella en rodajas de medio centímetro.",
-      "Acomódalos en un platón alternando jitomate, mozzarella y hojas de albahaca.",
-      "Sazona con sal y pimienta.",
-      "Rocía con el aceite de oliva y unas gotas de vinagre balsámico justo antes de servir."
+      "Saca los jitomates y la mozzarella de la nevera 30 minutos antes: fríos pierden sabor.",
+      "Corta los jitomates en rodajas de 1 cm, quitando el centro duro del rabo. Ponlos en un colador con una pizca de la sal 10 minutos para que suelten el exceso de agua.",
+      "Escurre la mozzarella y córtala en rodajas del mismo grosor. Sécala con papel absorbente.",
+      "En un platón, alterna rodajas de jitomate y mozzarella, encimadas en hilera o en círculo, con una hoja de albahaca entre cada par.",
+      "Justo antes de servir, espolvorea el resto de la sal y la pimienta, y rocía el aceite de oliva y, si quieres, unas gotas de balsámico.",
+      "Sirve de inmediato con pan para mojar los jugos."
     ],
-    "notas": "Usa jitomates a temperatura ambiente: fríos pierden sabor."
+    "notas": "Es una ensalada de pocos ingredientes: todo depende de que el jitomate esté en su punto y la mozzarella sea fresca. No la refrigeres ya armada, porque la albahaca se oscurece y el jitomate se pone harinoso. La original italiana no lleva balsámico."
   },
   "en": {
     "nombre": "Caprese salad",
-    "intro": "Slices of ripe tomato and fresh mozzarella with basil, olive oil and salt.",
+    "intro": "Slices of ripe tomato and fresh mozzarella with basil, olive oil and salt; the Italian salad in the colors of the flag.",
     "ingredientes": [
-      "4 tomatoes",
-      "250 g fresh mozzarella",
-      "1 bunch basil",
-      "4 tablespoons olive oil",
-      "1 tablespoon balsamic vinegar",
-      "salt",
-      "pepper"
+      "4 very ripe beefsteak tomatoes (about 700 g)",
+      "250 g fresh mozzarella (fior di latte or buffalo)",
+      "1 bunch fresh basil (about 20 leaves)",
+      "4 tablespoons extra-virgin olive oil",
+      "1 tablespoon balsamic vinegar (optional)",
+      "1/2 teaspoon flaky or sea salt",
+      "1/4 teaspoon freshly ground black pepper"
     ],
     "pasos": [
-      "Slice the tomatoes and mozzarella about half a centimeter thick.",
-      "Arrange them on a platter, alternating tomato, mozzarella and basil leaves.",
-      "Season with salt and pepper.",
-      "Drizzle with the olive oil and a few drops of balsamic just before serving."
+      "Take the tomatoes and mozzarella out of the fridge 30 minutes ahead: cold, they lose flavor.",
+      "Slice the tomatoes 1 cm thick, removing the hard core at the stem. Put them in a colander with a pinch of the salt 10 minutes so they release excess water.",
+      "Drain the mozzarella and slice it the same thickness. Pat dry with paper towels.",
+      "On a platter, alternate tomato and mozzarella slices, overlapping in a row or a circle, with a basil leaf between each pair.",
+      "Just before serving, sprinkle with the rest of the salt and the pepper and drizzle with the olive oil and, if you like, a few drops of balsamic.",
+      "Serve at once with bread to mop up the juices."
     ],
-    "notas": "Use room-temperature tomatoes: cold ones lose flavor."
+    "notas": "It is a salad of few ingredients: it all depends on ripe tomatoes and fresh mozzarella. Do not refrigerate it once assembled, as the basil darkens and the tomato turns mealy. The original Italian version has no balsamic."
   }
 }

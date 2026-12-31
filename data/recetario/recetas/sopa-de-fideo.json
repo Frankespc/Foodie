@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/sopa-de-fideo.webp",
   "foto": {
     "autor": "Wotancito",
@@ -16,46 +16,54 @@
   },
   "es": {
     "nombre": "Sopa de fideo",
-    "intro": "Fideo dorado en caldo de jitomate: la sopa aguada de todos los días en México.",
+    "intro": "Fideo dorado en aceite y cocido en caldo de pollo con jitomate; la sopa de todos los días en las casas y la comida corrida.",
     "ingredientes": [
-      "200 g de fideo",
-      "3 jitomates",
-      "1/4 de cebolla",
+      "200 g de fideo delgado",
+      "3 jitomates maduros (unos 450 g)",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
-      "4 tazas de caldo de pollo",
-      "2 cucharadas de aceite",
-      "sal",
-      "1 rama de cilantro"
+      "5 tazas de caldo de pollo",
+      "3 cucharadas de aceite",
+      "1/2 cucharadita de sal",
+      "2 ramas de cilantro",
+      "2 limones en cuartos",
+      "1/4 de taza de crema",
+      "50 g de queso fresco desmoronado"
     ],
     "pasos": [
-      "Dora el fideo en el aceite, moviendo, hasta que tome color.",
-      "Licúa los jitomates con la cebolla, el ajo y un poco de caldo.",
-      "Vierte la salsa sobre el fideo y cocina 3 minutos.",
-      "Añade el resto del caldo, el cilantro y sal, y cocina 10 minutos.",
-      "Sirve con limón, crema o queso al gusto."
+      "Licúa los jitomates con la cebolla, el ajo y 1 taza del caldo hasta que esté terso. Cuela la salsa para que la sopa quede lisa.",
+      "Calienta el aceite en una olla a fuego medio. Añade el fideo y dóralo 3 a 4 minutos, moviendo sin parar, hasta que tome un color dorado parejo, como de galleta. Si ves partes oscuras, sácalo del fuego: el fideo quemado amarga toda la sopa.",
+      "Vierte la salsa de golpe (salpica) y cocina 3 minutos, moviendo, hasta que cambie a un rojo más oscuro y casi se seque.",
+      "Añade el resto del caldo, la sal y el cilantro. Cuando hierva, baja a fuego medio-bajo y cocina 8 a 10 minutos, hasta que el fideo esté suave.",
+      "Saca el cilantro y prueba de sal. La sopa debe quedar caldosa: si se espesa mucho, añade 1/2 taza de agua caliente.",
+      "Sirve caliente con limón, crema y queso fresco al gusto."
     ],
-    "notas": "Retira el fideo del fuego en cuanto esté dorado: se quema rápido."
+    "notas": "El fideo sigue absorbiendo caldo al reposar: si la recalientas, añade un poco de agua o caldo. Se conserva 3 días en la nevera. Con un chile chipotle licuado con el jitomate queda ahumada y picosita. Con pasta de codito o estrellas se hace igual."
   },
   "en": {
-    "nombre": "Mexican noodle soup",
-    "intro": "Toasted fideo noodles in tomato broth: the everyday soup in Mexico.",
+    "nombre": "Mexican noodle soup (sopa de fideo)",
+    "intro": "Thin noodles toasted in oil and simmered in chicken broth with tomato; the everyday soup of Mexican homes and diners.",
     "ingredientes": [
-      "200 g fideo noodles",
-      "3 tomatoes",
-      "1/4 onion",
+      "200 g thin noodles (fideo or angel hair)",
+      "3 ripe tomatoes (about 450 g)",
+      "1/4 white onion",
       "1 garlic clove",
-      "4 cups chicken broth",
-      "2 tablespoons oil",
-      "salt",
-      "1 sprig cilantro"
+      "5 cups chicken broth",
+      "3 tablespoons oil",
+      "1/2 teaspoon salt",
+      "2 cilantro sprigs",
+      "2 limes, quartered",
+      "1/4 cup Mexican crema",
+      "50 g queso fresco, crumbled"
     ],
     "pasos": [
-      "Toast the noodles in the oil, stirring, until golden.",
-      "Blend the tomatoes with the onion, garlic and a little broth.",
-      "Pour the sauce over the noodles and cook 3 minutes.",
-      "Add the rest of the broth, the cilantro and salt, and cook 10 minutes.",
-      "Serve with lime, crema or cheese to taste."
+      "Blend the tomatoes with the onion, garlic and 1 cup of the broth until smooth. Strain the sauce so the soup is silky.",
+      "Heat the oil in a pot over medium heat. Add the noodles and toast 3 to 4 minutes, stirring constantly, until evenly golden, like a cookie. If you see dark spots, take it off the heat: burnt noodles make the whole soup bitter.",
+      "Pour in the sauce all at once (it spatters) and cook 3 minutes, stirring, until it turns a deeper red and almost dries.",
+      "Add the rest of the broth, the salt and cilantro. Once boiling, lower to medium-low and cook 8 to 10 minutes, until the noodles are soft.",
+      "Remove the cilantro and taste for salt. The soup should be brothy: if it gets too thick, add 1/2 cup hot water.",
+      "Serve hot with lime, crema and queso fresco to taste."
     ],
-    "notas": "Take the noodles off the heat as soon as they are golden: they burn quickly."
+    "notas": "The noodles keep absorbing broth as they stand: when reheating, add a little water or broth. It keeps 3 days in the fridge. Blend a chipotle with the tomato for a smoky, spicy version. Elbow or star pasta work the same way."
   }
 }

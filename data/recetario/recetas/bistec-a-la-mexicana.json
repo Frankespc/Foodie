@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/bistec-a-la-mexicana.webp",
   "foto": {
     "autor": "Horacio Cambeiro",
@@ -17,46 +17,54 @@
   },
   "es": {
     "nombre": "Bistec a la mexicana",
-    "intro": "Bistec picado guisado con jitomate, cebolla y chile: los colores de la bandera.",
+    "intro": "Trozos de bistec de res dorados y guisados con jitomate, cebolla y chile serrano, los colores de la bandera; un guisado de comida corrida que se come con tortillas.",
     "ingredientes": [
-      "600 g de bistec de res",
-      "3 jitomates",
-      "1/2 cebolla",
-      "2 chiles serranos",
-      "1 diente de ajo",
-      "2 cucharadas de aceite",
-      "sal",
-      "pimienta"
+      "600 g de bistec de res delgado (aguayón o diezmillo)",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
+      "3 cucharadas de aceite",
+      "1/2 cebolla blanca picada",
+      "2 dientes de ajo picados",
+      "3 chiles serranos picados",
+      "4 jitomates maduros picados (unos 600 g)",
+      "1/2 taza de agua",
+      "1/2 cucharadita de sal para la salsa",
+      "2 cucharadas de cilantro picado"
     ],
     "pasos": [
-      "Corta la carne en trozos pequeños y salpimiéntala.",
-      "Dórala en el aceite a fuego alto.",
-      "Añade la cebolla, el ajo y los chiles picados y cocina 3 minutos.",
-      "Agrega el jitomate picado, tapa y cocina 10 minutos.",
-      "Sirve con arroz, frijoles y tortillas."
+      "Seca los bisteces con papel, córtalos en tiras o cuadros de 2 cm y sazónalos con la sal y la pimienta.",
+      "Calienta 2 cucharadas del aceite en una sartén amplia a fuego alto, hasta que empiece a humear apenas. Dora la carne en dos tandas, sin moverla el primer minuto, 3 a 4 minutos por tanda, hasta que tenga costra dorada. Si la amontonas, suelta jugo y se cuece en vez de dorarse. Sácala a un plato.",
+      "Baja a fuego medio, añade la cucharada de aceite restante y sofríe la cebolla 3 minutos, raspando el fondo, hasta que esté transparente. Agrega el ajo y los chiles y cocina 1 minuto.",
+      "Añade el jitomate y la sal y cocina 5 minutos, moviendo, hasta que el jitomate se deshaga y suelte su jugo.",
+      "Regresa la carne con su jugo, añade el agua, tapa y cocina a fuego bajo 12 a 15 minutos, hasta que la carne esté suave al morderla y quede una salsa espesa con algo de caldillo.",
+      "Prueba de sal, espolvorea el cilantro y sirve con arroz, frijoles y tortillas calientes."
     ],
-    "notas": "Un chorrito de agua al final deja más caldito para las tortillas."
+    "notas": "Los cortes delgados para bistec se endurecen si hierven fuerte: el guiso debe ir a fuego bajo. Quita las semillas de los chiles si lo quieres menos picante. Se conserva 3 días en la nevera y está aún mejor al día siguiente; también sirve para tacos."
   },
   "en": {
-    "nombre": "Mexican-style steak",
-    "intro": "Chopped steak stewed with tomato, onion and chile: the colors of the flag.",
+    "nombre": "Mexican-style steak (bistec a la mexicana)",
+    "intro": "Pieces of beef steak browned and stewed with tomato, onion and serrano chile, the colors of the flag; a home-style stew eaten with tortillas.",
     "ingredientes": [
-      "600 g beef steak",
-      "3 tomatoes",
-      "1/2 onion",
-      "2 serrano chiles",
-      "1 garlic clove",
-      "2 tablespoons oil",
-      "salt",
-      "pepper"
+      "600 g thin beef steak (round or chuck)",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
+      "3 tablespoons oil",
+      "1/2 white onion, chopped",
+      "2 garlic cloves, chopped",
+      "3 serrano chiles, chopped",
+      "4 ripe tomatoes, chopped (about 600 g)",
+      "1/2 cup water",
+      "1/2 teaspoon salt for the sauce",
+      "2 tablespoons chopped cilantro"
     ],
     "pasos": [
-      "Cut the beef into small pieces and season with salt and pepper.",
-      "Brown it in the oil over high heat.",
-      "Add the chopped onion, garlic and chiles and cook 3 minutes.",
-      "Add the chopped tomato, cover and cook 10 minutes.",
-      "Serve with rice, beans and tortillas."
+      "Pat the steaks dry, cut into 2 cm strips or squares and season with the salt and pepper.",
+      "Heat 2 tablespoons of the oil in a wide skillet over high heat until barely smoking. Brown the meat in two batches, without moving it the first minute, 3 to 4 minutes per batch, until well crusted. If crowded, it releases juice and stews instead of browning. Set aside on a plate.",
+      "Lower to medium heat, add the remaining tablespoon of oil and sauté the onion 3 minutes, scraping the bottom, until translucent. Add the garlic and chiles and cook 1 minute.",
+      "Add the tomato and salt and cook 5 minutes, stirring, until the tomato breaks down and releases its juice.",
+      "Return the meat with its juices, add the water, cover and cook over low heat 12 to 15 minutes, until the meat is tender to the bite and the sauce is thick with some broth.",
+      "Taste for salt, sprinkle with cilantro and serve with rice, beans and warm tortillas."
     ],
-    "notas": "A splash of water at the end leaves more sauce for the tortillas."
+    "notas": "Thin steak cuts toughen if boiled hard: keep the stew on low heat. Seed the chiles for less heat. It keeps 3 days in the fridge and is even better the next day; it also makes great tacos."
   }
 }

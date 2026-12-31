@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 20,
-  "coccion": 40,
+  "coccion": 45,
   "imagen": "data/recetario/fotos/caldo-tlalpeno.webp",
   "foto": {
     "autor": "Luisalvaz",
@@ -16,56 +16,62 @@
   },
   "es": {
     "nombre": "Caldo tlalpeño",
-    "intro": "Caldo de pollo con garbanzos, verduras y chipotle, servido con aguacate y queso.",
+    "intro": "Caldo de pollo con chipotle, garbanzos, zanahoria y calabacita, servido con aguacate, queso y limón; la sopa ahumada y reconfortante de Tlalpan.",
     "ingredientes": [
-      "2 pechugas de pollo",
-      "1/2 cebolla",
+      "2 pechugas de pollo con hueso (unos 800 g)",
+      "2 litros de agua",
+      "1/2 cebolla blanca",
       "2 dientes de ajo",
+      "2 cucharaditas de sal",
       "2 jitomates",
       "2 chiles chipotles en adobo",
+      "1 cucharada de aceite",
       "1 taza de garbanzos cocidos",
-      "2 zanahorias",
-      "2 calabacitas",
+      "2 zanahorias en rodajas",
+      "2 calabacitas en cubos",
       "1 rama de epazote",
-      "sal",
-      "1 aguacate",
-      "100 g de queso fresco",
-      "2 limones"
+      "1 aguacate en cubos",
+      "100 g de queso fresco o panela en cubos",
+      "2 limones en cuartos"
     ],
     "pasos": [
-      "Cuece las pechugas en agua con la cebolla, el ajo y sal 25 minutos; deshébralas y guarda el caldo.",
-      "Licúa los jitomates y los chipotles con un poco de caldo y añádelos al caldo.",
-      "Agrega los garbanzos, las zanahorias en rodajas y el epazote; cocina 10 minutos.",
-      "Añade las calabacitas en cubos y el pollo y cocina 5 minutos más.",
-      "Sirve con aguacate, queso en cubos y limón."
+      "Pon el pollo en una olla con el agua, la cebolla, el ajo y la sal. Cuando hierva, quita la espuma, baja el fuego y cocina 25 minutos, hasta que el pollo no esté rosado junto al hueso. Sácalo, deshébralo y cuela el caldo.",
+      "Licúa los jitomates con los chipotles y 1 taza del caldo hasta que esté terso.",
+      "Calienta el aceite en la olla limpia a fuego medio, vierte la salsa y fríela 4 minutos, moviendo, hasta que se oscurezca un poco.",
+      "Añade el caldo, los garbanzos, las zanahorias y el epazote. Cocina a fuego medio 10 minutos, hasta que la zanahoria empiece a suavizarse.",
+      "Agrega las calabacitas y el pollo y cocina 5 minutos más, hasta que la calabacita esté tierna pero firme. Prueba de sal y saca el epazote.",
+      "Sirve en tazones con aguacate, queso y limón al lado."
     ],
-    "notas": "Pica más o menos según los chipotles que pongas."
+    "notas": "El chipotle pica: empieza con uno, prueba y añade el segundo si lo quieres más intenso. Con garbanzos de lata, enjuágalos antes. Se conserva 3 días en la nevera; el aguacate y el queso se añaden al servir. Con arroz blanco en el plato queda más completo."
   },
   "en": {
     "nombre": "Caldo tlalpeño (chicken chipotle soup)",
-    "intro": "Chicken soup with chickpeas, vegetables and chipotle, served with avocado and cheese.",
+    "intro": "Chicken broth with chipotle, chickpeas, carrot and zucchini, served with avocado, cheese and lime; the smoky, comforting soup of Tlalpan.",
     "ingredientes": [
-      "2 chicken breasts",
-      "1/2 onion",
+      "2 bone-in chicken breasts (about 800 g)",
+      "2 liters water",
+      "1/2 white onion",
       "2 garlic cloves",
+      "2 teaspoons salt",
       "2 tomatoes",
       "2 chipotle chiles in adobo",
+      "1 tablespoon oil",
       "1 cup cooked chickpeas",
-      "2 carrots",
-      "2 zucchini",
-      "1 sprig epazote",
-      "salt",
-      "1 avocado",
-      "100 g queso fresco",
-      "2 limes"
+      "2 carrots, sliced",
+      "2 Mexican zucchini, cubed",
+      "1 epazote sprig",
+      "1 avocado, cubed",
+      "100 g queso fresco or panela, cubed",
+      "2 limes, quartered"
     ],
     "pasos": [
-      "Simmer the chicken in water with the onion, garlic and salt for 25 minutes; shred it and save the broth.",
-      "Blend the tomatoes and chipotles with a little broth and add to the pot.",
-      "Add the chickpeas, sliced carrots and epazote; cook 10 minutes.",
-      "Add the cubed zucchini and the chicken and cook 5 more minutes.",
-      "Serve with avocado, cubed cheese and lime."
+      "Put the chicken in a pot with the water, onion, garlic and salt. When it boils, skim, lower the heat and cook 25 minutes, until no longer pink near the bone. Remove, shred and strain the broth.",
+      "Blend the tomatoes with the chipotles and 1 cup of the broth until smooth.",
+      "Heat the oil in the clean pot over medium heat, pour in the sauce and fry 4 minutes, stirring, until it darkens slightly.",
+      "Add the broth, chickpeas, carrots and epazote. Cook over medium heat 10 minutes, until the carrot starts to soften.",
+      "Add the zucchini and chicken and cook 5 more minutes, until the zucchini is tender but firm. Taste for salt and remove the epazote.",
+      "Serve in bowls with avocado, cheese and lime on the side."
     ],
-    "notas": "The heat depends on how many chipotles you add."
+    "notas": "Chipotle is hot: start with one, taste and add the second for more intensity. With canned chickpeas, rinse first. It keeps 3 days in the fridge; add avocado and cheese when serving. A scoop of white rice in the bowl makes it heartier."
   }
 }

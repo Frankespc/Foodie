@@ -7,7 +7,7 @@
   ],
   "porciones": 6,
   "prep": 25,
-  "coccion": 60,
+  "coccion": 70,
   "imagen": "data/recetario/fotos/sancocho.webp",
   "foto": {
     "autor": "Caldobasico",
@@ -16,50 +16,60 @@
   },
   "es": {
     "nombre": "Sancocho de pollo",
-    "intro": "Sopa espesa colombiana de pollo con mazorca, plátano verde, yuca y papa, perfumada con cilantro.",
+    "intro": "Sopa espesa de pollo con yuca, plátano verde, papa y elote, perfumada con cilantro y comino; el caldo de los domingos en Colombia.",
     "ingredientes": [
-      "1 kg de piezas de pollo",
-      "2 elotes",
+      "1 kg de piezas de pollo (muslos y piernas)",
+      "3 litros de agua",
+      "1 cebolla picada",
+      "2 dientes de ajo machacados",
+      "1 cucharadita de comino molido",
+      "2 cucharaditas de sal",
+      "1 manojo de cilantro (tallos y hojas separados)",
       "2 plátanos machos verdes",
-      "500 g de yuca",
-      "4 papas",
-      "1 cebolla",
-      "2 dientes de ajo",
-      "1 manojo de cilantro",
-      "1 cucharadita de comino",
-      "sal"
+      "2 elotes en ruedas de 4 cm",
+      "500 g de yuca pelada en trozos",
+      "4 papas en trozos grandes",
+      "1 aguacate",
+      "2 limones en cuartos",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Pon el pollo en una olla con 3 litros de agua, la cebolla, el ajo, el comino y sal. Cocina 20 minutos.",
-      "Añade los elotes en trozos y el plátano pelado y cortado. Cocina 15 minutos.",
-      "Agrega la yuca y las papas en trozos y cocina 25 minutos más, hasta que todo esté tierno.",
-      "Machaca algunos trozos de papa contra la olla para espesar el caldo.",
-      "Ajusta de sal, añade el cilantro picado y sirve con arroz y aguacate."
+      "Pon el pollo en una olla grande con el agua, la cebolla, el ajo, el comino, la sal y los tallos del cilantro atados. Cuando hierva, quita la espuma, baja el fuego y cocina 15 minutos.",
+      "Pela los plátanos: corta los extremos, haz un corte a lo largo de la cáscara y despégala con el pulgar. Pártelos en trozos de 4 cm con la mano, sin cuchillo: el borde irregular suelta almidón y espesa el caldo.",
+      "Añade los plátanos y el elote y cocina 15 minutos.",
+      "Agrega la yuca y cocina 15 minutos; después las papas, y cocina 15 a 20 minutos más, hasta que todo esté suave al pincharlo y el caldo se haya espesado. Quita la fibra central de la yuca si la tiene.",
+      "Saca los tallos del cilantro, prueba de sal y añade las hojas de cilantro picadas.",
+      "Sirve en plato hondo con un trozo de cada tubérculo y pollo, con aguacate, limón y arroz blanco al lado."
     ],
-    "notas": "Para pelar el plátano verde, haz cortes a lo largo y retira la cáscara con un cuchillo."
+    "notas": "El orden importa: lo más duro entra primero. Si la yuca está congelada, añádela sin descongelar. El sancocho espesa al reposar; añade agua al recalentar. Se conserva 3 días en la nevera. En el Caribe se hace con varias carnes (trifásico)."
   },
   "en": {
     "nombre": "Chicken sancocho",
-    "intro": "A thick Colombian chicken soup with corn, green plantain, cassava and potato, scented with cilantro.",
+    "intro": "A thick chicken soup with cassava, green plantain, potato and corn, scented with cilantro and cumin; the Sunday soup of Colombia.",
     "ingredientes": [
-      "1 kg chicken pieces",
-      "2 corn cobs",
+      "1 kg chicken pieces (thighs and drumsticks)",
+      "3 liters water",
+      "1 onion, chopped",
+      "2 garlic cloves, crushed",
+      "1 teaspoon ground cumin",
+      "2 teaspoons salt",
+      "1 bunch cilantro (stems and leaves separated)",
       "2 green plantains",
-      "500 g cassava",
-      "4 potatoes",
-      "1 onion",
-      "2 garlic cloves",
-      "1 bunch cilantro",
-      "1 teaspoon cumin",
-      "salt"
+      "2 ears of corn, in 4 cm rounds",
+      "500 g cassava, peeled, in pieces",
+      "4 potatoes, in large pieces",
+      "1 avocado",
+      "2 limes, quartered",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Place the chicken in a pot with 3 liters of water, the onion, garlic, cumin and salt. Cook 20 minutes.",
-      "Add the corn in chunks and the peeled, cut plantain. Cook 15 minutes.",
-      "Add the cassava and potatoes in chunks and cook 25 more minutes, until everything is tender.",
-      "Mash a few potato pieces against the pot to thicken the broth.",
-      "Season with salt, add chopped cilantro and serve with rice and avocado."
+      "Put the chicken in a large pot with the water, onion, garlic, cumin, salt and the cilantro stems tied together. Once boiling, skim, lower the heat and cook 15 minutes.",
+      "Peel the plantains: trim the ends, slit the skin lengthwise and pry it off with your thumb. Break into 4 cm pieces by hand, not with a knife: the rough edge releases starch and thickens the broth.",
+      "Add the plantains and corn and cook 15 minutes.",
+      "Add the cassava and cook 15 minutes; then the potatoes, and cook 15 to 20 more minutes, until everything is tender when pierced and the broth has thickened. Remove the cassava's central fiber if it has one.",
+      "Remove the cilantro stems, taste for salt and add the chopped cilantro leaves.",
+      "Serve in deep bowls with a piece of each tuber and chicken, with avocado, lime and white rice on the side."
     ],
-    "notas": "To peel green plantain, score the skin lengthwise and pry it off with a knife."
+    "notas": "Order matters: the hardest goes in first. If the cassava is frozen, add it without thawing. Sancocho thickens as it rests; add water when reheating. It keeps 3 days in the fridge. In the Caribbean it is made with several meats (trifásico)."
   }
 }

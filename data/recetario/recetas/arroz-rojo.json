@@ -7,57 +7,62 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/arroz-rojo.webp",
   "foto": {
     "autor": "Maryam S.",
     "licencia": "CC BY 2.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Mexican_rice_and_beans.jpg"
   },
+  "reposo": 10,
   "es": {
     "nombre": "Arroz rojo a la mexicana",
-    "intro": "Arroz frito y cocido en caldo de jitomate, suelto y lleno de sabor, el acompañante de la comida mexicana.",
+    "intro": "Arroz frito hasta dorar y cocido en caldo con jitomate licuado, zanahoria y chícharos; la guarnición de la comida mexicana.",
     "ingredientes": [
-      "1 taza de arroz",
-      "2 jitomates",
-      "1/4 de cebolla",
+      "1 taza de arroz blanco de grano largo (200 g)",
+      "2 jitomates maduros (unos 300 g)",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
-      "2 tazas de caldo de pollo",
-      "2 cucharadas de aceite",
-      "1 zanahoria",
+      "2 tazas de caldo de pollo caliente",
+      "3 cucharadas de aceite",
+      "1 zanahoria en cubitos",
       "1/2 taza de chícharos",
-      "sal"
+      "3/4 de cucharadita de sal",
+      "1 rama de cilantro"
     ],
     "pasos": [
-      "Enjuaga el arroz y escúrrelo bien.",
-      "Fríelo en el aceite, moviendo, hasta que esté dorado.",
-      "Licúa los jitomates con la cebolla y el ajo y cuélalos sobre el arroz. Cocina 3 minutos.",
-      "Añade el caldo caliente, la zanahoria en cubitos, los chícharos y sal.",
-      "Tapa y cocina a fuego bajo 18 minutos, sin destapar. Deja reposar 5 minutos y esponja con un tenedor."
+      "Enjuaga el arroz en un colador con agua fría, moviéndolo, hasta que el agua salga casi transparente. Escúrrelo muy bien 10 minutos: si está húmedo, no se dora y se pega.",
+      "Licúa los jitomates con la cebolla y el ajo, cuela y mide: necesitas 1 taza de puré. Si sale menos, completa con caldo.",
+      "Calienta el aceite en una olla de fondo grueso a fuego medio. Fríe el arroz 5 a 7 minutos, moviendo sin parar, hasta que los granos se vean blanco opaco, luego dorados claro, y suenen como arena al moverlos.",
+      "Vierte el puré de jitomate (salpica) y cocina 3 minutos, moviendo, hasta que casi se seque y el arroz se vea rojo.",
+      "Añade el caldo caliente, la zanahoria, los chícharos, la sal y el cilantro. Mueve una vez, y cuando hierva, baja al fuego mínimo, tapa y cocina 18 minutos sin destapar ni mover.",
+      "Apaga el fuego y déjalo reposar tapado 10 minutos. Saca el cilantro y esponja el arroz con un tenedor."
     ],
-    "notas": "Una ramita de cilantro y un chile serrano entero en la olla le dan aroma."
+    "notas": "La proporción es 1 de arroz por 3 de líquido en total (1 de jitomate y 2 de caldo). Si al final queda duro, añade 1/4 de taza de agua caliente, tapa y deja 5 minutos más a fuego mínimo. Se conserva 4 días en la nevera; recaliéntalo con un chorrito de agua."
   },
   "en": {
     "nombre": "Mexican red rice",
-    "intro": "Rice toasted and cooked in tomato broth until fluffy and full of flavor, the classic Mexican side.",
+    "intro": "Rice fried until golden and cooked in broth with blended tomato, carrot and peas; the side dish of Mexican meals.",
     "ingredientes": [
-      "1 cup rice",
-      "2 tomatoes",
-      "1/4 onion",
+      "1 cup long-grain white rice (200 g)",
+      "2 ripe tomatoes (about 300 g)",
+      "1/4 white onion",
       "1 garlic clove",
-      "2 cups chicken broth",
-      "2 tablespoons oil",
-      "1 carrot",
+      "2 cups hot chicken broth",
+      "3 tablespoons oil",
+      "1 carrot, diced",
       "1/2 cup peas",
-      "salt"
+      "3/4 teaspoon salt",
+      "1 cilantro sprig"
     ],
     "pasos": [
-      "Rinse the rice and drain it well.",
-      "Fry it in the oil, stirring, until golden.",
-      "Blend the tomatoes with the onion and garlic and strain them over the rice. Cook 3 minutes.",
-      "Add the hot broth, diced carrot, peas and salt.",
-      "Cover and cook over low heat for 18 minutes without lifting the lid. Rest 5 minutes and fluff with a fork."
+      "Rinse the rice in a sieve under cold water, stirring, until the water runs almost clear. Drain very well 10 minutes: if damp, it will not brown and will stick.",
+      "Blend the tomatoes with the onion and garlic, strain and measure: you need 1 cup of purée. If short, top up with broth.",
+      "Heat the oil in a heavy pot over medium heat. Fry the rice 5 to 7 minutes, stirring constantly, until the grains turn opaque white, then light golden, and sound like sand when stirred.",
+      "Pour in the tomato purée (it spatters) and cook 3 minutes, stirring, until almost dry and the rice looks red.",
+      "Add the hot broth, carrot, peas, salt and cilantro. Stir once and, when it boils, lower to the minimum, cover and cook 18 minutes without lifting the lid or stirring.",
+      "Turn off the heat and let it rest covered 10 minutes. Remove the cilantro and fluff the rice with a fork."
     ],
-    "notas": "A sprig of cilantro and a whole serrano chile in the pot add aroma."
+    "notas": "The ratio is 1 of rice to 3 of liquid in all (1 tomato and 2 broth). If still firm at the end, add 1/4 cup hot water, cover and leave 5 more minutes on minimum. It keeps 4 days in the fridge; reheat with a splash of water."
   }
 }

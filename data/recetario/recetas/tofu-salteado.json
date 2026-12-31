@@ -6,8 +6,8 @@
     "cena"
   ],
   "porciones": 2,
-  "prep": 15,
-  "coccion": 10,
+  "prep": 20,
+  "coccion": 15,
   "imagen": "data/recetario/fotos/tofu-salteado.webp",
   "foto": {
     "autor": "NeoBatfreak",
@@ -16,52 +16,62 @@
   },
   "es": {
     "nombre": "Tofu salteado con verduras",
-    "intro": "Tofu dorado y crujiente salteado con brócoli, pimiento y zanahoria en salsa de soya y jengibre.",
+    "intro": "Cubos de tofu dorados y crujientes salteados con brócoli, pimiento y zanahoria en salsa de soya, miel, ajo y jengibre; un plato vegetariano rápido.",
     "ingredientes": [
       "400 g de tofu firme",
-      "1 brócoli",
-      "1 pimiento rojo",
-      "1 zanahoria",
-      "2 dientes de ajo",
-      "1 trozo de jengibre",
+      "1 cucharada de fécula de maíz para el tofu",
+      "1/4 de cucharadita de sal",
+      "1 brócoli en floretes pequeños",
+      "1 pimiento rojo en tiras",
+      "1 zanahoria en bastones finos",
+      "2 dientes de ajo picados",
+      "1 trozo de jengibre de 2 cm rallado",
       "3 cucharadas de salsa de soya",
       "1 cucharada de miel",
-      "1 cucharada de fécula de maíz",
-      "2 cucharadas de aceite",
-      "1 cucharada de ajonjolí"
+      "1 cucharadita de fécula de maíz para la salsa",
+      "1/4 de taza de agua",
+      "3 cucharadas de aceite",
+      "1 cucharada de ajonjolí tostado",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Escurre el tofu, sécalo con un paño, córtalo en cubos y pásalo por la fécula.",
-      "Dóralo en el aceite a fuego alto hasta que esté crujiente por todos lados. Retíralo.",
-      "Saltea el brócoli en floretes, el pimiento y la zanahoria en tiras 4 minutos.",
-      "Añade el ajo y el jengibre picados y luego la salsa de soya mezclada con la miel.",
-      "Vuelve a poner el tofu, mezcla y sirve con ajonjolí."
+      "Envuelve el tofu en un trapo limpio, ponle encima un plato con algo pesado y déjalo escurrir 15 minutos: así se dora en lugar de humear. Córtalo en cubos de 2 cm y mézclalo con la fécula y la sal.",
+      "Mezcla la soya, la miel, la fécula para la salsa y el agua en un vaso.",
+      "Calienta 2 cucharadas del aceite en una sartén antiadherente grande o wok a fuego medio-alto. Dora el tofu 6 a 8 minutos, volteando los cubos cada 2 minutos, hasta que estén dorados y crujientes por todos lados. Sácalo.",
+      "Añade el resto del aceite y saltea la zanahoria y el brócoli 3 minutos a fuego alto; agrega 2 cucharadas de agua y tapa 1 minuto para que el brócoli se cueza al vapor. Añade el pimiento, el ajo y el jengibre y saltea 1 minuto más.",
+      "Regresa el tofu, mueve la salsa (la fécula se asienta) y viértela. Mezcla 1 minuto, hasta que la salsa espese, brille y cubra todo.",
+      "Espolvorea el ajonjolí y sirve con arroz."
     ],
-    "notas": "Prensar el tofu 15 minutos bajo un peso lo deja más firme."
+    "notas": "Las verduras deben quedar verdes y crujientes, no blandas. Con champiñones, ejotes o col china se hace igual. Se conserva 2 días en la nevera, aunque el tofu pierde lo crujiente. Para picante, añade 1 cucharadita de salsa sriracha a la salsa."
   },
   "en": {
     "nombre": "Tofu and vegetable stir-fry",
-    "intro": "Golden, crispy tofu stir-fried with broccoli, bell pepper and carrot in a soy-ginger sauce.",
+    "intro": "Golden, crisp tofu cubes stir-fried with broccoli, red pepper and carrot in a soy, honey, garlic and ginger sauce; a quick vegetarian dish.",
     "ingredientes": [
       "400 g firm tofu",
-      "1 broccoli",
-      "1 red bell pepper",
-      "1 carrot",
-      "2 garlic cloves",
-      "1 piece ginger",
+      "1 tablespoon cornstarch for the tofu",
+      "1/4 teaspoon salt",
+      "1 head broccoli, in small florets",
+      "1 red bell pepper, in strips",
+      "1 carrot, in thin sticks",
+      "2 garlic cloves, chopped",
+      "1 piece ginger, 2 cm, grated",
       "3 tablespoons soy sauce",
       "1 tablespoon honey",
-      "1 tablespoon cornstarch",
-      "2 tablespoons oil",
-      "1 tablespoon sesame seeds"
+      "1 teaspoon cornstarch for the sauce",
+      "1/4 cup water",
+      "3 tablespoons oil",
+      "1 tablespoon toasted sesame seeds",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Drain the tofu, pat it dry, cut into cubes and toss in the cornstarch.",
-      "Fry it in the oil over high heat until crisp on all sides. Remove it.",
-      "Stir-fry the broccoli florets and the pepper and carrot strips for 4 minutes.",
-      "Add the chopped garlic and ginger, then the soy sauce mixed with the honey.",
-      "Return the tofu, toss and serve with sesame seeds."
+      "Wrap the tofu in a clean towel, set a plate with something heavy on top and press 15 minutes: this way it browns instead of steaming. Cut into 2 cm cubes and toss with the cornstarch and salt.",
+      "Mix the soy sauce, honey, cornstarch for the sauce and water in a glass.",
+      "Heat 2 tablespoons of the oil in a large nonstick skillet or wok over medium-high heat. Brown the tofu 6 to 8 minutes, turning the cubes every 2 minutes, until golden and crisp all over. Remove.",
+      "Add the rest of the oil and stir-fry the carrot and broccoli 3 minutes over high heat; add 2 tablespoons water and cover 1 minute to steam the broccoli. Add the pepper, garlic and ginger and stir-fry 1 more minute.",
+      "Return the tofu, stir the sauce (the starch settles) and pour it in. Toss 1 minute, until the sauce thickens, turns glossy and coats everything.",
+      "Sprinkle with sesame seeds and serve with rice."
     ],
-    "notas": "Pressing the tofu under a weight for 15 minutes makes it firmer."
+    "notas": "The vegetables should stay green and crisp, not soft. Mushrooms, green beans or bok choy work the same way. It keeps 2 days in the fridge, though the tofu loses its crispness. For heat, add 1 teaspoon sriracha to the sauce."
   }
 }

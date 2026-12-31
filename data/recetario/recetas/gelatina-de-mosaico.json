@@ -5,9 +5,9 @@
   "momento": [
     "snack"
   ],
-  "porciones": 10,
+  "porciones": 12,
   "prep": 30,
-  "coccion": 0,
+  "coccion": 5,
   "reposo": 360,
   "imagen": "data/recetario/fotos/gelatina-de-mosaico.webp",
   "foto": {
@@ -17,44 +17,52 @@
   },
   "es": {
     "nombre": "Gelatina de mosaico",
-    "intro": "Cubos de gelatina de colores en una gelatina de leche; el postre de las fiestas infantiles.",
+    "intro": "Cubos de gelatina de colores atrapados en una gelatina blanca de leche condensada y evaporada; el postre de las fiestas infantiles.",
     "ingredientes": [
-      "3 paquetes de gelatina de sabores distintos",
-      "3 tazas de agua caliente",
-      "3 cucharadas de grenetina",
-      "1/2 taza de agua fría",
-      "1 lata de leche condensada",
-      "1 lata de leche evaporada",
-      "1 taza de leche"
+      "3 paquetes de gelatina de sabor de 120 g (por ejemplo fresa, limón y uva)",
+      "3 tazas de agua hirviendo",
+      "1 1/2 tazas de agua fría",
+      "2 sobres de grenetina sin sabor (14 g en total)",
+      "1/2 taza de agua fría para la grenetina",
+      "1 lata de leche condensada (387 g)",
+      "1 lata de leche evaporada (360 ml)",
+      "1 taza de leche entera",
+      "1 cucharadita de vainilla",
+      "1 cucharadita de aceite para engrasar el molde"
     ],
     "pasos": [
-      "Prepara cada gelatina de sabor con 1 taza de agua caliente en recipientes separados y refrigera 2 horas.",
-      "Corta las gelatinas en cubos.",
-      "Hidrata la grenetina en el agua fría y disuélvela a fuego bajo.",
-      "Mezcla las tres leches con la grenetina.",
-      "Pon los cubos en un molde, vierte la mezcla de leche y refrigera 4 horas."
+      "Disuelve cada gelatina de sabor en 1 taza de agua hirviendo, en recipientes rectangulares separados, moviendo 2 minutos hasta que no queden granos. Añade 1/2 taza de agua fría a cada una. Refrigera 3 horas, hasta que estén firmes.",
+      "Desmolda las gelatinas sobre una tabla (mete el recipiente 10 segundos en agua caliente si cuesta) y córtalas en cubos de 2 cm. Ponlos en un molde de rosca o rectangular de 2.5 litros, engrasado con el aceite, mezclando los colores.",
+      "Espolvorea la grenetina sobre la 1/2 taza de agua fría y déjala 5 minutos, hasta que se hinche como una esponja. Derrítela a fuego muy bajo o 20 segundos en el microondas, sin que hierva, hasta que esté líquida y transparente.",
+      "Mezcla la leche condensada, la evaporada, la leche y la vainilla. Añade la grenetina derretida en un chorro, batiendo, para que se reparta sin hacer hilos.",
+      "Deja que la mezcla de leches esté a temperatura ambiente, sin calor: si está tibia, derrite los cubos y los colores se corren. Viértela con cuidado sobre los cubos hasta cubrirlos.",
+      "Refrigera al menos 3 horas, hasta que esté firme. Para desmoldar, pasa un cuchillo por la orilla y mete el molde 5 segundos en agua tibia."
     ],
-    "notas": "Usa colores que contrasten: rojo, verde y naranja."
+    "notas": "Si los cubos flotan, vierte primero un tercio de la mezcla de leches, refrigera 20 minutos y luego el resto. Se conserva 4 días en la nevera, tapada. Con gelatina de agua en lugar de cubos de sabor sale una gelatina de leche sencilla."
   },
   "en": {
     "nombre": "Mosaic gelatin",
-    "intro": "Colorful gelatin cubes set in a milk gelatin; the classic kids' party dessert.",
+    "intro": "Cubes of colored gelatin set in a white gelatin of condensed and evaporated milk; the dessert of Mexican children's parties.",
     "ingredientes": [
-      "3 packs gelatin in different flavors",
-      "3 cups hot water",
-      "3 tablespoons unflavored gelatin",
-      "1/2 cup cold water",
-      "1 can sweetened condensed milk",
-      "1 can evaporated milk",
-      "1 cup milk"
+      "3 packs flavored gelatin, 120 g each (for example strawberry, lime and grape)",
+      "3 cups boiling water",
+      "1 1/2 cups cold water",
+      "2 envelopes unflavored gelatin (14 g total)",
+      "1/2 cup cold water for the gelatin",
+      "1 can sweetened condensed milk (387 g)",
+      "1 can evaporated milk (360 ml)",
+      "1 cup whole milk",
+      "1 teaspoon vanilla",
+      "1 teaspoon oil for greasing the mold"
     ],
     "pasos": [
-      "Make each flavored gelatin with 1 cup of hot water in separate containers and chill 2 hours.",
-      "Cut the gelatins into cubes.",
-      "Bloom the unflavored gelatin in the cold water and dissolve over low heat.",
-      "Mix the three milks with the gelatin.",
-      "Put the cubes in a mold, pour over the milk mixture and chill 4 hours."
+      "Dissolve each flavored gelatin in 1 cup boiling water, in separate rectangular containers, stirring 2 minutes until no granules remain. Add 1/2 cup cold water to each. Refrigerate 3 hours, until firm.",
+      "Turn out the gelatins onto a board (dip the container in hot water 10 seconds if needed) and cut into 2 cm cubes. Put them in a 2.5 liter ring or loaf mold greased with the oil, mixing the colors.",
+      "Sprinkle the unflavored gelatin over the 1/2 cup cold water and leave 5 minutes, until it swells like a sponge. Melt over very low heat or 20 seconds in the microwave, without boiling, until liquid and clear.",
+      "Mix the condensed milk, evaporated milk, milk and vanilla. Add the melted gelatin in a stream, whisking, so it disperses without forming strings.",
+      "Make sure the milk mixture is at room temperature, not warm: if warm, it melts the cubes and the colors bleed. Pour it carefully over the cubes to cover.",
+      "Refrigerate at least 3 hours, until firm. To unmold, run a knife around the edge and dip the mold in warm water 5 seconds."
     ],
-    "notas": "Use contrasting colors: red, green and orange."
+    "notas": "If the cubes float, pour in a third of the milk mixture first, refrigerate 20 minutes, then the rest. It keeps 4 days in the fridge, covered. Without the flavored cubes it becomes a simple milk gelatin."
   }
 }

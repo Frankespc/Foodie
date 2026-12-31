@@ -6,68 +6,77 @@
     "comida"
   ],
   "porciones": 8,
-  "prep": 40,
-  "coccion": 45,
+  "prep": 45,
+  "coccion": 90,
   "imagen": "data/recetario/fotos/lasana.webp",
   "foto": {
     "autor": "Alpha",
     "licencia": "CC BY-SA 2.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Beef_lasagna_at_Cafe_Stax,_July_2009.jpg"
   },
+  "reposo": 15,
   "es": {
     "nombre": "Lasaña de carne",
-    "intro": "Capas de pasta, salsa boloñesa, bechamel y queso, gratinadas al horno.",
+    "intro": "Capas de pasta, salsa de carne con jitomate y bechamel, con mozzarella y parmesano, gratinadas al horno; el plato para compartir de los domingos.",
     "ingredientes": [
-      "12 láminas de lasaña",
+      "12 láminas de lasaña precocidas",
+      "2 cucharadas de aceite de oliva",
+      "1 cebolla picada fina",
+      "1 zanahoria picada fina",
+      "2 dientes de ajo picados",
       "500 g de carne molida de res",
-      "1 cebolla",
-      "2 dientes de ajo",
+      "1 cucharadita de sal para la salsa",
+      "1/4 de cucharadita de pimienta",
       "800 g de jitomate triturado",
+      "1 cucharadita de orégano seco",
       "50 g de mantequilla",
       "50 g de harina",
-      "750 ml de leche",
+      "750 ml de leche tibia",
+      "1/2 cucharadita de sal para la bechamel",
       "1 pizca de nuez moscada",
-      "200 g de queso mozzarella",
-      "50 g de queso parmesano",
-      "2 cucharadas de aceite de oliva",
-      "sal",
-      "pimienta"
+      "200 g de queso mozzarella rallado",
+      "50 g de queso parmesano rallado"
     ],
     "pasos": [
-      "Sofríe la cebolla y el ajo picados en el aceite, añade la carne y dórala. Agrega el jitomate, sal y pimienta y cocina 20 minutos.",
-      "Para la bechamel, derrite la mantequilla, añade la harina y cocina 1 minuto. Vierte la leche poco a poco, batiendo, hasta que espese. Sazona con sal y nuez moscada.",
-      "Cuece las láminas de lasaña según el paquete si lo necesitan.",
-      "En un refractario alterna capas de salsa de carne, pasta y bechamel. Termina con bechamel, mozzarella y parmesano.",
-      "Hornea a 190 °C durante 40 a 45 minutos y deja reposar 10 minutos antes de cortar."
+      "Calienta el aceite a fuego medio y cocina la cebolla y la zanahoria 8 minutos, hasta que estén suaves; añade el ajo 1 minuto. Sube el fuego, añade la carne, la sal y la pimienta, y cocina 6 minutos, deshaciéndola, hasta que se dore.",
+      "Agrega el jitomate y el orégano, y cocina a fuego bajo 30 minutos, moviendo de vez en cuando, hasta que la salsa esté espesa. Debe quedar algo jugosa: la pasta absorbe líquido en el horno.",
+      "Para la bechamel, derrite la mantequilla, añade la harina y mueve 2 minutos sin que tome color. Añade la leche tibia poco a poco, batiendo, y cocina 6 a 8 minutos, hasta que espese y cubra la cuchara. Sazona con la sal y la nuez moscada.",
+      "Calienta el horno a 190 °C. En un refractario de 22 x 33 cm, extiende un poco de salsa de carne y arma capas: láminas, carne, bechamel y un puño de mozzarella. Repite 3 veces y termina con láminas, bechamel, el resto de la mozzarella y el parmesano.",
+      "Tapa con papel aluminio, sin que toque el queso, y hornea 30 minutos. Destapa y hornea 15 a 20 minutos más, hasta que la superficie esté dorada y burbujee por las orillas, y un cuchillo atraviese la pasta sin resistencia.",
+      "Deja reposar 15 minutos antes de cortar: si la cortas recién salida, se desarma."
     ],
-    "notas": "Se puede armar el día anterior y hornear al momento."
+    "notas": "Si usas láminas que no son precocidas, hiérvelas antes según el paquete. La lasaña armada y sin hornear se conserva 2 días en la nevera o 3 meses congelada; congelada, hornéala tapada 1 hora y 20 minutos. Ya horneada se conserva 4 días."
   },
   "en": {
     "nombre": "Beef lasagna",
-    "intro": "Layers of pasta, bolognese sauce, béchamel and cheese, baked until bubbling.",
+    "intro": "Layers of pasta, beef and tomato sauce and béchamel, with mozzarella and parmesan, baked until golden; the Sunday dish for sharing.",
     "ingredientes": [
-      "12 lasagna sheets",
+      "12 no-boil lasagna sheets",
+      "2 tablespoons olive oil",
+      "1 onion, finely chopped",
+      "1 carrot, finely chopped",
+      "2 garlic cloves, chopped",
       "500 g ground beef",
-      "1 onion",
-      "2 garlic cloves",
-      "800 g crushed tomatoes",
+      "1 teaspoon salt for the sauce",
+      "1/4 teaspoon pepper",
+      "800 g crushed tomato",
+      "1 teaspoon dried oregano",
       "50 g butter",
       "50 g flour",
-      "750 ml milk",
-      "1 pinch nutmeg",
-      "200 g mozzarella",
-      "50 g parmesan",
-      "2 tablespoons olive oil",
-      "salt",
-      "pepper"
+      "750 ml warm milk",
+      "1/2 teaspoon salt for the béchamel",
+      "1 pinch of nutmeg",
+      "200 g grated mozzarella",
+      "50 g grated parmesan"
     ],
     "pasos": [
-      "Sauté the chopped onion and garlic in the oil, add the beef and brown it. Add the tomatoes, salt and pepper and cook 20 minutes.",
-      "For the béchamel, melt the butter, add the flour and cook 1 minute. Whisk in the milk gradually until thick. Season with salt and nutmeg.",
-      "Cook the lasagna sheets according to the package if needed.",
-      "In a baking dish, alternate layers of meat sauce, pasta and béchamel. Finish with béchamel, mozzarella and parmesan.",
-      "Bake at 190 °C (375 °F) for 40 to 45 minutes and rest 10 minutes before cutting."
+      "Heat the oil over medium heat and cook the onion and carrot 8 minutes, until soft; add the garlic 1 minute. Raise the heat, add the meat, salt and pepper and cook 6 minutes, breaking it up, until browned.",
+      "Add the tomato and oregano and simmer over low heat 30 minutes, stirring now and then, until thick. It should stay a little juicy: the pasta absorbs liquid in the oven.",
+      "For the béchamel, melt the butter, add the flour and stir 2 minutes without coloring. Add the warm milk little by little, whisking, and cook 6 to 8 minutes, until it thickens and coats the spoon. Season with the salt and nutmeg.",
+      "Heat the oven to 190 °C. In a 22 x 33 cm dish, spread a little meat sauce and build layers: sheets, meat, béchamel and a handful of mozzarella. Repeat 3 times and finish with sheets, béchamel, the rest of the mozzarella and the parmesan.",
+      "Cover with foil, not touching the cheese, and bake 30 minutes. Uncover and bake 15 to 20 more minutes, until golden on top and bubbling at the edges, and a knife goes through the pasta easily.",
+      "Rest 15 minutes before cutting: cut straight from the oven, it falls apart."
     ],
-    "notas": "You can assemble it the day before and bake it when needed."
+    "notas": "If your sheets are not no-boil, boil them first per the package. Assembled unbaked lasagna keeps 2 days in the fridge or 3 months frozen; from frozen, bake covered 1 hour 20 minutes. Once baked it keeps 4 days."
   }
 }

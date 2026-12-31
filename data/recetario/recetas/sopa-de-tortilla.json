@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/sopa-de-tortilla.webp",
   "foto": {
     "autor": "Wikiwrimo",
@@ -17,52 +17,58 @@
   },
   "es": {
     "nombre": "Sopa de tortilla",
-    "intro": "Caldo de jitomate con chile pasilla y tiras de tortilla crujiente, aguacate, queso y crema.",
+    "intro": "Caldo de jitomate con chile pasilla servido sobre tiras de tortilla fritas, con aguacate, queso y crema; también llamada sopa azteca.",
     "ingredientes": [
-      "8 tortillas de maíz",
-      "3 jitomates",
-      "1/4 de cebolla",
+      "8 tortillas de maíz del día anterior",
+      "1/2 taza de aceite para freír",
+      "2 chiles pasilla",
+      "3 jitomates maduros",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
       "1 litro de caldo de pollo",
-      "2 chiles pasilla",
-      "1 aguacate",
-      "100 g de queso fresco",
+      "1 rama de epazote",
+      "3/4 de cucharadita de sal",
+      "1 aguacate en cubos",
+      "100 g de queso fresco en cubos",
       "1/4 de taza de crema",
-      "1/2 taza de aceite",
-      "sal"
+      "1 limón en cuartos"
     ],
     "pasos": [
-      "Corta las tortillas en tiras y fríelas hasta que estén crujientes. Fríe también los chiles en aros unos segundos.",
-      "Licúa los jitomates con la cebolla y el ajo.",
-      "Cocina la salsa en una cucharada de aceite durante 5 minutos.",
-      "Añade el caldo, deja hervir y cocina 10 minutos a fuego bajo. Ajusta de sal.",
-      "Sirve el caldo sobre las tiras de tortilla y añade aguacate, queso, crema y chile."
+      "Corta las tortillas en tiras de 1 cm. Calienta el aceite en una sartén a fuego medio y fríelas por tandas 1 a 2 minutos, moviendo, hasta que estén doradas y crujientes. Escúrrelas sobre papel.",
+      "Limpia los chiles, quítales semillas y córtalos en aros. Fríelos en el mismo aceite 5 segundos, solo hasta que se inflen un poco; si se oscurecen, amargan. Escúrrelos.",
+      "Asa los jitomates, la cebolla y el ajo en un comal 8 minutos, hasta que tengan manchas negras. Licúalos con 1 taza del caldo hasta que esté terso.",
+      "En una olla, calienta 1 cucharada del aceite de freír a fuego medio. Vierte la salsa y fríela 5 minutos, moviendo, hasta que se oscurezca.",
+      "Añade el resto del caldo, el epazote y la sal. Cuando hierva, baja el fuego y cocina 10 minutos. Prueba de sal y saca el epazote.",
+      "Pon las tiras de tortilla en los platos, vierte el caldo muy caliente encima y añade aguacate, queso, crema, los aros de chile y limón. Sirve de inmediato, antes de que la tortilla se ablande."
     ],
-    "notas": "Sirve las tiras justo antes de comer para que sigan crujientes."
+    "notas": "Con tortillas del día anterior las tiras quedan más crujientes y absorben menos aceite. Sirve las tiras aparte si no se va a comer enseguida. El caldo se conserva 4 días en la nevera y las tiras, 3 días en una bolsa cerrada. Al horno, a 200 °C con un poco de aceite, se doran en 12 minutos."
   },
   "en": {
     "nombre": "Tortilla soup",
-    "intro": "Tomato broth with pasilla chile and crispy tortilla strips, topped with avocado, cheese and cream.",
+    "intro": "Tomato and pasilla chile broth poured over fried tortilla strips, with avocado, cheese and crema; also called sopa azteca.",
     "ingredientes": [
-      "8 corn tortillas",
-      "3 tomatoes",
-      "1/4 onion",
+      "8 day-old corn tortillas",
+      "1/2 cup oil for frying",
+      "2 pasilla chiles",
+      "3 ripe tomatoes",
+      "1/4 white onion",
       "1 garlic clove",
       "1 liter chicken broth",
-      "2 pasilla chiles",
-      "1 avocado",
-      "100 g queso fresco",
-      "1/4 cup cream",
-      "1/2 cup oil",
-      "salt"
+      "1 epazote sprig",
+      "3/4 teaspoon salt",
+      "1 avocado, cubed",
+      "100 g queso fresco, cubed",
+      "1/4 cup Mexican crema",
+      "1 lime, quartered"
     ],
     "pasos": [
-      "Cut the tortillas into strips and fry until crisp. Briefly fry the chiles, cut in rings, too.",
-      "Blend the tomatoes with the onion and garlic.",
-      "Cook the sauce in a tablespoon of oil for 5 minutes.",
-      "Add the broth, bring to a boil and simmer for 10 minutes. Season with salt.",
-      "Ladle the broth over the tortilla strips and add avocado, cheese, cream and chile."
+      "Cut the tortillas into 1 cm strips. Heat the oil in a skillet over medium heat and fry them in batches 1 to 2 minutes, stirring, until golden and crisp. Drain on paper.",
+      "Wipe the chiles, remove seeds and cut into rings. Fry in the same oil 5 seconds, just until they puff slightly; if they darken, they turn bitter. Drain.",
+      "Roast the tomatoes, onion and garlic on a griddle 8 minutes, until blackened in spots. Blend with 1 cup of the broth until smooth.",
+      "In a pot, heat 1 tablespoon of the frying oil over medium heat. Pour in the sauce and fry 5 minutes, stirring, until it darkens.",
+      "Add the rest of the broth, the epazote and salt. Once boiling, lower the heat and cook 10 minutes. Taste for salt and remove the epazote.",
+      "Put the tortilla strips in bowls, pour the very hot broth over and add avocado, cheese, crema, chile rings and lime. Serve at once, before the tortilla softens."
     ],
-    "notas": "Add the strips just before eating so they stay crunchy."
+    "notas": "Day-old tortillas make crisper strips that absorb less oil. Serve the strips on the side if it will not be eaten right away. The broth keeps 4 days in the fridge and the strips 3 days in a sealed bag. In a 200 °C oven with a little oil they brown in 12 minutes."
   }
 }

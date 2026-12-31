@@ -2,10 +2,12 @@
   "id": "arroz-con-leche",
   "cocina": "mexicana",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 6,
   "prep": 5,
-  "coccion": 40,
+  "coccion": 45,
   "imagen": "data/recetario/fotos/arroz-con-leche.webp",
   "foto": {
     "autor": "Juan Emilio Prades Bel",
@@ -14,44 +16,52 @@
   },
   "es": {
     "nombre": "Arroz con leche",
-    "intro": "Arroz cocido lento en leche con canela y vainilla, cremoso y perfumado.",
+    "intro": "Arroz cocido lentamente en leche con canela y endulzado con leche condensada, cremoso y aromático; el postre de las abuelas.",
     "ingredientes": [
-      "1 taza de arroz",
+      "1 taza de arroz blanco de grano largo (200 g)",
       "2 tazas de agua",
-      "1 raja de canela",
-      "4 tazas de leche",
-      "1 lata de leche condensada",
+      "1 raja de canela de 10 cm",
+      "1 tira de cáscara de limón o naranja (sin lo blanco)",
+      "4 tazas de leche entera",
+      "1 lata de leche condensada (387 g)",
+      "1 pizca de sal",
       "1 cucharadita de vainilla",
-      "canela en polvo al gusto"
+      "1/4 de taza de pasas (opcional)",
+      "1/2 cucharadita de canela molida para servir"
     ],
     "pasos": [
-      "Remoja el arroz 10 minutos y escúrrelo.",
-      "Cuécelo en el agua con la raja de canela hasta que se absorba, unos 15 minutos.",
-      "Añade la leche y cocina a fuego bajo 20 minutos, moviendo a menudo.",
-      "Agrega la leche condensada y la vainilla y cocina 5 minutos más, hasta que espese.",
-      "Sirve tibio o frío con canela en polvo."
+      "Enjuaga el arroz en un colador con agua fría y escúrrelo. Así suelta el almidón de fuera y no se pega.",
+      "Pon el arroz en una olla de fondo grueso con el agua, la canela, la cáscara y la sal. Cocina a fuego medio, sin tapar, 12 a 15 minutos, hasta que el arroz absorba casi toda el agua y esté suave por fuera.",
+      "Añade la leche y baja a fuego medio-bajo. Cocina 20 minutos, moviendo cada 2 o 3 minutos y raspando el fondo, hasta que el arroz esté muy suave y la leche espese.",
+      "Agrega la leche condensada y las pasas, y cocina 5 a 8 minutos más, moviendo sin parar, hasta que tenga consistencia de atole espeso que cubre la cuchara.",
+      "Apaga el fuego, saca la canela y la cáscara y añade la vainilla.",
+      "Sirve tibio o frío, espolvoreado con canela molida."
     ],
-    "notas": "Al enfriar espesa: si quieres más cremoso, añade un chorrito de leche."
+    "notas": "Espesa mucho al enfriarse: apágalo cuando todavía se vea un poco más líquido de lo que lo quieres. Para servirlo frío o recalentarlo, añade un chorrito de leche y mezcla. Se conserva 4 días en la nevera. Sin leche condensada, usa 3/4 de taza de azúcar y 1 taza más de leche."
   },
   "en": {
-    "nombre": "Mexican rice pudding",
-    "intro": "Rice slow-cooked in milk with cinnamon and vanilla, creamy and fragrant.",
+    "nombre": "Mexican rice pudding (arroz con leche)",
+    "intro": "Rice slowly cooked in milk with cinnamon and sweetened with condensed milk, creamy and fragrant; grandma's dessert.",
     "ingredientes": [
-      "1 cup rice",
+      "1 cup long-grain white rice (200 g)",
       "2 cups water",
-      "1 cinnamon stick",
-      "4 cups milk",
-      "1 can sweetened condensed milk",
+      "1 cinnamon stick, 10 cm",
+      "1 strip lime or orange peel (no white pith)",
+      "4 cups whole milk",
+      "1 can sweetened condensed milk (387 g)",
+      "1 pinch of salt",
       "1 teaspoon vanilla",
-      "ground cinnamon to taste"
+      "1/4 cup raisins (optional)",
+      "1/2 teaspoon ground cinnamon for serving"
     ],
     "pasos": [
-      "Soak the rice for 10 minutes and drain.",
-      "Cook it in the water with the cinnamon stick until absorbed, about 15 minutes.",
-      "Add the milk and cook on low for 20 minutes, stirring often.",
-      "Stir in the condensed milk and vanilla and cook 5 more minutes, until thick.",
-      "Serve warm or cold with ground cinnamon."
+      "Rinse the rice in a sieve under cold water and drain. This removes surface starch so it does not stick.",
+      "Put the rice in a heavy pot with the water, cinnamon, peel and salt. Cook uncovered over medium heat 12 to 15 minutes, until the rice absorbs almost all the water and is soft outside.",
+      "Add the milk and lower to medium-low heat. Cook 20 minutes, stirring every 2 or 3 minutes and scraping the bottom, until the rice is very soft and the milk thickens.",
+      "Add the condensed milk and raisins and cook 5 to 8 more minutes, stirring constantly, until it has the consistency of a thick porridge that coats the spoon.",
+      "Turn off the heat, remove the cinnamon and peel and add the vanilla.",
+      "Serve warm or cold, sprinkled with ground cinnamon."
     ],
-    "notas": "It thickens as it cools: add a splash of milk for a creamier pudding."
+    "notas": "It thickens a lot as it cools: turn it off while it still looks a bit looser than you want. To serve cold or reheat, add a splash of milk and stir. It keeps 4 days in the fridge. Without condensed milk, use 3/4 cup sugar and 1 more cup of milk."
   }
 }

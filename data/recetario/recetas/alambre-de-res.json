@@ -17,48 +17,56 @@
   },
   "es": {
     "nombre": "Alambre de res",
-    "intro": "Res, tocino, pimientos y cebolla salteados y cubiertos de queso derretido, para tacos.",
+    "intro": "Bistec, tocino, pimientos y cebolla salteados a fuego alto y cubiertos con queso derretido; se come en tacos, como en las taquerías.",
     "ingredientes": [
-      "500 g de bistec de res",
+      "500 g de bistec de res (sirloin o aguayón)",
+      "3/4 de cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
       "150 g de tocino",
       "1 pimiento verde",
       "1 pimiento rojo",
-      "1 cebolla",
-      "200 g de queso Oaxaca",
-      "sal",
-      "pimienta",
-      "12 tortillas de maíz"
+      "1 cebolla blanca",
+      "1 cucharada de aceite",
+      "200 g de queso Oaxaca deshebrado",
+      "12 tortillas de maíz",
+      "2 limones",
+      "1/2 taza de salsa roja"
     ],
     "pasos": [
-      "Corta la carne, el tocino, los pimientos y la cebolla en cuadros.",
-      "Dora el tocino en una sartén grande.",
-      "Añade la carne salpimentada y cocina 5 minutos a fuego alto.",
-      "Agrega los pimientos y la cebolla y saltea 5 minutos.",
-      "Cubre con el queso deshebrado, tapa hasta que se derrita y sirve con tortillas calientes."
+      "Corta la carne en cuadros de 1.5 cm y sazónala con la sal y la pimienta. Corta el tocino en trozos de 1 cm y los pimientos y la cebolla en cuadros de 2 cm.",
+      "Pon el tocino en una sartén amplia, en frío, y caliéntala a fuego medio. Cocina 6 a 8 minutos, moviendo, hasta que suelte su grasa y esté dorado. Sácalo y deja la grasa en la sartén.",
+      "Sube a fuego alto, añade el aceite y la carne en una sola capa. Déjala 1 minuto sin mover y luego saltéala 3 minutos más, hasta que esté dorada por fuera. Sácala.",
+      "En la misma sartén, saltea la cebolla y los pimientos 4 a 5 minutos a fuego alto, hasta que estén dorados en las orillas pero todavía firmes.",
+      "Regresa la carne y el tocino, mezcla y baja a fuego bajo. Cubre con el queso, tapa y deja 2 minutos, hasta que se derrita.",
+      "Sirve en la sartén, con tortillas calientes, limón y salsa."
     ],
-    "notas": "Prueba con piña asada o champiñones."
+    "notas": "El secreto es el fuego alto y no amontonar: si la sartén es pequeña, dora la carne en dos tandas. Con champiñones o piña en cuadros queda muy bien. Con pollo o camarón se hace igual (el camarón, solo 2 minutos). Se conserva 2 días en la nevera."
   },
   "en": {
     "nombre": "Beef alambre",
-    "intro": "Beef, bacon, peppers and onion sautéed and topped with melted cheese, for tacos.",
+    "intro": "Steak, bacon, peppers and onion sautéed over high heat and covered with melted cheese; eaten in tacos, as in taquerías.",
     "ingredientes": [
-      "500 g beef steak",
+      "500 g beef steak (sirloin or round)",
+      "3/4 teaspoon salt",
+      "1/4 teaspoon pepper",
       "150 g bacon",
       "1 green bell pepper",
       "1 red bell pepper",
-      "1 onion",
-      "200 g Oaxaca cheese",
-      "salt",
-      "pepper",
-      "12 corn tortillas"
+      "1 white onion",
+      "1 tablespoon oil",
+      "200 g Oaxaca cheese, shredded",
+      "12 corn tortillas",
+      "2 limes",
+      "1/2 cup red salsa"
     ],
     "pasos": [
-      "Cut the beef, bacon, peppers and onion into squares.",
-      "Brown the bacon in a large skillet.",
-      "Add the seasoned beef and cook 5 minutes over high heat.",
-      "Add the peppers and onion and sauté 5 minutes.",
-      "Top with the pulled cheese, cover until melted and serve with warm tortillas."
+      "Cut the meat into 1.5 cm cubes and season with the salt and pepper. Cut the bacon into 1 cm pieces and the peppers and onion into 2 cm squares.",
+      "Put the bacon in a wide cold skillet and heat over medium heat. Cook 6 to 8 minutes, stirring, until it renders its fat and is golden. Remove it and leave the fat in the pan.",
+      "Raise to high heat, add the oil and the meat in a single layer. Leave it 1 minute without stirring, then sauté 3 more minutes, until browned outside. Remove it.",
+      "In the same skillet, sauté the onion and peppers 4 to 5 minutes over high heat, until browned at the edges but still firm.",
+      "Return the meat and bacon, stir and lower the heat. Cover with the cheese, put a lid on and leave 2 minutes, until melted.",
+      "Serve in the skillet, with warm tortillas, lime and salsa."
     ],
-    "notas": "Try it with grilled pineapple or mushrooms."
+    "notas": "The secret is high heat and no crowding: if the skillet is small, brown the meat in two batches. Mushrooms or pineapple chunks are great additions. Chicken or shrimp work the same way (shrimp, just 2 minutes). It keeps 2 days in the fridge."
   }
 }

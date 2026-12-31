@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
+  "prep": 25,
   "coccion": 15,
   "imagen": "data/recetario/fotos/tacos-de-pescado.webp",
   "foto": {
@@ -17,54 +17,60 @@
   },
   "es": {
     "nombre": "Tacos de pescado estilo Baja",
-    "intro": "Pescado capeado y crujiente en tortilla, con col, crema y salsa; el clásico de Ensenada.",
+    "intro": "Tiras de pescado blanco capeadas con cerveza y fritas hasta quedar crujientes, en tortilla con col, crema y salsa; el taco de Ensenada.",
     "ingredientes": [
-      "500 g de filete de pescado blanco",
+      "500 g de filete de pescado blanco firme (tilapia, robalo o mero)",
+      "1 cucharadita de sal para el pescado",
       "1 taza de harina",
-      "1 taza de cerveza fría",
+      "1 cucharadita de polvo para hornear",
+      "1/2 cucharadita de sal para el capeado",
       "1 cucharadita de mostaza",
-      "sal",
-      "aceite para freír",
+      "1 taza de cerveza clara muy fría",
+      "2 tazas de aceite para freír",
       "8 tortillas de maíz",
-      "2 tazas de col rallada",
-      "1/2 taza de crema",
+      "2 tazas de col morada o blanca rallada fina",
+      "1/4 de taza de crema",
       "2 cucharadas de mayonesa",
       "2 limones",
-      "salsa verde o roja al gusto"
+      "1/2 taza de salsa roja o pico de gallo"
     ],
     "pasos": [
-      "Corta el pescado en tiras y sálalo.",
-      "Mezcla la harina, la cerveza, la mostaza y sal hasta tener un capeado espeso.",
-      "Pasa el pescado por el capeado y fríelo en aceite caliente hasta que se dore.",
-      "Mezcla la crema con la mayonesa y el jugo de un limón.",
-      "Sirve en tortillas calientes con col, la crema y salsa."
+      "Seca bien el pescado con papel absorbente, córtalo en tiras de 2 x 10 cm y sazónalo con la sal. Si está húmedo, el capeado no se pega.",
+      "Mezcla la harina, el polvo para hornear, la sal y la mostaza. Añade la cerveza fría poco a poco, batiendo con un tenedor, solo hasta tener una pasta espesa como de hot cakes; algunos grumos están bien. No batas de más o queda duro.",
+      "Calienta el aceite en una olla a fuego medio-alto, a unos 180 °C: una gota de capeado debe subir a la superficie burbujeando de inmediato.",
+      "Pasa las tiras de pescado por un poco de harina, luego por el capeado, deja escurrir el exceso y fríelas de 3 o 4 en 4, 3 a 4 minutos, volteándolas, hasta que estén doradas y crujientes. Escúrrelas sobre una rejilla o papel.",
+      "Mezcla la crema con la mayonesa y el jugo de un limón. Calienta las tortillas en el comal.",
+      "Arma cada taco con pescado, col, la crema y salsa, y sirve con el otro limón en cuartos."
     ],
-    "notas": "El agua mineral muy fría funciona en lugar de la cerveza."
+    "notas": "La cerveza debe estar muy fría: el contraste con el aceite caliente hace el capeado crujiente. Fríe en tandas pequeñas para que el aceite no se enfríe. Sin cerveza, usa agua mineral muy fría. Con camarón se hacen igual (2 minutos de fritura)."
   },
   "en": {
     "nombre": "Baja fish tacos",
-    "intro": "Crispy battered fish in tortillas with cabbage, cream sauce and salsa; the Ensenada classic.",
+    "intro": "Strips of white fish in beer batter fried until crisp, in tortillas with cabbage, crema and salsa; the taco of Ensenada.",
     "ingredientes": [
-      "500 g white fish fillet",
+      "500 g firm white fish fillet (tilapia, snook or grouper)",
+      "1 teaspoon salt for the fish",
       "1 cup flour",
-      "1 cup cold beer",
+      "1 teaspoon baking powder",
+      "1/2 teaspoon salt for the batter",
       "1 teaspoon mustard",
-      "salt",
-      "oil for frying",
+      "1 cup very cold light beer",
+      "2 cups oil for frying",
       "8 corn tortillas",
-      "2 cups shredded cabbage",
-      "1/2 cup Mexican crema",
+      "2 cups finely shredded red or white cabbage",
+      "1/4 cup Mexican crema",
       "2 tablespoons mayonnaise",
       "2 limes",
-      "green or red salsa to taste"
+      "1/2 cup red salsa or pico de gallo"
     ],
     "pasos": [
-      "Cut the fish into strips and salt it.",
-      "Mix the flour, beer, mustard and salt into a thick batter.",
-      "Dip the fish in the batter and fry in hot oil until golden.",
-      "Mix the crema with the mayonnaise and the juice of one lime.",
-      "Serve in warm tortillas with cabbage, the cream sauce and salsa."
+      "Pat the fish very dry with paper towels, cut into 2 x 10 cm strips and season with the salt. If wet, the batter will not stick.",
+      "Mix the flour, baking powder, salt and mustard. Add the cold beer little by little, whisking with a fork, just until you have a thick batter like pancake batter; a few lumps are fine. Do not overmix or it turns tough.",
+      "Heat the oil in a pot over medium-high heat to about 180 °C: a drop of batter should rise to the surface bubbling at once.",
+      "Dust the fish strips in a little flour, then dip in the batter, let the excess drip off and fry 3 or 4 at a time, 3 to 4 minutes, turning, until golden and crisp. Drain on a rack or paper.",
+      "Mix the crema with the mayonnaise and the juice of one lime. Warm the tortillas on the griddle.",
+      "Build each taco with fish, cabbage, the crema and salsa, and serve with the other lime in wedges."
     ],
-    "notas": "Very cold sparkling water works instead of beer."
+    "notas": "The beer must be very cold: the contrast with hot oil makes the batter crisp. Fry in small batches so the oil does not cool down. Without beer, use very cold sparkling water. Shrimp work the same way (2 minutes of frying)."
   }
 }

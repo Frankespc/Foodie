@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 30,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/gorditas-de-chicharron.webp",
   "foto": {
     "autor": "Adelarosam",
@@ -17,44 +17,48 @@
   },
   "es": {
     "nombre": "Gorditas de chicharrón prensado",
-    "intro": "Tortillas gruesas de maíz infladas en el comal y rellenas de chicharrón prensado en salsa.",
+    "intro": "Gorditas de masa de maíz cocidas en comal, abiertas como bolsillo y rellenas de chicharrón prensado en salsa roja.",
     "ingredientes": [
-      "2 tazas de masa de maíz",
-      "sal",
+      "500 g de masa de maíz fresca (unas 2 tazas)",
+      "1/2 cucharadita de sal",
+      "1/4 de taza de agua tibia",
       "250 g de chicharrón prensado",
       "1/2 taza de salsa roja",
-      "1/2 taza de queso fresco",
-      "1/4 de cebolla",
-      "salsa verde al gusto"
+      "1/2 taza de queso fresco desmoronado",
+      "1/4 de cebolla blanca picada fina",
+      "1/2 taza de salsa verde"
     ],
     "pasos": [
-      "Amasa la masa con un poco de agua y sal.",
-      "Forma bolas y aplánalas en tortillas de 1 cm de grosor.",
-      "Cuécelas en el comal 3 minutos por lado, hasta que se inflen un poco.",
-      "Calienta el chicharrón con la salsa roja.",
-      "Ábrelas por un lado como bolsillo, rellénalas y sirve con queso, cebolla y salsa verde."
+      "Amasa la masa con la sal y el agua tibia 2 minutos, hasta que esté suave como plastilina y no se agriete en las orillas al aplastar una bolita. Si se agrieta, añade agua de cucharada en cucharada.",
+      "Divide en 8 bolas. Aplana cada una entre dos plásticos, con la mano o una prensa, en un disco de 10 cm y 1 cm de grosor. Mantén la masa tapada con un trapo húmedo.",
+      "Calienta un comal a fuego medio. Cuece las gorditas 3 a 4 minutos por lado, hasta que tengan manchas doradas y se inflen un poco. Ponlas en un trapo para que no se sequen.",
+      "Mientras, pica el chicharrón prensado y caliéntalo con la salsa roja en una sartén a fuego medio 5 minutos, hasta que se deshaga y quede jugoso.",
+      "Con un cuchillo pequeño abre cada gordita por la orilla como un bolsillo, sin partirla del todo, con cuidado con el vapor.",
+      "Rellena con 2 cucharadas de chicharrón y sirve con queso, cebolla y salsa verde."
     ],
-    "notas": "También se rellenan de frijoles, papa o queso."
+    "notas": "Si la gordita no se infla, la masa estaba seca o el comal muy frío. Para abrirlas con facilidad, voltéalas tres veces en el comal: así se separan las capas. Con harina de maíz, mezcla 2 tazas con 1 1/4 tazas de agua tibia. También se rellenan de frijoles, papa con chorizo o rajas."
   },
   "en": {
     "nombre": "Pressed pork gorditas",
-    "intro": "Thick corn tortillas puffed on the griddle and stuffed with pressed pork in salsa.",
+    "intro": "Thick corn masa cakes cooked on a griddle, split open like a pocket and stuffed with pressed pork cracklings in red salsa.",
     "ingredientes": [
-      "2 cups corn masa",
-      "salt",
-      "250 g chicharrón prensado (pressed pork)",
+      "500 g fresh corn masa (about 2 cups)",
+      "1/2 teaspoon salt",
+      "1/4 cup warm water",
+      "250 g chicharrón prensado (pressed pork cracklings)",
       "1/2 cup red salsa",
-      "1/2 cup queso fresco",
-      "1/4 onion",
-      "green salsa to taste"
+      "1/2 cup crumbled queso fresco",
+      "1/4 white onion, finely chopped",
+      "1/2 cup green salsa"
     ],
     "pasos": [
-      "Knead the masa with a little water and salt.",
-      "Shape balls and flatten into 1 cm thick tortillas.",
-      "Cook on a griddle 3 minutes per side, until they puff slightly.",
-      "Heat the pork with the red salsa.",
-      "Slit them open like a pocket, fill and serve with cheese, onion and green salsa."
+      "Knead the masa with the salt and warm water 2 minutes, until soft like play dough and a pressed ball does not crack at the edges. If it cracks, add water a tablespoon at a time.",
+      "Divide into 8 balls. Flatten each between two sheets of plastic, by hand or with a press, into a 10 cm disc 1 cm thick. Keep the masa covered with a damp towel.",
+      "Heat a griddle over medium heat. Cook the gorditas 3 to 4 minutes per side, until spotted golden and slightly puffed. Wrap them in a towel so they do not dry out.",
+      "Meanwhile, chop the chicharrón prensado and heat it with the red salsa in a skillet over medium heat 5 minutes, until it breaks down and is juicy.",
+      "With a small knife, cut each gordita open along the edge like a pocket, without splitting it completely, watching out for steam.",
+      "Fill with 2 tablespoons chicharrón and serve with cheese, onion and green salsa."
     ],
-    "notas": "They are also filled with beans, potato or cheese."
+    "notas": "If the gordita does not puff, the masa was dry or the griddle too cool. To open them easily, flip them three times on the griddle: that separates the layers. With masa harina, mix 2 cups with 1 1/4 cups warm water. They are also filled with beans, potatoes with chorizo or rajas."
   }
 }
