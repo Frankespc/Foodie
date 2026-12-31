@@ -1,0 +1,62 @@
+{
+  "id": "fresas-con-crema",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/fresas-con-crema.webp",
+  "foto": {
+    "autor": "Amicarella S",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Fresas_con_crema_parameras.jpg"
+  },
+  "es": {
+    "nombre": "Fresas con crema",
+    "intro": "Fresas frescas en una crema dulce y espesa con leche condensada y vainilla; el antojo de las tardes y de los puestos de la calle.",
+    "ingredientes": [
+      "500 g de fresas",
+      "1 taza de crema espesa",
+      "1/2 taza de leche condensada",
+      "1/4 de taza de media crema o leche evaporada",
+      "1 cucharadita de vainilla",
+      "1 cucharada de azúcar (si las fresas están ácidas)",
+      "1/4 de taza de nuez picada o granola (opcional)"
+    ],
+    "pasos": [
+      "Lava las fresas con agua fría justo antes de usarlas y sécalas bien con papel: si quedan mojadas, la crema se aguada.",
+      "Quítales el rabito y córtalas en cuartos o en rebanadas.",
+      "Prueba una: si está ácida, mézclalas con el azúcar y deja reposar 10 minutos para que suelten un poco de jugo.",
+      "En un tazón bate la crema, la leche condensada, la media crema y la vainilla 1 minuto, hasta que esté lisa y algo espesa.",
+      "Mezcla las fresas con la crema con una espátula, con cuidado para no aplastarlas.",
+      "Refrigera al menos 30 minutos y sirve frío, con nuez o granola encima si quieres."
+    ],
+    "notas": "La crema mexicana espesa da la textura típica; con crema para batir queda más ligera. Hazlas el mismo día: las fresas sueltan agua con las horas. Con plátano, durazno o mango también funcionan."
+  },
+  "en": {
+    "nombre": "Strawberries and cream (fresas con crema)",
+    "intro": "Fresh strawberries in a thick, sweet cream with condensed milk and vanilla; the classic Mexican afternoon treat and street-stand favorite.",
+    "ingredientes": [
+      "500 g strawberries",
+      "1 cup thick Mexican crema",
+      "1/2 cup condensed milk",
+      "1/4 cup table cream or evaporated milk",
+      "1 teaspoon vanilla",
+      "1 tablespoon sugar (if the strawberries are tart)",
+      "1/4 cup chopped pecans or granola (optional)"
+    ],
+    "pasos": [
+      "Wash the strawberries in cold water just before using and pat dry with paper: if wet, the cream turns watery.",
+      "Hull them and cut into quarters or slices.",
+      "Taste one: if tart, toss with the sugar and rest 10 minutes so they release a little juice.",
+      "In a bowl whisk the crema, condensed milk, table cream and vanilla 1 minute, until smooth and slightly thick.",
+      "Fold the strawberries into the cream with a spatula, gently so you do not crush them.",
+      "Refrigerate at least 30 minutes and serve cold, topped with nuts or granola if you like."
+    ],
+    "notas": "Thick Mexican crema gives the typical texture; with whipping cream it is lighter. Make them the same day: strawberries release water over time. Banana, peach or mango also work."
+  }
+}

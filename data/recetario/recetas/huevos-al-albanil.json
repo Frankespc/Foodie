@@ -1,0 +1,65 @@
+{
+  "id": "huevos-al-albanil",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "es": {
+    "nombre": "Huevos al albañil",
+    "intro": "Huevos revueltos cocidos en una salsa martajada de jitomate y chile serrano; desayuno contundente de las fondas de la Ciudad de México.",
+    "ingredientes": [
+      "4 jitomates",
+      "3 chiles serranos",
+      "1/4 de cebolla blanca",
+      "2 dientes de ajo",
+      "2 cucharadas de aceite",
+      "1/2 cucharadita de sal",
+      "8 huevos",
+      "1/4 de cucharadita de sal para los huevos",
+      "1 rama de epazote (opcional)",
+      "1 taza de frijoles refritos",
+      "12 tortillas de maíz"
+    ],
+    "pasos": [
+      "Asa los jitomates, los chiles, la cebolla y el ajo en un comal a fuego medio 10 minutos, volteando, hasta que tengan manchas negras y estén suaves.",
+      "Muele todo en un molcajete o licúa con pulsos cortos para que quede martajado, con trocitos, no terso.",
+      "Calienta 1 cucharada de aceite en una sartén y fríe la salsa con la sal y el epazote 5 minutos a fuego medio, hasta que se oscurezca un poco. Pásala a un tazón.",
+      "Bate los huevos con la sal solo hasta mezclar.",
+      "En la misma sartén calienta la otra cucharada de aceite a fuego medio-bajo y revuelve los huevos 1 minuto: deben quedar muy tiernos, a medio cuajar.",
+      "Vierte la salsa sobre los huevos y cocina 2 minutos más sin revolver mucho, solo moviendo la sartén, hasta que el huevo termine de cuajar dentro de la salsa.",
+      "Sirve con frijoles refritos y tortillas calientes."
+    ],
+    "notas": "El chiste es que el huevo quede en trozos suaves bañados en salsa, no deshecho en ella: muévelo poco. Si te gusta menos picante, quita las semillas a los serranos. También se hacen con salsa verde."
+  },
+  "en": {
+    "nombre": "Huevos al albañil (eggs in rustic salsa)",
+    "intro": "Scrambled eggs finished in a chunky roasted tomato-serrano salsa; a hearty breakfast from Mexico City diners.",
+    "ingredientes": [
+      "4 tomatoes",
+      "3 serrano chiles",
+      "1/4 white onion",
+      "2 garlic cloves",
+      "2 tablespoons oil",
+      "1/2 teaspoon salt",
+      "8 eggs",
+      "1/4 teaspoon salt for the eggs",
+      "1 sprig of epazote (optional)",
+      "1 cup refried beans",
+      "12 corn tortillas"
+    ],
+    "pasos": [
+      "Roast the tomatoes, chiles, onion and garlic on a griddle over medium heat 10 minutes, turning, until blackened in spots and soft.",
+      "Grind everything in a molcajete or pulse briefly in a blender so it is chunky, not smooth.",
+      "Heat 1 tablespoon oil in a skillet and fry the salsa with the salt and epazote 5 minutes over medium heat, until slightly darker. Move to a bowl.",
+      "Beat the eggs with the salt just until mixed.",
+      "In the same skillet heat the other tablespoon of oil over medium-low heat and scramble the eggs 1 minute: they should be very soft, half set.",
+      "Pour the salsa over the eggs and cook 2 more minutes without much stirring, just shaking the pan, until the egg finishes setting in the salsa.",
+      "Serve with refried beans and warm tortillas."
+    ],
+    "notas": "The point is soft pieces of egg bathed in salsa, not dissolved in it: stir little. For less heat, seed the serranos. They are also made with green salsa."
+  }
+}

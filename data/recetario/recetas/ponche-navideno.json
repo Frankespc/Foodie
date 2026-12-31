@@ -1,0 +1,76 @@
+{
+  "id": "ponche-navideno",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 10,
+  "prep": 20,
+  "coccion": 60,
+  "imagen": "data/recetario/fotos/ponche-navideno.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ponche_en_preparaci%C3%B3n.jpg"
+  },
+  "es": {
+    "nombre": "Ponche navideño",
+    "intro": "Bebida caliente de frutas de temporada (tejocote, guayaba, caña y manzana) con piloncillo, canela y flor de jamaica; se sirve en posadas y Navidad.",
+    "ingredientes": [
+      "3 litros de agua",
+      "250 g de piloncillo",
+      "2 rajas de canela de 10 cm",
+      "6 clavos de olor",
+      "1/2 taza de flor de jamaica",
+      "500 g de tejocotes",
+      "6 guayabas",
+      "2 trozos de caña de azúcar de 20 cm",
+      "2 manzanas",
+      "1 pera",
+      "1/2 taza de ciruelas pasas",
+      "1/2 taza de pasas",
+      "1 naranja"
+    ],
+    "pasos": [
+      "Hierve los tejocotes en agua 5 minutos, escúrrelos y, cuando se puedan tocar, pélalos y quítales la semilla de la base con un cuchillo pequeño.",
+      "Pela la caña y córtala en palitos de 1 cm de grosor. Corta las guayabas en cuartos, y las manzanas y la pera en cubos de 2 cm. Corta la naranja en rodajas.",
+      "En una olla grande hierve el agua con el piloncillo, la canela y los clavos, moviendo hasta que el piloncillo se disuelva (unos 10 minutos).",
+      "Añade la flor de jamaica y hierve 5 minutos. Sácala con una espumadera: si se queda más, amarga.",
+      "Añade los tejocotes y la caña y cuece 20 minutos a fuego bajo, hasta que los tejocotes estén suaves.",
+      "Añade las guayabas, las manzanas, la pera, las ciruelas, las pasas y la naranja. Cuece 15 minutos más a fuego bajo, sin que hierva fuerte, hasta que la fruta esté suave pero entera.",
+      "Prueba y ajusta el dulce. Sirve caliente en jarritos, con fruta y un palito de caña en cada uno."
+    ],
+    "notas": "La fruta se deshace si hierve fuerte: mantenlo a fuego bajo. Si no encuentras tejocotes, sustitúyelos con más manzana y guayaba; el sabor cambia pero sigue siendo rico. Se conserva 3 días en la nevera; recaliéntalo sin hervir. Para adultos se suele añadir un «piquete» de ron o tequila en la taza."
+  },
+  "en": {
+    "nombre": "Mexican Christmas punch (ponche)",
+    "intro": "A hot drink of seasonal fruit (tejocote, guava, sugarcane and apple) with piloncillo, cinnamon and hibiscus; served at posadas and Christmas.",
+    "ingredientes": [
+      "3 liters water",
+      "250 g piloncillo",
+      "2 cinnamon sticks, 10 cm",
+      "6 cloves",
+      "1/2 cup dried hibiscus flowers",
+      "500 g tejocotes",
+      "6 guavas",
+      "2 pieces of sugarcane, 20 cm",
+      "2 apples",
+      "1 pear",
+      "1/2 cup prunes",
+      "1/2 cup raisins",
+      "1 orange"
+    ],
+    "pasos": [
+      "Boil the tejocotes in water 5 minutes, drain and, when cool enough, peel and remove the seeds from the base with a small knife.",
+      "Peel the sugarcane and cut into 1 cm thick sticks. Quarter the guavas, and cut the apples and pear into 2 cm cubes. Slice the orange into rounds.",
+      "In a large pot boil the water with the piloncillo, cinnamon and cloves, stirring until the piloncillo dissolves (about 10 minutes).",
+      "Add the hibiscus and boil 5 minutes. Lift it out with a slotted spoon: left longer, it turns bitter.",
+      "Add the tejocotes and sugarcane and simmer 20 minutes over low heat, until the tejocotes are soft.",
+      "Add the guavas, apples, pear, prunes, raisins and orange. Cook 15 more minutes over low heat, without a hard boil, until the fruit is soft but whole.",
+      "Taste and adjust the sweetness. Serve hot in clay mugs, with fruit and a sugarcane stick in each."
+    ],
+    "notas": "The fruit falls apart at a hard boil: keep it on low heat. If you cannot find tejocotes, use more apple and guava; the flavor changes but is still lovely. It keeps 3 days in the fridge; reheat without boiling. For adults, a splash of rum or tequila is often added to the mug."
+  }
+}

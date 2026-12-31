@@ -1,0 +1,75 @@
+{
+  "id": "sopa-de-habas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 75,
+  "reposo": 480,
+  "imagen": "data/recetario/fotos/sopa-de-habas.webp",
+  "foto": {
+    "autor": "Pequeño mar",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sopa_de_haba_con_queso.jpg"
+  },
+  "es": {
+    "nombre": "Sopa de habas",
+    "intro": "Sopa espesa de habas secas con jitomate, cilantro y un toque de chile pasilla; clásica de los viernes de Cuaresma.",
+    "ingredientes": [
+      "400 g de habas secas peladas",
+      "2 litros de agua",
+      "2 jitomates",
+      "1/4 de cebolla blanca",
+      "2 dientes de ajo",
+      "2 cucharadas de aceite de oliva",
+      "1/2 taza de cilantro picado",
+      "1 rama de hierbabuena",
+      "1 1/2 cucharaditas de sal",
+      "2 chiles pasilla",
+      "1 cucharada de aceite para el chile",
+      "2 limones"
+    ],
+    "pasos": [
+      "Lava las habas, quita las piedritas o las que estén oscuras y déjalas remojar en agua toda la noche (8 horas). Escúrrelas.",
+      "Cuécelas en los 2 litros de agua a fuego medio-bajo 50 minutos, quitando la espuma al principio, hasta que se deshagan al apretarlas.",
+      "Licúa los jitomates con la cebolla y el ajo, sin agua.",
+      "Calienta el aceite de oliva en una olla y fríe el jitomate licuado 6 minutos a fuego medio, hasta que cambie a un rojo más oscuro.",
+      "Añade las habas con su caldo, la sal, la mitad del cilantro y la hierbabuena. Cocina 15 minutos a fuego bajo, moviendo de vez en cuando y aplastando algunas habas con la cuchara para espesar.",
+      "Mientras, quita semillas a los chiles pasilla, córtalos en aros y fríelos en el aceite 10 segundos, hasta que estén crujientes sin quemarse.",
+      "Retira la hierbabuena, prueba de sal y sirve con el resto del cilantro, el chile frito y limón."
+    ],
+    "notas": "Compra habas secas «peladas» (amarillas); con cáscara tardan el doble y hay que pelarlas. Si quieres una sopa más tersa, licúa la mitad. Espesa al reposar: aclara con agua caliente. Se conserva 4 días y se congela bien."
+  },
+  "en": {
+    "nombre": "Fava bean soup",
+    "intro": "A thick soup of dried fava beans with tomato, cilantro and a touch of pasilla chile; a Lenten Friday classic in Mexico.",
+    "ingredientes": [
+      "400 g peeled dried fava beans",
+      "2 liters water",
+      "2 tomatoes",
+      "1/4 white onion",
+      "2 garlic cloves",
+      "2 tablespoons olive oil",
+      "1/2 cup chopped cilantro",
+      "1 sprig of mint",
+      "1 1/2 teaspoons salt",
+      "2 pasilla chiles",
+      "1 tablespoon oil for the chile",
+      "2 limes"
+    ],
+    "pasos": [
+      "Rinse the beans, pick out any stones or dark ones and soak in water overnight (8 hours). Drain.",
+      "Simmer in the 2 liters of water over medium-low heat 50 minutes, skimming at the start, until they fall apart when pressed.",
+      "Blend the tomatoes with the onion and garlic, without water.",
+      "Heat the olive oil in a pot and fry the blended tomato 6 minutes over medium heat, until it turns a darker red.",
+      "Add the beans with their broth, the salt, half the cilantro and the mint. Cook 15 minutes over low heat, stirring now and then and mashing some beans with the spoon to thicken.",
+      "Meanwhile, seed the pasilla chiles, cut into rings and fry in the oil 10 seconds, until crisp but not burnt.",
+      "Remove the mint, taste for salt and serve with the rest of the cilantro, the fried chile and lime."
+    ],
+    "notas": "Buy \"peeled\" dried fava beans (yellow); with skins they take twice as long and need peeling. For a smoother soup, blend half. It thickens as it sits: thin with hot water. It keeps 4 days and freezes well."
+  }
+}

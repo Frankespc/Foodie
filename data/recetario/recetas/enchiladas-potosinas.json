@@ -1,0 +1,76 @@
+{
+  "id": "enchiladas-potosinas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 35,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/enchiladas-potosinas.webp",
+  "foto": {
+    "autor": "Sunisplish",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_Potosinas.jpg"
+  },
+  "es": {
+    "nombre": "Enchiladas potosinas",
+    "intro": "Empanaditas de masa teñida con chile ancho, rellenas de queso y cebolla y fritas; especialidad de San Luis Potosí.",
+    "ingredientes": [
+      "3 chiles ancho",
+      "1/2 taza de agua caliente",
+      "500 g de masa de maíz",
+      "1/2 cucharadita de sal",
+      "200 g de queso fresco desmoronado",
+      "1/4 de cebolla blanca picada finamente",
+      "1/2 cucharadita de orégano seco",
+      "1/2 taza de aceite para freír",
+      "2 tazas de lechuga picada",
+      "1/2 taza de crema",
+      "100 g de queso cotija rallado",
+      "1 taza de papa y zanahoria cocidas en cubos (opcional)"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los chiles, tuéstalos 15 segundos por lado y remójalos en el agua caliente 15 minutos. Licúalos con el agua hasta que quede una pasta tersa; cuélala.",
+      "Mezcla la masa con la sal y la pasta de chile, amasando 3 minutos hasta que tenga un color rojo parejo y no se pegue. Si queda pegajosa, añade 1 cucharada de masa; si se agrieta, unas gotas de agua.",
+      "Mezcla el queso fresco con la cebolla y el orégano para el relleno.",
+      "Forma 16 bolitas. Aplánalas en una prensa con plástico en tortillas de 10 cm, algo más gruesas que una tortilla normal.",
+      "Pon 1 cucharada de relleno en media tortilla, dóblala y presiona la orilla con los dedos para sellarla, sin dejar aire.",
+      "Cuécelas en un comal a fuego medio 1 minuto por lado, solo para que se sellen.",
+      "Calienta el aceite en una sartén a fuego medio y fríelas 1 minuto por lado, hasta que estén crujientes por fuera. Escúrrelas sobre papel.",
+      "Sirve con lechuga, crema, queso cotija y, si quieres, papas y zanahorias doradas en el mismo aceite."
+    ],
+    "notas": "Pasarlas primero por el comal evita que se abran al freírlas. Si el relleno lleva mucho líquido, la masa se rompe: usa queso bien escurrido. Se pueden dejar selladas en el comal y freír al momento de servir."
+  },
+  "en": {
+    "nombre": "Enchiladas potosinas (chile masa turnovers)",
+    "intro": "Little turnovers of ancho-tinted masa, filled with cheese and onion and fried; a San Luis Potosí specialty.",
+    "ingredientes": [
+      "3 ancho chiles",
+      "1/2 cup hot water",
+      "500 g corn masa",
+      "1/2 teaspoon salt",
+      "200 g queso fresco, crumbled",
+      "1/4 white onion, finely chopped",
+      "1/2 teaspoon dried oregano",
+      "1/2 cup oil for frying",
+      "2 cups shredded lettuce",
+      "1/2 cup Mexican crema",
+      "100 g grated cotija cheese",
+      "1 cup cooked diced potato and carrot (optional)"
+    ],
+    "pasos": [
+      "Remove stems and seeds from the chiles, toast 15 seconds per side and soak in the hot water 15 minutes. Blend with the water into a smooth paste; strain.",
+      "Mix the masa with the salt and chile paste, kneading 3 minutes until evenly red and not sticky. If sticky, add 1 tablespoon masa; if it cracks, a few drops of water.",
+      "Mix the queso fresco with the onion and oregano for the filling.",
+      "Shape 16 small balls. Flatten them in a press lined with plastic into 10 cm tortillas, slightly thicker than usual.",
+      "Put 1 tablespoon of filling on half a tortilla, fold it and press the edge with your fingers to seal, leaving no air.",
+      "Cook them on a griddle over medium heat 1 minute per side, just to seal.",
+      "Heat the oil in a skillet over medium heat and fry 1 minute per side, until crisp outside. Drain on paper.",
+      "Serve with lettuce, crema, cotija and, if you like, potatoes and carrots browned in the same oil."
+    ],
+    "notas": "Griddling them first keeps them from opening when fried. If the filling is wet, the masa tears: use well-drained cheese. You can seal them on the griddle ahead and fry just before serving."
+  }
+}

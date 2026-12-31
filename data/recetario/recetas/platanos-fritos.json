@@ -1,0 +1,61 @@
+{
+  "id": "platanos-fritos",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/platanos-fritos.webp",
+  "foto": {
+    "autor": "Calipso03",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pl%C3%A1tano_macho_frito.jpg"
+  },
+  "es": {
+    "nombre": "Plátanos fritos con crema",
+    "intro": "Plátano macho bien maduro frito en mantequilla hasta caramelizarse, con crema, leche condensada o queso; postre o acompañamiento de toda la vida.",
+    "ingredientes": [
+      "2 plátanos machos muy maduros (cáscara casi negra)",
+      "2 cucharadas de mantequilla",
+      "1 cucharada de aceite",
+      "1/2 taza de crema",
+      "2 cucharadas de leche condensada (opcional)",
+      "1/4 de cucharadita de canela en polvo",
+      "50 g de queso fresco desmoronado (opcional)"
+    ],
+    "pasos": [
+      "Elige plátanos con la cáscara casi toda negra y que cedan al apretarlos: son los más dulces. Si están amarillos, quedan duros y sin sabor.",
+      "Pélalos y córtalos en diagonal en rebanadas de 1 cm.",
+      "Calienta la mantequilla y el aceite en una sartén a fuego medio. El aceite evita que la mantequilla se queme.",
+      "Fríe las rebanadas en una sola capa 3 a 4 minutos por lado, hasta que estén doradas oscuras y caramelizadas en las orillas. No las muevas mientras se doran.",
+      "Escúrrelas sobre papel 1 minuto.",
+      "Sirve calientes con crema, un hilo de leche condensada, canela o queso fresco desmoronado."
+    ],
+    "notas": "El fuego medio es clave: con fuego alto se queman por fuera antes de suavizarse por dentro. Sin la leche condensada, son un acompañamiento clásico del arroz rojo y los frijoles. Se comen recién hechos."
+  },
+  "en": {
+    "nombre": "Fried plantains with cream",
+    "intro": "Very ripe plantain fried in butter until caramelized, with crema, condensed milk or cheese; a lifelong Mexican dessert or side.",
+    "ingredientes": [
+      "2 very ripe plantains (skin almost black)",
+      "2 tablespoons butter",
+      "1 tablespoon oil",
+      "1/2 cup Mexican crema",
+      "2 tablespoons condensed milk (optional)",
+      "1/4 teaspoon ground cinnamon",
+      "50 g queso fresco, crumbled (optional)"
+    ],
+    "pasos": [
+      "Choose plantains with almost entirely black skin that give when pressed: they are the sweetest. If yellow, they come out hard and bland.",
+      "Peel and slice diagonally into 1 cm slices.",
+      "Heat the butter and oil in a skillet over medium heat. The oil keeps the butter from burning.",
+      "Fry the slices in a single layer 3 to 4 minutes per side, until deep golden and caramelized at the edges. Do not move them while they brown.",
+      "Drain on paper 1 minute.",
+      "Serve hot with crema, a drizzle of condensed milk, cinnamon or crumbled queso fresco."
+    ],
+    "notas": "Medium heat is key: on high heat they burn outside before softening inside. Without condensed milk, they are a classic side for red rice and beans. Eat them freshly made."
+  }
+}

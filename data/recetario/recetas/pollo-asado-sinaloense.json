@@ -1,0 +1,79 @@
+{
+  "id": "pollo-asado-sinaloense",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 45,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/pollo-asado-sinaloense.webp",
+  "foto": {
+    "autor": "Sharon Hahn Darlin",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_asado_al_carb%C3%B3n,_Valladolid_Yucatan_Marzo_2021.jpg"
+  },
+  "es": {
+    "nombre": "Pollo asado estilo Sinaloa",
+    "intro": "Pollo abierto en mariposa, marinado en naranja, ajo y achiote y asado al carbón hasta quedar dorado y jugoso; con tortillas, cebolla asada y salsa.",
+    "ingredientes": [
+      "1 pollo entero de 1.6 kg",
+      "1 taza de jugo de naranja",
+      "1/4 de taza de jugo de limón",
+      "6 dientes de ajo",
+      "1/4 de cebolla blanca",
+      "30 g de pasta de achiote",
+      "1 cucharadita de orégano seco",
+      "1/2 cucharadita de comino",
+      "1/2 cucharadita de pimienta",
+      "2 cucharaditas de sal",
+      "2 cucharadas de aceite",
+      "2 cebollas de rabo",
+      "12 tortillas de maíz",
+      "1 taza de salsa roja"
+    ],
+    "pasos": [
+      "Abre el pollo en mariposa: con unas tijeras corta a lo largo de ambos lados de la columna, retírala y aplasta el pollo con la palma sobre la pechuga hasta que quede plano.",
+      "Licúa el jugo de naranja y de limón con el ajo, la cebolla, el achiote, el orégano, el comino, la pimienta, la sal y el aceite hasta que quede terso.",
+      "Pon el pollo en un recipiente, báñalo con la marinada por ambos lados, tápalo y refrigéralo al menos 2 horas (mejor toda la noche).",
+      "Prende el carbón y espera unos 25 minutos, hasta que esté cubierto de ceniza blanca. Acomódalo a un lado de la parrilla para tener zona de calor directo e indirecto.",
+      "Pon el pollo con la piel hacia arriba en la zona indirecta, tapa y asa 30 minutos, barnizando con la marinada sobrante a los 15 minutos.",
+      "Pásalo a la zona directa y asa 5 a 7 minutos por lado, hasta que la piel esté dorada con partes tostadas. Está listo cuando al pinchar el muslo el jugo sale transparente (74 °C).",
+      "Asa las cebollas de rabo junto al pollo 8 minutos. Deja reposar el pollo 10 minutos y córtalo en piezas. Sirve con tortillas, cebollas y salsa."
+    ],
+    "notas": "Al horno: 220 °C, 45 minutos con la piel hacia arriba y 5 minutos de gratinador al final. No barnices con marinada en los últimos 10 minutos, porque tuvo contacto con pollo crudo. El naranja de la marinada mancha: usa recipiente de vidrio."
+  },
+  "en": {
+    "nombre": "Sinaloa-style grilled chicken",
+    "intro": "Butterflied chicken marinated in orange, garlic and achiote and grilled over charcoal until golden and juicy; with tortillas, grilled onions and salsa.",
+    "ingredientes": [
+      "1 whole chicken, 1.6 kg",
+      "1 cup orange juice",
+      "1/4 cup lime juice",
+      "6 garlic cloves",
+      "1/4 white onion",
+      "30 g achiote paste",
+      "1 teaspoon dried oregano",
+      "1/2 teaspoon cumin",
+      "1/2 teaspoon pepper",
+      "2 teaspoons salt",
+      "2 tablespoons oil",
+      "2 spring onions",
+      "12 corn tortillas",
+      "1 cup red salsa"
+    ],
+    "pasos": [
+      "Butterfly the chicken: with scissors cut along both sides of the backbone, remove it and press the breast down with your palm until flat.",
+      "Blend the orange and lime juices with the garlic, onion, achiote, oregano, cumin, pepper, salt and oil until smooth.",
+      "Put the chicken in a container, coat with the marinade on both sides, cover and refrigerate at least 2 hours (better overnight).",
+      "Light the charcoal and wait about 25 minutes, until covered in white ash. Bank it to one side of the grill for direct and indirect heat zones.",
+      "Place the chicken skin side up on the indirect side, cover and grill 30 minutes, basting with leftover marinade at 15 minutes.",
+      "Move it to the direct side and grill 5 to 7 minutes per side, until the skin is golden with charred spots. It is done when the thigh juices run clear when pierced (74 °C).",
+      "Grill the spring onions beside the chicken 8 minutes. Rest the chicken 10 minutes and cut into pieces. Serve with tortillas, onions and salsa."
+    ],
+    "notas": "In the oven: 220 °C, 45 minutes skin side up and 5 minutes under the broiler at the end. Do not baste in the last 10 minutes, since the marinade touched raw chicken. The orange marinade stains: use a glass container."
+  }
+}
