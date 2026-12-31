@@ -1,0 +1,66 @@
+{
+  "id": "pollo-en-salsa-de-cacahuate",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 45,
+  "es": {
+    "nombre": "Pollo en salsa de cacahuate",
+    "intro": "Pollo en una salsa cremosa de cacahuate tostado, jitomate y chile chipotle, suave y ligeramente picosa. Típico de Veracruz y del centro.",
+    "ingredientes": [
+      "1 kg de piezas de pollo",
+      "1 cucharadita de sal para el pollo",
+      "2 cucharadas de aceite",
+      "1 taza de cacahuates naturales (150 g)",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "2 chiles chipotles en adobo",
+      "1 raja de canela de 2 cm",
+      "2 tazas de caldo de pollo",
+      "1/2 cucharadita de sal para la salsa",
+      "2 cucharadas de cacahuate picado para servir"
+    ],
+    "pasos": [
+      "Sala el pollo. En una cazuela, calienta el aceite a fuego medio-alto y dora las piezas con la piel hacia abajo 6 minutos, hasta que la piel esté dorada; voltea y dora 3 minutos. Retíralas.",
+      "En un comal a fuego medio-bajo, tuesta los cacahuates 4 a 5 minutos, moviendo, hasta que estén dorados y huelan. Asa los jitomates, la cebolla y el ajo hasta que tengan manchas negras.",
+      "Licúa los cacahuates, el jitomate, la cebolla, el ajo, los chipotles, la canela y el caldo hasta que la salsa esté muy tersa, unos 2 minutos.",
+      "Quita la grasa de la cazuela dejando 1 cucharada, vierte la salsa y cocina a fuego medio 5 minutos, moviendo desde el fondo, hasta que oscurezca un poco.",
+      "Regresa el pollo, añade la sal de la salsa, tapa y cocina a fuego bajo 25 a 30 minutos, moviendo de vez en cuando para que no se pegue, hasta que el pollo esté cocido (el jugo sale transparente) y la salsa cubra la cuchara. Si espesa demasiado, añade caldo.",
+      "Sirve con arroz blanco y el cacahuate picado encima."
+    ],
+    "notas": "Usa cacahuates sin sal; si son salados, omite la sal de la salsa y prueba al final. Se guarda 4 días en el refrigerador; la salsa espesa al enfriarse, así que añade caldo al recalentar. Funciona igual con lomo de cerdo."
+  },
+  "en": {
+    "nombre": "Chicken in peanut sauce",
+    "intro": "Chicken in a creamy sauce of toasted peanuts, tomato and chipotle, mild and lightly spicy. Typical of Veracruz and central Mexico.",
+    "ingredientes": [
+      "1 kg chicken pieces",
+      "1 teaspoon salt for the chicken",
+      "2 tablespoons oil",
+      "1 cup raw unsalted peanuts (150 g)",
+      "2 tomatoes",
+      "1/4 onion",
+      "2 garlic cloves",
+      "2 chipotle chiles in adobo",
+      "1 cinnamon stick, 2 cm",
+      "2 cups chicken broth",
+      "1/2 teaspoon salt for the sauce",
+      "2 tablespoons chopped peanuts to serve"
+    ],
+    "pasos": [
+      "Salt the chicken. In a pot, heat the oil over medium-high heat and brown the pieces skin side down 6 minutes, until the skin is golden; flip and brown 3 minutes. Remove them.",
+      "On a griddle over medium-low heat, toast the peanuts 4 to 5 minutes, stirring, until golden and fragrant. Char the tomatoes, onion and garlic until blackened in spots.",
+      "Blend the peanuts, tomato, onion, garlic, chipotles, cinnamon and broth until the sauce is very smooth, about 2 minutes.",
+      "Pour off the fat from the pot, leaving 1 tablespoon, add the sauce and cook over medium heat 5 minutes, stirring from the bottom, until it darkens a little.",
+      "Return the chicken, add the sauce salt, cover and cook over low heat 25 to 30 minutes, stirring now and then so it does not stick, until the chicken is cooked (juices run clear) and the sauce coats the spoon. If it gets too thick, add broth.",
+      "Serve with white rice and chopped peanuts on top."
+    ],
+    "notas": "Use unsalted peanuts; if they are salted, skip the sauce salt and taste at the end. It keeps 4 days in the fridge; the sauce thickens as it cools, so add broth when reheating. It works the same with pork loin."
+  }
+}

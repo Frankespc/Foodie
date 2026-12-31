@@ -1,0 +1,66 @@
+{
+  "id": "huevos-tirados",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 5,
+  "coccion": 15,
+  "es": {
+    "nombre": "Huevos tirados",
+    "intro": "Desayuno veracruzano: huevos revueltos con frijoles negros refritos, enrollados en la sartén como un taco grande y dorado por fuera.",
+    "ingredientes": [
+      "4 huevos",
+      "1 1/2 tazas de frijoles refritos",
+      "2 cucharadas de manteca de cerdo o aceite",
+      "1/4 de cucharadita de sal",
+      "1/4 de cebolla picada fina",
+      "1 chile serrano picado fino (opcional)",
+      "1/2 taza de queso fresco desmoronado",
+      "1/2 taza de salsa roja",
+      "4 tortillas de maíz"
+    ],
+    "pasos": [
+      "En una sartén antiadherente, calienta los frijoles a fuego medio con 1 cucharada de manteca, moviendo, 4 a 5 minutos, hasta que estén muy espesos y se despeguen del fondo al mover la sartén.",
+      "Bate los huevos con la sal. Pasa los frijoles a un plato.",
+      "En la misma sartén, calienta el resto de la manteca a fuego medio y sofríe la cebolla y el chile 2 minutos, hasta que la cebolla esté transparente.",
+      "Regresa los frijoles a la sartén, extiéndelos en una capa y vierte encima los huevos. Mezcla suavemente con la pala 1 a 2 minutos, hasta que el huevo empiece a cuajar mezclado con el frijol.",
+      "Deja de mover y cocina 2 a 3 minutos, hasta que el fondo forme una costra dorada. Con la pala, enrolla la mezcla desde un extremo hacia el otro, como un taco, y dórala 1 minuto más por cada lado.",
+      "Pásalo a un plato, cúbrelo con el queso y la salsa y sirve con las tortillas calientes."
+    ],
+    "notas": "Los frijoles tienen que estar muy espesos, o la mezcla no se enrolla. Se hacen igual con frijoles bayos. También se sirven con plátano macho frito al lado."
+  },
+  "en": {
+    "nombre": "Huevos tirados",
+    "intro": "A Veracruz breakfast: eggs scrambled with refried black beans, rolled in the skillet like a big taco and browned outside.",
+    "ingredientes": [
+      "4 eggs",
+      "1 1/2 cups refried beans",
+      "2 tablespoons lard or oil",
+      "1/4 teaspoon salt",
+      "1/4 onion, finely chopped",
+      "1 serrano chile, finely chopped (optional)",
+      "1/2 cup crumbled queso fresco",
+      "1/2 cup red salsa",
+      "4 corn tortillas"
+    ],
+    "pasos": [
+      "In a nonstick skillet, heat the beans over medium heat with 1 tablespoon of lard, stirring, 4 to 5 minutes, until very thick and they pull away from the bottom when you shake the pan.",
+      "Beat the eggs with the salt. Move the beans to a plate.",
+      "In the same skillet, heat the rest of the lard over medium heat and sauté the onion and chile 2 minutes, until the onion is translucent.",
+      "Return the beans to the skillet, spread them in a layer and pour the eggs on top. Stir gently with the spatula 1 to 2 minutes, until the egg starts to set mixed with the beans.",
+      "Stop stirring and cook 2 to 3 minutes, until the bottom forms a golden crust. With the spatula, roll the mixture from one end to the other, like a taco, and brown it 1 more minute on each side.",
+      "Move it to a plate, top with the cheese and salsa and serve with hot tortillas."
+    ],
+    "notas": "The beans must be very thick or the mixture will not roll. They work the same with pinto beans. They are also served with fried plantain on the side."
+  },
+  "imagen": "data/recetario/fotos/huevos-tirados.webp",
+  "foto": {
+    "autor": "Mahanga",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huevos_con_frijoles.JPG"
+  }
+}

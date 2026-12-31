@@ -1,0 +1,66 @@
+{
+  "id": "lomo-en-salsa-de-ciruela",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 90,
+  "es": {
+    "nombre": "Lomo de cerdo en salsa de ciruela",
+    "intro": "Lomo de cerdo dorado y horneado, bañado en una salsa agridulce de ciruela pasa con chile chipotle. Plato de fiesta y de Navidad.",
+    "ingredientes": [
+      "1.2 kg de lomo de cerdo en una pieza",
+      "1 1/2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "2 cucharadas de aceite",
+      "1 taza de ciruelas pasas sin hueso (unas 20)",
+      "1 taza de jugo de naranja",
+      "1 taza de caldo de pollo",
+      "1/2 cebolla",
+      "2 dientes de ajo",
+      "2 chiles chipotles en adobo",
+      "2 cucharadas de azúcar morena",
+      "1 cucharada de vinagre de manzana"
+    ],
+    "pasos": [
+      "Saca el lomo del refrigerador 30 minutos antes. Precalienta el horno a 180 °C. Sécalo y sazónalo con la sal y la pimienta por todos lados.",
+      "En una sartén que pueda ir al horno, calienta el aceite a fuego alto y dora el lomo por todos sus lados, unos 8 minutos en total, hasta que tenga costra dorada. Retíralo.",
+      "Licúa la mitad de las ciruelas con el jugo de naranja, el caldo, la cebolla, el ajo, los chipotles, el azúcar y el vinagre hasta que esté terso.",
+      "Vierte la salsa en la misma sartén, raspa el fondo y deja que hierva 3 minutos. Añade el resto de las ciruelas enteras y regresa el lomo.",
+      "Tapa con papel aluminio y hornea 50 a 60 minutos, bañando el lomo con la salsa cada 20 minutos, hasta que llegue a 63–65 °C en el centro: queda jugoso y apenas rosado. Si la salsa se seca, añade caldo.",
+      "Deja reposar el lomo 10 minutos tapado antes de rebanarlo en rodajas de 1 cm. Si la salsa está ligera, redúcela a fuego medio 5 minutos hasta que cubra la cuchara, y sirve el lomo bañado."
+    ],
+    "notas": "Pasarse de temperatura seca el lomo: usa termómetro si puedes. Se prepara la víspera y se rebana frío, que es más fácil; recaliéntalo en la salsa. Va con puré de papa o arroz blanco y ensalada de manzana."
+  },
+  "en": {
+    "nombre": "Pork loin in prune sauce",
+    "intro": "Browned, oven-roasted pork loin covered in a sweet-and-sour prune sauce with chipotle. A party and Christmas dish.",
+    "ingredientes": [
+      "1.2 kg pork loin in one piece",
+      "1 1/2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "2 tablespoons oil",
+      "1 cup pitted prunes (about 20)",
+      "1 cup orange juice",
+      "1 cup chicken broth",
+      "1/2 onion",
+      "2 garlic cloves",
+      "2 chipotle chiles in adobo",
+      "2 tablespoons brown sugar",
+      "1 tablespoon apple cider vinegar"
+    ],
+    "pasos": [
+      "Take the loin out of the fridge 30 minutes ahead. Preheat the oven to 180 °C. Pat it dry and season all over with the salt and pepper.",
+      "In an ovenproof skillet, heat the oil over high heat and brown the loin on all sides, about 8 minutes in total, until it has a golden crust. Remove it.",
+      "Blend half the prunes with the orange juice, broth, onion, garlic, chipotles, sugar and vinegar until smooth.",
+      "Pour the sauce into the same skillet, scrape the bottom and let it boil 3 minutes. Add the rest of the prunes whole and return the loin.",
+      "Cover with foil and roast 50 to 60 minutes, basting the loin with the sauce every 20 minutes, until it reaches 63–65 °C at the center: it stays juicy and barely pink. If the sauce dries out, add broth.",
+      "Let the loin rest 10 minutes covered before slicing 1 cm thick. If the sauce is thin, reduce it over medium heat 5 minutes until it coats the spoon, and serve the loin covered in it."
+    ],
+    "notas": "Going past the temperature dries out the loin: use a thermometer if you can. It can be made the day before and sliced cold, which is easier; reheat it in the sauce. Serve with mashed potatoes or white rice and apple salad."
+  }
+}

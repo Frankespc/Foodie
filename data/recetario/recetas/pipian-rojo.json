@@ -1,0 +1,75 @@
+{
+  "id": "pipian-rojo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 60,
+  "es": {
+    "nombre": "Pollo en pipián rojo",
+    "intro": "Guiso poblano de pollo en una salsa espesa de pepita de calabaza, ajonjolí, cacahuate y chiles secos. Más ligero que el mole y igual de festivo.",
+    "ingredientes": [
+      "1.5 kg de pollo en piezas",
+      "1/2 cebolla",
+      "2 dientes de ajo para el caldo",
+      "2 cucharaditas de sal para el caldo",
+      "2 litros de agua",
+      "3 chiles anchos",
+      "3 chiles guajillo",
+      "1 taza de pepitas de calabaza peladas (130 g)",
+      "1/4 de taza de ajonjolí",
+      "1/4 de taza de cacahuates naturales",
+      "2 jitomates",
+      "2 dientes de ajo para la salsa",
+      "1/4 de cebolla para la salsa",
+      "1 raja de canela de 3 cm",
+      "2 pimientas gordas",
+      "2 cucharadas de manteca de cerdo o aceite",
+      "1 cucharadita de sal para la salsa"
+    ],
+    "pasos": [
+      "Pon el pollo en una olla con el agua, la media cebolla, el ajo y la sal del caldo. Cuando hierva, quita la espuma y cocina a fuego bajo 30 minutos, hasta que esté cocido pero firme. Saca el pollo y cuela el caldo.",
+      "Limpia los chiles de semillas y venas. Tuéstalos en un comal a fuego medio 10 segundos por lado, hasta que suelten aroma sin oscurecerse, y remójalos en 2 tazas de caldo caliente 15 minutos.",
+      "En el comal a fuego medio-bajo, tuesta por separado las pepitas (hasta que se inflen y empiecen a tronar, sin dorarse), el ajonjolí (dorado claro) y los cacahuates. Si se doran de más, la salsa amarga.",
+      "Asa los jitomates, el ajo y la cebolla de la salsa en el comal hasta que tengan manchas negras. Licúa todo: chiles con su caldo de remojo, semillas, jitomates, ajo, cebolla, canela y pimienta gorda, con 2 tazas más de caldo, hasta que esté muy terso. Cuela.",
+      "Calienta la manteca en una cazuela a fuego medio y vierte la salsa: chisporrotea. Cocina 15 minutos moviendo con frecuencia desde el fondo, porque la pepita se pega; añade caldo si espesa demasiado. Debe cubrir la cuchara como una crema espesa.",
+      "Añade la sal de la salsa y el pollo y cocina 10 minutos a fuego bajo, sin dejar que hierva fuerte, o la salsa se corta. Sirve con arroz y tortillas."
+    ],
+    "notas": "Si la salsa se corta (se ve granulosa y suelta grasa), licúala de nuevo con un poco de caldo caliente. Se guarda 4 días en el refrigerador y mejora al día siguiente; al recalentar, añade caldo."
+  },
+  "en": {
+    "nombre": "Chicken in red pipián",
+    "intro": "A Puebla chicken stew in a thick sauce of pumpkin seeds, sesame, peanuts and dried chiles. Lighter than mole and just as festive.",
+    "ingredientes": [
+      "1.5 kg chicken pieces",
+      "1/2 onion",
+      "2 garlic cloves for the broth",
+      "2 teaspoons salt for the broth",
+      "2 liters water",
+      "3 ancho chiles",
+      "3 guajillo chiles",
+      "1 cup hulled pumpkin seeds (130 g)",
+      "1/4 cup sesame seeds",
+      "1/4 cup raw unsalted peanuts",
+      "2 tomatoes",
+      "2 garlic cloves for the sauce",
+      "1/4 onion for the sauce",
+      "1 cinnamon stick, 3 cm",
+      "2 allspice berries",
+      "2 tablespoons lard or oil",
+      "1 teaspoon salt for the sauce"
+    ],
+    "pasos": [
+      "Put the chicken in a pot with the water, half onion, garlic and broth salt. When it boils, skim and cook over low heat 30 minutes, until cooked but firm. Remove the chicken and strain the broth.",
+      "Seed and devein the chiles. Toast them on a griddle over medium heat 10 seconds per side, until fragrant without darkening, and soak them in 2 cups of hot broth for 15 minutes.",
+      "On the griddle over medium-low heat, toast separately the pumpkin seeds (until they puff and start popping, without browning), the sesame (pale gold) and the peanuts. If they brown too much, the sauce turns bitter.",
+      "Char the sauce tomatoes, garlic and onion on the griddle until blackened in spots. Blend everything: chiles with their soaking broth, seeds, tomatoes, garlic, onion, cinnamon and allspice, with 2 more cups of broth, until very smooth. Strain.",
+      "Heat the lard in a pot over medium heat and pour in the sauce: it sputters. Cook 15 minutes, stirring often from the bottom, because the seeds stick; add broth if it gets too thick. It should coat the spoon like a thick cream.",
+      "Add the sauce salt and the chicken and cook 10 minutes over low heat, without letting it boil hard, or the sauce breaks. Serve with rice and tortillas."
+    ],
+    "notas": "If the sauce breaks (looks grainy and releases fat), blend it again with a little hot broth. It keeps 4 days in the fridge and is better the next day; add broth when reheating."
+  }
+}

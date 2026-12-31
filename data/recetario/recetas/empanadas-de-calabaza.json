@@ -1,0 +1,69 @@
+{
+  "id": "empanadas-de-calabaza",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 16,
+  "prep": 40,
+  "coccion": 25,
+  "reposo": 30,
+  "es": {
+    "nombre": "Empanadas de calabaza",
+    "intro": "Empanadas horneadas de masa suave con piloncillo y anís, rellenas de calabaza de Castilla con canela. Típicas de panadería en otoño.",
+    "ingredientes": [
+      "1 1/2 tazas de pulpa de calabaza de Castilla cocida y escurrida (unos 400 g)",
+      "100 g de piloncillo rallado",
+      "1 cucharadita de canela molida",
+      "1/4 de cucharadita de clavo molido",
+      "3 tazas de harina (375 g)",
+      "1 cucharadita de polvo para hornear",
+      "1/2 cucharadita de sal",
+      "1/4 de taza de azúcar (50 g)",
+      "150 g de manteca vegetal o mantequilla fría en cubos",
+      "1 cucharadita de semillas de anís",
+      "1/2 taza de agua tibia",
+      "1 huevo batido para barnizar",
+      "2 cucharadas de azúcar para espolvorear"
+    ],
+    "pasos": [
+      "Relleno: en una olla a fuego medio-bajo, cocina la calabaza con el piloncillo, la canela y el clavo 15 a 20 minutos, moviendo, hasta que esté muy espesa y al pasar la cuchara se vea el fondo. Déjala enfriar por completo.",
+      "Hierve el agua con el anís 2 minutos y deja entibiar. Mezcla la harina, el polvo para hornear, la sal y el azúcar; frota la manteca con los dedos hasta que parezca arena.",
+      "Añade el agua de anís colada poco a poco y junta hasta tener una masa suave que no se pegue; no la amases de más. Tápala y déjala reposar 30 minutos.",
+      "Precalienta el horno a 190 °C. Divide la masa en 16 bolas y estira cada una en un disco de 12 cm y 3 mm de grosor.",
+      "Pon 1 1/2 cucharadas de relleno frío en el centro, dobla en media luna, sella las orillas presionando con un tenedor y acomódalas en charolas con papel. Barniza con el huevo, espolvorea el azúcar y pica la parte de arriba una vez.",
+      "Hornea 20 a 25 minutos, hasta que estén doradas por arriba y por debajo. Déjalas enfriar 10 minutos en la charola: el relleno sale muy caliente."
+    ],
+    "notas": "El relleno tiene que estar espeso y frío, o se sale y empapa la masa. Se guardan 3 días en un recipiente cerrado y se congelan horneadas hasta 2 meses. También se rellenan de cajeta, piña o camote."
+  },
+  "en": {
+    "nombre": "Pumpkin empanadas",
+    "intro": "Baked empanadas with a soft dough flavored with piloncillo and anise, filled with spiced Castilla pumpkin. A bakery favorite in the fall.",
+    "ingredientes": [
+      "1 1/2 cups cooked, drained Castilla pumpkin pulp (about 400 g)",
+      "100 g grated piloncillo",
+      "1 teaspoon ground cinnamon",
+      "1/4 teaspoon ground cloves",
+      "3 cups flour (375 g)",
+      "1 teaspoon baking powder",
+      "1/2 teaspoon salt",
+      "1/4 cup sugar (50 g)",
+      "150 g cold vegetable shortening or butter, cubed",
+      "1 teaspoon anise seeds",
+      "1/2 cup warm water",
+      "1 beaten egg for brushing",
+      "2 tablespoons sugar for sprinkling"
+    ],
+    "pasos": [
+      "Filling: in a pot over medium-low heat, cook the pumpkin with the piloncillo, cinnamon and cloves 15 to 20 minutes, stirring, until very thick and you can see the bottom when you drag the spoon. Let it cool completely.",
+      "Boil the water with the anise 2 minutes and let it cool slightly. Mix the flour, baking powder, salt and sugar; rub in the shortening with your fingers until it looks like sand.",
+      "Add the strained anise water little by little and bring it together into a soft dough that is not sticky; do not overwork it. Cover and let it rest 30 minutes.",
+      "Preheat the oven to 190 °C. Divide the dough into 16 balls and roll each into a 12 cm disc 3 mm thick.",
+      "Put 1 1/2 tablespoons of cold filling in the center, fold into a half-moon, seal the edges with a fork and set them on parchment-lined trays. Brush with the egg, sprinkle with sugar and prick the top once.",
+      "Bake 20 to 25 minutes, until golden on top and underneath. Let them cool 10 minutes on the tray: the filling comes out very hot."
+    ],
+    "notas": "The filling must be thick and cold, or it leaks and soaks the dough. They keep 3 days in a closed container and freeze baked up to 2 months. They are also filled with cajeta, pineapple or sweet potato."
+  }
+}

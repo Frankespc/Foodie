@@ -2,9 +2,9 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**304 recetas** · 17 sin foto
+**316 recetas** · 25 sin foto
 
-- Mexicana: 168
+- Mexicana: 180
 - Italiana: 56
 - Estadounidense: 48
 - Asiática: 8
@@ -135,9 +135,9 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 ### Bebida (3)
 
-- Limonada estilo americano · `limonada` · almuerzo, snack
-- Malteada de chocolate · `malteada-de-chocolate` · snack
-- Té helado dulce del sur · `te-helado` · almuerzo, snack
+- Limonada estilo americano · `limonada` · almuerzo
+- Malteada de chocolate · `malteada-de-chocolate` · almuerzo, cena
+- Té helado dulce del sur · `te-helado` · almuerzo
 
 ## Italiana (56)
 
@@ -219,9 +219,9 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Ensalada de quinoa · `ensalada-de-quinoa` · almuerzo
 - Ensalada griega · `ensalada-griega` · almuerzo, cena
 
-## Mexicana (168)
+## Mexicana (180)
 
-### Plato fuerte (118)
+### Plato fuerte (127)
 
 - Aguachile de mango · `aguachile-de-mango` · almuerzo, snack
 - Aguachile negro de camarón · `aguachile-negro` · almuerzo, snack · sin foto
@@ -237,6 +237,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Birria de res · `birria` · almuerzo
 - Bistec a la mexicana · `bistec-a-la-mexicana` · almuerzo, cena
 - Bistec con nopales · `bistec-con-nopales` · almuerzo, cena
+- Bisteces encebollados · `bisteces-encebollados` · almuerzo, cena · sin foto
 - Burritos de chile colorado · `burritos-de-chile-colorado` · almuerzo, cena
 - Calabacitas a la mexicana · `calabacitas-a-la-mexicana` · almuerzo, cena
 - Caldo de camarón · `caldo-de-camaron` · almuerzo
@@ -250,6 +251,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Carne en su jugo · `carne-en-su-jugo` · almuerzo
 - Carnitas estilo Michoacán · `carnitas` · almuerzo, cena
 - Cemitas poblanas · `cemitas-poblanas` · almuerzo, cena
+- Chamorro de cerdo en adobo · `chamorro-en-adobo` · almuerzo · sin foto
 - Chicharrón en salsa verde · `chicharron-en-salsa-verde` · almuerzo
 - Chilaquiles rojos · `chilaquiles-rojos` · desayuno
 - Chilaquiles verdes con huevo · `chilaquiles-verdes` · desayuno
@@ -287,7 +289,10 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Huevos divorciados · `huevos-divorciados` · desayuno
 - Huevos motuleños · `huevos-motulenos` · desayuno
 - Huevos rancheros · `huevos-rancheros` · desayuno
+- Huevos tirados · `huevos-tirados` · desayuno, cena
+- Lomo de cerdo en salsa de ciruela · `lomo-en-salsa-de-ciruela` · almuerzo, cena · sin foto
 - Machaca con huevo · `machaca-con-huevo` · desayuno
+- Menudo rojo · `menudo` · desayuno, almuerzo
 - Milanesa de res · `milanesa-de-res` · almuerzo, cena
 - Mixiotes de pollo · `mixiotes-de-pollo` · almuerzo
 - Mole amarillo oaxaqueño · `mole-amarillo` · almuerzo
@@ -298,6 +303,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Panuchos yucatecos · `panuchos` · almuerzo, cena
 - Papadzules · `papadzules` · almuerzo, cena
 - Papas con chorizo · `papas-con-chorizo` · desayuno, almuerzo, cena
+- Pescadillas acapulqueñas · `pescadillas` · almuerzo, snack, cena · sin foto
 - Pescado a la veracruzana · `pescado-a-la-veracruzana` · almuerzo
 - Pescado empapelado · `pescado-empapelado` · almuerzo, cena
 - Pescado zarandeado · `pescado-zarandeado` · almuerzo
@@ -305,6 +311,8 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Pollo asado estilo Sinaloa · `pollo-asado-sinaloense` · almuerzo, cena
 - Pollo en mole negro oaxaqueño · `mole-negro` · almuerzo
 - Pollo en mole poblano · `mole-poblano` · almuerzo
+- Pollo en pipián rojo · `pipian-rojo` · almuerzo · sin foto
+- Pollo en salsa de cacahuate · `pollo-en-salsa-de-cacahuate` · almuerzo, cena · sin foto
 - Pollo en salsa verde · `pollo-en-salsa-verde` · almuerzo, cena
 - Pozole blanco · `pozole-blanco` · almuerzo, cena
 - Pozole rojo · `pozole-rojo` · almuerzo, cena
@@ -335,6 +343,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Tamales rojos de cerdo · `tamales-rojos` · desayuno, cena
 - Tamales verdes de pollo · `tamales-verdes` · desayuno, cena
 - Tinga de pollo · `tinga-de-pollo` · almuerzo, cena
+- Tlacoyos de frijol · `tlacoyos` · desayuno, almuerzo, snack
 - Tlayudas oaxaqueñas · `tlayudas` · almuerzo, cena
 - Tortas ahogadas · `tortas-ahogadas` · almuerzo
 - Tortitas de camarón con nopales en chile guajillo · `tortitas-de-camaron` · almuerzo
@@ -342,13 +351,14 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Tostadas de ceviche de pescado · `tostadas-de-ceviche` · almuerzo, snack
 - Tostadas de tinga de pollo · `tostadas-de-tinga` · almuerzo, cena
 
-### Ensalada (3)
+### Ensalada (4)
 
 - Ensalada de nopales · `ensalada-de-nopales` · almuerzo, cena
 - Fruta con chile y limón · `fruta-con-chile` · snack
 - Pico de gallo · `pico-de-gallo` · almuerzo, snack, cena
+- Salpicón de res · `salpicon-de-res` · almuerzo, cena
 
-### Postre (32)
+### Postre (33)
 
 - Alegrías de amaranto · `alegrias-de-amaranto` · desayuno, snack
 - Arroz con leche · `arroz-con-leche` · snack
@@ -366,6 +376,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Conchas · `conchas` · desayuno, snack
 - Crepas de cajeta · `crepas-de-cajeta` · desayuno, snack · sin foto
 - Dulces de tamarindo con chile · `dulces-de-tamarindo` · snack · sin foto
+- Empanadas de calabaza · `empanadas-de-calabaza` · desayuno, snack · sin foto
 - Flan napolitano · `flan-napolitano` · —
 - Fresas con crema · `fresas-con-crema` · snack
 - Gelatina de mosaico · `gelatina-de-mosaico` · snack
@@ -383,23 +394,24 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Tamales dulces de piña y pasas · `tamales-dulces` · desayuno, snack · sin foto
 - Torrejas en miel de piloncillo · `torrejas` · desayuno, snack
 
-### Bebida (15)
+### Bebida (16)
 
-- Agua de horchata · `agua-de-horchata` · almuerzo, snack
-- Agua de jamaica · `agua-de-jamaica` · almuerzo, snack
-- Agua de limón con chía · `agua-de-limon-con-chia` · almuerzo, snack
-- Agua de melón · `agua-de-melon` · almuerzo, snack · sin foto
-- Agua de pepino con limón · `agua-de-pepino` · almuerzo, snack
-- Agua de sandía · `agua-de-sandia` · almuerzo, snack
-- Agua de tamarindo · `agua-de-tamarindo` · almuerzo, snack
+- Agua de horchata · `agua-de-horchata` · almuerzo
+- Agua de jamaica · `agua-de-jamaica` · almuerzo
+- Agua de limón con chía · `agua-de-limon-con-chia` · almuerzo
+- Agua de melón · `agua-de-melon` · almuerzo · sin foto
+- Agua de pepino con limón · `agua-de-pepino` · almuerzo
+- Agua de piña · `agua-de-pina` · almuerzo · sin foto
+- Agua de sandía · `agua-de-sandia` · almuerzo
+- Agua de tamarindo · `agua-de-tamarindo` · almuerzo
 - Atole de vainilla · `atole-de-vainilla` · desayuno, cena · sin foto
-- Café de olla · `cafe-de-olla` · desayuno, snack
+- Café de olla · `cafe-de-olla` · desayuno
 - Champurrado · `champurrado` · desayuno, cena
 - Chocolate caliente mexicano · `chocolate-caliente-mexicano` · desayuno, cena
-- Licuado de plátano · `licuado-de-platano` · desayuno, snack
-- Mangonada · `mangonada` · snack
-- Ponche navideño · `ponche-navideno` · snack, cena
-- Tepache de piña · `tepache` · almuerzo, snack
+- Licuado de plátano · `licuado-de-platano` · desayuno
+- Mangonada · `mangonada` · almuerzo
+- Ponche navideño · `ponche-navideno` · cena
+- Tepache de piña · `tepache` · almuerzo
 
 ## Peruana (5)
 

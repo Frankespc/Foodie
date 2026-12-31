@@ -2,9 +2,7 @@
   "id": "mangonada",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "snack"
-  ],
+  "momento": ["comida"],
   "porciones": 2,
   "prep": 10,
   "coccion": 0,

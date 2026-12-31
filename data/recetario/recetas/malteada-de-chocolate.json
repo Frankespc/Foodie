@@ -2,9 +2,7 @@
   "id": "malteada-de-chocolate",
   "cocina": "americana",
   "categoria": "Bebida",
-  "momento": [
-    "snack"
-  ],
+  "momento": ["comida", "cena"],
   "porciones": 2,
   "prep": 5,
   "coccion": 0,

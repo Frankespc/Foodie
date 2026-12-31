@@ -2,10 +2,7 @@
   "id": "licuado-de-platano",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "desayuno",
-    "snack"
-  ],
+  "momento": ["desayuno"],
   "porciones": 2,
   "prep": 5,
   "coccion": 0,

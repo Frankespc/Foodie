@@ -1,0 +1,53 @@
+{
+  "id": "agua-de-pina",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 0,
+  "es": {
+    "nombre": "Agua de piña",
+    "intro": "Agua fresca de piña licuada con hierbabuena, colada y bien fría. Dulce, ácida y aromática.",
+    "ingredientes": [
+      "1 piña madura (unos 1.5 kg)",
+      "2 litros de agua fría",
+      "1/2 taza de azúcar (100 g)",
+      "8 hojas de hierbabuena",
+      "2 cucharadas de jugo de limón",
+      "3 tazas de hielo"
+    ],
+    "pasos": [
+      "Elige una piña que huela dulce en la base y a la que se le desprenda una hoja del centro al jalarla suavemente. Pélala, quítale el corazón duro y córtala en trozos.",
+      "Licúa la piña con 1 litro del agua y la hierbabuena 1 minuto, hasta que no queden trozos.",
+      "Cuela por un colador fino a una jarra, presionando la pulpa con una cuchara para sacar todo el jugo. Desecha la fibra.",
+      "Disuelve el azúcar en el resto del agua, moviendo hasta que no se vean granos, y añádela a la jarra con el jugo de limón.",
+      "Prueba y ajusta: si la piña está muy dulce, usa menos azúcar; si está ácida, un poco más.",
+      "Refrigera al menos 30 minutos y sirve con hielo."
+    ],
+    "notas": "Se guarda 2 días en el refrigerador; mueve antes de servir porque la pulpa se asienta. Con la cáscara bien lavada se hace tepache. Con pepino o apio licuados queda un agua verde muy refrescante."
+  },
+  "en": {
+    "nombre": "Pineapple agua fresca",
+    "intro": "A pineapple agua fresca blended with mint, strained and well chilled. Sweet, tart and aromatic.",
+    "ingredientes": [
+      "1 ripe pineapple (about 1.5 kg)",
+      "2 liters cold water",
+      "1/2 cup sugar (100 g)",
+      "8 mint leaves",
+      "2 tablespoons lime juice",
+      "3 cups ice"
+    ],
+    "pasos": [
+      "Choose a pineapple that smells sweet at the base and whose center leaf comes off when gently pulled. Peel it, remove the hard core and cut it into chunks.",
+      "Blend the pineapple with 1 liter of the water and the mint 1 minute, until no chunks remain.",
+      "Strain through a fine sieve into a pitcher, pressing the pulp with a spoon to get all the juice. Discard the fiber.",
+      "Dissolve the sugar in the rest of the water, stirring until no grains show, and add it to the pitcher with the lime juice.",
+      "Taste and adjust: if the pineapple is very sweet, use less sugar; if tart, a little more.",
+      "Refrigerate at least 30 minutes and serve over ice."
+    ],
+    "notas": "It keeps 2 days in the fridge; stir before serving because the pulp settles. The well-washed peel makes tepache. Blended with cucumber or celery it makes a very refreshing green agua."
+  }
+}

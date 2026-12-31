@@ -1,0 +1,69 @@
+{
+  "id": "chamorro-en-adobo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 180,
+  "es": {
+    "nombre": "Chamorro de cerdo en adobo",
+    "intro": "Chamorros de cerdo cocidos lentamente en adobo de chiles guajillo y ancho, hasta que la carne se separa del hueso.",
+    "ingredientes": [
+      "2 chamorros de cerdo (unos 2 kg)",
+      "2 cucharaditas de sal",
+      "6 chiles guajillo",
+      "3 chiles anchos",
+      "4 dientes de ajo",
+      "1/4 de cebolla",
+      "1/4 de taza de vinagre de manzana",
+      "1/2 cucharadita de comino",
+      "1/2 cucharadita de orégano seco",
+      "3 clavos de olor",
+      "1 raja de canela de 3 cm",
+      "2 hojas de laurel",
+      "1 1/2 tazas de caldo de pollo o agua",
+      "2 cucharadas de aceite"
+    ],
+    "pasos": [
+      "Sala los chamorros y déjalos a temperatura ambiente mientras haces el adobo. Precalienta el horno a 160 °C.",
+      "Limpia los chiles de semillas y venas, tuéstalos 10 segundos por lado en un comal y remójalos en agua caliente 15 minutos. Escúrrelos.",
+      "Licúa los chiles con el ajo, la cebolla, el vinagre, el comino, el orégano, los clavos, la canela y 1 taza del caldo, hasta que esté muy terso. Cuela.",
+      "En una olla gruesa que pueda ir al horno, calienta el aceite a fuego medio-alto y dora los chamorros por todos lados 10 minutos. Retíralos, vierte el adobo con cuidado (salpica) y cocínalo 5 minutos, moviendo, hasta que oscurezca y espese.",
+      "Regresa los chamorros, añade el laurel y el resto del caldo; el líquido debe llegar a la mitad de la carne. Tapa y hornea 2 1/2 a 3 horas, volteándolos cada hora, hasta que la carne se separe del hueso con un tenedor.",
+      "Saca los chamorros, desgrasa la salsa con una cuchara y, si está ligera, redúcela a fuego medio 5 a 10 minutos. Sirve los chamorros bañados en el adobo, con frijoles y tortillas."
+    ],
+    "notas": "En olla exprés tarda unos 60 minutos. El adobo sobrante es perfecto para tacos con la carne deshebrada. Se guarda 4 días en el refrigerador y 3 meses congelado."
+  },
+  "en": {
+    "nombre": "Pork shanks in adobo",
+    "intro": "Pork shanks slow-cooked in a guajillo and ancho chile adobo until the meat falls off the bone.",
+    "ingredientes": [
+      "2 pork shanks (about 2 kg)",
+      "2 teaspoons salt",
+      "6 guajillo chiles",
+      "3 ancho chiles",
+      "4 garlic cloves",
+      "1/4 onion",
+      "1/4 cup apple cider vinegar",
+      "1/2 teaspoon cumin",
+      "1/2 teaspoon dried oregano",
+      "3 whole cloves",
+      "1 cinnamon stick, 3 cm",
+      "2 bay leaves",
+      "1 1/2 cups chicken broth or water",
+      "2 tablespoons oil"
+    ],
+    "pasos": [
+      "Salt the shanks and leave them at room temperature while you make the adobo. Preheat the oven to 160 °C.",
+      "Seed and devein the chiles, toast them 10 seconds per side on a griddle and soak them in hot water 15 minutes. Drain.",
+      "Blend the chiles with the garlic, onion, vinegar, cumin, oregano, cloves, cinnamon and 1 cup of the broth until very smooth. Strain.",
+      "In a heavy ovenproof pot, heat the oil over medium-high heat and brown the shanks on all sides 10 minutes. Remove them, carefully pour in the adobo (it splatters) and cook 5 minutes, stirring, until it darkens and thickens.",
+      "Return the shanks, add the bay leaves and the rest of the broth; the liquid should come halfway up the meat. Cover and bake 2 1/2 to 3 hours, turning every hour, until the meat pulls off the bone with a fork.",
+      "Remove the shanks, skim the fat from the sauce and, if it is thin, reduce it over medium heat 5 to 10 minutes. Serve the shanks covered in adobo, with beans and tortillas."
+    ],
+    "notas": "In a pressure cooker it takes about 60 minutes. Leftover adobo is perfect for tacos with the shredded meat. It keeps 4 days in the fridge and 3 months frozen."
+  }
+}

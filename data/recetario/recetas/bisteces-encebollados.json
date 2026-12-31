@@ -1,0 +1,60 @@
+{
+  "id": "bisteces-encebollados",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "es": {
+    "nombre": "Bisteces encebollados",
+    "intro": "Bisteces de res delgados, sellados a fuego alto y terminados con mucha cebolla dorada y un toque de salsa inglesa. Comida casera en 30 minutos.",
+    "ingredientes": [
+      "600 g de bistec de res delgado (aguayón o diezmillo)",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "1 cucharadita de ajo en polvo",
+      "3 cucharadas de aceite",
+      "2 cebollas blancas grandes en medias lunas",
+      "1 cucharada de salsa inglesa",
+      "1 cucharada de jugo sazonador",
+      "1/4 de taza de agua"
+    ],
+    "pasos": [
+      "Seca los bisteces con papel. Sazónalos por ambos lados con la sal, la pimienta y el ajo en polvo.",
+      "Calienta 2 cucharadas de aceite en una sartén grande a fuego alto hasta que humee ligeramente. Sella los bisteces en tandas, sin amontonar, 1 1/2 minutos por lado, hasta que estén dorados. Pásalos a un plato.",
+      "Baja a fuego medio, añade el resto del aceite y la cebolla con una pizca de sal. Cocina 10 a 12 minutos, moviendo de vez en cuando y raspando el fondo, hasta que esté suave y dorada en partes.",
+      "Añade la salsa inglesa, el jugo sazonador y el agua, y raspa el fondo de la sartén con la pala para soltar lo dorado.",
+      "Regresa los bisteces con sus jugos, cúbrelos con la cebolla, tapa y cocina a fuego bajo 3 a 4 minutos, solo para que se calienten y tomen sabor: si se cuecen de más, se endurecen.",
+      "Sirve con arroz rojo, frijoles y tortillas."
+    ],
+    "notas": "Si el bistec es grueso, aplánalo con un mazo entre dos plásticos. Con chile serrano en rajas junto a la cebolla quedan picosos. Se guardan 3 días en el refrigerador."
+  },
+  "en": {
+    "nombre": "Steaks smothered in onions",
+    "intro": "Thin beef steaks seared over high heat and finished with plenty of golden onion and a touch of Worcestershire. Home cooking in 30 minutes.",
+    "ingredientes": [
+      "600 g thin beef steak (round or chuck)",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "1 teaspoon garlic powder",
+      "3 tablespoons oil",
+      "2 large white onions, sliced into half-moons",
+      "1 tablespoon Worcestershire sauce",
+      "1 tablespoon seasoning sauce",
+      "1/4 cup water"
+    ],
+    "pasos": [
+      "Pat the steaks dry with paper. Season both sides with the salt, pepper and garlic powder.",
+      "Heat 2 tablespoons of oil in a large skillet over high heat until it barely smokes. Sear the steaks in batches, without crowding, 1 1/2 minutes per side, until browned. Move them to a plate.",
+      "Lower to medium heat, add the rest of the oil and the onion with a pinch of salt. Cook 10 to 12 minutes, stirring now and then and scraping the bottom, until soft and golden in spots.",
+      "Add the Worcestershire, seasoning sauce and water, and scrape the bottom of the pan with the spatula to release the browned bits.",
+      "Return the steaks with their juices, cover them with the onion, cover and cook over low heat 3 to 4 minutes, just to warm through and take on flavor: overcooked, they toughen.",
+      "Serve with red rice, beans and tortillas."
+    ],
+    "notas": "If the steak is thick, pound it with a mallet between two sheets of plastic. With serrano strips added with the onion, they turn spicy. They keep 3 days in the fridge."
+  }
+}

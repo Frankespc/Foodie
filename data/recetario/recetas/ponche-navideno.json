@@ -2,10 +2,7 @@
   "id": "ponche-navideno",
   "cocina": "mexicana",
   "categoria": "Bebida",
-  "momento": [
-    "snack",
-    "cena"
-  ],
+  "momento": ["cena"],
   "porciones": 10,
   "prep": 20,
   "coccion": 60,

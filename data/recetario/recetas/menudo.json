@@ -1,0 +1,80 @@
+{
+  "id": "menudo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 240,
+  "es": {
+    "nombre": "Menudo rojo",
+    "intro": "Caldo norteño de panza de res con maíz pozolero y chile guajillo, el clásico de los domingos por la mañana. Se sirve con orégano, cebolla, chile y limón.",
+    "ingredientes": [
+      "1.5 kg de panza de res limpia",
+      "1 pata de res partida en 4 (opcional)",
+      "1 taza de vinagre blanco para lavar",
+      "4 litros de agua",
+      "1 cebolla en mitades",
+      "1 cabeza de ajo partida a la mitad",
+      "1 cucharada de sal",
+      "8 chiles guajillo",
+      "3 chiles anchos",
+      "3 dientes de ajo para la salsa",
+      "1 cucharadita de comino",
+      "1 cucharada de orégano seco y más para servir",
+      "1 kg de maíz pozolero precocido, enjuagado",
+      "1 cebolla picada para servir",
+      "4 limones en cuartos",
+      "2 cucharadas de chile piquín en polvo para servir"
+    ],
+    "pasos": [
+      "Lava la panza con agua fría, frótala con el vinagre y enjuágala varias veces, hasta que el agua salga limpia y casi no huela. Córtala en cuadros de 3 cm.",
+      "Pon la panza y la pata en una olla grande con el agua, la cebolla en mitades, la cabeza de ajo y la sal. Cuando hierva, retira la espuma y cocina tapado a fuego bajo 3 horas, hasta que la panza esté suave y se pueda cortar con una cuchara (en olla exprés, 1 hora).",
+      "Mientras, limpia los chiles, remójalos en agua caliente 15 minutos y lícualos con 1 taza de caldo, el ajo, el comino y el orégano hasta que estén tersos. Cuela.",
+      "Retira la cebolla y el ajo de la olla. Añade la salsa colada y el maíz, y cocina 45 minutos más a fuego bajo, para que el maíz se abra y el caldo tome color rojo intenso. Si la pata se usó, deshuésala y regresa la carne.",
+      "Prueba y ajusta de sal: el caldo debe estar sabroso, ni aguado ni espeso. Quita con un cucharón la grasa que flote en exceso.",
+      "Sirve muy caliente en platos hondos, con cebolla picada, orégano frotado entre las manos, chile piquín y limón al gusto, y tortillas o bolillo."
+    ],
+    "notas": "Se hace mejor la víspera: al enfriarse, la grasa se endurece arriba y es fácil quitarla. Se guarda 4 días en el refrigerador y 3 meses congelado. La pata le da cuerpo al caldo; si no la usas, queda más ligero."
+  },
+  "en": {
+    "nombre": "Red menudo",
+    "intro": "A northern Mexican beef tripe soup with hominy and guajillo chile, the classic Sunday morning bowl. Served with oregano, onion, chili and lime.",
+    "ingredientes": [
+      "1.5 kg cleaned beef tripe",
+      "1 beef foot, cut in 4 (optional)",
+      "1 cup white vinegar for washing",
+      "4 liters water",
+      "1 onion, halved",
+      "1 head garlic, halved",
+      "1 tablespoon salt",
+      "8 guajillo chiles",
+      "3 ancho chiles",
+      "3 garlic cloves for the sauce",
+      "1 teaspoon cumin",
+      "1 tablespoon dried oregano plus more to serve",
+      "1 kg precooked hominy, rinsed",
+      "1 onion, chopped, to serve",
+      "4 limes, quartered",
+      "2 tablespoons piquín chili powder to serve"
+    ],
+    "pasos": [
+      "Wash the tripe in cold water, rub it with the vinegar and rinse several times, until the water runs clear and it barely smells. Cut it into 3 cm squares.",
+      "Put the tripe and foot in a large pot with the water, halved onion, garlic head and salt. When it boils, skim and cook covered over low heat 3 hours, until the tripe is soft enough to cut with a spoon (1 hour in a pressure cooker).",
+      "Meanwhile, clean the chiles, soak them in hot water 15 minutes and blend them with 1 cup of broth, the garlic, cumin and oregano until smooth. Strain.",
+      "Remove the onion and garlic from the pot. Add the strained sauce and the hominy and cook 45 more minutes over low heat, so the hominy opens and the broth turns deep red. If you used the foot, debone it and return the meat.",
+      "Taste and adjust the salt: the broth should be flavorful, neither watery nor thick. Ladle off excess fat floating on top.",
+      "Serve piping hot in deep bowls, with chopped onion, oregano rubbed between your palms, piquín chili and lime to taste, and tortillas or bread."
+    ],
+    "notas": "It is best made the day before: as it cools, the fat hardens on top and is easy to remove. It keeps 4 days in the fridge and 3 months frozen. The foot gives the broth body; without it, it is lighter."
+  },
+  "imagen": "data/recetario/fotos/menudo.webp",
+  "foto": {
+    "autor": "David Martin Davies",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bowl_of_menudo_stew.jpg"
+  }
+}
