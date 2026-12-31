@@ -1,0 +1,78 @@
+{
+  "id": "puerco-en-chile-verde",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 75,
+  "imagen": "data/recetario/fotos/puerco-en-chile-verde.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Carne_de_cerdo_en_salsa_verde_con_frijoles.jpg"
+  },
+  "es": {
+    "nombre": "Puerco en salsa verde con verdolagas",
+    "intro": "Trozos de cerdo dorados y guisados en salsa de tomate verde con verdolagas; guisado de comida corrida que se hace a fuego lento.",
+    "ingredientes": [
+      "1.2 kg de espinazo o pulpa de cerdo en trozos de 5 cm",
+      "1/2 cebolla blanca",
+      "3 dientes de ajo",
+      "1 cucharada de sal",
+      "6 tazas de agua",
+      "800 g de tomate verde",
+      "3 chiles serranos",
+      "1/4 de cebolla para la salsa",
+      "2 dientes de ajo para la salsa",
+      "1/2 taza de cilantro",
+      "1/2 cucharadita de comino",
+      "2 cucharadas de manteca de cerdo o aceite",
+      "400 g de verdolagas (o 2 calabacitas)",
+      "1/2 cucharadita de sal para la salsa"
+    ],
+    "pasos": [
+      "Pon el cerdo en una olla con el agua, la media cebolla, el ajo y la sal. Hierve, quita la espuma y cuece tapado a fuego bajo 45 minutos, hasta que la carne esté suave. Guarda 1 taza del caldo.",
+      "Mientras, quita la cáscara a los tomates verdes, lávalos y cuécelos con los chiles en agua 8 minutos, hasta que cambien de verde brillante a verde olivo. No los dejes más o se revientan y amargan.",
+      "Licúa los tomates y los chiles con la cebolla, el ajo, el cilantro, el comino y la taza de caldo, hasta que quede terso.",
+      "Escurre el cerdo. Calienta la manteca en una cazuela a fuego medio-alto y dora la carne 8 minutos, moviendo poco, hasta que tenga una costra dorada.",
+      "Vierte la salsa con cuidado (salpica), añade la sal y cocina a fuego bajo 15 minutos, hasta que la salsa espese y cambie a verde oscuro.",
+      "Lava bien las verdolagas, quítales los tallos más gruesos y añádelas. Cocina 5 minutos, solo hasta que se marchiten y sigan verdes.",
+      "Prueba y ajusta de sal. Sirve con frijoles, arroz y tortillas."
+    ],
+    "notas": "Dorar la carne después de cocerla le da un sabor mucho más profundo. Las verdolagas se pasan rápido y sueltan agua: añádelas al final. Si no las encuentras, usa calabacitas en cubos o nopales cocidos. Se conserva 4 días en la nevera y se congela 3 meses."
+  },
+  "en": {
+    "nombre": "Pork in green salsa with purslane",
+    "intro": "Browned pork pieces stewed in tomatillo salsa with purslane; a slow-cooked stew from Mexico's set-lunch eateries.",
+    "ingredientes": [
+      "1.2 kg pork backbone or shoulder, in 5 cm pieces",
+      "1/2 white onion",
+      "3 garlic cloves",
+      "1 tablespoon salt",
+      "6 cups water",
+      "800 g tomatillos",
+      "3 serrano chiles",
+      "1/4 onion for the sauce",
+      "2 garlic cloves for the sauce",
+      "1/2 cup cilantro",
+      "1/2 teaspoon cumin",
+      "2 tablespoons lard or oil",
+      "400 g purslane (or 2 zucchini)",
+      "1/2 teaspoon salt for the sauce"
+    ],
+    "pasos": [
+      "Put the pork in a pot with the water, half onion, garlic and salt. Bring to a boil, skim, then cover and simmer over low heat 45 minutes, until the meat is tender. Keep 1 cup of the broth.",
+      "Meanwhile, husk and rinse the tomatillos and boil them with the chiles 8 minutes, until they change from bright green to olive green. Do not cook longer or they burst and turn bitter.",
+      "Blend the tomatillos and chiles with the onion, garlic, cilantro, cumin and the cup of broth until smooth.",
+      "Drain the pork. Heat the lard in a wide pot over medium-high heat and brown the meat 8 minutes, stirring little, until it has a golden crust.",
+      "Pour in the sauce carefully (it splatters), add the salt and cook over low heat 15 minutes, until the sauce thickens and turns dark green.",
+      "Wash the purslane well, remove the thickest stems and add it. Cook 5 minutes, just until it wilts and stays green.",
+      "Taste and adjust the salt. Serve with beans, rice and tortillas."
+    ],
+    "notas": "Browning the meat after boiling gives a much deeper flavor. Purslane overcooks fast and releases water: add it at the end. If you cannot find it, use diced zucchini or cooked nopales. It keeps 4 days in the fridge and freezes 3 months."
+  }
+}

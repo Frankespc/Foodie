@@ -1,0 +1,62 @@
+{
+  "id": "arroz-verde",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 30,
+  "reposo": 10,
+  "es": {
+    "nombre": "Arroz verde",
+    "intro": "Arroz frito y cocido en un caldo licuado con chile poblano, cilantro y perejil; acompañamiento clásico, suelto y aromático.",
+    "ingredientes": [
+      "2 tazas de arroz blanco de grano largo",
+      "2 chiles poblanos",
+      "1 taza de cilantro",
+      "1/2 taza de perejil",
+      "1/4 de cebolla blanca",
+      "2 dientes de ajo",
+      "3 1/2 tazas de caldo de pollo",
+      "1 cucharadita de sal",
+      "3 cucharadas de aceite",
+      "1/2 taza de granos de elote (opcional)"
+    ],
+    "pasos": [
+      "Enjuaga el arroz en un colador con agua fría, moviéndolo con la mano, hasta que el agua salga casi transparente. Escúrrelo 10 minutos.",
+      "Quita tallos y semillas a los poblanos y córtalos en trozos. Licúalos con el cilantro, el perejil, la cebolla, el ajo, el caldo y la sal hasta que quede muy terso.",
+      "Calienta el aceite en una olla a fuego medio. Fríe el arroz 6 a 8 minutos, moviendo, hasta que suene como arena, se vea opaco y apenas empiece a dorar.",
+      "Vierte el líquido verde (salpica) y añade el elote. Mezcla una sola vez.",
+      "Cuando hierva, baja el fuego al mínimo, tapa y cuece 18 minutos sin destapar ni mover.",
+      "Apaga el fuego y deja reposar tapado 10 minutos. Esponja con un tenedor antes de servir."
+    ],
+    "notas": "No muevas el arroz mientras se cuece: se rompe y queda pegajoso. Si después de 18 minutos aún tiene líquido, cuece 3 minutos más tapado. Freírlo bien antes es lo que lo deja suelto. Se conserva 4 días en la nevera; recaliéntalo con una cucharada de agua."
+  },
+  "en": {
+    "nombre": "Mexican green rice",
+    "intro": "Rice fried and then cooked in a blended broth of poblano chile, cilantro and parsley; a classic, fluffy and fragrant side.",
+    "ingredientes": [
+      "2 cups long-grain white rice",
+      "2 poblano chiles",
+      "1 cup cilantro",
+      "1/2 cup parsley",
+      "1/4 white onion",
+      "2 garlic cloves",
+      "3 1/2 cups chicken broth",
+      "1 teaspoon salt",
+      "3 tablespoons oil",
+      "1/2 cup corn kernels (optional)"
+    ],
+    "pasos": [
+      "Rinse the rice in a strainer under cold water, stirring with your hand, until the water runs almost clear. Drain 10 minutes.",
+      "Remove stems and seeds from the poblanos and cut into pieces. Blend with the cilantro, parsley, onion, garlic, broth and salt until very smooth.",
+      "Heat the oil in a pot over medium heat. Fry the rice 6 to 8 minutes, stirring, until it sounds like sand, looks opaque and just starts to color.",
+      "Pour in the green liquid (it splatters) and add the corn. Stir once only.",
+      "When it boils, lower the heat to minimum, cover and cook 18 minutes without lifting the lid or stirring.",
+      "Turn off the heat and rest, covered, 10 minutes. Fluff with a fork before serving."
+    ],
+    "notas": "Do not stir the rice while it cooks: it breaks and turns sticky. If there is still liquid after 18 minutes, cook 3 more minutes covered. Frying it well first is what keeps it fluffy. It keeps 4 days in the fridge; reheat with a spoonful of water."
+  }
+}

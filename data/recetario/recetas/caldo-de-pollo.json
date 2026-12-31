@@ -1,0 +1,84 @@
+{
+  "id": "caldo-de-pollo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 60,
+  "imagen": "data/recetario/fotos/caldo-de-pollo.webp",
+  "foto": {
+    "autor": "El Gran Dee",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_de_Pollo_(2411932823).jpg"
+  },
+  "es": {
+    "nombre": "Caldo de pollo",
+    "intro": "El caldo casero de toda la vida: pollo con hueso, verduras y un toque de hierbabuena, servido con arroz, limón y chile.",
+    "ingredientes": [
+      "1.5 kg de piezas de pollo con hueso y piel (muslos, piernas y pechuga)",
+      "3 litros de agua fría",
+      "1/2 cebolla blanca",
+      "4 dientes de ajo",
+      "2 hojas de laurel",
+      "1 cucharada de sal",
+      "3 zanahorias",
+      "3 calabacitas",
+      "2 papas medianas",
+      "2 ramas de apio",
+      "1 elote",
+      "1 rama de hierbabuena o de cilantro",
+      "2 tazas de arroz rojo o blanco cocido",
+      "1/2 cebolla picada para servir",
+      "2 chiles serranos picados",
+      "3 limones"
+    ],
+    "pasos": [
+      "Pon el pollo en una olla grande con el agua fría, la media cebolla, el ajo, el laurel y la sal. Empezar en frío da un caldo más sabroso.",
+      "Calienta a fuego medio. Cuando empiece a hervir, retira con una cuchara la espuma gris durante 5 minutos: así el caldo queda claro.",
+      "Baja a fuego bajo, tapa dejando una rendija y cuece 30 minutos. Debe burbujear apenas; si hierve fuerte, el caldo se enturbia y el pollo queda seco.",
+      "Mientras, pela las zanahorias y las papas y córtalas en trozos de 3 cm. Corta las calabacitas en trozos de 4 cm, el apio en tramos de 5 cm y el elote en 6 rodajas.",
+      "Añade el elote, las zanahorias y las papas y cuece 15 minutos.",
+      "Añade las calabacitas, el apio y la hierbabuena y cuece 10 minutos más. Las papas deben atravesarse con un cuchillo sin deshacerse y las calabacitas seguir verdes.",
+      "Saca la cebolla, el laurel y la hierbabuena. Prueba y ajusta de sal.",
+      "Sirve en platos hondos una pieza de pollo, verduras y caldo. Ofrece aparte el arroz, la cebolla picada, el chile y el limón para que cada quien lo prepare a su gusto."
+    ],
+    "notas": "La piel y el hueso dan el sabor y el cuerpo: no uses pechuga sin hueso. Si quieres menos grasa, enfría el caldo y retira la capa de grasa de arriba. Se conserva 4 días en la nevera y el caldo solo se congela 3 meses. Añade el arroz al servir, no a la olla, o absorberá todo el caldo."
+  },
+  "en": {
+    "nombre": "Mexican chicken soup",
+    "intro": "The classic homemade soup: bone-in chicken, vegetables and a touch of mint, served with rice, lime and chile.",
+    "ingredientes": [
+      "1.5 kg bone-in, skin-on chicken pieces (thighs, drumsticks and breast)",
+      "3 liters cold water",
+      "1/2 white onion",
+      "4 garlic cloves",
+      "2 bay leaves",
+      "1 tablespoon salt",
+      "3 carrots",
+      "3 zucchini",
+      "2 medium potatoes",
+      "2 celery stalks",
+      "1 ear of corn",
+      "1 sprig of mint or cilantro",
+      "2 cups cooked red or white rice",
+      "1/2 onion, chopped, for serving",
+      "2 serrano chiles, chopped",
+      "3 limes"
+    ],
+    "pasos": [
+      "Put the chicken in a large pot with the cold water, half onion, garlic, bay leaves and salt. Starting cold gives a tastier broth.",
+      "Heat over medium heat. When it starts to boil, skim off the gray foam with a spoon for 5 minutes: this keeps the broth clear.",
+      "Lower the heat, cover leaving a gap and simmer 30 minutes. It should barely bubble; a hard boil clouds the broth and dries the chicken.",
+      "Meanwhile, peel the carrots and potatoes and cut into 3 cm pieces. Cut the zucchini into 4 cm pieces, the celery into 5 cm lengths and the corn into 6 rounds.",
+      "Add the corn, carrots and potatoes and cook 15 minutes.",
+      "Add the zucchini, celery and mint and cook 10 more minutes. The potatoes should take a knife without falling apart and the zucchini should stay green.",
+      "Remove the onion, bay leaves and mint. Taste and adjust the salt.",
+      "Serve a piece of chicken, vegetables and broth in deep bowls. Offer the rice, chopped onion, chile and lime on the side so everyone can season their own."
+    ],
+    "notas": "Skin and bones give flavor and body: do not use boneless breast. For less fat, chill the broth and lift off the fat layer on top. It keeps 4 days in the fridge, and the broth alone freezes 3 months. Add the rice when serving, not to the pot, or it will soak up all the broth."
+  }
+}

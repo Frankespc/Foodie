@@ -1,0 +1,81 @@
+{
+  "id": "pan-de-muerto",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 40,
+  "coccion": 30,
+  "reposo": 150,
+  "imagen": "data/recetario/fotos/pan-de-muerto.webp",
+  "foto": {
+    "autor": "Fluence",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Miquiztlaxcalli.JPG"
+  },
+  "es": {
+    "nombre": "Pan de muerto",
+    "intro": "Pan dulce de mantequilla con azahar y naranja, adornado con «huesitos» y cubierto de azúcar; se hornea para el Día de Muertos.",
+    "ingredientes": [
+      "500 g de harina de trigo",
+      "100 g de azúcar",
+      "10 g de levadura seca",
+      "1 cucharadita de sal",
+      "4 huevos",
+      "2 yemas",
+      "1/2 taza de leche tibia",
+      "150 g de mantequilla a temperatura ambiente",
+      "1 cucharada de agua de azahar",
+      "1 naranja para rallar",
+      "1 huevo para barnizar",
+      "60 g de mantequilla derretida",
+      "1/2 taza de azúcar para cubrir"
+    ],
+    "pasos": [
+      "Disuelve la levadura en la leche tibia (que no queme el dorso de la mano) con 1 cucharada del azúcar. Espera 10 minutos: debe formar espuma; si no, la levadura no sirve.",
+      "En un tazón grande mezcla la harina, el resto del azúcar, la sal y la ralladura de la naranja (solo la parte naranja). Añade los huevos, las yemas, el agua de azahar y la levadura.",
+      "Amasa 10 minutos. Añade la mantequilla en 4 partes y amasa 10 minutos más, hasta que la masa esté lisa, elástica y se despegue de la mesa. Estírala: debe hacerse una membrana fina sin romperse.",
+      "Pon la masa en un tazón engrasado, tápala y déjala en un lugar tibio 1 hora 30 minutos, hasta que doble su tamaño.",
+      "Desinfla la masa y separa 1/5 para los adornos. Forma 2 bolas lisas con el resto y ponlas en una charola con papel para hornear.",
+      "Con la masa reservada forma, para cada pan, 4 tiras con bolitas a lo largo (los huesos) y una bolita para el centro. Barniza los panes con huevo y pega los huesos en cruz y la bolita encima.",
+      "Deja reposar tapado 1 hora, hasta que estén inflados. Precalienta el horno a 180 °C.",
+      "Barniza otra vez con huevo y hornea 25 a 30 minutos, hasta que estén dorados y suenen huecos al golpear la base.",
+      "Déjalos enfriar 10 minutos, barnízalos con la mantequilla derretida y espolvorea el azúcar por todos lados."
+    ],
+    "notas": "Si la masa se pega mucho, no añadas harina de golpe: sigue amasando, que se suaviza con la mantequilla. En clima frío, deja que suba dentro del horno apagado con la luz encendida. Se conserva 3 días bien envuelto; recaliéntalo 5 minutos en el horno. Acompáñalo con chocolate caliente."
+  },
+  "en": {
+    "nombre": "Pan de muerto (Day of the Dead bread)",
+    "intro": "Sweet butter bread with orange blossom and orange, decorated with \"bones\" and covered in sugar; baked for the Day of the Dead.",
+    "ingredientes": [
+      "500 g all-purpose flour",
+      "100 g sugar",
+      "10 g dry yeast",
+      "1 teaspoon salt",
+      "4 eggs",
+      "2 egg yolks",
+      "1/2 cup warm milk",
+      "150 g butter, at room temperature",
+      "1 tablespoon orange blossom water",
+      "1 orange for zesting",
+      "1 egg for brushing",
+      "60 g melted butter",
+      "1/2 cup sugar for coating"
+    ],
+    "pasos": [
+      "Dissolve the yeast in the warm milk (it should not burn the back of your hand) with 1 tablespoon of the sugar. Wait 10 minutes: it should foam; if not, the yeast is dead.",
+      "In a large bowl mix the flour, the rest of the sugar, the salt and the orange zest (only the orange part). Add the eggs, yolks, orange blossom water and yeast.",
+      "Knead 10 minutes. Add the butter in 4 parts and knead 10 more minutes, until the dough is smooth, elastic and pulls away from the counter. Stretch it: it should form a thin membrane without tearing.",
+      "Put the dough in a greased bowl, cover and leave somewhere warm 1 hour 30 minutes, until doubled.",
+      "Punch down the dough and set aside 1/5 for decorations. Shape the rest into 2 smooth balls and place on a lined baking sheet.",
+      "With the reserved dough shape, for each loaf, 4 strips with knobs along them (the bones) and a small ball for the top. Brush the loaves with egg and stick on the bones in a cross and the ball on top.",
+      "Let rise, covered, 1 hour, until puffed. Preheat the oven to 180 °C.",
+      "Brush again with egg and bake 25 to 30 minutes, until golden and they sound hollow when tapped underneath.",
+      "Let cool 10 minutes, brush with the melted butter and sprinkle the sugar all over."
+    ],
+    "notas": "If the dough is very sticky, do not add lots of flour: keep kneading, it smooths out with the butter. In cold weather, let it rise inside the switched-off oven with the light on. It keeps 3 days well wrapped; rewarm 5 minutes in the oven. Serve with hot chocolate."
+  }
+}

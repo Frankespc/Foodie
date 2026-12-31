@@ -1,0 +1,78 @@
+{
+  "id": "tortitas-de-papa",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/tortitas-de-papa.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tortitas_de_papa.jpg"
+  },
+  "es": {
+    "nombre": "Tortitas de papa con queso en caldillo",
+    "intro": "Tortitas de puré de papa con queso, capeadas y fritas, servidas en un caldillo ligero de jitomate; comida casera y económica.",
+    "ingredientes": [
+      "4 papas medianas (unos 700 g)",
+      "150 g de queso fresco o Chihuahua rallado",
+      "1 huevo para la masa",
+      "3 cucharadas de harina",
+      "1/2 cucharadita de sal",
+      "2 huevos para capear",
+      "1/2 taza de aceite para freír",
+      "4 jitomates",
+      "1/4 de cebolla",
+      "1 diente de ajo",
+      "1 taza de agua o caldo de pollo",
+      "1 cucharada de aceite para el caldillo",
+      "1/2 cucharadita de sal para el caldillo",
+      "1 chile serrano (opcional)"
+    ],
+    "pasos": [
+      "Cuece las papas enteras con piel en agua con sal 25 minutos, hasta que un cuchillo entre sin resistencia. Pélalas aún tibias y aplástalas hasta que no queden grumos. Deja enfriar 10 minutos.",
+      "Mezcla el puré con el queso, 1 huevo, la harina y la sal. Debe formar una masa que se pueda moldear sin pegarse; si se pega, añade 1 cucharada más de harina.",
+      "Forma 8 tortitas de 8 cm y 1.5 cm de grosor.",
+      "Licúa los jitomates con la cebolla, el ajo y el agua. Calienta 1 cucharada de aceite en una olla, vierte la salsa colada, añade la sal y el chile entero y cocina 10 minutos a fuego medio, hasta que cambie a un rojo más oscuro.",
+      "Bate las claras de los 2 huevos a punto de turrón (que no se caigan al voltear el tazón) y añade las yemas batiendo solo 5 segundos más.",
+      "Calienta el aceite en una sartén a fuego medio-alto. Pasa cada tortita por el huevo y fríela 2 minutos por lado, hasta que esté dorada. Escúrrela sobre papel.",
+      "Pasa las tortitas al caldillo y cocina 3 minutos a fuego bajo para que se impregnen sin deshacerse. Sirve con arroz y tortillas."
+    ],
+    "notas": "El puré frío se moldea mejor: si está caliente, las tortitas se abren al freír. Si el aceite no está caliente, el capeado absorbe grasa; prueba con una gota de huevo, que debe burbujear al instante. Sin caldillo también se sirven con ensalada y salsa."
+  },
+  "en": {
+    "nombre": "Potato and cheese patties in tomato broth",
+    "intro": "Mashed potato patties with cheese, egg-battered and fried, served in a light tomato broth; homey, budget-friendly food.",
+    "ingredientes": [
+      "4 medium potatoes (about 700 g)",
+      "150 g queso fresco or grated Chihuahua cheese",
+      "1 egg for the dough",
+      "3 tablespoons flour",
+      "1/2 teaspoon salt",
+      "2 eggs for the batter",
+      "1/2 cup oil for frying",
+      "4 tomatoes",
+      "1/4 onion",
+      "1 garlic clove",
+      "1 cup water or chicken broth",
+      "1 tablespoon oil for the broth",
+      "1/2 teaspoon salt for the broth",
+      "1 serrano chile (optional)"
+    ],
+    "pasos": [
+      "Boil the whole, unpeeled potatoes in salted water 25 minutes, until a knife slides in with no resistance. Peel while still warm and mash until smooth. Cool 10 minutes.",
+      "Mix the mash with the cheese, 1 egg, the flour and the salt. It should form a dough you can shape without sticking; if it sticks, add 1 more tablespoon of flour.",
+      "Shape 8 patties, 8 cm wide and 1.5 cm thick.",
+      "Blend the tomatoes with the onion, garlic and water. Heat 1 tablespoon oil in a pot, pour in the strained sauce, add the salt and the whole chile, and cook 10 minutes over medium heat, until it turns a darker red.",
+      "Beat the 2 egg whites to stiff peaks (they should not slide when you tip the bowl) and add the yolks, beating only 5 seconds more.",
+      "Heat the oil in a skillet over medium-high heat. Dip each patty in the egg and fry 2 minutes per side, until golden. Drain on paper.",
+      "Move the patties into the broth and cook 3 minutes over low heat so they soak it up without falling apart. Serve with rice and tortillas."
+    ],
+    "notas": "Cold mash shapes better: if it is warm, the patties split when frying. If the oil is not hot, the batter soaks up grease; test with a drop of egg, which should bubble at once. Without the broth, they are also served with salad and salsa."
+  }
+}

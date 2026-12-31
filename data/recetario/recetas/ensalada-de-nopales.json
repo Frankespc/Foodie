@@ -1,0 +1,76 @@
+{
+  "id": "ensalada-de-nopales",
+  "cocina": "mexicana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/ensalada-de-nopales.webp",
+  "foto": {
+    "autor": "Javier Lastras",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ensalada_de_Nopales.jpg"
+  },
+  "es": {
+    "nombre": "Ensalada de nopales",
+    "intro": "Nopales cocidos sin baba, con jitomate, cebolla, cilantro, chile y queso fresco; fresca, ligera y muy mexicana.",
+    "ingredientes": [
+      "6 nopales medianos limpios (unos 500 g)",
+      "1 cucharadita de sal para cocer",
+      "1/4 de cebolla para cocer",
+      "2 jitomates",
+      "1/4 de cebolla blanca picada",
+      "1/2 taza de cilantro picado",
+      "1 chile serrano picado",
+      "2 cucharadas de jugo de limón",
+      "2 cucharadas de aceite de oliva",
+      "1/2 cucharadita de orégano seco",
+      "1/2 cucharadita de sal",
+      "80 g de queso fresco",
+      "1 aguacate"
+    ],
+    "pasos": [
+      "Corta los nopales en tiras de 1 cm y luego en cuadros. Si aún tienen espinas, quítalas antes con un cuchillo, raspando hacia la punta.",
+      "Pon los nopales en una olla con agua hirviendo, la sal y el trozo de cebolla. Cuece 10 minutos sin tapar, hasta que cambien de verde brillante a verde olivo.",
+      "Escúrrelos en un colador y enjuágalos con agua fría 1 minuto, moviéndolos con la mano, hasta que ya no estén babosos. Escurre bien 5 minutos.",
+      "Pica los jitomates en cubos pequeños, sin las semillas si están muy jugosos.",
+      "En un tazón mezcla los nopales, el jitomate, la cebolla, el cilantro y el chile.",
+      "Aliña con el jugo de limón, el aceite, el orégano y la sal. Mezcla y deja reposar 10 minutos en la nevera para que se integren los sabores.",
+      "Sirve con el queso desmoronado y el aguacate en rebanadas encima."
+    ],
+    "notas": "La baba sale casi toda al cocerlos sin tapa y enjuagarlos con agua fría; algunas cocineras añaden también cáscaras de tomate verde al agua. Pon el aguacate al servir para que no se oscurezca. Se conserva 2 días en la nevera, sin el aguacate. Va bien con carne asada o en tostadas."
+  },
+  "en": {
+    "nombre": "Nopal cactus salad",
+    "intro": "Slime-free cooked nopales with tomato, onion, cilantro, chile and queso fresco; fresh, light and very Mexican.",
+    "ingredientes": [
+      "6 medium cleaned nopal paddles (about 500 g)",
+      "1 teaspoon salt for boiling",
+      "1/4 onion for boiling",
+      "2 tomatoes",
+      "1/4 white onion, chopped",
+      "1/2 cup chopped cilantro",
+      "1 serrano chile, chopped",
+      "2 tablespoons lime juice",
+      "2 tablespoons olive oil",
+      "1/2 teaspoon dried oregano",
+      "1/2 teaspoon salt",
+      "80 g queso fresco",
+      "1 avocado"
+    ],
+    "pasos": [
+      "Cut the nopales into 1 cm strips and then into squares. If they still have spines, scrape them off first with a knife, toward the tip.",
+      "Put the nopales in a pot of boiling water with the salt and the piece of onion. Cook 10 minutes uncovered, until they change from bright green to olive green.",
+      "Drain in a colander and rinse with cold water for 1 minute, tossing with your hand, until they are no longer slimy. Drain well for 5 minutes.",
+      "Dice the tomatoes small, without the seeds if they are very juicy.",
+      "In a bowl mix the nopales, tomato, onion, cilantro and chile.",
+      "Dress with the lime juice, oil, oregano and salt. Toss and rest 10 minutes in the fridge so the flavors come together.",
+      "Serve topped with crumbled cheese and sliced avocado."
+    ],
+    "notas": "Most of the slime comes out by cooking them uncovered and rinsing with cold water; some cooks also add tomatillo husks to the water. Add the avocado when serving so it does not darken. It keeps 2 days in the fridge, without the avocado. Great with grilled meat or on tostadas."
+  }
+}

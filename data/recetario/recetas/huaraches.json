@@ -1,0 +1,76 @@
+{
+  "id": "huaraches",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/huaraches.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Huarache_de_bistec_con_huevo.jpg"
+  },
+  "es": {
+    "nombre": "Huaraches con bistec",
+    "intro": "Masa alargada en forma de sandalia, rellena de frijol, dorada en el comal y cubierta de salsa, bistec, cebolla y queso; antojito clásico de la Ciudad de México.",
+    "ingredientes": [
+      "500 g de masa de maíz",
+      "1/2 taza de agua tibia",
+      "1/2 cucharadita de sal",
+      "1 taza de frijoles refritos espesos",
+      "400 g de bistec de res delgado",
+      "1/2 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
+      "4 cucharadas de manteca de cerdo o aceite",
+      "1 taza de salsa verde",
+      "1 taza de salsa roja",
+      "1/2 cebolla blanca picada",
+      "1/2 taza de cilantro picado",
+      "100 g de queso fresco desmoronado",
+      "1/2 taza de crema"
+    ],
+    "pasos": [
+      "Amasa la masa con el agua y la sal 2 minutos, hasta que esté suave y no se pegue a las manos ni se agriete al apretarla. Divídela en 4 bolas y cúbrelas con un trapo húmedo.",
+      "Aplana una bola en un óvalo de 1 cm de grosor. Pon 1/4 de los frijoles al centro, a lo largo, cierra la masa sobre ellos y vuelve a aplanar con cuidado hasta formar una suela de 25 × 10 cm y 5 mm de grosor. Repite.",
+      "Calienta un comal a fuego medio-alto. Cuece cada huarache 3 minutos por lado, hasta que tenga manchas doradas y se despegue solo.",
+      "Salpimienta el bistec y ásalo en una sartén muy caliente con 1 cucharada de manteca, 1 minuto y medio por lado. Déjalo reposar 3 minutos y córtalo en tiras.",
+      "Pellizca la orilla de cada huarache para formar un borde que detenga la salsa. Úntalo con 1/2 cucharada de manteca y regrésalo al comal 1 minuto, hasta que la base esté crujiente.",
+      "Cubre la mitad de cada huarache con salsa verde y la otra con salsa roja. Pon encima la carne, la cebolla, el cilantro, el queso y unas líneas de crema. Sirve enseguida."
+    ],
+    "notas": "Si la masa se agrieta en los bordes al aplanarla, le falta agua: añade una cucharada y amasa otra vez. Prensarlos entre dos hojas de plástico facilita que no se rompan. También se hacen con chorizo, pollo deshebrado o nopales asados en vez de bistec."
+  },
+  "en": {
+    "nombre": "Huaraches with steak",
+    "intro": "Sandal-shaped masa cakes filled with beans, griddled and topped with salsa, steak, onion and cheese; a classic Mexico City snack.",
+    "ingredientes": [
+      "500 g corn masa",
+      "1/2 cup warm water",
+      "1/2 teaspoon salt",
+      "1 cup thick refried beans",
+      "400 g thin beef steak",
+      "1/2 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
+      "4 tablespoons lard or oil",
+      "1 cup green salsa",
+      "1 cup red salsa",
+      "1/2 white onion, chopped",
+      "1/2 cup chopped cilantro",
+      "100 g queso fresco, crumbled",
+      "1/2 cup Mexican crema"
+    ],
+    "pasos": [
+      "Knead the masa with the water and salt for 2 minutes, until soft, not sticky and not cracking when pressed. Divide into 4 balls and cover with a damp towel.",
+      "Flatten one ball into a 1 cm thick oval. Spread 1/4 of the beans down the center lengthwise, close the masa over them and flatten gently again into a 25 × 10 cm sole, 5 mm thick. Repeat.",
+      "Heat a griddle over medium-high heat. Cook each huarache 3 minutes per side, until golden in spots and it releases on its own.",
+      "Season the steak with salt and pepper and sear in a very hot skillet with 1 tablespoon lard, 1½ minutes per side. Rest 3 minutes and slice into strips.",
+      "Pinch the edge of each huarache to form a rim that holds the salsa. Spread with 1/2 tablespoon lard and return to the griddle 1 minute, until the base is crisp.",
+      "Cover half of each huarache with green salsa and the other half with red. Top with the meat, onion, cilantro, cheese and lines of crema. Serve right away."
+    ],
+    "notas": "If the masa cracks at the edges when flattening, it needs water: add a tablespoon and knead again. Pressing them between two plastic sheets helps keep them from tearing. They are also made with chorizo, shredded chicken or grilled nopales instead of steak."
+  }
+}
