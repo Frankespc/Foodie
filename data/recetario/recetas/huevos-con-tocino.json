@@ -7,7 +7,7 @@
   ],
   "porciones": 2,
   "prep": 5,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/huevos-con-tocino.webp",
   "foto": {
     "autor": "sashafatcat",
@@ -16,44 +16,50 @@
   },
   "es": {
     "nombre": "Huevos revueltos con tocino y pan tostado",
-    "intro": "El desayuno americano: huevos revueltos cremosos, tocino crujiente y pan tostado con mantequilla.",
+    "intro": "Tocino crujiente, huevos revueltos cremosos a fuego bajo y pan tostado con mantequilla; el desayuno clásico estadounidense.",
     "ingredientes": [
       "4 huevos",
       "6 rebanadas de tocino",
       "2 cucharadas de leche",
+      "1/4 de cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
       "1 cucharada de mantequilla",
       "4 rebanadas de pan",
-      "sal",
-      "pimienta"
+      "1 cucharada de mantequilla para el pan",
+      "1 cucharada de cebollín picado (opcional)"
     ],
     "pasos": [
-      "Fríe el tocino en una sartén a fuego medio hasta que esté crujiente. Escúrrelo.",
-      "Bate los huevos con la leche, sal y pimienta.",
-      "Derrite la mantequilla a fuego bajo, añade los huevos y muévelos despacio con una espátula hasta que cuajen en capas suaves.",
-      "Tuesta el pan y úntalo con mantequilla.",
-      "Sirve los huevos con el tocino y el pan."
+      "Pon el tocino en una sartén fría, sin aceite, y calienta a fuego medio. Cocina 8 a 10 minutos, volteando cada 2 minutos, hasta que esté dorado y crujiente. Empezar en frío derrite la grasa poco a poco y queda parejo.",
+      "Escúrrelo sobre papel absorbente. Retira la grasa de la sartén y límpiala con papel.",
+      "Bate los huevos con la leche, la sal y la pimienta 30 segundos, hasta que no se vean hilos de clara.",
+      "Derrite la mantequilla en la sartén a fuego bajo. Vierte los huevos, espera 20 segundos y muévelos con una espátula de silicona, empujando de las orillas al centro, despacio, durante 3 a 4 minutos.",
+      "Retira la sartén del fuego cuando los huevos estén cuajados en grumos suaves pero todavía brillantes y algo húmedos: el calor los termina. A fuego alto quedan secos y gomosos.",
+      "Tuesta el pan, úntalo con mantequilla y sirve con los huevos, el tocino y el cebollín."
     ],
-    "notas": "Retira los huevos del fuego cuando aún parezcan un poco húmedos: terminan de cuajarse en el plato."
+    "notas": "Al horno, el tocino queda plano y crujiente: 200 °C sobre una rejilla, 15 a 18 minutos. Con queso rallado al final de los huevos quedan más cremosos. Los huevos revueltos se comen al momento; el tocino frito se guarda 3 días en la nevera."
   },
   "en": {
     "nombre": "Scrambled eggs with bacon and toast",
-    "intro": "The American breakfast: creamy scrambled eggs, crispy bacon and buttered toast.",
+    "intro": "Crisp bacon, creamy low-heat scrambled eggs and buttered toast; the classic American breakfast.",
     "ingredientes": [
       "4 eggs",
       "6 slices bacon",
       "2 tablespoons milk",
+      "1/4 teaspoon salt",
+      "1/4 teaspoon pepper",
       "1 tablespoon butter",
       "4 slices bread",
-      "salt",
-      "pepper"
+      "1 tablespoon butter for the toast",
+      "1 tablespoon chopped chives (optional)"
     ],
     "pasos": [
-      "Fry the bacon in a skillet over medium heat until crisp. Drain.",
-      "Whisk the eggs with the milk, salt and pepper.",
-      "Melt the butter over low heat, add the eggs and stir slowly with a spatula until they set in soft curds.",
-      "Toast the bread and butter it.",
-      "Serve the eggs with the bacon and toast."
+      "Put the bacon in a cold skillet with no oil and heat over medium heat. Cook 8 to 10 minutes, turning every 2 minutes, until golden and crisp. Starting cold renders the fat gradually so it cooks evenly.",
+      "Drain on paper towels. Pour off the fat and wipe the skillet with paper.",
+      "Whisk the eggs with the milk, salt and pepper 30 seconds, until no strands of white remain.",
+      "Melt the butter in the skillet over low heat. Pour in the eggs, wait 20 seconds and stir slowly with a silicone spatula, pushing from the edges to the center, for 3 to 4 minutes.",
+      "Take the pan off the heat when the eggs are set in soft curds but still glossy and a little moist: the heat finishes them. Over high heat they turn dry and rubbery.",
+      "Toast the bread, butter it and serve with the eggs, bacon and chives."
     ],
-    "notas": "Take the eggs off the heat while they still look a little wet: they finish setting on the plate."
+    "notas": "In the oven, bacon stays flat and crisp: 200 °C on a rack, 15 to 18 minutes. Grated cheese stirred in at the end makes the eggs creamier. Scrambled eggs are eaten at once; cooked bacon keeps 3 days in the fridge."
   }
 }

@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/crema-de-calabaza.webp",
   "foto": {
     "autor": "Emnamizouni",
@@ -17,48 +17,54 @@
   },
   "es": {
     "nombre": "Crema de calabaza",
-    "intro": "Crema suave de calabaza con cebolla y un toque de nuez moscada, sin necesidad de crema.",
+    "intro": "Calabaza cocida con cebolla, papa y ajo en caldo y licuada hasta quedar sedosa, con un toque de nuez moscada; una sopa suave de otoño.",
     "ingredientes": [
-      "1 kg de calabaza de Castilla",
-      "1 cebolla",
-      "1 papa",
+      "1 kg de calabaza de Castilla o butternut, pelada y en cubos",
+      "1 cebolla picada",
+      "1 papa mediana en cubos",
       "2 dientes de ajo",
-      "1 litro de caldo de verduras",
       "2 cucharadas de aceite de oliva",
+      "1 litro de caldo de verduras o de pollo",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
       "1 pizca de nuez moscada",
-      "sal",
-      "pimienta"
+      "1/4 de taza de crema (opcional)",
+      "2 cucharadas de pepitas de calabaza tostadas"
     ],
     "pasos": [
-      "Pela la calabaza y la papa y córtalas en cubos.",
-      "Sofríe la cebolla y el ajo picados en el aceite 5 minutos.",
-      "Añade la calabaza, la papa y el caldo. Cocina 20 minutos, hasta que estén muy tiernas.",
-      "Licúa hasta obtener una crema lisa.",
-      "Sazona con sal, pimienta y nuez moscada. Sirve con un chorrito de aceite o semillas de calabaza."
+      "Calienta el aceite en una olla a fuego medio. Cocina la cebolla 6 minutos, hasta que esté suave y transparente, sin dorarla; añade el ajo 1 minuto más.",
+      "Agrega la calabaza y la papa y cocina 5 minutos, moviendo, para que tomen sabor.",
+      "Vierte el caldo caliente y la sal. Cuando hierva, baja el fuego, tapa y cocina 20 minutos, hasta que la calabaza y la papa se deshagan al aplastarlas con una cuchara.",
+      "Licúa por tandas, llenando el vaso solo hasta la mitad y tapando con un trapo (el vapor empuja la tapa), o usa una batidora de mano, hasta que esté completamente lisa.",
+      "Regresa a la olla, añade la pimienta, la nuez moscada y la crema, y calienta 3 minutos sin que hierva. Si está muy espesa, añade caldo; si está aguada, déjala reducir destapada.",
+      "Prueba de sal y sirve con unas gotas de aceite de oliva y pepitas tostadas."
     ],
-    "notas": "Si la quieres más espesa, añade menos caldo al licuar."
+    "notas": "La papa le da cuerpo sin necesidad de mucha crema; sin crema es vegana. Asar la calabaza en el horno a 200 °C 30 minutos antes le da un sabor más dulce y tostado. Se conserva 4 días en la nevera y 3 meses congelada (sin la crema)."
   },
   "en": {
     "nombre": "Pumpkin soup",
-    "intro": "A smooth pumpkin soup with onion and a touch of nutmeg, creamy without any cream.",
+    "intro": "Squash cooked with onion, potato and garlic in broth and blended until silky, with a hint of nutmeg; a gentle autumn soup.",
     "ingredientes": [
-      "1 kg pumpkin",
-      "1 onion",
-      "1 potato",
+      "1 kg pumpkin or butternut squash, peeled and cubed",
+      "1 onion, chopped",
+      "1 medium potato, cubed",
       "2 garlic cloves",
-      "1 liter vegetable broth",
       "2 tablespoons olive oil",
-      "1 pinch nutmeg",
-      "salt",
-      "pepper"
+      "1 liter vegetable or chicken broth",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1 pinch of nutmeg",
+      "1/4 cup cream (optional)",
+      "2 tablespoons toasted pumpkin seeds"
     ],
     "pasos": [
-      "Peel the pumpkin and potato and cut them into cubes.",
-      "Sauté the chopped onion and garlic in the oil for 5 minutes.",
-      "Add the pumpkin, potato and broth. Simmer 20 minutes, until very tender.",
-      "Blend until smooth.",
-      "Season with salt, pepper and nutmeg. Serve with a drizzle of oil or pumpkin seeds."
+      "Heat the oil in a pot over medium heat. Cook the onion 6 minutes, until soft and translucent, without browning; add the garlic 1 more minute.",
+      "Add the squash and potato and cook 5 minutes, stirring, to build flavor.",
+      "Pour in the hot broth and the salt. Once boiling, lower the heat, cover and cook 20 minutes, until the squash and potato mash easily with a spoon.",
+      "Blend in batches, filling the jar only halfway and covering with a towel (steam pushes the lid), or use an immersion blender, until completely smooth.",
+      "Return to the pot, add the pepper, nutmeg and cream and heat 3 minutes without boiling. If too thick, add broth; if thin, simmer uncovered.",
+      "Taste for salt and serve with a drizzle of olive oil and toasted pumpkin seeds."
     ],
-    "notas": "For a thicker soup, use less broth when blending."
+    "notas": "The potato adds body without much cream; without cream it is vegan. Roasting the squash at 200 °C for 30 minutes first gives a sweeter, toasty flavor. It keeps 4 days in the fridge and 3 months frozen (without the cream)."
   }
 }

@@ -16,48 +16,54 @@
   },
   "es": {
     "nombre": "Esquites",
-    "intro": "Granos de elote salteados con epazote, servidos en vaso con mayonesa, queso, limón y chile.",
+    "intro": "Granos de elote cocidos con mantequilla, cebolla, chile y epazote, servidos en vaso con mayonesa, queso, limón y chile en polvo; el antojo de las tardes en la calle.",
     "ingredientes": [
-      "4 elotes",
+      "4 elotes (unas 4 tazas de granos)",
       "2 cucharadas de mantequilla",
-      "1/4 de cebolla",
-      "1 chile serrano",
-      "4 hojas de epazote",
-      "sal",
+      "1/4 de cebolla blanca picada fina",
+      "1 chile serrano picado",
+      "4 hojas de epazote picadas",
+      "1 taza de agua",
+      "3/4 de cucharadita de sal",
       "4 cucharadas de mayonesa",
-      "80 g de queso cotija",
+      "80 g de queso cotija rallado",
       "2 limones",
-      "chile en polvo al gusto"
+      "1 cucharadita de chile piquín en polvo"
     ],
     "pasos": [
-      "Desgrana los elotes con un cuchillo.",
-      "Derrite la mantequilla y sofríe la cebolla y el chile picados 2 minutos.",
-      "Añade los granos, el epazote, sal y un chorrito de agua; cocina 10 minutos, moviendo.",
-      "Sirve en vasos con mayonesa, queso rallado, jugo de limón y chile en polvo."
+      "Desgrana los elotes con un cuchillo, de arriba abajo, sobre un plato hondo, para que no salten los granos.",
+      "Derrite la mantequilla en una olla a fuego medio. Sofríe la cebolla y el chile 2 a 3 minutos, hasta que la cebolla esté transparente.",
+      "Añade los granos y saltéalos 3 minutos, moviendo, para que tomen sabor a mantequilla.",
+      "Agrega el agua, la sal y el epazote. Tapa y cocina 8 a 10 minutos a fuego medio-bajo, hasta que los granos estén tiernos y jugosos al morderlos. Debe quedar un poco de caldito.",
+      "Sirve en vasos con un poco de su caldo y, encima, una cucharada de mayonesa, el queso, el jugo de medio limón y chile en polvo al gusto.",
+      "Mezcla al comer, o deja que cada quien prepare el suyo."
     ],
-    "notas": "También se hacen con granos de elote congelados."
+    "notas": "El elote fresco y tierno es el mejor; con granos congelados, reduce la cocción a 5 minutos. El epazote es lo que da el sabor de puesto: si no lo consigues, usa cilantro, aunque no sabe igual. Los granos cocidos se conservan 3 días en la nevera; se recalientan con un chorrito de agua."
   },
   "en": {
     "nombre": "Esquites (Mexican street corn cups)",
-    "intro": "Corn kernels sautéed with epazote, served in a cup with mayo, cheese, lime and chile.",
+    "intro": "Corn kernels cooked with butter, onion, chile and epazote, served in cups with mayonnaise, cheese, lime and chili powder; the afternoon street snack.",
     "ingredientes": [
-      "4 ears of corn",
+      "4 ears of corn (about 4 cups kernels)",
       "2 tablespoons butter",
-      "1/4 onion",
-      "1 serrano chile",
-      "4 epazote leaves",
-      "salt",
+      "1/4 white onion, finely chopped",
+      "1 serrano chile, chopped",
+      "4 epazote leaves, chopped",
+      "1 cup water",
+      "3/4 teaspoon salt",
       "4 tablespoons mayonnaise",
-      "80 g cotija cheese",
+      "80 g cotija cheese, grated",
       "2 limes",
-      "chili powder to taste"
+      "1 teaspoon ground piquín chile"
     ],
     "pasos": [
-      "Cut the kernels off the cobs with a knife.",
-      "Melt the butter and sauté the chopped onion and chile for 2 minutes.",
-      "Add the kernels, epazote, salt and a splash of water; cook 10 minutes, stirring.",
-      "Serve in cups with mayo, grated cheese, lime juice and chili powder."
+      "Cut the kernels off the cobs with a knife, top to bottom, over a deep plate so they do not fly.",
+      "Melt the butter in a pot over medium heat. Sauté the onion and chile 2 to 3 minutes, until the onion is translucent.",
+      "Add the kernels and sauté 3 minutes, stirring, so they take on the butter flavor.",
+      "Add the water, salt and epazote. Cover and cook 8 to 10 minutes over medium-low heat, until the kernels are tender and juicy to the bite. There should be a little broth left.",
+      "Serve in cups with some of their broth and top with a spoonful of mayonnaise, the cheese, the juice of half a lime and chili powder to taste.",
+      "Stir as you eat, or let everyone build their own."
     ],
-    "notas": "Frozen corn kernels work too."
+    "notas": "Fresh, tender corn is best; with frozen kernels, cut the cooking to 5 minutes. Epazote gives the street-stand flavor: without it use cilantro, though it is not the same. Cooked kernels keep 3 days in the fridge; reheat with a splash of water."
   }
 }

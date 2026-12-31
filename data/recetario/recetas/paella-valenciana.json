@@ -6,70 +6,71 @@
     "comida"
   ],
   "porciones": 6,
-  "prep": 20,
-  "coccion": 45,
+  "prep": 25,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/paella-valenciana.webp",
   "foto": {
     "autor": "pelican",
     "licencia": "CC BY-SA 2.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Seafood_and_chicken_paella_(4178995802).jpg"
   },
+  "reposo": 5,
   "es": {
     "nombre": "Paella de pollo y mariscos",
-    "intro": "Arroz con azafrán cocido en paellera con pollo, camarones, mejillones, pimiento y chícharos.",
+    "intro": "Arroz bomba cocido en paellera con caldo, azafrán y sofrito, con pollo, camarones y mejillones, y con su costra tostada al fondo; la paella mixta.",
     "ingredientes": [
-      "400 g de arroz bomba",
-      "500 g de pollo en trozos",
-      "300 g de camarones",
-      "300 g de mejillones",
-      "1 pimiento rojo",
-      "2 jitomates",
-      "3 dientes de ajo",
-      "1 taza de chícharos",
-      "1 pizca de azafrán",
-      "1 cucharadita de pimentón",
-      "1 litro de caldo de pollo",
+      "400 g de arroz bomba (u otro de grano corto)",
+      "500 g de pollo en trozos pequeños",
+      "1 1/2 cucharaditas de sal",
       "4 cucharadas de aceite de oliva",
-      "2 limones",
-      "sal"
+      "300 g de camarones con cáscara",
+      "300 g de mejillones limpios",
+      "1 pimiento rojo en tiras",
+      "2 jitomates rallados",
+      "3 dientes de ajo picados",
+      "1 cucharadita de páprika dulce",
+      "1 pizca de azafrán (unas 15 hebras)",
+      "1.2 litros de caldo de pollo caliente",
+      "1 taza de chícharos",
+      "2 limones en gajos"
     ],
     "pasos": [
-      "Dora el pollo salado en la paellera con el aceite. Añade el pimiento en tiras y el ajo y cocina 5 minutos.",
-      "Agrega el jitomate rallado y el pimentón y cocina 3 minutos.",
-      "Incorpora el arroz y mézclalo 1 minuto. Vierte el caldo caliente con el azafrán y ajusta de sal.",
-      "Cocina a fuego medio 10 minutos sin mover. Reparte los camarones, los mejillones y los chícharos.",
-      "Cocina 8 minutos más a fuego bajo, hasta que el arroz absorba el caldo. Tapa con un paño y deja reposar 5 minutos.",
-      "Sirve con gajos de limón."
+      "Sala el pollo con 1/2 cucharadita de sal. Calienta el aceite en una paellera de 38 cm a fuego medio-alto y dora el pollo 8 a 10 minutos, volteándolo, hasta que esté dorado por todos lados. Dora los camarones 1 minuto por lado y sácalos.",
+      "Empuja el pollo a las orillas y sofríe el pimiento en el centro 5 minutos. Añade el ajo 30 segundos y el jitomate, y cocina 5 minutos, hasta que el sofrito se oscurezca y se seque.",
+      "Retira del fuego, añade la páprika y mueve 10 segundos (se quema rápido). Regresa al fuego, añade el arroz y mezcla 1 minuto para que se impregne del sofrito.",
+      "Machaca el azafrán en un mortero, disuélvelo en el caldo caliente con el resto de la sal y viértelo de una vez. Prueba: el caldo debe quedar algo salado. Reparte el arroz parejo y, desde aquí, no lo vuelvas a mover.",
+      "Cocina 10 minutos a fuego alto y 8 minutos a fuego medio-bajo. Añade los chícharos, los mejillones (con la abertura hacia abajo) y los camarones encima, y cocina 4 a 6 minutos más, hasta que el arroz absorba el caldo y los mejillones se abran. Para el socarrat, sube el fuego 1 minuto al final, hasta que oigas crepitar el fondo y huela a tostado, sin quemado.",
+      "Apaga, tapa con un trapo limpio y deja reposar 5 minutos. Desecha los mejillones que no se abrieron y sirve con limón."
     ],
-    "notas": "No muevas el arroz: así se forma el socarrat, la capa tostada del fondo."
+    "notas": "La proporción es de unas 3 partes de caldo por 1 de arroz bomba; con arroz normal, usa algo menos de caldo. Si la paellera es más grande que la hornilla, gírala cada pocos minutos para que se cueza parejo. La paella valenciana tradicional lleva pollo, conejo y judías, no mariscos."
   },
   "en": {
     "nombre": "Chicken and seafood paella",
-    "intro": "Saffron rice cooked in a wide pan with chicken, shrimp, mussels, bell pepper and peas.",
+    "intro": "Bomba rice cooked in a paella pan with broth, saffron and sofrito, with chicken, shrimp and mussels, and its toasted crust at the bottom; the mixed paella.",
     "ingredientes": [
-      "400 g bomba rice",
-      "500 g chicken pieces",
-      "300 g shrimp",
-      "300 g mussels",
-      "1 red bell pepper",
-      "2 tomatoes",
-      "3 garlic cloves",
-      "1 cup peas",
-      "1 pinch saffron",
-      "1 teaspoon paprika",
-      "1 liter chicken broth",
+      "400 g bomba rice (or other short-grain)",
+      "500 g chicken in small pieces",
+      "1 1/2 teaspoons salt",
       "4 tablespoons olive oil",
-      "2 lemons",
-      "salt"
+      "300 g shell-on shrimp",
+      "300 g cleaned mussels",
+      "1 red bell pepper, in strips",
+      "2 tomatoes, grated",
+      "3 garlic cloves, chopped",
+      "1 teaspoon sweet paprika",
+      "1 pinch of saffron (about 15 threads)",
+      "1.2 liters hot chicken broth",
+      "1 cup peas",
+      "2 lemons, in wedges"
     ],
     "pasos": [
-      "Brown the salted chicken in the pan with the oil. Add the pepper strips and garlic and cook 5 minutes.",
-      "Add the grated tomato and paprika and cook 3 minutes.",
-      "Stir in the rice for 1 minute. Pour in the hot broth with the saffron and season with salt.",
-      "Cook over medium heat for 10 minutes without stirring. Scatter the shrimp, mussels and peas on top.",
-      "Cook 8 more minutes over low heat, until the rice absorbs the broth. Cover with a towel and rest 5 minutes.",
-      "Serve with lemon wedges."
+      "Salt the chicken with 1/2 teaspoon salt. Heat the oil in a 38 cm paella pan over medium-high heat and brown the chicken 8 to 10 minutes, turning, until golden all over. Sear the shrimp 1 minute per side and remove them.",
+      "Push the chicken to the edges and sauté the pepper in the center 5 minutes. Add the garlic 30 seconds and the tomato and cook 5 minutes, until the sofrito darkens and dries.",
+      "Take off the heat, add the paprika and stir 10 seconds (it burns fast). Return to the heat, add the rice and stir 1 minute to coat in the sofrito.",
+      "Crush the saffron in a mortar, dissolve it in the hot broth with the rest of the salt and pour it in all at once. Taste: the broth should be a little salty. Spread the rice evenly and from now on do not stir it.",
+      "Cook 10 minutes over high heat and 8 minutes over medium-low. Add the peas, mussels (opening facing down) and shrimp on top and cook 4 to 6 more minutes, until the rice absorbs the broth and the mussels open. For socarrat, raise the heat 1 minute at the end, until you hear the bottom crackle and smell toasting, not burning.",
+      "Turn off, cover with a clean towel and rest 5 minutes. Discard mussels that did not open and serve with lemon."
     ],
-    "notas": "Don't stir the rice: that's how the toasted crust on the bottom, the socarrat, forms."
+    "notas": "The ratio is about 3 parts broth to 1 of bomba rice; with regular rice, use a little less broth. If the pan is bigger than the burner, turn it every few minutes so it cooks evenly. Traditional Valencian paella has chicken, rabbit and beans, not seafood."
   }
 }

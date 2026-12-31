@@ -8,53 +8,58 @@
   ],
   "porciones": 8,
   "prep": 15,
-  "coccion": 45,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/pan-de-elote.webp",
   "foto": {
     "autor": "Jruizs2k",
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Pan_de_elote.jpg"
   },
+  "reposo": 20,
   "es": {
     "nombre": "Pan de elote",
-    "intro": "Pastel húmedo de granos de elote frescos licuados con leche condensada y huevo.",
+    "intro": "Pan húmedo y dulce de granos de elote licuados con leche condensada, huevo y mantequilla, horneado hasta dorar; se come de postre o con café.",
     "ingredientes": [
-      "4 tazas de granos de elote",
-      "1 lata de leche condensada",
+      "4 tazas de granos de elote fresco (unos 5 elotes)",
+      "1 lata de leche condensada (387 g)",
       "4 huevos",
-      "100 g de mantequilla derretida",
+      "100 g de mantequilla derretida y tibia",
       "1/2 taza de harina",
       "1 cucharadita de polvo para hornear",
-      "1 pizca de sal"
+      "1 pizca de sal",
+      "1 cucharada de mantequilla para engrasar"
     ],
     "pasos": [
-      "Calienta el horno a 180 °C y engrasa un molde.",
-      "Licúa el elote con la leche condensada, los huevos y la mantequilla.",
-      "Añade la harina, el polvo para hornear y la sal y licúa unos segundos más.",
-      "Vierte en el molde y hornea 45 minutos, hasta que al picarlo salga limpio.",
-      "Deja enfriar antes de desmoldar."
+      "Calienta el horno a 180 °C. Engrasa con mantequilla un molde redondo de 23 cm o uno cuadrado de 20 cm y espolvoréalo con un poco de harina.",
+      "Desgrana los elotes con un cuchillo, de arriba abajo, sobre un plato hondo. Raspa el olote con el lomo del cuchillo para sacar el jugo, que da mucho sabor.",
+      "Licúa el elote con la leche condensada, los huevos y la mantequilla 1 minuto, hasta tener una mezcla casi lisa, con algo de textura.",
+      "Añade la harina, el polvo para hornear y la sal y licúa solo 10 segundos, lo justo para integrar. Si licúas de más, el pan queda chicloso.",
+      "Vierte en el molde y hornea 45 a 50 minutos, hasta que esté dorado, la superficie se sienta firme al tocarla en el centro y un palillo salga limpio o con migas húmedas. Si se dora demasiado antes, cúbrelo con papel aluminio.",
+      "Déjalo enfriar 20 minutos en el molde antes de desmoldar: caliente se rompe."
     ],
-    "notas": "Sabe mejor tibio, con café o atole."
+    "notas": "Con elote congelado funciona bien: descongélalo y escúrrelo. Debe quedar húmedo, entre pastel y flan; si se hunde un poco al enfriar, es normal. Se conserva 4 días en la nevera, tapado, y se come frío o tibio. Con 1 cucharadita de canela o un poco de vainilla cambia el aroma."
   },
   "en": {
-    "nombre": "Mexican corn cake",
-    "intro": "A moist cake of fresh corn kernels blended with condensed milk and eggs.",
+    "nombre": "Mexican corn cake (pan de elote)",
+    "intro": "A moist, sweet cake of fresh corn kernels blended with condensed milk, eggs and butter, baked until golden; eaten as dessert or with coffee.",
     "ingredientes": [
-      "4 cups corn kernels",
-      "1 can sweetened condensed milk",
+      "4 cups fresh corn kernels (about 5 ears)",
+      "1 can sweetened condensed milk (387 g)",
       "4 eggs",
-      "100 g melted butter",
+      "100 g melted butter, lukewarm",
       "1/2 cup flour",
       "1 teaspoon baking powder",
-      "1 pinch salt"
+      "1 pinch of salt",
+      "1 tablespoon butter for greasing"
     ],
     "pasos": [
-      "Heat the oven to 180 °C (350 °F) and grease a pan.",
-      "Blend the corn with the condensed milk, eggs and butter.",
-      "Add the flour, baking powder and salt and blend a few more seconds.",
-      "Pour into the pan and bake 45 minutes, until a skewer comes out clean.",
-      "Let cool before unmolding."
+      "Heat the oven to 180 °C. Butter a 23 cm round or 20 cm square pan and dust it with a little flour.",
+      "Cut the kernels off the cobs with a knife, top to bottom, over a deep plate. Scrape the cob with the back of the knife to get the milky juice, which adds a lot of flavor.",
+      "Blend the corn with the condensed milk, eggs and butter 1 minute, until almost smooth with some texture.",
+      "Add the flour, baking powder and salt and blend only 10 seconds, just to combine. Overblending makes it gummy.",
+      "Pour into the pan and bake 45 to 50 minutes, until golden, the top feels firm in the center and a toothpick comes out clean or with moist crumbs. If it browns too soon, cover with foil.",
+      "Let it cool 20 minutes in the pan before unmolding: hot, it breaks."
     ],
-    "notas": "Best warm, with coffee or atole."
+    "notas": "Frozen corn works well: thaw and drain it. It should be moist, between cake and flan; sinking a little as it cools is normal. It keeps 4 days in the fridge, covered, and is eaten cold or warm. A teaspoon of cinnamon or a little vanilla changes the aroma."
   }
 }

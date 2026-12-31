@@ -6,7 +6,7 @@
     "comida"
   ],
   "porciones": 4,
-  "prep": 25,
+  "prep": 30,
   "coccion": 0,
   "imagen": "data/recetario/fotos/ceviche-peruano.webp",
   "foto": {
@@ -14,52 +14,57 @@
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Ceviche_01211.jpg"
   },
+  "reposo": 5,
   "es": {
     "nombre": "Ceviche peruano",
-    "intro": "Pescado blanco fresco curado en jugo de limón con ají, cebolla morada y cilantro, con camote y choclo.",
+    "intro": "Pescado blanco en cubos marinado unos minutos en limón con ají, cebolla morada y cilantro, con camote y choclo; el plato bandera del Perú.",
     "ingredientes": [
-      "600 g de pescado blanco",
-      "12 limones",
-      "1 cebolla morada",
-      "1 ají amarillo",
-      "1 diente de ajo",
-      "1 manojo de cilantro",
-      "1 camote cocido",
-      "1 elote cocido",
-      "sal"
+      "600 g de filete de pescado blanco muy fresco (corvina, lenguado o robalo)",
+      "1 cucharadita de sal",
+      "1 cebolla morada en plumas muy finas",
+      "1 ají amarillo o limo sin semillas, picado fino",
+      "1 diente de ajo machacado",
+      "3/4 de taza de jugo de limón recién exprimido (unos 12 limones)",
+      "1/4 de taza de cilantro picado",
+      "4 cubos de hielo",
+      "1 camote cocido en rodajas",
+      "1 elote cocido en ruedas",
+      "4 hojas de lechuga"
     ],
     "pasos": [
-      "Corta el pescado en cubos de 2 cm, colócalo en un tazón frío y sálalo.",
-      "Corta la cebolla en plumas finas y enjuágala en agua con hielo.",
-      "Exprime los limones sin apretar demasiado para que el jugo no amargue.",
-      "Añade al pescado el ajo rallado, el ají picado y el jugo de limón. Mezcla y deja reposar 3 minutos.",
-      "Incorpora la cebolla y el cilantro picado y ajusta de sal.",
-      "Sirve enseguida con rodajas de camote y elote."
+      "Remoja la cebolla en agua con hielo 10 minutos para quitarle el picor y que quede crujiente. Escúrrela bien.",
+      "Corta el pescado en cubos de 2 cm, quitando espinas y partes oscuras. Ponlo en un tazón de vidrio frío con la sal, el ajo y el ají, y mezcla 1 minuto: la sal abre el pescado para que tome el sabor.",
+      "Exprime los limones a mano justo en el momento, sin apretar de más (la cáscara amarga). Viértelo sobre el pescado con los cubos de hielo y mezcla.",
+      "Deja marinar 2 a 5 minutos, moviendo una vez, hasta que el pescado esté blanco opaco por fuera y todavía translúcido en el centro. Más tiempo lo cuece de más y queda gomoso.",
+      "Saca el hielo, añade la cebolla y el cilantro, mezcla y prueba de sal y picante.",
+      "Sirve de inmediato sobre lechuga, con camote y choclo al lado, y un poco del jugo (leche de tigre) en cada plato."
     ],
-    "notas": "Usa pescado muy fresco y sírvelo de inmediato: si reposa de más, se pone duro."
+    "notas": "El pescado tiene que ser muy fresco: debe oler a mar, no a pescado. El limón se exprime al momento; el embotellado amarga. El ceviche no espera ni se guarda: se come en cuanto está listo. Con camarón o pulpo cocido se hace el mixto."
   },
   "en": {
     "nombre": "Peruvian ceviche",
-    "intro": "Fresh white fish cured in lime juice with chili, red onion and cilantro, served with sweet potato and corn.",
+    "intro": "Cubes of white fish marinated a few minutes in lime with aji pepper, red onion and cilantro, with sweet potato and corn; the national dish of Peru.",
     "ingredientes": [
-      "600 g white fish",
-      "12 limes",
-      "1 red onion",
-      "1 aji amarillo pepper",
-      "1 garlic clove",
-      "1 bunch cilantro",
-      "1 cooked sweet potato",
-      "1 cooked corn cob",
-      "salt"
+      "600 g very fresh white fish fillet (corvina, sole or snook)",
+      "1 teaspoon salt",
+      "1 red onion, very thinly sliced",
+      "1 aji amarillo or limo pepper, seeded and finely chopped",
+      "1 garlic clove, crushed",
+      "3/4 cup freshly squeezed lime juice (about 12 limes)",
+      "1/4 cup chopped cilantro",
+      "4 ice cubes",
+      "1 cooked sweet potato, sliced",
+      "1 cooked ear of corn, cut into rounds",
+      "4 lettuce leaves"
     ],
     "pasos": [
-      "Cut the fish into 2 cm cubes, place in a cold bowl and salt it.",
-      "Thinly slice the onion and rinse it in ice water.",
-      "Squeeze the limes gently so the juice doesn't turn bitter.",
-      "Add grated garlic, chopped chili and the lime juice to the fish. Toss and let it sit for 3 minutes.",
-      "Add the onion and chopped cilantro and season with salt.",
-      "Serve right away with sliced sweet potato and corn."
+      "Soak the onion in ice water 10 minutes to take away the bite and make it crisp. Drain well.",
+      "Cut the fish into 2 cm cubes, removing bones and dark parts. Put it in a cold glass bowl with the salt, garlic and pepper and mix 1 minute: salt opens the fish so it takes the flavor.",
+      "Squeeze the limes by hand right then, without pressing too hard (the peel is bitter). Pour over the fish with the ice cubes and mix.",
+      "Marinate 2 to 5 minutes, stirring once, until the fish is opaque white outside and still translucent in the center. Longer overcooks it and turns it rubbery.",
+      "Remove the ice, add the onion and cilantro, mix and taste for salt and heat.",
+      "Serve at once on lettuce, with sweet potato and corn on the side, and some of the juice (leche de tigre) on each plate."
     ],
-    "notas": "Use very fresh fish and serve immediately: it gets tough if it sits too long."
+    "notas": "The fish must be very fresh: it should smell of the sea, not fishy. Squeeze the lime at the last moment; bottled juice is bitter. Ceviche does not wait or keep: eat it as soon as it is ready. With cooked shrimp or octopus it becomes a mixed ceviche."
   }
 }

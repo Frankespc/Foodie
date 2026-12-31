@@ -2,9 +2,11 @@
   "id": "jericalla",
   "cocina": "mexicana",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 6,
-  "prep": 10,
+  "prep": 15,
   "coccion": 45,
   "imagen": "data/recetario/fotos/jericalla.webp",
   "foto": {
@@ -12,42 +14,47 @@
     "licencia": "CC BY-SA 3.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Jericalla.jpg"
   },
+  "reposo": 180,
   "es": {
     "nombre": "Jericalla",
-    "intro": "Natilla de leche, huevo, vainilla y canela con la superficie dorada; postre de Guadalajara.",
+    "intro": "Natilla de leche, yemas, canela y vainilla horneada a baño María hasta formar una costra dorada; el postre de Guadalajara.",
     "ingredientes": [
-      "4 tazas de leche",
-      "1 raja de canela",
+      "1 litro de leche entera",
+      "1 raja de canela de 10 cm",
       "1 taza de azúcar",
-      "5 huevos",
-      "1 cucharadita de vainilla"
+      "6 yemas de huevo",
+      "1 cucharadita de vainilla",
+      "1 litro de agua caliente para el baño María"
     ],
     "pasos": [
-      "Hierve la leche con la canela y el azúcar; deja entibiar y retira la canela.",
-      "Bate los huevos con la vainilla e incorpóralos a la leche tibia.",
-      "Reparte en moldes individuales.",
-      "Hornea a baño María a 180 °C unos 40 minutos.",
-      "Enciende el gratinador los últimos minutos para dorar la superficie y enfría."
+      "Pon la leche, la canela y la mitad del azúcar en una olla a fuego medio. Calienta hasta que suelte el hervor, moviendo para que no se pegue, y apaga. Deja reposar 10 minutos para que la canela suelte su sabor y saca la raja.",
+      "Calienta el horno a 180 °C. Bate las yemas con el resto del azúcar y la vainilla 1 minuto, hasta que estén pálidas.",
+      "Vierte la leche caliente sobre las yemas poco a poco, en un chorro delgado y batiendo sin parar, para que las yemas no se cuajen. Cuela la mezcla.",
+      "Reparte en 6 moldes individuales de barro o refractarios. Ponlos en una charola honda y vierte el agua caliente en la charola hasta la mitad de los moldes.",
+      "Hornea 40 a 45 minutos, hasta que estén cuajadas: al mover un molde, el centro apenas tiembla, y un palillo sale limpio. Para la costra, enciende el gratinador los últimos 3 a 5 minutos, vigilando, hasta que la superficie tenga manchas doradas oscuras.",
+      "Saca los moldes del agua, deja que se enfríen y refrigera al menos 3 horas antes de servir."
     ],
-    "notas": "Se sirve fría."
+    "notas": "La costra tostada es lo que distingue a la jericalla del flan; si tu horno no tiene gratinador, súbelo a la parte alta a 220 °C los últimos minutos. Si salen con agujeritos, el horno estaba muy caliente o el agua del baño hirvió. Se conservan 3 días en la nevera, tapadas. Las claras sobrantes sirven para merengues."
   },
   "en": {
     "nombre": "Jericalla",
-    "intro": "Milk, egg, vanilla and cinnamon custard with a browned top; a Guadalajara dessert.",
+    "intro": "A custard of milk, egg yolks, cinnamon and vanilla baked in a water bath until a golden crust forms; the dessert of Guadalajara.",
     "ingredientes": [
-      "4 cups milk",
-      "1 cinnamon stick",
+      "1 liter whole milk",
+      "1 cinnamon stick, 10 cm",
       "1 cup sugar",
-      "5 eggs",
-      "1 teaspoon vanilla"
+      "6 egg yolks",
+      "1 teaspoon vanilla",
+      "1 liter hot water for the water bath"
     ],
     "pasos": [
-      "Boil the milk with the cinnamon and sugar; let it cool slightly and remove the cinnamon.",
-      "Beat the eggs with the vanilla and stir into the warm milk.",
-      "Divide among individual ramekins.",
-      "Bake in a water bath at 180 °C (350 °F) for about 40 minutes.",
-      "Turn on the broiler for the last minutes to brown the top, then chill."
+      "Put the milk, cinnamon and half the sugar in a pot over medium heat. Heat until it just comes to a boil, stirring so it does not stick, and turn off. Steep 10 minutes so the cinnamon releases its flavor and remove the stick.",
+      "Heat the oven to 180 °C. Whisk the yolks with the rest of the sugar and the vanilla 1 minute, until pale.",
+      "Pour the hot milk over the yolks little by little, in a thin stream and whisking constantly, so the yolks do not curdle. Strain the mixture.",
+      "Divide among 6 individual clay or ovenproof ramekins. Set them in a deep pan and pour the hot water into the pan halfway up the ramekins.",
+      "Bake 40 to 45 minutes, until set: when you move a ramekin, the center barely jiggles, and a toothpick comes out clean. For the crust, turn on the broiler for the last 3 to 5 minutes, watching, until the surface has dark golden spots.",
+      "Remove the ramekins from the water, let them cool and refrigerate at least 3 hours before serving."
     ],
-    "notas": "Serve cold."
+    "notas": "The toasted crust is what sets jericalla apart from flan; without a broiler, move it to the top of the oven at 220 °C for the last minutes. If they come out with little holes, the oven was too hot or the water bath boiled. They keep 3 days in the fridge, covered. Leftover whites are good for meringues."
   }
 }

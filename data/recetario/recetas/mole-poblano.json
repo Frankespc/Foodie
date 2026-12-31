@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 6,
-  "prep": 40,
-  "coccion": 90,
+  "prep": 45,
+  "coccion": 100,
   "imagen": "data/recetario/fotos/mole-poblano.webp",
   "foto": {
     "autor": "Melissa Doroquez",
@@ -16,66 +16,74 @@
   },
   "es": {
     "nombre": "Pollo en mole poblano",
-    "intro": "Pollo bañado en una salsa espesa de chiles secos, especias y chocolate: el plato de fiesta de Puebla.",
+    "intro": "Pollo bañado en un mole espeso de chiles ancho, mulato y pasilla con almendra, ajonjolí, pasas, especias y chocolate; el platillo de fiesta de Puebla.",
     "ingredientes": [
-      "1 pollo en piezas",
+      "1 pollo en piezas (unos 1.5 kg)",
+      "2 litros de agua",
+      "1/4 de cebolla para el caldo",
+      "1 cucharadita de sal para el caldo",
       "4 chiles anchos",
       "4 chiles mulatos",
       "3 chiles pasilla",
+      "3 cucharadas de manteca de cerdo",
       "2 jitomates",
       "1/2 cebolla",
       "3 dientes de ajo",
       "1/4 de taza de almendras",
-      "2 cucharadas de ajonjolí",
+      "3 cucharadas de ajonjolí (más 1 para decorar)",
       "1/4 de taza de pasas",
       "1 tortilla de maíz",
       "1 rebanada de pan",
-      "1/2 cucharadita de canela",
+      "1/2 cucharadita de canela molida",
       "3 clavos de olor",
       "60 g de chocolate de mesa",
-      "3 cucharadas de manteca de cerdo",
-      "sal"
+      "1 cucharadita de sal para el mole",
+      "1 cucharada de azúcar (opcional)"
     ],
     "pasos": [
-      "Cuece el pollo en agua con sal, cebolla y ajo unos 35 minutos; guarda el caldo.",
-      "Quita venas y semillas a los chiles, tuéstalos un momento en el comal y remójalos en agua caliente 20 minutos.",
-      "Asa los jitomates; fríe en un poco de manteca las almendras, la mitad del ajonjolí, las pasas, la tortilla y el pan.",
-      "Licúa los chiles, el jitomate, lo frito, la canela y los clavos con caldo hasta obtener una pasta lisa.",
-      "Fríe la pasta en la manteca restante 10 minutos, moviendo; añade el chocolate y caldo hasta que espese como crema.",
-      "Cocina 30 minutos a fuego bajo, añade el pollo y sirve con el ajonjolí restante por encima."
+      "Cuece el pollo en el agua con la cebolla y la sal a fuego bajo 35 a 40 minutos, hasta que esté suave. Sácalo y guarda el caldo.",
+      "Quita rabos, venas y semillas a los chiles. Fríelos en 1 cucharada de manteca a fuego medio 10 a 15 segundos por lado, solo hasta que se inflen y suelten aroma: si se oscurecen, el mole amarga. Remójalos en 2 tazas de caldo caliente 20 minutos.",
+      "En la misma manteca, fríe por separado, sacando cada uno al dorarse: las almendras (2 minutos), el ajonjolí (30 segundos, hasta dorado claro), las pasas (hasta que se inflen), la tortilla y el pan en trozos (hasta dorarse). Asa en un comal los jitomates, la cebolla y el ajo 8 minutos, hasta que tengan manchas negras.",
+      "Licúa en tandas los chiles con su caldo, todo lo frito y asado, la canela y los clavos, añadiendo caldo para que la licuadora gire, hasta que esté muy liso. Cuela por un colador, presionando.",
+      "Calienta el resto de la manteca en una olla gruesa a fuego medio, vierte el mole (salpica) y cocina 10 minutos, moviendo sin parar, hasta que se oscurezca. Añade el chocolate, la sal, el azúcar y 2 tazas de caldo, y cocina a fuego bajo 30 minutos, moviendo cada 5 minutos, hasta que espese, brille y cubra la cuchara. Ajusta con caldo.",
+      "Añade el pollo al mole y calienta 10 minutos. Sirve espolvoreado con ajonjolí, con arroz rojo y tortillas."
     ],
-    "notas": "El mole sabe mejor al día siguiente. Sirve con arroz rojo y tortillas."
+    "notas": "Revuelve a menudo: el mole se pega y se quema fácilmente por el fondo. El mole está mejor al día siguiente; se conserva 1 semana en la nevera y 6 meses congelado. Con pasta de mole comercial, disuélvela en caldo caliente y cocina 20 minutos."
   },
   "en": {
     "nombre": "Chicken mole poblano",
-    "intro": "Chicken in a thick sauce of dried chiles, spices and chocolate: the festive dish of Puebla.",
+    "intro": "Chicken in a thick mole of ancho, mulato and pasilla chiles with almond, sesame, raisins, spices and chocolate; the festive dish of Puebla.",
     "ingredientes": [
-      "1 chicken, cut into pieces",
+      "1 chicken in pieces (about 1.5 kg)",
+      "2 liters water",
+      "1/4 onion for the broth",
+      "1 teaspoon salt for the broth",
       "4 ancho chiles",
       "4 mulato chiles",
       "3 pasilla chiles",
+      "3 tablespoons lard",
       "2 tomatoes",
       "1/2 onion",
       "3 garlic cloves",
       "1/4 cup almonds",
-      "2 tablespoons sesame seeds",
+      "3 tablespoons sesame seeds (plus 1 for garnish)",
       "1/4 cup raisins",
       "1 corn tortilla",
       "1 slice bread",
-      "1/2 teaspoon cinnamon",
-      "3 whole cloves",
-      "60 g Mexican chocolate",
-      "3 tablespoons lard",
-      "salt"
+      "1/2 teaspoon ground cinnamon",
+      "3 cloves",
+      "60 g Mexican table chocolate",
+      "1 teaspoon salt for the mole",
+      "1 tablespoon sugar (optional)"
     ],
     "pasos": [
-      "Simmer the chicken in salted water with onion and garlic for about 35 minutes; save the broth.",
-      "Remove the chile veins and seeds, toast them briefly on a griddle and soak in hot water for 20 minutes.",
-      "Char the tomatoes; fry the almonds, half the sesame, the raisins, tortilla and bread in a little lard.",
-      "Blend the chiles, tomato, fried ingredients, cinnamon and cloves with broth into a smooth paste.",
-      "Fry the paste in the remaining lard for 10 minutes, stirring; add the chocolate and broth until creamy and thick.",
-      "Simmer 30 minutes on low, add the chicken and serve topped with the rest of the sesame."
+      "Simmer the chicken in the water with the onion and salt over low heat 35 to 40 minutes, until tender. Remove and keep the broth.",
+      "Stem, devein and seed the chiles. Fry in 1 tablespoon lard over medium heat 10 to 15 seconds per side, just until they puff and smell fragrant: if they darken, the mole turns bitter. Soak in 2 cups hot broth 20 minutes.",
+      "In the same lard, fry separately, removing each as it browns: the almonds (2 minutes), sesame (30 seconds, until light golden), raisins (until plump), tortilla and bread in pieces (until golden). Char the tomatoes, onion and garlic on a comal 8 minutes, until spotted black.",
+      "Blend in batches the chiles with their broth, everything fried and charred, the cinnamon and cloves, adding broth so the blender turns, until very smooth. Strain, pressing.",
+      "Heat the rest of the lard in a heavy pot over medium heat, pour in the mole (it spatters) and cook 10 minutes, stirring constantly, until it darkens. Add the chocolate, salt, sugar and 2 cups broth and simmer over low heat 30 minutes, stirring every 5 minutes, until thick, glossy and coating the spoon. Adjust with broth.",
+      "Add the chicken to the mole and heat 10 minutes. Serve sprinkled with sesame, with red rice and tortillas."
     ],
-    "notas": "Mole tastes even better the next day. Serve with red rice and tortillas."
+    "notas": "Stir often: mole sticks and scorches easily on the bottom. It is better the next day; it keeps 1 week in the fridge and 6 months frozen. With store-bought mole paste, dissolve it in hot broth and simmer 20 minutes."
   }
 }

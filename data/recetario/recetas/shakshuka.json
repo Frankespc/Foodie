@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/shakshuka.webp",
   "foto": {
     "autor": "Junbinhuang",
@@ -17,54 +17,60 @@
   },
   "es": {
     "nombre": "Shakshuka",
-    "intro": "Huevos escalfados en una salsa especiada de jitomate y pimiento, del norte de África y Oriente Medio.",
+    "intro": "Huevos cocidos en una salsa especiada de jitomate, pimiento y cebolla con comino y páprika, servidos en la sartén con pan; un desayuno del norte de África y Medio Oriente.",
     "ingredientes": [
       "6 huevos",
-      "800 g de jitomate triturado",
-      "1 pimiento rojo",
-      "1 cebolla",
-      "3 dientes de ajo",
-      "1 cucharadita de comino",
-      "1 cucharadita de pimentón",
-      "1 pizca de chile en hojuelas",
       "3 cucharadas de aceite de oliva",
-      "1 manojo de cilantro",
-      "sal",
-      "pan"
+      "1 cebolla picada",
+      "1 pimiento rojo en tiras finas",
+      "3 dientes de ajo picados",
+      "1 cucharadita de comino molido",
+      "1 cucharadita de páprika",
+      "1 pizca de chile en hojuelas",
+      "800 g de jitomate triturado",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de azúcar",
+      "1/4 de taza de cilantro o perejil picado",
+      "50 g de queso feta desmoronado (opcional)",
+      "4 rebanadas de pan"
     ],
     "pasos": [
-      "Sofríe la cebolla y el pimiento picados en el aceite 8 minutos. Añade el ajo, el comino, el pimentón y el chile.",
-      "Agrega el jitomate y sal y cocina 10 minutos, hasta que espese.",
-      "Haz huecos en la salsa y casca un huevo en cada uno.",
-      "Tapa y cocina a fuego bajo 5 a 7 minutos, hasta que las claras cuajen y las yemas sigan suaves.",
-      "Espolvorea cilantro y sirve en la sartén con pan."
+      "Calienta el aceite en una sartén amplia con tapa a fuego medio. Cocina la cebolla y el pimiento 8 a 10 minutos, moviendo, hasta que estén muy suaves y dulces.",
+      "Añade el ajo, el comino, la páprika y el chile y mueve 1 minuto, hasta que huela intenso.",
+      "Agrega el jitomate, la sal y el azúcar. Cocina 10 a 12 minutos a fuego medio-bajo, hasta que la salsa espese lo suficiente para que una cuchara deje un surco que tarda en cerrarse. Prueba de sal.",
+      "Haz 6 huecos en la salsa con el dorso de una cuchara y casca un huevo en cada uno. Sazona los huevos con una pizca de sal.",
+      "Tapa y cocina a fuego bajo 5 a 8 minutos, hasta que las claras estén blancas y cuajadas y las yemas sigan líquidas. Revisa a los 5 minutos: la yema pasa rápido de líquida a dura.",
+      "Espolvorea el cilantro y el feta y sirve en la sartén con pan para mojar."
     ],
-    "notas": "Un poco de queso feta desmoronado encima le va muy bien."
+    "notas": "Si las claras tardan en cuajar, échales por encima un poco de salsa caliente con una cuchara. La salsa se puede hacer con 3 días de anticipación y calentarse antes de añadir los huevos. Con espinacas en la salsa se convierte en una versión verde."
   },
   "en": {
     "nombre": "Shakshuka",
-    "intro": "Eggs poached in a spiced tomato and bell pepper sauce, from North Africa and the Middle East.",
+    "intro": "Eggs poached in a spiced sauce of tomato, pepper and onion with cumin and paprika, served in the skillet with bread; a breakfast from North Africa and the Middle East.",
     "ingredientes": [
       "6 eggs",
-      "800 g crushed tomatoes",
-      "1 red bell pepper",
-      "1 onion",
-      "3 garlic cloves",
-      "1 teaspoon cumin",
-      "1 teaspoon paprika",
-      "1 pinch chili flakes",
       "3 tablespoons olive oil",
-      "1 bunch cilantro",
-      "salt",
-      "bread"
+      "1 onion, chopped",
+      "1 red bell pepper, in thin strips",
+      "3 garlic cloves, chopped",
+      "1 teaspoon ground cumin",
+      "1 teaspoon paprika",
+      "1 pinch of chili flakes",
+      "800 g crushed tomato",
+      "1 teaspoon salt",
+      "1/2 teaspoon sugar",
+      "1/4 cup chopped cilantro or parsley",
+      "50 g feta, crumbled (optional)",
+      "4 slices bread"
     ],
     "pasos": [
-      "Sauté the chopped onion and pepper in the oil for 8 minutes. Add the garlic, cumin, paprika and chili.",
-      "Add the tomatoes and salt and simmer 10 minutes, until thick.",
-      "Make wells in the sauce and crack an egg into each.",
-      "Cover and cook over low heat for 5 to 7 minutes, until the whites set and the yolks stay runny.",
-      "Sprinkle with cilantro and serve in the pan with bread."
+      "Heat the oil in a wide skillet with a lid over medium heat. Cook the onion and pepper 8 to 10 minutes, stirring, until very soft and sweet.",
+      "Add the garlic, cumin, paprika and chili and stir 1 minute, until fragrant.",
+      "Add the tomato, salt and sugar. Cook 10 to 12 minutes over medium-low heat, until the sauce is thick enough that a spoon leaves a trail that closes slowly. Taste for salt.",
+      "Make 6 wells in the sauce with the back of a spoon and crack an egg into each. Season the eggs with a pinch of salt.",
+      "Cover and cook over low heat 5 to 8 minutes, until the whites are white and set and the yolks still runny. Check at 5 minutes: yolks go from runny to hard quickly.",
+      "Sprinkle with cilantro and feta and serve in the skillet with bread for dipping."
     ],
-    "notas": "A little crumbled feta on top is delicious."
+    "notas": "If the whites are slow to set, spoon a little hot sauce over them. The sauce can be made 3 days ahead and reheated before adding the eggs. With spinach in the sauce it becomes a green version."
   }
 }

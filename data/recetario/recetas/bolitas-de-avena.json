@@ -17,38 +17,46 @@
   },
   "es": {
     "nombre": "Bolitas energéticas de avena",
-    "intro": "Bocados de avena, crema de cacahuate y chocolate, sin horno.",
+    "intro": "Bocados sin horno de avena, crema de cacahuate, miel, chocolate y chía; un snack rápido para llevar.",
     "ingredientes": [
-      "1 taza de avena",
-      "1/2 taza de crema de cacahuate",
+      "1 taza de avena en hojuelas (90 g)",
+      "1/2 taza de crema de cacahuate natural",
       "1/3 de taza de miel",
       "1/2 taza de chispas de chocolate",
-      "2 cucharadas de semillas de chía"
+      "2 cucharadas de semillas de chía",
+      "1/2 cucharadita de vainilla",
+      "1 pizca de sal"
     ],
     "pasos": [
-      "Mezcla todos los ingredientes en un tazón hasta que se integren.",
-      "Refrigera la mezcla 30 minutos para que sea fácil de manejar.",
-      "Forma bolitas del tamaño de una nuez con las manos.",
-      "Guárdalas en la nevera en un recipiente cerrado."
+      "Si la crema de cacahuate está dura, caliéntala 15 segundos en el microondas con la miel para que se mezcle con facilidad.",
+      "En un tazón mezcla la crema de cacahuate, la miel, la vainilla y la sal hasta que esté uniforme.",
+      "Añade la avena, la chía y las chispas de chocolate y mezcla con una espátula hasta que no quede avena seca.",
+      "Refrigera la mezcla 30 minutos: así se firma y deja de pegarse a las manos. Está lista cuando al apretar un puñado mantiene la forma.",
+      "Con las manos ligeramente húmedas, forma 12 bolitas de unos 3 cm, apretando bien para que no se desmoronen.",
+      "Guárdalas en un recipiente cerrado en la nevera."
     ],
-    "notas": "Duran una semana en la nevera."
+    "notas": "Si la mezcla queda muy seca y se desmorona, añade 1 cucharada más de miel o crema de cacahuate; si queda muy pegajosa, 2 cucharadas más de avena. Se conservan 1 semana en la nevera y 2 meses congeladas. Con coco rallado, pasas o arándanos secos se hacen otras versiones."
   },
   "en": {
     "nombre": "Oat energy balls",
-    "intro": "No-bake bites of oats, peanut butter and chocolate.",
+    "intro": "No-bake bites of oats, peanut butter, honey, chocolate and chia; a quick snack to go.",
     "ingredientes": [
-      "1 cup rolled oats",
-      "1/2 cup peanut butter",
+      "1 cup rolled oats (90 g)",
+      "1/2 cup natural peanut butter",
       "1/3 cup honey",
       "1/2 cup chocolate chips",
-      "2 tablespoons chia seeds"
+      "2 tablespoons chia seeds",
+      "1/2 teaspoon vanilla",
+      "1 pinch of salt"
     ],
     "pasos": [
-      "Mix all the ingredients in a bowl until combined.",
-      "Chill the mixture for 30 minutes so it is easy to handle.",
-      "Roll into walnut-sized balls with your hands.",
-      "Store in the fridge in a closed container."
+      "If the peanut butter is stiff, warm it 15 seconds in the microwave with the honey so it mixes easily.",
+      "In a bowl mix the peanut butter, honey, vanilla and salt until uniform.",
+      "Add the oats, chia and chocolate chips and mix with a spatula until no dry oats remain.",
+      "Refrigerate the mixture 30 minutes: it firms up and stops sticking to your hands. It is ready when a squeezed handful holds its shape.",
+      "With slightly damp hands, form 12 balls of about 3 cm, pressing firmly so they do not crumble.",
+      "Store them in a sealed container in the fridge."
     ],
-    "notas": "They keep for a week in the fridge."
+    "notas": "If the mixture is too dry and crumbles, add 1 more tablespoon honey or peanut butter; if too sticky, 2 more tablespoons oats. They keep 1 week in the fridge and 2 months frozen. With shredded coconut, raisins or dried cranberries you get other versions."
   }
 }

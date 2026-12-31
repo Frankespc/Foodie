@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/arepas-con-queso.webp",
   "foto": {
     "autor": "Jess Lander",
@@ -17,42 +17,46 @@
   },
   "es": {
     "nombre": "Arepas con queso",
-    "intro": "Arepas de harina de maíz precocida, doradas en sartén y rellenas de queso que se derrite.",
+    "intro": "Arepas de harina de maíz precocida, doradas por fuera y suaves por dentro, abiertas y rellenas de queso derretido; el desayuno de Colombia y Venezuela.",
     "ingredientes": [
-      "2 tazas de harina de maíz precocida",
+      "2 tazas de harina de maíz precocida blanca (tipo P.A.N.)",
       "2 1/2 tazas de agua tibia",
       "1 cucharadita de sal",
-      "1 cucharada de mantequilla",
-      "200 g de queso mozzarella",
-      "1 cucharada de aceite"
+      "1 cucharada de mantequilla derretida",
+      "200 g de queso mozzarella o queso blanco rallado",
+      "1 cucharada de aceite",
+      "2 cucharadas de mantequilla para servir"
     ],
     "pasos": [
-      "Mezcla el agua tibia con la sal y añade la harina poco a poco, amasando hasta obtener una masa suave que no se pegue.",
-      "Deja reposar la masa 5 minutos y divídela en 8 bolas.",
-      "Aplánalas en discos de 1 cm de grosor.",
-      "Dóralas en una sartén con un poco de aceite a fuego medio, 6 a 7 minutos por lado.",
-      "Ábrelas por un costado, úntalas de mantequilla y rellénalas con el queso."
+      "En un tazón mezcla el agua tibia con la sal y la mantequilla derretida. Añade la harina poco a poco, mezclando con la mano para que no se formen grumos.",
+      "Amasa 2 minutos y deja reposar 5 minutos tapada: la harina termina de hidratarse. La masa está lista cuando es suave, no se pega a las manos y no se agrieta al aplastarla; si se agrieta, añade agua de cucharada en cucharada.",
+      "Divide en 8 bolas y aplánalas con las palmas en discos de 1.5 cm de grosor y unos 9 cm. Alisa las orillas con el dedo húmedo para que no se rajen.",
+      "Calienta un sartén o budare a fuego medio y engrásalo con el aceite. Cocina las arepas 6 a 8 minutos por lado, hasta que tengan una costra dorada y suenen huecas al golpearlas con los dedos.",
+      "Ábrelas por la orilla con un cuchillo como un bolsillo, mientras están calientes.",
+      "Rellena con el queso y un poco de mantequilla; el calor de la arepa lo derrite. Sirve enseguida."
     ],
-    "notas": "Si la masa se agrieta al aplanarla, añade un poco más de agua."
+    "notas": "Usa harina precocida, no harina para tortillas: es otra cosa. Para terminarlas, puedes dorarlas en la sartén y luego meterlas al horno a 200 °C 10 minutos, así se inflan más. Se rellenan también de huevo revuelto, carne mechada, frijoles o aguacate."
   },
   "en": {
     "nombre": "Cheese arepas",
-    "intro": "Precooked cornmeal patties, pan-toasted until golden and stuffed with melting cheese.",
+    "intro": "Arepas of precooked corn flour, golden outside and soft inside, split and filled with melted cheese; the breakfast of Colombia and Venezuela.",
     "ingredientes": [
-      "2 cups precooked cornmeal",
+      "2 cups precooked white corn flour (P.A.N. type)",
       "2 1/2 cups warm water",
       "1 teaspoon salt",
-      "1 tablespoon butter",
-      "200 g mozzarella",
-      "1 tablespoon oil"
+      "1 tablespoon melted butter",
+      "200 g mozzarella or queso blanco, grated",
+      "1 tablespoon oil",
+      "2 tablespoons butter for serving"
     ],
     "pasos": [
-      "Mix the warm water with the salt and add the cornmeal little by little, kneading into a soft dough that doesn't stick.",
-      "Let the dough rest 5 minutes and divide it into 8 balls.",
-      "Flatten them into 1 cm thick discs.",
-      "Cook them in a skillet with a little oil over medium heat, 6 to 7 minutes per side.",
-      "Split them open on one side, spread with butter and fill with the cheese."
+      "In a bowl mix the warm water with the salt and melted butter. Add the flour little by little, mixing by hand to avoid lumps.",
+      "Knead 2 minutes and let it rest 5 minutes covered: the flour finishes hydrating. The dough is ready when soft, not sticky and does not crack when flattened; if it cracks, add water a tablespoon at a time.",
+      "Divide into 8 balls and flatten between your palms into discs 1.5 cm thick and about 9 cm wide. Smooth the edges with a wet finger so they do not crack.",
+      "Heat a skillet or griddle over medium heat and grease with the oil. Cook the arepas 6 to 8 minutes per side, until golden-crusted and they sound hollow when tapped.",
+      "Split them along the edge with a knife like a pocket while hot.",
+      "Fill with the cheese and a little butter; the heat of the arepa melts it. Serve right away."
     ],
-    "notas": "If the dough cracks when you flatten it, add a bit more water."
+    "notas": "Use precooked corn flour, not masa harina for tortillas: they are different. To finish, brown them in the skillet then bake at 200 °C 10 minutes so they puff more. They are also filled with scrambled egg, shredded beef, beans or avocado."
   }
 }

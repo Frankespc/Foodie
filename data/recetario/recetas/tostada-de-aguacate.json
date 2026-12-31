@@ -8,7 +8,7 @@
   ],
   "porciones": 2,
   "prep": 5,
-  "coccion": 3,
+  "coccion": 5,
   "imagen": "data/recetario/fotos/tostada-de-aguacate.webp",
   "foto": {
     "autor": "Jami430",
@@ -17,38 +17,48 @@
   },
   "es": {
     "nombre": "Tostada de aguacate",
-    "intro": "Pan tostado con aguacate, limón y un toque de chile: listo en cinco minutos.",
+    "intro": "Pan integral bien tostado con aguacate machacado, limón, sal, pimienta y chile en hojuelas; un desayuno o snack rápido.",
     "ingredientes": [
-      "2 rebanadas de pan integral",
-      "1 aguacate",
-      "1/2 limón",
-      "sal",
-      "pimienta negra",
-      "1 pizca de hojuelas de chile"
+      "2 rebanadas gruesas de pan integral o de masa madre",
+      "1 aguacate maduro",
+      "2 cucharaditas de jugo de limón",
+      "1/4 de cucharadita de sal en escamas o sal de mar",
+      "1 pizca de pimienta negra recién molida",
+      "1 pizca de chile en hojuelas",
+      "1 cucharadita de aceite de oliva",
+      "2 huevos (opcional)"
     ],
     "pasos": [
-      "Tuesta el pan.",
-      "Machaca el aguacate con el jugo del limón, sal y pimienta.",
-      "Úntalo sobre el pan y termina con las hojuelas de chile."
+      "Tuesta el pan en el tostador o en una sartén seca a fuego medio 2 a 3 minutos por lado, hasta que esté dorado y crujiente por fuera: si queda blando, el aguacate lo humedece.",
+      "Parte el aguacate, quita el hueso y saca la pulpa a un plato. Añade el limón y la mitad de la sal.",
+      "Machácalo con un tenedor hasta tener un puré con trocitos, sin dejarlo liso.",
+      "Unta el aguacate sobre el pan caliente en una capa generosa hasta las orillas.",
+      "Si quieres, pon encima un huevo frito o pochado.",
+      "Termina con el resto de la sal, la pimienta, el chile en hojuelas y unas gotas de aceite de oliva. Sirve enseguida."
     ],
-    "notas": "Con un huevo encima se convierte en desayuno completo."
+    "notas": "El aguacate machacado se oscurece en minutos: prepáralo al momento. Con jitomate cherry, rábano en rodajas, queso fresco o semillas tostadas se hacen otras versiones. Un aguacate en su punto cede un poco al apretarlo, sin estar blando."
   },
   "en": {
     "nombre": "Avocado toast",
-    "intro": "Toast with avocado, lime and a hint of chile: ready in five minutes.",
+    "intro": "Well-toasted whole-grain bread with mashed avocado, lime, salt, pepper and chili flakes; a quick breakfast or snack.",
     "ingredientes": [
-      "2 slices whole wheat bread",
-      "1 avocado",
-      "1/2 lime",
-      "salt",
-      "black pepper",
-      "1 pinch chili flakes"
+      "2 thick slices whole-grain or sourdough bread",
+      "1 ripe avocado",
+      "2 teaspoons lime juice",
+      "1/4 teaspoon flaky or sea salt",
+      "1 pinch of freshly ground black pepper",
+      "1 pinch of chili flakes",
+      "1 teaspoon olive oil",
+      "2 eggs (optional)"
     ],
     "pasos": [
-      "Toast the bread.",
-      "Mash the avocado with the lime juice, salt and pepper.",
-      "Spread it on the toast and finish with the chili flakes."
+      "Toast the bread in the toaster or a dry skillet over medium heat 2 to 3 minutes per side, until golden and crisp outside: if soft, the avocado makes it soggy.",
+      "Halve the avocado, remove the pit and scoop the flesh onto a plate. Add the lime and half the salt.",
+      "Mash with a fork into a chunky purée, not smooth.",
+      "Spread the avocado on the hot toast in a generous layer to the edges.",
+      "If you like, top with a fried or poached egg.",
+      "Finish with the rest of the salt, the pepper, chili flakes and a few drops of olive oil. Serve right away."
     ],
-    "notas": "Top it with an egg for a full breakfast."
+    "notas": "Mashed avocado darkens within minutes: make it at the last moment. With cherry tomatoes, sliced radish, fresh cheese or toasted seeds you get other versions. A ripe avocado gives slightly when pressed, without being soft."
   }
 }

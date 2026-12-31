@@ -16,48 +16,48 @@
   },
   "es": {
     "nombre": "Chicharrón en salsa verde",
-    "intro": "Chicharrón de cerdo que se ablanda en salsa de tomate verde; el guisado de fonda por excelencia.",
+    "intro": "Chicharrón de cerdo cocido en salsa de tomate verde y chile serrano hasta quedar suave y jugoso; un guisado de comida corrida y de tacos de guisado.",
     "ingredientes": [
-      "250 g de chicharrón de cerdo",
-      "8 tomates verdes",
-      "2 chiles serranos",
-      "1/4 de cebolla",
+      "250 g de chicharrón de cerdo delgado",
+      "8 tomates verdes (unos 500 g)",
+      "3 chiles serranos",
+      "1/4 de cebolla blanca",
       "2 dientes de ajo",
-      "1/4 de taza de cilantro",
-      "1 taza de agua",
+      "1/2 taza de cilantro",
+      "1 1/2 tazas de agua o caldo de pollo",
       "2 cucharadas de aceite",
-      "sal"
+      "3/4 de cucharadita de sal"
     ],
     "pasos": [
-      "Cuece los tomates y los chiles en agua 5 minutos.",
-      "Lícualos con la cebolla, el ajo, el cilantro, el agua y sal.",
-      "Fríe la salsa en el aceite 5 minutos.",
-      "Añade el chicharrón en trozos y cocina 10 minutos a fuego bajo, hasta que se ablande.",
-      "Sirve con frijoles y tortillas."
+      "Quita la cáscara a los tomates y enjuágalos. Ponlos en una olla con los chiles, cubiertos de agua, y cocina a fuego medio 8 minutos, hasta que cambien de verde brillante a verde olivo y estén suaves. Escúrrelos.",
+      "Licúa los tomates y los chiles con la cebolla, el ajo, el cilantro, el agua y la sal hasta que esté terso.",
+      "Calienta el aceite en una cazuela a fuego medio-alto. Vierte la salsa con cuidado, que salpica, y fríela 5 minutos, moviendo, hasta que cambie a un verde más oscuro y espese un poco.",
+      "Rompe el chicharrón en trozos de unos 4 cm y añádelo. Baja el fuego y cocina 8 a 10 minutos, moviendo de vez en cuando, hasta que esté suave y esponjoso pero sin deshacerse. Si la salsa se espesa demasiado, añade agua de 1/4 de taza en 1/4 de taza.",
+      "Prueba de sal (el chicharrón ya trae) y sirve con frijoles, arroz y tortillas calientes."
     ],
-    "notas": "Con salsa roja de guajillo y jitomate se hace igual."
+    "notas": "Usa chicharrón delgado de tienda o de carnicería, no de bolsa con harina. El punto es al gusto: hay quien lo prefiere todavía con algo de crujiente (5 minutos) y quien lo quiere muy suave (15). Se conserva 3 días en la nevera; al recalentarlo absorbe salsa, añade un poco de agua. Con salsa roja de guajillo y jitomate se hace igual."
   },
   "en": {
     "nombre": "Pork rinds in green salsa",
-    "intro": "Pork cracklings softened in a tomatillo sauce; the quintessential fonda stew.",
+    "intro": "Pork rinds cooked in tomatillo and serrano chile salsa until soft and juicy; a home-style stew and a taco filling.",
     "ingredientes": [
-      "250 g pork cracklings",
-      "8 tomatillos",
-      "2 serrano chiles",
-      "1/4 onion",
+      "250 g thin pork rinds (chicharrón)",
+      "8 tomatillos (about 500 g)",
+      "3 serrano chiles",
+      "1/4 white onion",
       "2 garlic cloves",
-      "1/4 cup cilantro",
-      "1 cup water",
+      "1/2 cup cilantro",
+      "1 1/2 cups water or chicken broth",
       "2 tablespoons oil",
-      "salt"
+      "3/4 teaspoon salt"
     ],
     "pasos": [
-      "Boil the tomatillos and chiles for 5 minutes.",
-      "Blend with the onion, garlic, cilantro, water and salt.",
-      "Fry the sauce in the oil for 5 minutes.",
-      "Add the cracklings in pieces and simmer 10 minutes on low, until softened.",
-      "Serve with beans and tortillas."
+      "Husk the tomatillos and rinse them. Put them in a pot with the chiles, covered with water, and cook over medium heat 8 minutes, until they turn from bright green to olive green and are soft. Drain.",
+      "Blend the tomatillos and chiles with the onion, garlic, cilantro, water and salt until smooth.",
+      "Heat the oil in a pot over medium-high heat. Carefully pour in the salsa, as it spatters, and fry 5 minutes, stirring, until it turns darker green and thickens slightly.",
+      "Break the chicharrón into pieces of about 4 cm and add it. Lower the heat and cook 8 to 10 minutes, stirring now and then, until soft and spongy but not falling apart. If the salsa gets too thick, add water 1/4 cup at a time.",
+      "Taste for salt (the chicharrón already has some) and serve with beans, rice and warm tortillas."
     ],
-    "notas": "Make it the same way with a red guajillo and tomato salsa."
+    "notas": "Use thin chicharrón from a butcher or store, not bagged snacks with flour. Texture is personal: some like it still a little crisp (5 minutes), others very soft (15). It keeps 3 days in the fridge; it absorbs sauce when reheated, so add a little water. With red guajillo-tomato salsa it is made the same way."
   }
 }

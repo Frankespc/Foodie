@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 6,
-  "prep": 60,
-  "coccion": 30,
+  "prep": 70,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/chiles-en-nogada.webp",
   "foto": {
     "autor": "Isaacvp",
@@ -16,62 +16,72 @@
   },
   "es": {
     "nombre": "Chiles en nogada",
-    "intro": "Chiles poblanos rellenos de picadillo con frutas, bañados en salsa de nuez y granada; plato de septiembre.",
+    "intro": "Chiles poblanos rellenos de un picadillo de carne con frutas, bañados en salsa fría de nuez de Castilla y adornados con granada y perejil; el platillo poblano de septiembre.",
     "ingredientes": [
-      "6 chiles poblanos",
+      "6 chiles poblanos grandes",
+      "2 cucharadas de aceite",
+      "1/4 de cebolla picada",
+      "1 diente de ajo picado",
       "500 g de carne molida de res y cerdo",
-      "1 manzana",
-      "1 pera",
-      "1 durazno",
+      "1 jitomate picado",
+      "1 manzana en cubitos",
+      "1 pera en cubitos",
+      "1 durazno en cubitos",
       "1/4 de taza de pasas",
-      "1/4 de taza de almendras",
-      "1 jitomate",
-      "1/4 de cebolla",
-      "sal",
+      "1/4 de taza de almendras peladas picadas",
+      "1/4 de cucharadita de canela molida",
+      "1 cucharadita de sal para el relleno",
       "1 taza de nuez de Castilla pelada",
       "1 taza de leche",
-      "100 g de queso de cabra",
+      "100 g de queso de cabra fresco",
       "1 cucharada de azúcar",
-      "1 granada",
-      "1/4 de taza de perejil"
+      "1 pizca de sal para la nogada",
+      "1 granada desgranada",
+      "1/4 de taza de hojas de perejil"
     ],
     "pasos": [
-      "Asa los chiles, déjalos sudar en una bolsa 10 minutos, pélalos y quítales las semillas con cuidado.",
-      "Dora la carne con la cebolla, añade el jitomate picado, la fruta en cubos, las pasas, las almendras y sal; cocina 15 minutos.",
-      "Licúa la nuez con la leche, el queso y el azúcar hasta obtener una salsa tersa.",
-      "Rellena los chiles con el picadillo.",
-      "Báñalos con la nogada y decora con granos de granada y perejil."
+      "Remoja la nuez en la leche toda la noche en la nevera y quítale la piel fina con los dedos: la piel amarga la nogada. Si la compras ya pelada, remójala solo 1 hora.",
+      "Asa los chiles directamente sobre la flama, volteándolos, hasta que la piel esté ampollada y negra por todos lados. Guárdalos en una bolsa 10 minutos para que suden, pélalos sin enjuagarlos y ábrelos con un corte lateral para quitar las semillas sin romperlos.",
+      "Calienta el aceite a fuego medio y cocina la cebolla 4 minutos; añade el ajo y la carne y cocina 8 minutos, deshaciéndola, hasta que se dore. Agrega el jitomate y cocina 5 minutos.",
+      "Añade la manzana, la pera, el durazno, las pasas, las almendras, la canela y la sal, y cocina 10 minutos, hasta que la fruta esté suave pero entera y el relleno seco. Déjalo entibiar.",
+      "Licúa la nuez con la leche del remojo, el queso, el azúcar y la sal hasta que esté muy tersa y espese como crema; si queda muy espesa, añade leche. Prueba: debe ser suave, apenas dulce. Refrigérala.",
+      "Rellena los chiles con el picadillo hasta que estén llenos pero se cierren. Sírvelos a temperatura ambiente, bañados con la nogada fría y adornados con granada y perejil."
     ],
-    "notas": "Se sirven a temperatura ambiente. La nuez de Castilla fresca se encuentra en agosto y septiembre."
+    "notas": "El contraste es la clave: chile tibio, nogada fría. La temporada es agosto y septiembre, cuando hay nuez fresca, granada y duraznos. La versión capeada pasa los chiles por huevo batido y los fríe antes de bañarlos. El relleno se puede hacer con 2 días de anticipación."
   },
   "en": {
     "nombre": "Chiles en nogada",
-    "intro": "Poblano chiles stuffed with a fruity meat filling, topped with walnut sauce and pomegranate; a September dish.",
+    "intro": "Poblano chiles stuffed with a meat and fruit picadillo, covered in a cold walnut sauce and topped with pomegranate and parsley; the Puebla dish of September.",
     "ingredientes": [
-      "6 poblano chiles",
+      "6 large poblano chiles",
+      "2 tablespoons oil",
+      "1/4 onion, chopped",
+      "1 garlic clove, chopped",
       "500 g ground beef and pork",
-      "1 apple",
-      "1 pear",
-      "1 peach",
+      "1 tomato, chopped",
+      "1 apple, diced",
+      "1 pear, diced",
+      "1 peach, diced",
       "1/4 cup raisins",
-      "1/4 cup almonds",
-      "1 tomato",
-      "1/4 onion",
-      "salt",
-      "1 cup peeled walnuts",
+      "1/4 cup blanched almonds, chopped",
+      "1/4 teaspoon ground cinnamon",
+      "1 teaspoon salt for the filling",
+      "1 cup shelled walnuts",
       "1 cup milk",
-      "100 g goat cheese",
+      "100 g fresh goat cheese",
       "1 tablespoon sugar",
-      "1 pomegranate",
-      "1/4 cup parsley"
+      "1 pinch of salt for the nogada",
+      "1 pomegranate, seeded",
+      "1/4 cup parsley leaves"
     ],
     "pasos": [
-      "Roast the chiles, let them sweat in a bag for 10 minutes, peel them and carefully remove the seeds.",
-      "Brown the meat with the onion, add the chopped tomato, diced fruit, raisins, almonds and salt; cook 15 minutes.",
-      "Blend the walnuts with the milk, cheese and sugar into a smooth sauce.",
-      "Stuff the chiles with the filling.",
-      "Cover with the walnut sauce and garnish with pomegranate seeds and parsley."
+      "Soak the walnuts in the milk overnight in the fridge and rub off the thin skin with your fingers: the skin makes the sauce bitter. If bought already peeled, soak only 1 hour.",
+      "Roast the chiles directly over the flame, turning, until the skin is blistered and black all over. Put them in a bag 10 minutes to sweat, peel without rinsing and open with a side slit to remove the seeds without tearing.",
+      "Heat the oil over medium heat and cook the onion 4 minutes; add the garlic and meat and cook 8 minutes, breaking it up, until browned. Add the tomato and cook 5 minutes.",
+      "Add the apple, pear, peach, raisins, almonds, cinnamon and salt and cook 10 minutes, until the fruit is soft but whole and the filling dry. Let it cool slightly.",
+      "Blend the walnuts with the soaking milk, cheese, sugar and salt until very smooth and thick as cream; if too thick, add milk. Taste: it should be mild, barely sweet. Chill it.",
+      "Fill the chiles with the picadillo until full but still closing. Serve at room temperature, covered with the cold nogada and topped with pomegranate and parsley."
     ],
-    "notas": "Serve at room temperature. Fresh walnuts are in season in August and September."
+    "notas": "Contrast is the key: warm chile, cold sauce. The season is August and September, with fresh walnuts, pomegranate and peaches. The battered version dips the chiles in beaten egg and fries them before saucing. The filling can be made 2 days ahead."
   }
 }

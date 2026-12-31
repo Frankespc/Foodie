@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 4,
-  "prep": 15,
-  "coccion": 15,
+  "prep": 20,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/ensalada-de-quinoa.webp",
   "foto": {
     "autor": "Geoff Peters",
@@ -16,48 +16,58 @@
   },
   "es": {
     "nombre": "Ensalada de quinoa",
-    "intro": "Quinoa con garbanzos, pepino, jitomate cherry, cebolla morada y perejil, aliñada con limón.",
+    "intro": "Quinoa esponjosa con garbanzos, pepino, jitomate cherry, cebolla morada y perejil, aliñada con limón y aceite de oliva; una ensalada completa y fresca.",
     "ingredientes": [
-      "1 taza de quinoa",
-      "1 lata de garbanzos",
-      "1 pepino",
-      "200 g de jitomate cherry",
-      "1/4 de cebolla morada",
-      "1 manojo de perejil",
-      "2 limones",
+      "1 taza de quinoa (180 g)",
+      "2 tazas de agua",
+      "1/2 cucharadita de sal para la quinoa",
+      "1 lata de garbanzos escurridos y enjuagados (240 g)",
+      "1 pepino en cubitos",
+      "200 g de jitomates cherry en mitades",
+      "1/4 de cebolla morada picada fina",
+      "1/2 taza de perejil picado",
+      "1/4 de taza de jugo de limón",
       "4 cucharadas de aceite de oliva",
-      "sal",
-      "pimienta"
+      "1/2 cucharadita de sal para el aliño",
+      "1/4 de cucharadita de pimienta",
+      "1/2 cucharadita de comino molido"
     ],
     "pasos": [
-      "Enjuaga la quinoa y cuécela en 2 tazas de agua con sal 15 minutos. Deja enfriar.",
-      "Corta el pepino en cubos, los jitomates por la mitad y la cebolla finamente.",
-      "Mezcla la quinoa con los garbanzos escurridos, las verduras y el perejil picado.",
-      "Aliña con el jugo de limón, el aceite, sal y pimienta."
+      "Enjuaga la quinoa en un colador fino con agua fría, frotándola, 1 minuto: quita la saponina, una capa que la hace amarga.",
+      "Ponla en una olla con el agua y la sal. Cuando hierva, baja al mínimo, tapa y cocina 15 minutos, hasta que absorba el agua y se vea el germen como un anillito blanco alrededor de cada grano.",
+      "Apaga, deja reposar tapada 5 minutos, esponja con un tenedor y extiéndela en una charola para que se enfríe rápido y no se apelmace.",
+      "Mientras, bate el limón, el aceite, la sal, la pimienta y el comino en un frasco hasta que espese un poco.",
+      "En un tazón grande mezcla la quinoa fría con los garbanzos, el pepino, los jitomates, la cebolla y el perejil. Añade el aliño y mezcla.",
+      "Prueba de sal y limón y deja reposar 10 minutos para que tome sabor antes de servir."
     ],
-    "notas": "Aguanta bien en el refrigerador: es buena para llevar."
+    "notas": "Se conserva 3 días en la nevera, aunque el pepino suelta algo de agua; si la preparas antes, añádelo al servir. Con queso feta, aguacate o pollo asado queda como plato principal. La quinoa cocida sola se congela hasta 2 meses."
   },
   "en": {
     "nombre": "Quinoa salad",
-    "intro": "Quinoa with chickpeas, cucumber, cherry tomatoes, red onion and parsley, dressed with lemon.",
+    "intro": "Fluffy quinoa with chickpeas, cucumber, cherry tomatoes, red onion and parsley, dressed with lemon and olive oil; a fresh, complete salad.",
     "ingredientes": [
-      "1 cup quinoa",
-      "1 can chickpeas",
-      "1 cucumber",
-      "200 g cherry tomatoes",
-      "1/4 red onion",
-      "1 bunch parsley",
-      "2 lemons",
+      "1 cup quinoa (180 g)",
+      "2 cups water",
+      "1/2 teaspoon salt for the quinoa",
+      "1 can chickpeas, drained and rinsed (240 g)",
+      "1 cucumber, diced",
+      "200 g cherry tomatoes, halved",
+      "1/4 red onion, finely chopped",
+      "1/2 cup chopped parsley",
+      "1/4 cup lime juice",
       "4 tablespoons olive oil",
-      "salt",
-      "pepper"
+      "1/2 teaspoon salt for the dressing",
+      "1/4 teaspoon pepper",
+      "1/2 teaspoon ground cumin"
     ],
     "pasos": [
-      "Rinse the quinoa and cook it in 2 cups of salted water for 15 minutes. Let it cool.",
-      "Dice the cucumber, halve the tomatoes and finely chop the onion.",
-      "Mix the quinoa with the drained chickpeas, vegetables and chopped parsley.",
-      "Dress with the lemon juice, oil, salt and pepper."
+      "Rinse the quinoa in a fine sieve under cold water, rubbing it, 1 minute: this removes saponin, a bitter coating.",
+      "Put it in a pot with the water and salt. Once boiling, lower to minimum, cover and cook 15 minutes, until it absorbs the water and you can see the germ as a little white ring around each grain.",
+      "Turn off, rest covered 5 minutes, fluff with a fork and spread on a tray to cool quickly and not clump.",
+      "Meanwhile, shake the lime, oil, salt, pepper and cumin in a jar until slightly thickened.",
+      "In a large bowl mix the cooled quinoa with the chickpeas, cucumber, tomatoes, onion and parsley. Add the dressing and toss.",
+      "Taste for salt and lime and let it rest 10 minutes to absorb flavor before serving."
     ],
-    "notas": "Keeps well in the fridge: great for packed lunches."
+    "notas": "It keeps 3 days in the fridge, though the cucumber releases some water; if making ahead, add it when serving. With feta, avocado or grilled chicken it becomes a main dish. Plain cooked quinoa freezes up to 2 months."
   }
 }

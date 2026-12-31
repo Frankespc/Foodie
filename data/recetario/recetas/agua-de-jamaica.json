@@ -9,7 +9,7 @@
   "porciones": 8,
   "prep": 5,
   "coccion": 10,
-  "reposo": 10,
+  "reposo": 15,
   "imagen": "data/recetario/fotos/agua-de-jamaica.webp",
   "foto": {
     "autor": "marycarmenm",
@@ -18,40 +18,42 @@
   },
   "es": {
     "nombre": "Agua de jamaica",
-    "intro": "Agua fresca de flor de jamaica, roja, ácida y refrescante.",
+    "intro": "Agua fresca de flor de jamaica hervida y endulzada, de color rojo intenso y sabor ácido como el arándano; la más popular de las aguas mexicanas.",
     "ingredientes": [
-      "1 taza de flor de jamaica",
-      "8 tazas de agua",
-      "3/4 de taza de azúcar",
-      "1 limón",
-      "hielo"
+      "80 g de flor de jamaica seca (unas 2 tazas)",
+      "2 litros de agua",
+      "1 taza de azúcar",
+      "2 cucharadas de jugo de limón (opcional)",
+      "3 tazas de hielo"
     ],
     "pasos": [
-      "Hierve la jamaica en 2 tazas de agua 5 minutos.",
-      "Apaga el fuego y deja reposar 10 minutos.",
-      "Cuela y exprime bien las flores.",
-      "Añade el resto del agua, el azúcar y el jugo del limón.",
-      "Sirve bien fría con hielo."
+      "Enjuaga la flor de jamaica en un colador con agua fría para quitarle el polvo.",
+      "Ponla en una olla con 3 tazas del agua y hierve a fuego medio 5 minutos. El agua se pone de un rojo casi negro.",
+      "Apaga el fuego, tapa y deja reposar 15 minutos para que suelte todo el color y el sabor. Más tiempo no la mejora: la vuelve amarga.",
+      "Cuela el concentrado a una jarra, presionando las flores con una cuchara para sacar todo el líquido.",
+      "Añade el azúcar mientras el concentrado está caliente y mueve hasta que se disuelva. Completa con el resto del agua fría.",
+      "Prueba y ajusta: si queda muy ácida, añade azúcar; si queda muy fuerte, más agua. Añade el limón si quieres un toque más fresco y sirve con hielo."
     ],
-    "notas": "El concentrado dura una semana en la nevera."
+    "notas": "Las flores se pueden hervir una segunda vez con la mitad de agua: sale un agua más ligera. El concentrado sin diluir se conserva 1 semana en la nevera; el agua ya preparada, 3 días. La jamaica mancha la ropa y las tablas de madera."
   },
   "en": {
-    "nombre": "Hibiscus water (agua de jamaica)",
-    "intro": "Hibiscus flower drink, ruby red, tart and refreshing.",
+    "nombre": "Hibiscus agua fresca (agua de jamaica)",
+    "intro": "A fruit water of boiled, sweetened hibiscus flowers, deep red and tart like cranberry; the most popular of Mexican aguas frescas.",
     "ingredientes": [
-      "1 cup dried hibiscus flowers",
-      "8 cups water",
-      "3/4 cup sugar",
-      "1 lime",
-      "ice"
+      "80 g dried hibiscus flowers (about 2 cups)",
+      "2 liters water",
+      "1 cup sugar",
+      "2 tablespoons lime juice (optional)",
+      "3 cups ice"
     ],
     "pasos": [
-      "Boil the hibiscus in 2 cups of water for 5 minutes.",
-      "Turn off the heat and steep 10 minutes.",
-      "Strain and squeeze the flowers well.",
-      "Add the rest of the water, the sugar and the lime juice.",
-      "Serve very cold over ice."
+      "Rinse the hibiscus in a sieve under cold water to remove dust.",
+      "Put it in a pot with 3 cups of the water and boil over medium heat 5 minutes. The water turns almost black-red.",
+      "Turn off the heat, cover and steep 15 minutes so it releases all its color and flavor. Longer does not help: it turns bitter.",
+      "Strain the concentrate into a pitcher, pressing the flowers with a spoon to get all the liquid.",
+      "Add the sugar while the concentrate is hot and stir until dissolved. Top up with the rest of the cold water.",
+      "Taste and adjust: if too tart, add sugar; if too strong, more water. Add the lime for a fresher note and serve over ice."
     ],
-    "notas": "The concentrate keeps a week in the fridge."
+    "notas": "The flowers can be boiled a second time with half the water for a lighter drink. Undiluted concentrate keeps 1 week in the fridge; the finished agua, 3 days. Hibiscus stains clothes and wooden boards."
   }
 }

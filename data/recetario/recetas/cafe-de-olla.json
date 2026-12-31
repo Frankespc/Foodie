@@ -18,38 +18,42 @@
   },
   "es": {
     "nombre": "Café de olla",
-    "intro": "Café hervido en olla de barro con piloncillo y canela.",
+    "intro": "Café hervido en olla de barro con piloncillo, canela y clavo; dulce, especiado y aromático, el café de las mañanas y de las posadas.",
     "ingredientes": [
-      "4 tazas de agua",
-      "1 raja de canela",
-      "80 g de piloncillo",
-      "4 cucharadas de café molido",
-      "1 clavo de olor"
+      "1 litro de agua",
+      "85 g de piloncillo",
+      "1 raja de canela de 10 cm",
+      "2 clavos de olor",
+      "1 tira de cáscara de naranja (sin lo blanco, opcional)",
+      "4 cucharadas de café molido medio-grueso"
     ],
     "pasos": [
-      "Hierve el agua con la canela, el piloncillo y el clavo hasta que el piloncillo se disuelva.",
-      "Apaga el fuego y añade el café.",
-      "Tapa y deja reposar 5 minutos.",
-      "Cuela y sirve caliente."
+      "Pon en una olla (de barro si tienes) el agua, el piloncillo, la canela, los clavos y la cáscara de naranja.",
+      "Calienta a fuego medio hasta que hierva y cocina 5 minutos, moviendo de vez en cuando, hasta que el piloncillo se disuelva por completo y el agua huela a canela.",
+      "Apaga el fuego y añade el café. Mueve una vez para que se moje todo.",
+      "Tapa y deja reposar 5 minutos. No lo vuelvas a hervir con el café dentro: hervido se amarga.",
+      "Cuela con un colador fino o una tela, directamente a las tazas o a una jarra. Sirve muy caliente."
     ],
-    "notas": "Una cáscara de naranja en el hervor le da un toque cítrico."
+    "notas": "Usa café de molienda media a gruesa: el molido fino pasa por el colador y queda turbio. El piloncillo varía de dulzor: si lo quieres más dulce, añade hasta 50 g más. La olla de barro le da un sabor terroso propio, pero cualquier olla funciona. El café colado se conserva 1 día en la nevera y se toma también frío, con hielo."
   },
   "en": {
-    "nombre": "Café de olla",
-    "intro": "Coffee simmered in a clay pot with piloncillo and cinnamon.",
+    "nombre": "Café de olla (Mexican spiced coffee)",
+    "intro": "Coffee brewed in a clay pot with piloncillo, cinnamon and clove; sweet, spiced and fragrant, the coffee of Mexican mornings and posadas.",
     "ingredientes": [
-      "4 cups water",
-      "1 cinnamon stick",
-      "80 g piloncillo (raw cane sugar)",
-      "4 tablespoons ground coffee",
-      "1 whole clove"
+      "1 liter water",
+      "85 g piloncillo",
+      "1 cinnamon stick, 10 cm",
+      "2 cloves",
+      "1 strip of orange peel (no white pith, optional)",
+      "4 tablespoons medium-coarse ground coffee"
     ],
     "pasos": [
-      "Boil the water with the cinnamon, piloncillo and clove until the piloncillo dissolves.",
-      "Turn off the heat and add the coffee.",
-      "Cover and steep 5 minutes.",
-      "Strain and serve hot."
+      "Put the water, piloncillo, cinnamon, cloves and orange peel in a pot (clay if you have one).",
+      "Bring to a boil over medium heat and cook 5 minutes, stirring now and then, until the piloncillo fully dissolves and the water smells of cinnamon.",
+      "Turn off the heat and add the coffee. Stir once so it is all wet.",
+      "Cover and steep 5 minutes. Do not boil it again with the coffee in: boiled coffee turns bitter.",
+      "Strain through a fine sieve or cloth straight into cups or a pitcher. Serve very hot."
     ],
-    "notas": "A strip of orange peel in the pot adds a citrus note."
+    "notas": "Use medium to coarse grind: fine coffee passes through the sieve and makes it cloudy. Piloncillo varies in sweetness: for sweeter coffee, add up to 50 g more. A clay pot gives its own earthy flavor, but any pot works. Strained coffee keeps 1 day in the fridge and is also good cold over ice."
   }
 }

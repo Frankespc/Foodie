@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 10,
+  "prep": 15,
   "coccion": 0,
   "imagen": "data/recetario/fotos/ensalada-pepino-asiatica.webp",
   "foto": {
@@ -15,48 +15,53 @@
     "licencia": "CC0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Asian_Cucumber_Salad.jpg"
   },
+  "reposo": 15,
   "es": {
     "nombre": "Ensalada de pepino asiática",
-    "intro": "Pepino crujiente aliñado con vinagre de arroz, salsa de soya, ajonjolí y un toque de chile.",
+    "intro": "Pepino machacado aliñado con vinagre de arroz, soya, aceite de ajonjolí, ajo y chile; una guarnición fresca y crujiente al estilo chino.",
     "ingredientes": [
-      "2 pepinos",
-      "1 diente de ajo",
+      "2 pepinos (unos 600 g)",
+      "1/2 cucharadita de sal para el pepino",
+      "1 diente de ajo picado fino",
       "2 cucharadas de vinagre de arroz",
       "1 cucharada de salsa de soya",
-      "1 cucharadita de aceite de ajonjolí",
+      "1 cucharadita de aceite de ajonjolí tostado",
       "1 cucharadita de azúcar",
-      "1 cucharada de ajonjolí",
-      "1 pizca de chile en hojuelas",
-      "sal"
+      "1 cucharada de ajonjolí tostado",
+      "1 pizca de chile en hojuelas"
     ],
     "pasos": [
-      "Golpea los pepinos con el lado plano de un cuchillo y córtalos en trozos irregulares.",
-      "Sálalos y déjalos escurrir 10 minutos en un colador.",
-      "Mezcla el vinagre, la salsa de soya, el aceite de ajonjolí, el azúcar, el ajo rallado y el chile.",
-      "Aliña el pepino, espolvorea ajonjolí y sirve frío."
+      "Lava los pepinos y corta los extremos. Pártelos a lo largo en mitades y quítales las semillas con una cucharita si son grandes.",
+      "Ponlos con el lado cortado hacia abajo y golpéalos con la parte plana de un cuchillo grande o un rodillo hasta que se agrieten. Córtalos en trozos de 3 cm. Así absorben mejor el aliño que en rodajas.",
+      "Mézclalos con la sal en un colador y déjalos 15 minutos: suelta agua y quedan más crujientes. Escúrrelos y sécalos con papel.",
+      "Mezcla el ajo, el vinagre, la soya, el aceite de ajonjolí y el azúcar hasta que el azúcar se disuelva.",
+      "Vierte el aliño sobre el pepino, añade el chile y mezcla.",
+      "Espolvorea el ajonjolí y sirve en seguida o refrigera hasta 1 hora."
     ],
-    "notas": "Acompaña muy bien al pollo teriyaki o al arroz frito."
+    "notas": "Sin el reposo con sal, el pepino suelta agua y diluye el aliño. Más de unas horas en el aliño lo ablanda. Acompaña muy bien arroz frito, pollo teriyaki o tofu salteado. Para más picante, añade unas gotas de aceite de chile."
   },
   "en": {
     "nombre": "Asian cucumber salad",
-    "intro": "Crunchy smashed cucumber dressed with rice vinegar, soy sauce, sesame and a touch of chili.",
+    "intro": "Smashed cucumber dressed with rice vinegar, soy sauce, sesame oil, garlic and chile; a fresh, crunchy Chinese-style side.",
     "ingredientes": [
-      "2 cucumbers",
-      "1 garlic clove",
+      "2 cucumbers (about 600 g)",
+      "1/2 teaspoon salt for the cucumber",
+      "1 garlic clove, finely chopped",
       "2 tablespoons rice vinegar",
       "1 tablespoon soy sauce",
-      "1 teaspoon sesame oil",
+      "1 teaspoon toasted sesame oil",
       "1 teaspoon sugar",
-      "1 tablespoon sesame seeds",
-      "1 pinch chili flakes",
-      "salt"
+      "1 tablespoon toasted sesame seeds",
+      "1 pinch of chili flakes"
     ],
     "pasos": [
-      "Smash the cucumbers with the flat side of a knife and cut them into rough pieces.",
-      "Salt them and let them drain in a colander for 10 minutes.",
-      "Mix the vinegar, soy sauce, sesame oil, sugar, grated garlic and chili.",
-      "Dress the cucumber, sprinkle with sesame seeds and serve cold."
+      "Wash the cucumbers and trim the ends. Halve lengthwise and scoop out the seeds with a teaspoon if large.",
+      "Place them cut side down and smash with the flat of a large knife or a rolling pin until they crack. Cut into 3 cm pieces. This way they absorb the dressing better than slices.",
+      "Toss with the salt in a colander and leave 15 minutes: they release water and stay crunchier. Drain and pat dry.",
+      "Mix the garlic, vinegar, soy sauce, sesame oil and sugar until the sugar dissolves.",
+      "Pour the dressing over the cucumber, add the chili flakes and toss.",
+      "Sprinkle with sesame seeds and serve right away or chill up to 1 hour."
     ],
-    "notas": "Great alongside chicken teriyaki or fried rice."
+    "notas": "Without salting first, the cucumber releases water and dilutes the dressing. More than a few hours in the dressing softens it. Great with fried rice, teriyaki chicken or stir-fried tofu. For more heat, add a few drops of chili oil."
   }
 }

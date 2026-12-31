@@ -6,7 +6,7 @@
     "comida"
   ],
   "porciones": 4,
-  "prep": 15,
+  "prep": 20,
   "coccion": 0,
   "reposo": 120,
   "imagen": "data/recetario/fotos/gazpacho.webp",
@@ -17,48 +17,54 @@
   },
   "es": {
     "nombre": "Gazpacho andaluz",
-    "intro": "Sopa fría de jitomate, pepino, pimiento, ajo, aceite de oliva y vinagre, refrescante para el calor.",
+    "intro": "Sopa fría de jitomate maduro, pepino, pimiento, ajo, pan, aceite de oliva y vinagre, licuada hasta quedar cremosa; el refresco del verano andaluz.",
     "ingredientes": [
-      "1 kg de jitomates maduros",
-      "1 pepino",
-      "1 pimiento verde",
-      "1 diente de ajo",
+      "1 kg de jitomates muy maduros",
+      "1/2 pepino",
+      "1/2 pimiento verde",
+      "1 diente de ajo pequeño",
       "1/4 de cebolla",
-      "1 rebanada de pan",
-      "1/2 taza de aceite de oliva",
+      "1 rebanada de pan del día anterior (unos 40 g)",
+      "1/2 taza de aceite de oliva extra virgen",
       "2 cucharadas de vinagre de jerez",
-      "sal"
+      "1 cucharadita de sal",
+      "1/2 taza de agua fría",
+      "2 cucharadas de pepino, pimiento y cebolla en cubitos para servir"
     ],
     "pasos": [
-      "Trocea los jitomates, el pepino pelado, el pimiento, el ajo y la cebolla.",
-      "Remoja el pan en un poco de agua.",
-      "Licúa todo con el pan, el vinagre y sal hasta que quede muy fino.",
-      "Con la licuadora en marcha, añade el aceite en un hilo para que emulsione.",
-      "Cuela, ajusta de sal y vinagre y refrigera al menos 2 horas. Sirve muy frío."
+      "Remoja el pan en agua 5 minutos y exprímelo. Lava las verduras; pela el pepino y quita las semillas al pimiento y la parte dura del rabo a los jitomates.",
+      "Corta todo en trozos y ponlo en la licuadora con el pan, el ajo, la sal y el vinagre. Licúa 1 minuto a velocidad alta, hasta que esté liso.",
+      "Con la licuadora en marcha a velocidad media, añade el aceite en un chorro fino durante 30 segundos. Así se emulsiona y el gazpacho toma un color naranja y textura cremosa.",
+      "Cuela por un colador fino, presionando con una cuchara, para quitar pieles y semillas. Añade el agua fría si lo quieres más ligero.",
+      "Prueba y ajusta: más sal, vinagre o aceite. Refrigera al menos 2 horas, hasta que esté muy frío.",
+      "Sirve en vasos o tazones con los cubitos de verdura y unas gotas de aceite por encima."
     ],
-    "notas": "Acompaña con cubitos de pepino, pimiento y pan tostado."
+    "notas": "Todo depende del jitomate: tiene que estar muy maduro y rojo. El ajo crudo gana fuerza al reposar, por eso se usa poco. Se conserva 3 días en la nevera, bien tapado; mueve antes de servir. Con más pan y sin pepino ni pimiento se hace salmorejo."
   },
   "en": {
     "nombre": "Andalusian gazpacho",
-    "intro": "A chilled soup of tomato, cucumber, bell pepper, garlic, olive oil and vinegar, perfect for hot days.",
+    "intro": "A cold soup of ripe tomato, cucumber, pepper, garlic, bread, olive oil and vinegar, blended until creamy; the refreshment of Andalusian summers.",
     "ingredientes": [
-      "1 kg ripe tomatoes",
-      "1 cucumber",
-      "1 green bell pepper",
-      "1 garlic clove",
+      "1 kg very ripe tomatoes",
+      "1/2 cucumber",
+      "1/2 green bell pepper",
+      "1 small garlic clove",
       "1/4 onion",
-      "1 slice bread",
-      "1/2 cup olive oil",
+      "1 slice day-old bread (about 40 g)",
+      "1/2 cup extra-virgin olive oil",
       "2 tablespoons sherry vinegar",
-      "salt"
+      "1 teaspoon salt",
+      "1/2 cup cold water",
+      "2 tablespoons diced cucumber, pepper and onion for serving"
     ],
     "pasos": [
-      "Chop the tomatoes, peeled cucumber, pepper, garlic and onion.",
-      "Soak the bread in a little water.",
-      "Blend everything with the bread, vinegar and salt until very smooth.",
-      "With the blender running, drizzle in the oil so it emulsifies.",
-      "Strain, adjust salt and vinegar and chill at least 2 hours. Serve very cold."
+      "Soak the bread in water 5 minutes and squeeze it out. Wash the vegetables; peel the cucumber, seed the pepper and remove the hard core of the tomatoes.",
+      "Cut everything into pieces and put in the blender with the bread, garlic, salt and vinegar. Blend 1 minute on high, until smooth.",
+      "With the blender running on medium, add the oil in a thin stream over 30 seconds. This emulsifies it, turning it orange and creamy.",
+      "Strain through a fine sieve, pressing with a spoon, to remove skins and seeds. Add the cold water for a lighter soup.",
+      "Taste and adjust: more salt, vinegar or oil. Refrigerate at least 2 hours, until very cold.",
+      "Serve in glasses or bowls with the diced vegetables and a few drops of oil on top."
     ],
-    "notas": "Garnish with diced cucumber, pepper and croutons."
+    "notas": "It all depends on the tomato: it must be very ripe and red. Raw garlic grows stronger as it rests, so use little. It keeps 3 days in the fridge, well covered; stir before serving. With more bread and no cucumber or pepper you get salmorejo."
   }
 }

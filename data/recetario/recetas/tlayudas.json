@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 15,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/tlayudas.webp",
   "foto": {
     "autor": "François Calvaresi",
@@ -17,46 +17,50 @@
   },
   "es": {
     "nombre": "Tlayudas oaxaqueñas",
-    "intro": "Tortilla grande y crujiente con asiento, frijoles, quesillo y tasajo; la pizza de Oaxaca.",
+    "intro": "Tortilla grande y crujiente de Oaxaca untada con asiento y frijoles, con quesillo, col, aguacate y tasajo asado; se come doblada o abierta.",
     "ingredientes": [
-      "4 tlayudas o tortillas grandes",
+      "4 tlayudas o tortillas de maíz grandes (30 cm)",
       "4 cucharadas de asiento o manteca de cerdo",
       "1 taza de frijoles negros refritos",
-      "250 g de quesillo",
-      "400 g de tasajo o cecina",
-      "2 tazas de col rallada",
-      "1 aguacate",
-      "salsa verde o roja al gusto"
+      "250 g de quesillo (queso Oaxaca) deshebrado",
+      "400 g de tasajo o cecina de res",
+      "1/2 cucharadita de sal para la carne",
+      "2 tazas de col rallada fina",
+      "1 aguacate en rebanadas",
+      "1 jitomate en rodajas",
+      "1/2 taza de salsa roja o verde"
     ],
     "pasos": [
-      "Asa el tasajo en el comal o la parrilla y córtalo en tiras.",
-      "Unta cada tlayuda con asiento y frijoles.",
-      "Cubre con quesillo deshebrado y col.",
-      "Dobla por la mitad y tuéstala en el comal o sobre la parrilla hasta que esté crujiente.",
-      "Sirve con el tasajo, aguacate y salsa."
+      "Calienta un comal o una parrilla a fuego alto. Asa el tasajo 2 minutos por lado, hasta que esté dorado con orillas tostadas; es una carne delgada y seca que se cocina rápido. Sálalo si no viene salado y córtalo en tiras.",
+      "Baja a fuego medio. Calienta cada tlayuda 30 segundos por lado para que se vuelva flexible.",
+      "Unta cada tlayuda con 1 cucharada de asiento, repartido con el dorso de una cuchara, y luego con una capa delgada de frijoles, hasta 2 cm del borde.",
+      "Reparte el quesillo sobre una mitad, dobla la tlayuda y ponla en el comal o sobre las brasas. Tuéstala 3 a 4 minutos por lado, presionando con la espátula, hasta que esté crujiente y el queso se derrita.",
+      "Abre la tlayuda, añade la col, el aguacate y el jitomate, y sirve con el tasajo encima o al lado y la salsa."
     ],
-    "notas": "Abiertas también se sirven, con la carne encima."
+    "notas": "El asiento son los restos tostados que quedan al hacer chicharrón; se compra en carnicerías mexicanas. Sin él, usa manteca de cerdo con una pizca de sal. Si no hay tlayudas, usa dos tortillas grandes encimadas. También se sirven con chorizo, cecina enchilada o solo con quesillo."
   },
   "en": {
     "nombre": "Oaxacan tlayudas",
-    "intro": "A large crispy tortilla with pork lard, beans, Oaxaca cheese and dried beef; the pizza of Oaxaca.",
+    "intro": "A large, crisp Oaxacan tortilla spread with asiento and beans, topped with quesillo, cabbage, avocado and grilled tasajo; eaten folded or open.",
     "ingredientes": [
-      "4 tlayudas or large tortillas",
+      "4 tlayudas or large corn tortillas (30 cm)",
       "4 tablespoons asiento or lard",
       "1 cup refried black beans",
-      "250 g Oaxaca cheese",
-      "400 g tasajo or cecina (dried beef)",
-      "2 cups shredded cabbage",
-      "1 avocado",
-      "green or red salsa to taste"
+      "250 g quesillo (Oaxaca cheese), shredded",
+      "400 g tasajo or beef cecina",
+      "1/2 teaspoon salt for the meat",
+      "2 cups finely shredded cabbage",
+      "1 avocado, sliced",
+      "1 tomato, sliced",
+      "1/2 cup red or green salsa"
     ],
     "pasos": [
-      "Grill the beef on a griddle or grill and slice into strips.",
-      "Spread each tlayuda with lard and beans.",
-      "Top with pulled cheese and cabbage.",
-      "Fold in half and toast on the griddle or grill until crisp.",
-      "Serve with the beef, avocado and salsa."
+      "Heat a griddle or grill over high heat. Sear the tasajo 2 minutes per side, until browned with crisp edges; it is a thin, dry meat that cooks fast. Salt it if it is not already salted and cut into strips.",
+      "Lower to medium heat. Warm each tlayuda 30 seconds per side so it becomes pliable.",
+      "Spread each tlayuda with 1 tablespoon asiento, using the back of a spoon, then with a thin layer of beans, up to 2 cm from the edge.",
+      "Scatter the quesillo over one half, fold the tlayuda and put it on the griddle or over the coals. Toast 3 to 4 minutes per side, pressing with the spatula, until crisp and the cheese melts.",
+      "Open the tlayuda, add the cabbage, avocado and tomato, and serve with the tasajo on top or alongside, with the salsa."
     ],
-    "notas": "They are also served open, with the meat on top."
+    "notas": "Asiento is the toasted residue left from making chicharrón; it is sold at Mexican butcher shops. Without it, use lard with a pinch of salt. Without tlayudas, use two large tortillas stacked. They are also served with chorizo, chile-rubbed pork or just quesillo."
   }
 }

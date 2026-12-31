@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 15,
+  "prep": 25,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/lomo-saltado.webp",
   "foto": {
     "autor": "WikiHes",
@@ -17,58 +17,62 @@
   },
   "es": {
     "nombre": "Lomo saltado",
-    "intro": "Tiras de res salteadas a fuego vivo con cebolla, jitomate y salsa de soya, servidas con papas fritas y arroz.",
+    "intro": "Tiras de res salteadas a fuego muy alto con cebolla morada, jitomate y ají amarillo, con soya y vinagre, sobre papas fritas y con arroz; el clásico chino-peruano.",
     "ingredientes": [
-      "600 g de lomo de res",
-      "1 cebolla morada",
-      "2 jitomates",
-      "1 ají amarillo",
-      "2 dientes de ajo",
+      "600 g de lomo o sirloin de res",
+      "1 cucharadita de sal para la carne",
+      "1/2 cucharadita de pimienta",
+      "1/2 cucharadita de comino molido",
+      "500 g de papas en bastones",
+      "2 tazas de aceite para freír",
+      "2 cucharadas de aceite para saltear",
+      "1 cebolla morada en gajos gruesos",
+      "2 jitomates en gajos sin semillas",
+      "1 ají amarillo en tiras sin semillas",
+      "2 dientes de ajo picados",
       "3 cucharadas de salsa de soya",
-      "2 cucharadas de vinagre",
-      "3 cucharadas de aceite",
-      "500 g de papas",
-      "1 manojo de cilantro",
-      "2 tazas de arroz cocido",
-      "sal",
-      "pimienta"
+      "2 cucharadas de vinagre de vino tinto",
+      "1/4 de taza de cilantro picado",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Corta las papas en bastones y fríelas hasta que estén doradas. Sálalas.",
-      "Corta la carne en tiras, salpimiéntala y dórala por tandas en un wok muy caliente con aceite.",
-      "Añade el ajo, la cebolla en gajos y el ají en tiras y saltea 1 minuto.",
-      "Agrega el jitomate en gajos, la salsa de soya y el vinagre y saltea 1 minuto más.",
-      "Apaga el fuego, añade las papas y el cilantro y mezcla.",
-      "Sirve con arroz blanco."
+      "Corta la carne en tiras de 1 x 5 cm y sazónala con la sal, la pimienta y el comino. Ten todo cortado y a mano antes de empezar: el salteado dura 5 minutos.",
+      "Fríe las papas en el aceite a 170 °C 6 a 8 minutos, hasta que estén suaves, sácalas, sube el aceite a 190 °C y fríelas otra vez 2 minutos, hasta que estén doradas y crujientes. Sálalas y resérvalas.",
+      "Calienta una sartén grande o wok a fuego máximo hasta que humee, con 1 cucharada de aceite. Dora la carne en dos tandas, 1 a 2 minutos, sin moverla al principio, hasta que tenga costra pero siga rosada dentro. Sácala.",
+      "Añade el resto del aceite y saltea la cebolla y el ají 1 minuto, hasta que se doren las orillas pero sigan crujientes. Agrega el ajo y los jitomates 30 segundos.",
+      "Regresa la carne, vierte la soya y el vinagre por la orilla de la sartén para que chisporroteen, mezcla 30 segundos y apaga. El jitomate debe quedar entero, no deshecho.",
+      "Añade las papas fritas y el cilantro, mezcla una vez y sirve de inmediato con arroz blanco."
     ],
-    "notas": "El secreto es el fuego muy alto: la cebolla y el jitomate deben quedar firmes."
+    "notas": "El fuego tiene que ser muy alto y la sartén no debe estar llena: si la carne suelta jugo, se cuece en vez de saltearse. Las papas se añaden al final para que no se ablanden; hay quien las sirve al lado. Se come al momento."
   },
   "en": {
     "nombre": "Lomo saltado",
-    "intro": "Beef strips stir-fried over high heat with onion, tomato and soy sauce, served with fries and rice.",
+    "intro": "Strips of beef stir-fried over very high heat with red onion, tomato and yellow aji pepper, with soy and vinegar, over fries and with rice; the Chinese-Peruvian classic.",
     "ingredientes": [
-      "600 g beef tenderloin",
-      "1 red onion",
-      "2 tomatoes",
-      "1 aji amarillo pepper",
-      "2 garlic cloves",
+      "600 g beef tenderloin or sirloin",
+      "1 teaspoon salt for the meat",
+      "1/2 teaspoon pepper",
+      "1/2 teaspoon ground cumin",
+      "500 g potatoes, cut into sticks",
+      "2 cups oil for frying",
+      "2 tablespoons oil for stir-frying",
+      "1 red onion, in thick wedges",
+      "2 tomatoes, seeded, in wedges",
+      "1 aji amarillo pepper, seeded, in strips",
+      "2 garlic cloves, chopped",
       "3 tablespoons soy sauce",
-      "2 tablespoons vinegar",
-      "3 tablespoons oil",
-      "500 g potatoes",
-      "1 bunch cilantro",
-      "2 cups cooked rice",
-      "salt",
-      "pepper"
+      "2 tablespoons red wine vinegar",
+      "1/4 cup chopped cilantro",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Cut the potatoes into sticks and fry until golden. Salt them.",
-      "Cut the beef into strips, season and sear in batches in a very hot wok with oil.",
-      "Add the garlic, onion wedges and chili strips and stir-fry for 1 minute.",
-      "Add the tomato wedges, soy sauce and vinegar and stir-fry 1 more minute.",
-      "Turn off the heat, add the fries and cilantro and toss.",
-      "Serve with white rice."
+      "Cut the meat into 1 x 5 cm strips and season with the salt, pepper and cumin. Have everything cut and at hand before you start: the stir-fry takes 5 minutes.",
+      "Fry the potatoes in the oil at 170 °C 6 to 8 minutes, until soft, remove, raise the oil to 190 °C and fry again 2 minutes, until golden and crisp. Salt and set aside.",
+      "Heat a large skillet or wok over maximum heat until smoking, with 1 tablespoon oil. Sear the meat in two batches, 1 to 2 minutes, without moving at first, until crusted but still pink inside. Remove.",
+      "Add the rest of the oil and stir-fry the onion and aji 1 minute, until browned at the edges but still crisp. Add the garlic and tomatoes 30 seconds.",
+      "Return the meat, pour the soy and vinegar around the edge of the pan so they sizzle, toss 30 seconds and turn off. The tomato should stay whole, not mushy.",
+      "Add the fries and cilantro, toss once and serve right away with white rice."
     ],
-    "notas": "The key is very high heat: the onion and tomato should stay crisp."
+    "notas": "The heat must be very high and the pan not crowded: if the meat releases juice, it stews instead of searing. Add the fries last so they stay crisp; some serve them on the side. Eat it at once."
   }
 }

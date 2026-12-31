@@ -8,49 +8,54 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 35,
+  "coccion": 40,
   "imagen": "data/recetario/fotos/tortilla-de-patatas.webp",
   "foto": {
     "autor": "Tamorlan",
     "licencia": "CC BY-SA 3.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg"
   },
+  "reposo": 15,
   "es": {
     "nombre": "Tortilla de patatas",
-    "intro": "La tortilla española: papas y cebolla confitadas en aceite de oliva y cuajadas con huevo.",
+    "intro": "Papas y cebolla confitadas despacio en aceite de oliva, cuajadas con huevo en una tortilla gruesa y jugosa; el plato más querido de España.",
     "ingredientes": [
-      "600 g de papas",
-      "1 cebolla",
-      "6 huevos",
+      "600 g de papas (unas 4 medianas)",
+      "1 cebolla en plumas finas",
       "1 taza de aceite de oliva",
-      "sal"
+      "1 cucharadita de sal para las papas",
+      "6 huevos",
+      "1/2 cucharadita de sal para los huevos"
     ],
     "pasos": [
-      "Pela las papas y córtalas en láminas finas. Pica la cebolla.",
-      "Confítalas en el aceite a fuego medio-bajo durante 20 minutos, hasta que estén tiernas sin dorarse. Escúrrelas.",
-      "Bate los huevos con sal y mezcla las papas y la cebolla. Deja reposar 5 minutos.",
-      "Cuaja la mezcla en una sartén con una cucharada de aceite a fuego medio, 4 minutos.",
-      "Dale la vuelta con ayuda de un plato y cocina 2 o 3 minutos más."
+      "Pela las papas y córtalas en láminas finas de 3 mm, o en trozos irregulares. Mézclalas con la cebolla y la sal.",
+      "Calienta el aceite en una sartén antiadherente de 24 cm a fuego medio. Añade las papas y la cebolla: deben quedar casi cubiertas. Cocina 20 a 25 minutos a fuego medio-bajo, moviendo de vez en cuando, hasta que las papas estén muy suaves y se rompan al presionarlas, sin dorarse. Deben confitarse, no freírse.",
+      "Escúrrelas en un colador sobre un tazón, guardando el aceite (sirve para otras veces).",
+      "Bate los huevos con la sal en un tazón grande, añade las papas calientes, aplástalas un poco y deja reposar 10 minutos: las papas absorben huevo y la tortilla queda más jugosa.",
+      "Calienta 1 cucharada del aceite en la sartén a fuego medio-alto, vierte la mezcla y extiéndela. Cocina 3 a 4 minutos, separando las orillas con una espátula, hasta que se cuaje por abajo y por los lados. Tapa la sartén con un plato plano más grande, voltéala con un movimiento firme y regresa la tortilla deslizándola por el lado crudo. Cocina 2 a 3 minutos más.",
+      "Para jugosa, debe quedar firme por fuera y algo cremosa al centro; para bien cuajada, 2 minutos más por lado. Deja reposar 5 minutos y sirve tibia o a temperatura ambiente."
     ],
-    "notas": "Guarda el aceite colado: sirve para otros guisos."
+    "notas": "El debate de la cebolla existe en España: sin ella es igual de válida. El aceite en que confitaste las papas se cuela y se reutiliza. Se conserva 2 días en la nevera; está rica fría, en bocadillo o en pincho con pan."
   },
   "en": {
     "nombre": "Spanish omelette",
-    "intro": "Tortilla española: potatoes and onion slowly cooked in olive oil and set with egg.",
+    "intro": "Potatoes and onion slowly poached in olive oil, set with egg into a thick, juicy omelette; Spain's best-loved dish.",
     "ingredientes": [
-      "600 g potatoes",
-      "1 onion",
-      "6 eggs",
+      "600 g potatoes (about 4 medium)",
+      "1 onion, thinly sliced",
       "1 cup olive oil",
-      "salt"
+      "1 teaspoon salt for the potatoes",
+      "6 eggs",
+      "1/2 teaspoon salt for the eggs"
     ],
     "pasos": [
-      "Peel the potatoes and slice them thinly. Chop the onion.",
-      "Cook them gently in the oil over medium-low heat for 20 minutes, until tender but not browned. Drain.",
-      "Beat the eggs with salt and fold in the potatoes and onion. Let it sit 5 minutes.",
-      "Cook the mixture in a skillet with a tablespoon of oil over medium heat for 4 minutes.",
-      "Flip it with the help of a plate and cook 2 or 3 more minutes."
+      "Peel the potatoes and slice them thin, 3 mm, or into irregular pieces. Toss with the onion and salt.",
+      "Heat the oil in a 24 cm nonstick skillet over medium heat. Add the potatoes and onion: they should be almost covered. Cook 20 to 25 minutes over medium-low heat, stirring now and then, until the potatoes are very soft and break when pressed, without browning. They should poach, not fry.",
+      "Drain in a colander over a bowl, saving the oil (it can be reused).",
+      "Beat the eggs with the salt in a large bowl, add the hot potatoes, crush them a little and let rest 10 minutes: the potatoes absorb egg and the omelette is juicier.",
+      "Heat 1 tablespoon of the oil in the skillet over medium-high heat, pour in the mixture and spread it out. Cook 3 to 4 minutes, loosening the edges with a spatula, until set on the bottom and sides. Cover the pan with a flat plate larger than it, flip with a firm motion and slide the omelette back in, raw side down. Cook 2 to 3 more minutes.",
+      "For juicy, it should be firm outside and a little creamy in the center; for well set, 2 more minutes per side. Rest 5 minutes and serve warm or at room temperature."
     ],
-    "notas": "Strain and keep the oil: it's great for other dishes."
+    "notas": "The onion debate is real in Spain: without it is just as valid. Strain and reuse the oil the potatoes poached in. It keeps 2 days in the fridge; it is good cold, in a sandwich or as a pincho with bread."
   }
 }

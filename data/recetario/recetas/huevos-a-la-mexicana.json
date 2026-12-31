@@ -16,44 +16,48 @@
   },
   "es": {
     "nombre": "Huevos a la mexicana",
-    "intro": "Huevos revueltos con jitomate, cebolla y chile serrano: los colores de la bandera en un desayuno de diez minutos.",
+    "intro": "Huevos revueltos con jitomate, cebolla y chile serrano, jugosos y con los colores de la bandera; el desayuno casero más común de México.",
     "ingredientes": [
       "4 huevos",
-      "1 jitomate",
-      "1/4 de cebolla",
+      "1 jitomate maduro",
+      "1/4 de cebolla blanca",
       "1 chile serrano",
       "1 cucharada de aceite",
-      "sal",
-      "4 tortillas de maíz"
+      "1/2 cucharadita de sal",
+      "4 tortillas de maíz",
+      "1/2 taza de frijoles refritos (opcional)"
     ],
     "pasos": [
-      "Pica finamente el jitomate, la cebolla y el chile serrano.",
-      "Sofríe la cebolla y el chile en el aceite durante 2 minutos.",
-      "Añade el jitomate y cocina 3 minutos más, hasta que suelte su jugo.",
-      "Agrega los huevos batidos con sal y revuelve a fuego bajo hasta que cuajen pero sigan jugosos.",
-      "Sirve con tortillas calientes."
+      "Pica el jitomate en cubitos, la cebolla fina y el chile en rodajas delgadas (sin semillas si lo quieres suave).",
+      "Bate los huevos en un tazón con 1/4 de cucharadita de la sal, solo hasta que la yema y la clara se mezclen.",
+      "Calienta el aceite en una sartén a fuego medio. Sofríe la cebolla y el chile 2 minutos, hasta que la cebolla esté transparente.",
+      "Añade el jitomate y el resto de la sal y cocina 2 a 3 minutos, hasta que el jitomate suelte su jugo y se ablande, sin deshacerse del todo.",
+      "Baja a fuego medio-bajo y vierte los huevos. Espera 20 segundos y revuelve con una pala, despacio, de las orillas al centro, 1 a 2 minutos, hasta que cuajen en trozos suaves pero sigan brillantes y jugosos. Apaga el fuego un poco antes de que se vean listos: el calor de la sartén los termina.",
+      "Sirve enseguida con tortillas calientes y frijoles."
     ],
-    "notas": "Quita las semillas del chile si lo prefieres menos picante."
+    "notas": "Si el jitomate suelta mucha agua, déjalo cocinar 1 minuto más antes de añadir los huevos, para que no queden aguados. A fuego alto se secan y se ponen gomosos. Con nopales cocidos o cebollín picado se hacen otras versiones caseras. Se comen al momento."
   },
   "en": {
     "nombre": "Mexican-style scrambled eggs",
-    "intro": "Eggs scrambled with tomato, onion and serrano chile: the colors of the Mexican flag in a ten-minute breakfast.",
+    "intro": "Scrambled eggs with tomato, onion and serrano chile, juicy and in the colors of the flag; the most common home breakfast in Mexico.",
     "ingredientes": [
       "4 eggs",
-      "1 tomato",
-      "1/4 onion",
+      "1 ripe tomato",
+      "1/4 white onion",
       "1 serrano chile",
       "1 tablespoon oil",
-      "salt",
-      "4 corn tortillas"
+      "1/2 teaspoon salt",
+      "4 corn tortillas",
+      "1/2 cup refried beans (optional)"
     ],
     "pasos": [
-      "Finely chop the tomato, onion and serrano chile.",
-      "Sauté the onion and chile in the oil for 2 minutes.",
-      "Add the tomato and cook 3 more minutes, until it releases its juice.",
-      "Add the eggs beaten with salt and stir over low heat until set but still moist.",
-      "Serve with warm tortillas."
+      "Dice the tomato, finely chop the onion and slice the chile thinly (seeded for a milder dish).",
+      "Beat the eggs in a bowl with 1/4 teaspoon of the salt, just until yolk and white are mixed.",
+      "Heat the oil in a skillet over medium heat. Sauté the onion and chile 2 minutes, until the onion is translucent.",
+      "Add the tomato and the rest of the salt and cook 2 to 3 minutes, until the tomato releases its juice and softens without breaking down completely.",
+      "Lower to medium-low heat and pour in the eggs. Wait 20 seconds and stir slowly with a spatula, from the edges to the center, 1 to 2 minutes, until they set in soft curds but are still glossy and moist. Turn off the heat a little before they look done: the pan finishes them.",
+      "Serve right away with warm tortillas and beans."
     ],
-    "notas": "Seed the chile if you prefer it milder."
+    "notas": "If the tomato releases a lot of water, cook it 1 more minute before adding the eggs so they are not watery. Over high heat they dry out and turn rubbery. With cooked nopales or chopped green onion you get other home versions. Eat them at once."
   }
 }

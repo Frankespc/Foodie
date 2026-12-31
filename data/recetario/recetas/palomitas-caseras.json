@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 2,
-  "coccion": 5,
+  "coccion": 8,
   "imagen": "data/recetario/fotos/palomitas-caseras.webp",
   "foto": {
     "autor": "Alex Munsell",
@@ -16,36 +16,40 @@
   },
   "es": {
     "nombre": "Palomitas caseras",
-    "intro": "Palomitas en la olla, sin microondas: crujientes y con la sal justa.",
+    "intro": "Maíz palomero reventado en olla con aceite, con mantequilla derretida y sal; más sabrosas y baratas que las de bolsa.",
     "ingredientes": [
       "1/2 taza de maíz palomero",
-      "2 cucharadas de aceite",
-      "1/2 cucharadita de sal",
+      "3 cucharadas de aceite de sabor neutro",
+      "1/2 cucharadita de sal fina",
       "2 cucharadas de mantequilla"
     ],
     "pasos": [
-      "Calienta el aceite en una olla grande con tapa con 3 granos de maíz.",
-      "Cuando revienten, añade el resto del maíz, tapa y retira del fuego 30 segundos.",
-      "Vuelve al fuego medio y mueve la olla de vez en cuando hasta que dejen de reventar.",
-      "Pásalas a un tazón, añade la mantequilla derretida y la sal, y mezcla."
+      "Pon el aceite en una olla grande de fondo grueso con tapa y añade 3 granos de maíz. Calienta a fuego medio-alto con la tapa puesta.",
+      "Cuando los 3 granos revienten, el aceite está a la temperatura justa. Añade el resto del maíz en una sola capa, tapa, retira del fuego y cuenta 30 segundos: así todos los granos se calientan parejo y revientan casi a la vez.",
+      "Regresa la olla al fuego. Cuando empiecen a reventar, mueve la olla sobre la hornilla cada pocos segundos, con la tapa un poco abierta para que salga el vapor (así quedan crujientes, no correosas).",
+      "Cuando pasen 2 a 3 segundos entre cada estallido, retira del fuego de inmediato: si esperas más, se queman las de abajo.",
+      "Mientras, derrite la mantequilla. Pasa las palomitas a un tazón grande, dejando los granos sin reventar en la olla.",
+      "Vierte la mantequilla en un chorro mientras mueves el tazón, espolvorea la sal fina y mezcla. Sirve enseguida."
     ],
-    "notas": "Sin mantequilla quedan más ligeras; prueba también con un poco de chile en polvo."
+    "notas": "La sal fina se pega mejor que la gruesa. Para palomitas dulces, espolvorea azúcar con canela; para picantes, chile en polvo con limón. Se conservan crujientes 2 días en una bolsa cerrada. El maíz palomero viejo revienta peor: guárdalo en un frasco bien cerrado."
   },
   "en": {
     "nombre": "Homemade popcorn",
-    "intro": "Stovetop popcorn, no microwave: crunchy and perfectly salted.",
+    "intro": "Popcorn popped in a pot with oil, with melted butter and salt; tastier and cheaper than the bagged kind.",
     "ingredientes": [
       "1/2 cup popcorn kernels",
-      "2 tablespoons oil",
-      "1/2 teaspoon salt",
+      "3 tablespoons neutral oil",
+      "1/2 teaspoon fine salt",
       "2 tablespoons butter"
     ],
     "pasos": [
-      "Heat the oil in a large lidded pot with 3 kernels.",
-      "When they pop, add the rest of the kernels, cover and take off the heat for 30 seconds.",
-      "Return to medium heat and shake the pot now and then until the popping stops.",
-      "Tip into a bowl, add the melted butter and the salt, and toss."
+      "Put the oil in a large heavy pot with a lid and add 3 kernels. Heat over medium-high heat with the lid on.",
+      "When the 3 kernels pop, the oil is at the right temperature. Add the rest of the kernels in a single layer, cover, take off the heat and count 30 seconds: this heats all kernels evenly so they pop almost together.",
+      "Return the pot to the heat. When they start popping, shake the pot over the burner every few seconds, with the lid slightly ajar to let steam out (this keeps them crisp, not chewy).",
+      "When there are 2 to 3 seconds between pops, take it off the heat at once: wait longer and the bottom ones burn.",
+      "Meanwhile, melt the butter. Transfer the popcorn to a large bowl, leaving unpopped kernels in the pot.",
+      "Drizzle the butter in a stream while tossing the bowl, sprinkle with the fine salt and toss. Serve right away."
     ],
-    "notas": "Skip the butter for a lighter snack, or try a little chili powder."
+    "notas": "Fine salt sticks better than coarse. For sweet popcorn, sprinkle cinnamon sugar; for spicy, chili-lime powder. They stay crisp 2 days in a sealed bag. Old kernels pop poorly: keep them in a tightly closed jar."
   }
 }

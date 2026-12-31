@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 6,
-  "prep": 25,
-  "coccion": 50,
+  "prep": 30,
+  "coccion": 55,
   "imagen": "data/recetario/fotos/mole-verde.webp",
   "foto": {
     "autor": "Wotancito",
@@ -16,56 +16,64 @@
   },
   "es": {
     "nombre": "Mole verde con pollo",
-    "intro": "Pollo en salsa de pepitas, tomate verde y hierbas frescas; más ligero que el mole rojo.",
+    "intro": "Pollo en salsa de pepita tostada, tomate verde, chile serrano y hierbas frescas, de color verde vivo; un mole ligero del centro de México.",
     "ingredientes": [
-      "1 pollo en piezas",
-      "1 taza de pepitas de calabaza",
-      "8 tomates verdes",
+      "1.5 kg de pollo en piezas",
+      "2.5 litros de agua",
+      "1/2 cebolla blanca para el caldo",
+      "1 cucharada de sal para el caldo",
+      "1 taza de pepitas de calabaza peladas",
+      "8 tomates verdes (unos 500 g)",
       "3 chiles serranos",
-      "1/2 cebolla",
+      "1/4 de cebolla blanca para la salsa",
       "2 dientes de ajo",
-      "4 hojas de lechuga",
+      "4 hojas de lechuga orejona",
       "1/2 taza de cilantro",
       "1/4 de taza de perejil",
       "2 hojas de epazote",
-      "2 tazas de caldo de pollo",
+      "2 hojas de hoja santa (opcional)",
       "2 cucharadas de aceite",
-      "sal"
+      "1 cucharadita de sal para el mole"
     ],
     "pasos": [
-      "Cuece el pollo en agua con sal y cebolla 30 minutos; guarda el caldo.",
-      "Tuesta las pepitas en un comal sin que se quemen.",
-      "Cuece los tomates y los chiles 5 minutos.",
-      "Licúa las pepitas, los tomates, los chiles, el ajo, la lechuga y las hierbas con el caldo hasta que quede terso.",
-      "Cocina la salsa en el aceite 10 minutos a fuego bajo, sin que hierva fuerte; añade el pollo y calienta."
+      "Cuece el pollo en el agua con la cebolla y la sal. Cuando hierva, quita la espuma, baja el fuego y cocina 30 minutos, hasta que esté tierno. Sácalo y guarda 3 tazas del caldo.",
+      "Tuesta las pepitas en una sartén seca a fuego medio-bajo 3 a 4 minutos, moviendo sin parar, hasta que se inflen y empiecen a tronar, sin que se doren. Si se oscurecen, el mole sale café y amargo. Déjalas enfriar.",
+      "Cuece los tomates sin cáscara y los chiles en agua 6 minutos, solo hasta que cambien a verde olivo. Escúrrelos.",
+      "Licúa las pepitas con 1 taza del caldo hasta tener una pasta fina. Añade los tomates, los chiles, la cebolla, el ajo, la lechuga, las hierbas y otra taza de caldo, y licúa hasta que esté muy terso.",
+      "Calienta el aceite en una cazuela a fuego medio-bajo, vierte la salsa y la sal y cocina 10 minutos, moviendo a menudo, sin dejar que hierva fuerte: si hierve, la pepita se corta y suelta aceite, y el verde se apaga. Si espesa demasiado, añade caldo.",
+      "Añade el pollo y calienta 5 minutos a fuego bajo. Prueba de sal y sirve con arroz blanco y tortillas."
     ],
-    "notas": "Si hierve fuerte, la pepita se corta: mantén el fuego bajo."
+    "notas": "Las hierbas se licúan crudas para conservar el color; añadidas antes de tiempo, el mole se pone oscuro. Si se corta, licúalo de nuevo con un poco de caldo frío. Se conserva 3 días en la nevera; recaliéntalo a fuego bajo. Con nopales o ejotes cocidos queda aún más completo."
   },
   "en": {
     "nombre": "Green mole with chicken",
-    "intro": "Chicken in a sauce of pumpkin seeds, tomatillos and fresh herbs; lighter than red mole.",
+    "intro": "Chicken in a sauce of toasted pumpkin seeds, tomatillo, serrano chile and fresh herbs, bright green; a light mole from central Mexico.",
     "ingredientes": [
-      "1 chicken, cut into pieces",
-      "1 cup pumpkin seeds",
-      "8 tomatillos",
+      "1.5 kg chicken pieces",
+      "2.5 liters water",
+      "1/2 white onion for the broth",
+      "1 tablespoon salt for the broth",
+      "1 cup hulled pumpkin seeds",
+      "8 tomatillos (about 500 g)",
       "3 serrano chiles",
-      "1/2 onion",
+      "1/4 white onion for the sauce",
       "2 garlic cloves",
-      "4 lettuce leaves",
+      "4 romaine lettuce leaves",
       "1/2 cup cilantro",
       "1/4 cup parsley",
       "2 epazote leaves",
-      "2 cups chicken broth",
+      "2 hoja santa leaves (optional)",
       "2 tablespoons oil",
-      "salt"
+      "1 teaspoon salt for the mole"
     ],
     "pasos": [
-      "Simmer the chicken in salted water with onion for 30 minutes; save the broth.",
-      "Toast the pumpkin seeds on a dry griddle without burning them.",
-      "Boil the tomatillos and chiles for 5 minutes.",
-      "Blend the seeds, tomatillos, chiles, garlic, lettuce and herbs with the broth until smooth.",
-      "Cook the sauce in the oil for 10 minutes on low without a hard boil; add the chicken and heat through."
+      "Simmer the chicken in the water with the onion and salt. When it boils, skim, lower the heat and cook 30 minutes, until tender. Remove and save 3 cups of broth.",
+      "Toast the pumpkin seeds in a dry skillet over medium-low heat 3 to 4 minutes, stirring constantly, until they puff and start to pop, without browning. If they darken, the mole turns brown and bitter. Let them cool.",
+      "Cook the husked tomatillos and chiles in water 6 minutes, just until olive green. Drain.",
+      "Blend the seeds with 1 cup of the broth into a fine paste. Add the tomatillos, chiles, onion, garlic, lettuce, herbs and another cup of broth and blend until very smooth.",
+      "Heat the oil in a pot over medium-low heat, pour in the sauce with the salt and cook 10 minutes, stirring often, without letting it boil hard: if it boils, the seeds split and release oil, and the green dulls. If it gets too thick, add broth.",
+      "Add the chicken and heat 5 minutes over low heat. Taste for salt and serve with white rice and tortillas."
     ],
-    "notas": "A hard boil makes the seed sauce split: keep the heat low."
+    "notas": "The herbs are blended raw to keep the color; added too early, the mole darkens. If it splits, blend again with a little cold broth. It keeps 3 days in the fridge; reheat over low heat. With cooked nopales or green beans it is even heartier."
   }
 }

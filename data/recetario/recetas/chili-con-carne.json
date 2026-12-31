@@ -8,7 +8,7 @@
   ],
   "porciones": 6,
   "prep": 15,
-  "coccion": 50,
+  "coccion": 60,
   "imagen": "data/recetario/fotos/chili-con-carne.webp",
   "foto": {
     "autor": "Carstor",
@@ -17,52 +17,66 @@
   },
   "es": {
     "nombre": "Chili con carne",
-    "intro": "Guiso texano de carne molida y frijoles rojos con jitomate, chile en polvo y comino.",
+    "intro": "Carne molida guisada despacio con frijoles rojos, jitomate, chile en polvo y comino; el guiso picante de Texas.",
     "ingredientes": [
       "600 g de carne molida de res",
-      "2 latas de frijoles rojos",
-      "800 g de jitomate triturado",
-      "1 cebolla",
-      "1 pimiento verde",
-      "3 dientes de ajo",
-      "2 cucharadas de chile en polvo",
-      "1 cucharadita de comino",
-      "1 cucharadita de orégano",
+      "1 1/2 cucharaditas de sal",
       "2 cucharadas de aceite",
-      "sal"
+      "1 cebolla picada",
+      "1 pimiento verde picado",
+      "3 dientes de ajo picados",
+      "2 cucharadas de chile en polvo (tipo chili powder)",
+      "1 cucharadita de comino molido",
+      "1 cucharadita de orégano seco",
+      "1/2 cucharadita de pimentón ahumado",
+      "2 cucharadas de pasta de tomate",
+      "800 g de jitomate triturado",
+      "1 taza de caldo de res o agua",
+      "2 latas de frijoles rojos escurridos y enjuagados (unos 480 g)",
+      "1/2 taza de queso cheddar rallado",
+      "1/4 de taza de crema ácida",
+      "2 cebollitas de cambray picadas"
     ],
     "pasos": [
-      "Sofríe la cebolla, el pimiento y el ajo picados en el aceite 5 minutos.",
-      "Añade la carne y dórala, deshaciéndola.",
-      "Agrega el chile en polvo, el comino y el orégano y cocina 1 minuto.",
-      "Incorpora el jitomate y 1 taza de agua y cocina 30 minutos a fuego bajo.",
-      "Añade los frijoles escurridos, cocina 10 minutos más y ajusta de sal."
+      "Calienta el aceite en una olla gruesa a fuego medio-alto. Añade la carne, extiéndela y déjala 3 minutos sin mover para que se dore; luego deshazla y cocina 4 minutos más, hasta que esté dorada. Sálala con 1 cucharadita de la sal.",
+      "Añade la cebolla y el pimiento y cocina 5 minutos a fuego medio, hasta que estén suaves. Agrega el ajo.",
+      "Añade el chile en polvo, el comino, el orégano, el pimentón y la pasta de tomate, y cocina 1 minuto, moviendo, hasta que huela intenso. Tostar las especias en la grasa despierta su sabor.",
+      "Vierte el jitomate y el caldo, raspa el fondo y lleva a hervor. Baja el fuego, tapa a medias y cocina 30 minutos, moviendo de vez en cuando.",
+      "Añade los frijoles y el resto de la sal y cocina 15 minutos más sin tapar, hasta que espese y la cuchara deje un surco al pasarla por el fondo.",
+      "Prueba de sal y picante. Sirve con queso, crema ácida y cebollita, y pan de elote o arroz."
     ],
-    "notas": "Sirve con queso cheddar rallado, crema y totopos."
+    "notas": "El chili powder estadounidense es una mezcla de chiles con comino y ajo, no chile puro; si usas chile ancho molido, añade más comino. Para más picante, una pizca de cayena o un chipotle picado. Está mejor al día siguiente; se conserva 4 días en la nevera y 3 meses congelado."
   },
   "en": {
     "nombre": "Chili con carne",
-    "intro": "A Texan stew of ground beef and red kidney beans with tomato, chili powder and cumin.",
+    "intro": "Ground beef stewed slowly with red kidney beans, tomato, chili powder and cumin; the spicy stew of Texas.",
     "ingredientes": [
       "600 g ground beef",
-      "2 cans red kidney beans",
-      "800 g crushed tomatoes",
-      "1 onion",
-      "1 green bell pepper",
-      "3 garlic cloves",
-      "2 tablespoons chili powder",
-      "1 teaspoon cumin",
-      "1 teaspoon oregano",
+      "1 1/2 teaspoons salt",
       "2 tablespoons oil",
-      "salt"
+      "1 onion, chopped",
+      "1 green bell pepper, chopped",
+      "3 garlic cloves, chopped",
+      "2 tablespoons chili powder",
+      "1 teaspoon ground cumin",
+      "1 teaspoon dried oregano",
+      "1/2 teaspoon smoked paprika",
+      "2 tablespoons tomato paste",
+      "800 g crushed tomato",
+      "1 cup beef broth or water",
+      "2 cans red kidney beans, drained and rinsed (about 480 g)",
+      "1/2 cup grated cheddar",
+      "1/4 cup sour cream",
+      "2 green onions, chopped"
     ],
     "pasos": [
-      "Sauté the chopped onion, pepper and garlic in the oil for 5 minutes.",
-      "Add the beef and brown it, breaking it up.",
-      "Add the chili powder, cumin and oregano and cook 1 minute.",
-      "Stir in the tomatoes and 1 cup of water and simmer for 30 minutes.",
-      "Add the drained beans, cook 10 more minutes and season with salt."
+      "Heat the oil in a heavy pot over medium-high heat. Add the beef, spread it out and leave 3 minutes without stirring to brown; then break it up and cook 4 more minutes, until browned. Season with 1 teaspoon of the salt.",
+      "Add the onion and pepper and cook 5 minutes over medium heat, until soft. Add the garlic.",
+      "Add the chili powder, cumin, oregano, paprika and tomato paste and cook 1 minute, stirring, until fragrant. Toasting spices in the fat wakes up their flavor.",
+      "Pour in the tomato and broth, scrape the bottom and bring to a boil. Lower the heat, half cover and simmer 30 minutes, stirring now and then.",
+      "Add the beans and the rest of the salt and cook 15 more minutes uncovered, until thick and a spoon leaves a trail across the bottom.",
+      "Taste for salt and heat. Serve with cheese, sour cream and green onion, and cornbread or rice."
     ],
-    "notas": "Serve with shredded cheddar, sour cream and tortilla chips."
+    "notas": "American chili powder is a blend of chiles with cumin and garlic, not pure chile; if using ground ancho, add more cumin. For more heat, a pinch of cayenne or a chopped chipotle. It is better the next day; it keeps 4 days in the fridge and 3 months frozen."
   }
 }

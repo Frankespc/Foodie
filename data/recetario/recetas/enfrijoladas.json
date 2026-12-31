@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/enfrijoladas.webp",
   "foto": {
     "autor": "Dahyana Yasada R. R.",
@@ -17,46 +17,52 @@
   },
   "es": {
     "nombre": "Enfrijoladas",
-    "intro": "Tortillas bañadas en salsa de frijol, dobladas con queso y servidas con crema y cebolla.",
+    "intro": "Tortillas bañadas en salsa de frijol negro con chipotle, rellenas de queso y dobladas, con crema y cebolla; un desayuno o cena sencillo de Oaxaca y el centro.",
     "ingredientes": [
       "12 tortillas de maíz",
-      "2 tazas de frijoles negros cocidos con su caldo",
+      "3 tazas de frijoles negros cocidos con su caldo",
       "1 chile chipotle en adobo",
-      "1/4 de cebolla",
+      "1/4 de cebolla blanca para la salsa",
+      "1/2 cucharadita de sal",
+      "1 hoja de aguacate seca (opcional)",
       "4 cucharadas de aceite",
-      "sal",
-      "150 g de queso fresco",
-      "1/2 taza de crema"
+      "150 g de queso fresco desmoronado",
+      "1/2 taza de crema",
+      "1/4 de cebolla blanca en rodajas finas para servir"
     ],
     "pasos": [
-      "Licúa los frijoles con su caldo, el chipotle y sal hasta tener una salsa ligera.",
-      "Calienta la salsa en una sartén con una cucharada de aceite.",
-      "Pasa las tortillas por aceite caliente unos segundos.",
-      "Báñalas en la salsa de frijol, rellénalas de queso y dóblalas.",
-      "Sirve con más salsa, crema, queso y cebolla picada."
+      "Licúa los frijoles con su caldo, el chipotle, la cebolla y la sal hasta que esté terso. Debe quedar una salsa que cubra la cuchara, más ligera que unos frijoles refritos; si está espesa, añade agua de 1/4 de taza en 1/4 de taza.",
+      "Calienta 1 cucharada del aceite en una sartén amplia a fuego medio, vierte la salsa y añade la hoja de aguacate tostada 5 segundos en el comal. Hierve suave 5 minutos, moviendo, y saca la hoja.",
+      "En otra sartén calienta el aceite restante a fuego medio. Pasa cada tortilla 5 a 10 segundos por lado, solo para suavizarla, sin dorarla. Escúrrelas.",
+      "Sumerge cada tortilla en la salsa de frijol caliente, sácala, pon una cucharada de queso en el centro y dóblala en cuatro o en dos.",
+      "Acomoda 3 en cada plato y báñalas con un poco más de salsa.",
+      "Sirve con crema, el resto del queso y rodajas de cebolla."
     ],
-    "notas": "Con huevo estrellado encima son un desayuno completo."
+    "notas": "La salsa espesa al reposar: tenla caliente y aflójala con agua si hace falta. Con frijoles de lata, usa 2 latas con su líquido. Rellenas de pollo deshebrado o huevo revuelto quedan más completas. La hoja de aguacate le da un aroma anisado típico de Oaxaca."
   },
   "en": {
     "nombre": "Enfrijoladas",
-    "intro": "Tortillas dipped in bean sauce, folded with cheese and served with cream and onion.",
+    "intro": "Tortillas dipped in black bean and chipotle sauce, filled with cheese and folded, with crema and onion; a simple breakfast or supper from Oaxaca and central Mexico.",
     "ingredientes": [
       "12 corn tortillas",
-      "2 cups cooked black beans with their broth",
+      "3 cups cooked black beans with their broth",
       "1 chipotle chile in adobo",
-      "1/4 onion",
+      "1/4 white onion for the sauce",
+      "1/2 teaspoon salt",
+      "1 dried avocado leaf (optional)",
       "4 tablespoons oil",
-      "salt",
-      "150 g queso fresco",
-      "1/2 cup Mexican crema"
+      "150 g queso fresco, crumbled",
+      "1/2 cup Mexican crema",
+      "1/4 white onion, thinly sliced, for serving"
     ],
     "pasos": [
-      "Blend the beans with their broth, the chipotle and salt into a light sauce.",
-      "Heat the sauce in a skillet with a tablespoon of oil.",
-      "Dip the tortillas in hot oil for a few seconds.",
-      "Coat them in the bean sauce, fill with cheese and fold.",
-      "Serve with more sauce, crema, cheese and chopped onion."
+      "Blend the beans with their broth, the chipotle, onion and salt until smooth. It should be a sauce that coats the spoon, lighter than refried beans; if thick, add water 1/4 cup at a time.",
+      "Heat 1 tablespoon of the oil in a wide skillet over medium heat, pour in the sauce and add the avocado leaf toasted 5 seconds on the griddle. Simmer 5 minutes, stirring, and remove the leaf.",
+      "In another skillet heat the remaining oil over medium heat. Pass each tortilla through 5 to 10 seconds per side, just to soften, without browning. Drain.",
+      "Dip each tortilla in the hot bean sauce, lift it out, put a spoonful of cheese in the center and fold into quarters or in half.",
+      "Place 3 on each plate and spoon over a little more sauce.",
+      "Serve with crema, the rest of the cheese and onion slices."
     ],
-    "notas": "Top with a fried egg for a full breakfast."
+    "notas": "The sauce thickens as it stands: keep it hot and loosen with water if needed. With canned beans, use 2 cans with their liquid. Filled with shredded chicken or scrambled egg they are heartier. The avocado leaf adds an anise-like aroma typical of Oaxaca."
   }
 }

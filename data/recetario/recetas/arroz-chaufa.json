@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 15,
+  "prep": 20,
   "coccion": 15,
   "imagen": "data/recetario/fotos/arroz-chaufa.webp",
   "foto": {
@@ -17,50 +17,54 @@
   },
   "es": {
     "nombre": "Arroz chaufa",
-    "intro": "El arroz frito chino-peruano: arroz del día anterior salteado con pollo, huevo, cebollín y salsa de soya.",
+    "intro": "Arroz frío salteado a fuego muy alto con pollo, huevo, jengibre, cebollín y soya; el arroz frito de los chifas peruanos.",
     "ingredientes": [
-      "4 tazas de arroz cocido frío",
-      "2 pechugas de pollo",
+      "4 tazas de arroz blanco cocido del día anterior, frío",
+      "2 pechugas de pollo sin hueso en cubos de 1.5 cm",
+      "1/2 cucharadita de sal",
       "3 huevos",
-      "4 cebollines",
-      "1 trozo de jengibre",
-      "2 dientes de ajo",
+      "1/4 de cucharadita de sal para los huevos",
+      "4 cebollines, separando la parte blanca y la verde",
+      "1 trozo de jengibre de 3 cm picado fino",
+      "2 dientes de ajo picados",
       "4 cucharadas de salsa de soya",
       "1 cucharada de aceite de ajonjolí",
-      "3 cucharadas de aceite",
-      "sal"
+      "3 cucharadas de aceite"
     ],
     "pasos": [
-      "Corta el pollo en cubos pequeños, sálalo y dóralo en un wok muy caliente con aceite. Reserva.",
-      "Bate los huevos, cuájalos en el wok como una tortilla fina, córtala en tiras y reserva.",
-      "Saltea el ajo y el jengibre picados 30 segundos con un poco más de aceite.",
-      "Añade el arroz y saltea a fuego alto, separando los granos, durante 3 minutos.",
-      "Incorpora el pollo, el huevo, la salsa de soya, el aceite de ajonjolí y el cebollín picado. Saltea 1 minuto y sirve."
+      "Usa arroz cocido el día anterior y frío: el recién hecho tiene humedad y se apelmaza. Desgránalo con las manos antes de empezar. Ten todo cortado y a mano: el salteado dura 8 minutos.",
+      "Calienta un wok o sartén grande a fuego máximo hasta que humee, con 1 cucharada de aceite. Sazona el pollo con la sal y dóralo 4 a 5 minutos, sin moverlo el primer minuto, hasta que esté dorado y sin rosa por dentro. Sácalo.",
+      "Bate los huevos con su sal. Añade 1 cucharadita de aceite al wok y vierte el huevo formando una tortilla fina; cuájala 1 minuto por lado, sácala, enróllala y córtala en tiras.",
+      "Añade el resto del aceite y saltea el ajo, el jengibre y la parte blanca del cebollín 30 segundos, hasta que huelan, sin dejar que se doren.",
+      "Agrega el arroz y saltea 3 a 4 minutos a fuego máximo, extendiéndolo contra las paredes y volteándolo, hasta que los granos estén sueltos, calientes y algo tostados. Vierte la soya por la orilla del wok para que chisporrotee y mezcla.",
+      "Regresa el pollo y el huevo, añade el aceite de ajonjolí y la parte verde del cebollín, saltea 1 minuto y sirve de inmediato."
     ],
-    "notas": "El arroz debe estar frío y seco, si no se apelmaza."
+    "notas": "Si tu hornilla es pequeña, hazlo en dos tandas: si el wok se enfría, el arroz se cuece al vapor en vez de saltearse. La soya ya es salada: prueba antes de añadir sal. Con cerdo, camarones o lap chong se hace igual. Se conserva 2 días en la nevera."
   },
   "en": {
     "nombre": "Arroz chaufa",
-    "intro": "Peruvian-Chinese fried rice: day-old rice stir-fried with chicken, egg, scallions and soy sauce.",
+    "intro": "Cold rice stir-fried over very high heat with chicken, egg, ginger, green onion and soy; the fried rice of Peruvian chifas.",
     "ingredientes": [
-      "4 cups cold cooked rice",
-      "2 chicken breasts",
+      "4 cups day-old cooked white rice, cold",
+      "2 boneless chicken breasts, in 1.5 cm cubes",
+      "1/2 teaspoon salt",
       "3 eggs",
-      "4 scallions",
-      "1 piece ginger",
-      "2 garlic cloves",
+      "1/4 teaspoon salt for the eggs",
+      "4 green onions, white and green parts separated",
+      "1 piece ginger, 3 cm, finely chopped",
+      "2 garlic cloves, chopped",
       "4 tablespoons soy sauce",
       "1 tablespoon sesame oil",
-      "3 tablespoons oil",
-      "salt"
+      "3 tablespoons oil"
     ],
     "pasos": [
-      "Dice the chicken, salt it and brown it in a very hot wok with oil. Set aside.",
-      "Beat the eggs, cook them in the wok as a thin omelet, slice into strips and set aside.",
-      "Stir-fry the chopped garlic and ginger for 30 seconds with a little more oil.",
-      "Add the rice and stir-fry over high heat, breaking up the grains, for 3 minutes.",
-      "Add the chicken, egg, soy sauce, sesame oil and chopped scallions. Toss for 1 minute and serve."
+      "Use rice cooked the day before and cold: fresh rice is moist and clumps. Break it up with your hands before starting. Have everything cut and at hand: the stir-fry takes 8 minutes.",
+      "Heat a wok or large skillet over maximum heat until smoking, with 1 tablespoon oil. Season the chicken with the salt and brown 4 to 5 minutes, not moving it the first minute, until golden and no longer pink inside. Remove.",
+      "Beat the eggs with their salt. Add 1 teaspoon oil to the wok and pour in the egg to make a thin omelet; set 1 minute per side, remove, roll up and cut into strips.",
+      "Add the rest of the oil and stir-fry the garlic, ginger and white green onion 30 seconds, until fragrant, without browning.",
+      "Add the rice and stir-fry 3 to 4 minutes over maximum heat, spreading it against the sides and turning it, until the grains are separate, hot and a little toasted. Pour the soy around the edge of the wok so it sizzles and toss.",
+      "Return the chicken and egg, add the sesame oil and green onion tops, toss 1 minute and serve at once."
     ],
-    "notas": "The rice must be cold and dry or it will clump."
+    "notas": "If your burner is small, do it in two batches: if the wok cools, the rice steams instead of frying. Soy is already salty: taste before adding salt. With pork, shrimp or Chinese sausage it works the same. It keeps 2 days in the fridge."
   }
 }

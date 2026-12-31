@@ -6,8 +6,8 @@
     "comida"
   ],
   "porciones": 4,
-  "prep": 15,
-  "coccion": 60,
+  "prep": 20,
+  "coccion": 75,
   "imagen": "data/recetario/fotos/costillas-en-salsa-pasilla.webp",
   "foto": {
     "autor": "goodiesfirst",
@@ -16,48 +16,54 @@
   },
   "es": {
     "nombre": "Costillas de cerdo en chile pasilla",
-    "intro": "Costillitas de cerdo doradas y cocidas en una salsa oscura de chile pasilla y jitomate.",
+    "intro": "Costillas de cerdo doradas y guisadas despacio en salsa oscura de chile pasilla y jitomate, hasta que se separan del hueso.",
     "ingredientes": [
-      "1 kg de costillas de cerdo",
+      "1 kg de costillas de cerdo cortadas en piezas",
+      "1 cucharadita de sal para la carne",
+      "2 cucharadas de aceite",
       "5 chiles pasilla",
       "3 jitomates",
-      "1/4 de cebolla",
+      "1/4 de cebolla blanca",
       "2 dientes de ajo",
-      "1/2 cucharadita de comino",
-      "1 taza de agua",
-      "2 cucharadas de aceite",
-      "sal"
+      "1/2 cucharadita de comino molido",
+      "1/4 de cucharadita de orégano seco",
+      "2 tazas de agua o caldo",
+      "1/2 cucharadita de sal para la salsa"
     ],
     "pasos": [
-      "Corta las costillas en piezas, sálalas y dóralas en el aceite.",
-      "Quita venas y semillas a los chiles, tuéstalos un momento y remójalos en agua caliente 15 minutos.",
-      "Licúa los chiles con los jitomates, la cebolla, el ajo, el comino y el agua.",
-      "Vierte la salsa sobre las costillas y llévala a hervor.",
-      "Tapa y cocina 45 minutos a fuego bajo, hasta que la carne esté suave."
+      "Seca las costillas y sazónalas con la sal. Calienta el aceite en una cazuela gruesa a fuego medio-alto y dóralas en dos tandas, 4 a 5 minutos por lado, hasta que estén bien doradas. Sácalas y deja la grasa en la cazuela.",
+      "Limpia los chiles, quítales el rabo, las venas y las semillas. Tuéstalos en un comal 10 segundos por lado, hasta que suelten aroma, sin dejar que se quemen. Remójalos en agua caliente 15 minutos.",
+      "Asa los jitomates en el comal 8 minutos, volteándolos, hasta que estén suaves y con manchas negras.",
+      "Licúa los chiles escurridos con los jitomates, la cebolla, el ajo, el comino, el orégano, 1 taza del agua y la sal hasta que esté terso. Cuela.",
+      "Fríe la salsa en la grasa de la cazuela 5 minutos, moviendo, hasta que se oscurezca. Regresa las costillas, añade el agua restante y lleva a hervor.",
+      "Tapa y cocina a fuego bajo 50 a 60 minutos, moviendo de vez en cuando, hasta que la carne se separe del hueso con un tenedor y la salsa espese. Prueba de sal y sirve con arroz, frijoles y tortillas."
     ],
-    "notas": "Añade papas en cubos los últimos 20 minutos."
+    "notas": "Si la salsa espesa demasiado antes de que la carne esté suave, añade agua caliente. En olla exprés, 25 minutos desde que suena la válvula. Con papas en cubos los últimos 20 minutos queda un guisado completo. Se conserva 4 días en la nevera y está mejor al día siguiente."
   },
   "en": {
     "nombre": "Pork ribs in pasilla chile sauce",
-    "intro": "Pork ribs browned and simmered in a dark pasilla chile and tomato sauce.",
+    "intro": "Pork ribs browned and slowly stewed in a dark pasilla chile and tomato sauce until they come off the bone.",
     "ingredientes": [
-      "1 kg pork ribs",
+      "1 kg pork ribs, cut into pieces",
+      "1 teaspoon salt for the meat",
+      "2 tablespoons oil",
       "5 pasilla chiles",
       "3 tomatoes",
-      "1/4 onion",
+      "1/4 white onion",
       "2 garlic cloves",
-      "1/2 teaspoon cumin",
-      "1 cup water",
-      "2 tablespoons oil",
-      "salt"
+      "1/2 teaspoon ground cumin",
+      "1/4 teaspoon dried oregano",
+      "2 cups water or broth",
+      "1/2 teaspoon salt for the sauce"
     ],
     "pasos": [
-      "Cut the ribs into pieces, salt them and brown in the oil.",
-      "Remove the chile veins and seeds, toast briefly and soak in hot water for 15 minutes.",
-      "Blend the chiles with the tomatoes, onion, garlic, cumin and water.",
-      "Pour the sauce over the ribs and bring to a boil.",
-      "Cover and simmer 45 minutes on low, until tender."
+      "Pat the ribs dry and season with the salt. Heat the oil in a heavy pot over medium-high heat and brown them in two batches, 4 to 5 minutes per side, until well browned. Remove and leave the fat in the pot.",
+      "Wipe the chiles and remove stems, veins and seeds. Toast on a griddle 10 seconds per side, until fragrant, without burning. Soak in hot water 15 minutes.",
+      "Roast the tomatoes on the griddle 8 minutes, turning, until soft and blackened in spots.",
+      "Blend the drained chiles with the tomatoes, onion, garlic, cumin, oregano, 1 cup of the water and the salt until smooth. Strain.",
+      "Fry the sauce in the fat in the pot 5 minutes, stirring, until it darkens. Return the ribs, add the remaining water and bring to a boil.",
+      "Cover and cook over low heat 50 to 60 minutes, stirring now and then, until the meat comes off the bone with a fork and the sauce thickens. Taste for salt and serve with rice, beans and tortillas."
     ],
-    "notas": "Add diced potatoes for the last 20 minutes."
+    "notas": "If the sauce gets too thick before the meat is tender, add hot water. In a pressure cooker, 25 minutes once the valve hisses. With cubed potatoes for the last 20 minutes it becomes a complete stew. It keeps 4 days in the fridge and is better the next day."
   }
 }

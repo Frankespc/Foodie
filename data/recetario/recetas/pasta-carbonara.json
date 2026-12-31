@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 15,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/pasta-carbonara.webp",
   "foto": {
     "autor": "Javier Somoza",
@@ -17,44 +17,46 @@
   },
   "es": {
     "nombre": "Pasta carbonara",
-    "intro": "Espagueti con una salsa cremosa de yema de huevo, queso pecorino y tocino crujiente, sin crema.",
+    "intro": "Espagueti con una salsa cremosa de yemas, pecorino y pimienta negra, y tocino crujiente; la carbonara romana, sin crema.",
     "ingredientes": [
       "400 g de espagueti",
-      "150 g de tocino",
+      "1 cucharada de sal gruesa para el agua",
+      "150 g de tocino o guanciale en tiras gruesas",
       "4 yemas de huevo",
-      "1 huevo",
-      "80 g de queso pecorino",
-      "pimienta",
-      "sal"
+      "1 huevo entero",
+      "80 g de queso pecorino romano rallado fino (o parmesano)",
+      "1 cucharadita de pimienta negra recién molida"
     ],
     "pasos": [
-      "Cuece el espagueti en abundante agua con sal.",
-      "Mientras, dora el tocino en tiras en una sartén sin aceite hasta que esté crujiente. Apaga el fuego.",
-      "Bate las yemas y el huevo con el queso rallado y mucha pimienta.",
-      "Escurre la pasta reservando una taza del agua de cocción y échala a la sartén del tocino.",
-      "Fuera del fuego, añade la mezcla de huevo y un chorrito del agua reservada, moviendo rápido hasta que quede cremosa."
+      "Pon a hervir 4 litros de agua con la sal gruesa. En un tazón grande, bate las yemas, el huevo, el pecorino y la pimienta hasta tener una pasta espesa.",
+      "Pon el tocino en una sartén amplia fría y caliéntala a fuego medio. Cocínalo 8 a 10 minutos, moviéndolo, hasta que suelte la grasa y esté dorado y crujiente por fuera. Apaga y deja el tocino con su grasa en la sartén.",
+      "Cuece la pasta 1 minuto menos de lo que indica el paquete, hasta que esté al dente. Guarda 1 taza del agua de cocción antes de escurrir.",
+      "Añade 3 cucharadas del agua de cocción caliente a la mezcla de huevo, batiendo, para templarla y que no cuaje de golpe.",
+      "Pasa la pasta escurrida a la sartén con el tocino, mezcla 30 segundos y espera 1 minuto fuera del fuego: la pasta debe estar caliente, no hirviendo. Vierte la mezcla de huevo y mezcla sin parar 1 a 2 minutos, añadiendo agua de cocción poco a poco, hasta que la salsa esté cremosa y brillante, como natilla. Si se ven grumos de huevo revuelto, la sartén estaba demasiado caliente.",
+      "Sirve de inmediato con más pecorino y pimienta."
     ],
-    "notas": "Hazlo fuera del fuego para que el huevo no se cuaje en grumos."
+    "notas": "La carbonara auténtica no lleva crema ni cebolla: la cremosidad sale del huevo, el queso y el agua de la pasta. El tocino ya es salado y el pecorino también, por eso la salsa no lleva sal. No se recalienta bien: hazla al momento."
   },
   "en": {
     "nombre": "Pasta carbonara",
-    "intro": "Spaghetti in a silky sauce of egg yolk, pecorino cheese and crispy bacon, no cream.",
+    "intro": "Spaghetti in a creamy sauce of egg yolks, pecorino and black pepper, with crisp bacon; Roman carbonara, without cream.",
     "ingredientes": [
       "400 g spaghetti",
-      "150 g bacon",
+      "1 tablespoon coarse salt for the water",
+      "150 g bacon or guanciale, in thick strips",
       "4 egg yolks",
-      "1 egg",
-      "80 g pecorino",
-      "pepper",
-      "salt"
+      "1 whole egg",
+      "80 g finely grated pecorino romano (or parmesan)",
+      "1 teaspoon freshly ground black pepper"
     ],
     "pasos": [
-      "Cook the spaghetti in plenty of salted water.",
-      "Meanwhile, fry the bacon strips in a dry skillet until crisp. Turn off the heat.",
-      "Whisk the yolks and egg with the grated cheese and plenty of pepper.",
-      "Drain the pasta, saving a cup of the cooking water, and add it to the bacon skillet.",
-      "Off the heat, add the egg mixture and a splash of the reserved water, tossing quickly until creamy."
+      "Bring 4 liters of water to a boil with the coarse salt. In a large bowl, whisk the yolks, egg, pecorino and pepper into a thick paste.",
+      "Put the bacon in a cold wide skillet and heat over medium heat. Cook 8 to 10 minutes, stirring, until it renders and is golden and crisp outside. Turn off and leave the bacon with its fat in the pan.",
+      "Cook the pasta 1 minute less than the package says, until al dente. Save 1 cup cooking water before draining.",
+      "Whisk 3 tablespoons of the hot cooking water into the egg mixture to temper it so it does not set at once.",
+      "Transfer the drained pasta to the skillet with the bacon, toss 30 seconds and wait 1 minute off the heat: the pasta should be hot, not boiling. Pour in the egg mixture and toss constantly 1 to 2 minutes, adding cooking water little by little, until the sauce is creamy and glossy, like custard. If you see scrambled egg bits, the pan was too hot.",
+      "Serve at once with more pecorino and pepper."
     ],
-    "notas": "Do it off the heat so the egg doesn't scramble."
+    "notas": "Authentic carbonara has no cream or onion: the creaminess comes from egg, cheese and pasta water. Bacon and pecorino are already salty, so the sauce takes no salt. It does not reheat well: make it to order."
   }
 }

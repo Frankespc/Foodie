@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 15,
+  "prep": 25,
+  "coccion": 20,
   "imagen": "data/recetario/fotos/rajas-con-crema.webp",
   "foto": {
     "autor": "Ralf Peter Reimann",
@@ -17,46 +17,52 @@
   },
   "es": {
     "nombre": "Rajas poblanas con crema",
-    "intro": "Tiras de chile poblano asado con elote y cebolla en crema; suaves y llenas de sabor.",
+    "intro": "Tiras de chile poblano asado con cebolla y elote en crema, con queso derretido; un guisado suave y algo picante para tacos.",
     "ingredientes": [
       "4 chiles poblanos",
-      "1 taza de granos de elote",
-      "1/2 cebolla",
-      "1 diente de ajo",
-      "1 taza de crema",
-      "100 g de queso manchego",
       "1 cucharada de mantequilla",
-      "sal"
+      "1 cucharada de aceite",
+      "1/2 cebolla blanca en plumas",
+      "1 diente de ajo picado",
+      "1 taza de granos de elote",
+      "1 taza de crema",
+      "1/4 de taza de leche",
+      "1/2 cucharadita de sal",
+      "100 g de queso manchego o Chihuahua rallado"
     ],
     "pasos": [
-      "Asa los chiles, déjalos sudar en una bolsa 10 minutos, pélalos, quítales las semillas y córtalos en tiras.",
-      "Sofríe la cebolla en plumas y el ajo en la mantequilla 3 minutos.",
-      "Añade las rajas y el elote y cocina 3 minutos.",
-      "Agrega la crema y sal y cocina 5 minutos a fuego bajo.",
-      "Termina con el queso rallado y deja que se derrita."
+      "Asa los chiles directamente sobre la flama o en un comal muy caliente, volteándolos, 6 a 8 minutos, hasta que la piel esté negra y con ampollas por todos lados.",
+      "Mételos en una bolsa de plástico o en un tazón tapado 10 minutos para que suden; así la piel se desprende sola.",
+      "Pela los chiles frotándolos con los dedos o un papel (no los enjuagues, pierden sabor). Ábrelos, quita las semillas y las venas, y córtalos en tiras de 1 cm. Prueba una: si pican mucho, remójalas 10 minutos en agua con sal.",
+      "Calienta la mantequilla y el aceite en una sartén a fuego medio. Sofríe la cebolla 4 minutos, hasta que esté suave, y el ajo 1 minuto más.",
+      "Añade las rajas y el elote y cocina 3 minutos. Agrega la crema, la leche y la sal, y cocina a fuego bajo 5 minutos, moviendo, hasta que la crema espese un poco. No dejes que hierva fuerte o se corta.",
+      "Esparce el queso por encima, tapa 2 minutos para que se derrita y sirve con tortillas o arroz."
     ],
-    "notas": "Sirve en tacos, con arroz o con pollo deshebrado."
+    "notas": "Usa guantes si tienes la piel sensible: los poblanos a veces pican. Se conservan 3 días en la nevera. Con papa en cubos cocida se vuelven un guisado más completo, y son el relleno clásico de tamales de rajas."
   },
   "en": {
     "nombre": "Poblano strips in cream",
-    "intro": "Roasted poblano chile strips with corn and onion in cream; mild and full of flavor.",
+    "intro": "Strips of roasted poblano chile with onion and corn in cream, with melted cheese; a mild, slightly spicy taco filling.",
     "ingredientes": [
       "4 poblano chiles",
-      "1 cup corn kernels",
-      "1/2 onion",
-      "1 garlic clove",
-      "1 cup Mexican crema",
-      "100 g manchego cheese",
       "1 tablespoon butter",
-      "salt"
+      "1 tablespoon oil",
+      "1/2 white onion, sliced",
+      "1 garlic clove, chopped",
+      "1 cup corn kernels",
+      "1 cup Mexican crema",
+      "1/4 cup milk",
+      "1/2 teaspoon salt",
+      "100 g manchego or Chihuahua cheese, grated"
     ],
     "pasos": [
-      "Roast the chiles, sweat them in a bag for 10 minutes, peel, seed and cut into strips.",
-      "Sauté the sliced onion and garlic in the butter for 3 minutes.",
-      "Add the poblano strips and corn and cook 3 minutes.",
-      "Add the crema and salt and cook 5 minutes on low.",
-      "Finish with the grated cheese and let it melt."
+      "Roast the chiles directly over a flame or on a very hot griddle, turning, 6 to 8 minutes, until the skin is black and blistered all over.",
+      "Put them in a plastic bag or covered bowl 10 minutes to sweat; this loosens the skin.",
+      "Peel the chiles by rubbing with your fingers or a paper towel (do not rinse, they lose flavor). Open them, remove seeds and veins, and cut into 1 cm strips. Taste one: if very hot, soak them 10 minutes in salted water.",
+      "Heat the butter and oil in a skillet over medium heat. Sauté the onion 4 minutes, until soft, and the garlic 1 minute more.",
+      "Add the strips and corn and cook 3 minutes. Add the crema, milk and salt and cook over low heat 5 minutes, stirring, until the crema thickens slightly. Do not let it boil hard or it splits.",
+      "Scatter the cheese on top, cover 2 minutes to melt and serve with tortillas or rice."
     ],
-    "notas": "Serve in tacos, with rice or with shredded chicken."
+    "notas": "Wear gloves if your skin is sensitive: poblanos are sometimes hot. They keep 3 days in the fridge. With cooked diced potato they become a heartier stew, and they are the classic filling for rajas tamales."
   }
 }

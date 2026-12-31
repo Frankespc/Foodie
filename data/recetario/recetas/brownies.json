@@ -2,60 +2,65 @@
   "id": "brownies",
   "cocina": "americana",
   "categoria": "Postre",
-  "momento": [],
-  "porciones": 12,
+  "momento": [
+    "snack"
+  ],
+  "porciones": 16,
   "prep": 15,
-  "coccion": 25,
+  "coccion": 28,
   "imagen": "data/recetario/fotos/brownies.webp",
   "foto": {
     "autor": "",
     "licencia": "CC BY-SA 3.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_brownies_without_table.jpg"
   },
+  "reposo": 60,
   "es": {
     "nombre": "Brownies de chocolate",
-    "intro": "Cuadros de chocolate densos y húmedos por dentro, con costra brillante por fuera.",
+    "intro": "Cuadros de chocolate densos y húmedos, con costra brillante y nueces; el postre clásico de Estados Unidos.",
     "ingredientes": [
-      "200 g de chocolate amargo",
+      "200 g de chocolate amargo (60–70 % cacao)",
       "150 g de mantequilla",
       "1 taza de azúcar",
-      "3 huevos",
+      "3 huevos a temperatura ambiente",
       "1 cucharadita de vainilla",
       "3/4 de taza de harina",
       "1/4 de taza de cacao en polvo",
-      "1 pizca de sal",
-      "100 g de nueces"
+      "1/4 de cucharadita de sal",
+      "100 g de nueces picadas"
     ],
     "pasos": [
-      "Derrite el chocolate con la mantequilla a baño María y deja entibiar.",
-      "Bate los huevos con el azúcar y la vainilla y mézclalos con el chocolate.",
-      "Incorpora la harina, el cacao y la sal tamizados, y las nueces picadas.",
-      "Vierte en un molde cuadrado con papel para hornear.",
-      "Hornea a 180 °C durante 22 a 25 minutos: el centro debe quedar un poco húmedo. Deja enfriar antes de cortar."
+      "Calienta el horno a 180 °C. Forra un molde cuadrado de 20 cm con papel para hornear, dejando que sobresalga por dos lados para sacarlos después.",
+      "Derrite el chocolate con la mantequilla a baño María o en el microondas en tandas de 30 segundos, moviendo, hasta que esté liso. Deja entibiar 5 minutos.",
+      "Añade el azúcar y mezcla 1 minuto. Incorpora los huevos uno por uno, batiendo bien después de cada uno, y la vainilla. Bate 1 minuto más, hasta que la mezcla esté brillante y espesa: eso forma la costra quebradiza de arriba.",
+      "Cierne encima la harina, el cacao y la sal, y mezcla con una espátula solo hasta que no se vea harina. Añade las nueces.",
+      "Vierte en el molde, empareja y hornea 25 a 28 minutos, hasta que la superficie esté seca y agrietada y un palillo en el centro salga con migas húmedas, no con masa líquida. Si sale limpio, se pasaron.",
+      "Déjalos enfriar por completo en el molde, al menos 1 hora, antes de cortarlos en 16 cuadros: tibios se desmoronan."
     ],
-    "notas": "Si los sacas un poco antes quedan más melosos."
+    "notas": "Siguen cocinándose al salir del horno: sácalos cuando el centro todavía esté un poco suave. Para cortes limpios, pasa el cuchillo por agua caliente y sécalo entre corte y corte. Se conservan 4 días tapados a temperatura ambiente y 3 meses congelados."
   },
   "en": {
     "nombre": "Chocolate brownies",
-    "intro": "Dense, fudgy chocolate squares with a shiny crackly top.",
+    "intro": "Dense, fudgy chocolate squares with a shiny crust and walnuts; the classic American dessert.",
     "ingredientes": [
-      "200 g dark chocolate",
+      "200 g dark chocolate (60–70% cocoa)",
       "150 g butter",
       "1 cup sugar",
-      "3 eggs",
+      "3 eggs at room temperature",
       "1 teaspoon vanilla",
       "3/4 cup flour",
       "1/4 cup cocoa powder",
-      "1 pinch salt",
-      "100 g walnuts"
+      "1/4 teaspoon salt",
+      "100 g chopped walnuts"
     ],
     "pasos": [
-      "Melt the chocolate with the butter over a water bath and let it cool slightly.",
-      "Whisk the eggs with the sugar and vanilla and stir them into the chocolate.",
-      "Fold in the sifted flour, cocoa and salt, and the chopped walnuts.",
-      "Pour into a square pan lined with parchment.",
-      "Bake at 180 °C (350 °F) for 22 to 25 minutes: the center should stay slightly moist. Cool before cutting."
+      "Heat the oven to 180 °C. Line a 20 cm square pan with parchment, leaving an overhang on two sides to lift them out.",
+      "Melt the chocolate with the butter over a water bath or in the microwave in 30-second bursts, stirring, until smooth. Cool 5 minutes.",
+      "Add the sugar and mix 1 minute. Beat in the eggs one at a time, mixing well after each, and the vanilla. Beat 1 more minute, until glossy and thick: this makes the crackly top.",
+      "Sift over the flour, cocoa and salt and fold with a spatula just until no flour shows. Add the walnuts.",
+      "Pour into the pan, level and bake 25 to 28 minutes, until the top is dry and cracked and a toothpick in the center comes out with moist crumbs, not wet batter. If it comes out clean, they are overbaked.",
+      "Let them cool completely in the pan, at least 1 hour, before cutting into 16 squares: warm, they crumble."
     ],
-    "notas": "Take them out a little earlier for extra fudgy brownies."
+    "notas": "They keep cooking out of the oven: take them out while the center is still a little soft. For clean cuts, dip the knife in hot water and dry it between cuts. They keep 4 days covered at room temperature and 3 months frozen."
   }
 }

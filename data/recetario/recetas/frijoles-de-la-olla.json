@@ -18,40 +18,46 @@
   },
   "es": {
     "nombre": "Frijoles de la olla",
-    "intro": "Frijoles cocidos lento con cebolla, ajo y epazote; la base de la cocina mexicana.",
+    "intro": "Frijoles negros o bayos cocidos lentamente con cebolla, ajo y epazote en su propio caldo; la base de la cocina mexicana de todos los días.",
     "ingredientes": [
       "500 g de frijoles negros o bayos",
-      "1/2 cebolla",
+      "2.5 litros de agua para cocer, más agua caliente para añadir",
+      "1/2 cebolla blanca",
       "2 dientes de ajo",
       "2 ramas de epazote",
-      "sal"
+      "2 cucharaditas de sal",
+      "1 cucharada de manteca de cerdo o aceite (opcional)"
     ],
     "pasos": [
-      "Limpia los frijoles y remójalos en agua toda la noche; escúrrelos.",
-      "Ponlos en una olla con agua que los cubra 5 cm, la cebolla y el ajo.",
-      "Cocina a fuego bajo 1 hora y media, añadiendo agua caliente si hace falta.",
-      "Agrega el epazote y sal y cocina 30 minutos más, hasta que estén suaves.",
-      "Sirve en su caldo o úsalos para refritos."
+      "Extiende los frijoles en la mesa y retira piedritas, frijoles rotos o arrugados. Enjuágalos y remójalos en agua fría que los cubra 5 cm, toda la noche o al menos 8 horas.",
+      "Escúrrelos, ponlos en una olla grande con el agua, la cebolla, el ajo y la manteca, y hierve a fuego alto. Quita la espuma que sale los primeros minutos.",
+      "Baja a fuego bajo, tapa dejando una rendija y cocina 1 1/2 horas, con un hervor suave. Revisa cada 20 minutos: los frijoles deben estar siempre cubiertos; si hace falta, añade agua caliente, nunca fría, porque endurece la piel.",
+      "Cuando los frijoles empiecen a suavizarse, añade la sal y el epazote. Salados al principio tardan más en ablandarse.",
+      "Cocina 30 minutos más, hasta que se deshagan fácilmente al aplastarlos con la lengua contra el paladar y el caldo esté espeso y oscuro. Saca la cebolla y el epazote.",
+      "Prueba de sal y sirve en su caldo, con queso, cebolla y chile, o úsalos para refritos."
     ],
-    "notas": "Sala al final: si los salas al principio tardan más en ablandarse."
+    "notas": "En olla exprés, sin remojo, tardan 45 minutos a partir de que suena la válvula; con remojo, 25. Los frijoles viejos tardan más: si después de 2 horas siguen duros, sigue cociendo. Se conservan 5 días en la nevera y 3 meses congelados en su caldo."
   },
   "en": {
-    "nombre": "Pot beans",
-    "intro": "Beans slow-cooked with onion, garlic and epazote; the foundation of Mexican cooking.",
+    "nombre": "Pot beans (frijoles de la olla)",
+    "intro": "Black or pinto beans simmered slowly with onion, garlic and epazote in their own broth; the base of everyday Mexican cooking.",
     "ingredientes": [
       "500 g black or pinto beans",
-      "1/2 onion",
+      "2.5 liters water for cooking, plus hot water to add",
+      "1/2 white onion",
       "2 garlic cloves",
-      "2 sprigs epazote",
-      "salt"
+      "2 epazote sprigs",
+      "2 teaspoons salt",
+      "1 tablespoon lard or oil (optional)"
     ],
     "pasos": [
-      "Sort the beans and soak them overnight; drain.",
-      "Put them in a pot with water to cover by 5 cm, the onion and garlic.",
-      "Simmer on low for 1 1/2 hours, adding hot water if needed.",
-      "Add the epazote and salt and cook 30 more minutes, until tender.",
-      "Serve in their broth or use for refried beans."
+      "Spread the beans on the counter and remove stones and broken or shriveled beans. Rinse and soak in cold water covering them by 5 cm, overnight or at least 8 hours.",
+      "Drain, put them in a large pot with the water, onion, garlic and lard, and bring to a boil over high heat. Skim off the foam that rises in the first minutes.",
+      "Lower to low heat, cover leaving a gap and cook 1 1/2 hours at a gentle simmer. Check every 20 minutes: the beans must always be covered; add hot water if needed, never cold, as it toughens the skins.",
+      "When the beans start to soften, add the salt and epazote. Salted at the start they take longer to soften.",
+      "Cook 30 more minutes, until they mash easily against the roof of your mouth and the broth is thick and dark. Remove the onion and epazote.",
+      "Taste for salt and serve in their broth, with cheese, onion and chile, or use for refried beans."
     ],
-    "notas": "Salt at the end: salting early makes them take longer to soften."
+    "notas": "In a pressure cooker, unsoaked, they take 45 minutes once the valve hisses; soaked, 25. Old beans take longer: if still hard after 2 hours, keep cooking. They keep 5 days in the fridge and 3 months frozen in their broth."
   }
 }

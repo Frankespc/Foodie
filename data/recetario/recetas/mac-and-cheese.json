@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/mac-and-cheese.webp",
   "foto": {
     "autor": "Texasfoodgawker",
@@ -17,48 +17,54 @@
   },
   "es": {
     "nombre": "Macarrones con queso",
-    "intro": "Coditos en una salsa cremosa de queso cheddar, el plato reconfortante americano.",
+    "intro": "Coditos en una salsa cremosa de cheddar hecha con bechamel; el plato reconfortante de Estados Unidos, en sartén o gratinado.",
     "ingredientes": [
       "300 g de coditos",
+      "1 cucharada de sal gruesa para el agua",
       "40 g de mantequilla",
       "3 cucharadas de harina",
-      "2 1/2 tazas de leche",
-      "200 g de queso cheddar",
-      "50 g de queso parmesano",
+      "2 1/2 tazas de leche tibia",
+      "200 g de queso cheddar rallado",
+      "50 g de queso parmesano rallado",
       "1/2 cucharadita de mostaza",
-      "sal",
-      "pimienta"
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1 pizca de nuez moscada"
     ],
     "pasos": [
-      "Cuece los coditos en agua con sal hasta que estén al dente y escúrrelos.",
-      "Derrite la mantequilla, añade la harina y cocina 1 minuto.",
-      "Vierte la leche poco a poco, batiendo, y cocina hasta que espese.",
-      "Retira del fuego y añade los quesos rallados y la mostaza. Salpimienta.",
-      "Mezcla con la pasta y sirve. Si quieres, gratínalo 10 minutos en el horno con más queso encima."
+      "Hierve la pasta en 3 litros de agua con la sal gruesa 1 minuto menos de lo que indica el paquete: terminará de cocerse en la salsa. Escúrrela.",
+      "En una olla a fuego medio, derrite la mantequilla y añade la harina. Mueve 1 a 2 minutos con un batidor, hasta que burbujee y huela a galleta, sin que tome color.",
+      "Añade la leche tibia poco a poco, batiendo sin parar para que no se formen grumos. Cocina 5 minutos, moviendo, hasta que espese y cubra la cuchara (al pasar el dedo queda una línea clara).",
+      "Baja el fuego al mínimo y añade los quesos por puños, moviendo hasta que cada puño se derrita antes del siguiente. Si la salsa hierve con el queso, se corta y queda granulosa.",
+      "Añade la mostaza, la sal, la pimienta y la nuez moscada, y prueba.",
+      "Mezcla la pasta con la salsa y sirve enseguida, cremoso. Para gratinarlo, ponlo en un refractario, cubre con más queso o pan molido y hornea a 200 °C 15 minutos, hasta que dore."
     ],
-    "notas": "Ralla el queso tú mismo: el que viene rallado se funde peor."
+    "notas": "Ralla tú el queso: el que viene rallado en bolsa lleva almidón y se derrite peor. La mostaza no se nota pero realza el sabor del queso. Espesa al enfriarse; recaliéntalo con un chorrito de leche. Se conserva 3 días en la nevera."
   },
   "en": {
     "nombre": "Mac and cheese",
-    "intro": "Elbow macaroni in a creamy cheddar sauce, the American comfort classic.",
+    "intro": "Elbow pasta in a creamy cheddar sauce made from béchamel; America's comfort food, stovetop or baked.",
     "ingredientes": [
       "300 g elbow macaroni",
+      "1 tablespoon coarse salt for the water",
       "40 g butter",
       "3 tablespoons flour",
-      "2 1/2 cups milk",
-      "200 g cheddar",
-      "50 g parmesan",
+      "2 1/2 cups warm milk",
+      "200 g cheddar, grated",
+      "50 g grated parmesan",
       "1/2 teaspoon mustard",
-      "salt",
-      "pepper"
+      "1/2 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1 pinch of nutmeg"
     ],
     "pasos": [
-      "Cook the macaroni in salted water until al dente and drain.",
-      "Melt the butter, add the flour and cook 1 minute.",
-      "Whisk in the milk gradually and cook until thick.",
-      "Remove from heat and stir in the grated cheeses and mustard. Season.",
-      "Toss with the pasta and serve. If you like, bake it 10 minutes with extra cheese on top."
+      "Boil the pasta in 3 liters water with the coarse salt for 1 minute less than the package says: it will finish in the sauce. Drain.",
+      "In a pot over medium heat, melt the butter and add the flour. Whisk 1 to 2 minutes, until bubbling and it smells like cookies, without coloring.",
+      "Add the warm milk little by little, whisking constantly so no lumps form. Cook 5 minutes, stirring, until it thickens and coats the spoon (a finger drawn across leaves a clear line).",
+      "Lower the heat to minimum and add the cheeses by handfuls, stirring until each melts before the next. If the sauce boils with the cheese, it splits and turns grainy.",
+      "Add the mustard, salt, pepper and nutmeg and taste.",
+      "Toss the pasta with the sauce and serve right away, creamy. To bake, put it in a dish, top with more cheese or breadcrumbs and bake at 200 °C 15 minutes, until golden."
     ],
-    "notas": "Grate the cheese yourself: pre-shredded cheese melts worse."
+    "notas": "Grate the cheese yourself: pre-shredded cheese has starch and melts worse. The mustard is not noticeable but boosts the cheese flavor. It thickens as it cools; reheat with a splash of milk. It keeps 3 days in the fridge."
   }
 }

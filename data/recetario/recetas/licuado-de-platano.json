@@ -17,36 +17,44 @@
   },
   "es": {
     "nombre": "Licuado de plátano",
-    "intro": "Plátano, leche, miel y canela batidos: cremoso y listo al momento.",
+    "intro": "Plátano licuado con leche fría, un toque de miel, canela y vainilla; el desayuno rápido de las fondas y los mercados.",
     "ingredientes": [
-      "2 plátanos",
-      "2 tazas de leche",
+      "2 plátanos maduros (con pintas cafés)",
+      "2 tazas de leche fría",
       "1 cucharada de miel",
-      "1/2 cucharadita de canela",
+      "1/4 de cucharadita de canela molida",
+      "1/2 cucharadita de vainilla",
+      "2 cucharadas de avena en hojuelas (opcional)",
       "4 cubos de hielo"
     ],
     "pasos": [
-      "Pela los plátanos y córtalos en trozos.",
-      "Licúa todo junto hasta que quede espumoso.",
-      "Sirve enseguida."
+      "Pela los plátanos y córtalos en trozos de 3 cm. Cuanto más maduros, más dulce y aromático queda el licuado.",
+      "Pon en la licuadora primero la leche y después el plátano, la miel, la canela, la vainilla y la avena, si la usas. Con el líquido abajo, las aspas giran sin atorarse.",
+      "Licúa a velocidad alta 30 a 40 segundos, hasta que no queden grumos de plátano y la mezcla esté lisa.",
+      "Añade el hielo y licúa 15 segundos más, hasta que esté frío y con espuma.",
+      "Prueba y ajusta: más miel si el plátano no era muy maduro, o un chorrito de leche si quedó muy espeso. Sirve enseguida, antes de que el plátano oscurezca."
     ],
-    "notas": "Con plátanos congelados queda más espeso, sin necesidad de hielo."
+    "notas": "Con plátanos congelados en rodajas queda espeso como malteada y no hace falta hielo: pélalos antes de congelarlos. No lo prepares con anticipación: en 20 minutos se pone café y pierde la espuma. Para un licuado más completo, añade 1 cucharada de crema de cacahuate."
   },
   "en": {
-    "nombre": "Banana smoothie",
-    "intro": "Banana, milk, honey and cinnamon blended: creamy and ready in a minute.",
+    "nombre": "Banana licuado (smoothie)",
+    "intro": "Banana blended with cold milk, a touch of honey, cinnamon and vanilla; the quick breakfast of Mexican diners and markets.",
     "ingredientes": [
-      "2 bananas",
-      "2 cups milk",
+      "2 ripe bananas (with brown spots)",
+      "2 cups cold milk",
       "1 tablespoon honey",
-      "1/2 teaspoon cinnamon",
+      "1/4 teaspoon ground cinnamon",
+      "1/2 teaspoon vanilla",
+      "2 tablespoons rolled oats (optional)",
       "4 ice cubes"
     ],
     "pasos": [
-      "Peel the bananas and cut them into pieces.",
-      "Blend everything together until frothy.",
-      "Serve right away."
+      "Peel the bananas and cut into 3 cm pieces. The riper they are, the sweeter and more fragrant the licuado.",
+      "Put the milk in the blender first, then the banana, honey, cinnamon, vanilla and oats, if using. With the liquid at the bottom, the blades spin without jamming.",
+      "Blend on high 30 to 40 seconds, until there are no lumps of banana and it is smooth.",
+      "Add the ice and blend 15 more seconds, until cold and frothy.",
+      "Taste and adjust: more honey if the banana was not very ripe, or a splash of milk if it is too thick. Serve right away, before the banana darkens."
     ],
-    "notas": "Frozen bananas make it thicker, no ice needed."
+    "notas": "With frozen banana slices it gets thick like a milkshake and needs no ice: peel them before freezing. Do not make it ahead: within 20 minutes it turns brown and loses its froth. For a more filling licuado, add 1 tablespoon peanut butter."
   }
 }

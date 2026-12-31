@@ -7,7 +7,7 @@
   ],
   "porciones": 6,
   "prep": 20,
-  "coccion": 120,
+  "coccion": 135,
   "imagen": "data/recetario/fotos/caldo-de-res.webp",
   "foto": {
     "autor": "Alejandro Pulido Flores",
@@ -16,56 +16,62 @@
   },
   "es": {
     "nombre": "Caldo de res",
-    "intro": "Caldo de chambarete con elote, calabacita, zanahoria y papa; reconfortante y completo.",
+    "intro": "Caldo de chambarete con hueso cocido despacio con elote, zanahoria, papa, calabacita y col; la sopa completa de los domingos.",
     "ingredientes": [
       "1 kg de chambarete de res con hueso",
-      "1/2 cebolla",
+      "3.5 litros de agua",
+      "1/2 cebolla blanca",
       "3 dientes de ajo",
       "2 hojas de laurel",
-      "2 elotes",
-      "2 zanahorias",
-      "2 papas",
-      "2 calabacitas",
-      "1/4 de col",
-      "1 jitomate",
-      "sal",
+      "1 cucharada de sal",
+      "2 elotes cortados en trozos de 4 cm",
+      "2 zanahorias en trozos",
+      "2 papas en cuartos",
+      "2 calabacitas en trozos",
+      "1/4 de col en gajos",
+      "1 jitomate en cuartos",
       "1/2 taza de cilantro picado",
-      "2 limones"
+      "1/4 de cebolla blanca picada fina para servir",
+      "2 limones en cuartos"
     ],
     "pasos": [
-      "Pon la carne en una olla grande con agua, la cebolla, el ajo, el laurel y sal; hierve y retira la espuma.",
-      "Cocina a fuego bajo 1 hora y media, hasta que la carne esté suave.",
-      "Añade los elotes en trozos, las zanahorias y las papas, y cocina 15 minutos.",
-      "Agrega las calabacitas, la col y el jitomate en trozos y cocina 10 minutos más.",
-      "Sirve con cilantro, limón y tortillas o arroz rojo."
+      "Pon la carne en una olla grande con el agua fría. Calienta a fuego alto y, conforme se acerque al hervor, retira con una cuchara la espuma gris que sube; así el caldo queda claro.",
+      "Cuando ya no salga espuma, añade la cebolla, el ajo, el laurel y la sal. Baja a fuego bajo, tapa a medias y cocina 1 1/2 a 2 horas, con un hervor muy suave, hasta que la carne se deshaga al picarla con un tenedor.",
+      "Añade los elotes, las zanahorias y las papas, y cocina 15 minutos.",
+      "Agrega las calabacitas, la col y el jitomate, y cocina 10 minutos más, hasta que todas las verduras estén suaves pero enteras.",
+      "Prueba de sal y saca el laurel. Si quieres, corta la carne en trozos y quita los huesos.",
+      "Sirve en platos hondos con carne y verduras de todo, y en la mesa cilantro, cebolla, limón, tortillas, salsa y arroz rojo."
     ],
-    "notas": "En olla exprés, 40 minutos para la carne."
+    "notas": "Un hervor fuerte enturbia el caldo y endurece la carne. Se conserva 4 días en la nevera; la grasa que se solidifica arriba se puede retirar. En olla exprés, la carne tarda 40 minutos desde que suena la válvula. Con un chile guajillo licuado con el jitomate queda un caldo rojo norteño."
   },
   "en": {
     "nombre": "Mexican beef soup",
-    "intro": "Beef shank broth with corn, zucchini, carrot and potato; comforting and complete.",
+    "intro": "Bone-in beef shank simmered slowly with corn, carrot, potato, zucchini and cabbage; the complete Sunday soup.",
     "ingredientes": [
       "1 kg bone-in beef shank",
-      "1/2 onion",
+      "3.5 liters water",
+      "1/2 white onion",
       "3 garlic cloves",
       "2 bay leaves",
-      "2 ears of corn",
-      "2 carrots",
-      "2 potatoes",
-      "2 zucchini",
-      "1/4 cabbage",
-      "1 tomato",
-      "salt",
+      "1 tablespoon salt",
+      "2 ears of corn, cut into 4 cm pieces",
+      "2 carrots, in chunks",
+      "2 potatoes, quartered",
+      "2 Mexican zucchini, in chunks",
+      "1/4 cabbage, in wedges",
+      "1 tomato, quartered",
       "1/2 cup chopped cilantro",
-      "2 limes"
+      "1/4 white onion, finely chopped, for serving",
+      "2 limes, quartered"
     ],
     "pasos": [
-      "Put the beef in a large pot with water, the onion, garlic, bay leaves and salt; bring to a boil and skim.",
-      "Simmer on low for 1 1/2 hours, until the beef is tender.",
-      "Add the corn in chunks, the carrots and potatoes, and cook 15 minutes.",
-      "Add the zucchini, cabbage and tomato in chunks and cook 10 more minutes.",
-      "Serve with cilantro, lime and tortillas or red rice."
+      "Put the meat in a large pot with the cold water. Heat over high heat and, as it nears a boil, skim off the gray foam that rises; this keeps the broth clear.",
+      "When no more foam appears, add the onion, garlic, bay leaves and salt. Lower to low heat, half cover and cook 1 1/2 to 2 hours at a very gentle simmer, until the meat falls apart when pierced with a fork.",
+      "Add the corn, carrots and potatoes and cook 15 minutes.",
+      "Add the zucchini, cabbage and tomato and cook 10 more minutes, until all the vegetables are tender but whole.",
+      "Taste for salt and remove the bay leaves. If you like, cut the meat into pieces and discard the bones.",
+      "Serve in deep bowls with meat and some of every vegetable, with cilantro, onion, lime, tortillas, salsa and red rice at the table."
     ],
-    "notas": "In a pressure cooker, 40 minutes for the beef."
+    "notas": "A hard boil clouds the broth and toughens the meat. It keeps 4 days in the fridge; the fat that solidifies on top can be removed. In a pressure cooker the meat takes 40 minutes once the valve hisses. Blend a guajillo chile with the tomato for a red northern-style broth."
   }
 }

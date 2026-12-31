@@ -16,46 +16,56 @@
   },
   "es": {
     "nombre": "Hummus con verduras",
-    "intro": "Crema de garbanzo con tahini y limón para mojar bastones de zanahoria y pepino.",
+    "intro": "Puré cremoso de garbanzo con tahini, limón, ajo y aceite de oliva, servido con bastones de verdura; el clásico de Medio Oriente para compartir.",
     "ingredientes": [
-      "400 g de garbanzos cocidos",
+      "400 g de garbanzos cocidos (1 lata grande), escurridos",
+      "1/4 de taza del líquido de los garbanzos o agua fría",
       "3 cucharadas de tahini",
-      "1 limón",
-      "1 diente de ajo",
+      "3 cucharadas de jugo de limón",
+      "1 diente de ajo pequeño",
+      "1/2 cucharadita de comino molido",
+      "3/4 de cucharadita de sal",
       "3 cucharadas de aceite de oliva",
-      "1/2 cucharadita de comino",
-      "sal",
-      "2 zanahorias",
-      "1 pepino"
+      "1 pizca de páprika",
+      "2 zanahorias en bastones",
+      "1 pepino en bastones",
+      "2 ramas de apio en bastones"
     ],
     "pasos": [
-      "Escurre los garbanzos y guarda un poco del líquido.",
-      "Tritura los garbanzos con el tahini, el jugo del limón, el ajo, el comino y sal.",
-      "Añade el aceite y un chorrito del líquido hasta que quede una crema lisa.",
-      "Corta las zanahorias y el pepino en bastones y sírvelos con el hummus."
+      "Para un hummus más liso, quita la piel de los garbanzos frotándolos entre las manos en un tazón con agua: las pieles flotan y se retiran. Tarda 5 minutos y vale la pena.",
+      "Licúa en el procesador el tahini con el limón 1 minuto, hasta que se vea blanco y espeso.",
+      "Añade los garbanzos, el ajo, el comino, la sal y 1 cucharada del aceite, y procesa 2 minutos, raspando las paredes.",
+      "Con el procesador en marcha, añade el líquido de los garbanzos poco a poco, hasta que esté muy cremoso y se sostenga en la cuchara. Procesa 1 minuto más: cuanto más tiempo, más suave.",
+      "Prueba y ajusta de sal, limón o ajo. Pásalo a un plato y haz un surco con el dorso de la cuchara.",
+      "Rellena el surco con el resto del aceite, espolvorea la páprika y sirve con las verduras y pan pita."
     ],
-    "notas": "Se conserva 4 días en la nevera, tapado."
+    "notas": "Revuelve bien el tahini en su frasco antes de medirlo: el aceite se separa. Se conserva 5 días en la nevera, tapado; se espesa en frío, así que afloja con un poco de agua. Con pimiento rojo asado o betabel cocido al licuar se hacen versiones de color."
   },
   "en": {
     "nombre": "Hummus with vegetables",
-    "intro": "Creamy chickpea dip with tahini and lemon for carrot and cucumber sticks.",
+    "intro": "A creamy chickpea purée with tahini, lemon, garlic and olive oil, served with vegetable sticks; the Middle Eastern classic for sharing.",
     "ingredientes": [
-      "400 g cooked chickpeas",
+      "400 g cooked chickpeas (1 large can), drained",
+      "1/4 cup chickpea liquid or cold water",
       "3 tablespoons tahini",
-      "1 lemon",
-      "1 garlic clove",
+      "3 tablespoons lime juice",
+      "1 small garlic clove",
+      "1/2 teaspoon ground cumin",
+      "3/4 teaspoon salt",
       "3 tablespoons olive oil",
-      "1/2 teaspoon cumin",
-      "salt",
-      "2 carrots",
-      "1 cucumber"
+      "1 pinch of paprika",
+      "2 carrots, in sticks",
+      "1 cucumber, in sticks",
+      "2 celery stalks, in sticks"
     ],
     "pasos": [
-      "Drain the chickpeas, saving a little of the liquid.",
-      "Blend the chickpeas with the tahini, lemon juice, garlic, cumin and salt.",
-      "Add the oil and a splash of the liquid until smooth and creamy.",
-      "Cut the carrots and cucumber into sticks and serve with the hummus."
+      "For a smoother hummus, remove the chickpea skins by rubbing them between your hands in a bowl of water: the skins float and can be skimmed off. It takes 5 minutes and is worth it.",
+      "In the food processor, blend the tahini with the lime 1 minute, until white and thick.",
+      "Add the chickpeas, garlic, cumin, salt and 1 tablespoon of the oil and process 2 minutes, scraping the sides.",
+      "With the processor running, add the chickpea liquid little by little, until very creamy and it holds on a spoon. Process 1 more minute: the longer, the smoother.",
+      "Taste and adjust salt, lime or garlic. Spread on a plate and make a swirl with the back of a spoon.",
+      "Fill the swirl with the rest of the oil, dust with paprika and serve with the vegetables and pita."
     ],
-    "notas": "Keeps 4 days in the fridge, covered."
+    "notas": "Stir the tahini well in its jar before measuring: the oil separates. It keeps 5 days in the fridge, covered; it thickens when cold, so loosen with a little water. Blend in roasted red pepper or cooked beet for colored versions."
   }
 }

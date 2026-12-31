@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 5,
+  "coccion": 8,
   "imagen": "data/recetario/fotos/gambas-al-ajillo.webp",
   "foto": {
     "autor": "Banej",
@@ -16,42 +16,50 @@
   },
   "es": {
     "nombre": "Gambas al ajillo",
-    "intro": "Camarones cocinados en segundos en aceite de oliva con mucho ajo y guindilla.",
+    "intro": "Camarones cocinados en aceite de oliva con mucho ajo laminado y guindilla, servidos chisporroteando en su cazuela con pan; la tapa clásica de España.",
     "ingredientes": [
-      "500 g de camarones",
-      "6 dientes de ajo",
-      "1 chile de árbol",
+      "500 g de camarones medianos pelados, con cola",
+      "1/2 cucharadita de sal",
       "1/2 taza de aceite de oliva",
-      "1 manojo de perejil",
-      "sal",
-      "pan"
+      "6 dientes de ajo en láminas finas",
+      "1 chile de árbol seco (o guindilla) en aros",
+      "2 cucharadas de vino blanco o jerez (opcional)",
+      "2 cucharadas de perejil picado",
+      "1 cucharada de jugo de limón",
+      "1 barra de pan"
     ],
     "pasos": [
-      "Pela los camarones, dejando la cola si quieres, y sálalos.",
-      "Calienta el aceite en una cazuela de barro o sartén con el ajo laminado y el chile, a fuego medio, hasta que el ajo empiece a dorarse.",
-      "Añade los camarones y cocina 1 o 2 minutos, hasta que se pongan rosados.",
-      "Espolvorea perejil picado y sirve en la misma cazuela con pan para mojar."
+      "Seca bien los camarones con papel y sálalos. Déjalos a temperatura ambiente 10 minutos: fríos, enfrían el aceite y sueltan agua.",
+      "En una cazuela de barro o sartén pequeña, calienta el aceite con el ajo a fuego medio-bajo, partiendo de frío. Cocina 2 a 3 minutos, hasta que el ajo esté dorado claro. Si se dora oscuro, amarga: retíralo antes.",
+      "Añade el chile y sube a fuego medio-alto 20 segundos.",
+      "Agrega los camarones en una sola capa y cocínalos 1 minuto por lado, hasta que estén rosados y formen una C. Si se cierran en O, se pasaron.",
+      "Añade el vino, deja que chisporrotee 30 segundos y apaga. Espolvorea el perejil y el limón.",
+      "Sirve de inmediato en la misma cazuela, todavía burbujeando, con pan para mojar el aceite."
     ],
-    "notas": "No los cocines de más o se ponen duros."
+    "notas": "El aceite es parte del plato: usa uno bueno y no escatimes. En España se hacen con gambas crudas, peladas en el momento; las cabezas, fritas un minuto antes en el aceite, le dan mucho sabor. No se guardan: el camarón recalentado se pone gomoso."
   },
   "en": {
     "nombre": "Garlic shrimp",
-    "intro": "Shrimp cooked in seconds in olive oil with plenty of garlic and chili.",
+    "intro": "Shrimp cooked in olive oil with lots of sliced garlic and chile, served sizzling in their dish with bread; the classic Spanish tapa.",
     "ingredientes": [
-      "500 g shrimp",
-      "6 garlic cloves",
-      "1 arbol chile",
+      "500 g medium shrimp, peeled, tails on",
+      "1/2 teaspoon salt",
       "1/2 cup olive oil",
-      "1 bunch parsley",
-      "salt",
-      "bread"
+      "6 garlic cloves, thinly sliced",
+      "1 dried árbol chile (or guindilla), in rings",
+      "2 tablespoons white wine or sherry (optional)",
+      "2 tablespoons chopped parsley",
+      "1 tablespoon lime juice",
+      "1 loaf of bread"
     ],
     "pasos": [
-      "Peel the shrimp, leaving the tails on if you like, and salt them.",
-      "Heat the oil in a clay dish or skillet with the sliced garlic and chili over medium heat until the garlic starts to turn golden.",
-      "Add the shrimp and cook 1 or 2 minutes, until pink.",
-      "Sprinkle with chopped parsley and serve in the same dish with bread for dipping."
+      "Pat the shrimp very dry and salt them. Leave at room temperature 10 minutes: cold, they cool the oil and release water.",
+      "In a clay dish or small skillet, heat the oil with the garlic over medium-low heat, starting cold. Cook 2 to 3 minutes, until the garlic is light golden. If it browns dark, it is bitter: take it off sooner.",
+      "Add the chile and raise to medium-high 20 seconds.",
+      "Add the shrimp in a single layer and cook 1 minute per side, until pink and curled into a C. If they close into an O, they are overcooked.",
+      "Add the wine, let it sizzle 30 seconds and turn off. Sprinkle with parsley and lime.",
+      "Serve at once in the same dish, still bubbling, with bread to dip in the oil."
     ],
-    "notas": "Don't overcook them or they turn rubbery."
+    "notas": "The oil is part of the dish: use a good one and do not skimp. In Spain they use raw prawns peeled just before; the heads, fried a minute in the oil first, add lots of flavor. They do not keep: reheated shrimp turn rubbery."
   }
 }

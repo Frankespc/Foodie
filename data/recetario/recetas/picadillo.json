@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/picadillo.webp",
   "foto": {
     "autor": "El Mono Español",
@@ -17,50 +17,58 @@
   },
   "es": {
     "nombre": "Picadillo",
-    "intro": "Carne molida guisada con papa, zanahoria y jitomate; sencillo, rendidor y de todos los días.",
+    "intro": "Carne molida guisada con jitomate, papa, zanahoria y chícharos; el guisado casero de todos los días, para tacos, tostadas o con arroz.",
     "ingredientes": [
       "500 g de carne molida de res",
-      "2 papas",
+      "1 cucharadita de sal para la carne",
+      "1/4 de cucharadita de pimienta",
+      "2 papas medianas (unos 300 g)",
       "2 zanahorias",
-      "3 jitomates",
-      "1/4 de cebolla",
-      "1 diente de ajo",
       "1/2 taza de chícharos",
+      "3 jitomates maduros",
+      "1/4 de cebolla blanca",
+      "1 diente de ajo",
+      "1/2 taza de agua",
       "2 cucharadas de aceite",
-      "sal",
-      "pimienta"
+      "1/2 cucharadita de sal para la salsa",
+      "1/4 de cucharadita de comino molido"
     ],
     "pasos": [
-      "Corta las papas y las zanahorias en cubos pequeños.",
-      "Licúa los jitomates con la cebolla y el ajo.",
-      "Dora la carne en el aceite, deshaciéndola con una cuchara.",
-      "Añade la salsa, las papas, las zanahorias, los chícharos, sal y pimienta.",
-      "Tapa y cocina 20 minutos a fuego bajo, hasta que las verduras estén suaves."
+      "Pela las papas y las zanahorias y córtalas en cubos de 1 cm, del mismo tamaño para que se cuezan parejo.",
+      "Licúa los jitomates con la cebolla, el ajo, el agua, la sal y el comino hasta que esté terso.",
+      "Calienta el aceite en una cazuela amplia a fuego medio-alto. Añade la carne, sazónala con la sal y la pimienta y déjala 2 minutos sin mover para que se dore; luego deshazla con la pala y cocina 5 minutos más, hasta que ya no esté rosada y empiece a dorarse.",
+      "Añade la papa y la zanahoria y cocina 2 minutos, moviendo.",
+      "Vierte la salsa y los chícharos, mezcla, tapa y cocina a fuego bajo 18 a 20 minutos, moviendo de vez en cuando, hasta que la papa y la zanahoria estén suaves al picarlas con un tenedor. Si se seca antes, añade 1/4 de taza de agua.",
+      "Destapa y cocina 3 minutos más si quedó caldoso: debe quedar jugoso, sin caldo suelto. Prueba de sal y sirve con arroz y tortillas."
     ],
-    "notas": "Sirve con arroz, en tacos o para rellenar chiles."
+    "notas": "Si la carne suelta mucha grasa al dorarse, retira un poco antes de añadir las verduras. Con chícharos y zanahoria congelados, añádelos a los 10 minutos. Se conserva 4 días en la nevera y 3 meses congelado. Con pasas, aceitunas y almendras es el picadillo de fiesta para chiles rellenos."
   },
   "en": {
     "nombre": "Picadillo",
-    "intro": "Ground beef stewed with potato, carrot and tomato; simple, filling, everyday food.",
+    "intro": "Ground beef stewed with tomato, potato, carrot and peas; the everyday home-style stew for tacos, tostadas or with rice.",
     "ingredientes": [
       "500 g ground beef",
-      "2 potatoes",
+      "1 teaspoon salt for the meat",
+      "1/4 teaspoon pepper",
+      "2 medium potatoes (about 300 g)",
       "2 carrots",
-      "3 tomatoes",
-      "1/4 onion",
-      "1 garlic clove",
       "1/2 cup peas",
+      "3 ripe tomatoes",
+      "1/4 white onion",
+      "1 garlic clove",
+      "1/2 cup water",
       "2 tablespoons oil",
-      "salt",
-      "pepper"
+      "1/2 teaspoon salt for the sauce",
+      "1/4 teaspoon ground cumin"
     ],
     "pasos": [
-      "Cut the potatoes and carrots into small cubes.",
-      "Blend the tomatoes with the onion and garlic.",
-      "Brown the beef in the oil, breaking it up with a spoon.",
-      "Add the sauce, potatoes, carrots, peas, salt and pepper.",
-      "Cover and cook 20 minutes on low, until the vegetables are tender."
+      "Peel the potatoes and carrots and cut into 1 cm cubes, all the same size so they cook evenly.",
+      "Blend the tomatoes with the onion, garlic, water, salt and cumin until smooth.",
+      "Heat the oil in a wide pot over medium-high heat. Add the meat, season with the salt and pepper and leave it 2 minutes without stirring to brown; then break it up with the spatula and cook 5 more minutes, until no longer pink and starting to brown.",
+      "Add the potato and carrot and cook 2 minutes, stirring.",
+      "Pour in the sauce and the peas, stir, cover and cook over low heat 18 to 20 minutes, stirring now and then, until the potato and carrot are tender when pierced with a fork. If it dries out sooner, add 1/4 cup water.",
+      "Uncover and cook 3 more minutes if it is soupy: it should be juicy with no loose liquid. Taste for salt and serve with rice and tortillas."
     ],
-    "notas": "Serve with rice, in tacos or to stuff chiles."
+    "notas": "If the meat releases a lot of fat as it browns, spoon some off before adding the vegetables. With frozen peas and carrots, add them after 10 minutes. It keeps 4 days in the fridge and 3 months frozen. With raisins, olives and almonds it becomes festive picadillo for stuffed chiles."
   }
 }

@@ -6,7 +6,7 @@
     "snack"
   ],
   "porciones": 4,
-  "prep": 10,
+  "prep": 15,
   "coccion": 0,
   "imagen": "data/recetario/fotos/fruta-con-chile.webp",
   "foto": {
@@ -16,38 +16,46 @@
   },
   "es": {
     "nombre": "Fruta con chile y limón",
-    "intro": "Mango, pepino y jícama con limón y chile en polvo, como en los puestos de la calle.",
+    "intro": "Bastones de mango, pepino y jícama con limón, chile en polvo y sal; el snack de los carritos de fruta en las esquinas.",
     "ingredientes": [
-      "1 mango",
+      "1 mango firme pero maduro",
       "1 pepino",
-      "1/2 jícama",
-      "2 limones",
-      "2 cucharaditas de chile en polvo",
-      "sal"
+      "1/2 jícama mediana (unos 400 g)",
+      "1 taza de sandía o piña en bastones (opcional)",
+      "3 limones",
+      "2 cucharaditas de chile en polvo con limón (tipo Tajín)",
+      "1/4 de cucharadita de sal",
+      "2 cucharadas de chamoy (opcional)"
     ],
     "pasos": [
-      "Pela la fruta y la verdura y córtalas en bastones.",
-      "Acomódalas en vasos o en un plato.",
-      "Exprime el limón por encima y espolvorea el chile en polvo y un poco de sal."
+      "Lava el pepino y pélalo a rayas, dejando tiras de cáscara para que tenga color y quede crujiente. Corta los extremos, pártelo a lo largo en cuartos y quítale las semillas si son grandes.",
+      "Pela la jícama con un cuchillo, quitando también la capa fibrosa bajo la cáscara, y córtala en bastones de 1 cm de grueso y unos 10 cm de largo. Corta el pepino del mismo tamaño.",
+      "Pela el mango y corta la pulpa en bastones a los lados del hueso. Si está muy maduro y se deshace, córtalo en cubos.",
+      "Acomoda los bastones de pie en vasos o en un plato. Exprime los limones por encima justo antes de servir.",
+      "Espolvorea la sal y el chile en polvo, y si quieres, añade un chorrito de chamoy. Sirve de inmediato, antes de que la fruta suelte agua."
     ],
-    "notas": "También va bien con sandía, piña o naranja."
+    "notas": "La jícama y el pepino se pueden cortar con 1 día de anticipación y guardar en la nevera en agua fría, para que sigan crujientes; el mango, córtalo al momento. El chile en polvo para fruta no pica mucho: lleva chile suave, sal y limón deshidratado. Va muy bien con naranja, piña y pepino solo."
   },
   "en": {
     "nombre": "Fruit with chile and lime",
-    "intro": "Mango, cucumber and jicama with lime and chili powder, like at Mexican street stands.",
+    "intro": "Sticks of mango, cucumber and jicama with lime, chili powder and salt; the snack of Mexican street-corner fruit carts.",
     "ingredientes": [
-      "1 mango",
+      "1 firm but ripe mango",
       "1 cucumber",
-      "1/2 jicama",
-      "2 limes",
-      "2 teaspoons chili powder",
-      "salt"
+      "1/2 medium jicama (about 400 g)",
+      "1 cup watermelon or pineapple sticks (optional)",
+      "3 limes",
+      "2 teaspoons chili-lime seasoning (Tajín type)",
+      "1/4 teaspoon salt",
+      "2 tablespoons chamoy (optional)"
     ],
     "pasos": [
-      "Peel the fruit and vegetables and cut them into sticks.",
-      "Arrange them in cups or on a plate.",
-      "Squeeze the lime over and sprinkle with chili powder and a little salt."
+      "Wash the cucumber and peel it in stripes, leaving strips of skin for color and crunch. Trim the ends, quarter it lengthwise and remove the seeds if large.",
+      "Peel the jicama with a knife, also removing the fibrous layer under the skin, and cut into sticks 1 cm thick and about 10 cm long. Cut the cucumber the same size.",
+      "Peel the mango and cut the flesh into sticks along the sides of the pit. If it is very ripe and falls apart, cut it into cubes.",
+      "Stand the sticks up in cups or arrange on a plate. Squeeze the limes over just before serving.",
+      "Sprinkle with the salt and chili seasoning and, if you like, add a drizzle of chamoy. Serve right away, before the fruit releases water."
     ],
-    "notas": "Watermelon, pineapple or orange work well too."
+    "notas": "Jicama and cucumber can be cut 1 day ahead and kept in cold water in the fridge to stay crisp; cut the mango at the last moment. Chili-lime seasoning is barely hot: it is mild chile, salt and dried lime. It is also great with orange, pineapple or plain cucumber."
   }
 }

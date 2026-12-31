@@ -7,7 +7,7 @@
   ],
   "porciones": 2,
   "prep": 10,
-  "coccion": 10,
+  "coccion": 15,
   "imagen": "data/recetario/fotos/huevos-divorciados.webp",
   "foto": {
     "autor": "Lunita28mx",
@@ -16,46 +16,52 @@
   },
   "es": {
     "nombre": "Huevos divorciados",
-    "intro": "Dos huevos estrellados, uno con salsa roja y otro con salsa verde, separados por frijoles.",
+    "intro": "Dos huevos estrellados sobre tortillas, uno con salsa roja y otro con salsa verde, separados por frijoles; el desayuno de fonda.",
     "ingredientes": [
       "4 huevos",
       "4 tortillas de maíz",
       "1/2 taza de salsa roja",
       "1/2 taza de salsa verde",
       "1 taza de frijoles refritos",
-      "2 cucharadas de aceite",
-      "sal",
-      "50 g de queso fresco"
+      "3 cucharadas de aceite",
+      "1/4 de cucharadita de sal",
+      "50 g de queso fresco desmoronado",
+      "2 cucharadas de cebolla picada fina",
+      "2 ramas de cilantro picado"
     ],
     "pasos": [
-      "Calienta los frijoles y las dos salsas por separado.",
-      "Pasa las tortillas por aceite caliente y acomoda dos en cada plato.",
-      "Fríe los huevos estrellados con sal.",
+      "Calienta las dos salsas en ollitas separadas a fuego bajo 5 minutos, hasta que hiervan suave. Calienta los frijoles con un chorrito de agua para que queden untables.",
+      "Calienta 2 cucharadas del aceite en una sartén a fuego medio. Pasa cada tortilla 10 segundos por lado, solo para que se suavice sin ponerse crujiente. Escúrrelas y acomoda dos en cada plato, un poco encimadas.",
+      "En la misma sartén, añade el aceite restante. Casca los huevos y fríelos a fuego medio-bajo 3 a 4 minutos, echándoles aceite caliente por encima con una cuchara, hasta que la clara esté cuajada y blanca y la yema siga líquida. Sálalos.",
       "Pon un huevo sobre cada tortilla.",
-      "Baña uno con salsa roja y otro con salsa verde, pon frijoles en medio y espolvorea el queso."
+      "Baña un huevo con salsa roja y el otro con salsa verde, sin cubrir del todo la yema. Pon una línea de frijoles en medio para separarlos.",
+      "Espolvorea queso, cebolla y cilantro y sirve enseguida."
     ],
-    "notas": "Acompaña con chilaquiles o papas fritas."
+    "notas": "La gracia está en que cada huevo tenga su salsa: no mezcles. Con chilaquiles en lugar de tortillas se convierten en un desayuno más contundente. Si quieres la yema cocida, tapa la sartén el último minuto. Las salsas se pueden hacer con 3 días de anticipación."
   },
   "en": {
     "nombre": "Huevos divorciados (divorced eggs)",
-    "intro": "Two fried eggs, one with red salsa and one with green, separated by beans.",
+    "intro": "Two fried eggs on tortillas, one with red salsa and one with green, separated by beans; the diner breakfast.",
     "ingredientes": [
       "4 eggs",
       "4 corn tortillas",
       "1/2 cup red salsa",
       "1/2 cup green salsa",
       "1 cup refried beans",
-      "2 tablespoons oil",
-      "salt",
-      "50 g queso fresco"
+      "3 tablespoons oil",
+      "1/4 teaspoon salt",
+      "50 g queso fresco, crumbled",
+      "2 tablespoons finely chopped onion",
+      "2 cilantro sprigs, chopped"
     ],
     "pasos": [
-      "Warm the beans and both salsas separately.",
-      "Dip the tortillas in hot oil and place two on each plate.",
-      "Fry the eggs sunny side up with salt.",
-      "Place one egg on each tortilla.",
-      "Cover one with red salsa and the other with green, put beans in between and sprinkle with cheese."
+      "Heat the two salsas in separate small pots over low heat 5 minutes, until gently simmering. Warm the beans with a splash of water so they are spreadable.",
+      "Heat 2 tablespoons of the oil in a skillet over medium heat. Pass each tortilla through 10 seconds per side, just to soften without getting crisp. Drain and place two on each plate, slightly overlapping.",
+      "In the same skillet, add the remaining oil. Crack in the eggs and fry over medium-low heat 3 to 4 minutes, spooning hot oil over the top, until the whites are set and white and the yolks are still runny. Salt them.",
+      "Place an egg on each tortilla.",
+      "Cover one egg with red salsa and the other with green, without fully covering the yolk. Spoon a line of beans between them to keep them apart.",
+      "Sprinkle with cheese, onion and cilantro and serve right away."
     ],
-    "notas": "Serve with chilaquiles or fried potatoes."
+    "notas": "The point is that each egg gets its own salsa: do not mix. Over chilaquiles instead of tortillas they become a heartier breakfast. For a set yolk, cover the skillet for the last minute. The salsas can be made 3 days ahead."
   }
 }

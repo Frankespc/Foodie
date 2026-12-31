@@ -15,48 +15,53 @@
     "licencia": "CC BY-SA 4.0",
     "fuente": "https://commons.wikimedia.org/wiki/File:Tamales_Mexicanos_sweet_corn_tamales_05.jpg"
   },
+  "reposo": 10,
   "es": {
     "nombre": "Tamales verdes de pollo",
-    "intro": "Masa de maíz batida con manteca, rellena de pollo en salsa verde y cocida al vapor en hojas de maíz.",
+    "intro": "Masa de maíz batida con manteca hasta quedar esponjosa, rellena de pollo en salsa verde, envuelta en hoja de maíz y cocida al vapor.",
     "ingredientes": [
-      "500 g de masa de maíz para tamales",
-      "150 g de manteca de cerdo",
+      "16 hojas de maíz secas",
+      "150 g de manteca de cerdo a temperatura ambiente",
+      "500 g de masa de maíz fresca para tamales",
       "1 cucharadita de polvo para hornear",
-      "1 taza de caldo de pollo",
-      "sal",
+      "1 1/4 cucharaditas de sal",
+      "1 taza de caldo de pollo tibio",
       "2 tazas de pollo cocido y deshebrado",
-      "1 1/2 tazas de salsa verde",
-      "16 hojas de maíz"
+      "1 1/2 tazas de salsa verde cocida",
+      "1/4 de cucharadita de sal para el relleno"
     ],
     "pasos": [
-      "Remoja las hojas de maíz en agua caliente 30 minutos.",
-      "Bate la manteca hasta que esté esponjosa; añade la masa, el polvo para hornear, sal y el caldo poco a poco, y bate 10 minutos.",
-      "Mezcla el pollo con la salsa verde.",
-      "Unta una capa de masa en cada hoja, pon pollo en el centro y dobla.",
-      "Acomoda los tamales de pie en una vaporera y cocina tapados 1 hora y cuarto, hasta que la masa se despegue de la hoja."
+      "Remoja las hojas de maíz en agua caliente 30 minutos, hasta que estén flexibles. Escúrrelas y sécalas con un trapo.",
+      "Mezcla el pollo con la salsa verde y la sal del relleno. Debe quedar jugoso pero no caldoso, o el tamal se humedece.",
+      "Bate la manteca con batidora 3 a 5 minutos, hasta que esté blanca y esponjosa. Añade la masa en partes, el polvo para hornear y la sal, alternando con el caldo, y bate 5 minutos más. Está lista cuando una bolita de masa flota en un vaso de agua fría; si se hunde, bate más.",
+      "Unta 2 cucharadas de masa en el centro de cada hoja, por el lado liso, en una capa de 5 mm. Pon 1 cucharada de relleno en el centro, dobla los lados para que la masa cubra el relleno y dobla la punta hacia abajo.",
+      "Pon agua en una vaporera sin que toque la rejilla y una moneda en el fondo (si deja de sonar, falta agua). Acomoda los tamales parados, con el doblez abajo, cúbrelos con hojas sobrantes y un trapo, y tapa.",
+      "Cocina a fuego medio 1 hora y 15 minutos. Están listos cuando la masa se despega sola de la hoja. Deja reposar 10 minutos fuera del fuego antes de servir para que se asienten."
     ],
-    "notas": "Una bolita de masa que flota en agua indica que ya está bien batida."
+    "notas": "La masa batida con aire es lo que hace tamales esponjosos: no te saltes la prueba del vaso. Con harina de maíz para tamales, mezcla 3 tazas de harina con 2 1/2 tazas de caldo tibio antes de batirla con la manteca. Se conservan 5 días en la nevera y 3 meses congelados; recaliéntalos al vapor 15 minutos."
   },
   "en": {
     "nombre": "Green chicken tamales",
-    "intro": "Corn masa whipped with lard, filled with chicken in green salsa and steamed in corn husks.",
+    "intro": "Corn masa whipped with lard until fluffy, filled with chicken in salsa verde, wrapped in corn husk and steamed.",
     "ingredientes": [
-      "500 g corn masa for tamales",
-      "150 g lard",
+      "16 dried corn husks",
+      "150 g lard at room temperature",
+      "500 g fresh corn masa for tamales",
       "1 teaspoon baking powder",
-      "1 cup chicken broth",
-      "salt",
+      "1 1/4 teaspoons salt",
+      "1 cup warm chicken broth",
       "2 cups cooked shredded chicken",
-      "1 1/2 cups green salsa",
-      "16 corn husks"
+      "1 1/2 cups cooked salsa verde",
+      "1/4 teaspoon salt for the filling"
     ],
     "pasos": [
-      "Soak the corn husks in hot water for 30 minutes.",
-      "Beat the lard until fluffy; add the masa, baking powder, salt and the broth little by little, and beat for 10 minutes.",
-      "Mix the chicken with the green salsa.",
-      "Spread a layer of masa on each husk, add chicken in the center and fold.",
-      "Stand the tamales upright in a steamer and cook covered for 1 1/4 hours, until the masa pulls away from the husk."
+      "Soak the husks in hot water 30 minutes, until pliable. Drain and pat dry with a towel.",
+      "Mix the chicken with the salsa verde and the filling salt. It should be juicy but not runny, or the tamale gets soggy.",
+      "Beat the lard with a mixer 3 to 5 minutes, until white and fluffy. Add the masa in parts, the baking powder and salt, alternating with the broth, and beat 5 more minutes. It is ready when a small ball of masa floats in a glass of cold water; if it sinks, beat more.",
+      "Spread 2 tablespoons masa in the center of each husk, on the smooth side, in a 5 mm layer. Put 1 tablespoon filling in the center, fold the sides so the masa covers the filling and fold the tip down.",
+      "Put water in a steamer below the rack and a coin in the bottom (if it stops rattling, add water). Stand the tamales upright, folded end down, cover with spare husks and a towel, and put on the lid.",
+      "Steam over medium heat 1 hour 15 minutes. They are ready when the masa comes away from the husk by itself. Rest 10 minutes off the heat before serving so they set."
     ],
-    "notas": "A small ball of masa that floats in water means it is beaten enough."
+    "notas": "Masa whipped with air is what makes tamales fluffy: do not skip the water test. With masa harina for tamales, mix 3 cups with 2 1/2 cups warm broth before beating with the lard. They keep 5 days in the fridge and 3 months frozen; reheat by steaming 15 minutes."
   }
 }

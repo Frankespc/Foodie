@@ -16,58 +16,62 @@
   },
   "es": {
     "nombre": "Carne en su jugo",
-    "intro": "Bistec picado en un caldo de tomate verde con frijoles y tocino; el clásico de Guadalajara.",
+    "intro": "Trocitos de res y tocino en un caldo de tomate verde con frijoles bayos, servido con cebolla, rábano y limón; el clásico de Guadalajara.",
     "ingredientes": [
-      "600 g de bistec de res",
-      "150 g de tocino",
+      "600 g de bistec de res (sirloin o aguayón) en trocitos de 1 cm",
+      "1 cucharadita de sal para la carne",
+      "1/2 cucharadita de pimienta",
+      "150 g de tocino picado",
       "4 tomates verdes",
       "2 chiles serranos",
       "1/2 cebolla",
       "2 dientes de ajo",
       "1/2 taza de cilantro",
-      "2 tazas de frijoles bayos cocidos con su caldo",
       "3 tazas de caldo de res",
-      "sal",
-      "pimienta",
-      "1 cebolla morada",
-      "4 rábanos",
-      "2 limones"
+      "1/2 cucharadita de sal para el caldo",
+      "2 tazas de frijoles bayos cocidos con su caldo",
+      "1 cebolla morada picada",
+      "4 rábanos en rodajas",
+      "2 limones en cuartos"
     ],
     "pasos": [
-      "Corta la carne en trozos pequeños y salpimiéntala.",
-      "Dora el tocino picado en una olla; retíralo y sella la carne en su grasa.",
-      "Licúa los tomates verdes, los chiles, la media cebolla, el ajo y el cilantro con un poco de caldo.",
-      "Vierte la salsa sobre la carne, añade el resto del caldo y cocina tapado 30 minutos.",
-      "Sirve en plato hondo con los frijoles calientes, el tocino, cebolla morada picada, rábanos y limón."
+      "Corta la carne en trocitos de 1 cm (es más fácil si está medio congelada) y sazónala con la sal y la pimienta.",
+      "Pon el tocino en una olla fría y caliéntala a fuego medio. Cocínalo 6 a 8 minutos, hasta que esté dorado y crujiente; sácalo y deja la grasa en la olla.",
+      "Sube a fuego alto y sella la carne en la grasa del tocino en dos tandas, 3 minutos cada una, hasta que se dore. Si la amontonas, suelta jugo y se cuece en vez de dorarse.",
+      "Hierve los tomates verdes y los chiles 5 minutos, hasta que cambien a verde olivo. Licúalos con la media cebolla, el ajo, el cilantro y 1 taza del caldo.",
+      "Vierte la salsa sobre la carne, añade el resto del caldo y la sal, y cocina tapado a fuego bajo 30 minutos, hasta que la carne esté suave. Prueba de sal.",
+      "Calienta los frijoles con su caldo. Sirve en plato hondo: frijoles al fondo, la carne con su jugo encima, y el tocino, la cebolla morada, el rábano y el limón por arriba."
     ],
-    "notas": "Acompaña con tortillas de maíz y cebollitas asadas."
+    "notas": "Los frijoles van aparte y se sirven abajo: si se cuecen con la carne, el caldo se enturbia. El tocino se añade al servir para que siga crujiente. Se conserva 3 días en la nevera, con el tocino guardado aparte."
   },
   "en": {
     "nombre": "Carne en su jugo (beef in its juice)",
-    "intro": "Chopped steak in a tomatillo broth with beans and bacon; a Guadalajara classic.",
+    "intro": "Little pieces of beef and bacon in a tomatillo broth with bayo beans, served with onion, radish and lime; the Guadalajara classic.",
     "ingredientes": [
-      "600 g beef steak",
-      "150 g bacon",
+      "600 g beef steak (sirloin or top round), in 1 cm pieces",
+      "1 teaspoon salt for the meat",
+      "1/2 teaspoon pepper",
+      "150 g bacon, chopped",
       "4 tomatillos",
       "2 serrano chiles",
       "1/2 onion",
       "2 garlic cloves",
       "1/2 cup cilantro",
-      "2 cups cooked pinto beans with their broth",
       "3 cups beef broth",
-      "salt",
-      "pepper",
-      "1 red onion",
-      "4 radishes",
-      "2 limes"
+      "1/2 teaspoon salt for the broth",
+      "2 cups cooked bayo beans with their broth",
+      "1 red onion, chopped",
+      "4 radishes, sliced",
+      "2 limes, quartered"
     ],
     "pasos": [
-      "Cut the beef into small pieces and season with salt and pepper.",
-      "Brown the chopped bacon in a pot; remove it and sear the beef in the fat.",
-      "Blend the tomatillos, chiles, half onion, garlic and cilantro with a little broth.",
-      "Pour the sauce over the beef, add the rest of the broth and simmer covered for 30 minutes.",
-      "Serve in bowls with the hot beans, bacon, chopped red onion, radishes and lime."
+      "Cut the meat into 1 cm pieces (easier when half frozen) and season with the salt and pepper.",
+      "Put the bacon in a cold pot and heat over medium heat. Cook 6 to 8 minutes, until golden and crisp; remove and leave the fat in the pot.",
+      "Raise to high and sear the meat in the bacon fat in two batches, 3 minutes each, until browned. If crowded, it releases juice and stews instead of browning.",
+      "Boil the tomatillos and chiles 5 minutes, until olive green. Blend with the half onion, garlic, cilantro and 1 cup of the broth.",
+      "Pour the sauce over the meat, add the rest of the broth and the salt and cook covered over low heat 30 minutes, until the meat is tender. Taste for salt.",
+      "Heat the beans with their broth. Serve in a deep bowl: beans at the bottom, the meat with its juice on top, and the bacon, red onion, radish and lime over it."
     ],
-    "notas": "Serve with corn tortillas and grilled spring onions."
+    "notas": "The beans are kept separate and served underneath: cooked with the meat they cloud the broth. Add the bacon when serving so it stays crisp. It keeps 3 days in the fridge, with the bacon stored separately."
   }
 }

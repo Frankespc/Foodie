@@ -17,48 +17,52 @@
   },
   "es": {
     "nombre": "Calabacitas a la mexicana",
-    "intro": "Calabacitas guisadas con jitomate, elote y chile, terminadas con queso fresco.",
+    "intro": "Calabacitas y elote guisados con jitomate, cebolla y chile serrano, con queso fresco encima; un guisado ligero de verduras de todos los días.",
     "ingredientes": [
-      "4 calabacitas",
+      "4 calabacitas (unos 600 g)",
       "1 taza de granos de elote",
-      "2 jitomates",
-      "1/2 cebolla",
-      "1 diente de ajo",
-      "1 chile serrano",
+      "2 jitomates maduros picados",
+      "1/2 cebolla blanca picada",
+      "1 diente de ajo picado",
+      "1 chile serrano picado",
       "2 cucharadas de aceite",
-      "sal",
-      "100 g de queso fresco"
+      "3/4 de cucharadita de sal",
+      "1/4 de taza de agua",
+      "100 g de queso fresco desmoronado"
     ],
     "pasos": [
-      "Corta las calabacitas en cubos y pica el jitomate, la cebolla, el ajo y el chile.",
-      "Sofríe la cebolla, el ajo y el chile en el aceite 3 minutos.",
-      "Añade el jitomate y cocina 5 minutos.",
-      "Agrega las calabacitas, el elote y sal; tapa y cocina 10 minutos, hasta que estén tiernas.",
-      "Sirve con el queso desmoronado por encima."
+      "Lava las calabacitas, quita los extremos y córtalas en cubos de 1.5 cm. No las cortes más pequeñas o se deshacen.",
+      "Calienta el aceite en una sartén amplia a fuego medio. Sofríe la cebolla, el ajo y el chile 3 minutos, hasta que la cebolla esté transparente.",
+      "Añade el jitomate y 1/4 de cucharadita de la sal, y cocina 5 minutos, moviendo, hasta que se deshaga y forme una salsa.",
+      "Agrega las calabacitas, el elote, el agua y el resto de la sal. Mezcla, tapa y cocina a fuego medio-bajo 7 a 8 minutos, hasta que las calabacitas estén tiernas pero todavía firmes al picarlas, de un verde vivo. Si se ponen de color verde apagado y blandas, se pasaron.",
+      "Destapa y cocina 1 o 2 minutos para que se evapore el exceso de líquido.",
+      "Prueba de sal y sirve con el queso desmoronado por encima."
     ],
-    "notas": "Va bien como guarnición o en tacos con tortillas calientes."
+    "notas": "Las calabacitas sueltan agua: no añadas más líquido. Con 1/2 taza de crema al final quedan «a la crema»; con rajas de chile poblano, muy completas. Se conservan 3 días en la nevera. Sirven como guarnición o como relleno de tacos y quesadillas."
   },
   "en": {
     "nombre": "Mexican-style zucchini",
-    "intro": "Zucchini stewed with tomato, corn and chile, finished with queso fresco.",
+    "intro": "Zucchini and corn stewed with tomato, onion and serrano chile, topped with queso fresco; a light everyday vegetable stew.",
     "ingredientes": [
-      "4 zucchini",
+      "4 Mexican zucchini (about 600 g)",
       "1 cup corn kernels",
-      "2 tomatoes",
-      "1/2 onion",
-      "1 garlic clove",
-      "1 serrano chile",
+      "2 ripe tomatoes, chopped",
+      "1/2 white onion, chopped",
+      "1 garlic clove, chopped",
+      "1 serrano chile, chopped",
       "2 tablespoons oil",
-      "salt",
-      "100 g queso fresco"
+      "3/4 teaspoon salt",
+      "1/4 cup water",
+      "100 g queso fresco, crumbled"
     ],
     "pasos": [
-      "Dice the zucchini and chop the tomato, onion, garlic and chile.",
-      "Sauté the onion, garlic and chile in the oil for 3 minutes.",
-      "Add the tomato and cook 5 minutes.",
-      "Add the zucchini, corn and salt; cover and cook 10 minutes, until tender.",
-      "Serve topped with crumbled cheese."
+      "Wash the zucchini, trim the ends and cut into 1.5 cm cubes. Do not cut them smaller or they fall apart.",
+      "Heat the oil in a wide skillet over medium heat. Sauté the onion, garlic and chile 3 minutes, until the onion is translucent.",
+      "Add the tomato and 1/4 teaspoon of the salt and cook 5 minutes, stirring, until it breaks down into a sauce.",
+      "Add the zucchini, corn, water and the rest of the salt. Stir, cover and cook over medium-low heat 7 to 8 minutes, until the zucchini is tender but still firm when pierced and bright green. If it turns dull green and soft, it went too far.",
+      "Uncover and cook 1 or 2 minutes to evaporate excess liquid.",
+      "Taste for salt and serve topped with the crumbled cheese."
     ],
-    "notas": "Great as a side or in tacos with warm tortillas."
+    "notas": "Zucchini releases water: do not add more liquid. With 1/2 cup crema at the end they become \"a la crema\"; with poblano strips, heartier. They keep 3 days in the fridge. Use as a side or as a filling for tacos and quesadillas."
   }
 }

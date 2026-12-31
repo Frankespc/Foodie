@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/entomatadas.webp",
   "foto": {
     "autor": "SofiTrini",
@@ -17,48 +17,54 @@
   },
   "es": {
     "nombre": "Entomatadas",
-    "intro": "Tortillas bañadas en salsa de jitomate, dobladas con queso y servidas con crema.",
+    "intro": "Tortillas bañadas en salsa de jitomate cocido, rellenas de queso y dobladas, con crema; las primas suaves de las enchiladas.",
     "ingredientes": [
       "12 tortillas de maíz",
-      "5 jitomates",
-      "1/4 de cebolla",
+      "5 jitomates maduros (unos 750 g)",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
       "1 chile serrano",
-      "sal",
+      "1/2 taza del agua de cocción",
+      "3/4 de cucharadita de sal",
       "4 cucharadas de aceite",
-      "150 g de queso fresco",
-      "1/2 taza de crema"
+      "150 g de queso fresco desmoronado",
+      "1/2 taza de crema",
+      "1/4 de cebolla blanca en rodajas finas para servir"
     ],
     "pasos": [
-      "Cuece los jitomates, la cebolla, el ajo y el chile en agua 10 minutos y lícualos con sal.",
-      "Fríe la salsa en una cucharada de aceite 5 minutos.",
-      "Pasa las tortillas por el aceite caliente unos segundos para que se ablanden.",
-      "Báñalas en la salsa, rellénalas de queso y dóblalas.",
-      "Sirve con más salsa, crema y queso desmoronado."
+      "Pon los jitomates, la cebolla, el ajo y el chile en una olla con agua que los cubra. Hierve 8 a 10 minutos, hasta que la piel de los jitomates se agriete y estén suaves.",
+      "Licúa todo con 1/2 taza del agua de cocción y la sal hasta que esté terso. Cuela si quieres una salsa más fina.",
+      "Calienta 1 cucharada del aceite en una sartén amplia a fuego medio-alto y vierte la salsa con cuidado, que salpica. Cocina 6 a 8 minutos, moviendo, hasta que cambie a un rojo más intenso y cubra la cuchara.",
+      "En otra sartén calienta el aceite restante. Pasa cada tortilla 5 a 10 segundos por lado, solo para suavizarla, sin que se ponga crujiente. Escúrrela.",
+      "Sumerge cada tortilla en la salsa caliente, pon una cucharada de queso en el centro y dóblala en dos o en cuatro. Acomoda 3 en cada plato.",
+      "Báñalas con más salsa y sirve con crema, el resto del queso y rodajas de cebolla."
     ],
-    "notas": "Rellénalas de pollo deshebrado para un plato más completo."
+    "notas": "Pasar las tortillas por aceite evita que se deshagan en la salsa. Rellenas de pollo deshebrado o huevo revuelto quedan más completas. La salsa se puede hacer con 3 días de anticipación. Con un chile chipotle en la salsa quedan ahumadas."
   },
   "en": {
     "nombre": "Entomatadas",
-    "intro": "Tortillas dipped in tomato sauce, folded with cheese and served with crema.",
+    "intro": "Tortillas dipped in cooked tomato sauce, filled with cheese and folded, with crema; the mild cousins of enchiladas.",
     "ingredientes": [
       "12 corn tortillas",
-      "5 tomatoes",
-      "1/4 onion",
+      "5 ripe tomatoes (about 750 g)",
+      "1/4 white onion",
       "1 garlic clove",
       "1 serrano chile",
-      "salt",
+      "1/2 cup of the cooking water",
+      "3/4 teaspoon salt",
       "4 tablespoons oil",
-      "150 g queso fresco",
-      "1/2 cup Mexican crema"
+      "150 g queso fresco, crumbled",
+      "1/2 cup Mexican crema",
+      "1/4 white onion, thinly sliced, for serving"
     ],
     "pasos": [
-      "Simmer the tomatoes, onion, garlic and chile in water for 10 minutes and blend with salt.",
-      "Fry the sauce in a tablespoon of oil for 5 minutes.",
-      "Dip the tortillas in hot oil for a few seconds to soften them.",
-      "Coat them in the sauce, fill with cheese and fold.",
-      "Serve with more sauce, crema and crumbled cheese."
+      "Put the tomatoes, onion, garlic and chile in a pot with water to cover. Boil 8 to 10 minutes, until the tomato skins split and they are soft.",
+      "Blend everything with 1/2 cup of the cooking water and the salt until smooth. Strain for a finer sauce.",
+      "Heat 1 tablespoon of the oil in a wide skillet over medium-high heat and carefully pour in the sauce, as it spatters. Cook 6 to 8 minutes, stirring, until it turns a deeper red and coats the spoon.",
+      "In another skillet heat the remaining oil. Pass each tortilla through 5 to 10 seconds per side, just to soften without crisping. Drain.",
+      "Dip each tortilla in the hot sauce, put a spoonful of cheese in the center and fold in half or quarters. Place 3 on each plate.",
+      "Spoon over more sauce and serve with crema, the rest of the cheese and onion slices."
     ],
-    "notas": "Fill them with shredded chicken for a heartier dish."
+    "notas": "Passing the tortillas through oil keeps them from falling apart in the sauce. Filled with shredded chicken or scrambled egg they are heartier. The sauce can be made 3 days ahead. A chipotle in the sauce makes them smoky."
   }
 }

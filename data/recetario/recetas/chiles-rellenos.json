@@ -7,7 +7,7 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 30,
+  "prep": 35,
   "coccion": 30,
   "imagen": "data/recetario/fotos/chiles-rellenos.webp",
   "foto": {
@@ -17,52 +17,58 @@
   },
   "es": {
     "nombre": "Chiles rellenos de queso",
-    "intro": "Chiles poblanos asados, rellenos de queso, capeados con huevo y servidos en caldillo de jitomate.",
+    "intro": "Chiles poblanos asados rellenos de queso Oaxaca, capeados en huevo esponjoso, fritos y bañados en caldillo de jitomate.",
     "ingredientes": [
       "4 chiles poblanos",
-      "250 g de queso Oaxaca",
+      "250 g de queso Oaxaca deshebrado",
       "4 huevos",
+      "1 pizca de sal para el capeado",
       "1/2 taza de harina",
+      "1 taza de aceite para freír",
       "4 jitomates",
       "1/4 de cebolla",
       "1 diente de ajo",
       "1 taza de caldo de pollo",
-      "1 taza de aceite",
-      "sal"
+      "1 cucharada de aceite para el caldillo",
+      "1/2 cucharadita de sal para el caldillo",
+      "4 palillos de madera"
     ],
     "pasos": [
-      "Asa los chiles directamente al fuego hasta que la piel se ennegrezca, guárdalos en una bolsa 10 minutos y pélalos.",
-      "Haz una abertura, retira las semillas y rellénalos con el queso. Ciérralos con un palillo.",
-      "Bate las claras a punto de nieve e incorpora las yemas y una pizca de sal.",
-      "Enharina los chiles, pásalos por el huevo y fríelos en aceite caliente hasta que doren.",
-      "Licúa los jitomates con la cebolla, el ajo y el caldo y cocina el caldillo 10 minutos con sal.",
-      "Sirve los chiles bañados en el caldillo."
+      "Asa los chiles directamente sobre la flama hasta que la piel esté ampollada y negra por todos lados. Guárdalos en una bolsa 10 minutos, pélalos sin enjuagarlos, haz un corte lateral y quita las semillas sin romperlos.",
+      "Rellena cada chile con el queso sin llenarlo de más, ciérralo y asegúralo con un palillo. Sécalo bien con papel: si está húmedo, la harina y el huevo no se pegan.",
+      "Para el caldillo, licúa los jitomates con la cebolla, el ajo y el caldo. Calienta la cucharada de aceite, vierte la mezcla con la sal y cocina 10 minutos a fuego medio, hasta que cambie a rojo más oscuro. Mantenlo caliente.",
+      "Separa los huevos. Bate las claras con la sal hasta que formen picos firmes que no se caen al voltear el tazón. Añade las yemas de una en una, batiendo apenas para integrarlas.",
+      "Calienta el aceite a fuego medio-alto, a 175 °C. Enharina cada chile, sacude el exceso, pásalo por el huevo hasta cubrirlo y fríelo 2 minutos por lado, bañándolo con aceite con una cuchara, hasta que esté dorado. Escúrrelo sobre papel.",
+      "Quita los palillos y sirve los chiles en plato hondo bañados con el caldillo caliente, con arroz rojo y frijoles."
     ],
-    "notas": "También se rellenan de picadillo de carne."
+    "notas": "Si el capeado se escurre, las claras no estaban firmes o el aceite estaba frío. Con picadillo de carne en vez de queso se hace la otra versión clásica. Se pueden capear y freír hasta 2 horas antes y calentarlos en el caldillo al servir."
   },
   "en": {
     "nombre": "Cheese-stuffed chiles",
-    "intro": "Roasted poblano peppers stuffed with cheese, coated in fluffy egg batter and served in a light tomato broth.",
+    "intro": "Roasted poblano chiles stuffed with Oaxaca cheese, coated in fluffy egg batter, fried and served in tomato broth.",
     "ingredientes": [
-      "4 poblano peppers",
-      "250 g Oaxaca cheese",
+      "4 poblano chiles",
+      "250 g Oaxaca cheese, shredded",
       "4 eggs",
+      "1 pinch of salt for the batter",
       "1/2 cup flour",
+      "1 cup oil for frying",
       "4 tomatoes",
       "1/4 onion",
       "1 garlic clove",
       "1 cup chicken broth",
-      "1 cup oil",
-      "salt"
+      "1 tablespoon oil for the broth",
+      "1/2 teaspoon salt for the broth",
+      "4 wooden toothpicks"
     ],
     "pasos": [
-      "Roast the peppers over an open flame until the skin blackens, seal them in a bag for 10 minutes and peel.",
-      "Make a slit, remove the seeds and stuff them with the cheese. Close with a toothpick.",
-      "Beat the egg whites to stiff peaks and fold in the yolks and a pinch of salt.",
-      "Dust the peppers with flour, dip them in the egg and fry in hot oil until golden.",
-      "Blend the tomatoes with the onion, garlic and broth and simmer the sauce for 10 minutes with salt.",
-      "Serve the peppers in the tomato broth."
+      "Roast the chiles directly over the flame until the skin is blistered and black all over. Put them in a bag 10 minutes, peel without rinsing, make a side slit and remove the seeds without tearing.",
+      "Fill each chile with cheese without overstuffing, close it and secure with a toothpick. Pat dry with paper: if damp, the flour and egg will not stick.",
+      "For the broth, blend the tomatoes with the onion, garlic and broth. Heat the tablespoon of oil, pour in the mixture with the salt and cook 10 minutes over medium heat, until a deeper red. Keep warm.",
+      "Separate the eggs. Beat the whites with the salt to stiff peaks that do not slide when the bowl is tipped. Add the yolks one at a time, beating just to combine.",
+      "Heat the oil over medium-high heat to 175 °C. Flour each chile, shake off the excess, coat in the egg and fry 2 minutes per side, spooning oil over it, until golden. Drain on paper.",
+      "Remove the toothpicks and serve the chiles in a deep plate covered with the hot broth, with red rice and beans."
     ],
-    "notas": "They can also be stuffed with a ground meat picadillo."
+    "notas": "If the batter runs off, the whites were not stiff or the oil was cold. With meat picadillo instead of cheese you get the other classic version. They can be battered and fried up to 2 hours ahead and heated in the broth when serving."
   }
 }

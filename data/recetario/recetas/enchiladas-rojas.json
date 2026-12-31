@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 20,
+  "prep": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/enchiladas-rojas.webp",
   "foto": {
     "autor": "Dahyana Yasada R. R.",
@@ -17,56 +17,62 @@
   },
   "es": {
     "nombre": "Enchiladas rojas",
-    "intro": "Tortillas bañadas en salsa de chile guajillo, rellenas de pollo y cubiertas de crema y queso.",
+    "intro": "Tortillas rellenas de pollo y bañadas en salsa de chiles guajillo y ancho, con crema, queso, lechuga y cebolla; las enchiladas de fonda.",
     "ingredientes": [
       "12 tortillas de maíz",
-      "2 tazas de pollo cocido y deshebrado",
+      "2 1/2 tazas de pollo cocido y deshebrado (unos 400 g)",
       "5 chiles guajillo",
       "2 chiles ancho",
       "2 jitomates",
-      "1/4 de cebolla",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
-      "1 taza de caldo de pollo",
+      "1/4 de cucharadita de comino molido",
+      "1 1/2 tazas de caldo de pollo",
+      "3/4 de cucharadita de sal",
       "4 cucharadas de aceite",
-      "sal",
       "1/2 taza de crema",
-      "100 g de queso fresco",
-      "2 tazas de lechuga picada"
+      "100 g de queso fresco desmoronado",
+      "2 tazas de lechuga picada fina",
+      "1/4 de cebolla blanca en rodajas para servir"
     ],
     "pasos": [
-      "Quita venas y semillas a los chiles y remójalos en agua caliente 15 minutos.",
-      "Lícualos con los jitomates, la cebolla, el ajo, el caldo y sal, y fríe la salsa en una cucharada de aceite 5 minutos.",
-      "Pasa las tortillas por el aceite caliente unos segundos.",
-      "Báñalas en la salsa, rellénalas de pollo y enróllalas.",
-      "Sirve con más salsa, crema, queso, lechuga y cebolla."
+      "Limpia los chiles con un trapo, quítales el rabo, las venas y las semillas. Tuéstalos en un comal a fuego medio 10 a 15 segundos por lado, solo hasta que suelten aroma y cambien un poco de color; si se ennegrecen, amargan.",
+      "Remójalos en agua recién hervida 15 minutos, hasta que estén suaves. Mientras, asa los jitomates en el comal 8 minutos, volteándolos, hasta que la piel tenga manchas negras.",
+      "Licúa los chiles escurridos con los jitomates, la cebolla, el ajo, el comino, el caldo y la sal hasta que esté muy terso. Cuela la salsa, presionando, para quitar pieles.",
+      "Calienta 1 cucharada del aceite en una cazuela a fuego medio-alto y vierte la salsa con cuidado, que salpica. Cocina 8 minutos, moviendo, hasta que se oscurezca y espese lo suficiente para cubrir la cuchara. Mantenla caliente.",
+      "Pasa cada tortilla 5 a 10 segundos por lado en el aceite restante caliente, sumérgela en la salsa, rellénala con 2 cucharadas de pollo y enróllala.",
+      "Acomoda 3 en cada plato, báñalas con más salsa y sirve enseguida con crema, queso, lechuga y cebolla."
     ],
-    "notas": "Sin pollo, rellénalas solo de queso."
+    "notas": "Colar la salsa la deja sedosa: sin colar, las pieles de los chiles quedan ásperas. El guajillo pica poco y da color; el ancho da dulzor. Para más picante, añade 2 chiles de árbol. La salsa se conserva 5 días en la nevera y 3 meses congelada."
   },
   "en": {
     "nombre": "Red enchiladas",
-    "intro": "Tortillas dipped in guajillo chile sauce, filled with chicken and topped with cream and cheese.",
+    "intro": "Tortillas filled with chicken and covered in guajillo and ancho chile sauce, with crema, cheese, lettuce and onion; diner-style enchiladas.",
     "ingredientes": [
       "12 corn tortillas",
-      "2 cups cooked shredded chicken",
+      "2 1/2 cups cooked shredded chicken (about 400 g)",
       "5 guajillo chiles",
       "2 ancho chiles",
       "2 tomatoes",
-      "1/4 onion",
+      "1/4 white onion",
       "1 garlic clove",
-      "1 cup chicken broth",
+      "1/4 teaspoon ground cumin",
+      "1 1/2 cups chicken broth",
+      "3/4 teaspoon salt",
       "4 tablespoons oil",
-      "salt",
       "1/2 cup Mexican crema",
-      "100 g queso fresco",
-      "2 cups shredded lettuce"
+      "100 g queso fresco, crumbled",
+      "2 cups finely shredded lettuce",
+      "1/4 white onion, sliced, for serving"
     ],
     "pasos": [
-      "Remove the chile veins and seeds and soak in hot water for 15 minutes.",
-      "Blend with the tomatoes, onion, garlic, broth and salt, and fry the sauce in a tablespoon of oil for 5 minutes.",
-      "Dip the tortillas in hot oil for a few seconds.",
-      "Coat them in the sauce, fill with chicken and roll up.",
-      "Serve with more sauce, crema, cheese, lettuce and onion."
+      "Wipe the chiles with a cloth and remove stems, veins and seeds. Toast on a griddle over medium heat 10 to 15 seconds per side, just until fragrant and slightly changed in color; if they blacken, they turn bitter.",
+      "Soak them in just-boiled water 15 minutes, until soft. Meanwhile, roast the tomatoes on the griddle 8 minutes, turning, until the skins are blackened in spots.",
+      "Blend the drained chiles with the tomatoes, onion, garlic, cumin, broth and salt until very smooth. Strain the sauce, pressing, to remove skins.",
+      "Heat 1 tablespoon of the oil in a pot over medium-high heat and carefully pour in the sauce, as it spatters. Cook 8 minutes, stirring, until it darkens and is thick enough to coat the spoon. Keep it hot.",
+      "Pass each tortilla through the remaining hot oil 5 to 10 seconds per side, dip it in the sauce, fill with 2 tablespoons chicken and roll it up.",
+      "Place 3 on each plate, spoon over more sauce and serve right away with crema, cheese, lettuce and onion."
     ],
-    "notas": "For a meatless version, fill them with cheese only."
+    "notas": "Straining makes the sauce silky: unstrained, the chile skins feel rough. Guajillo is mild and adds color; ancho adds sweetness. For more heat, add 2 chiles de árbol. The sauce keeps 5 days in the fridge and 3 months frozen."
   }
 }

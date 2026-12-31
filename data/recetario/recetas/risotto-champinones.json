@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 30,
+  "coccion": 35,
   "imagen": "data/recetario/fotos/risotto-champinones.webp",
   "foto": {
     "autor": "spurekar",
@@ -16,52 +16,58 @@
   },
   "es": {
     "nombre": "Risotto de champiñones",
-    "intro": "Arroz cremoso cocido poco a poco en caldo con champiñones, mantequilla y parmesano.",
+    "intro": "Arroz arborio cocido poco a poco con caldo caliente y champiñones dorados, terminado con mantequilla y parmesano hasta quedar cremoso; un clásico del norte de Italia.",
     "ingredientes": [
-      "300 g de arroz arborio",
-      "300 g de champiñones",
-      "1 cebolla",
-      "2 dientes de ajo",
-      "1/2 taza de vino blanco",
-      "1 litro de caldo de verduras",
-      "40 g de mantequilla",
-      "60 g de queso parmesano",
+      "300 g de arroz arborio o carnaroli",
+      "300 g de champiñones en láminas",
       "2 cucharadas de aceite de oliva",
-      "sal",
-      "pimienta"
+      "1/2 cucharadita de sal para los champiñones",
+      "1 cebolla picada fina",
+      "2 dientes de ajo picados",
+      "1/2 taza de vino blanco seco",
+      "1.2 litros de caldo de verduras caliente",
+      "1/2 cucharadita de sal para el arroz",
+      "40 g de mantequilla fría en cubos",
+      "60 g de queso parmesano rallado",
+      "1/4 de cucharadita de pimienta",
+      "2 cucharadas de perejil picado"
     ],
     "pasos": [
-      "Saltea los champiñones en rebanadas con la mitad del aceite hasta que se doren. Reserva.",
-      "Sofríe la cebolla y el ajo picados en el resto del aceite, añade el arroz y nácaralo 2 minutos.",
-      "Vierte el vino y deja que se evapore.",
-      "Añade el caldo caliente de un cucharón en un cucharón, moviendo y esperando a que se absorba, durante 18 minutos.",
-      "Incorpora los champiñones, la mantequilla y el parmesano fuera del fuego. Salpimienta y sirve enseguida."
+      "Mantén el caldo caliente a fuego bajo en una olla aparte: si lo añades frío, el arroz deja de cocerse a cada cucharón.",
+      "Calienta 1 cucharada de aceite en una olla amplia a fuego alto y dora los champiñones 6 a 8 minutos, sin moverlos los primeros 2, hasta que suelten su agua y estén dorados. Sálalos y sácalos.",
+      "Baja a fuego medio, añade el resto del aceite y la cebolla, y cocina 5 minutos hasta que esté transparente; añade el ajo 1 minuto. Agrega el arroz y tuéstalo 2 minutos, moviendo, hasta que los granos se vean nacarados en las orillas.",
+      "Vierte el vino y mueve hasta que se evapore. Añade un cucharón de caldo y la sal, y mueve con frecuencia hasta que casi se absorba; repite, cucharón a cucharón, durante 18 a 20 minutos. Mover suelta el almidón que lo hace cremoso.",
+      "A los 15 minutos regresa los champiñones. El arroz está listo cuando está suave pero con un punto firme al centro, y al mover la olla se desliza como una ola lenta. Si le falta, añade más caldo.",
+      "Apaga, añade la mantequilla fría y el parmesano y mueve con energía 1 minuto (la mantecatura), hasta que esté brillante y cremoso. Añade la pimienta, tapa 2 minutos y sirve con perejil."
     ],
-    "notas": "El arroz debe quedar al dente y el conjunto meloso, que se extienda en el plato."
+    "notas": "El risotto no espera: sírvelo en cuanto esté listo, porque se sigue espesando. El arroz de grano largo no sirve, no suelta almidón. Con setas variadas o un puño de hongos secos remojados (y su agua colada en el caldo) queda más sabroso. Lo que sobre sirve para hacer arancini."
   },
   "en": {
     "nombre": "Mushroom risotto",
-    "intro": "Creamy rice cooked slowly in broth with mushrooms, butter and parmesan.",
+    "intro": "Arborio rice cooked little by little with hot broth and browned mushrooms, finished with butter and parmesan until creamy; a northern Italian classic.",
     "ingredientes": [
-      "300 g arborio rice",
-      "300 g mushrooms",
-      "1 onion",
-      "2 garlic cloves",
-      "1/2 cup white wine",
-      "1 liter vegetable broth",
-      "40 g butter",
-      "60 g parmesan",
+      "300 g arborio or carnaroli rice",
+      "300 g mushrooms, sliced",
       "2 tablespoons olive oil",
-      "salt",
-      "pepper"
+      "1/2 teaspoon salt for the mushrooms",
+      "1 onion, finely chopped",
+      "2 garlic cloves, chopped",
+      "1/2 cup dry white wine",
+      "1.2 liters hot vegetable broth",
+      "1/2 teaspoon salt for the rice",
+      "40 g cold butter, cubed",
+      "60 g grated parmesan",
+      "1/4 teaspoon pepper",
+      "2 tablespoons chopped parsley"
     ],
     "pasos": [
-      "Sauté the sliced mushrooms in half the oil until browned. Set aside.",
-      "Sauté the chopped onion and garlic in the rest of the oil, add the rice and toast it for 2 minutes.",
-      "Pour in the wine and let it evaporate.",
-      "Add the hot broth one ladle at a time, stirring and letting it absorb, for 18 minutes.",
-      "Off the heat, stir in the mushrooms, butter and parmesan. Season and serve right away."
+      "Keep the broth hot over low heat in a separate pot: added cold, the rice stops cooking with each ladle.",
+      "Heat 1 tablespoon oil in a wide pot over high heat and brown the mushrooms 6 to 8 minutes, not moving them the first 2, until they release their water and are golden. Salt them and remove.",
+      "Lower to medium, add the rest of the oil and the onion and cook 5 minutes until translucent; add the garlic 1 minute. Add the rice and toast 2 minutes, stirring, until the grains look pearly at the edges.",
+      "Pour in the wine and stir until evaporated. Add a ladle of broth and the salt and stir often until nearly absorbed; repeat, ladle by ladle, for 18 to 20 minutes. Stirring releases the starch that makes it creamy.",
+      "At 15 minutes return the mushrooms. The rice is ready when tender but with a firm point in the center, and when you shake the pot it moves like a slow wave. If it needs more, add broth.",
+      "Turn off, add the cold butter and parmesan and stir vigorously 1 minute (mantecatura), until glossy and creamy. Add the pepper, cover 2 minutes and serve with parsley."
     ],
-    "notas": "The rice should be al dente and the risotto loose enough to spread on the plate."
+    "notas": "Risotto does not wait: serve it as soon as it is ready, as it keeps thickening. Long-grain rice will not work; it releases no starch. With mixed mushrooms or a handful of soaked dried porcini (and their strained water in the broth) it is tastier. Leftovers make arancini."
   }
 }

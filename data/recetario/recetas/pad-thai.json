@@ -6,8 +6,8 @@
     "cena"
   ],
   "porciones": 2,
-  "prep": 20,
-  "coccion": 10,
+  "prep": 25,
+  "coccion": 12,
   "imagen": "data/recetario/fotos/pad-thai.webp",
   "foto": {
     "autor": "Takeaway",
@@ -16,54 +16,60 @@
   },
   "es": {
     "nombre": "Pad thai",
-    "intro": "Fideos de arroz salteados con camarones, huevo, germinado y cacahuate, en salsa de tamarindo.",
+    "intro": "Fideos de arroz salteados con camarón, huevo y germinado en salsa agridulce de tamarindo y salsa de pescado, con cacahuate y limón; el plato callejero de Tailandia.",
     "ingredientes": [
-      "200 g de fideos de arroz",
-      "200 g de camarones",
-      "2 huevos",
-      "1 taza de germinado de soya",
-      "3 cebollines",
-      "2 dientes de ajo",
+      "200 g de fideos de arroz planos (5 mm)",
       "3 cucharadas de pasta de tamarindo",
       "2 cucharadas de salsa de pescado",
-      "1 cucharada de azúcar",
-      "3 cucharadas de cacahuates",
-      "1 limón",
-      "2 cucharadas de aceite"
+      "1 1/2 cucharadas de azúcar mascabado",
+      "200 g de camarones pelados y desvenados",
+      "2 huevos",
+      "2 cucharadas de aceite",
+      "2 dientes de ajo picados",
+      "1 chalota o 1/4 de cebolla en plumas",
+      "1 taza de germinado de soya",
+      "3 cebollines en trozos de 3 cm",
+      "3 cucharadas de cacahuates tostados picados",
+      "1 limón en cuartos",
+      "1/2 cucharadita de chile en hojuelas"
     ],
     "pasos": [
-      "Remoja los fideos en agua caliente 8 minutos y escúrrelos.",
-      "Mezcla el tamarindo, la salsa de pescado y el azúcar.",
-      "Saltea el ajo y los camarones en el aceite 2 minutos. Empújalos a un lado y revuelve los huevos.",
-      "Añade los fideos y la salsa y saltea 2 minutos.",
-      "Incorpora el germinado y el cebollín, sirve con cacahuate picado y gajos de limón."
+      "Remoja los fideos en agua tibia (no caliente) 20 a 30 minutos, hasta que estén flexibles pero todavía firmes al doblarlos, como pasta cruda blanda. Escúrrelos. Terminarán de cocerse en la sartén.",
+      "Mezcla la pasta de tamarindo, la salsa de pescado y el azúcar hasta que se disuelva. Prueba: debe ser agria, salada y dulce a la vez. Ten todo cortado y cerca: el salteado dura 6 minutos.",
+      "Calienta el aceite en un wok o sartén grande a fuego alto. Saltea el ajo y la chalota 30 segundos, añade los camarones y cocínalos 1 a 2 minutos, hasta que estén rosados. Empújalos a un lado.",
+      "Casca los huevos en el espacio libre, revuélvelos 30 segundos hasta que casi cuajen y mézclalos con los camarones.",
+      "Añade los fideos y la salsa y saltea 2 a 3 minutos, moviendo con dos palas, hasta que los fideos absorban la salsa y estén suaves. Si se pegan o siguen duros, añade 2 cucharadas de agua.",
+      "Agrega la mitad del germinado y los cebollines, mezcla 30 segundos y sirve con el resto del germinado, cacahuates, limón y chile."
     ],
-    "notas": "Con tofu en lugar de camarones y salsa de soya en lugar de salsa de pescado queda vegetariano."
+    "notas": "No remojes los fideos en agua hirviendo: se pasan y se rompen en la sartén. Cocina máximo dos porciones a la vez; si duplicas, hazlo en dos tandas. La pasta de tamarindo tailandesa es más líquida que la mexicana; con pulpa de tamarindo, disuelve 2 cucharadas en 3 de agua caliente y cuela. Se come al momento."
   },
   "en": {
     "nombre": "Pad thai",
-    "intro": "Rice noodles stir-fried with shrimp, egg, bean sprouts and peanuts in a tamarind sauce.",
+    "intro": "Rice noodles stir-fried with shrimp, egg and bean sprouts in a sweet-sour tamarind and fish sauce, with peanuts and lime; the street dish of Thailand.",
     "ingredientes": [
-      "200 g rice noodles",
-      "200 g shrimp",
-      "2 eggs",
-      "1 cup bean sprouts",
-      "3 scallions",
-      "2 garlic cloves",
+      "200 g flat rice noodles (5 mm)",
       "3 tablespoons tamarind paste",
       "2 tablespoons fish sauce",
-      "1 tablespoon sugar",
-      "3 tablespoons peanuts",
-      "1 lime",
-      "2 tablespoons oil"
+      "1 1/2 tablespoons brown sugar",
+      "200 g peeled, deveined shrimp",
+      "2 eggs",
+      "2 tablespoons oil",
+      "2 garlic cloves, chopped",
+      "1 shallot or 1/4 onion, sliced",
+      "1 cup bean sprouts",
+      "3 green onions, in 3 cm pieces",
+      "3 tablespoons chopped roasted peanuts",
+      "1 lime, quartered",
+      "1/2 teaspoon chili flakes"
     ],
     "pasos": [
-      "Soak the noodles in hot water for 8 minutes and drain.",
-      "Mix the tamarind, fish sauce and sugar.",
-      "Stir-fry the garlic and shrimp in the oil for 2 minutes. Push them aside and scramble the eggs.",
-      "Add the noodles and sauce and stir-fry 2 minutes.",
-      "Toss in the sprouts and scallions and serve with chopped peanuts and lime wedges."
+      "Soak the noodles in warm (not hot) water 20 to 30 minutes, until pliable but still firm when bent, like soft raw pasta. Drain. They finish cooking in the pan.",
+      "Mix the tamarind paste, fish sauce and sugar until dissolved. Taste: it should be sour, salty and sweet at once. Have everything cut and close by: the stir-fry takes 6 minutes.",
+      "Heat the oil in a wok or large skillet over high heat. Stir-fry the garlic and shallot 30 seconds, add the shrimp and cook 1 to 2 minutes, until pink. Push them to one side.",
+      "Crack the eggs into the empty space, scramble 30 seconds until almost set and mix with the shrimp.",
+      "Add the noodles and sauce and stir-fry 2 to 3 minutes, tossing with two spatulas, until the noodles absorb the sauce and are tender. If they stick or are still firm, add 2 tablespoons water.",
+      "Add half the bean sprouts and the green onions, toss 30 seconds and serve with the rest of the sprouts, peanuts, lime and chili."
     ],
-    "notas": "Use tofu instead of shrimp and soy sauce instead of fish sauce for a vegetarian version."
+    "notas": "Do not soak the noodles in boiling water: they overcook and break in the pan. Cook no more than two portions at a time; to double, do two batches. Thai tamarind paste is runnier than Mexican; with tamarind pulp, dissolve 2 tablespoons in 3 of hot water and strain. Eat at once."
   }
 }

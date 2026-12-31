@@ -7,9 +7,9 @@
     "snack"
   ],
   "porciones": 4,
-  "prep": 15,
+  "prep": 20,
   "coccion": 5,
-  "reposo": 15,
+  "reposo": 20,
   "imagen": "data/recetario/fotos/coctel-de-camaron.webp",
   "foto": {
     "autor": "MrXYZ9x",
@@ -18,52 +18,62 @@
   },
   "es": {
     "nombre": "Cóctel de camarón",
-    "intro": "Camarones en salsa de jitomate y catsup con aguacate, cebolla y cilantro, servidos fríos en copa.",
+    "intro": "Camarón cocido en una salsa fría de jugo de tomate con almeja, catsup y limón, con cebolla, jitomate, cilantro y aguacate; el cóctel de las marisquerías y las playas.",
     "ingredientes": [
-      "500 g de camarón cocido y pelado",
-      "1 taza de jugo de tomate y almeja",
+      "500 g de camarón mediano crudo con cáscara",
+      "1 litro de agua",
+      "1 cucharadita de sal para el agua",
+      "1 taza de jugo de tomate con almeja (tipo Clamato), frío",
       "1/2 taza de catsup",
-      "2 limones",
-      "1/2 cebolla",
-      "1 jitomate",
-      "1/2 taza de cilantro",
-      "1 aguacate",
-      "salsa picante al gusto",
-      "sal",
-      "galletas saladas"
+      "1/3 de taza de jugo de limón",
+      "1 cucharada de salsa picante embotellada (tipo Valentina)",
+      "1 cucharadita de salsa inglesa",
+      "1/2 cucharadita de sal",
+      "1/2 cebolla morada picada fina",
+      "1 jitomate picado sin semillas",
+      "1/2 taza de cilantro picado",
+      "1 chile serrano picado (opcional)",
+      "1 aguacate en cubos",
+      "1 paquete de galletas saladas"
     ],
     "pasos": [
-      "Mezcla el jugo de tomate con la catsup, el jugo de los limones, salsa picante y sal.",
-      "Pica la cebolla, el jitomate y el cilantro y añádelos.",
-      "Agrega los camarones y deja enfriar en la nevera 15 minutos.",
-      "Sirve en copas con el aguacate en cubos.",
-      "Acompaña con galletas saladas."
+      "Hierve el agua con la sal. Añade el camarón con cáscara y cuécelo 2 a 3 minutos, solo hasta que esté rosado y opaco. Pásalo enseguida a un tazón con agua y hielo 2 minutos para cortar la cocción. Guarda 1/2 taza del agua de cocción y déjala enfriar.",
+      "Pela y desvena el camarón. Si es grande, córtalo en dos o tres trozos.",
+      "En un tazón mezcla el jugo de tomate con almeja, la catsup, el limón, la salsa picante, la salsa inglesa, la sal y el agua de cocción fría.",
+      "Añade la cebolla, el jitomate, el cilantro, el chile y el camarón, y mezcla.",
+      "Refrigera 20 minutos para que todo esté bien frío y los sabores se mezclen.",
+      "Sirve en copas o vasos, con el aguacate encima al momento y galletas saladas al lado. Prueba y ajusta de limón y picante."
     ],
-    "notas": "Un poco del agua de cocer los camarones le da más sabor."
+    "notas": "No cuezas de más el camarón: pasado de 3 minutos se pone duro y gomoso. El agua de cocción le da sabor a mar a la salsa; no la tires. El cóctel se come el mismo día; sin aguacate se conserva bien frío hasta 1 día. Con pulpo, ostión o una mezcla de mariscos se hace el «campechano»."
   },
   "en": {
     "nombre": "Mexican shrimp cocktail",
-    "intro": "Shrimp in a tomato and ketchup sauce with avocado, onion and cilantro, served cold in a glass.",
+    "intro": "Cooked shrimp in a cold sauce of tomato-clam juice, ketchup and lime, with onion, tomato, cilantro and avocado; the cocktail of seafood stands and beaches.",
     "ingredientes": [
-      "500 g cooked peeled shrimp",
-      "1 cup tomato-clam juice",
+      "500 g medium raw shell-on shrimp",
+      "1 liter water",
+      "1 teaspoon salt for the water",
+      "1 cup tomato-clam juice (Clamato type), cold",
       "1/2 cup ketchup",
-      "2 limes",
-      "1/2 onion",
-      "1 tomato",
-      "1/2 cup cilantro",
-      "1 avocado",
-      "hot sauce to taste",
-      "salt",
-      "saltine crackers"
+      "1/3 cup lime juice",
+      "1 tablespoon bottled hot sauce (Valentina type)",
+      "1 teaspoon Worcestershire sauce",
+      "1/2 teaspoon salt",
+      "1/2 red onion, finely chopped",
+      "1 tomato, seeded and chopped",
+      "1/2 cup chopped cilantro",
+      "1 serrano chile, chopped (optional)",
+      "1 avocado, cubed",
+      "1 pack saltine crackers"
     ],
     "pasos": [
-      "Mix the tomato juice with the ketchup, lime juice, hot sauce and salt.",
-      "Chop the onion, tomato and cilantro and add them.",
-      "Add the shrimp and chill for 15 minutes.",
-      "Serve in glasses with diced avocado.",
-      "Serve with saltine crackers."
+      "Bring the water to a boil with the salt. Add the shell-on shrimp and cook 2 to 3 minutes, just until pink and opaque. Transfer right away to a bowl of ice water for 2 minutes to stop the cooking. Save 1/2 cup of the cooking water and let it cool.",
+      "Peel and devein the shrimp. If large, cut into two or three pieces.",
+      "In a bowl mix the tomato-clam juice, ketchup, lime, hot sauce, Worcestershire, salt and the cooled cooking water.",
+      "Add the onion, tomato, cilantro, chile and shrimp, and stir.",
+      "Refrigerate 20 minutes so everything is well chilled and the flavors blend.",
+      "Serve in glasses or cups, with the avocado on top at the last moment and crackers on the side. Taste and adjust lime and heat."
     ],
-    "notas": "A little of the shrimp cooking water adds flavor."
+    "notas": "Do not overcook the shrimp: past 3 minutes it turns tough and rubbery. The cooking water gives the sauce a taste of the sea; do not throw it out. Eat it the same day; without avocado it keeps well chilled up to 1 day. With octopus, oysters or mixed seafood it becomes a \"campechano\"."
   }
 }

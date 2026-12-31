@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 25,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/tortas-ahogadas.webp",
   "foto": {
     "autor": "El Gran Dee",
@@ -16,33 +16,39 @@
   },
   "es": {
     "nombre": "Tortas ahogadas",
-    "intro": "Birote relleno de carnitas, bañado en salsa de jitomate y picante de chile de árbol; el orgullo de Guadalajara.",
+    "intro": "Birote relleno de carnitas y frijoles, bañado en salsa de jitomate y servido con salsa picante de chile de árbol, cebolla y limón; el emblema de Guadalajara.",
     "ingredientes": [
-      "4 birotes o bolillos",
+      "4 birotes salados o bolillos",
       "500 g de carnitas",
       "1 taza de frijoles refritos",
       "5 jitomates",
       "1/4 de cebolla",
       "1 diente de ajo",
-      "1/2 cucharadita de orégano",
-      "15 chiles de árbol",
-      "2 cucharadas de vinagre",
-      "sal",
-      "1 cebolla morada",
-      "2 limones"
+      "1/2 cucharadita de orégano seco",
+      "2 tazas de agua",
+      "3/4 de cucharadita de sal para la salsa de jitomate",
+      "15 chiles de árbol secos",
+      "2 cucharadas de vinagre blanco",
+      "1 diente de ajo para la salsa picante",
+      "1/4 de cucharadita de comino",
+      "1/2 cucharadita de sal para la salsa picante",
+      "1 cebolla morada en plumas finas",
+      "1/2 taza de jugo de limón",
+      "1/4 de cucharadita de sal para la cebolla"
     ],
     "pasos": [
-      "Cuece los jitomates con la cebolla y el ajo 10 minutos y lícualos con el orégano y sal; esta es la salsa suave.",
-      "Tuesta los chiles de árbol y lícualos con el vinagre, un poco de agua y sal; esta es la salsa picante.",
-      "Abre los panes, úntalos con frijoles y rellénalos de carnitas.",
-      "Báñalos por completo con la salsa de jitomate caliente y añade salsa picante al gusto.",
-      "Sirve con cebolla morada en rodajas con limón."
+      "Mezcla la cebolla morada con el limón y su sal y deja que se encurta mientras preparas lo demás: se pondrá rosa.",
+      "Para la salsa de jitomate, hierve los jitomates 8 minutos, hasta que la piel se abra. Licúalos con la cebolla, el ajo, el orégano, el agua y la sal. Cuela y calienta a fuego medio 10 minutos: debe quedar caldosa, para ahogar la torta.",
+      "Para la salsa picante, tuesta los chiles de árbol en un comal 10 segundos, sin quemarlos, y remójalos en agua caliente 10 minutos. Licúalos con el vinagre, el ajo, el comino, la sal y 1/2 taza del agua del remojo hasta que esté lisa. Pica muchísimo: úsala con medida.",
+      "Calienta las carnitas en una sartén 5 minutos, hasta que estén calientes y doradas en las orillas, y pícalas.",
+      "Abre los panes por un lado sin separarlos, unta frijoles por dentro y rellénalos con las carnitas.",
+      "Pon cada torta en un plato hondo y báñala por completo con la salsa de jitomate caliente; cada quien añade salsa picante al gusto. Sirve con la cebolla encurtida y cómela con cubiertos."
     ],
-    "notas": "El birote salado aguanta la salsa sin deshacerse; el bolillo es la mejor alternativa."
+    "notas": "El birote salado de Guadalajara tiene costra dura y no se deshace en la salsa; un bolillo muy dorado del día anterior es lo más parecido. Las dos salsas se conservan 5 días en la nevera. Media ahogada lleva solo la mitad bañada."
   },
   "en": {
     "nombre": "Tortas ahogadas (drowned sandwiches)",
-    "intro": "Crusty rolls filled with carnitas, drowned in tomato sauce and fiery árbol chile; Guadalajara's pride.",
+    "intro": "Birote roll filled with carnitas and beans, drowned in tomato sauce and served with fiery árbol chile sauce, onion and lime; the emblem of Guadalajara.",
     "ingredientes": [
       "4 birote or bolillo rolls",
       "500 g carnitas",
@@ -50,20 +56,26 @@
       "5 tomatoes",
       "1/4 onion",
       "1 garlic clove",
-      "1/2 teaspoon oregano",
-      "15 árbol chiles",
-      "2 tablespoons vinegar",
-      "salt",
-      "1 red onion",
-      "2 limes"
+      "1/2 teaspoon dried oregano",
+      "2 cups water",
+      "3/4 teaspoon salt for the tomato sauce",
+      "15 dried árbol chiles",
+      "2 tablespoons white vinegar",
+      "1 garlic clove for the hot sauce",
+      "1/4 teaspoon cumin",
+      "1/2 teaspoon salt for the hot sauce",
+      "1 red onion, thinly sliced",
+      "1/2 cup lime juice",
+      "1/4 teaspoon salt for the onion"
     ],
     "pasos": [
-      "Simmer the tomatoes with the onion and garlic for 10 minutes and blend with the oregano and salt; this is the mild sauce.",
-      "Toast the árbol chiles and blend with the vinegar, a little water and salt; this is the hot sauce.",
-      "Split the rolls, spread with beans and fill with carnitas.",
-      "Drown them completely in the hot tomato sauce and add hot sauce to taste.",
-      "Serve with sliced red onion and lime."
+      "Mix the red onion with the lime and its salt and let it pickle while you prepare the rest: it turns pink.",
+      "For the tomato sauce, boil the tomatoes 8 minutes, until the skins split. Blend with the onion, garlic, oregano, water and salt. Strain and heat over medium heat 10 minutes: it should be brothy, to drown the torta.",
+      "For the hot sauce, toast the árbol chiles on a comal 10 seconds, without burning, and soak in hot water 10 minutes. Blend with the vinegar, garlic, cumin, salt and 1/2 cup soaking water until smooth. It is extremely hot: use with care.",
+      "Heat the carnitas in a skillet 5 minutes, until hot and browned at the edges, and chop.",
+      "Open the rolls along one side without separating, spread beans inside and fill with the carnitas.",
+      "Put each torta in a deep plate and drown it completely in the hot tomato sauce; each person adds hot sauce to taste. Serve with the pickled onion and eat with a knife and fork."
     ],
-    "notas": "Salty birote holds the sauce without falling apart; bolillo is the best alternative."
+    "notas": "Guadalajara's birote has a hard crust and does not fall apart in the sauce; a well-browned day-old bolillo is the closest. Both sauces keep 5 days in the fridge. A media ahogada has only half drowned."
   }
 }

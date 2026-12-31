@@ -9,7 +9,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/papas-con-chorizo.webp",
   "foto": {
     "autor": "Missvain",
@@ -18,42 +18,48 @@
   },
   "es": {
     "nombre": "Papas con chorizo",
-    "intro": "Papas en cubos doradas con chorizo; para tacos, tortas o con huevo.",
+    "intro": "Cubos de papa dorados con chorizo rojo, cebolla y chile serrano; el relleno clásico de tacos, tortas y quesadillas, y un desayuno muy completo.",
     "ingredientes": [
-      "4 papas",
-      "250 g de chorizo",
-      "1/4 de cebolla",
-      "1 chile serrano",
-      "sal",
-      "1 cucharada de aceite"
+      "4 papas medianas (unos 700 g)",
+      "1 cucharadita de sal para el agua",
+      "250 g de chorizo rojo",
+      "1 cucharada de aceite",
+      "1/4 de cebolla blanca picada",
+      "1 chile serrano picado",
+      "1/4 de cucharadita de sal",
+      "12 tortillas de maíz",
+      "1/2 taza de salsa verde"
     ],
     "pasos": [
-      "Cuece las papas en cubos en agua con sal 8 minutos y escúrrelas.",
-      "Dora el chorizo sin piel en el aceite, deshaciéndolo.",
-      "Añade la cebolla y el chile picados y cocina 2 minutos.",
-      "Agrega las papas y dóralas 8 minutos, moviendo de vez en cuando.",
-      "Sirve en tacos con salsa."
+      "Pela las papas y córtalas en cubos de 1.5 cm. Ponlas en una olla con agua fría y la sal, y cuando hierva cocínalas 6 a 8 minutos, hasta que un cuchillo entre con poca resistencia pero no se deshagan. Escúrrelas bien.",
+      "Quita la piel al chorizo. Calienta el aceite en una sartén amplia a fuego medio y cocina el chorizo 5 minutos, deshaciéndolo con la pala, hasta que suelte su grasa roja y esté cocido.",
+      "Añade la cebolla y el chile y cocina 3 minutos, hasta que la cebolla esté suave.",
+      "Agrega las papas y mezcla para que se cubran de grasa. Extiéndelas en la sartén y deja que se doren 3 minutos sin mover; luego voltéalas y repite. En total, 8 a 10 minutos, hasta que tengan orillas doradas y crujientes.",
+      "Prueba antes de salar: el chorizo ya trae sal y chile. Sirve en tacos con tortillas calientes y salsa verde."
     ],
-    "notas": "El chorizo ya trae grasa y sal: prueba antes de salar."
+    "notas": "Las papas deben estar bien escurridas y algo secas para que se doren; si están húmedas, se aplastan. Si el chorizo suelta mucha grasa, retira un poco antes de añadir las papas. Se conservan 3 días en la nevera y se recalientan bien en la sartén. Con huevo revuelto encima es un desayuno completo."
   },
   "en": {
     "nombre": "Potatoes with chorizo",
-    "intro": "Diced potatoes browned with chorizo; for tacos, tortas or with eggs.",
+    "intro": "Cubed potatoes browned with red chorizo, onion and serrano chile; the classic filling for tacos, tortas and quesadillas, and a hearty breakfast.",
     "ingredientes": [
-      "4 potatoes",
-      "250 g Mexican chorizo",
-      "1/4 onion",
-      "1 serrano chile",
-      "salt",
-      "1 tablespoon oil"
+      "4 medium potatoes (about 700 g)",
+      "1 teaspoon salt for the water",
+      "250 g Mexican red chorizo",
+      "1 tablespoon oil",
+      "1/4 white onion, chopped",
+      "1 serrano chile, chopped",
+      "1/4 teaspoon salt",
+      "12 corn tortillas",
+      "1/2 cup green salsa"
     ],
     "pasos": [
-      "Boil the diced potatoes in salted water for 8 minutes and drain.",
-      "Brown the skinless chorizo in the oil, breaking it up.",
-      "Add the chopped onion and chile and cook 2 minutes.",
-      "Add the potatoes and brown them for 8 minutes, stirring now and then.",
-      "Serve in tacos with salsa."
+      "Peel the potatoes and cut into 1.5 cm cubes. Put them in a pot of cold water with the salt and, once boiling, cook 6 to 8 minutes, until a knife goes in with little resistance but they hold their shape. Drain well.",
+      "Remove the casing from the chorizo. Heat the oil in a wide skillet over medium heat and cook the chorizo 5 minutes, breaking it up with the spatula, until it releases its red fat and is cooked.",
+      "Add the onion and chile and cook 3 minutes, until the onion is soft.",
+      "Add the potatoes and toss to coat in the fat. Spread them out and let them brown 3 minutes without stirring; then turn and repeat. In all, 8 to 10 minutes, until the edges are golden and crisp.",
+      "Taste before salting: the chorizo already has salt and chile. Serve in tacos with warm tortillas and green salsa."
     ],
-    "notas": "Chorizo is already fatty and salty: taste before adding salt."
+    "notas": "The potatoes must be well drained and fairly dry to brown; if wet, they turn mushy. If the chorizo releases a lot of fat, spoon some off before adding the potatoes. It keeps 3 days in the fridge and reheats well in the skillet. Topped with scrambled egg it makes a full breakfast."
   }
 }

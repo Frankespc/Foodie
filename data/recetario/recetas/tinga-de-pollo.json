@@ -6,9 +6,9 @@
     "comida",
     "cena"
   ],
-  "porciones": 4,
+  "porciones": 6,
   "prep": 15,
-  "coccion": 25,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/tinga-de-pollo.webp",
   "foto": {
     "autor": "Axochilt",
@@ -17,54 +17,68 @@
   },
   "es": {
     "nombre": "Tinga de pollo",
-    "intro": "Pollo deshebrado en salsa de jitomate con cebolla y chipotle, ideal para tostadas.",
+    "intro": "Pollo deshebrado guisado con cebolla y salsa de jitomate con chipotle, ahumada y algo picante; el guisado poblano para tostadas, tacos y tortas.",
     "ingredientes": [
-      "3 pechugas de pollo cocidas",
-      "4 jitomates",
+      "1 kg de pechuga de pollo con hueso",
+      "1.5 litros de agua",
+      "1/4 de cebolla blanca para el caldo",
+      "1 diente de ajo para el caldo",
+      "2 cucharaditas de sal para el caldo",
+      "4 jitomates maduros (unos 600 g)",
       "2 chiles chipotles en adobo",
-      "1 cebolla",
-      "2 dientes de ajo",
-      "1 cucharadita de orégano",
+      "1 cucharada de adobo de la lata",
+      "1 diente de ajo para la salsa",
       "2 cucharadas de aceite",
-      "sal",
-      "12 tostadas",
+      "1 1/2 cebollas blancas en rodajas finas",
+      "1/2 cucharadita de orégano seco",
+      "1 hoja de laurel",
+      "1/2 cucharadita de sal para la salsa",
+      "12 tostadas de maíz",
       "1/2 taza de crema",
-      "1/2 lechuga"
+      "2 tazas de lechuga picada fina",
+      "80 g de queso fresco desmoronado"
     ],
     "pasos": [
-      "Deshebra el pollo.",
-      "Licúa los jitomates con los chipotles, el ajo y un poco de agua.",
-      "Sofríe la cebolla en rodajas finas en el aceite hasta que esté transparente.",
-      "Añade la salsa y el orégano y cocina 10 minutos.",
-      "Agrega el pollo, mezcla y cocina 5 minutos más. Ajusta de sal.",
-      "Sirve sobre tostadas con lechuga y crema."
+      "Cuece el pollo en el agua con la cebolla, el ajo y la sal a fuego bajo 25 minutos, quitando la espuma, hasta que no salga rosado al cortarlo junto al hueso. Déjalo enfriar en el caldo, así queda jugoso. Guarda 1/2 taza de caldo y deshebra el pollo fino.",
+      "Hierve los jitomates en agua 5 minutos, hasta que la piel se agriete. Licúalos con los chipotles, el adobo, el ajo y el caldo reservado hasta que esté terso.",
+      "Calienta el aceite en una cazuela amplia a fuego medio y cocina la cebolla 8 minutos, moviendo, hasta que esté suave, transparente y apenas dorada en las orillas.",
+      "Vierte la salsa, añade el orégano, el laurel y la sal y cocina 6 minutos, hasta que cambie a un rojo más oscuro y espese.",
+      "Agrega el pollo y cocina 5 a 7 minutos, moviendo, hasta que absorba casi toda la salsa: debe quedar jugoso pero sin caldo suelto. Saca el laurel y prueba de sal.",
+      "Sirve sobre tostadas con crema, lechuga y queso, o en tacos y tortas."
     ],
-    "notas": "También va muy bien en tacos o tortas."
+    "notas": "Los chipotles pican bastante: empieza con uno y añade más al probar. Con muslo deshuesado queda aún más jugosa. Se conserva 4 días en la nevera y 3 meses congelada; está mejor al día siguiente. El caldo que sobra sirve para sopa de fideo o arroz."
   },
   "en": {
     "nombre": "Chicken tinga",
-    "intro": "Shredded chicken in a smoky tomato and chipotle sauce with sliced onion, perfect on tostadas.",
+    "intro": "Shredded chicken stewed with onion and a tomato-chipotle sauce, smoky and a little hot; the Puebla stew for tostadas, tacos and tortas.",
     "ingredientes": [
-      "3 cooked chicken breasts",
-      "4 tomatoes",
-      "2 chipotle peppers in adobo",
-      "1 onion",
-      "2 garlic cloves",
-      "1 teaspoon oregano",
+      "1 kg bone-in chicken breast",
+      "1.5 liters water",
+      "1/4 white onion for the broth",
+      "1 garlic clove for the broth",
+      "2 teaspoons salt for the broth",
+      "4 ripe tomatoes (about 600 g)",
+      "2 chipotle chiles in adobo",
+      "1 tablespoon adobo sauce from the can",
+      "1 garlic clove for the sauce",
       "2 tablespoons oil",
-      "salt",
-      "12 tostadas",
-      "1/2 cup cream",
-      "1/2 lettuce"
+      "1 1/2 white onions, thinly sliced",
+      "1/2 teaspoon dried oregano",
+      "1 bay leaf",
+      "1/2 teaspoon salt for the sauce",
+      "12 corn tostadas",
+      "1/2 cup Mexican crema",
+      "2 cups finely shredded lettuce",
+      "80 g queso fresco, crumbled"
     ],
     "pasos": [
-      "Shred the chicken.",
-      "Blend the tomatoes with the chipotles, garlic and a little water.",
-      "Sauté the thinly sliced onion in the oil until translucent.",
-      "Add the sauce and oregano and cook for 10 minutes.",
-      "Add the chicken, stir and cook 5 more minutes. Season with salt.",
-      "Serve on tostadas with lettuce and cream."
+      "Simmer the chicken in the water with the onion, garlic and salt over low heat 25 minutes, skimming, until no longer pink when cut near the bone. Let it cool in the broth so it stays juicy. Save 1/2 cup broth and shred the chicken finely.",
+      "Boil the tomatoes 5 minutes, until the skins split. Blend with the chipotles, adobo, garlic and reserved broth until smooth.",
+      "Heat the oil in a wide pot over medium heat and cook the onion 8 minutes, stirring, until soft, translucent and barely golden at the edges.",
+      "Pour in the sauce, add the oregano, bay leaf and salt and cook 6 minutes, until it turns a deeper red and thickens.",
+      "Add the chicken and cook 5 to 7 minutes, stirring, until it absorbs almost all the sauce: it should be juicy but with no loose liquid. Remove the bay leaf and taste for salt.",
+      "Serve on tostadas with crema, lettuce and cheese, or in tacos and tortas."
     ],
-    "notas": "Also great in tacos or sandwiches."
+    "notas": "Chipotles are quite hot: start with one and add more to taste. Boneless thighs make it even juicier. It keeps 4 days in the fridge and 3 months frozen; it is better the next day. Leftover broth is great for noodle soup or rice."
   }
 }

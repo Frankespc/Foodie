@@ -9,7 +9,7 @@
   "porciones": 8,
   "prep": 15,
   "coccion": 0,
-  "reposo": 240,
+  "reposo": 480,
   "imagen": "data/recetario/fotos/agua-de-horchata.webp",
   "foto": {
     "autor": "Sharon Hahn Darlin",
@@ -18,44 +18,50 @@
   },
   "es": {
     "nombre": "Agua de horchata",
-    "intro": "Agua fresca de arroz remojado con canela y vainilla, dulce y cremosa.",
+    "intro": "Agua fresca de arroz remojado con canela, licuado y colado, endulzada y cremosa; la compañera clásica de los tacos.",
     "ingredientes": [
-      "1 taza de arroz",
-      "1 raja de canela",
-      "8 tazas de agua",
+      "1 1/4 tazas de arroz blanco de grano largo (250 g)",
+      "1 raja de canela de 10 cm",
+      "3 tazas de agua caliente para remojar",
+      "5 tazas de agua fría",
       "1/2 taza de leche evaporada",
       "3/4 de taza de azúcar",
       "1 cucharadita de vainilla",
-      "hielo"
+      "3 tazas de hielo",
+      "1/2 cucharadita de canela molida para servir"
     ],
     "pasos": [
-      "Remoja el arroz y la canela en 3 tazas de agua caliente al menos 4 horas.",
-      "Licúa el arroz con la canela y su agua hasta que quede muy fino.",
-      "Cuela y añade el resto del agua, la leche evaporada, el azúcar y la vainilla.",
-      "Mezcla bien y enfría.",
-      "Sirve con hielo y canela en polvo."
+      "Enjuaga el arroz en un colador hasta que el agua salga casi transparente. Ponlo en un tazón con la canela partida en trozos y el agua caliente.",
+      "Tapa y deja remojar al menos 8 horas o toda la noche, a temperatura ambiente. El arroz está listo cuando se rompe fácilmente entre los dedos.",
+      "Licúa el arroz y la canela con su agua de remojo a velocidad alta 2 a 3 minutos, hasta que no se sientan granos al frotar un poco entre los dedos.",
+      "Cuela por un colador fino forrado con una tela o manta de cielo, exprimiendo bien. Si quedan muchos residuos, licúalos con 1 taza del agua fría y vuelve a colar.",
+      "Mezcla en una jarra con el resto del agua fría, la leche evaporada, el azúcar y la vainilla hasta que el azúcar se disuelva. Refrigera hasta que esté muy fría.",
+      "Mueve antes de servir, porque el arroz se asienta, y sirve con hielo y una pizca de canela molida."
     ],
-    "notas": "Mueve la jarra antes de servir: el arroz se asienta."
+    "notas": "Si no la cuelas con tela, queda arenosa. Se conserva 3 días en la nevera; se separa al reposar, solo mézclala. Para una versión sin lácteos, cambia la leche evaporada por 1/2 taza de leche de almendra o por 1/4 de taza de almendras remojadas junto con el arroz."
   },
   "en": {
     "nombre": "Horchata",
-    "intro": "Mexican rice drink with cinnamon and vanilla, sweet and creamy.",
+    "intro": "A fruit-stand drink of soaked rice and cinnamon, blended, strained, sweetened and creamy; the classic partner for tacos.",
     "ingredientes": [
-      "1 cup rice",
-      "1 cinnamon stick",
-      "8 cups water",
+      "1 1/4 cups long-grain white rice (250 g)",
+      "1 cinnamon stick, 10 cm",
+      "3 cups hot water for soaking",
+      "5 cups cold water",
       "1/2 cup evaporated milk",
       "3/4 cup sugar",
       "1 teaspoon vanilla",
-      "ice"
+      "3 cups ice",
+      "1/2 teaspoon ground cinnamon for serving"
     ],
     "pasos": [
-      "Soak the rice and cinnamon in 3 cups of hot water for at least 4 hours.",
-      "Blend the rice with the cinnamon and its water until very fine.",
-      "Strain and add the rest of the water, the evaporated milk, sugar and vanilla.",
-      "Stir well and chill.",
-      "Serve over ice with ground cinnamon."
+      "Rinse the rice in a sieve until the water runs almost clear. Put it in a bowl with the cinnamon broken into pieces and the hot water.",
+      "Cover and soak at least 8 hours or overnight, at room temperature. The rice is ready when it breaks easily between your fingers.",
+      "Blend the rice and cinnamon with the soaking water on high 2 to 3 minutes, until no grains can be felt when rubbing a little between your fingers.",
+      "Strain through a fine sieve lined with cheesecloth, squeezing well. If there is a lot of residue, blend it with 1 cup of the cold water and strain again.",
+      "Mix in a pitcher with the rest of the cold water, the evaporated milk, sugar and vanilla until the sugar dissolves. Chill until very cold.",
+      "Stir before serving, as the rice settles, and serve over ice with a pinch of ground cinnamon."
     ],
-    "notas": "Stir the pitcher before serving: the rice settles."
+    "notas": "Without straining through cloth it will be gritty. It keeps 3 days in the fridge; it separates on standing, just stir. For a dairy-free version, swap the evaporated milk for 1/2 cup almond milk or soak 1/4 cup almonds with the rice."
   }
 }

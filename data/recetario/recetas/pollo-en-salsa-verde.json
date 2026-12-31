@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 40,
+  "coccion": 50,
   "imagen": "data/recetario/fotos/pollo-en-salsa-verde.webp",
   "foto": {
     "autor": "tanyaboza",
@@ -17,50 +17,58 @@
   },
   "es": {
     "nombre": "Pollo en salsa verde",
-    "intro": "Piezas de pollo cocidas en salsa de tomate verde, chile serrano y cilantro.",
+    "intro": "Piezas de pollo cocidas y guisadas con papas en salsa de tomate verde, chile serrano y cilantro; un guisado casero de todos los días.",
     "ingredientes": [
-      "1 kg de piezas de pollo",
-      "8 tomates verdes",
+      "1 kg de piezas de pollo (muslos y piernas)",
+      "1.5 litros de agua",
+      "1/4 de cebolla blanca para el caldo",
+      "1 diente de ajo para el caldo",
+      "2 cucharaditas de sal para el caldo",
+      "8 tomates verdes (unos 500 g)",
       "2 chiles serranos",
-      "1/4 de cebolla",
-      "2 dientes de ajo",
+      "1/4 de cebolla blanca para la salsa",
+      "2 dientes de ajo para la salsa",
       "1/2 taza de cilantro",
-      "1 taza de caldo de pollo",
       "2 cucharadas de aceite",
-      "sal",
-      "3 papas"
+      "3 papas medianas en cubos de 2 cm",
+      "1/2 cucharadita de sal para la salsa"
     ],
     "pasos": [
-      "Cuece el pollo en agua con sal 25 minutos; guarda el caldo.",
-      "Cuece los tomates y los chiles 5 minutos y lícualos con la cebolla, el ajo, el cilantro y el caldo.",
-      "Fríe la salsa en el aceite 5 minutos.",
-      "Añade el pollo y las papas en cubos y cocina 15 minutos, hasta que las papas estén suaves.",
-      "Rectifica la sal y sirve con arroz y tortillas."
+      "Cuece el pollo en el agua con la cebolla, el ajo y la sal. Cuando hierva, quita la espuma, baja el fuego y cocina 25 minutos, hasta que la carne se separe del hueso con facilidad. Saca el pollo y guarda 2 tazas de caldo.",
+      "Mientras, cuece los tomates sin cáscara y los chiles en agua 8 minutos, hasta que cambien a verde olivo. Escúrrelos y lícualos con la cebolla, el ajo, el cilantro, 1 taza del caldo y la sal hasta que esté terso.",
+      "Calienta el aceite en una cazuela a fuego medio-alto. Vierte la salsa con cuidado y fríela 5 minutos, moviendo, hasta que se oscurezca un poco.",
+      "Añade las papas y la otra taza de caldo. Cocina a fuego medio 10 minutos.",
+      "Agrega el pollo y cocina 8 a 10 minutos más, hasta que las papas estén suaves al picarlas y la salsa cubra la cuchara. Si espesa demasiado, añade caldo.",
+      "Prueba de sal y sirve con arroz, frijoles y tortillas."
     ],
-    "notas": "Con calabacitas en lugar de papas también queda muy bien."
+    "notas": "Con muslos y piernas queda más jugoso que con pechuga; si usas pechuga, cuécela solo 18 minutos. Puedes añadir calabacitas o nopales cocidos al final. Se conserva 4 días en la nevera y está mejor al día siguiente. El caldo que sobra sirve para arroz o sopa."
   },
   "en": {
     "nombre": "Chicken in green salsa",
-    "intro": "Chicken pieces simmered in a tomatillo, serrano chile and cilantro sauce.",
+    "intro": "Chicken pieces simmered and stewed with potatoes in tomatillo, serrano and cilantro salsa; an everyday home-style stew.",
     "ingredientes": [
-      "1 kg chicken pieces",
-      "8 tomatillos",
+      "1 kg chicken pieces (thighs and drumsticks)",
+      "1.5 liters water",
+      "1/4 white onion for the broth",
+      "1 garlic clove for the broth",
+      "2 teaspoons salt for the broth",
+      "8 tomatillos (about 500 g)",
       "2 serrano chiles",
-      "1/4 onion",
-      "2 garlic cloves",
+      "1/4 white onion for the salsa",
+      "2 garlic cloves for the salsa",
       "1/2 cup cilantro",
-      "1 cup chicken broth",
       "2 tablespoons oil",
-      "salt",
-      "3 potatoes"
+      "3 medium potatoes, in 2 cm cubes",
+      "1/2 teaspoon salt for the salsa"
     ],
     "pasos": [
-      "Simmer the chicken in salted water for 25 minutes; save the broth.",
-      "Boil the tomatillos and chiles for 5 minutes and blend with the onion, garlic, cilantro and broth.",
-      "Fry the sauce in the oil for 5 minutes.",
-      "Add the chicken and cubed potatoes and cook 15 minutes, until the potatoes are tender.",
-      "Adjust the salt and serve with rice and tortillas."
+      "Simmer the chicken in the water with the onion, garlic and salt. When it boils, skim, lower the heat and cook 25 minutes, until the meat comes off the bone easily. Remove the chicken and save 2 cups of broth.",
+      "Meanwhile, cook the husked tomatillos and chiles in water 8 minutes, until olive green. Drain and blend with the onion, garlic, cilantro, 1 cup of the broth and the salt until smooth.",
+      "Heat the oil in a pot over medium-high heat. Carefully pour in the salsa and fry 5 minutes, stirring, until it darkens slightly.",
+      "Add the potatoes and the other cup of broth. Cook over medium heat 10 minutes.",
+      "Add the chicken and cook 8 to 10 more minutes, until the potatoes are tender when pierced and the salsa coats the spoon. If it gets too thick, add broth.",
+      "Taste for salt and serve with rice, beans and tortillas."
     ],
-    "notas": "Zucchini instead of potatoes works great too."
+    "notas": "Thighs and drumsticks stay juicier than breast; if using breast, simmer only 18 minutes. You can add cooked zucchini or nopales at the end. It keeps 4 days in the fridge and is better the next day. Leftover broth is good for rice or soup."
   }
 }

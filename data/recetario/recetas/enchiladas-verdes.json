@@ -7,8 +7,8 @@
     "cena"
   ],
   "porciones": 4,
-  "prep": 20,
-  "coccion": 25,
+  "prep": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/enchiladas-verdes.webp",
   "foto": {
     "autor": "Thelmadatter",
@@ -17,56 +17,58 @@
   },
   "es": {
     "nombre": "Enchiladas verdes de pollo",
-    "intro": "Tortillas rellenas de pollo deshebrado y bañadas en salsa de tomate verde, con crema y queso.",
+    "intro": "Tortillas rellenas de pollo deshebrado, enrolladas y bañadas en salsa de tomate verde, con crema, queso y cebolla; un clásico de la comida mexicana.",
     "ingredientes": [
       "12 tortillas de maíz",
-      "2 pechugas de pollo cocidas",
+      "2 1/2 tazas de pollo cocido y deshebrado (unos 400 g)",
       "500 g de tomate verde",
       "2 chiles serranos",
-      "1/4 de cebolla",
+      "1/4 de cebolla blanca",
       "1 diente de ajo",
-      "1 manojo de cilantro",
+      "1/2 taza de cilantro",
       "1 taza de caldo de pollo",
+      "3/4 de cucharadita de sal",
+      "4 cucharadas de aceite",
       "1/2 taza de crema",
-      "100 g de queso fresco",
-      "3 cucharadas de aceite",
-      "sal"
+      "100 g de queso fresco desmoronado",
+      "1/4 de cebolla morada en rodajas finas"
     ],
     "pasos": [
-      "Cuece los tomates verdes y los chiles en agua 10 minutos.",
-      "Licúalos con la cebolla, el ajo, el cilantro, el caldo y sal.",
-      "Cocina la salsa en una cucharada de aceite durante 10 minutos.",
-      "Pasa las tortillas por aceite caliente unos segundos para que se ablanden.",
-      "Rellénalas con el pollo deshebrado, enróllalas y acomódalas en un platón.",
-      "Báñalas con la salsa caliente y termina con crema, queso y cebolla."
+      "Quita la cáscara a los tomates y enjuágalos. Cuécelos con los chiles en agua que los cubra a fuego medio 8 a 10 minutos, hasta que cambien de verde brillante a verde olivo. Escúrrelos.",
+      "Licúalos con la cebolla, el ajo, el cilantro, el caldo y la sal hasta que esté terso.",
+      "Calienta 1 cucharada del aceite en una cazuela a fuego medio-alto y vierte la salsa con cuidado. Cocina 8 a 10 minutos, moviendo, hasta que se oscurezca un poco y espese lo suficiente para cubrir la cuchara. Mantenla caliente.",
+      "Calienta el aceite restante en una sartén. Pasa cada tortilla 5 a 10 segundos por lado para suavizarla, sin que se ponga crujiente, y escúrrela.",
+      "Sumerge cada tortilla en la salsa, rellénala con 2 cucharadas de pollo, enróllala y acomódala en un platón con la unión hacia abajo.",
+      "Baña con el resto de la salsa caliente y sirve enseguida con crema, queso y cebolla morada."
     ],
-    "notas": "Para hacerlas suizas, gratínalas al horno con queso manchego."
+    "notas": "Sirve las enchiladas recién bañadas: si esperan, la tortilla absorbe la salsa y se deshace. Para gratinarlas, cúbrelas con queso Chihuahua y hornea a 200 °C 8 minutos (son las «suizas» de casa). La salsa se conserva 4 días en la nevera. Rellenas de queso fresco son vegetarianas."
   },
   "en": {
     "nombre": "Green chicken enchiladas",
-    "intro": "Tortillas filled with shredded chicken and covered in tangy tomatillo sauce, cream and cheese.",
+    "intro": "Tortillas filled with shredded chicken, rolled and covered in tomatillo salsa, with crema, cheese and onion; a Mexican classic.",
     "ingredientes": [
       "12 corn tortillas",
-      "2 cooked chicken breasts",
+      "2 1/2 cups cooked shredded chicken (about 400 g)",
       "500 g tomatillos",
       "2 serrano chiles",
-      "1/4 onion",
+      "1/4 white onion",
       "1 garlic clove",
-      "1 bunch cilantro",
+      "1/2 cup cilantro",
       "1 cup chicken broth",
-      "1/2 cup cream",
-      "100 g queso fresco",
-      "3 tablespoons oil",
-      "salt"
+      "3/4 teaspoon salt",
+      "4 tablespoons oil",
+      "1/2 cup Mexican crema",
+      "100 g queso fresco, crumbled",
+      "1/4 red onion, thinly sliced"
     ],
     "pasos": [
-      "Boil the tomatillos and chiles in water for 10 minutes.",
-      "Blend them with the onion, garlic, cilantro, broth and salt.",
-      "Cook the sauce in a tablespoon of oil for 10 minutes.",
-      "Dip the tortillas in hot oil for a few seconds to soften them.",
-      "Fill them with shredded chicken, roll them up and arrange them on a platter.",
-      "Pour the hot sauce over them and finish with cream, cheese and onion."
+      "Husk and rinse the tomatillos. Cook them with the chiles in water to cover over medium heat 8 to 10 minutes, until they turn from bright green to olive green. Drain.",
+      "Blend with the onion, garlic, cilantro, broth and salt until smooth.",
+      "Heat 1 tablespoon of the oil in a pot over medium-high heat and carefully pour in the salsa. Cook 8 to 10 minutes, stirring, until it darkens slightly and is thick enough to coat the spoon. Keep it hot.",
+      "Heat the remaining oil in a skillet. Pass each tortilla through 5 to 10 seconds per side to soften without crisping, and drain.",
+      "Dip each tortilla in the salsa, fill with 2 tablespoons chicken, roll it up and set it seam side down on a platter.",
+      "Cover with the rest of the hot salsa and serve right away with crema, cheese and red onion."
     ],
-    "notas": "For enchiladas suizas, bake them topped with melting cheese."
+    "notas": "Serve enchiladas as soon as they are sauced: if they wait, the tortilla soaks up the salsa and falls apart. To gratinate, top with Chihuahua cheese and bake at 200 °C 8 minutes (home-style \"suizas\"). The salsa keeps 4 days in the fridge. Filled with queso fresco they are vegetarian."
   }
 }

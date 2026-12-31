@@ -7,7 +7,7 @@
   ],
   "porciones": 4,
   "prep": 15,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/pescado-a-la-veracruzana.webp",
   "foto": {
     "autor": "HuachinangoALaVeracruzana",
@@ -16,54 +16,62 @@
   },
   "es": {
     "nombre": "Pescado a la veracruzana",
-    "intro": "Filetes de pescado en salsa de jitomate con aceitunas, alcaparras y chiles güeros.",
+    "intro": "Filetes de pescado blanco cocidos en salsa de jitomate con aceitunas, alcaparras, chiles güeros y hierbas; el plato del puerto de Veracruz.",
     "ingredientes": [
-      "4 filetes de huachinango o pescado blanco",
-      "4 jitomates",
-      "1/2 cebolla",
-      "3 dientes de ajo",
-      "1/2 taza de aceitunas",
+      "4 filetes de huachinango o pescado blanco (unos 170 g cada uno)",
+      "1/2 cucharadita de sal para el pescado",
+      "1/4 de cucharadita de pimienta",
+      "1 cucharada de jugo de limón",
+      "3 cucharadas de aceite de oliva",
+      "1/2 cebolla blanca en plumas",
+      "3 dientes de ajo picados",
+      "5 jitomates maduros picados (unos 750 g)",
+      "2 hojas de laurel",
+      "1/2 cucharadita de orégano seco",
+      "1/2 cucharadita de sal para la salsa",
+      "1/2 taza de aceitunas verdes",
       "2 cucharadas de alcaparras",
       "4 chiles güeros en vinagre",
-      "2 hojas de laurel",
-      "1/2 cucharadita de orégano",
-      "3 cucharadas de aceite de oliva",
-      "sal",
-      "pimienta"
+      "2 cucharadas de perejil picado"
     ],
     "pasos": [
-      "Salpimienta los filetes.",
-      "Sofríe la cebolla en plumas y el ajo picado en el aceite 3 minutos.",
-      "Añade el jitomate picado, el laurel y el orégano, y cocina 10 minutos.",
-      "Agrega las aceitunas, las alcaparras y los chiles güeros.",
-      "Acomoda los filetes en la salsa, tapa y cocina 8 a 10 minutos, hasta que el pescado se separe fácilmente."
+      "Sazona los filetes con la sal, la pimienta y el limón y déjalos en la nevera mientras haces la salsa.",
+      "Calienta el aceite en una sartén amplia y honda a fuego medio. Sofríe la cebolla 4 minutos, hasta que esté suave y transparente; añade el ajo y cocina 1 minuto, sin que se dore.",
+      "Agrega el jitomate, el laurel, el orégano y la sal. Cocina 10 a 12 minutos, moviendo de vez en cuando, hasta que el jitomate se deshaga y la salsa espese.",
+      "Añade las aceitunas, las alcaparras y los chiles güeros, y cocina 3 minutos para que suelten su sabor.",
+      "Acomoda los filetes en la salsa y cúbrelos con un poco de ella. Tapa y cocina a fuego medio-bajo 8 a 10 minutos, hasta que el pescado esté opaco en el centro y se separe en lajas al presionarlo con un tenedor.",
+      "Saca el laurel, espolvorea el perejil y sirve con arroz blanco."
     ],
-    "notas": "Sirve con arroz blanco."
+    "notas": "El tiempo depende del grosor: un filete de 2 cm tarda unos 8 minutos; uno más delgado, 5. Con un huachinango entero, hornéalo cubierto de salsa a 200 °C unos 25 minutos. La salsa se puede hacer con 2 días de anticipación. Prueba antes de salar: las aceitunas y alcaparras son saladas."
   },
   "en": {
     "nombre": "Veracruz-style fish",
-    "intro": "Fish fillets in a tomato sauce with olives, capers and pickled güero chiles.",
+    "intro": "White fish fillets cooked in tomato sauce with olives, capers, pickled güero chiles and herbs; the dish of the port of Veracruz.",
     "ingredientes": [
-      "4 red snapper or white fish fillets",
-      "4 tomatoes",
-      "1/2 onion",
-      "3 garlic cloves",
-      "1/2 cup olives",
+      "4 red snapper or white fish fillets (about 170 g each)",
+      "1/2 teaspoon salt for the fish",
+      "1/4 teaspoon pepper",
+      "1 tablespoon lime juice",
+      "3 tablespoons olive oil",
+      "1/2 white onion, sliced",
+      "3 garlic cloves, chopped",
+      "5 ripe tomatoes, chopped (about 750 g)",
+      "2 bay leaves",
+      "1/2 teaspoon dried oregano",
+      "1/2 teaspoon salt for the sauce",
+      "1/2 cup green olives",
       "2 tablespoons capers",
       "4 pickled güero chiles",
-      "2 bay leaves",
-      "1/2 teaspoon oregano",
-      "3 tablespoons olive oil",
-      "salt",
-      "pepper"
+      "2 tablespoons chopped parsley"
     ],
     "pasos": [
-      "Season the fillets with salt and pepper.",
-      "Sauté the sliced onion and minced garlic in the oil for 3 minutes.",
-      "Add the chopped tomato, bay leaves and oregano, and cook 10 minutes.",
-      "Stir in the olives, capers and güero chiles.",
-      "Lay the fillets in the sauce, cover and cook 8 to 10 minutes, until the fish flakes easily."
+      "Season the fillets with the salt, pepper and lime and keep them in the fridge while you make the sauce.",
+      "Heat the oil in a wide, deep skillet over medium heat. Sauté the onion 4 minutes, until soft and translucent; add the garlic and cook 1 minute without browning.",
+      "Add the tomato, bay leaves, oregano and salt. Cook 10 to 12 minutes, stirring now and then, until the tomato breaks down and the sauce thickens.",
+      "Add the olives, capers and güero chiles and cook 3 minutes to release their flavor.",
+      "Nestle the fillets in the sauce and spoon some over them. Cover and cook over medium-low heat 8 to 10 minutes, until the fish is opaque in the center and flakes when pressed with a fork.",
+      "Remove the bay leaves, sprinkle with parsley and serve with white rice."
     ],
-    "notas": "Serve with white rice."
+    "notas": "Time depends on thickness: a 2 cm fillet takes about 8 minutes; a thinner one, 5. With a whole snapper, bake it covered in sauce at 200 °C about 25 minutes. The sauce can be made 2 days ahead. Taste before salting: olives and capers are salty."
   }
 }

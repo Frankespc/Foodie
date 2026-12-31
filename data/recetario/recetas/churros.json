@@ -7,7 +7,7 @@
   ],
   "porciones": 6,
   "prep": 15,
-  "coccion": 20,
+  "coccion": 25,
   "imagen": "data/recetario/fotos/churros.webp",
   "foto": {
     "autor": "David Zarco",
@@ -16,48 +16,52 @@
   },
   "es": {
     "nombre": "Churros con azúcar y canela",
-    "intro": "Masa frita crujiente por fuera y suave por dentro, revolcada en azúcar con canela.",
+    "intro": "Masa de agua y harina cocida, pasada por duya de estrella y frita hasta quedar crujiente por fuera y suave por dentro, revolcada en azúcar con canela.",
     "ingredientes": [
       "1 taza de agua",
       "2 cucharadas de mantequilla",
       "1 cucharada de azúcar",
-      "1 pizca de sal",
+      "1/4 de cucharadita de sal",
       "1 taza de harina",
       "1 huevo",
+      "1/2 cucharadita de vainilla",
+      "3 tazas de aceite para freír",
       "1/2 taza de azúcar para revolcar",
-      "1 cucharadita de canela en polvo",
-      "aceite para freír"
+      "1 cucharadita de canela molida"
     ],
     "pasos": [
-      "Hierve el agua con la mantequilla, el azúcar y la sal.",
-      "Retira del fuego, añade la harina de golpe y mezcla hasta formar una bola.",
-      "Deja entibiar 5 minutos e incorpora el huevo hasta que la masa quede lisa.",
-      "Pásala a una manga con duya de estrella y fríe tiras de 10 cm en aceite a 180 °C hasta que se doren.",
-      "Escúrrelos y revuélcalos en el azúcar mezclada con la canela."
+      "Pon el agua, la mantequilla, el azúcar y la sal en una olla a fuego medio. Cuando hierva y la mantequilla se haya derretido, retira del fuego.",
+      "Añade la harina de golpe y mezcla con una pala de madera hasta que no quede harina seca. Regresa a fuego bajo 1 minuto, moviendo, hasta que la masa forme una bola que se despega de la olla.",
+      "Pásala a un tazón y deja entibiar 5 minutos (si está muy caliente, cuaja el huevo). Añade el huevo y la vainilla y bate con fuerza 2 minutos, hasta que la masa esté lisa, brillante y espesa.",
+      "Calienta el aceite en una olla a 180 °C: un trocito de masa debe burbujear y subir de inmediato. Mezcla en un plato el azúcar con la canela.",
+      "Mete la masa en una manga con duya de estrella abierta grande. Presiona tiras de 10 cm directamente sobre el aceite, cortándolas con tijeras, de 4 en 4. Fríe 3 a 4 minutos, volteándolos, hasta que estén dorados parejo.",
+      "Escúrrelos sobre papel 30 segundos y revuélcalos en el azúcar con canela todavía calientes. Sírvelos enseguida."
     ],
-    "notas": "Acompáñalos con chocolate caliente o cajeta."
+    "notas": "La duya de estrella no es decoración: las estrías evitan que el churro reviente al freírse. Si el aceite está frío, absorben grasa; si está muy caliente, se doran por fuera y quedan crudos dentro. Se comen recién hechos, con chocolate caliente o cajeta."
   },
   "en": {
     "nombre": "Churros with cinnamon sugar",
-    "intro": "Fried dough, crisp outside and soft inside, rolled in cinnamon sugar.",
+    "intro": "A cooked flour-and-water dough piped through a star tip and fried until crisp outside and soft inside, rolled in cinnamon sugar.",
     "ingredientes": [
       "1 cup water",
       "2 tablespoons butter",
       "1 tablespoon sugar",
-      "1 pinch salt",
+      "1/4 teaspoon salt",
       "1 cup flour",
       "1 egg",
-      "1/2 cup sugar for coating",
-      "1 teaspoon ground cinnamon",
-      "oil for frying"
+      "1/2 teaspoon vanilla",
+      "3 cups oil for frying",
+      "1/2 cup sugar for rolling",
+      "1 teaspoon ground cinnamon"
     ],
     "pasos": [
-      "Bring the water to a boil with the butter, sugar and salt.",
-      "Take off the heat, add the flour all at once and stir into a ball.",
-      "Cool 5 minutes and beat in the egg until smooth.",
-      "Pipe 10 cm strips through a star tip into oil at 180 °C (350 °F) and fry until golden.",
-      "Drain and roll in the sugar mixed with cinnamon."
+      "Put the water, butter, sugar and salt in a pot over medium heat. Once boiling and the butter has melted, remove from the heat.",
+      "Add the flour all at once and stir with a wooden spoon until no dry flour remains. Return to low heat 1 minute, stirring, until the dough forms a ball that pulls away from the pot.",
+      "Transfer to a bowl and cool 5 minutes (if too hot, it cooks the egg). Add the egg and vanilla and beat hard 2 minutes, until the dough is smooth, glossy and thick.",
+      "Heat the oil in a pot to 180 °C: a bit of dough should bubble and rise at once. Mix the sugar and cinnamon on a plate.",
+      "Put the dough in a piping bag with a large open star tip. Pipe 10 cm strips straight into the oil, snipping with scissors, 4 at a time. Fry 3 to 4 minutes, turning, until evenly golden.",
+      "Drain on paper 30 seconds and roll in the cinnamon sugar while still hot. Serve right away."
     ],
-    "notas": "Serve with hot chocolate or cajeta."
+    "notas": "The star tip is not decoration: the ridges keep churros from bursting while frying. If the oil is too cool they soak up grease; if too hot, they brown outside and stay raw inside. Eat them fresh, with hot chocolate or cajeta."
   }
 }

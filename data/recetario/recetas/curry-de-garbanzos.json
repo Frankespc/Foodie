@@ -8,7 +8,7 @@
   ],
   "porciones": 4,
   "prep": 10,
-  "coccion": 25,
+  "coccion": 30,
   "imagen": "data/recetario/fotos/curry-de-garbanzos.webp",
   "foto": {
     "autor": "Parzeus",
@@ -17,56 +17,62 @@
   },
   "es": {
     "nombre": "Curry de garbanzos",
-    "intro": "Garbanzos y espinacas en una salsa cremosa de jitomate, leche de coco y especias, al estilo indio.",
+    "intro": "Garbanzos y espinacas guisados en salsa de jitomate y leche de coco con jengibre, ajo y especias; un curry vegetariano rápido, con arroz.",
     "ingredientes": [
-      "2 latas de garbanzos",
-      "1 lata de leche de coco",
-      "400 g de jitomate triturado",
-      "1 cebolla",
-      "3 dientes de ajo",
-      "1 trozo de jengibre",
-      "2 cucharaditas de curry en polvo",
-      "1 cucharadita de comino",
-      "2 tazas de espinacas",
+      "2 latas de garbanzos escurridos y enjuagados (unos 480 g)",
       "2 cucharadas de aceite",
-      "1 limón",
-      "sal",
-      "2 tazas de arroz cocido"
+      "1 cebolla picada",
+      "3 dientes de ajo picados",
+      "1 trozo de jengibre de 3 cm rallado",
+      "2 cucharaditas de curry en polvo",
+      "1 cucharadita de comino molido",
+      "1/2 cucharadita de cúrcuma",
+      "400 g de jitomate triturado",
+      "1 lata de leche de coco (400 ml)",
+      "1 cucharadita de sal",
+      "2 tazas de espinacas",
+      "1 cucharada de jugo de limón",
+      "2 cucharadas de cilantro picado",
+      "2 tazas de arroz blanco cocido"
     ],
     "pasos": [
-      "Sofríe la cebolla picada en el aceite 5 minutos. Añade el ajo, el jengibre rallado, el curry y el comino y cocina 1 minuto.",
-      "Agrega el jitomate y cocina 5 minutos.",
-      "Incorpora los garbanzos escurridos y la leche de coco. Cocina 10 minutos a fuego bajo.",
-      "Añade las espinacas y cocina hasta que se marchiten. Ajusta de sal y unas gotas de limón.",
-      "Sirve con arroz o pan naan."
+      "Calienta el aceite en una olla a fuego medio. Cocina la cebolla 6 a 8 minutos, moviendo, hasta que esté suave y dorada en las orillas: es la base de sabor.",
+      "Añade el ajo y el jengibre y cocina 1 minuto. Agrega el curry, el comino y la cúrcuma y mueve 30 segundos, hasta que suelten aroma, sin dejar que se quemen.",
+      "Vierte el jitomate y cocina 5 minutos, moviendo, hasta que espese y el aceite empiece a separarse en las orillas.",
+      "Añade la leche de coco, los garbanzos y la sal. Cuando hierva, baja el fuego y cocina 12 minutos sin tapar, hasta que la salsa espese y cubra la cuchara. Aplasta unos garbanzos contra la olla para espesarla más.",
+      "Agrega las espinacas y mueve 1 a 2 minutos, solo hasta que se marchiten.",
+      "Apaga el fuego, añade el limón, prueba de sal y sirve con arroz y cilantro."
     ],
-    "notas": "Es vegano y se congela muy bien."
+    "notas": "El curry en polvo varía mucho de picor entre marcas; para más picante, añade 1/4 de cucharadita de cayena con las especias. Se conserva 4 días en la nevera y mejora al día siguiente. Con camote o coliflor en cubos (añádelos con la leche de coco) queda más completo."
   },
   "en": {
     "nombre": "Chickpea curry",
-    "intro": "Chickpeas and spinach in a creamy tomato, coconut milk and spice sauce, Indian style.",
+    "intro": "Chickpeas and spinach stewed in tomato and coconut milk sauce with ginger, garlic and spices; a quick vegetarian curry, with rice.",
     "ingredientes": [
-      "2 cans chickpeas",
-      "1 can coconut milk",
-      "400 g crushed tomatoes",
-      "1 onion",
-      "3 garlic cloves",
-      "1 piece ginger",
-      "2 teaspoons curry powder",
-      "1 teaspoon cumin",
-      "2 cups spinach",
+      "2 cans chickpeas, drained and rinsed (about 480 g)",
       "2 tablespoons oil",
-      "1 lime",
-      "salt",
-      "2 cups cooked rice"
+      "1 onion, chopped",
+      "3 garlic cloves, chopped",
+      "1 piece ginger, 3 cm, grated",
+      "2 teaspoons curry powder",
+      "1 teaspoon ground cumin",
+      "1/2 teaspoon turmeric",
+      "400 g crushed tomato",
+      "1 can coconut milk (400 ml)",
+      "1 teaspoon salt",
+      "2 cups spinach",
+      "1 tablespoon lime juice",
+      "2 tablespoons chopped cilantro",
+      "2 cups cooked white rice"
     ],
     "pasos": [
-      "Sauté the chopped onion in the oil for 5 minutes. Add the garlic, grated ginger, curry and cumin and cook 1 minute.",
-      "Add the tomatoes and cook 5 minutes.",
-      "Stir in the drained chickpeas and coconut milk. Simmer for 10 minutes.",
-      "Add the spinach and cook until wilted. Season with salt and a squeeze of lime.",
-      "Serve with rice or naan."
+      "Heat the oil in a pot over medium heat. Cook the onion 6 to 8 minutes, stirring, until soft and golden at the edges: it is the flavor base.",
+      "Add the garlic and ginger and cook 1 minute. Add the curry, cumin and turmeric and stir 30 seconds, until fragrant, without letting them burn.",
+      "Pour in the tomato and cook 5 minutes, stirring, until it thickens and the oil starts to separate at the edges.",
+      "Add the coconut milk, chickpeas and salt. Once boiling, lower the heat and simmer 12 minutes uncovered, until the sauce thickens and coats the spoon. Mash a few chickpeas against the pot to thicken it more.",
+      "Add the spinach and stir 1 to 2 minutes, just until wilted.",
+      "Turn off the heat, add the lime, taste for salt and serve with rice and cilantro."
     ],
-    "notas": "It's vegan and freezes very well."
+    "notas": "Curry powder varies a lot in heat between brands; for more heat, add 1/4 teaspoon cayenne with the spices. It keeps 4 days in the fridge and improves the next day. With cubed sweet potato or cauliflower (added with the coconut milk) it is heartier."
   }
 }
