@@ -1,0 +1,61 @@
+{
+  "id": "tepache",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 5,
+  "reposo": 2880,
+  "imagen": "data/recetario/fotos/tepache.webp",
+  "foto": {
+    "autor": "GCO Education & Co",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tepache_-_fermentation_maison,_par_reussirletepache.fr.png"
+  },
+  "es": {
+    "nombre": "Tepache de piña",
+    "intro": "Bebida fermentada de cáscara de piña con piloncillo y canela, ligeramente ácida y burbujeante; se vende en los mercados y se sirve muy fría.",
+    "ingredientes": [
+      "Cáscara y corazón de 1 piña madura",
+      "250 g de piloncillo",
+      "2 litros de agua",
+      "1 raja de canela de 10 cm",
+      "3 clavos de olor",
+      "2 tazas de hielo"
+    ],
+    "pasos": [
+      "Lava la piña por fuera con agua y un cepillo, sin jabón, antes de pelarla. Guarda la cáscara y el corazón en trozos; la pulpa se come aparte.",
+      "Calienta 1 litro de agua con el piloncillo, la canela y los clavos 5 minutos, moviendo, hasta que el piloncillo se disuelva. Añade el otro litro de agua fría y deja que se enfríe del todo.",
+      "Pon la cáscara y el corazón en un frasco de vidrio grande y limpio. Vierte el agua de piloncillo fría encima: debe cubrir la fruta.",
+      "Tapa la boca con una tela limpia sujeta con una liga y deja el frasco en un lugar templado, sin sol directo, 2 días.",
+      "A partir de las 24 horas, quita la espuma blanca de encima una vez al día. Está listo cuando sabe dulce y ligeramente ácido y tiene burbujas finas; si sabe a vinagre, fermentó de más.",
+      "Cuela, pasa a botellas y refrigera. Sirve muy frío, con hielo."
+    ],
+    "notas": "En clima caluroso puede estar en 1 día; en frío, tarda hasta 3: prueba cada día. La espuma blanca es normal; si aparece moho verde o negro, tíralo. Ya en la nevera se conserva 5 días. Tiene un poco de alcohol natural (menos del 1 % si no pasa de 3 días)."
+  },
+  "en": {
+    "nombre": "Pineapple tepache",
+    "intro": "A fermented drink of pineapple peel with piloncillo and cinnamon, slightly tart and fizzy; sold in Mexican markets and served ice cold.",
+    "ingredientes": [
+      "Peel and core of 1 ripe pineapple",
+      "250 g piloncillo",
+      "2 liters water",
+      "1 cinnamon stick, 10 cm",
+      "3 cloves",
+      "2 cups ice"
+    ],
+    "pasos": [
+      "Scrub the outside of the pineapple with water and a brush, no soap, before peeling. Keep the peel and core in pieces; eat the flesh separately.",
+      "Heat 1 liter of water with the piloncillo, cinnamon and cloves 5 minutes, stirring, until the piloncillo dissolves. Add the other liter of cold water and let it cool completely.",
+      "Put the peel and core in a large clean glass jar. Pour the cooled piloncillo water over: it should cover the fruit.",
+      "Cover the mouth with a clean cloth held with a rubber band and leave the jar somewhere warm, out of direct sun, for 2 days.",
+      "After 24 hours, skim the white foam off the top once a day. It is ready when it tastes sweet and slightly sour with fine bubbles; if it tastes like vinegar, it fermented too long.",
+      "Strain, bottle and refrigerate. Serve ice cold, over ice."
+    ],
+    "notas": "In hot weather it may be ready in 1 day; in cold weather it takes up to 3: taste daily. The white foam is normal; if green or black mold appears, throw it out. Once in the fridge it keeps 5 days. It has a little natural alcohol (under 1% if it does not go past 3 days)."
+  }
+}

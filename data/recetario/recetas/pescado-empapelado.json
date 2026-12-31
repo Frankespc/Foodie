@@ -1,0 +1,74 @@
+{
+  "id": "pescado-empapelado",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/pescado-empapelado.webp",
+  "foto": {
+    "autor": "Isaacvp",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Filete_de_pescado_empapelado_en_Restaurante_el_Balc%C3%B3n_en_Tlaxcala.jpg"
+  },
+  "es": {
+    "nombre": "Pescado empapelado",
+    "intro": "Filetes de pescado horneados en papel aluminio con jitomate, cebolla, chile güero, aceitunas y mantequilla; se cuecen en su propio vapor y quedan muy jugosos.",
+    "ingredientes": [
+      "4 filetes de pescado blanco (huachinango, robalo o tilapia) de 180 g",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 jitomates en rodajas",
+      "1/2 cebolla blanca en rodajas finas",
+      "2 chiles güeros en rodajas",
+      "12 aceitunas verdes",
+      "2 cucharadas de alcaparras",
+      "4 cucharadas de mantequilla",
+      "2 dientes de ajo picados",
+      "1/2 cucharadita de orégano seco",
+      "2 limones",
+      "4 hojas de papel aluminio de 35 cm"
+    ],
+    "pasos": [
+      "Precalienta el horno a 200 °C. Seca los filetes con papel y sazónalos por los dos lados con la sal y la pimienta.",
+      "Pon cada filete en el centro de una hoja de aluminio, con la parte brillante hacia dentro.",
+      "Cubre cada filete con rodajas de jitomate, cebolla y chile güero, 3 aceitunas, unas alcaparras, 1 cucharada de mantequilla, el ajo y una pizca de orégano. Exprime encima medio limón.",
+      "Cierra el paquete juntando los bordes largos y doblándolos 3 veces hacia abajo; luego dobla los extremos. Debe quedar bien sellado pero con aire dentro, para que se forme vapor.",
+      "Acomoda los paquetes en una charola y hornea 18 a 20 minutos (15 si los filetes miden menos de 2 cm de grosor).",
+      "Abre un paquete con cuidado, que sale vapor muy caliente: el pescado está listo cuando está blanco opaco y se separa en lascas al presionarlo con un tenedor. Sirve en el mismo papel con arroz blanco."
+    ],
+    "notas": "También se hace a la parrilla o en el comal tapado, 15 minutos por lado a fuego medio. Sin chile güero, usa jalapeño sin semillas. No uses pescado congelado sin descongelar: suelta agua y queda insípido."
+  },
+  "en": {
+    "nombre": "Fish baked in foil",
+    "intro": "White fish fillets baked in foil with tomato, onion, güero chile, olives and butter; they steam in their own juices and stay very moist.",
+    "ingredientes": [
+      "4 white fish fillets (red snapper, sea bass or tilapia), 180 g each",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 tomatoes, sliced",
+      "1/2 white onion, thinly sliced",
+      "2 güero chiles, sliced",
+      "12 green olives",
+      "2 tablespoons capers",
+      "4 tablespoons butter",
+      "2 garlic cloves, chopped",
+      "1/2 teaspoon dried oregano",
+      "2 limes",
+      "4 sheets of foil, 35 cm"
+    ],
+    "pasos": [
+      "Preheat the oven to 200 °C. Pat the fillets dry and season both sides with the salt and pepper.",
+      "Place each fillet in the center of a sheet of foil, shiny side in.",
+      "Top each fillet with slices of tomato, onion and güero chile, 3 olives, some capers, 1 tablespoon butter, the garlic and a pinch of oregano. Squeeze half a lime over it.",
+      "Close the packet by bringing the long edges together and folding them down 3 times; then fold the ends. It should be tightly sealed but with air inside, so steam can form.",
+      "Set the packets on a tray and bake 18 to 20 minutes (15 if the fillets are under 2 cm thick).",
+      "Open one packet carefully, as very hot steam escapes: the fish is done when opaque white and it flakes when pressed with a fork. Serve in the foil with white rice."
+    ],
+    "notas": "It also works on the grill or on a covered griddle, 15 minutes per side over medium heat. Without güero chile, use a seeded jalapeño. Do not use fish straight from frozen: it releases water and tastes bland."
+  }
+}

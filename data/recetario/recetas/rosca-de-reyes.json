@@ -1,0 +1,83 @@
+{
+  "id": "rosca-de-reyes",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 40,
+  "coccion": 30,
+  "reposo": 150,
+  "imagen": "data/recetario/fotos/rosca-de-reyes.webp",
+  "foto": {
+    "autor": "Petrvs III",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Rosca_de_Reyes,_casera,_M%C3%A9xico_04.jpg"
+  },
+  "es": {
+    "nombre": "Rosca de Reyes",
+    "intro": "Pan dulce en forma de corona, perfumado con naranja y azahar, decorado con ate, higos y costra de azúcar; se parte el 6 de enero y a quien le sale el muñeco invita los tamales.",
+    "ingredientes": [
+      "500 g de harina",
+      "10 g de levadura seca instantánea",
+      "1/2 taza de azúcar",
+      "1/2 cucharadita de sal",
+      "Ralladura de 1 naranja",
+      "4 huevos",
+      "1/2 taza de leche tibia",
+      "1 cucharada de agua de azahar",
+      "125 g de mantequilla suave",
+      "1 huevo batido para barnizar",
+      "1/2 taza de harina para la costra",
+      "1/2 taza de azúcar glass para la costra",
+      "60 g de manteca vegetal para la costra",
+      "100 g de ate de membrillo en tiras",
+      "4 higos en almíbar en tiras",
+      "1/4 de taza de fruta confitada"
+    ],
+    "pasos": [
+      "En un tazón grande mezcla la harina, la levadura, el azúcar, la sal y la ralladura. Añade los huevos, la leche y el agua de azahar y amasa 5 minutos, hasta que se forme una masa pegajosa.",
+      "Añade la mantequilla en 3 partes y amasa 10 minutos más a mano (o 8 en batidora con gancho), hasta que la masa esté lisa, elástica y se despegue de las manos. Al estirar un trozo debe formar una membrana fina sin romperse.",
+      "Haz una bola, ponla en un tazón engrasado, tapa y deja que doble su tamaño en un lugar tibio, 1 hora 30 minutos.",
+      "Desinfla la masa, forma un cilindro de 60 cm y une las puntas en un óvalo sobre una charola con papel para hornear. Si quieres poner un muñeco de plástico apto para horno, mételo por debajo. Tapa y deja reposar 1 hora, hasta que se vea inflada.",
+      "Para la costra, mezcla la harina, el azúcar glass y la manteca vegetal con los dedos hasta formar una pasta. Divídela en 6 bolitas y aplánalas en tiras de 10 × 4 cm.",
+      "Precalienta el horno a 180 °C. Barniza la rosca con huevo batido, coloca las tiras de costra repartidas y entre ellas el ate, los higos y la fruta confitada.",
+      "Hornea 25 a 30 minutos, hasta que esté dorada y al golpear la base suene hueca. Deja enfriar sobre una rejilla."
+    ],
+    "notas": "Si la cocina está fría, deja la masa en el horno apagado con la luz encendida. El muñeco de porcelana tradicional no debe hornearse sin estar indicado: puedes meterlo por debajo después de hornear. Se conserva 3 días bien envuelta."
+  },
+  "en": {
+    "nombre": "Rosca de Reyes (Three Kings bread)",
+    "intro": "A crown-shaped sweet bread scented with orange and orange blossom, decorated with quince paste, figs and sugar crust; it is cut on January 6, and whoever finds the figurine hosts the tamales.",
+    "ingredientes": [
+      "500 g flour",
+      "10 g instant dry yeast",
+      "1/2 cup sugar",
+      "1/2 teaspoon salt",
+      "Zest of 1 orange",
+      "4 eggs",
+      "1/2 cup warm milk",
+      "1 tablespoon orange blossom water",
+      "125 g soft butter",
+      "1 beaten egg for brushing",
+      "1/2 cup flour for the crust",
+      "1/2 cup powdered sugar for the crust",
+      "60 g vegetable shortening for the crust",
+      "100 g quince paste in strips",
+      "4 candied figs in strips",
+      "1/4 cup candied fruit"
+    ],
+    "pasos": [
+      "In a large bowl mix the flour, yeast, sugar, salt and zest. Add the eggs, milk and orange blossom water and knead 5 minutes, until a sticky dough forms.",
+      "Add the butter in 3 parts and knead 10 more minutes by hand (or 8 in a mixer with a hook), until the dough is smooth, elastic and comes away from your hands. Stretched, a piece should form a thin membrane without tearing.",
+      "Shape into a ball, place in a greased bowl, cover and let double in size somewhere warm, 1 hour 30 minutes.",
+      "Punch down the dough, roll into a 60 cm log and join the ends into an oval on a lined baking sheet. If adding an oven-safe plastic figurine, push it in from underneath. Cover and rest 1 hour, until puffy.",
+      "For the crust, rub the flour, powdered sugar and shortening together with your fingers into a paste. Divide into 6 balls and flatten into 10 × 4 cm strips.",
+      "Preheat the oven to 180 °C. Brush the rosca with beaten egg, lay the crust strips around it and the quince paste, figs and candied fruit between them.",
+      "Bake 25 to 30 minutes, until golden and the base sounds hollow when tapped. Cool on a rack."
+    ],
+    "notas": "If your kitchen is cold, let the dough rise in the turned-off oven with the light on. The traditional porcelain figurine should not be baked unless labeled oven-safe: you can push it in from underneath after baking. It keeps 3 days well wrapped."
+  }
+}

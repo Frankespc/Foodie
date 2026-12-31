@@ -1,0 +1,60 @@
+{
+  "id": "ate-de-membrillo",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 16,
+  "prep": 20,
+  "coccion": 60,
+  "reposo": 720,
+  "imagen": "data/recetario/fotos/ate-de-membrillo.webp",
+  "foto": {
+    "autor": "Ambrose Little from Hamilton, NJ, US",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Membrillo_y_queso.jpg"
+  },
+  "es": {
+    "nombre": "Ate de membrillo con queso",
+    "intro": "Pasta firme de membrillo cocido con azúcar y limón, que se corta en rebanadas y se come con queso fresco; el dulce de Morelia.",
+    "ingredientes": [
+      "1.5 kg de membrillos maduros (amarillos y fragantes)",
+      "1 litro de agua",
+      "Unos 900 g de azúcar (el mismo peso que el puré)",
+      "2 cucharadas de jugo de limón",
+      "300 g de queso fresco o manchego en rebanadas"
+    ],
+    "pasos": [
+      "Lava los membrillos frotando la pelusa. Córtalos en cuartos, sin pelar, y quítales el corazón con las semillas.",
+      "Ponlos en una olla con el agua, tapa y cuece a fuego medio 25 minutos, hasta que un cuchillo entre sin resistencia. Escúrrelos.",
+      "Licúa o pasa por un pasapurés la pulpa con la piel hasta que quede un puré liso. Pésalo y mide el mismo peso de azúcar.",
+      "Pon el puré, el azúcar y el limón en una olla ancha de fondo grueso. Cocina a fuego medio-bajo 35 a 40 minutos, moviendo sin parar con una pala de madera; salpica mucho, usa guante.",
+      "Está listo cuando cambia a color rojo ámbar, se despega de las paredes y al pasar la pala por el fondo queda un surco que no se cierra.",
+      "Vierte en un molde rectangular forrado con papel para hornear, alisa la superficie y deja reposar destapado a temperatura ambiente 12 horas, hasta que esté firme.",
+      "Desmolda y corta en rebanadas de 1 cm. Sirve con rebanadas de queso."
+    ],
+    "notas": "La piel tiene la pectina que hace que cuaje: no la quites. El color rojo aparece con la cocción larga; si queda amarillo, cocina 10 minutos más. Envuelto en papel encerado se conserva 3 meses en un lugar fresco. Con guayaba se hace igual."
+  },
+  "en": {
+    "nombre": "Quince paste with cheese",
+    "intro": "A firm paste of quince cooked with sugar and lime, sliced and eaten with fresh cheese; the classic sweet of Morelia.",
+    "ingredientes": [
+      "1.5 kg ripe quinces (yellow and fragrant)",
+      "1 liter water",
+      "About 900 g sugar (the same weight as the purée)",
+      "2 tablespoons lime juice",
+      "300 g queso fresco or manchego, sliced"
+    ],
+    "pasos": [
+      "Wash the quinces, rubbing off the fuzz. Cut into quarters, unpeeled, and remove the cores and seeds.",
+      "Put them in a pot with the water, cover and cook over medium heat 25 minutes, until a knife slides in without resistance. Drain.",
+      "Blend or pass the flesh and skin through a food mill into a smooth purée. Weigh it and measure the same weight of sugar.",
+      "Put the purée, sugar and lime in a wide, heavy pot. Cook over medium-low heat 35 to 40 minutes, stirring constantly with a wooden spatula; it spatters a lot, so wear a glove.",
+      "It is ready when it turns amber red, pulls away from the sides and dragging the spatula across the bottom leaves a trail that does not close.",
+      "Pour into a rectangular pan lined with baking paper, smooth the top and leave uncovered at room temperature 12 hours, until firm.",
+      "Unmold and cut into 1 cm slices. Serve with slices of cheese."
+    ],
+    "notas": "The skin has the pectin that makes it set: do not peel. The red color comes with long cooking; if it stays yellow, cook 10 more minutes. Wrapped in waxed paper it keeps 3 months somewhere cool. Guava paste is made the same way."
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "torrejas",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/torrejas.webp",
+  "foto": {
+    "autor": "Bubulina26",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Torrejas_salvadore%C3%B1as.jpg"
+  },
+  "es": {
+    "nombre": "Torrejas en miel de piloncillo",
+    "intro": "Rebanadas de bolillo remojadas en leche, capeadas en huevo, fritas y bañadas en miel de piloncillo con canela; postre de Cuaresma y de Navidad.",
+    "ingredientes": [
+      "4 bolillos del día anterior",
+      "2 tazas de leche",
+      "2 cucharadas de azúcar",
+      "1 cucharadita de vainilla",
+      "4 huevos",
+      "1/2 taza de aceite",
+      "250 g de piloncillo",
+      "1 1/2 tazas de agua",
+      "1 raja de canela de 10 cm",
+      "3 clavos de olor",
+      "1 tira de cáscara de naranja"
+    ],
+    "pasos": [
+      "Prepara la miel: hierve el agua con el piloncillo, la canela, los clavos y la cáscara de naranja a fuego medio 15 minutos, hasta que se reduzca a la mitad y cubra la cuchara. Reserva caliente.",
+      "Corta los bolillos en rebanadas de 2 cm. Mezcla la leche con el azúcar y la vainilla.",
+      "Separa los huevos. Bate las claras a punto de turrón, hasta que formen picos firmes, y añade las yemas una a una batiendo despacio.",
+      "Calienta el aceite en una sartén a fuego medio. Remoja cada rebanada en la leche 5 segundos por lado: debe empaparse sin deshacerse. Escúrrela.",
+      "Pasa cada rebanada por el huevo batido y fríela 1 1/2 minutos por lado, hasta que esté dorada. Escúrrela sobre papel.",
+      "Acomoda las torrejas en un platón y báñalas con la miel caliente. Déjalas reposar 5 minutos para que absorban la miel y sirve."
+    ],
+    "notas": "El pan debe estar duro: con pan fresco se deshace en la leche. Si el aceite está muy caliente, el capeado se dora antes de que se cueza el centro. Se pueden servir frías; se conservan 2 días en la nevera."
+  },
+  "en": {
+    "nombre": "Torrejas in piloncillo syrup",
+    "intro": "Slices of bread roll soaked in milk, coated in egg, fried and drenched in piloncillo syrup with cinnamon; a Lent and Christmas dessert.",
+    "ingredientes": [
+      "4 day-old bread rolls (bolillos)",
+      "2 cups milk",
+      "2 tablespoons sugar",
+      "1 teaspoon vanilla",
+      "4 eggs",
+      "1/2 cup oil",
+      "250 g piloncillo",
+      "1 1/2 cups water",
+      "1 cinnamon stick, 10 cm",
+      "3 cloves",
+      "1 strip of orange peel"
+    ],
+    "pasos": [
+      "Make the syrup: boil the water with the piloncillo, cinnamon, cloves and orange peel over medium heat 15 minutes, until reduced by half and it coats the spoon. Keep warm.",
+      "Cut the rolls into 2 cm slices. Mix the milk with the sugar and vanilla.",
+      "Separate the eggs. Beat the whites to stiff peaks, then add the yolks one at a time, beating slowly.",
+      "Heat the oil in a skillet over medium heat. Soak each slice in the milk 5 seconds per side: it should be soaked without falling apart. Let it drain.",
+      "Dip each slice in the beaten egg and fry 1 1/2 minutes per side, until golden. Drain on paper.",
+      "Arrange the torrejas on a platter and pour the hot syrup over them. Let them rest 5 minutes to absorb the syrup and serve."
+    ],
+    "notas": "The bread must be stale: fresh bread falls apart in the milk. If the oil is too hot, the coating browns before the center cooks. They can be served cold; they keep 2 days in the fridge."
+  }
+}

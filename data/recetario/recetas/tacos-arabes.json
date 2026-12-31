@@ -1,0 +1,75 @@
+{
+  "id": "tacos-arabes",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 15,
+  "reposo": 240,
+  "imagen": "data/recetario/fotos/tacos-arabes.webp",
+  "foto": {
+    "autor": "Alejandra Cordero León",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Taco_%C3%A1rabe_y_taco_oriental_t%C3%ADpicos_de_Puebla_2.jpg"
+  },
+  "es": {
+    "nombre": "Tacos árabes",
+    "intro": "Carne de cerdo marinada con limón, comino y orégano, asada y servida en pan árabe con chipotle; los trajeron a Puebla los inmigrantes libaneses.",
+    "ingredientes": [
+      "800 g de pierna de cerdo en filetes delgados",
+      "1/2 taza de jugo de limón",
+      "1/2 cebolla blanca rallada",
+      "4 dientes de ajo machacados",
+      "1 cucharadita de comino molido",
+      "1 cucharadita de orégano seco",
+      "1/2 cucharadita de pimienta negra",
+      "1 1/2 cucharaditas de sal",
+      "3 cucharadas de aceite",
+      "8 panes árabes (pan pita delgado)",
+      "1/2 taza de salsa de chipotle o chipotles en adobo licuados",
+      "4 limones"
+    ],
+    "pasos": [
+      "Mezcla el jugo de limón, la cebolla rallada, el ajo, el comino, el orégano, la pimienta, la sal y 2 cucharadas de aceite.",
+      "Unta bien los filetes con la mezcla, acomódalos en un recipiente, tapa y refrigera al menos 4 horas o toda la noche. Más de 12 horas, el limón los deja harinosos.",
+      "Saca la carne de la nevera 20 minutos antes. Calienta una sartén o plancha de hierro a fuego alto con la cucharada de aceite restante.",
+      "Asa los filetes en tandas, sin amontonarlos, 2 a 3 minutos por lado, hasta que estén dorados con orillas tostadas y por dentro sin rastro rosado.",
+      "Pica la carne en tiras finas sobre la tabla.",
+      "Calienta los panes árabes 20 segundos por lado en la misma sartén, solo para que estén suaves y flexibles.",
+      "Pon la carne en el centro de cada pan, enróllalo como taco y sirve con la salsa de chipotle y limón."
+    ],
+    "notas": "En Puebla se asan en trompo vertical, como el pastor; en casa, la plancha bien caliente da las orillas tostadas. Si no encuentras pan árabe, usa tortillas de harina grandes. Con jocoque o yogur natural espeso y chipotle queda una salsa muy parecida a la original."
+  },
+  "en": {
+    "nombre": "Tacos árabes (Puebla-style pork in pita)",
+    "intro": "Pork marinated with lime, cumin and oregano, seared and served in Arab-style flatbread with chipotle; Lebanese immigrants brought them to Puebla.",
+    "ingredientes": [
+      "800 g pork leg, in thin steaks",
+      "1/2 cup lime juice",
+      "1/2 white onion, grated",
+      "4 garlic cloves, crushed",
+      "1 teaspoon ground cumin",
+      "1 teaspoon dried oregano",
+      "1/2 teaspoon black pepper",
+      "1 1/2 teaspoons salt",
+      "3 tablespoons oil",
+      "8 thin pita breads",
+      "1/2 cup chipotle salsa or blended chipotles in adobo",
+      "4 limes"
+    ],
+    "pasos": [
+      "Mix the lime juice, grated onion, garlic, cumin, oregano, pepper, salt and 2 tablespoons oil.",
+      "Rub the steaks well with the mixture, place in a container, cover and refrigerate at least 4 hours or overnight. Longer than 12 hours, the lime makes them mealy.",
+      "Take the meat out of the fridge 20 minutes before cooking. Heat a cast-iron skillet or griddle over high heat with the remaining tablespoon of oil.",
+      "Sear the steaks in batches, without crowding, 2 to 3 minutes per side, until browned with crisp edges and no pink inside.",
+      "Slice the meat into thin strips on the board.",
+      "Warm the pita breads 20 seconds per side in the same skillet, just until soft and pliable.",
+      "Put the meat in the center of each bread, roll up like a taco and serve with the chipotle salsa and lime."
+    ],
+    "notas": "In Puebla they are cooked on a vertical spit, like al pastor; at home, a very hot griddle gives the crisp edges. Without pita, use large flour tortillas. Labneh or thick plain yogurt mixed with chipotle makes a sauce very close to the original."
+  }
+}

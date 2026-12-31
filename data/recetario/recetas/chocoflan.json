@@ -1,0 +1,82 @@
+{
+  "id": "chocoflan",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 30,
+  "coccion": 75,
+  "reposo": 360,
+  "es": {
+    "nombre": "Chocoflan (pastel imposible)",
+    "intro": "Pastel de chocolate y flan que se hornean juntos: la masa va abajo y el flan encima, pero en el horno cambian de lugar. Se baña en cajeta.",
+    "ingredientes": [
+      "1/2 taza de cajeta para el molde",
+      "1 lata de leche condensada (397 g)",
+      "1 lata de leche evaporada (360 ml)",
+      "4 huevos para el flan",
+      "90 g de queso crema",
+      "1 cucharadita de vainilla",
+      "1 3/4 tazas de harina",
+      "1/2 taza de cacao en polvo sin azúcar",
+      "1 cucharadita de bicarbonato",
+      "1 cucharadita de polvo para hornear",
+      "1/4 de cucharadita de sal",
+      "1 taza de azúcar",
+      "1/2 taza de aceite",
+      "2 huevos para el pastel",
+      "1 taza de leche",
+      "1 cucharadita de vainilla para el pastel",
+      "1/2 taza de agua caliente",
+      "1/4 de taza de nuez pecana picada"
+    ],
+    "pasos": [
+      "Precalienta el horno a 180 °C. Engrasa bien un molde de rosca de 25 cm con mantequilla y vierte la cajeta en el fondo. Pon a hervir agua para el baño María.",
+      "Licúa la leche condensada, la evaporada, los 4 huevos, el queso crema y la vainilla 1 minuto, hasta que esté liso. Reserva.",
+      "Mezcla en un tazón la harina, el cacao, el bicarbonato, el polvo para hornear y la sal.",
+      "En otro tazón bate el azúcar con el aceite, los 2 huevos, la leche y la vainilla. Añade los secos y mezcla solo hasta integrar. Agrega el agua caliente: la masa queda líquida, es normal.",
+      "Vierte la masa de chocolate en el molde sobre la cajeta. Luego vierte el flan muy despacio, sobre el dorso de una cuchara, para que quede encima sin mezclarse.",
+      "Cubre el molde con aluminio engrasado, ponlo dentro de una charola honda y llena la charola con agua hirviendo hasta la mitad del molde. Hornea 1 hora 15 minutos.",
+      "Está listo cuando un palillo en la parte de pastel sale limpio y el flan, al mover el molde, apenas tiembla en el centro. Saca del baño María y deja enfriar 1 hora a temperatura ambiente.",
+      "Refrigera al menos 5 horas, mejor toda la noche. Para desmoldar, pasa un cuchillo por las orillas, pon un platón encima y voltea de un golpe. Decora con la nuez."
+    ],
+    "notas": "No te preocupes si al hornear la masa sube y el flan baja: así funciona. Desmoldarlo tibio es la causa de que se rompa: espera a que esté bien frío. Se conserva 4 días en la nevera."
+  },
+  "en": {
+    "nombre": "Chocoflan (impossible cake)",
+    "intro": "Chocolate cake and flan baked together: the batter goes in first and the flan on top, but in the oven they trade places. Topped with cajeta.",
+    "ingredientes": [
+      "1/2 cup cajeta for the pan",
+      "1 can sweetened condensed milk (397 g)",
+      "1 can evaporated milk (360 ml)",
+      "4 eggs for the flan",
+      "90 g cream cheese",
+      "1 teaspoon vanilla",
+      "1 3/4 cups flour",
+      "1/2 cup unsweetened cocoa powder",
+      "1 teaspoon baking soda",
+      "1 teaspoon baking powder",
+      "1/4 teaspoon salt",
+      "1 cup sugar",
+      "1/2 cup oil",
+      "2 eggs for the cake",
+      "1 cup milk",
+      "1 teaspoon vanilla for the cake",
+      "1/2 cup hot water",
+      "1/4 cup chopped pecans"
+    ],
+    "pasos": [
+      "Preheat the oven to 180 °C. Butter a 25 cm Bundt pan well and pour the cajeta into the bottom. Bring water to a boil for the water bath.",
+      "Blend the condensed milk, evaporated milk, 4 eggs, cream cheese and vanilla for 1 minute, until smooth. Set aside.",
+      "In a bowl mix the flour, cocoa, baking soda, baking powder and salt.",
+      "In another bowl whisk the sugar with the oil, 2 eggs, milk and vanilla. Add the dry ingredients and mix just until combined. Add the hot water: the batter is runny, that is normal.",
+      "Pour the chocolate batter into the pan over the cajeta. Then pour the flan very slowly over the back of a spoon so it sits on top without mixing.",
+      "Cover the pan with greased foil, set it in a deep roasting pan and fill with boiling water halfway up the Bundt pan. Bake 1 hour 15 minutes.",
+      "It is done when a toothpick in the cake part comes out clean and the flan barely jiggles in the center when you shake the pan. Remove from the water bath and cool 1 hour at room temperature.",
+      "Refrigerate at least 5 hours, ideally overnight. To unmold, run a knife around the edges, set a platter on top and flip in one go. Decorate with the pecans."
+    ],
+    "notas": "Do not worry when the batter rises and the flan sinks in the oven: that is how it works. Unmolding while warm is why it breaks: wait until it is well chilled. It keeps 4 days in the fridge."
+  }
+}

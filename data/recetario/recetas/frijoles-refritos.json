@@ -1,0 +1,61 @@
+{
+  "id": "frijoles-refritos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 5,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/frijoles-refritos.webp",
+  "foto": {
+    "autor": "Karyn Christner",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Frijoles_refritos.jpg"
+  },
+  "es": {
+    "nombre": "Frijoles refritos",
+    "intro": "Frijoles de la olla machacados y fritos en manteca con cebolla hasta quedar cremosos; el acompañamiento de casi todo en México.",
+    "ingredientes": [
+      "4 tazas de frijoles de la olla cocidos, con 1 taza de su caldo",
+      "3 cucharadas de manteca de cerdo o aceite",
+      "1/4 de cebolla blanca picada fina",
+      "1 chile serrano entero (opcional)",
+      "1/2 cucharadita de sal",
+      "60 g de queso fresco o cotija desmoronado",
+      "12 totopos"
+    ],
+    "pasos": [
+      "Calienta la manteca en una sartén amplia a fuego medio. Fríe la cebolla 4 minutos, hasta que esté dorada en las orillas. Si usas el chile, fríelo entero junto con la cebolla y sácalo después.",
+      "Añade los frijoles con la mitad del caldo. Cuando hiervan, machácalos con un machacador o el fondo de un vaso hasta que no quede ningún frijol entero.",
+      "Cocina a fuego medio-bajo 10 a 12 minutos, moviendo y raspando el fondo con una pala, hasta que espesen. Están listos cuando al pasar la pala se despegan de la sartén y forman una masa que se mueve en bloque.",
+      "Si se secan demasiado, añade caldo de cucharada en cucharada: deben quedar cremosos, no duros. Prueba y añade la sal; los frijoles de la olla ya suelen llevar.",
+      "Sirve con el queso encima y los totopos clavados alrededor."
+    ],
+    "notas": "La manteca de cerdo da el sabor tradicional; con aceite quedan más ligeros. Para unos refritos muy lisos, licúa los frijoles con el caldo antes de freírlos. Al enfriarse espesan mucho: recaliéntalos con un chorrito de agua. Se conservan 5 días en la nevera y se congelan 3 meses."
+  },
+  "en": {
+    "nombre": "Refried beans",
+    "intro": "Pot beans mashed and fried in lard with onion until creamy; the side dish to almost everything in Mexico.",
+    "ingredientes": [
+      "4 cups cooked pot beans, with 1 cup of their broth",
+      "3 tablespoons lard or oil",
+      "1/4 white onion, finely chopped",
+      "1 whole serrano chile (optional)",
+      "1/2 teaspoon salt",
+      "60 g queso fresco or cotija, crumbled",
+      "12 tortilla chips"
+    ],
+    "pasos": [
+      "Heat the lard in a wide skillet over medium heat. Fry the onion 4 minutes, until golden at the edges. If using the chile, fry it whole with the onion and remove it later.",
+      "Add the beans with half the broth. When they boil, mash them with a masher or the bottom of a glass until no whole beans remain.",
+      "Cook over medium-low heat 10 to 12 minutes, stirring and scraping the bottom with a spatula, until thick. They are ready when the spatula pulls them away from the pan and they move as one mass.",
+      "If they dry out too much, add broth a spoonful at a time: they should be creamy, not stiff. Taste and add the salt; pot beans usually have some already.",
+      "Serve topped with the cheese and the chips stuck in around the edge."
+    ],
+    "notas": "Lard gives the traditional flavor; oil makes them lighter. For very smooth refried beans, blend the beans with the broth before frying. They thicken a lot as they cool: reheat with a splash of water. They keep 5 days in the fridge and freeze 3 months."
+  }
+}
