@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=272';
-import { state } from './state.js?v=272';
-import { showToast, normalizeText } from './utils.js?v=272';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=272';
-import { searchWikilibros } from './wikilibros.js?v=272';
-import { prepareRecipe } from './pipeline.js?v=272';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=272';
-import { ingredientsReady } from './ingredients.js?v=272';
-import { utensilsReady } from './utensils.js?v=272';
-import { measuresReady } from './measures.js?v=272';
+import { t } from './i18n.js?v=273';
+import { state } from './state.js?v=273';
+import { showToast, normalizeText } from './utils.js?v=273';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=273';
+import { searchWikilibros } from './wikilibros.js?v=273';
+import { prepareRecipe } from './pipeline.js?v=273';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=273';
+import { ingredientsReady } from './ingredients.js?v=273';
+import { utensilsReady } from './utensils.js?v=273';
+import { measuresReady } from './measures.js?v=273';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.

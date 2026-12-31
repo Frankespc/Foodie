@@ -1,0 +1,74 @@
+{
+  "id": "pasta-al-horno",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 60,
+  "es": {
+    "nombre": "Pasta al horno (ziti al forno)",
+    "intro": "Pasta corta con ragú de carne, ricotta y mozzarella, gratinada hasta que la superficie queda dorada y crujiente.",
+    "ingredientes": [
+      "2 cucharadas de aceite de oliva",
+      "1 cebolla picada",
+      "2 dientes de ajo picados",
+      "400 g de carne molida de res",
+      "800 g de jitomate triturado",
+      "1 cucharadita de sal para la salsa",
+      "1/2 cucharadita de orégano seco",
+      "400 g de ziti o penne",
+      "1 cucharada de sal gruesa para el agua",
+      "250 g de queso ricotta",
+      "250 g de mozzarella rallada",
+      "50 g de queso parmesano rallado",
+      "8 hojas de albahaca"
+    ],
+    "pasos": [
+      "En una olla, calienta el aceite a fuego medio y sofríe la cebolla 6 minutos, hasta que esté suave. Añade el ajo y la carne y cocina 8 minutos, deshaciéndola con la pala, hasta que pierda el color rosado y empiece a dorarse.",
+      "Agrega el jitomate, la sal y el orégano. Cocina a fuego bajo 20 minutos, moviendo de vez en cuando, hasta que la salsa espese. Al final añade la albahaca en trozos.",
+      "Precalienta el horno a 200 °C. Cuece la pasta en 4 litros de agua hirviendo con la sal gruesa, 3 minutos menos de lo que indica el paquete: terminará de cocerse en el horno.",
+      "Escurre la pasta y mézclala con 2/3 de la salsa y la mitad de la mozzarella.",
+      "En un refractario de 20 × 30 cm, pon la mitad de la pasta, cucharadas de ricotta repartidas, la otra mitad de la pasta y el resto de la salsa. Cubre con la mozzarella restante y el parmesano.",
+      "Hornea 20 a 25 minutos, hasta que burbujee y el queso esté dorado; si quieres más costra, 3 minutos con el gratinador, vigilando. Reposa 10 minutos antes de servir para que no se desarme."
+    ],
+    "notas": "Cocer la pasta de menos es la clave: si va al punto, sale pasada del horno. Se arma la víspera y se hornea fría, 10 minutos más. Se guarda 4 días en el refrigerador y se congela hasta 3 meses."
+  },
+  "en": {
+    "nombre": "Baked pasta (ziti al forno)",
+    "intro": "Short pasta with meat ragù, ricotta and mozzarella, baked until the top is golden and crisp.",
+    "ingredientes": [
+      "2 tablespoons olive oil",
+      "1 onion, chopped",
+      "2 garlic cloves, chopped",
+      "400 g ground beef",
+      "800 g crushed tomato",
+      "1 teaspoon salt for the sauce",
+      "1/2 teaspoon dried oregano",
+      "400 g ziti or penne",
+      "1 tablespoon coarse salt for the water",
+      "250 g ricotta cheese",
+      "250 g grated mozzarella",
+      "50 g grated parmesan cheese",
+      "8 basil leaves"
+    ],
+    "pasos": [
+      "In a pot, heat the oil over medium heat and sauté the onion 6 minutes, until soft. Add the garlic and beef and cook 8 minutes, breaking it up with the spatula, until no longer pink and starting to brown.",
+      "Add the tomato, salt and oregano. Cook over low heat 20 minutes, stirring now and then, until the sauce thickens. At the end add the torn basil.",
+      "Preheat the oven to 200 °C. Cook the pasta in 4 liters of boiling water with the coarse salt, 3 minutes less than the package says: it finishes cooking in the oven.",
+      "Drain the pasta and mix it with 2/3 of the sauce and half the mozzarella.",
+      "In a 20 × 30 cm baking dish, layer half the pasta, spoonfuls of ricotta, the other half of the pasta and the rest of the sauce. Top with the remaining mozzarella and the parmesan.",
+      "Bake 20 to 25 minutes, until bubbling and the cheese is golden; for more crust, 3 minutes under the broiler, watching. Rest 10 minutes before serving so it holds together."
+    ],
+    "notas": "Undercooking the pasta is the key: if it goes in al dente, it comes out overcooked. It can be assembled the day before and baked cold, 10 minutes longer. It keeps 4 days in the fridge and freezes up to 3 months."
+  },
+  "imagen": "data/recetario/fotos/pasta-al-horno.webp",
+  "foto": {
+    "autor": "Blues 1911",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pasta_al_Forno_01.jpg"
+  }
+}

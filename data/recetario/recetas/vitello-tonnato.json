@@ -1,0 +1,73 @@
+{
+  "id": "vitello-tonnato",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 60,
+  "reposo": 240,
+  "es": {
+    "nombre": "Vitello tonnato",
+    "intro": "Clásico del Piamonte: ternera cocida, fría y en rebanadas finas, cubierta con una salsa cremosa de atún, alcaparras y anchoa.",
+    "ingredientes": [
+      "800 g de pulpa de ternera en una pieza (o lomo de cerdo)",
+      "1 cebolla en cuartos",
+      "1 zanahoria en trozos",
+      "1 rama de apio en trozos",
+      "1 hoja de laurel",
+      "1 taza de vino blanco",
+      "2 cucharaditas de sal",
+      "1 lata de atún escurrido (160 g)",
+      "3 filetes de anchoa",
+      "2 cucharadas de alcaparras escurridas y 1 cucharada más para decorar",
+      "1 taza de mayonesa",
+      "2 cucharadas de jugo de limón amarillo"
+    ],
+    "pasos": [
+      "Pon la carne en una olla justa con la cebolla, la zanahoria, el apio, el laurel, el vino, la sal y agua fría hasta cubrirla. Calienta a fuego medio hasta que hierva y baja a fuego bajo.",
+      "Cuece con un hervor muy suave, tapado a medias, 50 a 60 minutos, hasta que el centro llegue a 60–62 °C: la carne queda rosada y jugosa. Si hierve fuerte, se endurece y se seca.",
+      "Apaga y deja enfriar la carne dentro del caldo, al menos 1 hora: así no se seca. Saca la carne, envuélvela y refrigera 2 horas o toda la noche; cuela y guarda 1 taza del caldo.",
+      "Licúa el atún, las anchoas, 2 cucharadas de alcaparras, la mayonesa y el jugo de limón. Añade caldo frío de cucharada en cucharada hasta que la salsa tenga la textura de una crema espesa que cubra la cuchara.",
+      "Corta la carne fría en rebanadas muy finas, de 3 mm, con un cuchillo bien afilado y contra la fibra. Acomódalas en una fuente, un poco encimadas.",
+      "Cubre la carne con la salsa en una capa pareja, decora con las alcaparras restantes, tapa y refrigera al menos 1 hora antes de servir, para que la salsa se asiente."
+    ],
+    "notas": "Se prepara la víspera y mejora: se guarda 3 días en el refrigerador. El lomo de cerdo funciona muy bien y es más fácil de conseguir. Sírvelo frío, de entrada o como plato principal con ensalada."
+  },
+  "en": {
+    "nombre": "Vitello tonnato",
+    "intro": "A Piedmont classic: poached veal, chilled and thinly sliced, covered with a creamy tuna, caper and anchovy sauce.",
+    "ingredientes": [
+      "800 g veal eye of round in one piece (or pork loin)",
+      "1 onion, quartered",
+      "1 carrot, in pieces",
+      "1 celery stalk, in pieces",
+      "1 bay leaf",
+      "1 cup white wine",
+      "2 teaspoons salt",
+      "1 can tuna, drained (160 g)",
+      "3 anchovy fillets",
+      "2 tablespoons drained capers plus 1 tablespoon to garnish",
+      "1 cup mayonnaise",
+      "2 tablespoons lemon juice"
+    ],
+    "pasos": [
+      "Put the meat in a snug pot with the onion, carrot, celery, bay leaf, wine, salt and cold water to cover. Heat over medium until it boils, then lower to low heat.",
+      "Cook at a very gentle simmer, half covered, 50 to 60 minutes, until the center reaches 60–62 °C: the meat stays pink and juicy. If it boils hard, it toughens and dries out.",
+      "Turn off the heat and let the meat cool in the broth, at least 1 hour: that keeps it from drying. Take the meat out, wrap it and refrigerate 2 hours or overnight; strain and save 1 cup of the broth.",
+      "Blend the tuna, anchovies, 2 tablespoons of capers, mayonnaise and lemon juice. Add cold broth a spoonful at a time until the sauce is like a thick cream that coats the spoon.",
+      "Slice the cold meat very thinly, 3 mm, with a very sharp knife and against the grain. Arrange the slices on a platter, slightly overlapping.",
+      "Cover the meat with the sauce in an even layer, garnish with the remaining capers, cover and refrigerate at least 1 hour before serving, so the sauce sets."
+    ],
+    "notas": "It is made the day before and improves: it keeps 3 days in the fridge. Pork loin works very well and is easier to find. Serve it cold, as a starter or a main course with salad."
+  },
+  "imagen": "data/recetario/fotos/vitello-tonnato.webp",
+  "foto": {
+    "autor": "Xocolatl",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Vitello_tonnato_2015.jpg"
+  }
+}

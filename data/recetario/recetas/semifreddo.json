@@ -1,0 +1,64 @@
+{
+  "id": "semifreddo",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 10,
+  "reposo": 360,
+  "es": {
+    "nombre": "Semifreddo de almendra",
+    "intro": "Postre helado italiano que no necesita máquina: crema batida, merengue y almendra caramelizada, congelado en molde y servido en rebanadas.",
+    "ingredientes": [
+      "3/4 de taza de almendras fileteadas (75 g)",
+      "1/3 de taza de azúcar para el caramelo (65 g)",
+      "3 huevos",
+      "1/2 taza de azúcar (100 g)",
+      "1 pizca de sal",
+      "2 tazas de crema para batir muy fría (500 ml)",
+      "1 cucharadita de extracto de vainilla",
+      "1/2 cucharadita de aceite para el papel"
+    ],
+    "pasos": [
+      "Unta un papel para hornear con el aceite. En una sartén a fuego medio, calienta el azúcar del caramelo sin moverlo hasta que se derrita y tome color ámbar, unos 5 minutos. Añade las almendras, mezcla rápido y extiende sobre el papel. Cuando endurezca, pícalo grueso.",
+      "Forra un molde de pan de 25 × 11 cm con plástico, dejando que sobresalga por los lados.",
+      "Separa los huevos. Bate las yemas con la mitad del azúcar a baño María, sin que el tazón toque el agua, 4 a 5 minutos, hasta que estén espesas, pálidas y lleguen a 75 °C. Retira y bate hasta que se enfríen.",
+      "En otro tazón, bate las claras con la sal hasta que hagan espuma, añade el resto del azúcar poco a poco y bate hasta tener picos firmes y brillantes. Por separado, bate la crema con la vainilla hasta picos suaves.",
+      "Incorpora la crema a las yemas con movimientos envolventes, luego el merengue en 2 veces, sin batir para no perder el aire. Añade 3/4 del crocante de almendra.",
+      "Vierte en el molde, empareja, tapa y congela al menos 6 horas o toda la noche. Desmolda con el plástico, deja 10 minutos a temperatura ambiente, corta rebanadas con un cuchillo pasado por agua caliente y sirve con el crocante restante."
+    ],
+    "notas": "Por la grasa de la crema y el aire, queda cremoso y no se congela duro como el hielo. Se guarda 1 mes en el congelador bien tapado. Va muy bien con salsa de chocolate o frutos rojos."
+  },
+  "en": {
+    "nombre": "Almond semifreddo",
+    "intro": "An Italian frozen dessert that needs no machine: whipped cream, meringue and caramelized almonds, frozen in a loaf pan and served in slices.",
+    "ingredientes": [
+      "3/4 cup sliced almonds (75 g)",
+      "1/3 cup sugar for the caramel (65 g)",
+      "3 eggs",
+      "1/2 cup sugar (100 g)",
+      "1 pinch of salt",
+      "2 cups very cold whipping cream (500 ml)",
+      "1 teaspoon vanilla extract",
+      "1/2 teaspoon oil for the paper"
+    ],
+    "pasos": [
+      "Oil a sheet of parchment. In a skillet over medium heat, heat the caramel sugar without stirring until it melts and turns amber, about 5 minutes. Add the almonds, stir quickly and spread on the paper. Once hard, chop it coarsely.",
+      "Line a 25 × 11 cm loaf pan with plastic wrap, leaving it hanging over the sides.",
+      "Separate the eggs. Whisk the yolks with half the sugar over a water bath, without the bowl touching the water, 4 to 5 minutes, until thick, pale and at 75 °C. Remove and whisk until cool.",
+      "In another bowl, whisk the whites with the salt until foamy, add the rest of the sugar little by little and whisk to firm, glossy peaks. Separately, whip the cream with the vanilla to soft peaks.",
+      "Fold the cream into the yolks, then the meringue in 2 additions, without beating so you keep the air. Add 3/4 of the almond brittle.",
+      "Pour into the pan, level it, cover and freeze at least 6 hours or overnight. Unmold with the plastic, leave 10 minutes at room temperature, slice with a knife dipped in hot water and serve with the remaining brittle."
+    ],
+    "notas": "Thanks to the cream's fat and the air, it stays creamy and does not freeze ice-hard. It keeps 1 month well covered in the freezer. It goes very well with chocolate sauce or berries."
+  },
+  "imagen": "data/recetario/fotos/semifreddo.webp",
+  "foto": {
+    "autor": "Daniele2399",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Semifreddo_nocciola.jpg"
+  }
+}
