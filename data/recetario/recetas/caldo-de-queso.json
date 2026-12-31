@@ -1,0 +1,72 @@
+{
+  "id": "caldo-de-queso",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/caldo-de-queso.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_de_queso.jpg"
+  },
+  "es": {
+    "nombre": "Caldo de queso sonorense",
+    "intro": "Caldo ligero de jitomate con papa y chile Anaheim, al que se le añaden cubos de queso fresco que se ablandan sin derretirse; tradición de Sonora.",
+    "ingredientes": [
+      "4 papas medianas",
+      "4 chiles Anaheim o 2 poblanos",
+      "2 jitomates",
+      "1/2 cebolla blanca",
+      "2 dientes de ajo",
+      "2 cucharadas de aceite",
+      "6 tazas de caldo de pollo",
+      "1/2 cucharadita de orégano seco",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "300 g de queso fresco o asadero en cubos de 2 cm",
+      "1/2 taza de leche (opcional)"
+    ],
+    "pasos": [
+      "Asa los chiles directamente en la flama hasta que la piel esté negra por todos lados. Mételos en una bolsa 10 minutos, pélalos, quítales semillas y córtalos en tiras.",
+      "Pela las papas y córtalas en cubos de 2 cm. Pica la cebolla, el ajo y los jitomates.",
+      "Calienta el aceite en una olla a fuego medio y sofríe la cebolla 4 minutos, hasta que esté transparente. Añade el ajo 30 segundos y luego el jitomate; cocina 5 minutos, hasta que se deshaga.",
+      "Añade el caldo, las papas, el orégano, la sal y la pimienta. Cuece a fuego medio 15 minutos, hasta que las papas estén tiernas al pincharlas.",
+      "Añade las rajas de chile y la leche y cuece 3 minutos más.",
+      "Apaga el fuego y añade el queso. Déjalo 2 minutos en el caldo caliente, sin hervir, para que se ablande sin hacerse hebra. Sirve enseguida."
+    ],
+    "notas": "Si el caldo hierve después de añadir el queso, este se derrite y se pega al fondo: apágalo siempre antes. El queso asadero se estira más; el fresco queda en cubos suaves. Sirve con tortillas de harina calientes."
+  },
+  "en": {
+    "nombre": "Sonoran cheese soup (caldo de queso)",
+    "intro": "A light tomato broth with potato and Anaheim chile, finished with cubes of fresh cheese that soften without melting; a Sonora tradition.",
+    "ingredientes": [
+      "4 medium potatoes",
+      "4 Anaheim chiles or 2 poblanos",
+      "2 tomatoes",
+      "1/2 white onion",
+      "2 garlic cloves",
+      "2 tablespoons oil",
+      "6 cups chicken broth",
+      "1/2 teaspoon dried oregano",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "300 g queso fresco or asadero cheese, in 2 cm cubes",
+      "1/2 cup milk (optional)"
+    ],
+    "pasos": [
+      "Roast the chiles directly over the flame until the skin is black all over. Put them in a bag 10 minutes, peel, seed and cut into strips.",
+      "Peel the potatoes and cut into 2 cm cubes. Chop the onion, garlic and tomatoes.",
+      "Heat the oil in a pot over medium heat and sauté the onion 4 minutes, until translucent. Add the garlic for 30 seconds, then the tomato; cook 5 minutes, until it breaks down.",
+      "Add the broth, potatoes, oregano, salt and pepper. Cook over medium heat 15 minutes, until the potatoes are tender when pierced.",
+      "Add the chile strips and milk and cook 3 more minutes.",
+      "Turn off the heat and add the cheese. Leave it 2 minutes in the hot broth, without boiling, so it softens without turning stringy. Serve right away."
+    ],
+    "notas": "If the soup boils after adding the cheese, it melts and sticks to the bottom: always turn off the heat first. Asadero stretches more; queso fresco stays in soft cubes. Serve with warm flour tortillas."
+  }
+}

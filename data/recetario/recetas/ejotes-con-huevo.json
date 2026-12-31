@@ -1,0 +1,62 @@
+{
+  "id": "ejotes-con-huevo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "es": {
+    "nombre": "Ejotes con huevo",
+    "intro": "Ejotes tiernos salteados con jitomate y cebolla y revueltos con huevo; desayuno casero, sencillo y completo.",
+    "ingredientes": [
+      "300 g de ejotes",
+      "1 jitomate",
+      "1/4 de cebolla blanca",
+      "1 chile serrano (opcional)",
+      "2 cucharadas de aceite",
+      "6 huevos",
+      "1/2 cucharadita de sal",
+      "1 taza de frijoles refritos",
+      "8 tortillas de maíz"
+    ],
+    "pasos": [
+      "Quita las puntas a los ejotes y córtalos en tramos de 2 cm.",
+      "Cuécelos en agua hirviendo con sal 4 minutos, hasta que estén verde brillante y tiernos pero crujientes. Escúrrelos y pásalos a agua fría para que no pierdan el color.",
+      "Pica el jitomate, la cebolla y el chile.",
+      "Calienta el aceite en una sartén a fuego medio y sofríe la cebolla y el chile 3 minutos. Añade el jitomate y cocina 3 minutos, hasta que se ablande.",
+      "Añade los ejotes y saltéalos 2 minutos.",
+      "Bate los huevos con la sal, viértelos en la sartén y revuelve despacio con una pala 2 minutos. Apaga cuando aún se vean húmedos: terminan de cuajar con el calor.",
+      "Sirve con frijoles refritos y tortillas calientes."
+    ],
+    "notas": "Cocer antes los ejotes es lo que los deja tiernos sin que el huevo se pase. Si usas ejotes de lata, escúrrelos y añádelos directamente. También quedan bien con papa en cubos cocida."
+  },
+  "en": {
+    "nombre": "Green beans with eggs",
+    "intro": "Tender green beans sautéed with tomato and onion and scrambled with egg; a simple, complete homestyle breakfast.",
+    "ingredientes": [
+      "300 g green beans",
+      "1 tomato",
+      "1/4 white onion",
+      "1 serrano chile (optional)",
+      "2 tablespoons oil",
+      "6 eggs",
+      "1/2 teaspoon salt",
+      "1 cup refried beans",
+      "8 corn tortillas"
+    ],
+    "pasos": [
+      "Trim the green beans and cut into 2 cm lengths.",
+      "Boil in salted water 4 minutes, until bright green and tender-crisp. Drain and move to cold water so they keep their color.",
+      "Chop the tomato, onion and chile.",
+      "Heat the oil in a skillet over medium heat and sauté the onion and chile 3 minutes. Add the tomato and cook 3 minutes, until soft.",
+      "Add the green beans and sauté 2 minutes.",
+      "Beat the eggs with the salt, pour into the pan and stir slowly with a spatula for 2 minutes. Turn off the heat while they still look moist: they finish setting in the heat.",
+      "Serve with refried beans and warm tortillas."
+    ],
+    "notas": "Precooking the green beans keeps them tender without overcooking the eggs. If you use canned green beans, drain them and add them directly. Cooked diced potato also works well."
+  }
+}

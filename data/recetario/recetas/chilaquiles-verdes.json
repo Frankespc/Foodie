@@ -1,0 +1,79 @@
+{
+  "id": "chilaquiles-verdes",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/chilaquiles-verdes.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chilaquiles_verdes_con_huevo_estrellado.jpg"
+  },
+  "es": {
+    "nombre": "Chilaquiles verdes con huevo",
+    "intro": "Totopos caseros bañados en salsa verde de tomate y serrano, con crema, queso, cebolla y huevo estrellado; el desayuno de domingo.",
+    "ingredientes": [
+      "12 tortillas de maíz del día anterior",
+      "1 taza de aceite para freír",
+      "1 cucharadita de sal para los totopos",
+      "600 g de tomate verde",
+      "3 chiles serranos",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/2 taza de cilantro",
+      "1 taza de caldo de pollo",
+      "1/2 cucharadita de sal",
+      "1 cucharada de aceite para la salsa",
+      "4 huevos",
+      "1/2 taza de crema",
+      "100 g de queso fresco desmoronado",
+      "1/4 de cebolla morada en aros"
+    ],
+    "pasos": [
+      "Corta las tortillas en 6 triángulos cada una y déjalas extendidas 30 minutos si están blandas: secas absorben menos aceite.",
+      "Calienta el aceite a fuego medio-alto y fríe los triángulos en tandas 1 a 2 minutos, hasta que estén dorados y dejen de burbujear. Escúrrelos sobre papel y sálalos.",
+      "Cuece los tomates verdes pelados y los chiles en agua 8 minutos, hasta que cambien a verde olivo. Licúalos con la cebolla, el ajo, el cilantro y el caldo.",
+      "Calienta 1 cucharada de aceite en una sartén amplia, vierte la salsa (salpica), añade la sal y cocina 8 minutos a fuego medio, hasta que se oscurezca un poco y espese.",
+      "Mientras, fríe los huevos estrellados en otra sartén, con la clara cuajada y la yema líquida.",
+      "Baja el fuego, añade los totopos a la salsa y mezcla con cuidado 1 minuto, solo hasta que se cubran. Deben quedar suaves por fuera y con algo de crujiente por dentro.",
+      "Sirve de inmediato con crema, queso, cebolla morada y un huevo encima."
+    ],
+    "notas": "Los chilaquiles no esperan: mezcla los totopos con la salsa justo al servir, o se hacen papilla. Si quieres usar totopos de bolsa, que sean gruesos y sin sal. Con pollo deshebrado en lugar del huevo también son clásicos."
+  },
+  "en": {
+    "nombre": "Green chilaquiles with egg",
+    "intro": "Homemade tortilla chips tossed in tomatillo-serrano salsa, with crema, cheese, onion and a fried egg; the Sunday breakfast.",
+    "ingredientes": [
+      "12 day-old corn tortillas",
+      "1 cup oil for frying",
+      "1 teaspoon salt for the chips",
+      "600 g tomatillos",
+      "3 serrano chiles",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/2 cup cilantro",
+      "1 cup chicken broth",
+      "1/2 teaspoon salt",
+      "1 tablespoon oil for the sauce",
+      "4 eggs",
+      "1/2 cup Mexican crema",
+      "100 g queso fresco, crumbled",
+      "1/4 red onion, in rings"
+    ],
+    "pasos": [
+      "Cut each tortilla into 6 triangles and spread them out 30 minutes if soft: dry ones absorb less oil.",
+      "Heat the oil over medium-high heat and fry the triangles in batches 1 to 2 minutes, until golden and they stop bubbling. Drain on paper and salt.",
+      "Boil the husked tomatillos and the chiles 8 minutes, until olive green. Blend with the onion, garlic, cilantro and broth.",
+      "Heat 1 tablespoon oil in a wide skillet, pour in the sauce (it splatters), add the salt and cook 8 minutes over medium heat, until slightly darker and thicker.",
+      "Meanwhile, fry the eggs sunny side up in another pan, whites set and yolks runny.",
+      "Lower the heat, add the chips to the sauce and fold gently 1 minute, just until coated. They should be soft outside with some crunch inside.",
+      "Serve immediately with crema, cheese, red onion and an egg on top."
+    ],
+    "notas": "Chilaquiles do not wait: toss the chips with the sauce right when serving, or they turn to mush. For store-bought chips, choose thick, unsalted ones. Shredded chicken instead of egg is also classic."
+  }
+}

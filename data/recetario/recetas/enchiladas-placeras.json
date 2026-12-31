@@ -1,0 +1,78 @@
+{
+  "id": "enchiladas-placeras",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 40,
+  "es": {
+    "nombre": "Enchiladas placeras con pollo",
+    "intro": "Enchiladas de Michoacán: tortillas pasadas por salsa de guajillo y fritas, acompañadas de pollo dorado, papas y zanahorias, lechuga y queso.",
+    "ingredientes": [
+      "4 piezas de pollo cocidas (pierna y muslo)",
+      "3 papas medianas",
+      "3 zanahorias",
+      "5 chiles guajillo",
+      "1 chile ancho",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/2 cucharadita de orégano seco",
+      "1 cucharadita de sal",
+      "1 1/2 tazas de caldo de pollo",
+      "1/2 taza de aceite",
+      "12 tortillas de maíz",
+      "150 g de queso cotija rallado",
+      "1/4 de cebolla picada",
+      "2 tazas de lechuga picada",
+      "1/2 taza de crema",
+      "1/2 taza de chiles en vinagre"
+    ],
+    "pasos": [
+      "Pela las papas y las zanahorias, córtalas en cubos de 1.5 cm y cuécelas en agua con sal 8 minutos, hasta que estén tiernas pero firmes. Escúrrelas.",
+      "Quita tallos y semillas a los chiles, tuéstalos 15 segundos por lado y remójalos en el caldo caliente 15 minutos.",
+      "Licúa los chiles con el caldo, la cebolla, el ajo, el orégano y la sal hasta que esté terso. Cuela la salsa en un plato hondo.",
+      "Calienta el aceite en una sartén a fuego medio. Pasa cada tortilla por la salsa y fríela 20 segundos por lado: debe quedar suave y brillante, no crujiente. Rellénala con 1 cucharada de queso y cebolla y dóblala en cuatro.",
+      "En el mismo aceite, con lo que quedó de salsa, dora el pollo 4 minutos por lado. Sácalo.",
+      "Fríe las papas y zanahorias 5 minutos en esa sartén, moviendo, hasta que se doren y tomen color de la salsa.",
+      "Sirve 3 enchiladas por plato con una pieza de pollo, las papas y zanahorias, lechuga, crema, el resto del queso y chiles en vinagre."
+    ],
+    "notas": "Pasa la tortilla por la salsa justo antes de freírla: si se remoja de más, se rompe. La salsa salpica en el aceite; usa una sartén honda y fríe de una en una. El pollo puede ser sobrante de un caldo."
+  },
+  "en": {
+    "nombre": "Michoacán-style enchiladas with chicken",
+    "intro": "Enchiladas from Michoacán: tortillas dipped in guajillo sauce and fried, served with browned chicken, potatoes and carrots, lettuce and cheese.",
+    "ingredientes": [
+      "4 cooked chicken pieces (drumstick and thigh)",
+      "3 medium potatoes",
+      "3 carrots",
+      "5 guajillo chiles",
+      "1 ancho chile",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/2 teaspoon dried oregano",
+      "1 teaspoon salt",
+      "1 1/2 cups chicken broth",
+      "1/2 cup oil",
+      "12 corn tortillas",
+      "150 g grated cotija cheese",
+      "1/4 onion, chopped",
+      "2 cups shredded lettuce",
+      "1/2 cup Mexican crema",
+      "1/2 cup pickled chiles"
+    ],
+    "pasos": [
+      "Peel the potatoes and carrots, cut into 1.5 cm cubes and boil in salted water 8 minutes, until tender but firm. Drain.",
+      "Remove stems and seeds from the chiles, toast 15 seconds per side and soak in the hot broth 15 minutes.",
+      "Blend the chiles with the broth, onion, garlic, oregano and salt until smooth. Strain the sauce into a shallow bowl.",
+      "Heat the oil in a skillet over medium heat. Dip each tortilla in the sauce and fry 20 seconds per side: it should stay soft and glossy, not crisp. Fill with 1 tablespoon cheese and onion and fold into quarters.",
+      "In the same oil, with the leftover sauce, brown the chicken 4 minutes per side. Remove.",
+      "Fry the potatoes and carrots 5 minutes in that skillet, stirring, until golden and tinted by the sauce.",
+      "Serve 3 enchiladas per plate with a piece of chicken, the potatoes and carrots, lettuce, crema, the rest of the cheese and pickled chiles."
+    ],
+    "notas": "Dip the tortilla in the sauce right before frying: if it soaks too long, it tears. The sauce splatters in the oil; use a deep skillet and fry one at a time. The chicken can be leftover from a soup."
+  }
+}

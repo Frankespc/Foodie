@@ -1,0 +1,63 @@
+{
+  "id": "calabaza-en-tacha",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 90,
+  "imagen": "data/recetario/fotos/calabaza-en-tacha.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Calabaza_en_tacha_en_olla_de_barro.jpg"
+  },
+  "es": {
+    "nombre": "Calabaza en tacha",
+    "intro": "Calabaza de Castilla cocida lentamente en miel de piloncillo con canela y naranja hasta quedar brillante; dulce típico del Día de Muertos.",
+    "ingredientes": [
+      "1 calabaza de Castilla de unos 3 kg",
+      "500 g de piloncillo",
+      "2 tazas de agua",
+      "2 rajas de canela de 8 cm",
+      "4 clavos de olor",
+      "1 naranja",
+      "1 taza de leche fría para servir (opcional)"
+    ],
+    "pasos": [
+      "Lava la calabaza y córtala en trozos de unos 10 cm, con cáscara. Quítale las semillas y las fibras con una cuchara.",
+      "Pica toscamente el piloncillo. Corta la naranja en rodajas con cáscara.",
+      "En una olla grande pon el agua, el piloncillo, la canela, los clavos y la naranja. Calienta a fuego medio, moviendo, hasta que el piloncillo se disuelva (unos 8 minutos).",
+      "Acomoda la calabaza con la cáscara hacia arriba, bien apretada. Tapa y cuece a fuego bajo 45 minutos, sin mover.",
+      "Destapa y voltea los trozos con cuidado para que la pulpa quede hacia arriba. Báñalos con la miel.",
+      "Cocina destapado 30 a 40 minutos más, bañando cada 10 minutos, hasta que la pulpa se vea oscura y brillante, se atraviese fácilmente con un cuchillo y la miel espese como jarabe.",
+      "Deja enfriar en la miel al menos 30 minutos. Sirve tibia o fría, con su miel, sola o con un vaso de leche fría."
+    ],
+    "notas": "Si la miel se reduce demasiado antes de que la calabaza esté lista, añade 1/2 taza de agua caliente para que no se queme. No la muevas con cuchara: se deshace. Se conserva 1 semana en la nevera, cubierta con su miel."
+  },
+  "en": {
+    "nombre": "Calabaza en tacha (candied pumpkin)",
+    "intro": "Pumpkin slowly cooked in piloncillo syrup with cinnamon and orange until glossy; a typical Day of the Dead sweet.",
+    "ingredientes": [
+      "1 pumpkin of about 3 kg",
+      "500 g piloncillo",
+      "2 cups water",
+      "2 cinnamon sticks, 8 cm",
+      "4 cloves",
+      "1 orange",
+      "1 cup cold milk for serving (optional)"
+    ],
+    "pasos": [
+      "Wash the pumpkin and cut it into pieces of about 10 cm, skin on. Scrape out the seeds and fibers with a spoon.",
+      "Roughly chop the piloncillo. Slice the orange into rounds, peel on.",
+      "In a large pot put the water, piloncillo, cinnamon, cloves and orange. Heat over medium heat, stirring, until the piloncillo dissolves (about 8 minutes).",
+      "Arrange the pumpkin skin side up, packed tightly. Cover and cook over low heat 45 minutes, without stirring.",
+      "Uncover and carefully turn the pieces so the flesh faces up. Baste with the syrup.",
+      "Cook uncovered 30 to 40 more minutes, basting every 10 minutes, until the flesh looks dark and glossy, a knife goes through easily and the syrup thickens.",
+      "Let cool in the syrup at least 30 minutes. Serve warm or cold, with its syrup, alone or with a glass of cold milk."
+    ],
+    "notas": "If the syrup reduces too much before the pumpkin is ready, add 1/2 cup hot water so it does not burn. Do not stir with a spoon: it falls apart. It keeps 1 week in the fridge, covered in its syrup."
+  }
+}
