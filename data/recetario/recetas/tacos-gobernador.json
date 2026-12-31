@@ -1,0 +1,78 @@
+{
+  "id": "tacos-gobernador",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/tacos-gobernador.webp",
+  "foto": {
+    "autor": "Pequeño mar",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Taco_Gobernador.jpg"
+  },
+  "es": {
+    "nombre": "Tacos gobernador",
+    "intro": "Tacos de camarón guisado con chile poblano, jitomate y cebolla, con queso derretido en tortilla dorada; nacieron en Mazatlán, Sinaloa.",
+    "ingredientes": [
+      "500 g de camarón mediano crudo, pelado y desvenado",
+      "2 cucharadas de mantequilla",
+      "1/2 cebolla blanca picada",
+      "2 dientes de ajo picados",
+      "1 chile poblano asado, pelado y en tiras",
+      "1 jitomate picado sin semillas",
+      "1/2 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1/2 cucharadita de orégano seco",
+      "200 g de queso Chihuahua o manchego rallado",
+      "12 tortillas de maíz",
+      "1 aguacate",
+      "1/2 taza de salsa roja",
+      "2 limones"
+    ],
+    "pasos": [
+      "Seca los camarones con papel y córtalos en trozos de 1.5 cm.",
+      "Derrite la mantequilla en una sartén a fuego medio. Sofríe la cebolla 3 minutos, hasta que esté transparente, y el ajo 30 segundos.",
+      "Añade el poblano y el jitomate y cocina 3 minutos, hasta que el jitomate se ablande.",
+      "Agrega el camarón, la sal, la pimienta y el orégano. Cocina 2 a 3 minutos, moviendo, solo hasta que el camarón esté rosado y opaco. Retira del fuego: si se cuece más, queda duro.",
+      "Calienta un comal a fuego medio. Pon una tortilla, cúbrela con queso y, cuando empiece a derretirse (1 minuto), añade 2 cucharadas del guiso de camarón.",
+      "Dobla la tortilla y dórala 1 minuto por lado, presionando con la espátula, hasta que esté crujiente y el queso derretido.",
+      "Sirve con aguacate en rebanadas, salsa roja y limón."
+    ],
+    "notas": "No llenes de más la tortilla, o el jugo del guiso la rompe. Si el guiso suelta mucho líquido, escúrrelo antes de armar. Con tortillas de harina también quedan muy bien."
+  },
+  "en": {
+    "nombre": "Tacos gobernador (shrimp and cheese tacos)",
+    "intro": "Tacos of shrimp sautéed with poblano chile, tomato and onion, with melted cheese in a crisped tortilla; born in Mazatlán, Sinaloa.",
+    "ingredientes": [
+      "500 g medium raw shrimp, peeled and deveined",
+      "2 tablespoons butter",
+      "1/2 white onion, chopped",
+      "2 garlic cloves, chopped",
+      "1 poblano chile, roasted, peeled and sliced",
+      "1 tomato, seeded and chopped",
+      "1/2 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1/2 teaspoon dried oregano",
+      "200 g grated Chihuahua or manchego cheese",
+      "12 corn tortillas",
+      "1 avocado",
+      "1/2 cup red salsa",
+      "2 limes"
+    ],
+    "pasos": [
+      "Pat the shrimp dry and cut into 1.5 cm pieces.",
+      "Melt the butter in a skillet over medium heat. Sauté the onion 3 minutes, until translucent, and the garlic 30 seconds.",
+      "Add the poblano and tomato and cook 3 minutes, until the tomato softens.",
+      "Add the shrimp, salt, pepper and oregano. Cook 2 to 3 minutes, stirring, just until the shrimp is pink and opaque. Take off the heat: cooked longer, it toughens.",
+      "Heat a griddle over medium heat. Put down a tortilla, cover with cheese and, when it starts to melt (1 minute), add 2 tablespoons of the shrimp mixture.",
+      "Fold the tortilla and crisp it 1 minute per side, pressing with the spatula, until crunchy and the cheese is melted.",
+      "Serve with sliced avocado, red salsa and lime."
+    ],
+    "notas": "Do not overfill the tortilla, or the juices make it tear. If the filling releases a lot of liquid, drain it before assembling. Flour tortillas work very well too."
+  }
+}

@@ -7,7 +7,7 @@
     "snack"
   ],
   "porciones": 4,
-  "prep": 20,
+  "prep": 25,
   "coccion": 0,
   "reposo": 15,
   "imagen": "data/recetario/fotos/aguachile.webp",
@@ -18,46 +18,54 @@
   },
   "es": {
     "nombre": "Aguachile verde de camarón",
-    "intro": "Camarón crudo curado en limón con chile serrano, pepino y cebolla morada; fresco y picante, de Sinaloa.",
+    "intro": "Camarón crudo «cocido» en limón con chile serrano y cilantro, con pepino y cebolla morada; el aguachile clásico de Sinaloa.",
     "ingredientes": [
-      "500 g de camarón crudo pelado",
-      "1 taza de jugo de limón",
-      "3 chiles serranos",
+      "500 g de camarón grande crudo con cáscara",
+      "1 taza de jugo de limón (unos 10 limones)",
+      "4 chiles serranos",
       "1/2 taza de cilantro",
+      "1/4 de taza de agua fría",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de sal para el camarón",
       "1 pepino",
       "1/2 cebolla morada",
-      "sal",
-      "tostadas"
+      "1 aguacate",
+      "12 tostadas de maíz"
     ],
     "pasos": [
-      "Abre los camarones en mariposa y acomódalos en un plato.",
-      "Licúa el jugo de limón con los chiles, el cilantro y sal.",
-      "Vierte la mezcla sobre el camarón y deja reposar 15 minutos en la nevera, hasta que cambie de color.",
-      "Añade el pepino en rodajas y la cebolla en plumas.",
-      "Sirve enseguida con tostadas."
+      "Pela y desvena el camarón dejando la cola. Ábrelo en mariposa con un cuchillo filoso, cortando a lo largo del lomo sin separar las mitades, y acomódalo extendido en un platón de vidrio.",
+      "Espolvorea el camarón con 1/2 cucharadita de sal y refrigéralo mientras preparas la salsa.",
+      "Licúa el jugo de limón con los chiles (con semillas si lo quieres muy picante), el cilantro, el agua y la sal 30 segundos, hasta que quede verde y terso.",
+      "Vierte la salsa sobre el camarón hasta cubrirlo y refrigera 15 minutos. Está listo cuando el exterior se ve opaco y rosado y el centro sigue apenas translúcido; si lo dejas más de 30 minutos, se pone gomoso.",
+      "Mientras, pela el pepino a rayas y córtalo en medias lunas delgadas. Corta la cebolla en plumas muy finas y el aguacate en rebanadas.",
+      "Acomoda el pepino, la cebolla y el aguacate sobre el camarón y báñalo con un poco más de salsa. Sirve enseguida, frío, con tostadas."
     ],
-    "notas": "Usa camarón muy fresco o congelado de buena calidad."
+    "notas": "Usa camarón muy fresco (huele a mar, no a amoniaco, y es firme y translúcido) o congelado de buena calidad, descongelado en la nevera. El limón no lo esteriliza: cómelo el mismo día. Para que pique menos, quita las semillas a los serranos. Se sirve en molcajete o platón muy frío."
   },
   "en": {
     "nombre": "Green shrimp aguachile",
-    "intro": "Raw shrimp cured in lime with serrano chile, cucumber and red onion; fresh and spicy, from Sinaloa.",
+    "intro": "Raw shrimp \"cooked\" in lime with serrano chile and cilantro, with cucumber and red onion; the classic aguachile from Sinaloa.",
     "ingredientes": [
-      "500 g raw peeled shrimp",
-      "1 cup lime juice",
-      "3 serrano chiles",
+      "500 g large raw shell-on shrimp",
+      "1 cup lime juice (about 10 limes)",
+      "4 serrano chiles",
       "1/2 cup cilantro",
+      "1/4 cup cold water",
+      "1 teaspoon salt",
+      "1/2 teaspoon salt for the shrimp",
       "1 cucumber",
       "1/2 red onion",
-      "salt",
-      "tostadas"
+      "1 avocado",
+      "12 corn tostadas"
     ],
     "pasos": [
-      "Butterfly the shrimp and arrange on a plate.",
-      "Blend the lime juice with the chiles, cilantro and salt.",
-      "Pour over the shrimp and chill for 15 minutes, until it changes color.",
-      "Add the sliced cucumber and onion.",
-      "Serve right away with tostadas."
+      "Peel and devein the shrimp, leaving the tail on. Butterfly it with a sharp knife, cutting along the back without separating the halves, and lay it flat on a glass platter.",
+      "Sprinkle the shrimp with 1/2 teaspoon salt and refrigerate while you make the sauce.",
+      "Blend the lime juice with the chiles (with seeds for very hot), cilantro, water and salt for 30 seconds, until green and smooth.",
+      "Pour the sauce over the shrimp to cover and refrigerate 15 minutes. It is ready when the outside looks opaque and pink and the center is still barely translucent; left more than 30 minutes, it turns rubbery.",
+      "Meanwhile, peel the cucumber in stripes and slice into thin half-moons. Cut the onion into very thin slivers and the avocado into slices.",
+      "Arrange the cucumber, onion and avocado over the shrimp and spoon over a little more sauce. Serve right away, cold, with tostadas."
     ],
-    "notas": "Use very fresh or good-quality frozen shrimp."
+    "notas": "Use very fresh shrimp (it smells of the sea, not ammonia, and is firm and translucent) or good frozen shrimp thawed in the fridge. Lime does not sterilize it: eat it the same day. For less heat, seed the serranos. Serve in a molcajete or a well-chilled platter."
   }
 }

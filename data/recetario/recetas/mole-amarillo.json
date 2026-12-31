@@ -1,0 +1,85 @@
+{
+  "id": "mole-amarillo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 75,
+  "imagen": "data/recetario/fotos/mole-amarillo.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mole_amarillo.jpg"
+  },
+  "es": {
+    "nombre": "Mole amarillo oaxaqueño",
+    "intro": "Uno de los siete moles de Oaxaca: caldo espeso con chile guajillo y chilcostle, espesado con masa y perfumado con hoja santa, con pollo, chayote, ejotes y papa.",
+    "ingredientes": [
+      "1.2 kg de piezas de pollo",
+      "2 litros de agua",
+      "1/2 cebolla blanca",
+      "4 dientes de ajo",
+      "1 cucharada de sal",
+      "6 chiles guajillo",
+      "4 chiles chilcostle o 2 chiles costeños amarillos",
+      "3 tomates verdes",
+      "1 jitomate",
+      "1/4 de cucharadita de comino",
+      "3 clavos de olor",
+      "3 pimientas gordas",
+      "150 g de masa de maíz",
+      "2 cucharadas de manteca de cerdo o aceite",
+      "2 chayotes",
+      "150 g de ejotes",
+      "3 papas medianas",
+      "2 hojas santas"
+    ],
+    "pasos": [
+      "Cuece el pollo en el agua con la cebolla, 2 ajos y la sal 30 minutos a fuego bajo, quitando la espuma. Saca el pollo y guarda el caldo.",
+      "Quita tallos y semillas a los chiles, tuéstalos 15 segundos por lado sin que se quemen y remójalos en 2 tazas de caldo caliente 15 minutos.",
+      "Asa los tomates verdes, el jitomate y los 2 ajos restantes en el comal 8 minutos. Licúalos con los chiles, su caldo, el comino, los clavos y las pimientas hasta que esté terso. Cuela.",
+      "Pela los chayotes y las papas y córtalos en trozos de 3 cm; corta los ejotes en tramos de 4 cm. Cuécelos en el caldo 12 minutos, hasta que estén tiernos pero firmes, y sácalos con una espumadera.",
+      "Calienta la manteca en una cazuela y fríe la salsa 8 minutos a fuego medio, moviendo, hasta que se oscurezca un tono.",
+      "Disuelve la masa en 2 tazas de caldo tibio, sin grumos, y viértela en la salsa moviendo sin parar. Añade 3 tazas más de caldo y la hoja santa. Cocina 15 minutos a fuego bajo, moviendo, hasta que espese como un atole ligero que cubre la cuchara.",
+      "Añade el pollo y las verduras y cocina 5 minutos más. Prueba de sal y sirve con tortillas."
+    ],
+    "notas": "Mueve siempre al añadir la masa o se hacen grumos; si pasa, licúa la salsa y regrésala. La hoja santa da el aroma anisado típico; si no la encuentras, usa unas hojas de aguacate. El mole amarillo también se hace con res y se usa para rellenar empanadas de amarillo."
+  },
+  "en": {
+    "nombre": "Oaxacan yellow mole",
+    "intro": "One of the seven moles of Oaxaca: a thick broth with guajillo and chilcostle chiles, thickened with masa and scented with hoja santa, with chicken, chayote, green beans and potato.",
+    "ingredientes": [
+      "1.2 kg chicken pieces",
+      "2 liters water",
+      "1/2 white onion",
+      "4 garlic cloves",
+      "1 tablespoon salt",
+      "6 guajillo chiles",
+      "4 chilcostle chiles or 2 yellow costeño chiles",
+      "3 tomatillos",
+      "1 tomato",
+      "1/4 teaspoon cumin",
+      "3 cloves",
+      "3 allspice berries",
+      "150 g corn masa",
+      "2 tablespoons lard or oil",
+      "2 chayotes",
+      "150 g green beans",
+      "3 medium potatoes",
+      "2 hoja santa leaves"
+    ],
+    "pasos": [
+      "Simmer the chicken in the water with the onion, 2 garlic cloves and the salt 30 minutes over low heat, skimming. Remove the chicken and keep the broth.",
+      "Remove stems and seeds from the chiles, toast 15 seconds per side without burning and soak in 2 cups of hot broth 15 minutes.",
+      "Roast the tomatillos, tomato and remaining 2 garlic cloves on the griddle 8 minutes. Blend with the chiles, their broth, the cumin, cloves and allspice until smooth. Strain.",
+      "Peel the chayotes and potatoes and cut into 3 cm pieces; cut the green beans into 4 cm lengths. Cook them in the broth 12 minutes, until tender but firm, and lift out with a slotted spoon.",
+      "Heat the lard in a wide pot and fry the sauce 8 minutes over medium heat, stirring, until it darkens a shade.",
+      "Dissolve the masa in 2 cups of warm broth, without lumps, and pour into the sauce while stirring constantly. Add 3 more cups of broth and the hoja santa. Cook 15 minutes over low heat, stirring, until it thickens like a light atole that coats the spoon.",
+      "Add the chicken and vegetables and cook 5 more minutes. Taste for salt and serve with tortillas."
+    ],
+    "notas": "Always stir when adding the masa or it lumps; if it does, blend the sauce and return it. Hoja santa gives the typical anise aroma; if you cannot find it, use a few avocado leaves. Yellow mole is also made with beef and used to fill Oaxacan empanadas."
+  }
+}

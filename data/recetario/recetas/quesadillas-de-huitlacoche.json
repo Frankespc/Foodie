@@ -1,0 +1,71 @@
+{
+  "id": "quesadillas-de-huitlacoche",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/quesadillas-de-huitlacoche.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Quesadilla_huitlacoche.jpg"
+  },
+  "es": {
+    "nombre": "Quesadillas de huitlacoche",
+    "intro": "Quesadillas rellenas de huitlacoche, el hongo del maíz de sabor ahumado y terroso, guisado con cebolla, chile y epazote; una delicia de temporada de lluvias.",
+    "ingredientes": [
+      "400 g de huitlacoche fresco o 1 lata de 380 g",
+      "1 cucharada de aceite",
+      "1/2 cebolla blanca picada",
+      "2 dientes de ajo picados",
+      "1 chile serrano picado",
+      "2 ramas de epazote picadas",
+      "1/2 cucharadita de sal",
+      "500 g de masa de maíz",
+      "1/4 de cucharadita de sal para la masa",
+      "250 g de queso Oaxaca deshebrado",
+      "1/2 taza de salsa roja"
+    ],
+    "pasos": [
+      "Si el huitlacoche es fresco, desgránalo de la mazorca con un cuchillo y pícalo toscamente. Si es de lata, escúrrelo.",
+      "Calienta el aceite en una sartén a fuego medio y sofríe la cebolla 3 minutos, hasta que esté transparente. Añade el ajo y el chile y cocina 1 minuto.",
+      "Agrega el huitlacoche, el epazote y la sal. Cocina 8 a 10 minutos, moviendo, hasta que se vea negro brillante y casi sin líquido. Deja enfriar.",
+      "Amasa la masa con la sal, forma 12 bolitas y aplánalas en una prensa en tortillas de 13 cm.",
+      "Pon una tortilla cruda en el comal a fuego medio. Cuando se despegue, añade queso y 1 cucharada de huitlacoche en una mitad, y dóblala.",
+      "Cocina 2 minutos por lado, hasta que la masa esté cocida y el queso se derrita. Sirve con salsa roja."
+    ],
+    "notas": "El huitlacoche fresco se encuentra en verano y principios de otoño; el de lata funciona muy bien todo el año. Mancha de negro: es normal. El guiso se conserva 3 días en la nevera y también sirve para crepas, omelette o sopa."
+  },
+  "en": {
+    "nombre": "Huitlacoche quesadillas",
+    "intro": "Quesadillas filled with huitlacoche, the smoky, earthy corn fungus, sautéed with onion, chile and epazote; a rainy-season delicacy.",
+    "ingredientes": [
+      "400 g fresh huitlacoche or 1 can (380 g)",
+      "1 tablespoon oil",
+      "1/2 white onion, chopped",
+      "2 garlic cloves, chopped",
+      "1 serrano chile, chopped",
+      "2 sprigs of epazote, chopped",
+      "1/2 teaspoon salt",
+      "500 g corn masa",
+      "1/4 teaspoon salt for the masa",
+      "250 g Oaxaca cheese, shredded",
+      "1/2 cup red salsa"
+    ],
+    "pasos": [
+      "If the huitlacoche is fresh, cut it off the cob with a knife and chop roughly. If canned, drain it.",
+      "Heat the oil in a skillet over medium heat and sauté the onion 3 minutes, until translucent. Add the garlic and chile and cook 1 minute.",
+      "Add the huitlacoche, epazote and salt. Cook 8 to 10 minutes, stirring, until glossy black and almost dry. Let cool.",
+      "Knead the masa with the salt, shape 12 balls and press into 13 cm tortillas.",
+      "Put a raw tortilla on the griddle over medium heat. When it releases, add cheese and 1 tablespoon of huitlacoche on one half and fold.",
+      "Cook 2 minutes per side, until the masa is cooked and the cheese melts. Serve with red salsa."
+    ],
+    "notas": "Fresh huitlacoche is found in summer and early fall; canned works very well year-round. It stains black: that is normal. The filling keeps 3 days in the fridge and is also great in crepes, omelets or soup."
+  }
+}

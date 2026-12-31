@@ -1,0 +1,66 @@
+{
+  "id": "enchiladas-de-mole",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/enchiladas-de-mole.webp",
+  "foto": {
+    "autor": "Regenklang",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enchiladas_de_mole.jpg"
+  },
+  "es": {
+    "nombre": "Enchiladas de mole",
+    "intro": "Tortillas rellenas de pollo deshebrado y bañadas en mole poblano caliente, con ajonjolí, cebolla y queso; la mejor forma de aprovechar el mole.",
+    "ingredientes": [
+      "2 tazas de mole poblano preparado (o 200 g de pasta de mole)",
+      "1 1/2 tazas de caldo de pollo",
+      "1 cucharada de azúcar (si usas pasta)",
+      "3 tazas de pollo cocido y deshebrado",
+      "1/4 de taza de aceite",
+      "12 tortillas de maíz",
+      "2 cucharadas de ajonjolí tostado",
+      "1/2 cebolla blanca en aros finos",
+      "100 g de queso fresco desmoronado",
+      "1/2 taza de crema"
+    ],
+    "pasos": [
+      "Si usas pasta de mole, disuélvela en el caldo caliente en una olla a fuego bajo, deshaciéndola con un batidor, y añade el azúcar. Si usas mole preparado, caliéntalo con el caldo. Cocina 8 minutos a fuego bajo, moviendo, hasta que tenga la consistencia de una crema que cubre la cuchara.",
+      "Calienta el pollo con 1/2 taza del mole para que quede jugoso.",
+      "Calienta el aceite en una sartén a fuego medio y pasa cada tortilla 5 segundos por lado, solo para suavizarla sin que se ponga crujiente. Escúrrela sobre papel.",
+      "Pasa cada tortilla por el mole caliente, rellénala con pollo y enróllala. Acomoda 3 por plato.",
+      "Báñalas con más mole caliente y espolvorea el ajonjolí. Cubre con la cebolla, el queso y la crema. Sirve enseguida con arroz rojo."
+    ],
+    "notas": "Si el mole se espesa demasiado al calentarlo, añade caldo de cucharada en cucharada. La pasta de mole comercial suele ser picante y amarga sin azúcar: pruébala y ajusta. También se rellenan con queso o huevo duro."
+  },
+  "en": {
+    "nombre": "Mole enchiladas",
+    "intro": "Tortillas filled with shredded chicken and covered in hot mole poblano, with sesame, onion and cheese; the best way to use leftover mole.",
+    "ingredientes": [
+      "2 cups prepared mole poblano (or 200 g mole paste)",
+      "1 1/2 cups chicken broth",
+      "1 tablespoon sugar (if using paste)",
+      "3 cups cooked shredded chicken",
+      "1/4 cup oil",
+      "12 corn tortillas",
+      "2 tablespoons toasted sesame seeds",
+      "1/2 white onion, in thin rings",
+      "100 g queso fresco, crumbled",
+      "1/2 cup Mexican crema"
+    ],
+    "pasos": [
+      "If using mole paste, dissolve it in the hot broth in a pot over low heat, breaking it up with a whisk, and add the sugar. If using prepared mole, heat it with the broth. Cook 8 minutes over low heat, stirring, until it has the consistency of a cream that coats the spoon.",
+      "Warm the chicken with 1/2 cup of the mole so it stays juicy.",
+      "Heat the oil in a skillet over medium heat and pass each tortilla through it 5 seconds per side, just to soften it without crisping. Drain on paper.",
+      "Dip each tortilla in the hot mole, fill with chicken and roll up. Arrange 3 per plate.",
+      "Cover with more hot mole and sprinkle with sesame. Top with the onion, cheese and crema. Serve right away with red rice."
+    ],
+    "notas": "If the mole thickens too much when heated, add broth a spoonful at a time. Store-bought mole paste is often hot and bitter without sugar: taste and adjust. They are also filled with cheese or hard-boiled egg."
+  }
+}

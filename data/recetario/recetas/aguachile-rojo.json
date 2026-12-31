@@ -1,0 +1,65 @@
+{
+  "id": "aguachile-rojo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 0,
+  "reposo": 15,
+  "es": {
+    "nombre": "Aguachile rojo de camarón",
+    "intro": "La versión roja del aguachile: camarón en limón con chile de árbol o chiltepín tostado, más picante y con un toque ahumado.",
+    "ingredientes": [
+      "500 g de camarón grande crudo con cáscara",
+      "1 taza de jugo de limón (unos 10 limones)",
+      "8 chiles de árbol secos o 1 cucharada de chiltepín",
+      "1/4 de taza de agua fría",
+      "1 diente de ajo",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de sal para el camarón",
+      "1 pepino",
+      "1/2 cebolla morada",
+      "1 aguacate",
+      "12 tostadas de maíz"
+    ],
+    "pasos": [
+      "Pela y desvena el camarón dejando la cola. Ábrelo en mariposa con un cuchillo filoso, cortando a lo largo del lomo sin separar las mitades, y acomódalo extendido en un platón de vidrio.",
+      "Espolvorea el camarón con 1/2 cucharadita de sal y refrigéralo.",
+      "Tuesta los chiles de árbol en un comal a fuego medio 20 segundos, moviéndolos, solo hasta que cambien a rojo más oscuro y suelten aroma. Si se ennegrecen, amargan: tíralos.",
+      "Licúa los chiles con el jugo de limón, el agua, el ajo y la sal 1 minuto, hasta que no queden trozos grandes de chile. Cuela si quieres una salsa más lisa.",
+      "Vierte la salsa sobre el camarón y refrigera 15 minutos, hasta que esté opaco y rosado por fuera y apenas translúcido al centro.",
+      "Cubre con el pepino en medias lunas, la cebolla en plumas finas y el aguacate en rebanadas. Sirve enseguida con tostadas."
+    ],
+    "notas": "Usa camarón muy fresco (huele a mar, no a amoniaco, y es firme y translúcido) o congelado de buena calidad, descongelado en la nevera. El limón no lo esteriliza: cómelo el mismo día. El chiltepín es más picante que el chile de árbol: empieza con media cucharada y prueba. La salsa sola se conserva 2 días en la nevera."
+  },
+  "en": {
+    "nombre": "Red shrimp aguachile",
+    "intro": "The red version of aguachile: shrimp in lime with toasted árbol or chiltepín chile, hotter and slightly smoky.",
+    "ingredientes": [
+      "500 g large raw shell-on shrimp",
+      "1 cup lime juice (about 10 limes)",
+      "8 dried árbol chiles or 1 tablespoon chiltepín",
+      "1/4 cup cold water",
+      "1 garlic clove",
+      "1 teaspoon salt",
+      "1/2 teaspoon salt for the shrimp",
+      "1 cucumber",
+      "1/2 red onion",
+      "1 avocado",
+      "12 corn tostadas"
+    ],
+    "pasos": [
+      "Peel and devein the shrimp, leaving the tail on. Butterfly it with a sharp knife, cutting along the back without separating the halves, and lay it flat on a glass platter.",
+      "Sprinkle the shrimp with 1/2 teaspoon salt and refrigerate.",
+      "Toast the árbol chiles on a griddle over medium heat for 20 seconds, moving them, just until they turn darker red and smell toasty. If they blacken, they are bitter: discard them.",
+      "Blend the chiles with the lime juice, water, garlic and salt for 1 minute, until no large pieces remain. Strain for a smoother sauce.",
+      "Pour the sauce over the shrimp and refrigerate 15 minutes, until opaque and pink outside and barely translucent in the center.",
+      "Top with the cucumber half-moons, thin onion slivers and avocado slices. Serve right away with tostadas."
+    ],
+    "notas": "Use very fresh shrimp (it smells of the sea, not ammonia, and is firm and translucent) or good frozen shrimp thawed in the fridge. Lime does not sterilize it: eat it the same day. Chiltepín is hotter than árbol chile: start with half a tablespoon and taste. The sauce alone keeps 2 days in the fridge."
+  }
+}

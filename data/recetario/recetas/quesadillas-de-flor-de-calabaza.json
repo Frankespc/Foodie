@@ -1,0 +1,73 @@
+{
+  "id": "quesadillas-de-flor-de-calabaza",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/quesadillas-de-flor-de-calabaza.webp",
+  "foto": {
+    "autor": "Pequeño mar",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Quesadilla_de_flor_de_calabaza_con_quesillo.jpg"
+  },
+  "es": {
+    "nombre": "Quesadillas de flor de calabaza",
+    "intro": "Quesadillas de masa recién hecha, rellenas de flor de calabaza guisada con epazote y queso Oaxaca; las de los puestos del centro de México.",
+    "ingredientes": [
+      "300 g de flores de calabaza (unas 20)",
+      "1 cucharada de aceite",
+      "1/4 de cebolla blanca picada",
+      "1 diente de ajo picado",
+      "1 chile serrano picado",
+      "1 rama de epazote picada",
+      "1/2 cucharadita de sal",
+      "500 g de masa de maíz",
+      "1/4 de cucharadita de sal para la masa",
+      "250 g de queso Oaxaca deshebrado",
+      "1/2 taza de salsa verde"
+    ],
+    "pasos": [
+      "Limpia las flores: quítales el tallo, los sépalos verdes de la base y el pistilo del centro. Enjuágalas rápido, escúrrelas y córtalas en tiras.",
+      "Calienta el aceite en una sartén a fuego medio y sofríe la cebolla, el ajo y el chile 3 minutos.",
+      "Añade las flores, el epazote y la sal y cocina 3 a 4 minutos, moviendo, hasta que se marchiten y el líquido que sueltan se evapore. Deja enfriar.",
+      "Amasa la masa con la sal hasta que esté suave y no se agriete. Forma 12 bolitas y aplánalas en una prensa con plástico en tortillas de 13 cm.",
+      "Pon una tortilla cruda en un comal a fuego medio. Cuando se despegue (30 segundos), añade queso y 1 cucharada de flor en una mitad, y dóblala.",
+      "Cocina 2 minutos por lado, hasta que la masa esté cocida, con manchas doradas, y el queso se derrita.",
+      "Sirve calientes con salsa verde."
+    ],
+    "notas": "Las flores se marchitan rápido: úsalas el mismo día que las compres. Escurre bien el guiso; si está húmedo, la quesadilla se rompe. Con tortillas ya hechas también se hacen, solo hasta derretir el queso."
+  },
+  "en": {
+    "nombre": "Squash blossom quesadillas",
+    "intro": "Quesadillas of freshly pressed masa filled with squash blossoms sautéed with epazote and Oaxaca cheese; the kind sold at central Mexican stands.",
+    "ingredientes": [
+      "300 g squash blossoms (about 20)",
+      "1 tablespoon oil",
+      "1/4 white onion, chopped",
+      "1 garlic clove, chopped",
+      "1 serrano chile, chopped",
+      "1 sprig of epazote, chopped",
+      "1/2 teaspoon salt",
+      "500 g corn masa",
+      "1/4 teaspoon salt for the masa",
+      "250 g Oaxaca cheese, shredded",
+      "1/2 cup green salsa"
+    ],
+    "pasos": [
+      "Clean the blossoms: remove the stem, the green sepals at the base and the pistil in the center. Rinse quickly, drain and cut into strips.",
+      "Heat the oil in a skillet over medium heat and sauté the onion, garlic and chile 3 minutes.",
+      "Add the blossoms, epazote and salt and cook 3 to 4 minutes, stirring, until wilted and the liquid they release has evaporated. Let cool.",
+      "Knead the masa with the salt until soft and not cracking. Shape 12 balls and press them in a lined tortilla press into 13 cm tortillas.",
+      "Put a raw tortilla on a griddle over medium heat. When it releases (30 seconds), add cheese and 1 tablespoon of blossoms on one half and fold.",
+      "Cook 2 minutes per side, until the masa is cooked with golden spots and the cheese melts.",
+      "Serve hot with green salsa."
+    ],
+    "notas": "Blossoms wilt fast: use them the day you buy them. Drain the filling well; if wet, the quesadilla tears. You can also use ready-made tortillas, just until the cheese melts."
+  }
+}

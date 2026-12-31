@@ -1,0 +1,78 @@
+{
+  "id": "pozole-blanco",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 20,
+  "coccion": 150,
+  "imagen": "data/recetario/fotos/pozole-blanco.webp",
+  "foto": {
+    "autor": "Alejandra Mendoza Santillan",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pozole_blanco_con_lechuga.jpg"
+  },
+  "es": {
+    "nombre": "Pozole blanco",
+    "intro": "El pozole sin chile en el caldo: maíz pozolero y cerdo en un caldo claro, al que cada quien añade chile, orégano, rábano y limón en la mesa; típico de Guerrero y el centro.",
+    "ingredientes": [
+      "1.5 kg de maíz pozolero precocido",
+      "1 kg de pierna o maciza de cerdo en trozos",
+      "500 g de espinazo o costilla de cerdo",
+      "1 cabeza de ajo",
+      "1 cebolla blanca partida a la mitad",
+      "2 hojas de laurel",
+      "1 cucharada de sal",
+      "5 litros de agua",
+      "1/2 lechuga orejona o 1/4 de col en tiras",
+      "10 rábanos en rodajas",
+      "1 cebolla blanca picada",
+      "2 cucharadas de orégano seco",
+      "4 cucharadas de chile piquín molido o chile de árbol molido",
+      "6 limones",
+      "16 tostadas de maíz"
+    ],
+    "pasos": [
+      "Enjuaga el maíz pozolero en un colador con agua fría hasta que el agua salga clara. Si no está «floreado» (abierto como flor), quítale la cabecita dura con los dedos.",
+      "Pon el maíz en una olla grande con el agua, el ajo y la cebolla. Hierve y cuece a fuego medio 1 hora, sin sal: la sal endurece el grano.",
+      "Añade el cerdo, el espinazo y el laurel. Cuando vuelva a hervir, quita la espuma durante 5 minutos.",
+      "Cuece a fuego bajo, semitapado, 1 hora 15 minutos más, hasta que el maíz esté abierto y suave y la carne se deshaga con un tenedor. Añade agua caliente si baja mucho.",
+      "Añade la sal, cuece 10 minutos y saca la cebolla, el ajo y el laurel. Deshebra la carne en trozos grandes y regrésala a la olla. Prueba de sal.",
+      "Sirve en platos hondos con caldo, maíz y carne. En la mesa pon la lechuga, los rábanos, la cebolla, el orégano frotado entre las manos, el chile molido, el limón y las tostadas para que cada quien lo prepare."
+    ],
+    "notas": "El caldo debe quedar claro: quita bien la espuma y no lo hiervas fuerte. Mejora al día siguiente y se conserva 4 días; se congela sin los acompañamientos. En Guerrero, los jueves se sirve «pozole verde» o con chicharrón y aguacate."
+  },
+  "en": {
+    "nombre": "White pozole",
+    "intro": "Pozole without chile in the broth: hominy and pork in a clear broth, to which everyone adds chile, oregano, radish and lime at the table; typical of Guerrero and central Mexico.",
+    "ingredientes": [
+      "1.5 kg precooked hominy",
+      "1 kg pork leg or shoulder, in pieces",
+      "500 g pork backbone or ribs",
+      "1 head of garlic",
+      "1 white onion, halved",
+      "2 bay leaves",
+      "1 tablespoon salt",
+      "5 liters water",
+      "1/2 head romaine lettuce or 1/4 cabbage, shredded",
+      "10 radishes, sliced",
+      "1 white onion, chopped",
+      "2 tablespoons dried oregano",
+      "4 tablespoons ground piquín or árbol chile",
+      "6 limes",
+      "16 corn tostadas"
+    ],
+    "pasos": [
+      "Rinse the hominy in a colander under cold water until the water runs clear. If it is not \"flowered\" (open like a flower), pinch off the hard tip of each kernel.",
+      "Put the hominy in a large pot with the water, garlic and onion. Bring to a boil and cook over medium heat 1 hour, without salt: salt toughens the kernels.",
+      "Add the pork, backbone and bay leaves. When it boils again, skim for 5 minutes.",
+      "Simmer partly covered over low heat 1 hour 15 minutes more, until the hominy is open and soft and the meat shreds with a fork. Add hot water if the level drops a lot.",
+      "Add the salt, cook 10 minutes and remove the onion, garlic and bay leaves. Shred the meat into large pieces and return it to the pot. Taste for salt.",
+      "Serve in deep bowls with broth, hominy and meat. Put the lettuce, radishes, onion, oregano rubbed between your palms, ground chile, lime and tostadas on the table so everyone can garnish their own."
+    ],
+    "notas": "The broth should stay clear: skim well and do not boil hard. It improves the next day and keeps 4 days; freeze it without the garnishes. In Guerrero, Thursdays bring \"green pozole\" or pozole with chicharrón and avocado."
+  }
+}
