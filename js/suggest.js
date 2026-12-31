@@ -1,12 +1,12 @@
-import { state } from './state.js?v=272';
-import { normalizeText, currentMeal } from './utils.js?v=272';
-import { getAllRecipes } from './db.js?v=272';
-import { getMissingIngredients } from './pantry.js?v=272';
-import { ingredientsReady } from './ingredients.js?v=272';
-import { ingredientLines } from './organizer.js?v=272';
-import { getFoodieRecipes } from './foodie-recipes.js?v=272';
-import { getProfileMatcher } from './profile.js?v=272';
-import { facetsOf } from './search-view.js?v=272';
+import { state } from './state.js?v=273';
+import { normalizeText, currentMeal } from './utils.js?v=273';
+import { getAllRecipes } from './db.js?v=273';
+import { getMissingIngredients } from './pantry.js?v=273';
+import { ingredientsReady } from './ingredients.js?v=273';
+import { ingredientLines } from './organizer.js?v=273';
+import { getFoodieRecipes } from './foodie-recipes.js?v=273';
+import { getProfileMatcher } from './profile.js?v=273';
+import { facetsOf } from './search-view.js?v=273';
 
 // =========================================================
 // QUÉ TOCA AHORA: puntúa tus recetas y las del recetario de Foodie según el

@@ -1,0 +1,77 @@
+{
+  "id": "cacciucco",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 45,
+  "es": {
+    "nombre": "Cacciucco (sopa de pescado de Livorno)",
+    "intro": "Guiso toscano de pescados y mariscos en salsa de jitomate con vino tinto y chile, servido sobre pan tostado frotado con ajo.",
+    "ingredientes": [
+      "6 cucharadas de aceite de oliva",
+      "1 cebolla picada",
+      "1 rama de apio picada",
+      "4 dientes de ajo (3 picados y 1 entero)",
+      "1/2 cucharadita de chile en hojuelas",
+      "300 g de calamar en aros",
+      "1/2 taza de vino tinto",
+      "800 g de jitomate triturado",
+      "2 tazas de caldo de pescado",
+      "1 cucharadita de sal",
+      "600 g de filete de pescado blanco firme en trozos de 4 cm",
+      "500 g de mejillones limpios",
+      "12 camarones grandes con cáscara",
+      "6 rebanadas de pan rústico",
+      "3 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "En una olla ancha, calienta el aceite a fuego medio y sofríe la cebolla y el apio 8 minutos, hasta que estén suaves. Añade el ajo picado y el chile y cocina 1 minuto.",
+      "Agrega el calamar y cocina 3 minutos, moviendo. Vierte el vino y deja que hierva 2 minutos, hasta que se evapore el olor a alcohol.",
+      "Añade el jitomate, el caldo y la sal. Cocina tapado a fuego bajo 20 minutos: el calamar se vuelve tierno y la salsa espesa un poco.",
+      "Acomoda el pescado en la salsa sin moverlo y cocina 4 minutos. Añade los mejillones y los camarones, tapa y cocina 4 a 5 minutos más, sacudiendo la olla de vez en cuando, hasta que los mejillones se abran y los camarones estén rosados. Tira los mejillones que sigan cerrados.",
+      "Mientras, tuesta el pan hasta que esté dorado y crujiente y frótalo en caliente con el ajo entero.",
+      "Pon una rebanada de pan en cada plato hondo, sirve encima el pescado, los mariscos y bastante salsa, y espolvorea el perejil."
+    ],
+    "notas": "El pescado se acomoda y no se mueve, o se deshace. Puedes usar los pescados y mariscos que encuentres frescos: cuanta más variedad, mejor. Se come al momento; recalentado, los mariscos se ponen duros."
+  },
+  "en": {
+    "nombre": "Cacciucco (Livorno fish stew)",
+    "intro": "A Tuscan stew of fish and shellfish in tomato sauce with red wine and chili, served over toast rubbed with garlic.",
+    "ingredientes": [
+      "6 tablespoons olive oil",
+      "1 onion, chopped",
+      "1 celery stalk, chopped",
+      "4 garlic cloves (3 chopped and 1 whole)",
+      "1/2 teaspoon chili flakes",
+      "300 g squid rings",
+      "1/2 cup red wine",
+      "800 g crushed tomato",
+      "2 cups fish stock",
+      "1 teaspoon salt",
+      "600 g firm white fish fillet, in 4 cm pieces",
+      "500 g cleaned mussels",
+      "12 large shell-on shrimp",
+      "6 slices rustic bread",
+      "3 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "In a wide pot, heat the oil over medium heat and sauté the onion and celery 8 minutes, until soft. Add the chopped garlic and chili and cook 1 minute.",
+      "Add the squid and cook 3 minutes, stirring. Pour in the wine and let it boil 2 minutes, until the alcohol smell is gone.",
+      "Add the tomato, stock and salt. Cook covered over low heat 20 minutes: the squid turns tender and the sauce thickens a little.",
+      "Nestle the fish into the sauce without stirring and cook 4 minutes. Add the mussels and shrimp, cover and cook 4 to 5 more minutes, shaking the pot now and then, until the mussels open and the shrimp are pink. Discard any mussels that stay closed.",
+      "Meanwhile, toast the bread until golden and crisp and rub it while hot with the whole garlic clove.",
+      "Put a slice of bread in each deep bowl, spoon the fish, shellfish and plenty of sauce on top, and sprinkle with parsley."
+    ],
+    "notas": "Nestle the fish and leave it alone, or it falls apart. Use whatever fish and shellfish you find fresh: the more variety, the better. Eat it right away; reheated, the shellfish turns tough."
+  },
+  "imagen": "data/recetario/fotos/cacciucco.webp",
+  "foto": {
+    "autor": "Marcxosm",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mezzo_cacciucco_alla_livornese,_2026.jpg"
+  }
+}

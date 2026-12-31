@@ -1,0 +1,70 @@
+{
+  "id": "involtini-de-berenjena",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 45,
+  "es": {
+    "nombre": "Involtini de berenjena",
+    "intro": "Rebanadas de berenjena asadas, enrolladas con ricotta, parmesano y albahaca, y horneadas en salsa de jitomate con mozzarella.",
+    "ingredientes": [
+      "2 berenjenas grandes (unos 900 g)",
+      "5 cucharadas de aceite de oliva",
+      "1 cucharadita de sal para la berenjena",
+      "500 g de queso ricotta",
+      "1 huevo",
+      "50 g de queso parmesano rallado",
+      "12 hojas de albahaca",
+      "1/4 de cucharadita de pimienta",
+      "1/4 de cucharadita de sal para el relleno",
+      "2 1/2 tazas de salsa de tomate",
+      "150 g de mozzarella en rebanadas"
+    ],
+    "pasos": [
+      "Precalienta el horno a 220 °C. Corta las berenjenas a lo largo en rebanadas de 5 mm (salen unas 16). Barnízalas por ambos lados con el aceite, sálalas y acomódalas en 2 charolas con papel para hornear.",
+      "Hornéalas 15 a 18 minutos, volteándolas a la mitad, hasta que estén doradas en partes y tan flexibles que se doblen sin romperse. Déjalas entibiar y baja el horno a 190 °C.",
+      "Mezcla la ricotta, el huevo, 2/3 del parmesano, la mitad de la albahaca picada, la pimienta y la sal del relleno, hasta que quede una crema espesa.",
+      "Extiende 1 taza de salsa en un refractario de 20 × 30 cm. Pon 1 1/2 cucharadas de relleno en el extremo ancho de cada rebanada y enróllala; acomoda los rollos en el refractario con la unión hacia abajo, uno junto al otro.",
+      "Cúbrelos con el resto de la salsa, las rebanadas de mozzarella y el parmesano restante. Hornea 25 a 30 minutos, hasta que la salsa burbujee en las orillas y el queso esté derretido y con manchas doradas.",
+      "Deja reposar 10 minutos para que el relleno se asiente y sirve con el resto de la albahaca."
+    ],
+    "notas": "Asar la berenjena en lugar de freírla la hace más ligera y fácil. Se arman la víspera y se hornean al día siguiente, añadiendo 10 minutos. Se guardan 4 días en el refrigerador y se congelan horneados hasta 2 meses."
+  },
+  "en": {
+    "nombre": "Eggplant involtini",
+    "intro": "Roasted eggplant slices rolled with ricotta, parmesan and basil, baked in tomato sauce with mozzarella.",
+    "ingredientes": [
+      "2 large eggplants (about 900 g)",
+      "5 tablespoons olive oil",
+      "1 teaspoon salt for the eggplant",
+      "500 g ricotta cheese",
+      "1 egg",
+      "50 g grated parmesan cheese",
+      "12 basil leaves",
+      "1/4 teaspoon pepper",
+      "1/4 teaspoon salt for the filling",
+      "2 1/2 cups tomato sauce",
+      "150 g mozzarella, sliced"
+    ],
+    "pasos": [
+      "Preheat the oven to 220 °C. Slice the eggplants lengthwise 5 mm thick (about 16 slices). Brush both sides with the oil, salt them and lay them on 2 parchment-lined baking sheets.",
+      "Bake 15 to 18 minutes, turning halfway, until golden in spots and flexible enough to bend without breaking. Let them cool slightly and lower the oven to 190 °C.",
+      "Mix the ricotta, egg, 2/3 of the parmesan, half the basil, chopped, the pepper and the filling salt into a thick cream.",
+      "Spread 1 cup of sauce in a 20 × 30 cm baking dish. Put 1 1/2 tablespoons of filling at the wide end of each slice and roll it up; set the rolls seam side down in the dish, side by side.",
+      "Cover with the rest of the sauce, the mozzarella slices and the remaining parmesan. Bake 25 to 30 minutes, until the sauce bubbles at the edges and the cheese is melted and spotted golden.",
+      "Let it rest 10 minutes so the filling sets and serve with the rest of the basil."
+    ],
+    "notas": "Roasting the eggplant instead of frying it makes it lighter and easier. They can be assembled the day before and baked the next day, adding 10 minutes. They keep 4 days in the fridge and freeze baked up to 2 months."
+  },
+  "imagen": "data/recetario/fotos/involtini-de-berenjena.webp",
+  "foto": {
+    "autor": "Joey Doll",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Eggplant_rollatini_(43178430021).jpg"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "zabaglione",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 10,
+  "es": {
+    "nombre": "Zabaglione con frutos rojos",
+    "intro": "Crema tibia y espumosa de yemas, azúcar y vino marsala, batida a baño María. Se sirve al momento sobre fruta fresca.",
+    "ingredientes": [
+      "4 yemas",
+      "1/4 de taza de azúcar (50 g)",
+      "1/2 taza de vino marsala (o vino blanco dulce)",
+      "2 tazas de frutos rojos (fresas, frambuesas, moras)"
+    ],
+    "pasos": [
+      "Reparte la fruta en 4 copas. Pon a calentar 5 cm de agua en una olla hasta que hierva suavemente; elige un tazón de metal o vidrio que asiente encima sin tocar el agua.",
+      "En el tazón, fuera del fuego, bate las yemas con el azúcar 1 minuto, hasta que se aclaren.",
+      "Pon el tazón sobre la olla, añade el marsala y bate sin parar con un batidor de globo (o batidora de mano a velocidad media), moviéndolo por todo el tazón y raspando las orillas.",
+      "Sigue 6 a 8 minutos: la mezcla primero hace espuma, luego triplica su volumen y se vuelve espesa y sedosa. Está lista cuando el batidor deja un rastro que tarda unos segundos en borrarse y llega a 75–80 °C.",
+      "Si el tazón se calienta tanto que no puedes tocar los lados, retíralo unos segundos del vapor sin dejar de batir: si se pasa de calor, las yemas cuajan en grumos.",
+      "Sirve de inmediato sobre la fruta, tibio."
+    ],
+    "notas": "No se puede preparar con anticipación: se baja en pocos minutos. Sin alcohol, usa jugo de uva blanca con un poco de limón. Las yemas quedan cocidas a 75–80 °C, así que es seguro."
+  },
+  "en": {
+    "nombre": "Zabaglione with berries",
+    "intro": "A warm, foamy cream of yolks, sugar and Marsala wine, whisked over a water bath. Served right away over fresh fruit.",
+    "ingredientes": [
+      "4 egg yolks",
+      "1/4 cup sugar (50 g)",
+      "1/2 cup Marsala wine (or sweet white wine)",
+      "2 cups berries (strawberries, raspberries, blackberries)"
+    ],
+    "pasos": [
+      "Divide the fruit among 4 glasses. Heat 5 cm of water in a pot to a gentle simmer; choose a metal or glass bowl that sits on top without touching the water.",
+      "In the bowl, off the heat, whisk the yolks with the sugar 1 minute, until they lighten.",
+      "Set the bowl over the pot, add the Marsala and whisk nonstop with a balloon whisk (or a hand mixer on medium), moving all over the bowl and scraping the sides.",
+      "Keep going 6 to 8 minutes: the mixture first foams, then triples in volume and turns thick and silky. It is ready when the whisk leaves a trail that takes a few seconds to disappear and it reaches 75–80 °C.",
+      "If the bowl gets so hot you cannot touch the sides, lift it off the steam for a few seconds while still whisking: if it overheats, the yolks curdle into lumps.",
+      "Serve right away over the fruit, warm."
+    ],
+    "notas": "It cannot be made ahead: it deflates within minutes. Without alcohol, use white grape juice with a little lemon. The yolks are cooked to 75–80 °C, so it is safe."
+  },
+  "imagen": "data/recetario/fotos/zabaglione.webp",
+  "foto": {
+    "autor": "Sinikka Halme",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Zabaione_with_blackberries.jpg"
+  }
+}

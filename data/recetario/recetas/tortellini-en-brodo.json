@@ -1,0 +1,68 @@
+{
+  "id": "tortellini-en-brodo",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 180,
+  "es": {
+    "nombre": "Tortellini en caldo",
+    "intro": "El plato de Navidad de Bolonia: tortellini rellenos de carne servidos en un caldo de res y pollo claro y muy sabroso.",
+    "ingredientes": [
+      "1 kg de costilla de res con hueso",
+      "1/2 pollo (unos 700 g)",
+      "1 cebolla partida a la mitad",
+      "1 zanahoria",
+      "1 rama de apio",
+      "1 jitomate",
+      "3 litros de agua fría",
+      "2 cucharaditas de sal",
+      "500 g de tortellini frescos",
+      "40 g de queso parmesano rallado"
+    ],
+    "pasos": [
+      "Asa la cebolla partida, con el corte hacia abajo, en una sartén seca a fuego alto 4 minutos, hasta que esté casi negra: dará color dorado al caldo.",
+      "Pon la res, el pollo y el agua fría en una olla grande y calienta a fuego medio. Justo antes de que hierva, retira con una cuchara la espuma gris que sube, hasta que deje de salir.",
+      "Añade la cebolla, la zanahoria, el apio y el jitomate. Baja a fuego bajo y cocina 3 horas con un hervor apenas perceptible, sin tapar del todo: si hierve fuerte, el caldo se enturbia.",
+      "Cuela el caldo con un colador fino cubierto con una tela. Añade la sal y prueba; si quieres quitarle grasa, déjalo enfriar y retira la capa de arriba.",
+      "Calienta 2 litros del caldo hasta que hierva suavemente y cuece los tortellini el tiempo que indica el paquete (2 a 4 minutos frescos), hasta que floten y estén tiernos.",
+      "Sirve en platos hondos con bastante caldo y el parmesano por encima."
+    ],
+    "notas": "Los tortellini se cuecen en el caldo, no en agua: así le dan cuerpo. Sirve la carne del caldo aparte con salsa verde, como hacen en Bolonia. El caldo se guarda 4 días en el refrigerador y 3 meses congelado."
+  },
+  "en": {
+    "nombre": "Tortellini in brodo",
+    "intro": "Bologna's Christmas dish: meat-filled tortellini served in a clear, deeply flavorful beef and chicken broth.",
+    "ingredientes": [
+      "1 kg bone-in beef short ribs",
+      "1/2 chicken (about 700 g)",
+      "1 onion, halved",
+      "1 carrot",
+      "1 celery stalk",
+      "1 tomato",
+      "3 liters cold water",
+      "2 teaspoons salt",
+      "500 g fresh tortellini",
+      "40 g grated parmesan cheese"
+    ],
+    "pasos": [
+      "Char the halved onion, cut side down, in a dry skillet over high heat 4 minutes, until nearly black: it gives the broth a golden color.",
+      "Put the beef, chicken and cold water in a large pot and heat over medium. Just before it boils, skim off the gray foam that rises with a spoon, until no more appears.",
+      "Add the onion, carrot, celery and tomato. Lower to low heat and cook 3 hours at a barely visible simmer, not fully covered: if it boils hard, the broth turns cloudy.",
+      "Strain the broth through a fine sieve lined with cloth. Add the salt and taste; to remove fat, let it cool and lift off the top layer.",
+      "Bring 2 liters of the broth to a gentle boil and cook the tortellini for the time on the package (2 to 4 minutes fresh), until they float and are tender.",
+      "Serve in deep bowls with plenty of broth and the parmesan on top."
+    ],
+    "notas": "The tortellini cook in the broth, not in water: that gives it body. Serve the boiled meat separately with green sauce, as they do in Bologna. The broth keeps 4 days in the fridge and 3 months frozen."
+  },
+  "imagen": "data/recetario/fotos/tortellini-en-brodo.webp",
+  "foto": {
+    "autor": "Nick.mon",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tortellini_in_brodo_Bologna.jpg"
+  }
+}

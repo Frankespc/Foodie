@@ -1,0 +1,76 @@
+{
+  "id": "torta-della-nonna",
+  "cocina": "italiana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 10,
+  "prep": 40,
+  "coccion": 45,
+  "reposo": 150,
+  "es": {
+    "nombre": "Torta della nonna",
+    "intro": "Tarta toscana de masa quebrada rellena de crema pastelera de limón, cubierta con más masa, piñones y azúcar glas.",
+    "ingredientes": [
+      "3 tazas de harina (375 g)",
+      "3/4 de taza de azúcar para la masa (150 g)",
+      "1 cucharadita de polvo para hornear",
+      "1 pizca de sal",
+      "180 g de mantequilla fría en cubos",
+      "2 huevos",
+      "Ralladura de 2 limones amarillos",
+      "3 tazas de leche (750 ml)",
+      "5 yemas",
+      "1/2 taza de azúcar para la crema (100 g)",
+      "1/3 de taza de fécula de maíz (45 g)",
+      "1/3 de taza de piñones (45 g)",
+      "2 cucharadas de azúcar glas",
+      "1 cucharadita de mantequilla para el molde"
+    ],
+    "pasos": [
+      "Masa: mezcla la harina, el azúcar, el polvo para hornear y la sal; frota la mantequilla con los dedos hasta que parezca arena. Añade los huevos y la ralladura de 1 limón y junta rápido, sin amasar. Divide en 2 discos (uno un poco más grande), envuelve y refrigera 1 hora.",
+      "Crema: calienta la leche con la ralladura del otro limón hasta que humee. Bate las yemas con el azúcar y la fécula hasta que estén pálidas, vierte la leche caliente poco a poco batiendo y regresa todo a la olla.",
+      "Cocina la crema a fuego medio-bajo sin dejar de mover con batidor, 4 a 6 minutos, hasta que espese y suelte 2 o 3 burbujas gruesas; cocina 1 minuto más. Pásala a un tazón, cubre con plástico tocando la superficie y deja enfriar del todo.",
+      "Precalienta el horno a 175 °C y engrasa un molde de 24 cm con fondo desmontable. Estira el disco grande a 4 mm y forra el fondo y las paredes. Rellena con la crema fría y empareja.",
+      "Estira el disco pequeño, cubre la tarta, sella las orillas presionando y recorta el sobrante. Pica la superficie con un tenedor, barnízala con agua y reparte los piñones, presionándolos un poco.",
+      "Hornea 40 a 45 minutos, hasta que esté dorada y los piñones tostados. Deja enfriar por completo en el molde, al menos 1 1/2 horas, antes de desmoldar, y espolvorea el azúcar glas."
+    ],
+    "notas": "La crema tiene que estar fría al rellenar, o ablanda la masa. Si los piñones se doran muy rápido, cubre la tarta con papel aluminio los últimos 15 minutos. Se guarda 3 días en el refrigerador; sácala 20 minutos antes de servir."
+  },
+  "en": {
+    "nombre": "Torta della nonna",
+    "intro": "A Tuscan shortcrust tart filled with lemon pastry cream, topped with more pastry, pine nuts and powdered sugar.",
+    "ingredientes": [
+      "3 cups flour (375 g)",
+      "3/4 cup sugar for the pastry (150 g)",
+      "1 teaspoon baking powder",
+      "1 pinch of salt",
+      "180 g cold butter, cubed",
+      "2 eggs",
+      "Zest of 2 lemons",
+      "3 cups milk (750 ml)",
+      "5 egg yolks",
+      "1/2 cup sugar for the cream (100 g)",
+      "1/3 cup cornstarch (45 g)",
+      "1/3 cup pine nuts (45 g)",
+      "2 tablespoons powdered sugar",
+      "1 teaspoon butter for the pan"
+    ],
+    "pasos": [
+      "Pastry: mix the flour, sugar, baking powder and salt; rub in the butter with your fingers until it looks like sand. Add the eggs and the zest of 1 lemon and bring it together quickly, without kneading. Divide into 2 discs (one a little larger), wrap and refrigerate 1 hour.",
+      "Cream: heat the milk with the zest of the other lemon until steaming. Whisk the yolks with the sugar and cornstarch until pale, pour in the hot milk little by little while whisking and return everything to the pot.",
+      "Cook the cream over medium-low heat, whisking constantly, 4 to 6 minutes, until it thickens and releases 2 or 3 thick bubbles; cook 1 more minute. Move it to a bowl, cover with plastic touching the surface and let it cool completely.",
+      "Preheat the oven to 175 °C and grease a 24 cm springform pan. Roll the large disc to 4 mm and line the base and sides. Fill with the cold cream and level it.",
+      "Roll out the small disc, cover the tart, seal the edges by pressing and trim the excess. Prick the top with a fork, brush it with water and scatter the pine nuts, pressing them in a little.",
+      "Bake 40 to 45 minutes, until golden and the pine nuts are toasted. Let it cool completely in the pan, at least 1 1/2 hours, before unmolding, and dust with the powdered sugar."
+    ],
+    "notas": "The cream must be cold when filling, or it softens the pastry. If the pine nuts brown too fast, cover the tart with foil for the last 15 minutes. It keeps 3 days in the fridge; take it out 20 minutes before serving."
+  },
+  "imagen": "data/recetario/fotos/torta-della-nonna.webp",
+  "foto": {
+    "autor": "Exilexi",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Torta_della_Nonna.jpg"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "carciofi-alla-romana",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 35,
+  "es": {
+    "nombre": "Alcachofas a la romana",
+    "intro": "Alcachofas limpias rellenas de menta, perejil y ajo, cocidas boca abajo en aceite y agua hasta quedar tiernas como mantequilla.",
+    "ingredientes": [
+      "4 alcachofas grandes",
+      "1 limón amarillo",
+      "1/4 de taza de perejil picado",
+      "2 cucharadas de hierbabuena picada (o menta)",
+      "2 dientes de ajo picados finos",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1/2 taza de aceite de oliva",
+      "1/2 taza de vino blanco",
+      "1 taza de agua"
+    ],
+    "pasos": [
+      "Llena un tazón con agua fría y el jugo de medio limón; frota tus manos y los cortes con la otra mitad mientras trabajas, porque la alcachofa se oscurece en segundos.",
+      "Quita las hojas exteriores duras hasta llegar a las de color verde amarillento claro. Corta 3 cm de la punta, pela el tallo con un pelador dejando 5 cm, y con una cucharita saca los pelillos del centro (la «barba»). Pasa cada una al agua con limón.",
+      "Mezcla el perejil, la hierbabuena, el ajo, la mitad de la sal y la pimienta. Escurre las alcachofas, abre un poco las hojas y mete el relleno en el centro y entre las hojas.",
+      "Acomoda las alcachofas boca abajo, con el tallo hacia arriba, en una olla justa donde queden apretadas. Espolvorea el resto de la sal y vierte el aceite, el vino y el agua: el líquido debe llegar a un tercio de su altura.",
+      "Tapa y cocina a fuego medio-bajo 30 a 35 minutos, hasta que un cuchillo entre en la base sin ninguna resistencia. Si se seca antes, añade un poco de agua.",
+      "Sirve tibias o a temperatura ambiente, bañadas con el líquido de la olla."
+    ],
+    "notas": "Elige alcachofas pesadas y con las hojas cerradas y firmes. Se guardan 3 días en el refrigerador en su líquido, y están igual de buenas frías. El tallo pelado es tan tierno como el corazón: no lo tires."
+  },
+  "en": {
+    "nombre": "Roman-style artichokes",
+    "intro": "Trimmed artichokes stuffed with mint, parsley and garlic, cooked upside down in oil and water until butter-tender.",
+    "ingredientes": [
+      "4 large artichokes",
+      "1 lemon",
+      "1/4 cup chopped parsley",
+      "2 tablespoons chopped mint (or spearmint)",
+      "2 garlic cloves, finely chopped",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1/2 cup olive oil",
+      "1/2 cup white wine",
+      "1 cup water"
+    ],
+    "pasos": [
+      "Fill a bowl with cold water and the juice of half the lemon; rub your hands and the cut surfaces with the other half as you work, because artichokes darken in seconds.",
+      "Pull off the tough outer leaves until you reach the pale yellow-green ones. Cut 3 cm off the top, peel the stem with a peeler leaving 5 cm, and scoop out the hairy center (the choke) with a teaspoon. Drop each into the lemon water.",
+      "Mix the parsley, mint, garlic, half the salt and the pepper. Drain the artichokes, open the leaves a little and push the stuffing into the center and between the leaves.",
+      "Stand the artichokes upside down, stems up, in a snug pot where they fit tightly. Sprinkle the rest of the salt and pour in the oil, wine and water: the liquid should come a third of the way up.",
+      "Cover and cook over medium-low heat 30 to 35 minutes, until a knife goes into the base with no resistance. If it dries out before then, add a little water.",
+      "Serve warm or at room temperature, drizzled with the cooking liquid."
+    ],
+    "notas": "Choose heavy artichokes with closed, firm leaves. They keep 3 days in the fridge in their liquid and are just as good cold. The peeled stem is as tender as the heart: do not throw it away."
+  },
+  "imagen": "data/recetario/fotos/carciofi-alla-romana.webp",
+  "foto": {
+    "autor": "C. Shen",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Carciofi_alla_Romana.jpg"
+  }
+}

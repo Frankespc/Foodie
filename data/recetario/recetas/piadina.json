@@ -1,0 +1,66 @@
+{
+  "id": "piadina",
+  "cocina": "italiana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 20,
+  "reposo": 30,
+  "es": {
+    "nombre": "Piadina romagnola",
+    "intro": "Pan plano de la Romaña hecho en comal, sin levadura, doblado sobre jamón, queso y arúgula. Se hace en media hora.",
+    "ingredientes": [
+      "500 g de harina",
+      "1 cucharadita de polvo para hornear",
+      "1 cucharadita de sal",
+      "80 g de manteca de cerdo (o 5 cucharadas de aceite de oliva)",
+      "250 ml de agua tibia",
+      "150 g de prosciutto o jamón serrano en rebanadas",
+      "200 g de queso ricotta o mozzarella fresca",
+      "2 tazas de arúgula"
+    ],
+    "pasos": [
+      "Mezcla la harina, el polvo para hornear y la sal. Añade la manteca y frótala con los dedos hasta que no queden trozos. Agrega el agua poco a poco y amasa 5 minutos, hasta tener una masa lisa y suave que no se pegue.",
+      "Divide en 6 bolas, tápalas con un trapo y déjalas reposar 30 minutos: así se estiran sin encogerse.",
+      "Con un rodillo, estira cada bola sobre la mesa enharinada en un disco de 22 cm y unos 3 mm de grosor.",
+      "Calienta un comal o una sartén de fondo grueso a fuego medio-alto, sin grasa. Cocina cada piadina 1 1/2 a 2 minutos por lado, picando con un tenedor las burbujas que se inflen, hasta que tenga manchas doradas y oscuras.",
+      "Apílalas tapadas con un trapo para que se mantengan suaves mientras haces las demás.",
+      "Rellena en caliente media piadina con queso, prosciutto y arúgula, dóblala por la mitad y sirve de inmediato."
+    ],
+    "notas": "La manteca de cerdo es la tradicional y la deja más suave; con aceite queda un poco más crujiente. Se congelan cocidas, separadas con papel, hasta 2 meses; recaliéntalas 30 segundos por lado en el comal. También va con nutella para el postre."
+  },
+  "en": {
+    "nombre": "Piadina romagnola",
+    "intro": "A Romagna flatbread cooked on a griddle, with no yeast, folded over ham, cheese and arugula. Done in half an hour.",
+    "ingredientes": [
+      "500 g flour",
+      "1 teaspoon baking powder",
+      "1 teaspoon salt",
+      "80 g lard (or 5 tablespoons olive oil)",
+      "250 ml warm water",
+      "150 g sliced prosciutto or serrano ham",
+      "200 g ricotta or fresh mozzarella cheese",
+      "2 cups arugula"
+    ],
+    "pasos": [
+      "Mix the flour, baking powder and salt. Add the lard and rub it in with your fingers until no pieces remain. Add the water little by little and knead 5 minutes, until the dough is smooth, soft and not sticky.",
+      "Divide into 6 balls, cover with a towel and let them rest 30 minutes: that way they stretch without shrinking back.",
+      "With a rolling pin, roll each ball on the floured counter into a 22 cm disc about 3 mm thick.",
+      "Heat a griddle or heavy skillet over medium-high heat, without fat. Cook each piadina 1 1/2 to 2 minutes per side, pricking any bubbles that puff with a fork, until it has golden and dark spots.",
+      "Stack them covered with a towel so they stay soft while you make the rest.",
+      "While hot, fill half a piadina with cheese, prosciutto and arugula, fold it in half and serve right away."
+    ],
+    "notas": "Lard is traditional and makes it softer; with oil it is a little crisper. Cooked, they freeze up to 2 months separated with paper; reheat 30 seconds per side on the griddle. They also go with chocolate hazelnut spread for dessert."
+  },
+  "imagen": "data/recetario/fotos/piadina.webp",
+  "foto": {
+    "autor": "Kobako",
+    "licencia": "CC BY-SA 2.5",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Piadina.jpg"
+  }
+}
