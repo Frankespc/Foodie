@@ -1,0 +1,63 @@
+{
+  "id": "sincronizadas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/sincronizadas.webp",
+  "foto": {
+    "autor": "Nsaum75",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Sincronizada_mexicana.jpg"
+  },
+  "es": {
+    "nombre": "Sincronizadas",
+    "intro": "Dos tortillas de harina con jamón y queso derretido, doradas en el comal y servidas con guacamole y salsa; desayuno o cena en 15 minutos.",
+    "ingredientes": [
+      "8 tortillas de harina medianas",
+      "8 rebanadas de jamón de pierna",
+      "200 g de queso Oaxaca o Chihuahua rallado",
+      "1 cucharada de mantequilla",
+      "1 taza de guacamole",
+      "1/2 taza de salsa roja",
+      "1/4 de taza de crema"
+    ],
+    "pasos": [
+      "Calienta un comal o sartén a fuego medio-bajo. Si está muy caliente, la tortilla se quema antes de que el queso se derrita.",
+      "Pon una tortilla en el comal, cubre con 1/4 del queso, 2 rebanadas de jamón y un poco más de queso por encima, sin llegar a las orillas.",
+      "Tapa con otra tortilla y presiona con una espátula.",
+      "Cocina 2 a 3 minutos, hasta que la tortilla de abajo tenga manchas doradas y el queso empiece a derretirse.",
+      "Unta un poco de mantequilla en la tortilla de arriba, voltéala con la espátula y cocina 2 minutos más, hasta que el queso esté completamente derretido.",
+      "Córtala en 4 triángulos y sirve con guacamole, salsa y crema. Repite con el resto."
+    ],
+    "notas": "El queso de abajo y de arriba es lo que «sincroniza» las tortillas y las pega; no pongas todo en el centro. Se pueden añadir rajas de poblano, chorizo o frijoles refritos. Hazlas al momento: recalentadas pierden lo crujiente."
+  },
+  "en": {
+    "nombre": "Sincronizadas (ham and cheese tortillas)",
+    "intro": "Two flour tortillas with ham and melted cheese, golden on the griddle and served with guacamole and salsa; breakfast or dinner in 15 minutes.",
+    "ingredientes": [
+      "8 medium flour tortillas",
+      "8 slices of ham",
+      "200 g grated Oaxaca or Chihuahua cheese",
+      "1 tablespoon butter",
+      "1 cup guacamole",
+      "1/2 cup red salsa",
+      "1/4 cup Mexican crema"
+    ],
+    "pasos": [
+      "Heat a griddle or skillet over medium-low heat. If it is too hot, the tortilla burns before the cheese melts.",
+      "Put a tortilla on the griddle, cover with 1/4 of the cheese, 2 slices of ham and a little more cheese on top, keeping away from the edges.",
+      "Cover with another tortilla and press with a spatula.",
+      "Cook 2 to 3 minutes, until the bottom tortilla has golden spots and the cheese starts to melt.",
+      "Spread a little butter on the top tortilla, flip with the spatula and cook 2 more minutes, until the cheese is fully melted.",
+      "Cut into 4 wedges and serve with guacamole, salsa and crema. Repeat with the rest."
+    ],
+    "notas": "Cheese on both the bottom and top is what \"synchronizes\" the tortillas and glues them together; do not put it all in the center. You can add poblano strips, chorizo or refried beans. Make them to order: reheated, they lose their crispness."
+  }
+}

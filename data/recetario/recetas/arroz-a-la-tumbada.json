@@ -1,0 +1,85 @@
+{
+  "id": "arroz-a-la-tumbada",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/arroz-a-la-tumbada.webp",
+  "foto": {
+    "autor": "Isaacvp",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Arroz_a_la_tumbada,_platillo_veracruzano.jpg"
+  },
+  "es": {
+    "nombre": "Arroz a la tumbada",
+    "intro": "Arroz caldoso de Veracruz con jitomate, mariscos y hierbas, entre una sopa y un arroz; se sirve recién hecho, con limón.",
+    "ingredientes": [
+      "1 1/2 tazas de arroz blanco de grano largo",
+      "400 g de camarón mediano con cáscara",
+      "300 g de filete de pescado blanco en cubos",
+      "300 g de calamar en aros",
+      "4 jitomates",
+      "1/2 cebolla blanca",
+      "4 dientes de ajo",
+      "1 pimiento verde",
+      "1/4 de taza de aceite de oliva",
+      "6 tazas de caldo de pescado o agua",
+      "2 hojas de laurel",
+      "1 cucharadita de orégano seco",
+      "1/2 taza de perejil picado",
+      "1/2 taza de cilantro picado",
+      "2 chiles jalapeños en rajas",
+      "1 1/2 cucharaditas de sal",
+      "3 limones"
+    ],
+    "pasos": [
+      "Pela los camarones y guarda las cáscaras y cabezas. Hiérvelas 10 minutos en el caldo o agua, cuela y guarda el líquido caliente.",
+      "Enjuaga el arroz hasta que el agua salga casi clara y escúrrelo.",
+      "Licúa los jitomates con la mitad de la cebolla y el ajo, sin agua. Pica fino el resto de la cebolla y el pimiento.",
+      "Calienta el aceite en una cazuela amplia y fríe la cebolla picada y el pimiento 4 minutos. Añade el arroz y fríe 4 minutos, moviendo, hasta que esté brillante y opaco.",
+      "Vierte el jitomate licuado y cocina 5 minutos, hasta que cambie a un rojo más oscuro y espese.",
+      "Añade el caldo caliente, el laurel, el orégano, los jalapeños y la sal. Cuece a fuego medio 15 minutos sin tapar, moviendo de vez en cuando: el arroz debe quedar cocido pero con mucho caldo.",
+      "Añade el pescado y el calamar y cuece 3 minutos. Añade los camarones, el perejil y el cilantro y cuece 2 minutos más, hasta que los camarones estén rosados.",
+      "Prueba de sal y sirve de inmediato en platos hondos, con limón."
+    ],
+    "notas": "Debe quedar caldoso, como un risotto suelto: si se seca, añade caldo caliente. El arroz sigue absorbiendo líquido, así que sírvelo enseguida. Puedes cambiar los mariscos por jaiba, almejas o pulpo cocido. No se recalienta bien: hazlo al momento."
+  },
+  "en": {
+    "nombre": "Arroz a la tumbada (Veracruz seafood rice)",
+    "intro": "Soupy Veracruz rice with tomato, seafood and herbs, somewhere between a soup and a rice; served fresh, with lime.",
+    "ingredientes": [
+      "1 1/2 cups long-grain white rice",
+      "400 g medium shell-on shrimp",
+      "300 g white fish fillet, cubed",
+      "300 g squid rings",
+      "4 tomatoes",
+      "1/2 white onion",
+      "4 garlic cloves",
+      "1 green bell pepper",
+      "1/4 cup olive oil",
+      "6 cups fish stock or water",
+      "2 bay leaves",
+      "1 teaspoon dried oregano",
+      "1/2 cup chopped parsley",
+      "1/2 cup chopped cilantro",
+      "2 jalapeño chiles, in strips",
+      "1 1/2 teaspoons salt",
+      "3 limes"
+    ],
+    "pasos": [
+      "Peel the shrimp and keep the shells and heads. Boil them 10 minutes in the stock or water, strain and keep the liquid hot.",
+      "Rinse the rice until the water runs almost clear and drain.",
+      "Blend the tomatoes with half the onion and the garlic, without water. Finely chop the rest of the onion and the bell pepper.",
+      "Heat the oil in a wide pot and fry the chopped onion and pepper 4 minutes. Add the rice and fry 4 minutes, stirring, until glossy and opaque.",
+      "Pour in the blended tomato and cook 5 minutes, until it turns a darker red and thickens.",
+      "Add the hot stock, bay leaves, oregano, jalapeños and salt. Cook over medium heat 15 minutes uncovered, stirring now and then: the rice should be cooked but with plenty of broth.",
+      "Add the fish and squid and cook 3 minutes. Add the shrimp, parsley and cilantro and cook 2 more minutes, until the shrimp are pink.",
+      "Taste for salt and serve immediately in deep bowls, with lime."
+    ],
+    "notas": "It should be soupy, like a loose risotto: if it dries out, add hot stock. The rice keeps absorbing liquid, so serve right away. You can swap the seafood for crab, clams or cooked octopus. It does not reheat well: make it to order."
+  }
+}

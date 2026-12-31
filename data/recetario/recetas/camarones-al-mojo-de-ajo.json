@@ -1,0 +1,68 @@
+{
+  "id": "camarones-al-mojo-de-ajo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/camarones-al-mojo-de-ajo.webp",
+  "foto": {
+    "autor": "BrokenSphere",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Camarones_al_mojo_de_ajo.JPG"
+  },
+  "es": {
+    "nombre": "Camarones al mojo de ajo",
+    "intro": "Camarones salteados en mantequilla y aceite con mucho ajo dorado, chile guajillo y limón; clásico de las marisquerías del Pacífico y el Golfo.",
+    "ingredientes": [
+      "700 g de camarón grande crudo, pelado y desvenado (con cola)",
+      "12 dientes de ajo",
+      "2 chiles guajillo",
+      "3 cucharadas de mantequilla",
+      "3 cucharadas de aceite de oliva",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 cucharadas de jugo de limón",
+      "2 cucharadas de perejil picado",
+      "2 tazas de arroz blanco cocido"
+    ],
+    "pasos": [
+      "Seca muy bien los camarones con papel de cocina y sazónalos con la sal y la pimienta. Húmedos, se cuecen al vapor en vez de dorarse.",
+      "Pica el ajo finamente. Quita semillas al guajillo y córtalo con tijeras en aros delgados.",
+      "Calienta el aceite y la mantequilla en una sartén amplia a fuego medio-bajo. Añade el ajo y cocínalo 3 a 4 minutos, moviendo, hasta que esté dorado claro. Si se dora oscuro, amarga.",
+      "Añade el guajillo y cocina 20 segundos, solo hasta que suelte aroma.",
+      "Sube el fuego a alto y agrega los camarones en una sola capa. Cocina 1 minuto y medio por lado: están listos cuando se ven rosados y forman una C; si se cierran en O, se pasaron.",
+      "Apaga el fuego, añade el jugo de limón y el perejil y mezcla para que se cubran de ajo. Sirve enseguida con arroz blanco y la mantequilla de ajo por encima."
+    ],
+    "notas": "El ajo se quema en segundos: si se oscurece, empieza de nuevo, porque amarga todo el plato. Si la sartén es pequeña, haz los camarones en dos tandas. También se sirven con tortillas o pan para mojar la mantequilla."
+  },
+  "en": {
+    "nombre": "Garlic butter shrimp (al mojo de ajo)",
+    "intro": "Shrimp sautéed in butter and oil with plenty of golden garlic, guajillo chile and lime; a classic of Mexico's seafood restaurants.",
+    "ingredientes": [
+      "700 g large raw shrimp, peeled and deveined (tails on)",
+      "12 garlic cloves",
+      "2 guajillo chiles",
+      "3 tablespoons butter",
+      "3 tablespoons olive oil",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 tablespoons lime juice",
+      "2 tablespoons chopped parsley",
+      "2 cups cooked white rice"
+    ],
+    "pasos": [
+      "Dry the shrimp very well with paper towels and season with the salt and pepper. Wet shrimp steam instead of browning.",
+      "Finely chop the garlic. Seed the guajillo and snip it into thin rings with scissors.",
+      "Heat the oil and butter in a wide skillet over medium-low heat. Add the garlic and cook 3 to 4 minutes, stirring, until light golden. If it turns dark, it is bitter.",
+      "Add the guajillo and cook 20 seconds, just until fragrant.",
+      "Raise the heat to high and add the shrimp in a single layer. Cook 1½ minutes per side: they are done when pink and curled into a C; if they close into an O, they are overcooked.",
+      "Turn off the heat, add the lime juice and parsley and toss to coat in garlic. Serve right away with white rice and the garlic butter spooned over."
+    ],
+    "notas": "Garlic burns in seconds: if it darkens, start over, since it makes the whole dish bitter. If the skillet is small, cook the shrimp in two batches. Also great with tortillas or bread to soak up the butter."
+  }
+}

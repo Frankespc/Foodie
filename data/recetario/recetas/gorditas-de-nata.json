@@ -1,0 +1,67 @@
+{
+  "id": "gorditas-de-nata",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 20,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/gorditas-de-nata.webp",
+  "foto": {
+    "autor": "Thelmadatter",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:GorditasNata.JPG"
+  },
+  "es": {
+    "nombre": "Gorditas de nata",
+    "intro": "Pequeñas gorditas dulces de harina con nata, cocidas en el comal: suaves, esponjosas y perfumadas con vainilla; se venden en mercados y ferias.",
+    "ingredientes": [
+      "2 tazas de harina de trigo",
+      "1/2 taza de azúcar",
+      "2 cucharaditas de polvo para hornear",
+      "1/4 de cucharadita de sal",
+      "1 huevo",
+      "1 taza de nata o crema espesa",
+      "2 cucharadas de mantequilla derretida",
+      "1 cucharadita de vainilla",
+      "2 cucharadas de leche (si hace falta)"
+    ],
+    "pasos": [
+      "Mezcla en un tazón la harina, el azúcar, el polvo para hornear y la sal.",
+      "Añade el huevo, la nata, la mantequilla derretida y la vainilla. Mezcla con las manos hasta formar una masa suave que no se pegue; si está seca y se agrieta, añade la leche de cucharada en cucharada.",
+      "Tapa la masa y déjala reposar 15 minutos: así se hidrata la harina y las gorditas quedan más suaves.",
+      "Forma 12 bolitas y aplánalas entre las palmas en discos de 8 cm y 1 cm de grosor.",
+      "Calienta un comal a fuego bajo. Cuece las gorditas 4 a 5 minutos por lado, tapadas con un trapo limpio, hasta que estén doradas por fuera e infladas.",
+      "Para saber si están cocidas, presiona el centro: debe regresar a su lugar. Sírvelas tibias."
+    ],
+    "notas": "El fuego bajo es clave: con fuego alto se doran por fuera y quedan crudas por dentro. La nata es la capa que se forma al hervir la leche; si no tienes, usa crema espesa. Se conservan 3 días en una bolsa; recaliéntalas 1 minuto en el comal."
+  },
+  "en": {
+    "nombre": "Gorditas de nata (sweet cream griddle cakes)",
+    "intro": "Small sweet flour cakes made with milk skin cream and cooked on the griddle: soft, fluffy and scented with vanilla; sold at Mexican markets and fairs.",
+    "ingredientes": [
+      "2 cups all-purpose flour",
+      "1/2 cup sugar",
+      "2 teaspoons baking powder",
+      "1/4 teaspoon salt",
+      "1 egg",
+      "1 cup nata or thick cream",
+      "2 tablespoons melted butter",
+      "1 teaspoon vanilla",
+      "2 tablespoons milk (if needed)"
+    ],
+    "pasos": [
+      "Mix the flour, sugar, baking powder and salt in a bowl.",
+      "Add the egg, cream, melted butter and vanilla. Mix with your hands into a soft dough that does not stick; if it is dry and cracks, add the milk a spoonful at a time.",
+      "Cover the dough and rest 15 minutes: the flour hydrates and the gorditas come out softer.",
+      "Shape 12 small balls and flatten between your palms into 8 cm discs, 1 cm thick.",
+      "Heat a griddle over low heat. Cook the gorditas 4 to 5 minutes per side, covered with a clean towel, until golden outside and puffed.",
+      "To check if they are done, press the center: it should spring back. Serve warm."
+    ],
+    "notas": "Low heat is key: on high heat they brown outside and stay raw inside. Nata is the skin that forms when milk boils; if you do not have it, use thick cream. They keep 3 days in a bag; rewarm 1 minute on the griddle."
+  }
+}

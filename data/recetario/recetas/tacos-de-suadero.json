@@ -1,0 +1,76 @@
+{
+  "id": "tacos-de-suadero",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/tacos-de-suadero.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tacos_de_suadero_en_Tacos_Charly.jpg"
+  },
+  "es": {
+    "nombre": "Tacos de suadero",
+    "intro": "Suadero de res confitado lentamente en su grasa hasta quedar suave, picado y dorado en la plancha; el taco de puesto más chilango.",
+    "ingredientes": [
+      "1 kg de suadero de res",
+      "1/2 cebolla blanca",
+      "4 dientes de ajo",
+      "2 hojas de laurel",
+      "1 cucharada de sal",
+      "4 tazas de agua",
+      "300 g de manteca de cerdo",
+      "24 tortillas de maíz pequeñas",
+      "1 cebolla blanca picada",
+      "1 taza de cilantro picado",
+      "1 taza de salsa verde",
+      "1 taza de salsa roja",
+      "3 limones"
+    ],
+    "pasos": [
+      "Corta el suadero en tiras de 4 cm de ancho. Ponlo en una cazuela amplia con el agua, la media cebolla, el ajo, el laurel y la sal.",
+      "Hierve a fuego medio y luego cuece a fuego bajo, destapado, 1 hora 15 minutos, hasta que el agua casi se haya evaporado y la carne esté suave al pincharla.",
+      "Añade la manteca. Cuando se derrita, debe cubrir la carne a medias. Cocina a fuego bajo 30 minutos más, volteando cada 10 minutos: la carne se confita sin freírse, con burbujas pequeñas.",
+      "Sube el fuego a medio-alto los últimos 5 minutos, hasta que las orillas estén doradas y crujientes. Saca la carne y escúrrela; guarda la grasa.",
+      "Pica la carne finamente sobre una tabla. Calienta 2 cucharadas de la grasa en una plancha y dora la carne picada 2 minutos.",
+      "Calienta las tortillas en la plancha, pasándolas por la grasa; sirve dos tortillas encimadas por taco.",
+      "Pon carne en cada taco y sirve con cebolla, cilantro, las dos salsas y limón."
+    ],
+    "notas": "El suadero es un corte delgado entre la falda y el pecho; si no lo encuentras, pide falda de res. Guarda la grasa colada en la nevera: sirve para recalentar la carne y freír tortillas, hasta 1 mes. La carne confitada se conserva 4 días."
+  },
+  "en": {
+    "nombre": "Suadero tacos",
+    "intro": "Beef suadero slowly confited in its fat until tender, chopped and crisped on the griddle; the quintessential Mexico City street taco.",
+    "ingredientes": [
+      "1 kg beef suadero",
+      "1/2 white onion",
+      "4 garlic cloves",
+      "2 bay leaves",
+      "1 tablespoon salt",
+      "4 cups water",
+      "300 g lard",
+      "24 small corn tortillas",
+      "1 white onion, chopped",
+      "1 cup chopped cilantro",
+      "1 cup green salsa",
+      "1 cup red salsa",
+      "3 limes"
+    ],
+    "pasos": [
+      "Cut the suadero into 4 cm wide strips. Put in a wide pot with the water, half onion, garlic, bay leaves and salt.",
+      "Bring to a boil over medium heat, then simmer uncovered over low heat 1 hour 15 minutes, until the water has almost evaporated and the meat is tender when pierced.",
+      "Add the lard. Once melted, it should come halfway up the meat. Cook over low heat 30 more minutes, turning every 10 minutes: the meat confits rather than fries, with small bubbles.",
+      "Raise the heat to medium-high for the last 5 minutes, until the edges are golden and crisp. Remove and drain the meat; keep the fat.",
+      "Chop the meat finely on a board. Heat 2 tablespoons of the fat on a griddle and crisp the chopped meat 2 minutes.",
+      "Warm the tortillas on the griddle, swiping them through the fat; serve two stacked tortillas per taco.",
+      "Fill each taco with meat and serve with onion, cilantro, both salsas and lime."
+    ],
+    "notas": "Suadero is a thin cut between the flank and the brisket; if you cannot find it, ask for flank steak. Keep the strained fat in the fridge: use it to reheat the meat and fry tortillas, up to 1 month. The confited meat keeps 4 days."
+  }
+}

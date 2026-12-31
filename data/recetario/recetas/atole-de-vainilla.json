@@ -1,0 +1,56 @@
+{
+  "id": "atole-de-vainilla",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 5,
+  "coccion": 20,
+  "es": {
+    "nombre": "Atole de vainilla",
+    "intro": "Bebida caliente y espesa de masa de maíz con leche, canela y vainilla; el acompañante tradicional de los tamales.",
+    "ingredientes": [
+      "1/2 taza de masa de maíz",
+      "2 tazas de agua",
+      "4 tazas de leche",
+      "1 raja de canela de 8 cm",
+      "1/2 taza de azúcar o 120 g de piloncillo",
+      "1 cucharadita de vainilla",
+      "1 pizca de sal"
+    ],
+    "pasos": [
+      "Disuelve la masa en el agua con las manos o en la licuadora, hasta que no queden grumos. Cuélala.",
+      "Calienta la leche con la canela en una olla a fuego medio hasta que empiece a humear, sin hervir.",
+      "Vierte la masa disuelta en la leche en un chorro delgado, moviendo sin parar con un batidor.",
+      "Añade el azúcar y la sal. Cocina a fuego medio-bajo 12 a 15 minutos, moviendo constantemente y raspando el fondo, hasta que espese y cubra el dorso de una cuchara.",
+      "Retira la canela, apaga el fuego y añade la vainilla.",
+      "Sirve caliente en tazas o jarritos."
+    ],
+    "notas": "Si dejas de mover, la masa se pega al fondo y el atole sabe a quemado. Si queda con grumos, licúalo y regrésalo a la olla. Espesa al enfriarse: aclara con leche caliente al recalentar. Se conserva 2 días en la nevera."
+  },
+  "en": {
+    "nombre": "Vanilla atole",
+    "intro": "A hot, thick drink of corn masa with milk, cinnamon and vanilla; the traditional companion to tamales.",
+    "ingredientes": [
+      "1/2 cup corn masa",
+      "2 cups water",
+      "4 cups milk",
+      "1 cinnamon stick, 8 cm",
+      "1/2 cup sugar or 120 g piloncillo",
+      "1 teaspoon vanilla",
+      "1 pinch of salt"
+    ],
+    "pasos": [
+      "Dissolve the masa in the water with your hands or in the blender, until there are no lumps. Strain it.",
+      "Heat the milk with the cinnamon in a pot over medium heat until it starts to steam, without boiling.",
+      "Pour the dissolved masa into the milk in a thin stream, whisking constantly.",
+      "Add the sugar and salt. Cook over medium-low heat 12 to 15 minutes, stirring constantly and scraping the bottom, until it thickens and coats the back of a spoon.",
+      "Remove the cinnamon, turn off the heat and add the vanilla.",
+      "Serve hot in mugs or clay cups."
+    ],
+    "notas": "If you stop stirring, the masa sticks to the bottom and the atole tastes burnt. If it turns lumpy, blend it and return it to the pot. It thickens as it cools: thin with hot milk when reheating. It keeps 2 days in the fridge."
+  }
+}
