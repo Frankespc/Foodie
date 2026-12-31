@@ -1,0 +1,71 @@
+{
+  "id": "aguachile-de-mango",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 0,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/aguachile-de-mango.webp",
+  "foto": {
+    "autor": "Sophiaagmz",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Aguachile_de_mango.jpg"
+  },
+  "es": {
+    "nombre": "Aguachile de mango",
+    "intro": "Aguachile dulce, ácido y picante: camarón en una salsa de mango maduro, limón y habanero, con cubos de mango y pepino.",
+    "ingredientes": [
+      "500 g de camarón grande crudo con cáscara",
+      "2 mangos maduros",
+      "3/4 de taza de jugo de limón",
+      "1 chile habanero o 3 serranos",
+      "1/4 de taza de cilantro",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de sal para el camarón",
+      "1 pepino",
+      "1/2 cebolla morada",
+      "1 cucharadita de chile en polvo",
+      "12 tostadas de maíz"
+    ],
+    "pasos": [
+      "Pela y desvena el camarón dejando la cola. Ábrelo en mariposa con un cuchillo filoso, cortando a lo largo del lomo sin separar las mitades, y acomódalo extendido en un platón de vidrio.",
+      "Espolvorea el camarón con 1/2 cucharadita de sal y refrigéralo.",
+      "Pela los mangos. Corta uno en cubos de 1 cm y resérvalo. Licúa la pulpa del otro con el jugo de limón, el chile sin semillas, el cilantro y la sal hasta que quede una salsa espesa y amarilla.",
+      "Vierte la salsa sobre el camarón y refrigera 15 minutos, hasta que esté opaco por fuera y apenas translúcido al centro. Con mango la salsa es más espesa: mueve una vez para que cubra todo.",
+      "Corta el pepino en cubos pequeños y la cebolla en plumas finas.",
+      "Añade el mango en cubos, el pepino y la cebolla, espolvorea el chile en polvo y sirve enseguida con tostadas."
+    ],
+    "notas": "Usa camarón muy fresco (huele a mar, no a amoniaco, y es firme y translúcido) o congelado de buena calidad, descongelado en la nevera. El limón no lo esteriliza: cómelo el mismo día. Usa mango maduro pero firme (manila o ataulfo): el muy maduro se deshace. El habanero es muy picante; con guantes, y empieza con medio."
+  },
+  "en": {
+    "nombre": "Mango aguachile",
+    "intro": "A sweet, sour and spicy aguachile: shrimp in a sauce of ripe mango, lime and habanero, with mango and cucumber cubes.",
+    "ingredientes": [
+      "500 g large raw shell-on shrimp",
+      "2 ripe mangoes",
+      "3/4 cup lime juice",
+      "1 habanero chile or 3 serranos",
+      "1/4 cup cilantro",
+      "1 teaspoon salt",
+      "1/2 teaspoon salt for the shrimp",
+      "1 cucumber",
+      "1/2 red onion",
+      "1 teaspoon chili powder",
+      "12 corn tostadas"
+    ],
+    "pasos": [
+      "Peel and devein the shrimp, leaving the tail on. Butterfly it with a sharp knife, cutting along the back without separating the halves, and lay it flat on a glass platter.",
+      "Sprinkle the shrimp with 1/2 teaspoon salt and refrigerate.",
+      "Peel the mangoes. Cut one into 1 cm cubes and set aside. Blend the flesh of the other with the lime juice, seeded chile, cilantro and salt into a thick yellow sauce.",
+      "Pour the sauce over the shrimp and refrigerate 15 minutes, until opaque outside and barely translucent in the center. With mango the sauce is thicker: stir once to coat everything.",
+      "Cut the cucumber into small cubes and the onion into thin slivers.",
+      "Add the mango cubes, cucumber and onion, sprinkle with chili powder and serve right away with tostadas."
+    ],
+    "notas": "Use very fresh shrimp (it smells of the sea, not ammonia, and is firm and translucent) or good frozen shrimp thawed in the fridge. Lime does not sterilize it: eat it the same day. Use ripe but firm mango (Ataulfo/honey mango): very ripe falls apart. Habanero is very hot; wear gloves and start with half."
+  }
+}

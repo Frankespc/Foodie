@@ -1,0 +1,83 @@
+{
+  "id": "tamales-rojos",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 10,
+  "prep": 75,
+  "coccion": 80,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/tamales-rojos.webp",
+  "foto": {
+    "autor": "Thelmadatter",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:DurangoTamal001.jpg"
+  },
+  "es": {
+    "nombre": "Tamales rojos de cerdo",
+    "intro": "Tamales de masa batida con manteca, rellenos de cerdo deshebrado en salsa de chile guajillo y ancho; los tamales de fiesta del centro de México.",
+    "ingredientes": [
+      "30 hojas de maíz secas para tamal",
+      "800 g de pierna o maciza de cerdo",
+      "1/2 cebolla blanca",
+      "3 dientes de ajo para la carne",
+      "2 cucharaditas de sal para la carne",
+      "8 chiles guajillo",
+      "3 chiles ancho",
+      "3 dientes de ajo para la salsa",
+      "1/2 cucharadita de comino",
+      "1 cucharada de manteca de cerdo para la salsa",
+      "250 g de manteca de cerdo",
+      "1.2 kg de masa de maíz para tamales",
+      "1 1/2 cucharaditas de polvo para hornear",
+      "2 cucharaditas de sal para la masa",
+      "1 1/2 tazas de caldo de cerdo tibio"
+    ],
+    "pasos": [
+      "Cuece el cerdo con la cebolla, 3 ajos, la sal y agua suficiente para cubrirlo, a fuego bajo 1 hora 15 minutos, hasta que se deshebre fácilmente. Guarda el caldo. Deshebra la carne.",
+      "Remoja las hojas de maíz en agua caliente 30 minutos, hasta que estén flexibles.",
+      "Quita tallos y semillas a los chiles, tuéstalos 15 segundos por lado y remójalos en 2 tazas de caldo caliente 15 minutos. Licúalos con su caldo, 3 ajos y el comino hasta que esté terso; cuela.",
+      "Fríe la salsa en 1 cucharada de manteca 8 minutos a fuego medio, hasta que espese. Mezcla la mitad con la carne deshebrada y guarda la otra mitad.",
+      "Bate los 250 g de manteca 5 minutos, hasta que esté blanca y esponjosa. Añade la masa en partes, alternando con el caldo tibio y la mitad de la salsa reservada, y bate 10 minutos. Agrega el polvo para hornear y la sal. Está lista cuando una bolita flota en agua fría.",
+      "Unta 3 cucharadas de masa en la parte lisa de cada hoja, pon 1 1/2 cucharadas de carne al centro, dobla los lados para envolver y luego la punta hacia arriba.",
+      "Acomoda los tamales de pie en la vaporera con agua que no toque la rejilla y una moneda en el fondo. Cubre con hojas sobrantes y un trapo, tapa y cuece a fuego medio 1 hora 20 minutos, añadiendo agua caliente si la moneda deja de sonar.",
+      "Están listos cuando la masa se despega sola de la hoja después de reposar 5 minutos. Deja reposar todos 15 minutos antes de servir."
+    ],
+    "notas": "Pintar la masa con la salsa le da el color rojo y sabor por todos lados. Si la masa no flota, bate más: es lo que hace al tamal esponjoso. Se conservan 5 días en la nevera y 3 meses congelados; recaliéntalos al vapor 15 minutos."
+  },
+  "en": {
+    "nombre": "Red pork tamales",
+    "intro": "Lard-beaten masa tamales filled with shredded pork in guajillo and ancho chile sauce; the festive tamales of central Mexico.",
+    "ingredientes": [
+      "30 dried corn husks for tamales",
+      "800 g pork leg or shoulder",
+      "1/2 white onion",
+      "3 garlic cloves for the meat",
+      "2 teaspoons salt for the meat",
+      "8 guajillo chiles",
+      "3 ancho chiles",
+      "3 garlic cloves for the sauce",
+      "1/2 teaspoon cumin",
+      "1 tablespoon lard for the sauce",
+      "250 g lard",
+      "1.2 kg corn masa for tamales",
+      "1 1/2 teaspoons baking powder",
+      "2 teaspoons salt for the masa",
+      "1 1/2 cups warm pork broth"
+    ],
+    "pasos": [
+      "Simmer the pork with the onion, 3 garlic cloves, salt and enough water to cover over low heat 1 hour 15 minutes, until it shreds easily. Keep the broth. Shred the meat.",
+      "Soak the corn husks in hot water 30 minutes, until pliable.",
+      "Remove stems and seeds from the chiles, toast 15 seconds per side and soak in 2 cups of hot broth 15 minutes. Blend with their broth, 3 garlic cloves and the cumin until smooth; strain.",
+      "Fry the sauce in 1 tablespoon lard 8 minutes over medium heat, until thick. Mix half with the shredded meat and keep the other half.",
+      "Beat the 250 g lard 5 minutes, until white and fluffy. Add the masa in parts, alternating with the warm broth and half of the reserved sauce, and beat 10 minutes. Add the baking powder and salt. It is ready when a small ball floats in cold water.",
+      "Spread 3 tablespoons of masa on the smooth side of each husk, put 1 1/2 tablespoons of meat in the center, fold the sides to wrap and then the tip up.",
+      "Stand the tamales upright in the steamer with water not touching the rack and a coin in the bottom. Cover with leftover husks and a towel, cover and steam over medium heat 1 hour 20 minutes, adding hot water if the coin stops rattling.",
+      "They are done when the masa peels from the husk on its own after resting 5 minutes. Rest them all 15 minutes before serving."
+    ],
+    "notas": "Tinting the masa with the sauce gives it color and flavor throughout. If the masa does not float, keep beating: that is what makes tamales fluffy. They keep 5 days in the fridge and 3 months frozen; reheat by steaming 15 minutes."
+  }
+}

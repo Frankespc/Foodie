@@ -1,0 +1,60 @@
+{
+  "id": "agua-de-sandia",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/agua-de-sandia.webp",
+  "foto": {
+    "autor": "Joy",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Agua_fresca_de_sand%C3%ADa_(14355283017).jpg"
+  },
+  "es": {
+    "nombre": "Agua de sandía",
+    "intro": "Agua fresca de sandía licuada con limón y un toque de hierbabuena; la más refrescante del verano, casi sin azúcar.",
+    "ingredientes": [
+      "1.5 kg de pulpa de sandía sin cáscara",
+      "1 litro de agua fría",
+      "2 cucharadas de jugo de limón",
+      "2 cucharadas de azúcar (opcional)",
+      "6 hojas de hierbabuena",
+      "2 tazas de hielo"
+    ],
+    "pasos": [
+      "Corta la sandía en cubos y quita las semillas negras grandes; las blancas pequeñas pueden quedarse.",
+      "Pica finamente 1 taza de cubos y resérvala.",
+      "Licúa el resto con 2 tazas del agua, el jugo de limón y la hierbabuena 20 segundos, solo hasta que esté líquido. Si licúas de más, hace mucha espuma.",
+      "Cuela si quieres un agua más ligera, o déjala con pulpa.",
+      "Vierte en una jarra con el agua restante y la sandía picada. Prueba antes de añadir azúcar: con sandía madura casi no hace falta.",
+      "Sirve con hielo, moviendo antes de servir cada vaso."
+    ],
+    "notas": "Una sandía madura suena hueca al golpearla y tiene una mancha amarilla donde se apoyó en la tierra. Se separa al reposar: es normal, solo muévela. Se conserva 1 día en la nevera."
+  },
+  "en": {
+    "nombre": "Watermelon agua fresca",
+    "intro": "A Mexican fruit water of blended watermelon with lime and a touch of mint; the most refreshing of summer, with little or no sugar.",
+    "ingredientes": [
+      "1.5 kg watermelon flesh, rind removed",
+      "1 liter cold water",
+      "2 tablespoons lime juice",
+      "2 tablespoons sugar (optional)",
+      "6 mint leaves",
+      "2 cups ice"
+    ],
+    "pasos": [
+      "Cut the watermelon into cubes and remove the large black seeds; the small white ones can stay.",
+      "Finely dice 1 cup of cubes and set aside.",
+      "Blend the rest with 2 cups of the water, the lime juice and the mint for 20 seconds, just until liquid. Over-blending makes it very foamy.",
+      "Strain for a lighter drink, or leave the pulp in.",
+      "Pour into a pitcher with the remaining water and the diced watermelon. Taste before adding sugar: ripe watermelon barely needs it.",
+      "Serve over ice, stirring before pouring each glass."
+    ],
+    "notas": "A ripe watermelon sounds hollow when tapped and has a yellow spot where it rested on the ground. It separates as it sits: that is normal, just stir. It keeps 1 day in the fridge."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "tamales-dulces",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 10,
+  "prep": 40,
+  "coccion": 75,
+  "reposo": 15,
+  "es": {
+    "nombre": "Tamales dulces de piña y pasas",
+    "intro": "Tamales rosados de masa con mantequilla, azúcar y piña, con pasas; los tamales dulces de las fiestas y la Candelaria.",
+    "ingredientes": [
+      "24 hojas de maíz secas para tamal",
+      "125 g de manteca de cerdo",
+      "125 g de mantequilla a temperatura ambiente",
+      "1 kg de masa de maíz para tamales",
+      "1 taza de azúcar",
+      "1 1/2 cucharaditas de polvo para hornear",
+      "1/2 cucharadita de sal",
+      "1 taza de jugo de piña tibio",
+      "1 cucharadita de vainilla",
+      "4 gotas de colorante vegetal rojo",
+      "1 taza de piña en almíbar picada y escurrida",
+      "1/2 taza de pasas"
+    ],
+    "pasos": [
+      "Remoja las hojas de maíz en agua caliente 30 minutos y escúrrelas boca abajo.",
+      "Bate la manteca con la mantequilla 5 minutos, hasta que estén blancas y esponjosas.",
+      "Añade la masa en 4 partes, alternando con el jugo de piña tibio, y bate 10 minutos. Agrega el azúcar, el polvo para hornear, la sal, la vainilla y el colorante y bate 3 minutos más, hasta que tenga un rosa parejo. Está lista cuando una bolita flota en agua fría.",
+      "Mezcla con una espátula la piña picada, bien escurrida para que no aguade la masa.",
+      "Unta 3 cucharadas de masa en la parte lisa de cada hoja, pon 3 o 4 pasas al centro, dobla los lados para envolver y luego la punta hacia arriba.",
+      "Acomoda los tamales de pie en la vaporera, con agua que no toque la rejilla y una moneda en el fondo. Cubre con hojas y un trapo, tapa y cuece a fuego medio 1 hora 15 minutos, añadiendo agua caliente si la moneda deja de sonar.",
+      "Saca uno, déjalo reposar 5 minutos: está listo si la masa se despega de la hoja. Deja reposar todos 15 minutos antes de servir."
+    ],
+    "notas": "El azúcar hace la masa más pesada: bátela bien y no te saltes la prueba del agua. El colorante es opcional; sin él quedan color crema. Se acompañan con atole o champurrado. Se conservan 5 días en la nevera y se congelan 3 meses."
+  },
+  "en": {
+    "nombre": "Sweet pineapple and raisin tamales",
+    "intro": "Pink tamales of masa beaten with butter, sugar and pineapple, studded with raisins; the sweet tamales of fiestas and Candlemas.",
+    "ingredientes": [
+      "24 dried corn husks for tamales",
+      "125 g lard",
+      "125 g butter, at room temperature",
+      "1 kg corn masa for tamales",
+      "1 cup sugar",
+      "1 1/2 teaspoons baking powder",
+      "1/2 teaspoon salt",
+      "1 cup warm pineapple juice",
+      "1 teaspoon vanilla",
+      "4 drops red food coloring",
+      "1 cup chopped canned pineapple, drained",
+      "1/2 cup raisins"
+    ],
+    "pasos": [
+      "Soak the corn husks in hot water 30 minutes and drain upside down.",
+      "Beat the lard with the butter 5 minutes, until white and fluffy.",
+      "Add the masa in 4 parts, alternating with the warm pineapple juice, and beat 10 minutes. Add the sugar, baking powder, salt, vanilla and coloring and beat 3 more minutes, until evenly pink. It is ready when a small ball floats in cold water.",
+      "Fold in the chopped pineapple with a spatula, well drained so it does not water down the masa.",
+      "Spread 3 tablespoons of masa on the smooth side of each husk, put 3 or 4 raisins in the center, fold the sides to wrap and then the tip up.",
+      "Stand the tamales upright in the steamer, with water not touching the rack and a coin in the bottom. Cover with husks and a towel, cover and steam over medium heat 1 hour 15 minutes, adding hot water if the coin stops rattling.",
+      "Take one out and rest 5 minutes: it is done if the masa peels from the husk. Rest them all 15 minutes before serving."
+    ],
+    "notas": "Sugar makes the masa heavier: beat it well and do not skip the water test. The coloring is optional; without it they are cream-colored. Serve with atole or champurrado. They keep 5 days in the fridge and freeze 3 months."
+  }
+}

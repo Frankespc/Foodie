@@ -24,12 +24,12 @@
 //   usa lo que entiende este módulo (analyzeLine). El orden de los tres está
 //   en pipeline.js.
 
-import { normalizeText } from './utils.js?v=263';
-import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=263';
-import { isUtensilLine } from './utensils.js?v=263';
-import { isSectionLine } from './organizer.js?v=263';
-import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=263';
-import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=263';
+import { normalizeText } from './utils.js?v=264';
+import { findIngredients, getIngredient, keysOfWord, phraseOf } from './ingredients.js?v=264';
+import { isUtensilLine } from './utensils.js?v=264';
+import { isSectionLine } from './organizer.js?v=264';
+import { parseQuantity, getMeasure, getPreparations, getForms } from './measures.js?v=264';
+import { capitalize, quantityText, unitName, APPROX_TEXT, writeIngredient, writeJuice } from './grammar.js?v=264';
 
 export const CLEANER_VERSION = 11;
 
@@ -496,6 +496,13 @@ export function analyzeLine(raw, from, { translating = false } = {}) {
   if (p.unit && !normalizeText(p.rest) && getMeasure(p.unit)?.tipo === 'unidad') {
     const word = src.replace(/^[\d\s.,/½¼¾⅓⅔-]+/, '');
     if (findIngredients(word, from).length) p = { ...p, unit: null, rest: word };
+  }
+  // «2 hojas de plátano», «1 hoja santa»: la «medida» es el principio del
+  // nombre de un ingrediente, no una medida (no «2 leaves banana»).
+  if (p.unit && getMeasure(p.unit)?.tipo === 'unidad' && normalizeText(p.rest)) {
+    const word = src.replace(/^[\d\s.,/½¼¾⅓⅔-]+/, '');
+    const first = findIngredients(word, from)[0];
+    if (first && first.start === 0 && first.len > 1 && first.ids.length === 1 && !phraseOf(normalizeText(word).split(' ').slice(0, first.len))?.rasgo) p = { ...p, unit: null, rest: word };
   }
   // «Bunch Coriander», «Knob Ginger»: medida sin número delante.
   if (p.amount === null && !p.unit) {
