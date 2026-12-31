@@ -1,0 +1,74 @@
+{
+  "id": "cemitas-poblanas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/cemitas-poblanas.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cemita_poblana.jpg"
+  },
+  "es": {
+    "nombre": "Cemitas poblanas",
+    "intro": "La torta de Puebla: pan de cemita con ajonjolí, milanesa de res, aguacate, queso Oaxaca, pápalo, cebolla y chipotle.",
+    "ingredientes": [
+      "4 panes de cemita (o bolillos grandes con ajonjolí)",
+      "4 bisteces de res delgados para milanesa (unos 500 g)",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "2 huevos",
+      "1 1/2 tazas de pan molido",
+      "1/2 taza de aceite",
+      "2 aguacates",
+      "200 g de queso Oaxaca deshebrado",
+      "1/2 cebolla blanca en rodajas finas",
+      "4 chiles chipotles en adobo",
+      "12 hojas de pápalo",
+      "1/2 taza de frijoles refritos"
+    ],
+    "pasos": [
+      "Sazona los bisteces con la sal y la pimienta. Bate los huevos en un plato hondo y pon el pan molido en otro.",
+      "Pasa cada bistec por el huevo, escurre, y luego por el pan molido, presionando con la mano para que se pegue bien por los dos lados.",
+      "Calienta el aceite en una sartén amplia a fuego medio-alto. Está listo cuando una miga de pan chisporrotea en cuanto toca el aceite.",
+      "Fríe las milanesas una a una, 2 minutos por lado, hasta que estén doradas y crujientes. Escúrrelas sobre papel.",
+      "Abre los panes a la mitad y tuéstalos en un comal 1 minuto por el lado del corte. Unta la base con frijoles.",
+      "Arma cada cemita: milanesa, aguacate en rebanadas aplastado con un tenedor, un montón de queso Oaxaca, cebolla, un chipotle abierto y 3 hojas de pápalo. Tapa, aprieta un poco y sirve."
+    ],
+    "notas": "El pápalo es la clave: una hierba de sabor fuerte, entre cilantro y rúcula. Si no lo encuentras, usa cilantro con unas hojas de rúcula. La cemita también se rellena de carne enchilada, pata o pierna adobada. Para una milanesa más delgada, aplana el bistec entre dos plásticos con un rodillo."
+  },
+  "en": {
+    "nombre": "Cemitas poblanas",
+    "intro": "Puebla's great sandwich: a sesame-seeded cemita roll with breaded beef, avocado, Oaxaca cheese, papalo, onion and chipotle.",
+    "ingredientes": [
+      "4 cemita rolls (or large sesame-seeded bread rolls)",
+      "4 thin beef steaks for breading (about 500 g)",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "2 eggs",
+      "1 1/2 cups breadcrumbs",
+      "1/2 cup oil",
+      "2 avocados",
+      "200 g Oaxaca cheese, shredded",
+      "1/2 white onion, thinly sliced",
+      "4 chipotle chiles in adobo",
+      "12 papalo leaves",
+      "1/2 cup refried beans"
+    ],
+    "pasos": [
+      "Season the steaks with the salt and pepper. Beat the eggs in a shallow dish and put the breadcrumbs in another.",
+      "Dip each steak in the egg, let the excess drip off, then in the breadcrumbs, pressing with your hand so they stick well on both sides.",
+      "Heat the oil in a wide skillet over medium-high heat. It is ready when a crumb sizzles as soon as it touches the oil.",
+      "Fry the steaks one at a time, 2 minutes per side, until golden and crisp. Drain on paper.",
+      "Split the rolls and toast them cut side down on a griddle 1 minute. Spread the bottoms with beans.",
+      "Build each cemita: breaded steak, avocado slices mashed with a fork, a pile of Oaxaca cheese, onion, an opened chipotle and 3 papalo leaves. Close, press gently and serve."
+    ],
+    "notas": "Papalo is the key: a strong-flavored herb, somewhere between cilantro and arugula. If you cannot find it, use cilantro with a few arugula leaves. Cemitas are also filled with chile-rubbed pork, pig's feet or adobo pork leg. For thinner steaks, pound them between two sheets of plastic with a rolling pin."
+  }
+}

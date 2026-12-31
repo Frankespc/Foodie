@@ -1,0 +1,60 @@
+{
+  "id": "pico-de-gallo",
+  "cocina": "mexicana",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 10,
+  "imagen": "data/recetario/fotos/pico-de-gallo.webp",
+  "foto": {
+    "autor": "jeffreyw",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mmm..._Pico_de_Gallo_(5923456035).jpg"
+  },
+  "es": {
+    "nombre": "Pico de gallo",
+    "intro": "Salsa fresca picada a cuchillo de jitomate, cebolla, chile serrano y cilantro con limón; acompaña tacos, carnes, frijoles y totopos.",
+    "ingredientes": [
+      "4 jitomates guaje firmes (unos 500 g)",
+      "1/2 cebolla blanca",
+      "2 chiles serranos",
+      "1/2 taza de cilantro picado",
+      "2 cucharadas de jugo de limón",
+      "3/4 de cucharadita de sal"
+    ],
+    "pasos": [
+      "Corta los jitomates a la mitad y quítales las semillas y el líquido con una cucharita; así la salsa no queda aguada. Pícalos en cubos de 5 mm.",
+      "Pica la cebolla del mismo tamaño. Si es muy fuerte, enjuágala en un colador con agua fría y escúrrela bien.",
+      "Quita el tallo a los chiles y pícalos finos. Con semillas pica más; quítalas si lo prefieres suave.",
+      "Mezcla el jitomate, la cebolla, el chile y el cilantro en un tazón. Añade el limón y la sal y mezcla con cuidado.",
+      "Deja reposar 10 minutos para que suelte sus jugos y los sabores se mezclen. Prueba y ajusta de sal y limón antes de servir."
+    ],
+    "notas": "Pícalo a mano, no en procesador: se haría puré. Es mejor el mismo día; al día siguiente suelta mucho líquido, escúrrelo antes de servir. Variantes: con mango o piña en cubos, o con aguacate justo antes de servir."
+  },
+  "en": {
+    "nombre": "Pico de gallo",
+    "intro": "A fresh knife-chopped salsa of tomato, onion, serrano chile and cilantro with lime; served with tacos, meats, beans and tortilla chips.",
+    "ingredientes": [
+      "4 firm Roma tomatoes (about 500 g)",
+      "1/2 white onion",
+      "2 serrano chiles",
+      "1/2 cup chopped cilantro",
+      "2 tablespoons lime juice",
+      "3/4 teaspoon salt"
+    ],
+    "pasos": [
+      "Halve the tomatoes and scoop out the seeds and liquid with a teaspoon; this keeps the salsa from getting watery. Cut into 5 mm cubes.",
+      "Chop the onion the same size. If it is very sharp, rinse it in a sieve under cold water and drain well.",
+      "Stem the chiles and chop finely. With seeds it is hotter; remove them for a milder salsa.",
+      "Mix the tomato, onion, chile and cilantro in a bowl. Add the lime and salt and stir gently.",
+      "Let it rest 10 minutes to release its juices and let the flavors blend. Taste and adjust salt and lime before serving."
+    ],
+    "notas": "Chop it by hand, not in a food processor: it would turn to purée. It is best the same day; the next day it releases a lot of liquid, so drain before serving. Variations: add mango or pineapple cubes, or avocado just before serving."
+  }
+}

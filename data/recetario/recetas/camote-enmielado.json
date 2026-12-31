@@ -1,0 +1,56 @@
+{
+  "id": "camote-enmielado",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 60,
+  "es": {
+    "nombre": "Camote enmielado",
+    "intro": "Camote cocido lentamente en miel de piloncillo con canela y naranja hasta quedar brillante y suave; dulce de Día de Muertos y de otoño.",
+    "ingredientes": [
+      "1 kg de camote naranja o morado",
+      "300 g de piloncillo",
+      "2 tazas de agua",
+      "2 rajas de canela de 10 cm",
+      "4 clavos de olor",
+      "1 tira de cáscara de naranja (sin lo blanco)",
+      "1/4 de cucharadita de sal"
+    ],
+    "pasos": [
+      "Lava bien los camotes, sin pelarlos, y córtalos en trozos de 5 cm. La cáscara ayuda a que no se deshagan.",
+      "Pon en una olla amplia el agua, el piloncillo, la canela, los clavos, la cáscara de naranja y la sal. Calienta a fuego medio, moviendo, hasta que el piloncillo se disuelva.",
+      "Acomoda los camotes en una sola capa, tapa y cocina a fuego bajo 30 minutos.",
+      "Destapa, voltea los trozos con cuidado y cocina 25 a 30 minutos más sin tapar, bañándolos con la miel de vez en cuando.",
+      "Están listos cuando un cuchillo entra sin resistencia y la miel se ha espesado hasta cubrir la cuchara, oscura y brillante. Si se espesa antes de tiempo, añade 1/4 de taza de agua.",
+      "Sirve tibio o frío, con su miel y un chorrito de leche fría si quieres."
+    ],
+    "notas": "La miel se espesa mucho al enfriarse: no la reduzcas de más. En muchas casas se hace igual con calabaza de Castilla o con plátano macho. Se conserva 5 días en la nevera."
+  },
+  "en": {
+    "nombre": "Sweet potatoes in piloncillo syrup",
+    "intro": "Sweet potatoes slowly cooked in piloncillo syrup with cinnamon and orange until glossy and soft; a Day of the Dead and autumn sweet.",
+    "ingredientes": [
+      "1 kg orange or purple sweet potatoes",
+      "300 g piloncillo",
+      "2 cups water",
+      "2 cinnamon sticks, 10 cm",
+      "4 cloves",
+      "1 strip of orange peel (no white pith)",
+      "1/4 teaspoon salt"
+    ],
+    "pasos": [
+      "Scrub the sweet potatoes well, without peeling, and cut into 5 cm pieces. The skin helps them keep their shape.",
+      "In a wide pot put the water, piloncillo, cinnamon, cloves, orange peel and salt. Heat over medium, stirring, until the piloncillo dissolves.",
+      "Arrange the sweet potatoes in a single layer, cover and cook over low heat 30 minutes.",
+      "Uncover, turn the pieces carefully and cook 25 to 30 minutes more uncovered, basting with the syrup now and then.",
+      "They are ready when a knife slides in without resistance and the syrup has thickened to coat the spoon, dark and glossy. If it thickens too early, add 1/4 cup water.",
+      "Serve warm or cold, with the syrup and a splash of cold milk if you like."
+    ],
+    "notas": "The syrup thickens a lot as it cools: do not over-reduce it. Many homes make it the same way with pumpkin or plantain. It keeps 5 days in the fridge."
+  }
+}

@@ -1,4 +1,4 @@
-import { iconHtml } from './icons.js?v=264';
+import { iconHtml } from './icons.js?v=266';
 
 // =========================================================
 // EASTER EGG: tocar 7 veces seguidas el título «Foodie» de Inicio hace

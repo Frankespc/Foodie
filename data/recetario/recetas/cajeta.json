@@ -1,0 +1,57 @@
+{
+  "id": "cajeta",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 5,
+  "coccion": 105,
+  "imagen": "data/recetario/fotos/cajeta.webp",
+  "foto": {
+    "autor": "audinou from Paris, France",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:DulceDeLeche.jpg"
+  },
+  "es": {
+    "nombre": "Cajeta casera",
+    "intro": "Dulce de leche de cabra cocida lentamente con azúcar y canela hasta quedar espesa y color caramelo; la de Celaya es la más famosa.",
+    "ingredientes": [
+      "2 litros de leche de cabra (o 1 litro de cabra y 1 de vaca)",
+      "400 g de azúcar",
+      "1 raja de canela de 10 cm",
+      "1/2 cucharadita de bicarbonato",
+      "1 cucharada de agua fría",
+      "1 cucharadita de vainilla"
+    ],
+    "pasos": [
+      "Pon la leche, el azúcar y la canela en una olla ancha de fondo grueso (de cobre o acero, no de peltre delgado). Calienta a fuego medio moviendo hasta que hierva.",
+      "Retira del fuego. Disuelve el bicarbonato en el agua fría y añádelo poco a poco moviendo: hace mucha espuma. El bicarbonato evita que la leche se corte.",
+      "Regresa al fuego medio-bajo y cocina 1 hora 30 minutos a 1 hora 45 minutos, moviendo cada 5 minutos al principio y sin parar al final, cuando empieza a espesar y a cambiar de color.",
+      "Está lista cuando tiene color caramelo y, al pasar la cuchara por el fondo, se ve el fondo de la olla 2 segundos antes de cerrarse. Una gota en un plato frío no debe escurrir.",
+      "Retira del fuego, saca la canela y añade la vainilla. Pasa a frascos de vidrio limpios."
+    ],
+    "notas": "Se espesa mucho al enfriarse: retírala un poco más líquida de lo que quieres. Si queda muy espesa, recaliéntala con un chorrito de leche. Para cajeta envinada, añade 2 cucharadas de jerez o ron al final. Se conserva 1 mes en la nevera."
+  },
+  "en": {
+    "nombre": "Homemade cajeta (goat milk caramel)",
+    "intro": "Goat milk slowly cooked with sugar and cinnamon until thick and caramel-colored; the one from Celaya is the most famous.",
+    "ingredientes": [
+      "2 liters goat milk (or 1 liter goat and 1 liter cow milk)",
+      "400 g sugar",
+      "1 cinnamon stick, 10 cm",
+      "1/2 teaspoon baking soda",
+      "1 tablespoon cold water",
+      "1 teaspoon vanilla"
+    ],
+    "pasos": [
+      "Put the milk, sugar and cinnamon in a wide, heavy pot (copper or steel, not thin enamel). Heat over medium heat, stirring, until it boils.",
+      "Remove from the heat. Dissolve the baking soda in the cold water and add it little by little while stirring: it foams a lot. The baking soda keeps the milk from curdling.",
+      "Return to medium-low heat and cook 1 hour 30 minutes to 1 hour 45 minutes, stirring every 5 minutes at first and constantly at the end, when it starts to thicken and change color.",
+      "It is ready when caramel-colored and, when you drag the spoon across the bottom, you can see the bottom of the pot for 2 seconds before it closes. A drop on a cold plate should not run.",
+      "Remove from the heat, take out the cinnamon and add the vanilla. Transfer to clean glass jars."
+    ],
+    "notas": "It thickens a lot as it cools: take it off a little runnier than you want. If it is too thick, rewarm it with a splash of milk. For cajeta envinada, add 2 tablespoons sherry or rum at the end. It keeps 1 month in the fridge."
+  }
+}

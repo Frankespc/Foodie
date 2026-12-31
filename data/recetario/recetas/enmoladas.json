@@ -1,0 +1,70 @@
+{
+  "id": "enmoladas",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/enmoladas.webp",
+  "foto": {
+    "autor": "Dahyana Yasada R. R.",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Enmoladas_rojas.jpg"
+  },
+  "es": {
+    "nombre": "Enmoladas de huevo",
+    "intro": "Tortillas dobladas, rellenas de huevo revuelto y bañadas en mole, con ajonjolí, cebolla y queso; el desayuno de mole del día siguiente.",
+    "ingredientes": [
+      "2 tazas de mole poblano preparado (o 150 g de pasta de mole)",
+      "1 1/2 tazas de caldo de pollo",
+      "1 cucharadita de azúcar (si usas pasta)",
+      "8 huevos",
+      "1/2 cucharadita de sal",
+      "1 cucharada de mantequilla",
+      "1/4 de taza de aceite",
+      "12 tortillas de maíz",
+      "1 cucharada de ajonjolí tostado",
+      "1/4 de cebolla blanca en aros finos",
+      "80 g de queso fresco desmoronado",
+      "1/4 de taza de crema"
+    ],
+    "pasos": [
+      "Calienta el mole con el caldo en una olla a fuego bajo 8 minutos, moviendo con un batidor, hasta que cubra la cuchara como una crema ligera. Si usas pasta, disuélvela primero en el caldo caliente y añade el azúcar.",
+      "Bate los huevos con la sal. Derrite la mantequilla en una sartén a fuego medio-bajo y cocina los huevos 3 a 4 minutos, moviendo despacio, hasta que cuajen en trozos suaves y aún brillantes.",
+      "Calienta el aceite en otra sartén a fuego medio y pasa cada tortilla 5 segundos por lado, solo para que se suavice. Escúrrela.",
+      "Sumerge cada tortilla en el mole caliente, rellénala con huevo y dóblala en media luna. Acomoda 3 por plato.",
+      "Báñalas con más mole y espolvorea ajonjolí. Cubre con cebolla, queso y crema y sirve enseguida."
+    ],
+    "notas": "Las enmoladas se doblan en media luna; las enchiladas de mole se enrollan. Retira el huevo del fuego un poco antes de que parezca listo: termina de cuajarse con el calor. También se rellenan de pollo deshebrado o de queso."
+  },
+  "en": {
+    "nombre": "Egg enmoladas",
+    "intro": "Folded tortillas filled with scrambled egg and covered in mole, with sesame, onion and cheese; the next-day mole breakfast.",
+    "ingredientes": [
+      "2 cups prepared mole poblano (or 150 g mole paste)",
+      "1 1/2 cups chicken broth",
+      "1 teaspoon sugar (if using paste)",
+      "8 eggs",
+      "1/2 teaspoon salt",
+      "1 tablespoon butter",
+      "1/4 cup oil",
+      "12 corn tortillas",
+      "1 tablespoon toasted sesame seeds",
+      "1/4 white onion, in thin rings",
+      "80 g queso fresco, crumbled",
+      "1/4 cup Mexican crema"
+    ],
+    "pasos": [
+      "Heat the mole with the broth in a pot over low heat 8 minutes, whisking, until it coats the spoon like a light cream. If using paste, dissolve it in the hot broth first and add the sugar.",
+      "Beat the eggs with the salt. Melt the butter in a skillet over medium-low heat and cook the eggs 3 to 4 minutes, stirring slowly, until set in soft, still-glossy curds.",
+      "Heat the oil in another skillet over medium heat and pass each tortilla through it 5 seconds per side, just to soften. Drain.",
+      "Dip each tortilla in the hot mole, fill with egg and fold into a half-moon. Arrange 3 per plate.",
+      "Cover with more mole and sprinkle with sesame. Top with onion, cheese and crema and serve right away."
+    ],
+    "notas": "Enmoladas are folded into half-moons; mole enchiladas are rolled. Take the eggs off the heat a little before they look done: they finish setting from the residual heat. They are also filled with shredded chicken or cheese."
+  }
+}

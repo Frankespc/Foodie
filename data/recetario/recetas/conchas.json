@@ -1,0 +1,77 @@
+{
+  "id": "conchas",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 40,
+  "coccion": 20,
+  "reposo": 150,
+  "imagen": "data/recetario/fotos/conchas.webp",
+  "foto": {
+    "autor": "ProtoplasmaKid",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Concha_(pan_dulce_mexicano)_02.JPG"
+  },
+  "es": {
+    "nombre": "Conchas",
+    "intro": "El pan dulce más famoso de México: un bollo suave y esponjoso con una costra de azúcar dibujada como concha de mar, de vainilla o de chocolate.",
+    "ingredientes": [
+      "500 g de harina",
+      "10 g de levadura seca instantánea",
+      "1/2 taza de azúcar",
+      "1 cucharadita de sal",
+      "2 huevos",
+      "3/4 de taza de leche tibia",
+      "100 g de mantequilla suave",
+      "1 cucharadita de vainilla",
+      "1 taza de harina para la costra",
+      "1 taza de azúcar glass para la costra",
+      "100 g de manteca vegetal para la costra",
+      "1 cucharada de cacao en polvo para la costra"
+    ],
+    "pasos": [
+      "Mezcla la harina, la levadura, el azúcar y la sal. Añade los huevos, la leche y la vainilla y amasa 5 minutos.",
+      "Añade la mantequilla en partes y amasa 10 minutos más, hasta que la masa esté lisa, suave y elástica y forme una membrana fina al estirarla.",
+      "Tapa y deja que doble su tamaño en un lugar tibio, 1 hora 30 minutos.",
+      "Para la costra, mezcla la harina, el azúcar glass y la manteca con los dedos hasta formar una pasta suave como plastilina. Divide en dos y añade el cacao a una mitad.",
+      "Divide la masa en 12 bolas de unos 75 g, redondéalas bajo la palma y ponlas en dos charolas con papel, separadas 5 cm. Aplánalas un poco.",
+      "Haz 12 bolitas de costra, aplánalas entre dos plásticos en discos de 9 cm y coloca uno sobre cada bollo, presionando un poco. Marca las rayas de concha con un cuchillo sin cortar la masa.",
+      "Tapa sin apretar y deja reposar 1 hora, hasta que casi dupliquen su tamaño y la costra se agriete por las rayas.",
+      "Hornea a 180 °C 18 a 20 minutos, hasta que la base esté dorada; la costra debe quedar clara. Deja enfriar en rejilla."
+    ],
+    "notas": "La costra se rompe si está seca: si se agrieta al aplanarla, añade 1 cucharadita de manteca. Son mejores el mismo día; al día siguiente, 10 segundos en el microondas las ablandan. Se congelan horneadas hasta 2 meses."
+  },
+  "en": {
+    "nombre": "Conchas (Mexican sweet buns)",
+    "intro": "Mexico's most famous sweet bread: a soft, fluffy bun with a sugar crust scored like a seashell, vanilla or chocolate.",
+    "ingredientes": [
+      "500 g flour",
+      "10 g instant dry yeast",
+      "1/2 cup sugar",
+      "1 teaspoon salt",
+      "2 eggs",
+      "3/4 cup warm milk",
+      "100 g soft butter",
+      "1 teaspoon vanilla",
+      "1 cup flour for the topping",
+      "1 cup powdered sugar for the topping",
+      "100 g vegetable shortening for the topping",
+      "1 tablespoon cocoa powder for the topping"
+    ],
+    "pasos": [
+      "Mix the flour, yeast, sugar and salt. Add the eggs, milk and vanilla and knead 5 minutes.",
+      "Add the butter in parts and knead 10 more minutes, until the dough is smooth, soft and elastic and stretches into a thin membrane.",
+      "Cover and let double in size somewhere warm, 1 hour 30 minutes.",
+      "For the topping, rub the flour, powdered sugar and shortening with your fingers into a soft paste like modeling clay. Divide in two and add the cocoa to one half.",
+      "Divide the dough into 12 balls of about 75 g, round them under your palm and place on two lined trays, 5 cm apart. Flatten slightly.",
+      "Make 12 balls of topping, flatten them between two sheets of plastic into 9 cm discs and lay one on each bun, pressing lightly. Score the shell lines with a knife without cutting the dough.",
+      "Cover loosely and rest 1 hour, until almost doubled and the topping cracks along the lines.",
+      "Bake at 180 °C for 18 to 20 minutes, until the bottoms are golden; the topping should stay pale. Cool on a rack."
+    ],
+    "notas": "The topping cracks if dry: if it splits when you flatten it, add 1 teaspoon shortening. They are best the same day; the next day, 10 seconds in the microwave softens them. Baked buns freeze up to 2 months."
+  }
+}

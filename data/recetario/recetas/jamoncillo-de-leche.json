@@ -1,0 +1,54 @@
+{
+  "id": "jamoncillo-de-leche",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 16,
+  "prep": 10,
+  "coccion": 60,
+  "reposo": 240,
+  "es": {
+    "nombre": "Jamoncillo de leche con nuez",
+    "intro": "Dulce de leche firme y cremoso, cocido con azúcar y canela hasta poder cortarse en barras, con nuez encima; dulce típico de Puebla y del norte.",
+    "ingredientes": [
+      "2 litros de leche entera",
+      "500 g de azúcar",
+      "1 raja de canela de 10 cm",
+      "1/4 de cucharadita de bicarbonato",
+      "1 cucharadita de vainilla",
+      "1/2 taza de nuez pecana en mitades"
+    ],
+    "pasos": [
+      "Pon la leche, el azúcar, la canela y el bicarbonato en una olla ancha de fondo grueso. Calienta a fuego medio moviendo hasta que hierva; vigila, porque sube de golpe.",
+      "Baja a fuego medio-bajo y cocina 45 a 55 minutos, moviendo cada pocos minutos y sin parar los últimos 15, raspando bien el fondo.",
+      "La mezcla pasa de leche a cajeta clara y luego a una pasta espesa. Está lista cuando se despega en bloque de las paredes y una bolita en agua fría queda firme y se puede amasar.",
+      "Retira del fuego, saca la canela, añade la vainilla y bate con la pala 3 minutos, hasta que pierda el brillo y empiece a espesar más.",
+      "Vierte en un molde de 20 × 20 cm forrado con papel, alisa y presiona las nueces encima.",
+      "Deja enfriar a temperatura ambiente 4 horas, hasta que esté firme, y corta en barras o cuadros."
+    ],
+    "notas": "Batirlo al final es lo que le da la textura arenosa característica; sin batir queda como cajeta espesa. Si queda blando y no se corta, recaliéntalo y cocínalo 5 minutos más. Se conserva 1 semana envuelto en papel encerado."
+  },
+  "en": {
+    "nombre": "Milk fudge with pecans (jamoncillo)",
+    "intro": "A firm, creamy milk sweet cooked with sugar and cinnamon until it can be cut into bars, topped with pecans; typical of Puebla and northern Mexico.",
+    "ingredientes": [
+      "2 liters whole milk",
+      "500 g sugar",
+      "1 cinnamon stick, 10 cm",
+      "1/4 teaspoon baking soda",
+      "1 teaspoon vanilla",
+      "1/2 cup pecan halves"
+    ],
+    "pasos": [
+      "Put the milk, sugar, cinnamon and baking soda in a wide, heavy pot. Heat over medium heat, stirring, until it boils; watch it, as it rises suddenly.",
+      "Lower to medium-low and cook 45 to 55 minutes, stirring every few minutes and constantly for the last 15, scraping the bottom well.",
+      "The mixture goes from milk to light caramel and then to a thick paste. It is ready when it pulls away from the sides in one mass and a small ball dropped in cold water stays firm and can be kneaded.",
+      "Remove from the heat, take out the cinnamon, add the vanilla and beat with the spatula 3 minutes, until it loses its shine and starts to thicken further.",
+      "Pour into a 20 × 20 cm pan lined with paper, smooth it and press the pecans on top.",
+      "Let cool at room temperature 4 hours, until firm, and cut into bars or squares."
+    ],
+    "notas": "Beating at the end gives it the typical slightly grainy texture; without beating it stays like thick cajeta. If it is soft and will not cut, rewarm and cook 5 more minutes. It keeps 1 week wrapped in waxed paper."
+  }
+}

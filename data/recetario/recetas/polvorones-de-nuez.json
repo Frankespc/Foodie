@@ -1,0 +1,56 @@
+{
+  "id": "polvorones-de-nuez",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 24,
+  "prep": 20,
+  "coccion": 15,
+  "reposo": 30,
+  "es": {
+    "nombre": "Polvorones de nuez",
+    "intro": "Galletas redondas que se deshacen en la boca, de mantequilla y nuez pecana, revolcadas en azúcar glass; se les dice también galletas de boda.",
+    "ingredientes": [
+      "225 g de mantequilla suave",
+      "1/2 taza de azúcar glass para la masa",
+      "1 cucharadita de vainilla",
+      "1/4 de cucharadita de sal",
+      "2 tazas de harina",
+      "1 taza de nuez pecana molida fina",
+      "1 taza de azúcar glass para revolcar"
+    ],
+    "pasos": [
+      "Bate la mantequilla con el azúcar glass, la vainilla y la sal 3 minutos, hasta que esté cremosa y clara.",
+      "Añade la harina y la nuez y mezcla con una espátula solo hasta que se forme una masa; no la amases de más o quedan duras.",
+      "Tapa y refrigera 30 minutos, para que se manejen sin pegarse.",
+      "Precalienta el horno a 175 °C. Forma bolitas de 3 cm y acomódalas en una charola con papel, separadas 3 cm.",
+      "Hornea 13 a 15 minutos, hasta que la base esté apenas dorada; la parte de arriba debe quedar clara.",
+      "Deja enfriar 5 minutos y, aún tibias, revuélcalas en azúcar glass. Cuando estén frías, revuélcalas una segunda vez."
+    ],
+    "notas": "Revolcarlas tibias hace que la primera capa se funda y la segunda se pegue mejor. Con almendra o cacahuate en lugar de nuez también quedan muy bien. Se conservan 2 semanas en un frasco hermético."
+  },
+  "en": {
+    "nombre": "Pecan polvorones (Mexican wedding cookies)",
+    "intro": "Round cookies that melt in your mouth, made with butter and pecans and rolled in powdered sugar; also called wedding cookies.",
+    "ingredientes": [
+      "225 g soft butter",
+      "1/2 cup powdered sugar for the dough",
+      "1 teaspoon vanilla",
+      "1/4 teaspoon salt",
+      "2 cups flour",
+      "1 cup finely ground pecans",
+      "1 cup powdered sugar for rolling"
+    ],
+    "pasos": [
+      "Beat the butter with the powdered sugar, vanilla and salt 3 minutes, until creamy and pale.",
+      "Add the flour and pecans and stir with a spatula just until a dough forms; do not overwork it or they turn hard.",
+      "Cover and refrigerate 30 minutes, so it can be shaped without sticking.",
+      "Preheat the oven to 175 °C. Roll into 3 cm balls and place on a lined baking sheet, 3 cm apart.",
+      "Bake 13 to 15 minutes, until the bottoms are barely golden; the tops should stay pale.",
+      "Cool 5 minutes and, while still warm, roll in powdered sugar. Once cool, roll them a second time."
+    ],
+    "notas": "Rolling them warm melts the first coat so the second sticks better. Almonds or peanuts instead of pecans work very well too. They keep 2 weeks in an airtight jar."
+  }
+}

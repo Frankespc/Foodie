@@ -1,0 +1,63 @@
+{
+  "id": "crepas-de-cajeta",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "reposo": 30,
+  "es": {
+    "nombre": "Crepas de cajeta",
+    "intro": "Crepas finas dobladas en cuatro y bañadas en cajeta tibia con nuez; el postre de cafetería clásico de México.",
+    "ingredientes": [
+      "1 taza de harina",
+      "2 huevos",
+      "1 1/4 tazas de leche",
+      "2 cucharadas de mantequilla derretida",
+      "1 cucharada de azúcar",
+      "1 pizca de sal",
+      "1 cucharada de mantequilla para la sartén",
+      "1 taza de cajeta",
+      "2 cucharadas de leche para la cajeta",
+      "1/2 taza de nuez pecana picada"
+    ],
+    "pasos": [
+      "Licúa la harina, los huevos, la leche, la mantequilla derretida, el azúcar y la sal 20 segundos, hasta que no queden grumos. La mezcla debe tener la consistencia de una crema ligera.",
+      "Deja reposar la mezcla 30 minutos en la nevera: así las crepas no se rompen.",
+      "Calienta una sartén antiadherente de 20 cm a fuego medio y úntala con muy poca mantequilla con un papel.",
+      "Vierte 1/4 de taza de mezcla y gira la sartén para cubrir el fondo en una capa fina. Cocina 1 minuto, hasta que las orillas se despeguen y la base tenga manchas doradas; voltéala y cocina 30 segundos. Repite hasta terminar (salen unas 10).",
+      "Calienta la cajeta con la leche en una olla pequeña a fuego bajo 2 minutos, hasta que esté fluida.",
+      "Dobla cada crepa en cuatro, acomoda 2 o 3 por plato, báñalas con la cajeta tibia y espolvorea la nuez. Sirve al momento."
+    ],
+    "notas": "La primera crepa casi siempre sale mal: es normal, sirve para ajustar el fuego. Las crepas se guardan apiladas y envueltas 3 días en la nevera o 2 meses congeladas. Con helado de vainilla encima quedan aún mejor."
+  },
+  "en": {
+    "nombre": "Cajeta crepes",
+    "intro": "Thin crepes folded into quarters and drenched in warm cajeta with pecans; the classic Mexican café dessert.",
+    "ingredientes": [
+      "1 cup flour",
+      "2 eggs",
+      "1 1/4 cups milk",
+      "2 tablespoons melted butter",
+      "1 tablespoon sugar",
+      "1 pinch of salt",
+      "1 tablespoon butter for the pan",
+      "1 cup cajeta",
+      "2 tablespoons milk for the cajeta",
+      "1/2 cup chopped pecans"
+    ],
+    "pasos": [
+      "Blend the flour, eggs, milk, melted butter, sugar and salt for 20 seconds, until there are no lumps. The batter should be like a light cream.",
+      "Rest the batter 30 minutes in the fridge: this keeps the crepes from tearing.",
+      "Heat a 20 cm nonstick skillet over medium heat and wipe it with very little butter on a paper towel.",
+      "Pour in 1/4 cup of batter and swirl the pan to coat the bottom thinly. Cook 1 minute, until the edges lift and the underside has golden spots; flip and cook 30 seconds. Repeat until done (about 10).",
+      "Warm the cajeta with the milk in a small pot over low heat 2 minutes, until runny.",
+      "Fold each crepe into quarters, place 2 or 3 per plate, drizzle with the warm cajeta and sprinkle with pecans. Serve right away."
+    ],
+    "notas": "The first crepe almost always fails: that is normal, it helps you adjust the heat. Crepes keep stacked and wrapped 3 days in the fridge or 2 months frozen. With vanilla ice cream on top they are even better."
+  }
+}

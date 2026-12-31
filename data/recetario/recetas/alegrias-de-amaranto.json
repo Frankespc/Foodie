@@ -1,0 +1,65 @@
+{
+  "id": "alegrias-de-amaranto",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 15,
+  "coccion": 15,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/alegrias-de-amaranto.webp",
+  "foto": {
+    "autor": "Karina Viridiana Pérez Vázquez",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alegr%C3%ADas_amaranto.jpg"
+  },
+  "es": {
+    "nombre": "Alegrías de amaranto",
+    "intro": "Barras crujientes de amaranto reventado unido con miel y piloncillo, con pasas y cacahuates; un dulce de origen prehispánico de Tulyehualco y Morelos.",
+    "ingredientes": [
+      "4 tazas de amaranto reventado",
+      "150 g de piloncillo rallado",
+      "1/2 taza de miel de abeja",
+      "2 cucharadas de agua",
+      "1 cucharadita de jugo de limón",
+      "1/2 taza de pasas",
+      "1/2 taza de cacahuates tostados sin sal",
+      "1/4 de taza de pepitas de calabaza"
+    ],
+    "pasos": [
+      "Forra un molde cuadrado de 20 cm con papel para hornear. Pon el amaranto en un tazón grande.",
+      "Calienta el piloncillo, la miel, el agua y el limón en una olla pequeña a fuego medio, moviendo hasta que el piloncillo se disuelva.",
+      "Deja hervir sin mover 5 a 7 minutos, hasta que el almíbar llegue a punto de bola dura: una gota en un vaso de agua fría forma una bolita firme que conserva su forma al apretarla. Con termómetro, 120 a 125 °C.",
+      "Vierte el almíbar caliente sobre el amaranto y mezcla rápido con una cuchara engrasada hasta cubrir todo. Añade las pasas, el cacahuate y las pepitas.",
+      "Pasa la mezcla al molde y presiona con fuerza con un vaso engrasado o con las manos mojadas, hasta que quede compacta y pareja.",
+      "Deja enfriar 30 minutos, desmolda y corta en 12 barras con un cuchillo grande."
+    ],
+    "notas": "Trabaja rápido: el almíbar endurece en un par de minutos. Si las alegrías se desmoronan, el almíbar no llegó a punto; si quedan duras como piedra o el almíbar se oscurece y huele a quemado, se pasó. Se conservan 2 semanas en un recipiente hermético."
+  },
+  "en": {
+    "nombre": "Amaranth alegrías",
+    "intro": "Crunchy bars of popped amaranth bound with honey and piloncillo, with raisins and peanuts; a sweet of pre-Hispanic origin from Tulyehualco and Morelos.",
+    "ingredientes": [
+      "4 cups popped amaranth",
+      "150 g grated piloncillo",
+      "1/2 cup honey",
+      "2 tablespoons water",
+      "1 teaspoon lime juice",
+      "1/2 cup raisins",
+      "1/2 cup unsalted roasted peanuts",
+      "1/4 cup pumpkin seeds"
+    ],
+    "pasos": [
+      "Line a 20 cm square pan with baking paper. Put the amaranth in a large bowl.",
+      "Heat the piloncillo, honey, water and lime in a small pot over medium heat, stirring until the piloncillo dissolves.",
+      "Boil without stirring 5 to 7 minutes, until the syrup reaches the hard-ball stage: a drop in a glass of cold water forms a firm little ball that holds its shape when squeezed. With a thermometer, 120 to 125 °C.",
+      "Pour the hot syrup over the amaranth and mix quickly with a greased spoon until everything is coated. Add the raisins, peanuts and pumpkin seeds.",
+      "Transfer to the pan and press down hard with a greased glass or wet hands, until compact and even.",
+      "Let cool 30 minutes, unmold and cut into 12 bars with a large knife."
+    ],
+    "notas": "Work fast: the syrup hardens in a couple of minutes. If the bars crumble, the syrup did not reach the right stage; if they are rock hard or the syrup darkens and smells burnt, it went too far. They keep 2 weeks in an airtight container."
+  }
+}

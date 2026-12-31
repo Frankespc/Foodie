@@ -1,0 +1,56 @@
+{
+  "id": "dulces-de-tamarindo",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 20,
+  "prep": 30,
+  "coccion": 15,
+  "reposo": 60,
+  "es": {
+    "nombre": "Dulces de tamarindo con chile",
+    "intro": "Bolitas de pulpa de tamarindo cocida con azúcar, revolcadas en azúcar con chile y sal; agridulces y picantes, el dulce de los puestos de la calle.",
+    "ingredientes": [
+      "400 g de tamarindo con cáscara (o 250 g de pulpa)",
+      "1/2 taza de agua",
+      "1 1/2 tazas de azúcar",
+      "1/2 cucharadita de sal",
+      "1 cucharada de chile en polvo para la mezcla",
+      "1/2 taza de azúcar para revolcar",
+      "1 cucharada de chile en polvo para revolcar",
+      "1/4 de cucharadita de sal para revolcar"
+    ],
+    "pasos": [
+      "Pela los tamarindos y quítales las hebras. Pon la pulpa con semillas en una olla con el agua y cocina a fuego bajo 5 minutos, aplastando, hasta que se ablande.",
+      "Pásala por un colador presionando con una cuchara para separar las semillas y las fibras. Debes obtener unos 250 g de pulpa espesa.",
+      "Regresa la pulpa a la olla con el azúcar, la sal y el chile. Cocina a fuego medio-bajo 8 a 10 minutos, moviendo sin parar, hasta que se despegue del fondo y forme una masa que se pueda bolear.",
+      "Deja que se enfríe 1 hora, hasta que se pueda tocar y esté firme.",
+      "Mezcla el azúcar, el chile y la sal para revolcar. Con las manos ligeramente engrasadas, forma bolitas de 2 cm y revuélcalas en la mezcla."
+    ],
+    "notas": "Si la masa queda pegajosa después de enfriar, cocínala 3 minutos más. Para una versión sin picante, revuélcalas solo en azúcar. Se conservan 1 mes en un frasco hermético; con el tiempo se endurecen un poco."
+  },
+  "en": {
+    "nombre": "Tamarind candies with chile",
+    "intro": "Balls of tamarind pulp cooked with sugar and rolled in sugar with chile and salt; sweet, sour and spicy, the classic street-stand candy.",
+    "ingredientes": [
+      "400 g tamarind pods in their shells (or 250 g pulp)",
+      "1/2 cup water",
+      "1 1/2 cups sugar",
+      "1/2 teaspoon salt",
+      "1 tablespoon chili powder for the mixture",
+      "1/2 cup sugar for rolling",
+      "1 tablespoon chili powder for rolling",
+      "1/4 teaspoon salt for rolling"
+    ],
+    "pasos": [
+      "Shell the tamarinds and remove the strings. Put the pulp with seeds in a pot with the water and cook over low heat 5 minutes, mashing, until soft.",
+      "Press it through a sieve with a spoon to separate the seeds and fibers. You should get about 250 g of thick pulp.",
+      "Return the pulp to the pot with the sugar, salt and chili powder. Cook over medium-low heat 8 to 10 minutes, stirring constantly, until it pulls away from the bottom and forms a mass you can roll.",
+      "Let it cool 1 hour, until you can handle it and it is firm.",
+      "Mix the rolling sugar, chili powder and salt. With lightly oiled hands, roll into 2 cm balls and coat them in the mixture."
+    ],
+    "notas": "If the mass is still sticky after cooling, cook it 3 more minutes. For a mild version, roll them in sugar only. They keep 1 month in an airtight jar; they firm up a little over time."
+  }
+}

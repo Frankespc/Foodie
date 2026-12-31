@@ -1,0 +1,56 @@
+{
+  "id": "paletas-de-fresa-con-crema",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 8,
+  "prep": 15,
+  "coccion": 0,
+  "reposo": 360,
+  "es": {
+    "nombre": "Paletas de fresa con crema",
+    "intro": "Paletas heladas de leche con trozos de fresa, como las de las paleterías michoacanas; cremosas y con mucha fruta.",
+    "ingredientes": [
+      "400 g de fresas",
+      "1/2 taza de azúcar",
+      "1 cucharada de jugo de limón",
+      "1 taza de leche entera",
+      "1 taza de crema para batir",
+      "1/2 lata de leche condensada (200 g)",
+      "1 pizca de sal"
+    ],
+    "pasos": [
+      "Lava, quita el rabito y pica las fresas en cubos de 1 cm. Mezcla la mitad con 1/4 de taza del azúcar y el limón y deja que suelten su jugo 15 minutos.",
+      "Licúa la otra mitad de las fresas con la leche, la crema, la leche condensada, el resto del azúcar y la sal hasta que esté liso. Prueba: debe saber un poco más dulce de lo que quieres, porque al congelar el dulzor se nota menos.",
+      "Reparte las fresas maceradas con su jugo en 8 moldes de paleta y llénalos con la mezcla licuada, dejando 1 cm libre arriba.",
+      "Congela 1 hora, hasta que estén semicongeladas, e inserta los palitos en el centro.",
+      "Congela al menos 5 horas más, hasta que estén firmes.",
+      "Para desmoldar, mete los moldes 15 segundos en agua tibia y jala el palito con suavidad."
+    ],
+    "notas": "Esperar a meter el palito evita que se ladee. Sin moldes, usa vasitos de papel. Con mango, guayaba o nuez se hacen igual. Se conservan 2 semanas congeladas, envueltas en plástico."
+  },
+  "en": {
+    "nombre": "Strawberries and cream ice pops",
+    "intro": "Frozen milk pops with chunks of strawberry, like those from Michoacán-style paleterías; creamy and full of fruit.",
+    "ingredientes": [
+      "400 g strawberries",
+      "1/2 cup sugar",
+      "1 tablespoon lime juice",
+      "1 cup whole milk",
+      "1 cup whipping cream",
+      "1/2 can sweetened condensed milk (200 g)",
+      "1 pinch of salt"
+    ],
+    "pasos": [
+      "Wash, hull and dice the strawberries into 1 cm cubes. Mix half with 1/4 cup of the sugar and the lime and let them release their juice 15 minutes.",
+      "Blend the other half of the strawberries with the milk, cream, condensed milk, the rest of the sugar and the salt until smooth. Taste: it should be a little sweeter than you want, because freezing dulls sweetness.",
+      "Divide the macerated strawberries and their juice among 8 ice pop molds and fill with the blended mixture, leaving 1 cm at the top.",
+      "Freeze 1 hour, until half-frozen, then insert the sticks in the center.",
+      "Freeze at least 5 more hours, until firm.",
+      "To unmold, dip the molds in warm water for 15 seconds and pull the stick gently."
+    ],
+    "notas": "Waiting to insert the stick keeps it straight. Without molds, use paper cups. Mango, guava or pecan versions are made the same way. They keep 2 weeks frozen, wrapped in plastic."
+  }
+}

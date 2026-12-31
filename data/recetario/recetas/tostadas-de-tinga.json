@@ -1,0 +1,82 @@
+{
+  "id": "tostadas-de-tinga",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/tostadas-de-tinga.webp",
+  "foto": {
+    "autor": "Valemvglez",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tostada_de_tinga_de_pollo.jpg"
+  },
+  "es": {
+    "nombre": "Tostadas de tinga de pollo",
+    "intro": "Tostadas crujientes con frijoles refritos, tinga de pollo en salsa de jitomate y chipotle, lechuga, crema y queso; un antojito poblano muy completo.",
+    "ingredientes": [
+      "2 pechugas de pollo con hueso (unos 800 g)",
+      "1 litro de agua",
+      "1 cucharada de sal para el pollo",
+      "4 jitomates",
+      "2 chiles chipotles en adobo",
+      "1 cucharada de adobo de la lata",
+      "1 diente de ajo",
+      "2 cucharadas de aceite",
+      "1 cebolla blanca en rodajas finas",
+      "1/2 cucharadita de orégano seco",
+      "1/2 cucharadita de sal",
+      "12 tostadas de maíz",
+      "1 taza de frijoles refritos",
+      "2 tazas de lechuga picada fina",
+      "1/2 taza de crema",
+      "80 g de queso fresco desmoronado",
+      "1 aguacate"
+    ],
+    "pasos": [
+      "Cuece las pechugas en el agua con la sal a fuego bajo 25 minutos, hasta que no salgan rosadas al cortarlas junto al hueso. Deja que se templen en el caldo y deshébralas fino. Guarda 1/2 taza de caldo.",
+      "Mientras, hierve los jitomates 5 minutos, hasta que la piel se agriete. Licúalos con los chipotles, el adobo, el ajo y el caldo reservado.",
+      "Calienta el aceite en una sartén amplia a fuego medio y cocina la cebolla 6 minutos, hasta que esté suave y transparente, sin dorarse.",
+      "Vierte la salsa, añade el orégano y la sal y cocina 5 minutos, hasta que cambie a un rojo más oscuro.",
+      "Agrega el pollo y cocina 5 minutos más, moviendo, hasta que absorba casi toda la salsa: debe quedar jugoso, sin caldo suelto, para no remojar la tostada.",
+      "Unta cada tostada con una capa delgada de frijoles, pon encima la tinga, la lechuga, la crema, el queso y una rebanada de aguacate. Sirve al momento."
+    ],
+    "notas": "Arma las tostadas en la mesa: con la tinga caliente se ablandan en minutos. Los chipotles pican bastante; empieza con uno y añade más al probar. La tinga se conserva 4 días y se congela bien; sirve también para tacos, tortas y quesadillas."
+  },
+  "en": {
+    "nombre": "Chicken tinga tostadas",
+    "intro": "Crisp tostadas with refried beans, chicken tinga in tomato-chipotle sauce, lettuce, crema and cheese; a hearty Puebla street snack.",
+    "ingredientes": [
+      "2 bone-in chicken breasts (about 800 g)",
+      "1 liter water",
+      "1 tablespoon salt for the chicken",
+      "4 tomatoes",
+      "2 chipotle chiles in adobo",
+      "1 tablespoon adobo sauce from the can",
+      "1 garlic clove",
+      "2 tablespoons oil",
+      "1 white onion, thinly sliced",
+      "1/2 teaspoon dried oregano",
+      "1/2 teaspoon salt",
+      "12 corn tostadas",
+      "1 cup refried beans",
+      "2 cups finely shredded lettuce",
+      "1/2 cup Mexican crema",
+      "80 g queso fresco, crumbled",
+      "1 avocado"
+    ],
+    "pasos": [
+      "Simmer the breasts in the water with the salt over low heat 25 minutes, until no longer pink when cut near the bone. Let them cool in the broth and shred finely. Save 1/2 cup broth.",
+      "Meanwhile, boil the tomatoes 5 minutes, until the skins split. Blend with the chipotles, adobo, garlic and reserved broth.",
+      "Heat the oil in a wide skillet over medium heat and cook the onion 6 minutes, until soft and translucent, without browning.",
+      "Pour in the sauce, add the oregano and salt and cook 5 minutes, until it turns a deeper red.",
+      "Add the chicken and cook 5 more minutes, stirring, until it absorbs almost all the sauce: it should be juicy with no loose liquid, so it does not soak the tostada.",
+      "Spread each tostada with a thin layer of beans, top with tinga, lettuce, crema, cheese and a slice of avocado. Serve right away."
+    ],
+    "notas": "Assemble the tostadas at the table: with hot tinga they soften within minutes. Chipotles are quite hot; start with one and add more to taste. Tinga keeps 4 days and freezes well; it is also great in tacos, tortas and quesadillas."
+  }
+}

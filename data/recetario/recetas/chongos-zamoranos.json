@@ -1,0 +1,62 @@
+{
+  "id": "chongos-zamoranos",
+  "cocina": "mexicana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 120,
+  "reposo": 270,
+  "imagen": "data/recetario/fotos/chongos-zamoranos.webp",
+  "foto": {
+    "autor": "Jessicatena",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chongos.jpg"
+  },
+  "es": {
+    "nombre": "Chongos zamoranos",
+    "intro": "Leche cuajada que se cuece lentamente en almíbar de canela hasta formar trozos tiernos y un jarabe dorado; postre conventual de Zamora, Michoacán.",
+    "ingredientes": [
+      "2 litros de leche entera (no ultrapasteurizada)",
+      "2 pastillas de cuajo o 1/2 cucharadita de cuajo líquido",
+      "1 cucharada de agua fría",
+      "1 1/2 tazas de azúcar",
+      "2 rajas de canela de 10 cm",
+      "1 cucharadita de vainilla"
+    ],
+    "pasos": [
+      "Calienta la leche en una olla ancha de fondo grueso a fuego bajo hasta que esté tibia, a 37 °C: al meter el dedo no se siente ni fría ni caliente. Retira del fuego.",
+      "Disuelve el cuajo en el agua fría y mézclalo con la leche con 3 movimientos suaves. Tapa y deja reposar 30 minutos sin mover, hasta que cuaje como un flan: al inclinar la olla, se separa en bloque de la pared.",
+      "Con un cuchillo largo, corta la cuajada dentro de la olla en cuadros de 5 cm, llegando hasta el fondo.",
+      "Espolvorea el azúcar por encima, sin mover, para que caiga entre los cortes. Clava las rajas de canela entre los cuadros.",
+      "Pon la olla a fuego muy bajo, el mínimo, y cocina 2 horas sin mover ni tapar. El suero debe soltar apenas alguna burbuja; si hierve, los chongos se deshacen.",
+      "Están listos cuando la cuajada está firme y elástica y el suero se ha vuelto un almíbar dorado y algo espeso. Añade la vainilla moviendo la olla en círculos, sin cuchara.",
+      "Deja enfriar en la olla y luego refrigera al menos 4 horas. Sirve frío, con su almíbar y la canela."
+    ],
+    "notas": "La leche ultrapasteurizada no cuaja bien: busca leche pasteurizada normal o bronca hervida y enfriada. El cuajo se vende en farmacias y tiendas de quesería. Se conservan 1 semana en la nevera, siempre cubiertos de almíbar."
+  },
+  "en": {
+    "nombre": "Chongos zamoranos (curds in cinnamon syrup)",
+    "intro": "Curdled milk slowly cooked in cinnamon syrup until it forms tender pieces in a golden syrup; a convent dessert from Zamora, Michoacán.",
+    "ingredientes": [
+      "2 liters whole milk (not UHT)",
+      "2 rennet tablets or 1/2 teaspoon liquid rennet",
+      "1 tablespoon cold water",
+      "1 1/2 cups sugar",
+      "2 cinnamon sticks, 10 cm",
+      "1 teaspoon vanilla"
+    ],
+    "pasos": [
+      "Warm the milk in a wide, heavy pot over low heat until lukewarm, 37 °C: a finger dipped in feels neither cold nor hot. Remove from the heat.",
+      "Dissolve the rennet in the cold water and mix into the milk with 3 gentle strokes. Cover and let stand 30 minutes without moving, until set like a flan: when you tilt the pot, it pulls away from the side in one block.",
+      "With a long knife, cut the curd in the pot into 5 cm squares, reaching the bottom.",
+      "Sprinkle the sugar over the top, without stirring, so it falls between the cuts. Tuck the cinnamon sticks between the squares.",
+      "Set the pot over the lowest possible heat and cook 2 hours without stirring or covering. The whey should barely bubble; if it boils, the curds fall apart.",
+      "They are ready when the curd is firm and springy and the whey has turned into a golden, slightly thick syrup. Add the vanilla by swirling the pot, without a spoon.",
+      "Let cool in the pot, then refrigerate at least 4 hours. Serve cold, with the syrup and cinnamon."
+    ],
+    "notas": "UHT milk does not curdle well: look for regular pasteurized milk, or raw milk boiled and cooled. Rennet is sold in pharmacies and cheesemaking shops. They keep 1 week in the fridge, always covered in syrup."
+  }
+}

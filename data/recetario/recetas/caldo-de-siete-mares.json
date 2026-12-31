@@ -1,0 +1,89 @@
+{
+  "id": "caldo-de-siete-mares",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 45,
+  "imagen": "data/recetario/fotos/caldo-de-siete-mares.webp",
+  "foto": {
+    "autor": "Kent Wang from Austin, TX, USA",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Caldo_de_mariscos.jpg"
+  },
+  "es": {
+    "nombre": "Caldo de siete mares",
+    "intro": "Caldo rojo de chile guajillo con pescado, camarón, pulpo, almejas y jaiba; el caldo de mariscos «levantamuertos» de las costas mexicanas.",
+    "ingredientes": [
+      "2 litros de caldo de pescado o agua",
+      "4 chiles guajillo",
+      "2 chiles de árbol secos",
+      "3 jitomates",
+      "1/2 cebolla blanca",
+      "3 dientes de ajo",
+      "2 cucharadas de aceite",
+      "2 zanahorias en rodajas",
+      "2 papas en cubos de 2 cm",
+      "1 1/2 cucharaditas de sal",
+      "2 hojas de laurel",
+      "1/2 cucharadita de orégano seco",
+      "400 g de filete de pescado blanco en trozos de 4 cm",
+      "300 g de camarón mediano con cáscara",
+      "250 g de pulpo cocido en trozos",
+      "500 g de almejas lavadas",
+      "2 jaibas limpias partidas a la mitad",
+      "1/2 taza de cilantro picado",
+      "1/2 cebolla blanca picada",
+      "4 limones"
+    ],
+    "pasos": [
+      "Quita tallos y semillas a los guajillos y los chiles de árbol. Tuéstalos 15 segundos por lado en un comal y remójalos en 1 taza de caldo caliente 10 minutos.",
+      "Licúa los chiles con su caldo, los jitomates, la media cebolla y el ajo hasta que esté terso. Cuela.",
+      "Calienta el aceite en una olla grande a fuego medio y fríe la salsa 6 minutos, moviendo, hasta que se oscurezca y espese un poco.",
+      "Añade el resto del caldo, la zanahoria, la papa, la sal, el laurel y el orégano. Hierve y cocina a fuego medio 15 minutos, hasta que la papa esté casi tierna.",
+      "Agrega las jaibas y cocina 8 minutos. Luego añade las almejas y el pescado y cocina 4 minutos, sin mover para que el pescado no se deshaga.",
+      "Añade el camarón y el pulpo y cocina 3 minutos, hasta que el camarón esté rosado y las almejas se hayan abierto. Tira las que sigan cerradas.",
+      "Prueba de sal y sirve enseguida en platos hondos, con cilantro, cebolla picada y limón."
+    ],
+    "notas": "El orden importa: cada marisco entra según lo que tarda en cocerse; si todo entra junto, el camarón y el pulpo quedan como hule. Lava las almejas en agua con sal 20 minutos para que suelten la arena. Si no hay jaiba, añade más camarón. Se come el mismo día: recalentado, el marisco se endurece."
+  },
+  "en": {
+    "nombre": "Seven seas soup",
+    "intro": "A red guajillo broth with fish, shrimp, octopus, clams and crab; the restorative seafood soup of Mexico's coasts.",
+    "ingredientes": [
+      "2 liters fish broth or water",
+      "4 guajillo chiles",
+      "2 dried árbol chiles",
+      "3 tomatoes",
+      "1/2 white onion",
+      "3 garlic cloves",
+      "2 tablespoons oil",
+      "2 carrots, sliced",
+      "2 potatoes, in 2 cm cubes",
+      "1 1/2 teaspoons salt",
+      "2 bay leaves",
+      "1/2 teaspoon dried oregano",
+      "400 g white fish fillet, in 4 cm pieces",
+      "300 g medium shell-on shrimp",
+      "250 g cooked octopus, in pieces",
+      "500 g clams, scrubbed",
+      "2 cleaned crabs, halved",
+      "1/2 cup chopped cilantro",
+      "1/2 white onion, chopped",
+      "4 limes"
+    ],
+    "pasos": [
+      "Remove stems and seeds from the guajillo and árbol chiles. Toast them 15 seconds per side on a griddle and soak in 1 cup of hot broth 10 minutes.",
+      "Blend the chiles with their broth, the tomatoes, half onion and garlic until smooth. Strain.",
+      "Heat the oil in a large pot over medium heat and fry the sauce 6 minutes, stirring, until it darkens and thickens slightly.",
+      "Add the rest of the broth, the carrot, potato, salt, bay leaves and oregano. Bring to a boil and cook over medium heat 15 minutes, until the potato is almost tender.",
+      "Add the crabs and cook 8 minutes. Then add the clams and fish and cook 4 minutes, without stirring so the fish does not break up.",
+      "Add the shrimp and octopus and cook 3 minutes, until the shrimp is pink and the clams have opened. Discard any that stay closed.",
+      "Taste for salt and serve right away in deep bowls, with cilantro, chopped onion and lime."
+    ],
+    "notas": "Order matters: each seafood goes in according to how long it takes; added all at once, the shrimp and octopus turn rubbery. Soak the clams in salted water 20 minutes so they release their sand. Without crab, add more shrimp. Eat it the same day: reheated, the seafood toughens."
+  }
+}
