@@ -1,0 +1,71 @@
+{
+  "id": "pan-de-platano",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 10,
+  "prep": 15,
+  "coccion": 60,
+  "reposo": 20,
+  "imagen": "data/recetario/fotos/pan-de-platano.webp",
+  "foto": {
+    "autor": "Shisma",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Banana_bread_slices.jpg"
+  },
+  "es": {
+    "nombre": "Pan de plátano",
+    "intro": "Panqué húmedo y aromático hecho con plátanos muy maduros, mantequilla y canela; la mejor manera de aprovechar los plátanos que se pusieron negros.",
+    "ingredientes": [
+      "3 plátanos muy maduros, con la cáscara casi negra (unos 350 g sin cáscara)",
+      "80 g de mantequilla derretida",
+      "3/4 de taza de azúcar mascabado (150 g)",
+      "1 huevo",
+      "1 cucharadita de vainilla",
+      "1 cucharadita de bicarbonato de sodio",
+      "1/4 de cucharadita de sal",
+      "1/2 cucharadita de canela",
+      "1 1/2 tazas de harina (190 g)",
+      "1/2 taza de nueces picadas (opcional)",
+      "1 cucharadita de mantequilla para el molde"
+    ],
+    "pasos": [
+      "Calienta el horno a 175 °C. Engrasa un molde de panqué de 23 x 13 cm con mantequilla y fórralo con una tira de papel que sobresalga por los lados largos, para desmoldarlo fácil.",
+      "Aplasta los plátanos con un tenedor en un tazón grande hasta tener un puré con algunos trocitos.",
+      "Añade la mantequilla derretida, el azúcar, el huevo y la vainilla, y mezcla bien.",
+      "Espolvorea el bicarbonato, la sal y la canela, mezcla, y añade la harina. Revuelve con una espátula solo hasta que no se vea harina seca; incorpora las nueces. Batir de más lo deja duro y con túneles.",
+      "Vierte en el molde y hornea 55 a 65 minutos, hasta que esté dorado oscuro, se haya agrietado por arriba y un palillo en el centro salga limpio o con migas húmedas, sin masa cruda. Si se dora muy rápido, cúbrelo con aluminio a los 40 minutos.",
+      "Déjalo 10 minutos en el molde, desmóldalo y deja que se enfríe sobre una rejilla al menos 20 minutos antes de rebanar."
+    ],
+    "notas": "Cuanto más negros los plátanos, más dulce y húmedo: si no están maduros, hornéalos con cáscara 15 minutos a 150 °C. Con chispas de chocolate en vez de nueces también queda muy bien. Se conserva 4 días envuelto a temperatura ambiente y 3 meses congelado en rebanadas."
+  },
+  "en": {
+    "nombre": "Banana bread",
+    "intro": "A moist, fragrant loaf made with very ripe bananas, butter and cinnamon; the best use for bananas that turned black.",
+    "ingredientes": [
+      "3 very ripe bananas, skins almost black (about 350 g peeled)",
+      "80 g melted butter",
+      "3/4 cup brown sugar (150 g)",
+      "1 egg",
+      "1 teaspoon vanilla",
+      "1 teaspoon baking soda",
+      "1/4 teaspoon salt",
+      "1/2 teaspoon cinnamon",
+      "1 1/2 cups flour (190 g)",
+      "1/2 cup chopped walnuts (optional)",
+      "1 teaspoon butter for the pan"
+    ],
+    "pasos": [
+      "Heat the oven to 175 °C. Butter a 23 x 13 cm loaf pan and line it with a strip of paper hanging over the long sides, for easy removal.",
+      "Mash the bananas with a fork in a large bowl into a purée with a few small lumps.",
+      "Add the melted butter, sugar, egg and vanilla and mix well.",
+      "Sprinkle in the baking soda, salt and cinnamon, mix, and add the flour. Stir with a spatula just until no dry flour shows; fold in the walnuts. Overmixing makes it tough and tunneled.",
+      "Pour into the pan and bake 55 to 65 minutes, until deep golden, cracked on top and a toothpick in the center comes out clean or with moist crumbs, no raw batter. If it browns too fast, tent with foil at 40 minutes.",
+      "Leave 10 minutes in the pan, lift it out and cool on a rack at least 20 minutes before slicing."
+    ],
+    "notas": "The blacker the bananas, the sweeter and moister: if they are not ripe, bake them in their skins 15 minutes at 150 °C. Chocolate chips instead of walnuts are great too. It keeps 4 days wrapped at room temperature and 3 months frozen in slices."
+  }
+}

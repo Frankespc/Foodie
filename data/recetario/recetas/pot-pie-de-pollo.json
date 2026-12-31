@@ -1,0 +1,79 @@
+{
+  "id": "pot-pie-de-pollo",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 50,
+  "reposo": 10,
+  "imagen": "data/recetario/fotos/pot-pie-de-pollo.webp",
+  "foto": {
+    "autor": "Daderot",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_pot_pie_-_Cambridge,_MA.jpg"
+  },
+  "es": {
+    "nombre": "Pay de pollo (chicken pot pie)",
+    "intro": "Pollo y verduras en una salsa cremosa bajo una tapa de masa hojaldrada y dorada; un clásico reconfortante de la cocina casera estadounidense.",
+    "ingredientes": [
+      "1 lámina de masa hojaldre o masa para pay (unos 250 g)",
+      "600 g de pechuga o muslo de pollo cocido y deshebrado",
+      "60 g de mantequilla",
+      "1 cebolla picada",
+      "2 zanahorias en cubitos",
+      "2 ramas de apio en cubitos",
+      "2 dientes de ajo picados",
+      "1/3 de taza de harina",
+      "2 tazas de caldo de pollo",
+      "3/4 de taza de leche",
+      "1 taza de chícharos",
+      "1 cucharadita de tomillo seco",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "1 huevo batido"
+    ],
+    "pasos": [
+      "Calienta el horno a 200 °C. Saca la masa de la nevera 10 minutos antes para que no se rompa al estirarla.",
+      "Derrite la mantequilla en una sartén honda a fuego medio y cocina la cebolla, la zanahoria y el apio 8 minutos, hasta que estén suaves. Añade el ajo 1 minuto.",
+      "Espolvorea la harina y mueve 2 minutos sin que se dore. Añade el caldo y la leche poco a poco, moviendo para que no se hagan grumos, y cocina 5 minutos, hasta que la salsa espese y cubra la cuchara.",
+      "Agrega el pollo, los chícharos, el tomillo, la sal y la pimienta, y mezcla. Prueba de sal. Vierte el relleno en un refractario de 23 cm o 2 litros: debe quedar espeso, no caldoso.",
+      "Cubre con la masa, recorta el sobrante dejando 2 cm y dobla la orilla hacia dentro, presionándola contra el borde. Píntala con el huevo y haz 4 cortes en el centro para que salga el vapor.",
+      "Hornea 30 a 35 minutos, hasta que la masa esté inflada y bien dorada y el relleno burbujee por los cortes. Deja reposar 10 minutos antes de servir para que la salsa se asiente."
+    ],
+    "notas": "Sirve para aprovechar pollo asado o rostizado. Con masa de pay casera, también por debajo, hornea 10 minutos más. Armado y sin hornear se congela hasta 3 meses; hornéalo sin descongelar a 190 °C 1 hora. Ya horneado se conserva 3 días en la nevera."
+  },
+  "en": {
+    "nombre": "Chicken pot pie",
+    "intro": "Chicken and vegetables in a creamy sauce under a flaky golden crust; a comforting classic of American home cooking.",
+    "ingredientes": [
+      "1 sheet puff pastry or pie crust (about 250 g)",
+      "600 g cooked shredded chicken breast or thigh",
+      "60 g butter",
+      "1 onion, chopped",
+      "2 carrots, diced",
+      "2 celery stalks, diced",
+      "2 garlic cloves, chopped",
+      "1/3 cup flour",
+      "2 cups chicken broth",
+      "3/4 cup milk",
+      "1 cup peas",
+      "1 teaspoon dried thyme",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "1 beaten egg"
+    ],
+    "pasos": [
+      "Heat the oven to 200 °C. Take the pastry out of the fridge 10 minutes ahead so it does not crack when unrolled.",
+      "Melt the butter in a deep skillet over medium heat and cook the onion, carrot and celery 8 minutes, until soft. Add the garlic 1 minute.",
+      "Sprinkle in the flour and stir 2 minutes without browning. Add the broth and milk gradually, stirring so no lumps form, and cook 5 minutes, until the sauce thickens and coats the spoon.",
+      "Add the chicken, peas, thyme, salt and pepper and stir. Taste for salt. Pour the filling into a 23 cm or 2-liter dish: it should be thick, not soupy.",
+      "Cover with the pastry, trim leaving 2 cm and tuck the edge under, pressing it against the rim. Brush with egg and cut 4 slits in the center for steam.",
+      "Bake 30 to 35 minutes, until the pastry is puffed and deep golden and the filling bubbles through the slits. Rest 10 minutes before serving so the sauce sets."
+    ],
+    "notas": "Good for using up roast or rotisserie chicken. With homemade pie crust, also underneath, bake 10 minutes longer. Assembled and unbaked it freezes up to 3 months; bake from frozen at 190 °C 1 hour. Once baked it keeps 3 days in the fridge."
+  }
+}

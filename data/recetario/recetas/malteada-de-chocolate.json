@@ -1,0 +1,61 @@
+{
+  "id": "malteada-de-chocolate",
+  "cocina": "americana",
+  "categoria": "Bebida",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 2,
+  "prep": 5,
+  "coccion": 0,
+  "imagen": "data/recetario/fotos/malteada-de-chocolate.webp",
+  "foto": {
+    "autor": "Famartin",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:2021-10-10_21_00_51_Chocolate_milkshake_with_whipped_cream_at_the_Denny%27s_in_Kailua-Kona,_Hawaii_County,_Hawaii.jpg"
+  },
+  "es": {
+    "nombre": "Malteada de chocolate",
+    "intro": "Helado de vainilla licuado con leche y jarabe de chocolate, espesa y cremosa, con crema batida y una cereza encima; la bebida clásica de las cafeterías americanas.",
+    "ingredientes": [
+      "3 tazas de helado de vainilla (unas 6 bolas)",
+      "3/4 de taza de leche fría",
+      "1/4 de taza de jarabe de chocolate y 2 cucharadas para decorar el vaso",
+      "1 cucharada de cacao en polvo sin azúcar",
+      "1/2 cucharadita de vainilla",
+      "1 taza de crema batida",
+      "2 cerezas en almíbar"
+    ],
+    "pasos": [
+      "Mete los vasos al congelador 10 minutos: así la malteada se mantiene espesa más tiempo.",
+      "Saca el helado 5 minutos antes para que se ablande un poco y se licúe sin necesidad de añadir más leche.",
+      "Decora el interior de los vasos con 2 cucharadas de jarabe de chocolate, dejándolo escurrir por las paredes.",
+      "Licúa el helado, la leche, el resto del jarabe, el cacao y la vainilla a velocidad baja 20 a 30 segundos, solo hasta que esté liso. Licuar de más la calienta y la vuelve líquida.",
+      "Debe quedar tan espesa que cueste sorberla con popote. Si está muy espesa, añade leche de cucharada en cucharada; si está aguada, otra bola de helado.",
+      "Sirve en los vasos fríos con crema batida y una cereza encima. Tómala de inmediato."
+    ],
+    "notas": "Para una malteada auténtica, añade 2 cucharadas de leche malteada en polvo: es lo que le da su nombre y su sabor tostado. Con helado de chocolate en vez de vainilla queda más intensa. Con plátano o fresas licuadas tienes otras versiones."
+  },
+  "en": {
+    "nombre": "Chocolate milkshake",
+    "intro": "Vanilla ice cream blended with milk and chocolate syrup, thick and creamy, with whipped cream and a cherry on top; the classic American diner drink.",
+    "ingredientes": [
+      "3 cups vanilla ice cream (about 6 scoops)",
+      "3/4 cup cold milk",
+      "1/4 cup chocolate syrup plus 2 tablespoons to decorate the glass",
+      "1 tablespoon unsweetened cocoa powder",
+      "1/2 teaspoon vanilla",
+      "1 cup whipped cream",
+      "2 maraschino cherries"
+    ],
+    "pasos": [
+      "Put the glasses in the freezer 10 minutes: this keeps the shake thick longer.",
+      "Take the ice cream out 5 minutes ahead so it softens a little and blends without needing more milk.",
+      "Decorate the inside of the glasses with 2 tablespoons chocolate syrup, letting it drip down the sides.",
+      "Blend the ice cream, milk, the rest of the syrup, cocoa and vanilla on low 20 to 30 seconds, just until smooth. Overblending warms it and makes it runny.",
+      "It should be so thick it is hard to sip through a straw. If too thick, add milk a tablespoon at a time; if thin, another scoop of ice cream.",
+      "Serve in the cold glasses with whipped cream and a cherry on top. Drink at once."
+    ],
+    "notas": "For a true malted shake, add 2 tablespoons malted milk powder: that gives it its name and toasty flavor. Chocolate ice cream instead of vanilla makes it richer. Blended banana or strawberries make other versions."
+  }
+}

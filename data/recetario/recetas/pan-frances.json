@@ -1,0 +1,69 @@
+{
+  "id": "pan-frances",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/pan-frances.webp",
+  "foto": {
+    "autor": "Ocdp",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"
+  },
+  "es": {
+    "nombre": "Pan francés (French toast)",
+    "intro": "Rebanadas gruesas de pan remojadas en leche, huevo, vainilla y canela, doradas en mantequilla y servidas con jarabe de maple y fruta.",
+    "ingredientes": [
+      "8 rebanadas gruesas (2 cm) de pan brioche o pan de caja del día anterior",
+      "4 huevos",
+      "1 taza de leche",
+      "1 cucharada de azúcar",
+      "1 cucharadita de vainilla",
+      "1/2 cucharadita de canela",
+      "1 pizca de sal",
+      "3 cucharadas de mantequilla",
+      "1/2 taza de jarabe de maple",
+      "1 taza de fresas o plátano en rodajas",
+      "1 cucharada de azúcar glas"
+    ],
+    "pasos": [
+      "Usa pan del día anterior: el pan fresco se empapa y se deshace. Si es fresco, deja las rebanadas secar al aire 1 hora o tuéstalas 5 minutos en el horno a 150 °C.",
+      "Bate los huevos, la leche, el azúcar, la vainilla, la canela y la sal en un plato hondo hasta que no se vean hilos de clara.",
+      "Calienta una sartén antiadherente a fuego medio-bajo con 1 cucharada de mantequilla, hasta que deje de hacer espuma.",
+      "Remoja cada rebanada 10 a 15 segundos por lado (20 si es brioche gruesa), hasta que esté húmeda pero no empapada, y escurre el exceso.",
+      "Cocina 2 a 3 minutos por lado, hasta que esté dorada y el centro se sienta firme al presionarlo, no aguado. Añade mantequilla entre tandas y mantén las listas en el horno a 90 °C.",
+      "Sirve con jarabe de maple, fruta y azúcar glas espolvoreada."
+    ],
+    "notas": "Si se dora por fuera y queda crudo dentro, baja el fuego. Con pan brioche o challah queda más suave y rico. Se congela cocido hasta 2 meses y se recalienta en el tostador. Es pariente de las torrejas españolas y mexicanas."
+  },
+  "en": {
+    "nombre": "French toast",
+    "intro": "Thick slices of bread soaked in milk, egg, vanilla and cinnamon, browned in butter and served with maple syrup and fruit.",
+    "ingredientes": [
+      "8 thick slices (2 cm) day-old brioche or sandwich bread",
+      "4 eggs",
+      "1 cup milk",
+      "1 tablespoon sugar",
+      "1 teaspoon vanilla",
+      "1/2 teaspoon cinnamon",
+      "1 pinch of salt",
+      "3 tablespoons butter",
+      "1/2 cup maple syrup",
+      "1 cup strawberries or sliced banana",
+      "1 tablespoon powdered sugar"
+    ],
+    "pasos": [
+      "Use day-old bread: fresh bread gets soggy and falls apart. If fresh, let the slices air-dry 1 hour or toast 5 minutes in a 150 °C oven.",
+      "Whisk the eggs, milk, sugar, vanilla, cinnamon and salt in a shallow dish until no strands of white remain.",
+      "Heat a nonstick skillet over medium-low heat with 1 tablespoon butter, until it stops foaming.",
+      "Soak each slice 10 to 15 seconds per side (20 for thick brioche), until moist but not soggy, and let the excess drip off.",
+      "Cook 2 to 3 minutes per side, until golden and the center feels firm when pressed, not wet. Add butter between batches and keep finished slices in a 90 °C oven.",
+      "Serve with maple syrup, fruit and a dusting of powdered sugar."
+    ],
+    "notas": "If it browns outside and stays raw inside, lower the heat. Brioche or challah makes it softer and richer. It freezes cooked up to 2 months and reheats in the toaster. It is a relative of Spanish and Mexican torrejas."
+  }
+}

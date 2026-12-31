@@ -1,0 +1,81 @@
+{
+  "id": "pot-roast",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 210,
+  "imagen": "data/recetario/fotos/pot-roast.webp",
+  "foto": {
+    "autor": "Mark Miller",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:American_pot_roast_and_parsley_potatoes.jpg"
+  },
+  "es": {
+    "nombre": "Pot roast (asado de olla)",
+    "intro": "Pieza de res dorada y cocida despacio en la olla con caldo, vino, zanahoria, papa y cebolla, hasta que se deshace con un tenedor; la comida del domingo estadounidense.",
+    "ingredientes": [
+      "1.5 kg de pecho o espaldilla de res en una pieza (chuck roast)",
+      "2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "2 cucharadas de aceite",
+      "2 cebollas en cuartos",
+      "4 dientes de ajo",
+      "2 cucharadas de pasta de tomate",
+      "1 taza de vino tinto (o más caldo)",
+      "2 tazas de caldo de res",
+      "1 cucharada de salsa inglesa",
+      "2 ramas de tomillo fresco (o 1 cucharadita seco)",
+      "2 hojas de laurel",
+      "4 zanahorias en trozos de 5 cm",
+      "700 g de papas pequeñas partidas a la mitad",
+      "2 cucharadas de fécula de maíz",
+      "2 cucharadas de agua fría",
+      "2 cucharadas de perejil picado"
+    ],
+    "pasos": [
+      "Calienta el horno a 160 °C. Seca la carne con papel y sazónala por todos lados con la sal y la pimienta.",
+      "Calienta el aceite en una olla de hierro a fuego alto hasta que humee y dora la carne 4 a 5 minutos por lado, sin moverla, hasta que tenga una costra café oscura. Sácala: el dorado da casi todo el sabor.",
+      "Baja a fuego medio y dora la cebolla 4 minutos; añade el ajo y la pasta de tomate y mueve 1 minuto. Vierte el vino y raspa el fondo con una pala hasta despegar todo lo dorado; deja reducir 3 minutos.",
+      "Añade el caldo, la salsa inglesa, el tomillo y el laurel, y regresa la carne: el líquido debe cubrirla hasta la mitad. Tapa y hornea 2 horas.",
+      "Acomoda las zanahorias y las papas alrededor de la carne, tapa y hornea 1 hora a 1 hora y 30 minutos más, hasta que la carne se deshaga al pincharla con un tenedor y las verduras estén suaves.",
+      "Saca la carne y las verduras. Quita la grasa del líquido, llévalo a hervor en la estufa, añade la fécula disuelta en el agua fría y cocina 2 minutos, hasta que espese. Corta la carne en trozos gruesos y sirve con las verduras, la salsa y perejil."
+    ],
+    "notas": "Si la carne está dura, no está pasada sino le falta tiempo: déjala 30 minutos más. En olla de cocción lenta, 8 horas en bajo. En olla exprés, 1 hora y 15 minutos y las verduras 5 minutos al final. Está mejor al día siguiente; se conserva 4 días en la nevera."
+  },
+  "en": {
+    "nombre": "Pot roast",
+    "intro": "A beef roast browned and slowly braised in the pot with broth, wine, carrots, potatoes and onion until it falls apart with a fork; the American Sunday dinner.",
+    "ingredientes": [
+      "1.5 kg beef chuck roast in one piece",
+      "2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "2 tablespoons oil",
+      "2 onions, quartered",
+      "4 garlic cloves",
+      "2 tablespoons tomato paste",
+      "1 cup red wine (or more broth)",
+      "2 cups beef broth",
+      "1 tablespoon Worcestershire sauce",
+      "2 sprigs fresh thyme (or 1 teaspoon dried)",
+      "2 bay leaves",
+      "4 carrots, in 5 cm pieces",
+      "700 g small potatoes, halved",
+      "2 tablespoons cornstarch",
+      "2 tablespoons cold water",
+      "2 tablespoons chopped parsley"
+    ],
+    "pasos": [
+      "Heat the oven to 160 °C. Pat the meat dry and season all over with the salt and pepper.",
+      "Heat the oil in a Dutch oven over high heat until smoking and sear the meat 4 to 5 minutes per side, without moving it, until a dark brown crust forms. Remove: browning gives most of the flavor.",
+      "Lower to medium and brown the onion 4 minutes; add the garlic and tomato paste and stir 1 minute. Pour in the wine and scrape the bottom with a spoon until all the browned bits come loose; reduce 3 minutes.",
+      "Add the broth, Worcestershire, thyme and bay leaves and return the meat: the liquid should come halfway up. Cover and bake 2 hours.",
+      "Arrange the carrots and potatoes around the meat, cover and bake 1 hour to 1 hour 30 minutes more, until the meat falls apart when pierced with a fork and the vegetables are tender.",
+      "Remove the meat and vegetables. Skim the fat off the liquid, bring to a boil on the stove, add the cornstarch dissolved in the cold water and cook 2 minutes, until thickened. Cut the meat into thick pieces and serve with the vegetables, gravy and parsley."
+    ],
+    "notas": "If the meat is tough, it is not overcooked but undercooked: give it 30 more minutes. In a slow cooker, 8 hours on low. In a pressure cooker, 1 hour 15 minutes and the vegetables 5 minutes at the end. It is better the next day; it keeps 4 days in the fridge."
+  }
+}

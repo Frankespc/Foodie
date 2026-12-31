@@ -1,0 +1,71 @@
+{
+  "id": "huevos-benedictinos",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/huevos-benedictinos.webp",
+  "foto": {
+    "autor": "Mark Miller",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Traditional_Eggs_Benedict.jpg"
+  },
+  "es": {
+    "nombre": "Huevos benedictinos",
+    "intro": "Muffin inglés tostado con jamón, huevo pochado y salsa holandesa de mantequilla y limón; el brunch clásico de Nueva York.",
+    "ingredientes": [
+      "3 yemas de huevo",
+      "1 cucharada de jugo de limón",
+      "1 cucharada de agua",
+      "115 g de mantequilla derretida caliente",
+      "1/4 de cucharadita de sal para la salsa",
+      "1 pizca de cayena",
+      "4 muffins ingleses (o pan de molde grueso)",
+      "8 rebanadas de jamón",
+      "1 cucharada de mantequilla para el jamón",
+      "8 huevos muy frescos",
+      "2 cucharadas de vinagre blanco",
+      "1 cucharada de cebollín picado"
+    ],
+    "pasos": [
+      "Para la holandesa, pon las yemas, el limón y el agua en un tazón sobre una olla con agua apenas hirviendo, sin que el tazón toque el agua. Bate 2 a 3 minutos, hasta que espesen y dejen marca al pasar el batidor. Retira del calor.",
+      "Añade la mantequilla caliente en un hilo muy fino, batiendo sin parar, hasta que la salsa esté espesa y brillante. Sazona con la sal y la cayena. Mantenla tibia junto a la estufa, no sobre el fuego: si se calienta de más, se corta.",
+      "Abre los muffins y tuéstalos. Dora el jamón en la mantequilla a fuego medio 1 minuto por lado.",
+      "Calienta 2 litros de agua con el vinagre hasta que haga burbujas pequeñas, sin hervir fuerte. Casca cada huevo en una taza. Remueve el agua para formar un remolino y desliza los huevos de uno en uno en el centro; cocina 3 minutos, hasta que la clara esté cuajada y la yema líquida. Hazlos en tandas de 4.",
+      "Sácalos con una espumadera y sécalos sobre papel de cocina.",
+      "Arma: medio muffin, jamón, huevo y una cucharada generosa de holandesa. Espolvorea cebollín y sirve de inmediato."
+    ],
+    "notas": "Los huevos muy frescos mantienen la clara unida al pochar. Si la holandesa se corta, bate una yema nueva en otro tazón y añade la salsa cortada poco a poco. Los huevos pochados se pueden hacer antes, guardarse en agua fría y recalentarse 30 segundos en agua caliente. Con salmón ahumado se llaman huevos Royale."
+  },
+  "en": {
+    "nombre": "Eggs Benedict",
+    "intro": "Toasted English muffin with ham, a poached egg and buttery lemon hollandaise; the classic New York brunch.",
+    "ingredientes": [
+      "3 egg yolks",
+      "1 tablespoon lemon juice",
+      "1 tablespoon water",
+      "115 g hot melted butter",
+      "1/4 teaspoon salt for the sauce",
+      "1 pinch of cayenne",
+      "4 English muffins (or thick sandwich bread)",
+      "8 slices ham",
+      "1 tablespoon butter for the ham",
+      "8 very fresh eggs",
+      "2 tablespoons white vinegar",
+      "1 tablespoon chopped chives"
+    ],
+    "pasos": [
+      "For the hollandaise, put the yolks, lemon and water in a bowl over a pot of barely simmering water, not touching the water. Whisk 2 to 3 minutes, until thick and the whisk leaves trails. Remove from the heat.",
+      "Add the hot butter in a very thin stream, whisking constantly, until the sauce is thick and glossy. Season with the salt and cayenne. Keep it warm near the stove, not over the heat: overheated, it splits.",
+      "Split and toast the muffins. Brown the ham in the butter over medium heat 1 minute per side.",
+      "Heat 2 liters water with the vinegar until small bubbles form, not a hard boil. Crack each egg into a cup. Swirl the water into a whirlpool and slide the eggs one at a time into the center; cook 3 minutes, until the white is set and the yolk runny. Do batches of 4.",
+      "Lift out with a slotted spoon and blot on paper towels.",
+      "Assemble: half a muffin, ham, egg and a generous spoon of hollandaise. Sprinkle with chives and serve at once."
+    ],
+    "notas": "Very fresh eggs keep the white together when poaching. If the hollandaise splits, whisk a fresh yolk in another bowl and add the split sauce little by little. Poached eggs can be made ahead, kept in cold water and reheated 30 seconds in hot water. With smoked salmon they are called eggs Royale."
+  }
+}

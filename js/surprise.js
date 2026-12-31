@@ -1,9 +1,9 @@
-import { state } from './state.js?v=267';
-import { t } from './i18n.js?v=267';
-import { showToast } from './utils.js?v=267';
-import { loadFoodieRecipe } from './foodie-recipes.js?v=267';
-import { describeAll, weightOf } from './suggest.js?v=267';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=267';
+import { state } from './state.js?v=270';
+import { t } from './i18n.js?v=270';
+import { showToast } from './utils.js?v=270';
+import { loadFoodieRecipe } from './foodie-recipes.js?v=270';
+import { describeAll, weightOf } from './suggest.js?v=270';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=270';
 
 // =========================================================
 // SORPRÉNDEME: elige una receta al instante y sin internet, entre todo el

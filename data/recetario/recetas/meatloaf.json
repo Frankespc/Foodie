@@ -1,0 +1,77 @@
+{
+  "id": "meatloaf",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 65,
+  "reposo": 10,
+  "imagen": "data/recetario/fotos/meatloaf.webp",
+  "foto": {
+    "autor": "Renee Comet (photographer)",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:MeatloafWithSauce.jpg"
+  },
+  "es": {
+    "nombre": "Pastel de carne (meatloaf)",
+    "intro": "Carne molida mezclada con pan remojado en leche, huevo, cebolla y especias, horneada en molde y glaseada con cátsup; la comida casera estadounidense por excelencia.",
+    "ingredientes": [
+      "2 rebanadas de pan de caja sin orillas",
+      "1/2 taza de leche",
+      "1 cucharada de aceite",
+      "1 cebolla picada fina",
+      "2 dientes de ajo picados",
+      "800 g de carne molida de res (o mitad cerdo)",
+      "2 huevos",
+      "1 cucharada de salsa inglesa",
+      "1 cucharadita de tomillo seco",
+      "1 1/2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "1/2 taza de cátsup",
+      "2 cucharadas de azúcar mascabado",
+      "1 cucharada de vinagre de manzana"
+    ],
+    "pasos": [
+      "Calienta el horno a 180 °C. Desmenuza el pan en un tazón grande, cúbrelo con la leche y déjalo 5 minutos hasta que se ablande: es lo que mantiene el pastel jugoso.",
+      "Calienta el aceite en una sartén a fuego medio y cocina la cebolla 6 minutos, hasta que esté suave y transparente; añade el ajo 1 minuto y deja que se enfríe un poco.",
+      "Añade al pan la carne, los huevos, la cebolla, la salsa inglesa, el tomillo, la sal y la pimienta. Mezcla con las manos solo hasta que se integre: si amasas de más, queda compacto y duro.",
+      "Forma una barra de unos 23 x 12 cm sobre una charola forrada con papel (así se dora por los lados) o presiónala sin apretar en un molde de panqué.",
+      "Mezcla la cátsup, el azúcar y el vinagre y unta la mitad sobre la carne. Hornea 45 minutos, unta el resto del glaseado y hornea 15 a 20 minutos más, hasta que el centro llegue a 71 °C o el jugo que suelta salga claro.",
+      "Déjalo reposar 10 minutos antes de rebanar para que no se desmorone. Sirve con puré de papa y ejotes."
+    ],
+    "notas": "Para probar la sazón antes de hornear, fríe una cucharadita de la mezcla. Las sobras son el mejor sándwich del día siguiente. Se conserva 4 días en la nevera y se congela crudo o cocido hasta 3 meses."
+  },
+  "en": {
+    "nombre": "Meatloaf",
+    "intro": "Ground beef mixed with milk-soaked bread, egg, onion and seasonings, baked and glazed with ketchup; the quintessential American home dinner.",
+    "ingredientes": [
+      "2 slices sandwich bread, crusts removed",
+      "1/2 cup milk",
+      "1 tablespoon oil",
+      "1 onion, finely chopped",
+      "2 garlic cloves, chopped",
+      "800 g ground beef (or half pork)",
+      "2 eggs",
+      "1 tablespoon Worcestershire sauce",
+      "1 teaspoon dried thyme",
+      "1 1/2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "1/2 cup ketchup",
+      "2 tablespoons brown sugar",
+      "1 tablespoon apple cider vinegar"
+    ],
+    "pasos": [
+      "Heat the oven to 180 °C. Crumble the bread into a large bowl, cover with the milk and leave 5 minutes to soften: this is what keeps the loaf juicy.",
+      "Heat the oil in a skillet over medium heat and cook the onion 6 minutes, until soft and translucent; add the garlic 1 minute and let it cool slightly.",
+      "Add the meat, eggs, onion, Worcestershire, thyme, salt and pepper to the bread. Mix with your hands just until combined: overworked, it turns dense and tough.",
+      "Shape into a loaf about 23 x 12 cm on a lined tray (so the sides brown) or press loosely into a loaf pan.",
+      "Mix the ketchup, sugar and vinegar and spread half over the meat. Bake 45 minutes, spread the rest of the glaze and bake 15 to 20 more minutes, until the center reaches 71 °C or the juices run clear.",
+      "Rest 10 minutes before slicing so it does not crumble. Serve with mashed potatoes and green beans."
+    ],
+    "notas": "To check the seasoning before baking, fry a teaspoon of the mixture. Leftovers make the best sandwich the next day. It keeps 4 days in the fridge and freezes raw or cooked up to 3 months."
+  }
+}

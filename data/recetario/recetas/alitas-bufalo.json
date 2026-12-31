@@ -1,0 +1,74 @@
+{
+  "id": "alitas-bufalo",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 50,
+  "imagen": "data/recetario/fotos/alitas-bufalo.webp",
+  "foto": {
+    "autor": "Clotee Pridgen Allochuku",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Buffalo_wings-01.jpg"
+  },
+  "es": {
+    "nombre": "Alitas búfalo",
+    "intro": "Alitas de pollo horneadas hasta quedar crujientes y bañadas en salsa picante con mantequilla, con apio y aderezo de queso azul; nacidas en Buffalo, Nueva York.",
+    "ingredientes": [
+      "1.2 kg de alitas de pollo separadas en piezas",
+      "1 cucharada de polvo para hornear (no bicarbonato)",
+      "1 cucharadita de sal",
+      "1/2 taza de salsa picante tipo Louisiana",
+      "60 g de mantequilla",
+      "1 cucharada de miel",
+      "1 cucharadita de vinagre blanco",
+      "1/2 taza de mayonesa",
+      "1/4 de taza de crema ácida",
+      "50 g de queso azul desmoronado",
+      "1 cucharadita de jugo de limón",
+      "4 ramas de apio en bastones",
+      "2 zanahorias en bastones"
+    ],
+    "pasos": [
+      "Seca muy bien las alitas con papel. Mézclalas en un tazón con el polvo para hornear y la sal hasta que estén cubiertas con una capa fina: el polvo seca la piel y la hace crujiente sin freír.",
+      "Acomódalas sobre una rejilla encima de una charola forrada con aluminio, sin que se toquen. Si tienes tiempo, refrigéralas así, sin tapar, 1 hora o toda la noche.",
+      "Hornea en la parte baja del horno a 120 °C 30 minutos, para que se derrita la grasa. Sube a 220 °C, pásalas a la parte alta y hornea 40 a 50 minutos más, volteándolas a la mitad, hasta que estén doradas y la piel crujiente.",
+      "Mientras, derrite la mantequilla a fuego bajo con la salsa picante, la miel y el vinagre, batiendo hasta que se vea uniforme; no la dejes hervir.",
+      "Para el aderezo, mezcla la mayonesa, la crema ácida, el queso azul y el limón, aplastando un poco el queso.",
+      "Pon las alitas calientes en un tazón grande, vierte la salsa y mézclalas hasta cubrirlas. Sirve enseguida con el apio, la zanahoria y el aderezo."
+    ],
+    "notas": "Usa polvo para hornear sin aluminio: el bicarbonato da sabor metálico. Para más picantes, añade 1/4 de cucharadita de cayena a la salsa. En freidora de aire, 25 minutos a 200 °C, volteándolas a la mitad. Báñalas justo antes de servir o se ablandan."
+  },
+  "en": {
+    "nombre": "Buffalo wings",
+    "intro": "Chicken wings baked until crisp and tossed in buttery hot sauce, with celery and blue cheese dressing; born in Buffalo, New York.",
+    "ingredientes": [
+      "1.2 kg chicken wings, split into pieces",
+      "1 tablespoon baking powder (not baking soda)",
+      "1 teaspoon salt",
+      "1/2 cup Louisiana-style hot sauce",
+      "60 g butter",
+      "1 tablespoon honey",
+      "1 teaspoon white vinegar",
+      "1/2 cup mayonnaise",
+      "1/4 cup sour cream",
+      "50 g blue cheese, crumbled",
+      "1 teaspoon lemon juice",
+      "4 celery stalks, in sticks",
+      "2 carrots, in sticks"
+    ],
+    "pasos": [
+      "Pat the wings very dry. Toss in a bowl with the baking powder and salt until thinly coated: the powder dries the skin and makes it crisp without frying.",
+      "Arrange on a rack over a foil-lined tray, not touching. If you have time, refrigerate them like this, uncovered, 1 hour or overnight.",
+      "Bake on the lower rack at 120 °C 30 minutes, to render the fat. Raise to 220 °C, move to the upper rack and bake 40 to 50 more minutes, turning halfway, until golden and the skin is crisp.",
+      "Meanwhile, melt the butter over low heat with the hot sauce, honey and vinegar, whisking until smooth; do not let it boil.",
+      "For the dressing, mix the mayonnaise, sour cream, blue cheese and lemon, crushing the cheese a little.",
+      "Put the hot wings in a large bowl, pour over the sauce and toss to coat. Serve at once with the celery, carrot and dressing."
+    ],
+    "notas": "Use aluminum-free baking powder: baking soda tastes metallic. For hotter wings, add 1/4 teaspoon cayenne to the sauce. In an air fryer, 25 minutes at 200 °C, turning halfway. Toss just before serving or they soften."
+  }
+}

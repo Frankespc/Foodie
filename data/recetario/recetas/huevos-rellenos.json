@@ -1,0 +1,63 @@
+{
+  "id": "huevos-rellenos",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 12,
+  "imagen": "data/recetario/fotos/huevos-rellenos.webp",
+  "foto": {
+    "autor": "Marshall Astor from San Pedro, United States",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Deviled_Eggs_-_3-23-08.jpg"
+  },
+  "es": {
+    "nombre": "Huevos rellenos (deviled eggs)",
+    "intro": "Mitades de huevo cocido rellenas con la yema batida con mayonesa, mostaza y un toque de vinagre, espolvoreadas con páprika; el bocadillo de las fiestas y reuniones en Estados Unidos.",
+    "ingredientes": [
+      "6 huevos",
+      "3 cucharadas de mayonesa",
+      "1 cucharadita de mostaza",
+      "1 cucharadita de vinagre blanco o jugo de pepinillos",
+      "1/4 de cucharadita de sal",
+      "1 pizca de pimienta",
+      "1/2 cucharadita de páprika",
+      "1 cucharada de cebollín picado"
+    ],
+    "pasos": [
+      "Pon los huevos en una olla con agua fría que los cubra 2 cm. Cuando hierva, apaga, tapa y deja 11 minutos: así la yema queda amarilla, sin el aro verde de la cocción de más.",
+      "Pásalos a agua con hielo 10 minutos. Golpéalos por todos lados y pélalos bajo el chorro de agua; los huevos de unos días se pelan mejor que los muy frescos.",
+      "Córtalos a lo largo con un cuchillo mojado y saca las yemas a un tazón.",
+      "Machaca las yemas con un tenedor hasta que no queden grumos y mezcla con la mayonesa, la mostaza, el vinagre, la sal y la pimienta hasta tener una crema lisa. Prueba y ajusta.",
+      "Rellena las claras con una cuchara o con una manga pastelera (o una bolsa con una esquina cortada) para que queden altas y bonitas.",
+      "Espolvorea la páprika y el cebollín, y refrigera hasta servir."
+    ],
+    "notas": "Pon una rodaja fina de clara bajo cada mitad o sírvelas en una cama de lechuga para que no rueden. Con tocino picado o un poco de chipotle en el relleno quedan muy bien. Se conservan 2 días en la nevera tapadas; se pueden preparar las claras y el relleno por separado y rellenar justo antes."
+  },
+  "en": {
+    "nombre": "Deviled eggs",
+    "intro": "Boiled egg halves filled with the yolk whipped with mayonnaise, mustard and a touch of vinegar, dusted with paprika; the party and potluck bite in the United States.",
+    "ingredientes": [
+      "6 eggs",
+      "3 tablespoons mayonnaise",
+      "1 teaspoon mustard",
+      "1 teaspoon white vinegar or pickle juice",
+      "1/4 teaspoon salt",
+      "1 pinch of pepper",
+      "1/2 teaspoon paprika",
+      "1 tablespoon chopped chives"
+    ],
+    "pasos": [
+      "Put the eggs in a pot with cold water covering them by 2 cm. When it boils, turn off, cover and leave 11 minutes: this keeps the yolk yellow, without the green ring of overcooking.",
+      "Move them to ice water 10 minutes. Tap all over and peel under running water; eggs a few days old peel more easily than very fresh ones.",
+      "Halve lengthwise with a wet knife and scoop the yolks into a bowl.",
+      "Mash the yolks with a fork until no lumps remain and mix with the mayonnaise, mustard, vinegar, salt and pepper into a smooth cream. Taste and adjust.",
+      "Fill the whites with a spoon or a piping bag (or a bag with a corner snipped) so they stand tall and pretty.",
+      "Sprinkle with paprika and chives and refrigerate until serving."
+    ],
+    "notas": "Set a thin slice of white under each half or serve them on lettuce so they do not roll. Chopped bacon or a little chipotle in the filling is great. They keep 2 days in the fridge covered; you can prep the whites and filling separately and fill just before serving."
+  }
+}

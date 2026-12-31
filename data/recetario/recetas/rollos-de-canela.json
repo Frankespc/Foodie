@@ -1,0 +1,79 @@
+{
+  "id": "rollos-de-canela",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "desayuno",
+    "snack"
+  ],
+  "porciones": 12,
+  "prep": 40,
+  "coccion": 25,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/rollos-de-canela.webp",
+  "foto": {
+    "autor": "Pannet",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Homemade_Cinnamon_rolls_01.jpg"
+  },
+  "es": {
+    "nombre": "Rollos de canela",
+    "intro": "Rollos de masa suave de levadura con relleno de mantequilla, azúcar mascabado y canela, cubiertos con glaseado de queso crema; el desayuno dulce de fin de semana.",
+    "ingredientes": [
+      "1 taza de leche tibia (40 °C)",
+      "2 1/4 cucharaditas de levadura seca (1 sobre de 7 g)",
+      "1/4 de taza de azúcar",
+      "2 huevos a temperatura ambiente",
+      "80 g de mantequilla derretida",
+      "4 tazas de harina (500 g)",
+      "1 cucharadita de sal",
+      "115 g de mantequilla muy suave para el relleno",
+      "1 taza de azúcar mascabado (200 g)",
+      "2 cucharadas de canela",
+      "115 g de queso crema a temperatura ambiente",
+      "60 g de mantequilla suave para el glaseado",
+      "1 1/2 tazas de azúcar glas",
+      "1 cucharadita de vainilla",
+      "1 cucharada de leche para el glaseado"
+    ],
+    "pasos": [
+      "Mezcla la leche tibia, la levadura y 1 cucharada del azúcar y deja 10 minutos, hasta que haga espuma; si no la hace, la levadura no sirve. Añade el resto del azúcar, los huevos y la mantequilla derretida.",
+      "Agrega la harina y la sal y amasa 8 a 10 minutos, hasta que la masa esté lisa, elástica y apenas pegajosa; al estirar un trozo debe formar una membrana fina sin romperse. Ponla en un tazón engrasado, tapa y deja que doble su tamaño, 1 hora a 1 hora y 30 minutos, en un lugar tibio.",
+      "Mezcla el azúcar mascabado con la canela. Estira la masa en un rectángulo de 40 x 30 cm, úntala con la mantequilla suave hasta las orillas y cúbrela con el azúcar con canela, dejando libre 2 cm de un lado largo.",
+      "Enróllala apretada desde el lado largo cubierto y pellizca la orilla para sellar. Corta en 12 rollos con hilo dental pasado por debajo y cruzado arriba: el cuchillo los aplasta.",
+      "Acomódalos en un molde engrasado de 23 x 33 cm, tapa y deja que se inflen y se toquen entre sí, 30 a 45 minutos. Calienta el horno a 180 °C y hornea 22 a 25 minutos, hasta que estén dorados y el centro llegue a 88 °C.",
+      "Bate el queso crema, la mantequilla, el azúcar glas, la vainilla y la leche hasta que esté liso. Unta el glaseado sobre los rollos tibios (no calientes) para que se derrita un poco y penetre."
+    ],
+    "notas": "Para tenerlos recién hechos en el desayuno, arma los rollos la noche anterior, tápalos y refrigéralos; por la mañana déjalos 1 hora a temperatura ambiente y hornea. Se conservan 3 días tapados; recaliéntalos 15 segundos en el microondas. Sin glaseado se congelan 2 meses."
+  },
+  "en": {
+    "nombre": "Cinnamon rolls",
+    "intro": "Soft yeast dough rolls filled with butter, brown sugar and cinnamon, topped with cream cheese frosting; the sweet weekend breakfast.",
+    "ingredientes": [
+      "1 cup warm milk (40 °C)",
+      "2 1/4 teaspoons active dry yeast (1 packet, 7 g)",
+      "1/4 cup sugar",
+      "2 eggs at room temperature",
+      "80 g melted butter",
+      "4 cups flour (500 g)",
+      "1 teaspoon salt",
+      "115 g very soft butter for the filling",
+      "1 cup brown sugar (200 g)",
+      "2 tablespoons cinnamon",
+      "115 g cream cheese at room temperature",
+      "60 g soft butter for the frosting",
+      "1 1/2 cups powdered sugar",
+      "1 teaspoon vanilla",
+      "1 tablespoon milk for the frosting"
+    ],
+    "pasos": [
+      "Mix the warm milk, yeast and 1 tablespoon of the sugar and leave 10 minutes, until foamy; if it does not foam, the yeast is dead. Add the rest of the sugar, the eggs and melted butter.",
+      "Add the flour and salt and knead 8 to 10 minutes, until the dough is smooth, elastic and barely sticky; a stretched piece should form a thin membrane without tearing. Put in a greased bowl, cover and let it double, 1 hour to 1 hour 30 minutes, somewhere warm.",
+      "Mix the brown sugar with the cinnamon. Roll the dough into a 40 x 30 cm rectangle, spread with the soft butter to the edges and cover with the cinnamon sugar, leaving 2 cm clear along one long side.",
+      "Roll it tightly from the covered long side and pinch the seam to seal. Cut into 12 rolls with dental floss slid underneath and crossed on top: a knife squashes them.",
+      "Arrange in a greased 23 x 33 cm pan, cover and let them puff and touch each other, 30 to 45 minutes. Heat the oven to 180 °C and bake 22 to 25 minutes, until golden and the center reaches 88 °C.",
+      "Beat the cream cheese, butter, powdered sugar, vanilla and milk until smooth. Spread the frosting on the warm (not hot) rolls so it melts a little and sinks in."
+    ],
+    "notas": "To have them fresh for breakfast, shape the rolls the night before, cover and refrigerate; in the morning leave them 1 hour at room temperature and bake. They keep 3 days covered; reheat 15 seconds in the microwave. Unfrosted, they freeze 2 months."
+  }
+}

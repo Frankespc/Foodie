@@ -1,0 +1,62 @@
+{
+  "id": "sandwich-blt",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 2,
+  "prep": 10,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/sandwich-blt.webp",
+  "foto": {
+    "autor": "jeffreyw",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mmm..._BLT_for_me!_(5487341380).jpg"
+  },
+  "es": {
+    "nombre": "Sándwich BLT",
+    "intro": "Tocino crujiente, lechuga y jitomate maduro con mayonesa en pan tostado; tres ingredientes que forman uno de los sándwiches más queridos de Estados Unidos.",
+    "ingredientes": [
+      "8 rebanadas de tocino grueso",
+      "4 rebanadas de pan de caja o de masa madre",
+      "3 cucharadas de mayonesa",
+      "1 jitomate grande muy maduro en rodajas de 1 cm",
+      "1/4 de cucharadita de sal para el jitomate",
+      "1 pizca de pimienta negra",
+      "4 hojas de lechuga orejona o iceberg"
+    ],
+    "pasos": [
+      "Pon el tocino en una sartén fría y caliéntala a fuego medio. Cocínalo 8 a 10 minutos, volteándolo cada 2 minutos, hasta que esté dorado parejo y crujiente. Escúrrelo sobre papel.",
+      "Sazona las rodajas de jitomate con la sal y la pimienta y déjalas 5 minutos sobre papel para que suelten agua: así no humedecen el pan.",
+      "Tuesta el pan hasta que esté dorado y firme.",
+      "Lava y seca muy bien la lechuga.",
+      "Unta la mayonesa en una cara de cada rebanada. Sobre dos rebanadas, pon la lechuga, el jitomate y 4 tiras de tocino cada una, partidas a la mitad para cubrir todo el pan.",
+      "Tapa con las otras rebanadas, presiona un poco y corta en diagonal. Sirve de inmediato."
+    ],
+    "notas": "Es un sándwich de temporada: con jitomate maduro y de verano sabe a otra cosa. Con aguacate se convierte en BLAT. El tocino al horno queda plano y parejo: 200 °C sobre rejilla, 15 a 18 minutos."
+  },
+  "en": {
+    "nombre": "BLT sandwich",
+    "intro": "Crisp bacon, lettuce and ripe tomato with mayonnaise on toast; three ingredients that make one of America's best-loved sandwiches.",
+    "ingredientes": [
+      "8 slices thick-cut bacon",
+      "4 slices sandwich or sourdough bread",
+      "3 tablespoons mayonnaise",
+      "1 large very ripe tomato, in 1 cm slices",
+      "1/4 teaspoon salt for the tomato",
+      "1 pinch of black pepper",
+      "4 leaves romaine or iceberg lettuce"
+    ],
+    "pasos": [
+      "Put the bacon in a cold skillet and heat over medium heat. Cook 8 to 10 minutes, turning every 2 minutes, until evenly golden and crisp. Drain on paper.",
+      "Season the tomato slices with the salt and pepper and leave 5 minutes on paper so they release water: this way they do not soak the bread.",
+      "Toast the bread until golden and firm.",
+      "Wash and dry the lettuce very well.",
+      "Spread mayonnaise on one side of each slice. On two slices, layer the lettuce, tomato and 4 strips of bacon each, halved to cover the whole bread.",
+      "Top with the other slices, press gently and cut diagonally. Serve at once."
+    ],
+    "notas": "It is a seasonal sandwich: with ripe summer tomatoes it tastes like something else. Add avocado and it becomes a BLAT. Oven bacon comes out flat and even: 200 °C on a rack, 15 to 18 minutes."
+  }
+}

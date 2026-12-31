@@ -10,10 +10,10 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=267';
-import { getForms } from './measures.js?v=267';
+import { normalizeText } from './utils.js?v=270';
+import { getForms } from './measures.js?v=270';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=267', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=270', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.

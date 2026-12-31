@@ -1,0 +1,82 @@
+{
+  "id": "sloppy-joes",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/sloppy-joes.webp",
+  "foto": {
+    "autor": "jeffreyw",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mmm..._sloppy_joe_with_pickled_peppers_(5768490835).jpg"
+  },
+  "es": {
+    "nombre": "Sloppy joes",
+    "intro": "Carne molida guisada en una salsa dulce y ácida de tomate, servida en pan de hamburguesa; la cena rápida de las familias estadounidenses.",
+    "ingredientes": [
+      "1 cucharada de aceite",
+      "1 cebolla picada fina",
+      "1 pimiento verde picado fino",
+      "2 dientes de ajo picados",
+      "700 g de carne molida de res",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1 taza de salsa de tomate (puré)",
+      "1/3 de taza de cátsup",
+      "1 cucharada de azúcar mascabado",
+      "1 cucharada de salsa inglesa",
+      "1 cucharadita de mostaza",
+      "1 cucharadita de vinagre de manzana",
+      "1/2 cucharadita de chile en polvo",
+      "1/4 de taza de agua",
+      "6 panes para hamburguesa",
+      "1 cucharada de mantequilla"
+    ],
+    "pasos": [
+      "Calienta el aceite en una sartén amplia a fuego medio y cocina la cebolla y el pimiento 5 a 6 minutos, hasta que estén suaves. Añade el ajo 1 minuto.",
+      "Sube a fuego medio-alto, añade la carne, la sal y la pimienta, y cocina 6 a 8 minutos, deshaciéndola bien con la pala, hasta que se dore y no quede rosa. Retira el exceso de grasa con una cuchara.",
+      "Agrega la salsa de tomate, la cátsup, el azúcar, la salsa inglesa, la mostaza, el vinagre, el chile en polvo y el agua, y mezcla.",
+      "Cocina a fuego bajo 10 a 15 minutos, moviendo de vez en cuando, hasta que la salsa espese y se adhiera a la carne: debe quedar jugosa pero no caldosa. Prueba y ajusta: más azúcar si está ácida, más vinagre si está dulce.",
+      "Unta los panes con mantequilla y tuéstalos en un comal 1 minuto, hasta que estén dorados: el pan tostado no se deshace con la salsa.",
+      "Sirve una porción generosa de carne en cada pan, con pepinillos y papas fritas o ensalada de col al lado."
+    ],
+    "notas": "Se llaman «descuidados» porque escurren: sírvelos con servilletas. La carne se conserva 4 días en la nevera y 3 meses congelada, y sirve también sobre papas al horno o arroz."
+  },
+  "en": {
+    "nombre": "Sloppy joes",
+    "intro": "Ground beef simmered in a sweet and tangy tomato sauce, served on hamburger buns; the quick dinner of American families.",
+    "ingredientes": [
+      "1 tablespoon oil",
+      "1 onion, finely chopped",
+      "1 green bell pepper, finely chopped",
+      "2 garlic cloves, chopped",
+      "700 g ground beef",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1 cup tomato sauce (purée)",
+      "1/3 cup ketchup",
+      "1 tablespoon brown sugar",
+      "1 tablespoon Worcestershire sauce",
+      "1 teaspoon mustard",
+      "1 teaspoon apple cider vinegar",
+      "1/2 teaspoon chili powder",
+      "1/4 cup water",
+      "6 hamburger buns",
+      "1 tablespoon butter"
+    ],
+    "pasos": [
+      "Heat the oil in a wide skillet over medium heat and cook the onion and pepper 5 to 6 minutes, until soft. Add the garlic 1 minute.",
+      "Raise to medium-high, add the beef, salt and pepper and cook 6 to 8 minutes, breaking it up well, until browned and no pink remains. Spoon off excess fat.",
+      "Add the tomato sauce, ketchup, sugar, Worcestershire, mustard, vinegar, chili powder and water and stir.",
+      "Simmer over low heat 10 to 15 minutes, stirring now and then, until the sauce thickens and clings to the meat: juicy but not soupy. Taste and adjust: more sugar if sour, more vinegar if sweet.",
+      "Butter the buns and toast on a griddle 1 minute, until golden: toasted buns hold up to the sauce.",
+      "Spoon a generous portion of meat onto each bun and serve with pickles and fries or coleslaw."
+    ],
+    "notas": "They are called \"sloppy\" because they drip: serve with napkins. The meat keeps 4 days in the fridge and 3 months frozen, and is also good over baked potatoes or rice."
+  }
+}

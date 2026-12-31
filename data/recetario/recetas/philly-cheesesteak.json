@@ -1,0 +1,68 @@
+{
+  "id": "philly-cheesesteak",
+  "cocina": "americana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/philly-cheesesteak.webp",
+  "foto": {
+    "autor": "JoshBerglund19",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Philly_Cheesesteak_-_5449870218.jpg"
+  },
+  "es": {
+    "nombre": "Philly cheesesteak",
+    "intro": "Pan largo relleno de bistec en láminas finísimas salteado con cebolla y pimiento, cubierto de queso derretido; el sándwich de Filadelfia.",
+    "ingredientes": [
+      "700 g de rib eye o sirloin de res",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "3 cucharadas de aceite",
+      "2 cebollas en plumas finas",
+      "1 pimiento verde en tiras finas",
+      "200 g de champiñones en láminas (opcional)",
+      "8 rebanadas de queso provolone",
+      "4 panes largos tipo baguette suave o bolillo largo",
+      "2 cucharadas de mantequilla"
+    ],
+    "pasos": [
+      "Envuelve la carne en plástico y congélala 45 minutos, hasta que esté firme pero no dura: así se puede rebanar en láminas finísimas de 2 mm. Rebánala contra la fibra.",
+      "Calienta 1 cucharada de aceite en una sartén grande o plancha a fuego medio y cocina la cebolla 10 minutos, hasta que esté suave y dorada. Añade el pimiento y los champiñones y cocina 5 minutos más. Saca las verduras.",
+      "Abre los panes por un lado sin separarlos, úntalos con mantequilla y tuéstalos en la sartén 1 minuto, hasta que estén dorados por dentro.",
+      "Sube el fuego al máximo con el resto del aceite. Extiende la carne en una sola capa (en dos tandas), sazona con la sal y la pimienta, y cocina 1 a 2 minutos, picándola con dos espátulas, solo hasta que pierda el color rosado. Si la cocinas más, se seca.",
+      "Regresa las verduras, mezcla, divide en 4 montones del largo del pan y pon 2 rebanadas de queso sobre cada uno. Tapa 1 minuto, hasta que el queso se derrita.",
+      "Pon el pan abierto boca abajo sobre cada montón, desliza la espátula por debajo y voltea todo de una vez para que el relleno quede dentro. Sirve caliente."
+    ],
+    "notas": "En Filadelfia se pide «whiz wit» con salsa de queso amarillo y cebolla. Pedirle al carnicero la carne rebanada para shabu-shabu ahorra el paso del congelador. Se come al momento; recalentado, la carne se endurece."
+  },
+  "en": {
+    "nombre": "Philly cheesesteak",
+    "intro": "A long roll filled with paper-thin steak seared with onion and pepper and topped with melted cheese; the Philadelphia sandwich.",
+    "ingredientes": [
+      "700 g beef rib eye or sirloin",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "3 tablespoons oil",
+      "2 onions, thinly sliced",
+      "1 green bell pepper, in thin strips",
+      "200 g mushrooms, sliced (optional)",
+      "8 slices provolone cheese",
+      "4 long soft rolls (hoagie or soft baguette)",
+      "2 tablespoons butter"
+    ],
+    "pasos": [
+      "Wrap the meat in plastic and freeze 45 minutes, until firm but not hard: this lets you slice it paper-thin, 2 mm. Slice against the grain.",
+      "Heat 1 tablespoon oil in a large skillet or griddle over medium heat and cook the onion 10 minutes, until soft and golden. Add the pepper and mushrooms and cook 5 more minutes. Remove the vegetables.",
+      "Split the rolls along one side without separating, butter them and toast in the skillet 1 minute, until golden inside.",
+      "Raise the heat to maximum with the rest of the oil. Spread the meat in a single layer (in two batches), season with the salt and pepper and cook 1 to 2 minutes, chopping with two spatulas, just until no longer pink. Cooked longer, it dries out.",
+      "Return the vegetables, mix, divide into 4 piles the length of the roll and lay 2 slices of cheese on each. Cover 1 minute, until the cheese melts.",
+      "Place the open roll face down over each pile, slide a spatula underneath and flip it all at once so the filling ends up inside. Serve hot."
+    ],
+    "notas": "In Philadelphia you order it \"whiz wit\": with cheese sauce and onion. Asking the butcher for meat sliced for shabu-shabu saves the freezer step. Eat it at once; reheated, the meat toughens."
+  }
+}

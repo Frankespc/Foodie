@@ -1,0 +1,68 @@
+{
+  "id": "galletas-chispas-chocolate",
+  "cocina": "americana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 24,
+  "prep": 20,
+  "coccion": 12,
+  "reposo": 60,
+  "imagen": "data/recetario/fotos/galletas-chispas-chocolate.webp",
+  "foto": {
+    "autor": "Mshuang2",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg"
+  },
+  "es": {
+    "nombre": "Galletas con chispas de chocolate",
+    "intro": "Galletas doradas en las orillas y suaves en el centro, con mantequilla, azúcar mascabado y mucho chocolate; las chocolate chip cookies de toda la vida.",
+    "ingredientes": [
+      "225 g de mantequilla a temperatura ambiente",
+      "3/4 de taza de azúcar mascabado (150 g)",
+      "1/2 taza de azúcar blanca (100 g)",
+      "2 huevos a temperatura ambiente",
+      "2 cucharaditas de vainilla",
+      "2 1/4 tazas de harina (280 g)",
+      "1 cucharadita de bicarbonato de sodio",
+      "1 cucharadita de sal",
+      "300 g de chispas de chocolate semiamargo",
+      "1/2 cucharadita de sal en escamas para encima (opcional)"
+    ],
+    "pasos": [
+      "Bate la mantequilla con los dos azúcares 3 minutos, hasta que esté cremosa y más clara.",
+      "Añade los huevos de uno en uno y la vainilla, batiendo 30 segundos después de cada uno.",
+      "Mezcla la harina, el bicarbonato y la sal, y añádelos a velocidad baja solo hasta que desaparezca la harina. Incorpora las chispas con una espátula.",
+      "Tapa y refrigera la masa al menos 1 hora (mejor 24 horas): la harina se hidrata, las galletas se extienden menos y tienen más sabor a caramelo.",
+      "Calienta el horno a 180 °C. Forma bolas de 2 cucharadas (unos 40 g) y ponlas en charolas con papel, separadas 5 cm. Hornea 10 a 12 minutos, hasta que las orillas estén doradas y el centro todavía se vea un poco crudo y brillante: terminan de cocerse fuera.",
+      "Espolvorea la sal en escamas, déjalas 5 minutos en la charola y pásalas a una rejilla para que se enfríen."
+    ],
+    "notas": "Si las quieres más gruesas, hornéalas con la masa recién sacada de la nevera. Las bolas de masa se congelan hasta 3 meses; hornéalas congeladas, 2 minutos más. Las galletas se conservan 5 días en un recipiente cerrado; un trozo de pan dentro las mantiene suaves."
+  },
+  "en": {
+    "nombre": "Chocolate chip cookies",
+    "intro": "Cookies golden at the edges and soft in the center, with butter, brown sugar and lots of chocolate; the classic chocolate chip cookie.",
+    "ingredientes": [
+      "225 g butter at room temperature",
+      "3/4 cup brown sugar (150 g)",
+      "1/2 cup white sugar (100 g)",
+      "2 eggs at room temperature",
+      "2 teaspoons vanilla",
+      "2 1/4 cups flour (280 g)",
+      "1 teaspoon baking soda",
+      "1 teaspoon salt",
+      "300 g semisweet chocolate chips",
+      "1/2 teaspoon flaky salt for topping (optional)"
+    ],
+    "pasos": [
+      "Beat the butter with both sugars 3 minutes, until creamy and lighter in color.",
+      "Add the eggs one at a time and the vanilla, beating 30 seconds after each.",
+      "Mix the flour, baking soda and salt and add on low speed just until the flour disappears. Fold in the chips with a spatula.",
+      "Cover and refrigerate the dough at least 1 hour (ideally 24 hours): the flour hydrates, the cookies spread less and taste more of caramel.",
+      "Heat the oven to 180 °C. Scoop 2-tablespoon balls (about 40 g) onto lined trays, 5 cm apart. Bake 10 to 12 minutes, until the edges are golden and the center still looks slightly underdone and glossy: they finish cooking outside.",
+      "Sprinkle with flaky salt, leave 5 minutes on the tray and move to a rack to cool."
+    ],
+    "notas": "For thicker cookies, bake the dough straight from the fridge. Dough balls freeze up to 3 months; bake from frozen, 2 minutes longer. Cookies keep 5 days in a closed container; a piece of bread inside keeps them soft."
+  }
+}
