@@ -1,0 +1,65 @@
+{
+  "id": "huevos-con-chorizo",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "desayuno"
+  ],
+  "porciones": 4,
+  "prep": 5,
+  "coccion": 12,
+  "imagen": "data/recetario/fotos/huevos-con-chorizo.webp",
+  "foto": {
+    "autor": "T.Tseng",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chorizo_con_huevos,_frijol_refrito_(21589694298).jpg"
+  },
+  "es": {
+    "nombre": "Huevos con chorizo",
+    "intro": "Chorizo rojo dorado en su propia grasa y revuelto con huevo hasta quedar jugoso; el desayuno de fonda por excelencia, con frijoles y tortillas.",
+    "ingredientes": [
+      "200 g de chorizo rojo mexicano",
+      "1/4 de cebolla blanca picada",
+      "1 chile serrano picado (opcional)",
+      "8 huevos",
+      "1/4 de cucharadita de sal",
+      "1 taza de frijoles refritos",
+      "8 tortillas de maíz",
+      "1/2 taza de salsa verde"
+    ],
+    "pasos": [
+      "Quita la tripa al chorizo y desmorónalo. Ponlo en una sartén fría y calienta a fuego medio: así suelta su grasa poco a poco sin quemarse.",
+      "Cocina 5 minutos, deshaciéndolo con una pala, hasta que esté dorado en partes y haya soltado la grasa roja. Si suelta demasiada, retira una parte con una cuchara y deja unas 2 cucharadas.",
+      "Añade la cebolla y el chile y cocina 2 minutos, hasta que la cebolla esté transparente.",
+      "Bate ligeramente los huevos con la sal, solo hasta que se mezclen yemas y claras.",
+      "Baja el fuego a medio-bajo, vierte los huevos y deja que cuajen 20 segundos sin mover. Luego revuelve despacio con la pala, llevando lo cocido del fondo hacia el centro.",
+      "Retira del fuego cuando aún se vean húmedos y brillantes (unos 2 minutos): terminan de cocerse con el calor de la sartén.",
+      "Calienta las tortillas en el comal. Sirve con frijoles refritos, tortillas calientes y salsa verde."
+    ],
+    "notas": "El chorizo ya trae sal: prueba antes de añadir más. Si usas chorizo español (curado), córtalo en cubos pequeños; no suelta tanta grasa y el resultado es distinto. Los huevos se pasan en segundos: apaga cuando todavía brillen. También va muy bien en tacos o en torta."
+  },
+  "en": {
+    "nombre": "Eggs with chorizo",
+    "intro": "Red chorizo browned in its own fat and scrambled with egg until juicy; the classic diner breakfast, with beans and tortillas.",
+    "ingredientes": [
+      "200 g Mexican red chorizo",
+      "1/4 white onion, chopped",
+      "1 serrano chile, chopped (optional)",
+      "8 eggs",
+      "1/4 teaspoon salt",
+      "1 cup refried beans",
+      "8 corn tortillas",
+      "1/2 cup green salsa"
+    ],
+    "pasos": [
+      "Remove the casing from the chorizo and crumble it. Put it in a cold skillet and heat over medium heat: this way it releases its fat little by little without burning.",
+      "Cook 5 minutes, breaking it up with a spatula, until browned in spots and the red fat has rendered. If there is too much, spoon some off and leave about 2 tablespoons.",
+      "Add the onion and chile and cook 2 minutes, until the onion is translucent.",
+      "Lightly beat the eggs with the salt, just until yolks and whites are mixed.",
+      "Lower the heat to medium-low, pour in the eggs and let them set 20 seconds without stirring. Then stir slowly with the spatula, pushing the cooked parts from the bottom toward the center.",
+      "Take off the heat while they still look moist and glossy (about 2 minutes): they finish cooking in the heat of the pan.",
+      "Warm the tortillas on the griddle. Serve with refried beans, hot tortillas and green salsa."
+    ],
+    "notas": "Chorizo is already salty: taste before adding more. If you use Spanish (cured) chorizo, dice it small; it releases less fat and the result is different. Eggs overcook in seconds: turn off the heat while they still shine. Also great in tacos or tortas."
+  }
+}

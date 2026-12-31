@@ -1,0 +1,52 @@
+{
+  "id": "agua-de-melon",
+  "cocina": "mexicana",
+  "categoria": "Bebida",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 10,
+  "coccion": 0,
+  "es": {
+    "nombre": "Agua de melón",
+    "intro": "Agua fresca de melón licuado con su pulpa, apenas endulzada; la más suave de las aguas de fruta de los puestos mexicanos.",
+    "ingredientes": [
+      "1 melón chino maduro (unos 1.5 kg)",
+      "1.5 litros de agua fría",
+      "1/3 de taza de azúcar",
+      "1 cucharada de jugo de limón",
+      "2 tazas de hielo"
+    ],
+    "pasos": [
+      "Elige un melón que huela dulce en la base y ceda un poco al apretar ese punto: así tendrá sabor.",
+      "Parte el melón por la mitad y saca las semillas con una cuchara. Si quieres un sabor más intenso, cuela las semillas con su jugo y guarda ese jugo.",
+      "Corta la pulpa en cubos, sin la cáscara. Pica finamente 1 taza de cubos y resérvala.",
+      "Licúa el resto del melón con 2 tazas del agua, el azúcar y el jugo de limón 30 segundos, solo hasta que quede líquido; si licúas de más, hace espuma.",
+      "Vierte en una jarra con el agua restante, el jugo de las semillas y el melón picado. Prueba y ajusta el azúcar: depende de lo dulce que esté el melón.",
+      "Sirve con hielo y mueve antes de servir cada vaso."
+    ],
+    "notas": "No la cueles: la pulpa es lo que le da cuerpo. El limón resalta el sabor sin notarse. Se conserva 1 día en la nevera; después empieza a fermentar. Con sandía se hace igual, pero sin azúcar o con muy poca."
+  },
+  "en": {
+    "nombre": "Cantaloupe agua fresca",
+    "intro": "A Mexican fruit water of blended cantaloupe with its pulp, lightly sweetened; the gentlest of the street-stand aguas frescas.",
+    "ingredientes": [
+      "1 ripe cantaloupe (about 1.5 kg)",
+      "1.5 liters cold water",
+      "1/3 cup sugar",
+      "1 tablespoon lime juice",
+      "2 cups ice"
+    ],
+    "pasos": [
+      "Choose a melon that smells sweet at the stem end and gives slightly when you press there: that means flavor.",
+      "Halve the melon and scoop out the seeds with a spoon. For a more intense taste, strain the seeds and keep their juice.",
+      "Cut the flesh into cubes, without the rind. Finely dice 1 cup of cubes and set aside.",
+      "Blend the rest of the melon with 2 cups of the water, the sugar and the lime juice for 30 seconds, just until liquid; over-blending makes it foamy.",
+      "Pour into a pitcher with the remaining water, the juice from the seeds and the diced melon. Taste and adjust the sugar: it depends on how sweet the melon is.",
+      "Serve over ice and stir before pouring each glass."
+    ],
+    "notas": "Do not strain it: the pulp gives it body. The lime brightens the flavor without being noticeable. It keeps 1 day in the fridge; after that it starts to ferment. Watermelon works the same way, with little or no sugar."
+  }
+}

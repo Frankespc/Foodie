@@ -11,10 +11,10 @@
 // Se carga igual que el de ingredientes: sin top-level await (ver
 // ingredients.js), y main.js espera a utensilsReady antes de pintar.
 
-import { normalizeText } from './utils.js?v=260';
-import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=260';
+import { normalizeText } from './utils.js?v=261';
+import { keysOfWord, findIngredients, ingredientsReady } from './ingredients.js?v=261';
 
-const DATA_URL = new URL('../data/utensilios.json?v=260', import.meta.url);
+const DATA_URL = new URL('../data/utensilios.json?v=261', import.meta.url);
 
 const byId = new Map();
 const order = new Map(); // id → posición en el diccionario, para ordenar
@@ -71,7 +71,7 @@ export function findUtensils(text) {
   found = [];
   const words = norm ? norm.split(' ') : [];
   const taken = new Array(words.length).fill(false);
-  findIngredients(text).forEach(({ start, len }) => {
+  ingredientsOutsideUtensils(text, words).forEach(({ start, len }) => {
     for (let k = start; k < start + (len || 1); k++) taken[k] = true;
   });
   let i = 0;
@@ -92,10 +92,24 @@ export function findUtensils(text) {
   return found;
 }
 
+// Ingredientes de un texto que no están dentro de un utensilio más largo:
+// en «palillos de dientes», «palillo» (la cúrcuma en Perú) no cuenta.
+function ingredientsOutsideUtensils(text, words = normalizeText(text).split(' ')) {
+  return findIngredients(text).filter(({ start, len }) => {
+    const end = start + (len || 1);
+    for (let i = Math.max(0, end - maxPhraseWords); i <= start; i++) {
+      for (let n = Math.min(maxPhraseWords, words.length - i); i + n >= end && n > (len || 1); n--) {
+        if (lookupPhrase(words.slice(i, i + n))) return false;
+      }
+    }
+    return true;
+  });
+}
+
 // ¿La línea de ingredientes solo nombra utensilios? «Cuchara de madera» sí;
 // «1 taza de leche» o «Para el relleno» no.
 export function isUtensilLine(line) {
-  return findUtensils(line).length > 0 && findIngredients(line).length === 0;
+  return findUtensils(line).length > 0 && ingredientsOutsideUtensils(line).length === 0;
 }
 
 // Utensilios que necesita una receta: los de sus líneas de utensilios y los

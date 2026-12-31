@@ -1,0 +1,91 @@
+{
+  "id": "mole-de-olla",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/mole-de-olla.webp",
+  "foto": {
+    "autor": "Belén Div",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:MOLE_DE_OLLA.jpg"
+  },
+  "es": {
+    "nombre": "Mole de olla",
+    "intro": "Caldo espeso y rojizo de res con chile guajillo y ancho, elote, calabacita, ejotes y xoconostle; un clásico de las fondas del centro de México.",
+    "ingredientes": [
+      "1 kg de chambarete de res con hueso",
+      "500 g de costilla de res",
+      "3 litros de agua",
+      "1/2 cebolla blanca",
+      "4 dientes de ajo",
+      "1 cucharada de sal",
+      "4 chiles guajillo",
+      "2 chiles ancho",
+      "2 jitomates",
+      "1/2 cebolla para la salsa",
+      "2 dientes de ajo para la salsa",
+      "1/2 cucharadita de comino",
+      "2 cucharadas de aceite",
+      "2 elotes",
+      "3 calabacitas",
+      "150 g de ejotes",
+      "2 papas medianas",
+      "2 xoconostles (opcional)",
+      "2 ramas de epazote",
+      "2 limones"
+    ],
+    "pasos": [
+      "Pon el chambarete y la costilla en una olla con el agua, la media cebolla, el ajo y la sal. Hierve, quita la espuma durante 5 minutos y cuece tapado a fuego bajo 1 hora 30 minutos, hasta que la carne esté suave al pincharla.",
+      "Quita tallos y semillas a los chiles. Tuéstalos 15 segundos por lado en un comal y remójalos 15 minutos en 2 tazas de caldo caliente.",
+      "Asa los jitomates, la media cebolla y los ajos 8 minutos en el comal. Licúalos con los chiles, su caldo y el comino hasta que quede terso, y cuela.",
+      "Calienta el aceite en una sartén honda y fríe la salsa 8 minutos a fuego medio, moviendo, hasta que se oscurezca un tono y espese.",
+      "Vierte la salsa en la olla con la carne y su caldo.",
+      "Corta los elotes en rodajas, las calabacitas en trozos de 4 cm, las papas en cuartos y los ejotes en tramos de 4 cm. Pela los xoconostles, quítales las semillas y córtalos en cuartos.",
+      "Añade el elote, las papas y el xoconostle y cuece 15 minutos. Añade las calabacitas, los ejotes y el epazote y cuece 10 minutos más, hasta que las verduras estén tiernas pero firmes.",
+      "Prueba y ajusta de sal. Sirve en platos hondos con carne, verduras y caldo, con limón y tortillas aparte."
+    ],
+    "notas": "El xoconostle (tuna ácida) le da el toque ácido típico; si no lo encuentras, sirve con más limón. Freír la salsa antes de añadirla quita el sabor crudo del chile. Como todo caldo de res, mejora al día siguiente; se conserva 4 días en la nevera."
+  },
+  "en": {
+    "nombre": "Mole de olla (Mexican beef and chile soup)",
+    "intro": "A thick, reddish beef soup with guajillo and ancho chiles, corn, zucchini, green beans and xoconostle; a classic of central Mexico's eateries.",
+    "ingredientes": [
+      "1 kg bone-in beef shank",
+      "500 g beef short ribs",
+      "3 liters water",
+      "1/2 white onion",
+      "4 garlic cloves",
+      "1 tablespoon salt",
+      "4 guajillo chiles",
+      "2 ancho chiles",
+      "2 tomatoes",
+      "1/2 onion for the sauce",
+      "2 garlic cloves for the sauce",
+      "1/2 teaspoon cumin",
+      "2 tablespoons oil",
+      "2 ears of corn",
+      "3 zucchini",
+      "150 g green beans",
+      "2 medium potatoes",
+      "2 xoconostles (optional)",
+      "2 sprigs of epazote",
+      "2 limes"
+    ],
+    "pasos": [
+      "Put the shank and ribs in a pot with the water, half onion, garlic and salt. Bring to a boil, skim for 5 minutes, then cover and simmer over low heat 1 hour 30 minutes, until the meat is tender when pierced.",
+      "Remove stems and seeds from the chiles. Toast them 15 seconds per side on a griddle and soak 15 minutes in 2 cups of hot broth.",
+      "Roast the tomatoes, half onion and garlic 8 minutes on the griddle. Blend with the chiles, their broth and the cumin until smooth, then strain.",
+      "Heat the oil in a deep skillet and fry the sauce 8 minutes over medium heat, stirring, until it darkens a shade and thickens.",
+      "Pour the sauce into the pot with the meat and broth.",
+      "Cut the corn into rounds, the zucchini into 4 cm pieces, the potatoes into quarters and the green beans into 4 cm lengths. Peel the xoconostles, seed them and cut into quarters.",
+      "Add the corn, potatoes and xoconostle and cook 15 minutes. Add the zucchini, green beans and epazote and cook 10 more minutes, until the vegetables are tender but firm.",
+      "Taste and adjust the salt. Serve in deep bowls with meat, vegetables and broth, with lime and tortillas on the side."
+    ],
+    "notas": "Xoconostle (sour prickly pear) gives the typical tang; if you cannot find it, serve with extra lime. Frying the sauce before adding it removes the raw chile taste. Like any beef soup, it improves the next day; it keeps 4 days in the fridge."
+  }
+}
