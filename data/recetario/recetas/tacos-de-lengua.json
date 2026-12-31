@@ -1,0 +1,74 @@
+{
+  "id": "tacos-de-lengua",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 195,
+  "imagen": "data/recetario/fotos/tacos-de-lengua.webp",
+  "foto": {
+    "autor": "RightCowLeftCoast",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:TeG_lengua_taco.jpg"
+  },
+  "es": {
+    "nombre": "Tacos de lengua",
+    "intro": "Lengua de res cocida lentamente hasta quedar suavísima, pelada, picada y dorada en la plancha; uno de los tacos más finos de las taquerías.",
+    "ingredientes": [
+      "1 lengua de res (unos 1.2 kg)",
+      "1/2 cebolla blanca",
+      "1 cabeza de ajo partida a la mitad",
+      "3 hojas de laurel",
+      "1 cucharadita de pimienta negra en grano",
+      "1 cucharada de sal",
+      "3 cucharadas de aceite",
+      "24 tortillas de maíz pequeñas",
+      "1 cebolla blanca picada",
+      "1 taza de cilantro picado",
+      "1 taza de salsa verde",
+      "3 limones"
+    ],
+    "pasos": [
+      "Lava muy bien la lengua con agua fría, tallando la superficie con un cepillo o cuchillo para quitar restos.",
+      "Ponla en una olla grande con la cebolla, el ajo, el laurel, la pimienta y la sal, y cúbrela con agua por 5 cm. Hierve y quita la espuma 5 minutos.",
+      "Tapa y cuece a fuego bajo 3 horas, hasta que un tenedor entre en la parte más gruesa sin resistencia. Añade agua caliente si baja de nivel. En olla exprés, 1 hora desde que suene.",
+      "Saca la lengua y, aún caliente, pélale la piel gruesa blanca: debe desprenderse fácil con un cuchillo. Si se resiste, la lengua necesita más cocción. Retira también la grasa y los cartílagos de la base.",
+      "Deja enfriar 10 minutos y córtala en cubos de 1 cm.",
+      "Calienta el aceite en una plancha o sartén a fuego medio-alto y dora los cubos 4 a 5 minutos, moviendo poco, hasta que tengan orillas doradas.",
+      "Calienta las tortillas, sirve dos encimadas por taco con la lengua, cebolla, cilantro, salsa verde y limón."
+    ],
+    "notas": "Pélala caliente: fría, la piel se pega. Guarda 1 taza del caldo para mantener la carne jugosa al recalentarla. La lengua cocida se conserva 4 días en la nevera y se congela 3 meses. También es excelente en salsa verde o a la veracruzana."
+  },
+  "en": {
+    "nombre": "Beef tongue tacos",
+    "intro": "Beef tongue slow-cooked until meltingly tender, peeled, diced and crisped on the griddle; one of the finest taqueria tacos.",
+    "ingredientes": [
+      "1 beef tongue (about 1.2 kg)",
+      "1/2 white onion",
+      "1 head of garlic, halved",
+      "3 bay leaves",
+      "1 teaspoon black peppercorns",
+      "1 tablespoon salt",
+      "3 tablespoons oil",
+      "24 small corn tortillas",
+      "1 white onion, chopped",
+      "1 cup chopped cilantro",
+      "1 cup green salsa",
+      "3 limes"
+    ],
+    "pasos": [
+      "Wash the tongue very well under cold water, scrubbing the surface with a brush or knife to remove any residue.",
+      "Put it in a large pot with the onion, garlic, bay leaves, peppercorns and salt, and cover with water by 5 cm. Bring to a boil and skim for 5 minutes.",
+      "Cover and simmer over low heat 3 hours, until a fork slides into the thickest part with no resistance. Add hot water if the level drops. In a pressure cooker, 1 hour from when it hisses.",
+      "Remove the tongue and, while still hot, peel off the thick white skin: it should come away easily with a knife. If it resists, it needs more cooking. Also trim the fat and cartilage at the base.",
+      "Cool 10 minutes and cut into 1 cm cubes.",
+      "Heat the oil on a griddle or skillet over medium-high heat and crisp the cubes 4 to 5 minutes, stirring little, until the edges are golden.",
+      "Warm the tortillas and serve two stacked per taco with the tongue, onion, cilantro, green salsa and lime."
+    ],
+    "notas": "Peel it hot: once cold, the skin sticks. Keep 1 cup of the broth to keep the meat juicy when reheating. Cooked tongue keeps 4 days in the fridge and freezes 3 months. It is also excellent in green salsa or Veracruz style."
+  }
+}

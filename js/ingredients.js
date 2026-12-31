@@ -10,9 +10,10 @@
 // no se pudiera leer, las funciones responden «no lo conozco» y la app sigue
 // funcionando con la comparación de palabras de siempre.
 
-import { normalizeText } from './utils.js?v=262';
+import { normalizeText } from './utils.js?v=263';
+import { getForms } from './measures.js?v=263';
 
-const DATA_URL = new URL('../data/ingredientes.json?v=262', import.meta.url);
+const DATA_URL = new URL('../data/ingredientes.json?v=263', import.meta.url);
 
 // Singular de cada palabra, igual que tools/validar-ingredientes.mjs:
 // nueces → nuez, strawberries → strawberry, limones → limon, papas → papa.
@@ -217,9 +218,31 @@ export function findIngredients(text, lang = null) {
     }
     i += len || 1;
   }
+  found = dropFormWords(found, words);
+  if (!formHeads) return found; // sin las formas aún: no se guarda
   if (findCache.size > 3000) findCache.clear();
   findCache.set(cacheKey, found);
   return found;
+}
+
+// «Pasta de achiote» es achiote en pasta, no pasta + achiote: una palabra
+// que es una forma del diccionario de medidas («pasta de», «salsa de»,
+// «hojas de»…) seguida de «de» y de otro ingrediente no cuenta aparte.
+let formHeads = null;
+function dropFormWords(found, words) {
+  if (!formHeads) {
+    const forms = getForms();
+    if (!forms.length) return found;
+    formHeads = new Set();
+    forms.forEach((fm) => [fm.es, ...Object.keys(fm.es_alt || {})].forEach((name) => {
+      const m = normalizeText(name).match(/^(\S+) de$/);
+      if (m) keysOfWord(m[1]).forEach((k) => formHeads.add(k));
+    }));
+  }
+  return found.filter(({ start, len }) => !(len === 1
+    && words[start + 1] === 'de'
+    && keysOfWord(words[start]).some((k) => formHeads.has(k))
+    && found.some((o) => o.start === start + 2)));
 }
 
 // Id de una sola palabra (ya normalizada), o undefined. Para la búsqueda:

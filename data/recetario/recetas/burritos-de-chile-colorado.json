@@ -1,0 +1,76 @@
+{
+  "id": "burritos-de-chile-colorado",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 25,
+  "coccion": 120,
+  "imagen": "data/recetario/fotos/burritos-de-chile-colorado.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Burrito.jpg"
+  },
+  "es": {
+    "nombre": "Burritos de chile colorado",
+    "intro": "Tortillas de harina grandes rellenas de carne de res guisada en salsa de chile colorado y frijoles; clásicos de Chihuahua y el norte.",
+    "ingredientes": [
+      "1 kg de pulpa de res en cubos de 3 cm",
+      "1 cucharadita de sal para la carne",
+      "2 cucharadas de manteca de cerdo o aceite",
+      "8 chiles colorados o guajillo",
+      "2 chiles ancho",
+      "3 dientes de ajo",
+      "1/2 cucharadita de comino",
+      "1 cucharadita de orégano seco",
+      "2 cucharadas de harina",
+      "3 tazas de caldo de res o agua",
+      "1 cucharadita de sal para la salsa",
+      "6 tortillas de harina grandes",
+      "2 tazas de frijoles refritos"
+    ],
+    "pasos": [
+      "Sala la carne. Calienta la manteca en una cazuela a fuego medio-alto y dórala en dos tandas, 5 minutos por tanda, hasta que tenga costra dorada. Sácala.",
+      "Quita tallos y semillas a los chiles, tuéstalos 15 segundos por lado y remójalos en 2 tazas del caldo caliente 20 minutos.",
+      "Licúa los chiles con su caldo, el ajo, el comino y el orégano hasta que quede muy terso. Cuela.",
+      "En la misma cazuela, con la grasa que quedó, dora la harina 1 minuto moviendo. Vierte la salsa y el caldo restante y mezcla hasta que no haya grumos.",
+      "Regresa la carne, añade la sal y cocina tapado a fuego bajo 1 hora 30 minutos, moviendo cada 15 minutos, hasta que la carne se deshaga con un tenedor y la salsa esté espesa.",
+      "Calienta las tortillas en el comal 20 segundos por lado para que estén flexibles.",
+      "Unta frijoles en cada tortilla, pon carne con poca salsa en una línea, dobla los lados y enróllala apretada. Dora los burritos en el comal 1 minuto por lado, con la unión hacia abajo primero."
+    ],
+    "notas": "Si la carne tiene mucha salsa, el burrito se moja y se rompe: escúrrela un poco. En olla exprés, la carne queda en 35 minutos. La carne guisada se congela 3 meses; los burritos armados se congelan envueltos en plástico y se recalientan en el comal."
+  },
+  "en": {
+    "nombre": "Chile colorado burritos",
+    "intro": "Large flour tortillas filled with beef stewed in red chile sauce and beans; classics from Chihuahua and northern Mexico.",
+    "ingredientes": [
+      "1 kg boneless beef chuck, in 3 cm cubes",
+      "1 teaspoon salt for the meat",
+      "2 tablespoons lard or oil",
+      "8 dried New Mexico or guajillo chiles",
+      "2 ancho chiles",
+      "3 garlic cloves",
+      "1/2 teaspoon cumin",
+      "1 teaspoon dried oregano",
+      "2 tablespoons flour",
+      "3 cups beef broth or water",
+      "1 teaspoon salt for the sauce",
+      "6 large flour tortillas",
+      "2 cups refried beans"
+    ],
+    "pasos": [
+      "Salt the meat. Heat the lard in a wide pot over medium-high heat and brown it in two batches, 5 minutes each, until it has a golden crust. Remove.",
+      "Remove stems and seeds from the chiles, toast 15 seconds per side and soak in 2 cups of the hot broth 20 minutes.",
+      "Blend the chiles with their broth, garlic, cumin and oregano until very smooth. Strain.",
+      "In the same pot, with the remaining fat, toast the flour 1 minute, stirring. Pour in the sauce and the rest of the broth and whisk until smooth.",
+      "Return the meat, add the salt and cook covered over low heat 1 hour 30 minutes, stirring every 15 minutes, until the meat shreds with a fork and the sauce is thick.",
+      "Warm the tortillas on the griddle 20 seconds per side so they are pliable.",
+      "Spread beans on each tortilla, add a line of meat with little sauce, fold in the sides and roll tightly. Brown the burritos on the griddle 1 minute per side, seam side down first."
+    ],
+    "notas": "Too much sauce makes the burrito soggy and it tears: drain the meat a little. In a pressure cooker the meat is done in 35 minutes. The stewed meat freezes 3 months; assembled burritos freeze wrapped in plastic and reheat on the griddle."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "discada-nortena",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 25,
+  "coccion": 50,
+  "imagen": "data/recetario/fotos/discada-nortena.webp",
+  "foto": {
+    "autor": "Johannes Reimer",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Mexican_Discada_1.jpg"
+  },
+  "es": {
+    "nombre": "Discada norteña",
+    "intro": "Mezcla de carnes (tocino, chorizo, salchicha, cerdo y res) guisadas por capas con cebolla, chile y jitomate en un disco de arado; para reuniones del norte de México.",
+    "ingredientes": [
+      "200 g de tocino en trozos",
+      "200 g de chorizo",
+      "4 salchichas en rodajas",
+      "150 g de jamón en cubos",
+      "500 g de carne de cerdo en cubos pequeños",
+      "700 g de bistec de res en tiras",
+      "1 cebolla blanca en tiras",
+      "1 pimiento verde en tiras",
+      "3 chiles jalapeños en rajas",
+      "3 jitomates picados",
+      "1 taza de cerveza",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "24 tortillas de harina o maíz",
+      "1 taza de salsa roja",
+      "3 limones"
+    ],
+    "pasos": [
+      "Calienta el disco o una cazuela muy amplia a fuego medio. Fríe el tocino 6 minutos, hasta que suelte su grasa y empiece a dorarse.",
+      "Añade el chorizo desmoronado y cocina 4 minutos, deshaciéndolo. Agrega las salchichas y el jamón y cocina 3 minutos.",
+      "Empuja todo hacia las orillas, sube el fuego a medio-alto y dora la carne de cerdo en el centro 8 minutos, hasta que esté cocida y dorada. Mézclala con lo demás.",
+      "Repite con la carne de res: dórala en el centro 5 minutos, sin moverla al principio para que tome color, y mezcla.",
+      "Añade la cebolla, el pimiento y los jalapeños y cocina 5 minutos, hasta que la cebolla esté suave.",
+      "Añade el jitomate, la cerveza, la sal y la pimienta. Cocina 10 minutos a fuego medio, moviendo, hasta que casi no quede líquido y la carne esté jugosa.",
+      "Sirve directamente del disco con tortillas calientes, salsa y limón."
+    ],
+    "notas": "El orden importa: primero las carnes que sueltan grasa (tocino, chorizo), y en esa grasa se cocina lo demás. Prueba antes de salar, porque el tocino y el chorizo ya traen sal. Se puede hacer en una cazuela grande o un wok si no tienes disco."
+  },
+  "en": {
+    "nombre": "Discada norteña (northern mixed-meat skillet)",
+    "intro": "A mix of meats (bacon, chorizo, hot dogs, pork and beef) cooked in layers with onion, chile and tomato on a plow disc; for gatherings in northern Mexico.",
+    "ingredientes": [
+      "200 g bacon, in pieces",
+      "200 g chorizo",
+      "4 hot dogs, sliced",
+      "150 g ham, diced",
+      "500 g pork, in small cubes",
+      "700 g beef steak, in strips",
+      "1 white onion, sliced",
+      "1 green bell pepper, sliced",
+      "3 jalapeño chiles, in strips",
+      "3 tomatoes, chopped",
+      "1 cup beer",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "24 flour or corn tortillas",
+      "1 cup red salsa",
+      "3 limes"
+    ],
+    "pasos": [
+      "Heat the disc or a very wide pan over medium heat. Fry the bacon 6 minutes, until it renders its fat and starts to brown.",
+      "Add the crumbled chorizo and cook 4 minutes, breaking it up. Add the hot dogs and ham and cook 3 minutes.",
+      "Push everything to the edges, raise the heat to medium-high and brown the pork in the center 8 minutes, until cooked and golden. Mix it in.",
+      "Repeat with the beef: brown it in the center 5 minutes, without stirring at first so it takes color, then mix.",
+      "Add the onion, bell pepper and jalapeños and cook 5 minutes, until the onion is soft.",
+      "Add the tomato, beer, salt and pepper. Cook 10 minutes over medium heat, stirring, until almost no liquid remains and the meat is juicy.",
+      "Serve straight from the disc with warm tortillas, salsa and lime."
+    ],
+    "notas": "Order matters: first the meats that release fat (bacon, chorizo), then everything else cooks in that fat. Taste before salting, since bacon and chorizo are salty. You can use a large pan or wok if you do not have a disc."
+  }
+}

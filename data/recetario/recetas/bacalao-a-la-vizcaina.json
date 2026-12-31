@@ -1,0 +1,81 @@
+{
+  "id": "bacalao-a-la-vizcaina",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 30,
+  "coccion": 60,
+  "reposo": 1440,
+  "imagen": "data/recetario/fotos/bacalao-a-la-vizcaina.webp",
+  "foto": {
+    "autor": "Wotancito",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Bacalao_a_la_Vizca%C3%ADna.jpg"
+  },
+  "es": {
+    "nombre": "Bacalao a la vizcaína",
+    "intro": "Bacalao desalado guisado en jitomate con aceitunas, alcaparras, papitas y chiles güeros; el platillo de Navidad de muchas familias mexicanas.",
+    "ingredientes": [
+      "1 kg de bacalao seco salado",
+      "1.5 kg de jitomates",
+      "1 cebolla blanca",
+      "6 dientes de ajo",
+      "1/2 taza de aceite de oliva",
+      "500 g de papas cambray",
+      "1 taza de aceitunas verdes",
+      "1/4 de taza de alcaparras",
+      "1 taza de chiles güeros en vinagre",
+      "1/2 taza de perejil picado",
+      "2 hojas de laurel",
+      "1 cucharadita de azúcar",
+      "1/2 cucharadita de pimienta",
+      "1 pimiento rojo"
+    ],
+    "pasos": [
+      "Desala el bacalao: remójalo en agua fría en la nevera 24 horas, cambiando el agua 4 veces. Prueba un trocito: debe saber apenas salado.",
+      "Ponlo en una olla con agua, hierve 5 minutos y escúrrelo. Cuando se enfríe, quítale piel y espinas y desmenúzalo en hebras.",
+      "Cuece las papas con cáscara en agua 15 minutos, hasta que estén tiernas. Pélalas.",
+      "Asa y pela el pimiento y córtalo en tiras. Licúa los jitomates sin agua y cuela.",
+      "Calienta el aceite de oliva en una cazuela amplia a fuego medio. Sofríe la cebolla picada 6 minutos, hasta que esté transparente, y el ajo picado 1 minuto.",
+      "Añade el jitomate, el laurel, el azúcar y la pimienta. Cocina 25 minutos a fuego medio-bajo, moviendo, hasta que la salsa espese y el aceite empiece a verse en la superficie.",
+      "Añade el bacalao, las papas, las aceitunas, las alcaparras, el pimiento y la mitad del perejil. Cocina 15 minutos a fuego bajo, moviendo con cuidado.",
+      "Añade los chiles güeros los últimos 5 minutos. Prueba antes de salar: el bacalao, las aceitunas y las alcaparras ya traen sal. Sirve con el resto del perejil, con bolillos o arroz."
+    ],
+    "notas": "Desalarlo bien es todo: si queda salado, remójalo más tiempo; no se arregla después. Sabe mejor de un día para otro y se conserva 5 días en la nevera. Para tortas de bacalao, deja la salsa más espesa."
+  },
+  "en": {
+    "nombre": "Bacalao a la vizcaína (Mexican Christmas salt cod)",
+    "intro": "Desalted cod stewed in tomato with olives, capers, baby potatoes and pickled güero chiles; the Christmas dish of many Mexican families.",
+    "ingredientes": [
+      "1 kg dried salt cod",
+      "1.5 kg tomatoes",
+      "1 white onion",
+      "6 garlic cloves",
+      "1/2 cup olive oil",
+      "500 g baby potatoes",
+      "1 cup green olives",
+      "1/4 cup capers",
+      "1 cup pickled güero chiles",
+      "1/2 cup chopped parsley",
+      "2 bay leaves",
+      "1 teaspoon sugar",
+      "1/2 teaspoon pepper",
+      "1 red bell pepper"
+    ],
+    "pasos": [
+      "Desalt the cod: soak in cold water in the fridge 24 hours, changing the water 4 times. Taste a small piece: it should be just slightly salty.",
+      "Put it in a pot with water, boil 5 minutes and drain. When cool, remove skin and bones and flake into shreds.",
+      "Boil the potatoes in their skins 15 minutes, until tender. Peel.",
+      "Roast, peel and slice the bell pepper. Blend the tomatoes without water and strain.",
+      "Heat the olive oil in a wide pot over medium heat. Sauté the chopped onion 6 minutes, until translucent, and the chopped garlic 1 minute.",
+      "Add the tomato, bay leaves, sugar and pepper. Cook 25 minutes over medium-low heat, stirring, until the sauce thickens and oil starts to show on the surface.",
+      "Add the cod, potatoes, olives, capers, bell pepper and half the parsley. Cook 15 minutes over low heat, stirring gently.",
+      "Add the güero chiles for the last 5 minutes. Taste before salting: the cod, olives and capers are already salty. Serve with the rest of the parsley, with bolillo rolls or rice."
+    ],
+    "notas": "Desalting well is everything: if it is still salty, soak longer; it cannot be fixed later. It tastes better the next day and keeps 5 days in the fridge. For bacalao tortas, keep the sauce thicker."
+  }
+}

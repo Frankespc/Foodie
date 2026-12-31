@@ -1,0 +1,73 @@
+{
+  "id": "tortitas-de-camaron",
+  "cocina": "mexicana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/tortitas-de-camaron.webp",
+  "foto": {
+    "autor": "Isaacvp",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tortita_de_camar%C3%B3n_con_nopal_tlaxcalteca_02.jpg"
+  },
+  "es": {
+    "nombre": "Tortitas de camarón con nopales en chile guajillo",
+    "intro": "Tortitas de camarón seco molido con huevo, fritas y servidas en caldillo de guajillo con nopales; tradicional en Cuaresma y Navidad.",
+    "ingredientes": [
+      "80 g de camarón seco",
+      "4 huevos",
+      "2 cucharadas de pan molido",
+      "1/2 taza de aceite para freír",
+      "5 chiles guajillo",
+      "2 jitomates",
+      "1/4 de cebolla",
+      "2 dientes de ajo",
+      "1/4 de cucharadita de comino",
+      "2 tazas de agua o caldo",
+      "1 cucharada de aceite para la salsa",
+      "4 nopales cocidos en tiras",
+      "1/4 de cucharadita de sal (si hace falta)"
+    ],
+    "pasos": [
+      "Quita cabezas, patas y colas al camarón seco. Remójalo 10 minutos en agua tibia para quitarle sal y escúrrelo muy bien. Muélelo en la licuadora seca o el procesador hasta que quede como polvo grueso.",
+      "Para el caldillo, quita semillas a los guajillos, tuéstalos 15 segundos por lado y remójalos 10 minutos en agua caliente. Licúalos con los jitomates, la cebolla, el ajo, el comino y el agua. Cuela.",
+      "Fríe la salsa en 1 cucharada de aceite 10 minutos a fuego medio, hasta que espese un poco. Añade los nopales y cocina 3 minutos. Prueba: el camarón aportará sal, así que sala poco.",
+      "Separa los huevos. Bate las claras a punto de turrón y añade las yemas batiendo 5 segundos. Incorpora el camarón molido y el pan con una espátula, con movimientos envolventes.",
+      "Calienta el aceite a fuego medio-alto. Pon cucharadas de la mezcla y fríe 1 minuto por lado, hasta que las tortitas estén infladas y doradas. Escúrrelas sobre papel.",
+      "Pasa las tortitas al caldillo y cocina 3 minutos a fuego bajo para que se impregnen. Sirve enseguida con arroz y tortillas."
+    ],
+    "notas": "El camarón seco es muy salado: remójalo siempre y no añadas sal a las tortitas. Fríelas justo antes de pasarlas al caldillo, o se desinflan. Si el aceite no está caliente, absorben grasa; la primera cucharada debe burbujear al instante."
+  },
+  "en": {
+    "nombre": "Dried shrimp fritters with nopales in guajillo sauce",
+    "intro": "Fritters of ground dried shrimp and egg, fried and served in guajillo broth with nopales; traditional at Lent and Christmas in Mexico.",
+    "ingredientes": [
+      "80 g dried shrimp",
+      "4 eggs",
+      "2 tablespoons breadcrumbs",
+      "1/2 cup oil for frying",
+      "5 guajillo chiles",
+      "2 tomatoes",
+      "1/4 onion",
+      "2 garlic cloves",
+      "1/4 teaspoon cumin",
+      "2 cups water or broth",
+      "1 tablespoon oil for the sauce",
+      "4 cooked nopal paddles, in strips",
+      "1/4 teaspoon salt (if needed)"
+    ],
+    "pasos": [
+      "Remove heads, legs and tails from the dried shrimp. Soak 10 minutes in warm water to remove salt and drain very well. Grind in a dry blender or food processor into a coarse powder.",
+      "For the broth, seed the guajillos, toast 15 seconds per side and soak 10 minutes in hot water. Blend with the tomatoes, onion, garlic, cumin and water. Strain.",
+      "Fry the sauce in 1 tablespoon oil 10 minutes over medium heat, until slightly thickened. Add the nopales and cook 3 minutes. Taste: the shrimp will add salt, so salt lightly.",
+      "Separate the eggs. Beat the whites to stiff peaks and add the yolks, beating 5 seconds. Fold in the ground shrimp and breadcrumbs with a spatula.",
+      "Heat the oil over medium-high heat. Drop in spoonfuls of the mixture and fry 1 minute per side, until puffed and golden. Drain on paper.",
+      "Move the fritters into the broth and cook 3 minutes over low heat so they soak it up. Serve right away with rice and tortillas."
+    ],
+    "notas": "Dried shrimp is very salty: always soak it and do not salt the fritters. Fry them right before adding to the broth, or they deflate. If the oil is not hot, they soak up grease; the first spoonful should bubble at once."
+  }
+}
