@@ -1,0 +1,68 @@
+{
+  "id": "baba-ganoush",
+  "cocina": "mediterranea",
+  "categoria": "Entrada",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 15,
+  "coccion": 40,
+  "es": {
+    "nombre": "Baba ganoush",
+    "intro": "Dip levantino de berenjena asada hasta ahumarse, con tahini, ajo y limón. Se come con pan pita y verduras.",
+    "ingredientes": [
+      "2 berenjenas grandes (900 g)",
+      "1/4 de taza de tahini",
+      "3 cucharadas de jugo de limón",
+      "1 diente de ajo rallado",
+      "1/2 cucharadita de sal",
+      "1/2 cucharadita de comino molido",
+      "2 cucharadas de aceite de oliva",
+      "1 cucharada de perejil picado",
+      "1/2 cucharadita de páprika",
+      "4 panes pita"
+    ],
+    "pasos": [
+      "Pica las berenjenas con un tenedor en varios lados. Ásalas directamente sobre la flama de la estufa a fuego medio-alto, o bajo el gratinador del horno lo más cerca posible, 20 a 30 minutos, volteando cada 5, hasta que la piel esté negra y arrugada y la berenjena se desinfle por completo.",
+      "Pásalas a un tazón, tápalas y déjalas reposar 10 minutos para que suden y la piel se desprenda.",
+      "Ábrelas a lo largo, saca la pulpa con una cuchara y desecha la piel. Pon la pulpa en un colador 10 minutos para que suelte el líquido amargo.",
+      "Machaca la pulpa con un tenedor (no en licuadora, queda chiclosa) y mézclala con el tahini, el limón, el ajo, la sal y el comino hasta que esté cremosa pero con algo de textura.",
+      "Prueba y ajusta de sal y limón. Debe saber a humo; si no, la berenjena se asó poco.",
+      "Sírvelo en un plato extendido, haz un surco con la cuchara, rocía el aceite y espolvorea el perejil y la páprika. Acompaña con pan pita tibio."
+    ],
+    "notas": "Asarla hasta que esté negra por fuera es lo que le da el sabor ahumado; en el horno normal queda suave pero sin humo. Se guarda 4 días en el refrigerador, tapado con una capa fina de aceite."
+  },
+  "en": {
+    "nombre": "Baba ganoush",
+    "intro": "A Levantine dip of eggplant charred until smoky, with tahini, garlic and lemon. Eaten with pita and vegetables.",
+    "ingredientes": [
+      "2 large eggplants (900 g)",
+      "1/4 cup tahini",
+      "3 tablespoons lemon juice",
+      "1 garlic clove, grated",
+      "1/2 teaspoon salt",
+      "1/2 teaspoon ground cumin",
+      "2 tablespoons olive oil",
+      "1 tablespoon chopped parsley",
+      "1/2 teaspoon paprika",
+      "4 pita breads"
+    ],
+    "pasos": [
+      "Prick the eggplants with a fork on several sides. Char them directly over a stove flame on medium-high, or under the oven broiler as close as possible, 20 to 30 minutes, turning every 5, until the skin is black and wrinkled and the eggplant fully collapses.",
+      "Move them to a bowl, cover and let them rest 10 minutes so they steam and the skin loosens.",
+      "Split them lengthwise, scoop out the flesh with a spoon and discard the skin. Put the flesh in a sieve 10 minutes to drain the bitter liquid.",
+      "Mash the flesh with a fork (not in a blender, it turns gummy) and mix with the tahini, lemon, garlic, salt and cumin until creamy but with some texture.",
+      "Taste and adjust salt and lemon. It should taste smoky; if not, the eggplant was undercharred.",
+      "Spread it on a plate, make a swirl with the spoon, drizzle with the oil and sprinkle the parsley and paprika. Serve with warm pita."
+    ],
+    "notas": "Charring it black outside is what gives the smoky flavor; in a regular oven it turns soft but not smoky. It keeps 4 days in the fridge, covered with a thin layer of oil."
+  },
+  "imagen": "data/recetario/fotos/baba-ganoush.webp",
+  "foto": {
+    "autor": "Ji-Elle",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Baba_ganoush-Jordanie.jpg"
+  }
+}

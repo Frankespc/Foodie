@@ -1,0 +1,69 @@
+{
+  "id": "tabule",
+  "cocina": "mediterranea",
+  "categoria": "Ensalada",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 0,
+  "reposo": 20,
+  "es": {
+    "nombre": "Tabulé libanés",
+    "intro": "Ensalada libanesa de mucho perejil picado fino con bulgur, jitomate, menta, limón y aceite de oliva. Fresca, ácida y muy verde.",
+    "ingredientes": [
+      "1/3 de taza de bulgur fino (60 g)",
+      "2 manojos de perejil (unas 3 tazas picado)",
+      "1/2 taza de menta picada",
+      "3 jitomates firmes en cubitos muy pequeños",
+      "4 cebollitas de cambray picadas finas",
+      "1/3 de taza de jugo de limón",
+      "1/3 de taza de aceite de oliva extra virgen",
+      "1 cucharadita de sal",
+      "1/4 de cucharadita de pimienta",
+      "1/4 de cucharadita de canela molida"
+    ],
+    "pasos": [
+      "Enjuaga el bulgur y cúbrelo con el jugo de limón en un tazón. Déjalo 20 minutos: se hidrata con el limón y queda firme, no aguado.",
+      "Lava el perejil y sécalo muy bien con un trapo o una centrifugadora: si queda húmedo, la ensalada se aguada. Quita los tallos gruesos.",
+      "Pica el perejil muy fino con un cuchillo bien afilado, sin machacarlo (el procesador lo vuelve pasta). Pica la menta igual.",
+      "Pon los cubitos de jitomate en un colador con una pizca de sal 10 minutos para que suelten el exceso de jugo.",
+      "Mezcla el bulgur con el perejil, la menta, el jitomate y las cebollitas. Añade el aceite, la sal, la pimienta y la canela y mezcla con cuidado.",
+      "Prueba y ajusta de limón y sal: debe ser claramente ácido. Sirve enseguida, con hojas de lechuga romana para comerlo con la mano."
+    ],
+    "notas": "En el tabulé libanés domina el perejil; el bulgur es solo un acompañante. Se guarda 1 día en el refrigerador, pero el perejil pierde color: mejor prepáralo el mismo día. Sin gluten, usa quinoa cocida y fría."
+  },
+  "en": {
+    "nombre": "Lebanese tabbouleh",
+    "intro": "A Lebanese salad of lots of finely chopped parsley with bulgur, tomato, mint, lemon and olive oil. Fresh, tart and very green.",
+    "ingredientes": [
+      "1/3 cup fine bulgur (60 g)",
+      "2 bunches parsley (about 3 cups chopped)",
+      "1/2 cup chopped mint",
+      "3 firm tomatoes, finely diced",
+      "4 green onions, finely chopped",
+      "1/3 cup lemon juice",
+      "1/3 cup extra virgin olive oil",
+      "1 teaspoon salt",
+      "1/4 teaspoon pepper",
+      "1/4 teaspoon ground cinnamon"
+    ],
+    "pasos": [
+      "Rinse the bulgur and cover it with the lemon juice in a bowl. Leave it 20 minutes: it hydrates in the lemon and stays firm, not soggy.",
+      "Wash the parsley and dry it very well with a towel or a salad spinner: if it stays wet, the salad turns watery. Remove thick stems.",
+      "Chop the parsley very finely with a sharp knife, without bruising it (a processor turns it to paste). Chop the mint the same way.",
+      "Put the diced tomatoes in a sieve with a pinch of salt for 10 minutes to release excess juice.",
+      "Mix the bulgur with the parsley, mint, tomato and green onions. Add the oil, salt, pepper and cinnamon and toss gently.",
+      "Taste and adjust lemon and salt: it should be clearly tart. Serve right away, with romaine leaves to eat it by hand."
+    ],
+    "notas": "In Lebanese tabbouleh parsley dominates; bulgur is only a supporting player. It keeps 1 day in the fridge, but the parsley loses color: best made the same day. Gluten-free, use cooked, cooled quinoa."
+  },
+  "imagen": "data/recetario/fotos/tabule.webp",
+  "foto": {
+    "autor": "Miansari66",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tabouleh_1.JPG"
+  }
+}

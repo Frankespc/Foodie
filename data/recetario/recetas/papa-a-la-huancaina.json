@@ -1,0 +1,76 @@
+{
+  "id": "papa-a-la-huancaina",
+  "cocina": "peruana",
+  "categoria": "Entrada",
+  "momento": [
+    "comida",
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 25,
+  "es": {
+    "nombre": "Papa a la huancaína",
+    "intro": "Entrada peruana de papas cocidas bañadas en una salsa cremosa de ají amarillo, queso fresco y leche evaporada, con huevo duro y aceituna negra.",
+    "ingredientes": [
+      "1 kg de papas amarillas",
+      "1 cucharada de sal para cocer",
+      "3 huevos",
+      "1 cucharada de aceite",
+      "1/2 cebolla morada en trozos",
+      "1 diente de ajo",
+      "1/2 taza de pasta de ají amarillo",
+      "200 g de queso fresco",
+      "4 galletas de soda",
+      "1/2 taza de leche evaporada y más si hace falta",
+      "1/4 de taza de aceite vegetal para la salsa",
+      "1/2 cucharadita de sal para la salsa",
+      "6 hojas de lechuga",
+      "6 aceitunas negras"
+    ],
+    "pasos": [
+      "Pon las papas con cáscara en una olla con agua fría y la sal. Cuando hierva, cocina a fuego medio 20 a 25 minutos, hasta que un cuchillo entre sin resistencia pero no se deshagan. Escúrrelas, pélalas tibias y córtalas en rodajas de 1.5 cm.",
+      "Cuece los huevos en agua hirviendo 10 minutos y pásalos a agua fría. Pélalos y córtalos en cuartos.",
+      "En una sartén, calienta la cucharada de aceite a fuego medio y sofríe la cebolla y el ajo 3 minutos, hasta que la cebolla esté suave, sin dorarse. Añade la pasta de ají y cocina 2 minutos más, moviendo.",
+      "Licúa el sofrito con el queso, las galletas, la leche evaporada y la sal. Con la licuadora en marcha, añade el aceite vegetal en un chorro delgado hasta que la salsa esté tersa y espesa como una crema.",
+      "Prueba: debe cubrir el dorso de una cuchara sin escurrirse. Si está espesa, añade leche de cucharada en cucharada; si está ligera, otra galleta.",
+      "Pon las hojas de lechuga en un platón, acomoda las papas encima, báñalas con la salsa y decora con el huevo y las aceitunas. Sirve a temperatura ambiente o fría."
+    ],
+    "notas": "La salsa se guarda 3 días en el refrigerador; al enfriarse espesa, así que aflójala con un poco de leche. Si no encuentras pasta de ají amarillo, usa 3 ajíes amarillos frescos sin venas, blanqueados 3 veces en agua hirviendo. También se sirve con yuca frita."
+  },
+  "en": {
+    "nombre": "Papa a la huancaína",
+    "intro": "A Peruvian starter of boiled potatoes covered in a creamy sauce of aji amarillo, fresh cheese and evaporated milk, with hard-boiled egg and black olives.",
+    "ingredientes": [
+      "1 kg yellow potatoes",
+      "1 tablespoon salt for boiling",
+      "3 eggs",
+      "1 tablespoon oil",
+      "1/2 red onion, in chunks",
+      "1 garlic clove",
+      "1/2 cup aji amarillo paste",
+      "200 g queso fresco",
+      "4 saltine crackers",
+      "1/2 cup evaporated milk, plus more if needed",
+      "1/4 cup vegetable oil for the sauce",
+      "1/2 teaspoon salt for the sauce",
+      "6 lettuce leaves",
+      "6 black olives"
+    ],
+    "pasos": [
+      "Put the unpeeled potatoes in a pot of cold water with the salt. When it boils, cook over medium heat 20 to 25 minutes, until a knife slides in easily but they do not fall apart. Drain, peel while warm and slice 1.5 cm thick.",
+      "Cook the eggs in boiling water 10 minutes and move them to cold water. Peel and quarter them.",
+      "In a skillet, heat the tablespoon of oil over medium heat and sauté the onion and garlic 3 minutes, until the onion is soft, without browning. Add the aji paste and cook 2 more minutes, stirring.",
+      "Blend the sauté with the cheese, crackers, evaporated milk and salt. With the blender running, add the vegetable oil in a thin stream until the sauce is smooth and thick like a cream.",
+      "Taste: it should coat the back of a spoon without running. If thick, add milk a spoonful at a time; if thin, another cracker.",
+      "Lay the lettuce leaves on a platter, arrange the potatoes on top, cover them with the sauce and garnish with the egg and olives. Serve at room temperature or cold."
+    ],
+    "notas": "The sauce keeps 3 days in the fridge; it thickens as it cools, so loosen it with a little milk. If you cannot find aji amarillo paste, use 3 fresh aji amarillo peppers, deveined and blanched 3 times in boiling water. It is also served with fried yuca."
+  },
+  "imagen": "data/recetario/fotos/papa-a-la-huancaina.webp",
+  "foto": {
+    "autor": "AgainErick",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cuisine_Per%C3%BA_Papa_a_la_Huanca%C3%ADna.jpg"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "alfajores-de-maicena",
+  "cocina": "argentina",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 20,
+  "prep": 40,
+  "coccion": 12,
+  "reposo": 60,
+  "es": {
+    "nombre": "Alfajores de maicena",
+    "intro": "Galletas argentinas muy tiernas de fécula de maíz, unidas con dulce de leche y con la orilla cubierta de coco rallado.",
+    "ingredientes": [
+      "200 g de maicena",
+      "100 g de harina",
+      "1 cucharadita de polvo para hornear",
+      "1/4 de cucharadita de bicarbonato",
+      "120 g de mantequilla suave",
+      "3/4 de taza de azúcar glass (100 g)",
+      "3 yemas",
+      "1 cucharadita de extracto de vainilla",
+      "1 cucharadita de ralladura de limón",
+      "1 1/2 tazas de dulce de leche espeso",
+      "1/2 taza de coco rallado"
+    ],
+    "pasos": [
+      "Cierne la maicena, la harina, el polvo para hornear y el bicarbonato.",
+      "Bate la mantequilla con el azúcar glass 3 minutos, hasta que esté cremosa y clara. Añade las yemas de una en una, la vainilla y la ralladura.",
+      "Incorpora los secos con una espátula, sin batir, solo hasta que se forme una masa suave. Si se amasa de más, los alfajores quedan duros. Envuélvela en plástico y refrigera 1 hora.",
+      "Precalienta el horno a 170 °C. Estira la masa entre dos plásticos a 5 mm de grosor y corta círculos de 5 cm. Acomódalos en charolas con papel, separados 2 cm.",
+      "Hornea 10 a 12 minutos, hasta que estén firmes pero sin dorarse: deben quedar blancos, apenas dorados por debajo. Déjalos enfriar 10 minutos en la charola, porque calientes se rompen.",
+      "Une las tapas de dos en dos con 1 cucharadita colmada de dulce de leche, presiona suavemente para que asome por la orilla y rueda la orilla en el coco rallado."
+    ],
+    "notas": "El dulce de leche tiene que ser espeso (repostero); uno líquido se escurre. Se guardan 5 días en un recipiente cerrado y al día siguiente están aún más tiernos. Las tapas sin rellenar se congelan 2 meses."
+  },
+  "en": {
+    "nombre": "Cornstarch alfajores",
+    "intro": "Very tender Argentine cornstarch cookies sandwiched with dulce de leche, their edges rolled in shredded coconut.",
+    "ingredientes": [
+      "200 g cornstarch",
+      "100 g flour",
+      "1 teaspoon baking powder",
+      "1/4 teaspoon baking soda",
+      "120 g soft butter",
+      "3/4 cup powdered sugar (100 g)",
+      "3 egg yolks",
+      "1 teaspoon vanilla extract",
+      "1 teaspoon lemon zest",
+      "1 1/2 cups thick dulce de leche",
+      "1/2 cup shredded coconut"
+    ],
+    "pasos": [
+      "Sift the cornstarch, flour, baking powder and baking soda.",
+      "Beat the butter with the powdered sugar 3 minutes, until creamy and pale. Add the yolks one at a time, the vanilla and the zest.",
+      "Fold in the dry ingredients with a spatula, without beating, just until a soft dough forms. Overworked, the alfajores turn hard. Wrap in plastic and refrigerate 1 hour.",
+      "Preheat the oven to 170 °C. Roll the dough between two sheets of plastic to 5 mm thick and cut 5 cm rounds. Set them on parchment-lined trays, 2 cm apart.",
+      "Bake 10 to 12 minutes, until firm but not browned: they should stay white, barely golden underneath. Let them cool 10 minutes on the tray, because they break when hot.",
+      "Sandwich the rounds in pairs with 1 heaping teaspoon of dulce de leche, press gently so it peeks out at the edge and roll the edge in the coconut."
+    ],
+    "notas": "The dulce de leche must be thick (bakers style); a runny one leaks. They keep 5 days in a closed container and are even more tender the next day. Unfilled rounds freeze 2 months."
+  },
+  "imagen": "data/recetario/fotos/alfajores-de-maicena.webp",
+  "foto": {
+    "autor": "Sara McCleary",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Alfajores-de-maicena-biscuits-recipe.jpg"
+  }
+}

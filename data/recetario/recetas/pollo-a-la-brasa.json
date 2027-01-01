@@ -1,0 +1,75 @@
+{
+  "id": "pollo-a-la-brasa",
+  "cocina": "peruana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 75,
+  "reposo": 240,
+  "es": {
+    "nombre": "Pollo a la brasa al horno",
+    "intro": "El pollo rostizado peruano: marinado en soya, limón, ají panca, comino y ajo, asado hasta que la piel queda oscura y crujiente.",
+    "ingredientes": [
+      "1 pollo entero (unos 1.8 kg)",
+      "3 cucharadas de salsa de soya",
+      "2 cucharadas de jugo de limón",
+      "1 cucharada de vinagre de vino tinto",
+      "2 cucharadas de pasta de ají panca",
+      "6 dientes de ajo machacados",
+      "2 cucharaditas de comino molido",
+      "1 cucharadita de páprika",
+      "1 cucharadita de orégano seco",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "2 cucharadas de aceite",
+      "1/4 de taza de cerveza oscura"
+    ],
+    "pasos": [
+      "Seca el pollo por dentro y por fuera con papel. Con los dedos, separa con cuidado la piel de la pechuga y los muslos sin romperla.",
+      "Mezcla la soya, el limón, el vinagre, el ají panca, el ajo, el comino, la páprika, el orégano, la sal, la pimienta, el aceite y la cerveza. Unta la marinada por todo el pollo, también bajo la piel y por dentro.",
+      "Mételo en una bolsa o un recipiente tapado y refrigera al menos 4 horas, mejor toda la noche. Sácalo 30 minutos antes de hornear.",
+      "Precalienta el horno a 180 °C. Ata las piernas con hilo y pon el pollo, con la pechuga hacia arriba, sobre una rejilla encima de una charola con 1 taza de agua, para que no humee.",
+      "Hornea 60 minutos, barnizando con los jugos de la charola cada 20 minutos; sube a 220 °C los últimos 10 a 15 minutos, hasta que la piel esté oscura y crujiente y el muslo llegue a 74 °C junto al hueso (el jugo sale transparente). Si se oscurece demasiado antes, cúbrelo con papel aluminio.",
+      "Déjalo reposar 10 minutos antes de trocearlo. Sirve con papas fritas, ensalada y salsa de ají."
+    ],
+    "notas": "La cerveza oscura da el color y el sabor tostado del asador; puedes usar caldo. Para una piel aún más crujiente, deja el pollo marinado destapado en el refrigerador las últimas 2 horas. Se guarda 3 días en el refrigerador."
+  },
+  "en": {
+    "nombre": "Oven Peruvian roast chicken",
+    "intro": "Peruvian rotisserie-style chicken: marinated in soy, lime, aji panca, cumin and garlic, roasted until the skin is dark and crisp.",
+    "ingredientes": [
+      "1 whole chicken (about 1.8 kg)",
+      "3 tablespoons soy sauce",
+      "2 tablespoons lime juice",
+      "1 tablespoon red wine vinegar",
+      "2 tablespoons aji panca paste",
+      "6 garlic cloves, crushed",
+      "2 teaspoons ground cumin",
+      "1 teaspoon paprika",
+      "1 teaspoon dried oregano",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "2 tablespoons oil",
+      "1/4 cup dark beer"
+    ],
+    "pasos": [
+      "Pat the chicken dry inside and out. With your fingers, gently loosen the skin over the breast and thighs without tearing it.",
+      "Mix the soy, lime, vinegar, aji panca, garlic, cumin, paprika, oregano, salt, pepper, oil and beer. Rub the marinade all over the chicken, under the skin and inside too.",
+      "Put it in a bag or covered container and refrigerate at least 4 hours, ideally overnight. Take it out 30 minutes before roasting.",
+      "Preheat the oven to 180 °C. Tie the legs with string and set the chicken, breast up, on a rack over a tray with 1 cup of water so it does not smoke.",
+      "Roast 60 minutes, basting with the pan juices every 20 minutes; raise to 220 °C for the last 10 to 15 minutes, until the skin is dark and crisp and the thigh reaches 74 °C by the bone (juices run clear). If it darkens too soon, tent it with foil.",
+      "Let it rest 10 minutes before carving. Serve with fries, salad and aji sauce."
+    ],
+    "notas": "Dark beer gives the color and roasted flavor of the rotisserie; you can use broth. For even crisper skin, leave the marinated chicken uncovered in the fridge for the last 2 hours. It keeps 3 days in the fridge."
+  },
+  "imagen": "data/recetario/fotos/pollo-a-la-brasa.webp",
+  "foto": {
+    "autor": "Dtarazona",
+    "licencia": "Public domain",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pollo_a_la_brasa_pierna_con_papas.JPG"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "suspiro-limeno",
+  "cocina": "peruana",
+  "categoria": "Postre",
+  "momento": [
+    "snack"
+  ],
+  "porciones": 6,
+  "prep": 20,
+  "coccion": 50,
+  "reposo": 120,
+  "es": {
+    "nombre": "Suspiro limeño",
+    "intro": "Postre limeño de manjar de leches espeso y dorado cubierto con merengue de oporto y canela. Muy dulce: se sirve en porciones pequeñas.",
+    "ingredientes": [
+      "1 lata de leche condensada (397 g)",
+      "1 lata de leche evaporada (360 ml)",
+      "4 yemas",
+      "1 cucharadita de extracto de vainilla",
+      "3/4 de taza de oporto",
+      "1 taza de azúcar (200 g)",
+      "4 claras",
+      "1 cucharadita de canela molida"
+    ],
+    "pasos": [
+      "En una olla de fondo grueso, mezcla las dos leches y cocina a fuego medio-bajo 35 a 40 minutos, moviendo sin parar con una pala desde el fondo, hasta que espese y tome un color dorado claro; al pasar la pala se ve el fondo un segundo.",
+      "Bate las yemas en un tazón. Añade 3 cucharadas del manjar caliente y mezcla rápido para templarlas, y vierte todo a la olla. Cocina 2 minutos más a fuego bajo, moviendo, y añade la vainilla.",
+      "Reparte el manjar en 6 copas o vasitos y déjalo enfriar a temperatura ambiente.",
+      "Para el merengue, hierve el oporto con el azúcar a fuego medio 8 a 10 minutos, hasta punto de hebra: 115 °C, o cuando al levantar la cuchara cae un hilo fino.",
+      "Mientras, bate las claras a punto de nieve firme. Con la batidora en marcha, vierte el almíbar caliente en un chorro delgado por la orilla del tazón y bate 5 minutos más, hasta que el merengue esté brillante, firme y tibio.",
+      "Cubre el manjar con el merengue usando una manga o una cuchara, espolvorea la canela y refrigera al menos 2 horas antes de servir."
+    ],
+    "notas": "Si el almíbar cae sobre las varillas, salpica y se endurece en hilos: viértelo por la pared del tazón. Se guarda 3 días en el refrigerador. Sin alcohol, usa jugo de uva y una cucharada de jugo de limón."
+  },
+  "en": {
+    "nombre": "Suspiro limeño",
+    "intro": "A Lima dessert of thick, golden milk caramel topped with port and cinnamon meringue. Very sweet: serve in small portions.",
+    "ingredientes": [
+      "1 can sweetened condensed milk (397 g)",
+      "1 can evaporated milk (360 ml)",
+      "4 egg yolks",
+      "1 teaspoon vanilla extract",
+      "3/4 cup port wine",
+      "1 cup sugar (200 g)",
+      "4 egg whites",
+      "1 teaspoon ground cinnamon"
+    ],
+    "pasos": [
+      "In a heavy pot, mix both milks and cook over medium-low heat 35 to 40 minutes, stirring constantly from the bottom with a spatula, until it thickens and turns pale gold; when you drag the spatula, the bottom shows for a second.",
+      "Beat the yolks in a bowl. Add 3 tablespoons of the hot caramel and mix fast to temper them, then pour everything into the pot. Cook 2 more minutes over low heat, stirring, and add the vanilla.",
+      "Divide the caramel among 6 glasses or small cups and let it cool at room temperature.",
+      "For the meringue, boil the port with the sugar over medium heat 8 to 10 minutes, to thread stage: 115 °C, or when a thin thread falls from the lifted spoon.",
+      "Meanwhile, beat the whites to stiff peaks. With the mixer running, pour the hot syrup in a thin stream down the side of the bowl and beat 5 more minutes, until the meringue is glossy, stiff and lukewarm.",
+      "Top the caramel with the meringue using a piping bag or a spoon, dust with the cinnamon and refrigerate at least 2 hours before serving."
+    ],
+    "notas": "If the syrup hits the beaters, it splatters and hardens into threads: pour it down the side of the bowl. It keeps 3 days in the fridge. Alcohol-free, use grape juice and a tablespoon of lemon juice."
+  },
+  "imagen": "data/recetario/fotos/suspiro-limeno.webp",
+  "foto": {
+    "autor": "Luisfranciscopm",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Suspiro_lime%C3%B1o.jpg"
+  }
+}
