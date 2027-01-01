@@ -1,5 +1,5 @@
-import { state } from './state.js?v=274';
-import { applyTranslations, t } from './i18n.js?v=274';
+import { state } from './state.js?v=276';
+import { applyTranslations, t } from './i18n.js?v=276';
 
 let beforeLeaveViewHook = null;
 
@@ -58,7 +58,96 @@ function switchRootTab(tab) {
   updateTabBar();
 }
 
+// Arrastrar el dedo por la barra (como en el iPhone): la cápsula sigue al
+// dedo y al soltar abre la pestaña que queda debajo. Un toque sin mover el
+// dedo sigue siendo un clic normal.
+function initTabBarDrag() {
+  const bar = document.getElementById('tab-bar');
+  if (!bar) return;
+  const btns = [...bar.querySelectorAll('[data-root-tab]')];
+  const n = ROOT_TABS.length;
+  let pointerId = null;
+  let startX = 0;
+  let baseX = 0;
+  let dragging = false;
+  let suppressClickUntil = 0;
+  let catchTimer = 0;
+
+  const geom = () => {
+    const r = bar.getBoundingClientRect();
+    return { left: r.left + 6, slot: (r.width - 12) / n };
+  };
+  // Más allá de la primera y la última pestaña, la cápsula se resiste
+  // (como una goma) en lugar de pararse en seco.
+  const rubber = (x, max) => {
+    if (x < 0) return -Math.min(18, -x / 3);
+    if (x > max) return max + Math.min(18, (x - max) / 3);
+    return x;
+  };
+  const preview = (i) => btns.forEach((btn, j) => btn.classList.toggle('active', j === i));
+
+  bar.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    dragging = false;
+    bar.classList.add('pressed');
+  });
+  bar.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== pointerId) return;
+    const { left, slot } = geom();
+    const max = slot * (n - 1);
+    if (!dragging) {
+      if (Math.abs(e.clientX - startX) < 6) return;
+      dragging = true;
+      bar.setPointerCapture?.(pointerId);
+      const cur = Math.max(0, ROOT_TABS.indexOf(state.currentView)) * slot;
+      const fingerAtStart = startX - left - slot / 2;
+      // Si el dedo empezó sobre la cápsula, la arrastra desde donde está;
+      // si empezó en otra pestaña, la cápsula va primero hasta el dedo.
+      if (Math.abs(fingerAtStart - cur) <= slot / 2) {
+        baseX = cur - startX;
+      } else {
+        baseX = fingerAtStart - startX;
+        bar.classList.add('catching');
+        clearTimeout(catchTimer);
+        catchTimer = setTimeout(() => bar.classList.remove('catching'), 180);
+      }
+      bar.classList.add('dragging');
+    }
+    const x = rubber(baseX + e.clientX, max);
+    bar.style.setProperty('--tab-drag-x', x + 'px');
+    preview(Math.round(Math.min(Math.max(x, 0), max) / slot));
+  });
+  const end = (e, cancelled) => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    bar.classList.remove('pressed');
+    if (!dragging) return;
+    dragging = false;
+    suppressClickUntil = Date.now() + 400;
+    const { slot } = geom();
+    const max = slot * (n - 1);
+    const x = Math.min(Math.max(baseX + e.clientX, 0), max);
+    const tab = ROOT_TABS[Math.round(x / slot)];
+    clearTimeout(catchTimer);
+    bar.classList.remove('dragging', 'catching');
+    if (!cancelled && tab !== state.currentView && !state.isAnimatingTransition) switchRootTab(tab);
+    else updateTabBar();
+  };
+  bar.addEventListener('pointerup', (e) => end(e, false));
+  bar.addEventListener('pointercancel', (e) => end(e, true));
+  // El clic que llega al soltar después de arrastrar no cuenta
+  bar.addEventListener('click', (e) => {
+    if (Date.now() < suppressClickUntil) {
+      e.stopPropagation();
+      e.preventDefault();
+    }
+  }, true);
+}
+
 export function initTabBar() {
+  initTabBarDrag();
   document.querySelectorAll('#tab-bar [data-root-tab]').forEach((btn) => {
     // Segundo toque en la pestaña en la que ya estás (Recetario, Groceries,
     // Buscar): arriba y teclado abierto en su buscador. El foco va dentro del

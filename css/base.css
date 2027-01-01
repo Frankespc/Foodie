@@ -1484,6 +1484,36 @@ html.keyboard-open .tab-bar {
   transition: none;
 }
 
+/* Arrastrar el dedo por la barra: la cápsula sigue al dedo, un poco más
+   grande, y al soltar se asienta con el mismo muelle en la pestaña más
+   cercana (navigation.js pone .dragging y --tab-drag-x). */
+.tab-bar {
+  touch-action: none;
+}
+
+/* Al tocar, la cápsula crece un poco (escala aparte, con su propio muelle)
+   y mientras arrastras va pegada al dedo, sin retraso. */
+.tab-bar::before {
+  transition: transform var(--dur-spring) var(--ease-spring), scale 0.3s var(--ease-spring);
+}
+
+.tab-bar.pressed::before {
+  scale: 1.1;
+}
+
+.tab-bar.dragging::before {
+  transform: translateX(var(--tab-drag-x, 0));
+  transition: scale 0.3s var(--ease-spring);
+}
+
+.tab-bar.dragging.catching::before {
+  transition: transform 0.18s ease-out, scale 0.3s var(--ease-spring);
+}
+
+.tab-bar-btn {
+  transition: color 0.15s ease;
+}
+
 html[data-view="home"] .tab-bar,
 html[data-view="cocinar"] .tab-bar,
 html[data-view="despensa"] .tab-bar,
