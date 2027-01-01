@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=276';
+import { t } from './i18n.js?v=278';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -34,6 +34,21 @@ export function currentMeal(date = new Date()) {
   if (h >= 16 && h < 19) return 'snack';
   return 'cena';
 }
+
+// Tipos de plato (el campo «categoria» de cada receta), en el orden en que
+// se muestran: grupos del Recetario, su filtro, el formulario y Buscar.
+export const RECIPE_TYPES = [
+  { key: 'Plato fuerte', id: 'main', filter: 'filter_main' },
+  { key: 'Sopa', id: 'soup', filter: 'filter_soup' },
+  { key: 'Antojito', id: 'street', filter: 'filter_street' },
+  { key: 'Entrada', id: 'starter', filter: 'filter_starter' },
+  { key: 'Ensalada', id: 'salad', filter: 'cat_salad' },
+  { key: 'Guarnición', id: 'side', filter: 'filter_side' },
+  { key: 'Pan', id: 'bread', filter: 'filter_bread' },
+  { key: 'Postre', id: 'dessert', filter: 'cat_dessert' },
+  { key: 'Bebida', id: 'drink', filter: 'cat_drink' },
+];
+export const typeOf = (rec) => RECIPE_TYPES.find((x) => x.key === rec?.categoria) || RECIPE_TYPES[0];
 
 export function normalizeText(str) {
   return String(str || '')

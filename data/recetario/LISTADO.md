@@ -2,76 +2,98 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**316 recetas** · 25 sin foto
+**328 recetas** · 25 sin foto
 
 - Mexicana: 180
 - Italiana: 56
 - Estadounidense: 48
+- Peruana: 9
+- Española: 9
+- Mediterránea: 9
 - Asiática: 8
-- Española: 7
-- Peruana: 5
-- Mediterránea: 5
+- Caribeña: 3
+- Argentina: 2
 - Colombiana: 2
-- Caribeña: 2
 - Centroamericana: 2
-- Argentina: 1
 
-## Argentina (1)
+## Argentina (2)
 
-### Plato fuerte (1)
+### Antojito (1)
 
 - Empanadas de carne · `empanadas-de-carne` · almuerzo, cena
 
+### Postre (1)
+
+- Alfajores de maicena · `alfajores-de-maicena` · snack
+
 ## Asiática (8)
 
-### Plato fuerte (7)
+### Plato fuerte (6)
 
 - Arroz frito con huevo y verduras · `arroz-frito-huevo` · cena
 - Curry de garbanzos · `curry-de-garbanzos` · almuerzo, cena
 - Pad thai · `pad-thai` · cena
 - Pollo kung pao · `pollo-kung-pao` · cena
 - Pollo teriyaki · `pollo-teriyaki` · cena
-- Ramen de pollo casero · `sopa-ramen-pollo` · cena
 - Tofu salteado con verduras · `tofu-salteado` · cena
+
+### Sopa (1)
+
+- Ramen de pollo casero · `sopa-ramen-pollo` · cena
 
 ### Ensalada (1)
 
 - Ensalada de pepino asiática · `ensalada-pepino-asiatica` · almuerzo, cena
 
-## Caribeña (2)
+## Caribeña (3)
 
 ### Plato fuerte (2)
 
 - Arroz con pollo · `arroz-con-pollo` · almuerzo, cena
 - Ropa vieja · `ropa-vieja` · almuerzo, cena
 
+### Guarnición (1)
+
+- Tostones · `tostones` · almuerzo, snack, cena
+
 ## Centroamericana (2)
 
-### Plato fuerte (2)
+### Antojito (1)
+
+- Pupusas de queso y frijol · `pupusas` · cena
+
+### Guarnición (1)
 
 - Gallo pinto · `gallo-pinto` · desayuno
-- Pupusas de queso y frijol · `pupusas` · cena
 
 ## Colombiana (2)
 
-### Plato fuerte (2)
+### Sopa (1)
 
-- Arepas con queso · `arepas-con-queso` · desayuno, cena
 - Sancocho de pollo · `sancocho` · almuerzo
 
-## Española (7)
+### Antojito (1)
 
-### Plato fuerte (5)
+- Arepas con queso · `arepas-con-queso` · desayuno, cena
+
+## Española (9)
+
+### Plato fuerte (4)
 
 - Albóndigas en salsa · `albondigas-en-salsa` · almuerzo
-- Gambas al ajillo · `gambas-al-ajillo` · cena
 - Lentejas estofadas · `lentejas-estofadas` · almuerzo
 - Paella de pollo y mariscos · `paella-valenciana` · almuerzo
 - Tortilla de patatas · `tortilla-de-patatas` · almuerzo, cena
 
-### Ensalada (1)
+### Sopa (1)
 
 - Gazpacho andaluz · `gazpacho` · almuerzo
+
+### Entrada (3)
+
+- Croquetas de jamón · `croquetas-de-jamon` · snack, cena
+- Gambas al ajillo · `gambas-al-ajillo` · cena
+- Patatas bravas · `patatas-bravas` · snack, cena
 
 ### Postre (1)
 
@@ -79,37 +101,45 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 ## Estadounidense (48)
 
-### Plato fuerte (29)
+### Plato fuerte (14)
 
-- Alitas búfalo · `alitas-bufalo` · snack, cena
 - Biscuits con gravy · `biscuits-con-gravy` · desayuno
 - Camarones con grits · `shrimp-and-grits` · desayuno, almuerzo, cena
 - Chili con carne · `chili-con-carne` · almuerzo, cena
-- Clam chowder · `clam-chowder` · almuerzo, cena
 - Costillas BBQ al horno · `costillas-bbq` · almuerzo, cena
-- Grilled cheese con sopa de tomate · `grilled-cheese-sopa-tomate` · almuerzo, cena
-- Gumbo de pollo y salchicha · `gumbo` · almuerzo, cena
-- Hamburguesa clásica · `hamburguesa-clasica` · cena
 - Hot cakes esponjosos · `hot-cakes` · desayuno
 - Huevos benedictinos · `huevos-benedictinos` · desayuno
-- Huevos rellenos (deviled eggs) · `huevos-rellenos` · snack
 - Huevos revueltos con tocino y pan tostado · `huevos-con-tocino` · desayuno
 - Jambalaya · `jambalaya` · almuerzo, cena
-- Macarrones con queso · `mac-and-cheese` · almuerzo, cena
-- Palomitas caseras · `palomitas-caseras` · snack
 - Pan francés (French toast) · `pan-frances` · desayuno
 - Pastel de carne (meatloaf) · `meatloaf` · almuerzo, cena
 - Pay de pollo (chicken pot pie) · `pot-pie-de-pollo` · almuerzo, cena
-- Philly cheesesteak · `philly-cheesesteak` · almuerzo, cena
 - Pollo frito sureño · `pollo-frito-sureno` · almuerzo, cena
 - Pot roast (asado de olla) · `pot-roast` · almuerzo
+- Waffles crujientes · `waffles` · desayuno
+
+### Sopa (4)
+
+- Clam chowder · `clam-chowder` · almuerzo, cena
+- Grilled cheese con sopa de tomate · `grilled-cheese-sopa-tomate` · almuerzo, cena
+- Gumbo de pollo y salchicha · `gumbo` · almuerzo, cena
+- Sopa de pollo con fideos · `sopa-pollo-fideos` · almuerzo, cena
+
+### Antojito (7)
+
+- Hamburguesa clásica · `hamburguesa-clasica` · cena
+- Philly cheesesteak · `philly-cheesesteak` · almuerzo, cena
 - Sándwich BLT · `sandwich-blt` · almuerzo, cena
 - Sándwich club · `sandwich-club` · almuerzo, cena
 - Sándwich de pulled pork · `pulled-pork` · almuerzo, cena
 - Sloppy joes · `sloppy-joes` · almuerzo, cena
-- Sopa de pollo con fideos · `sopa-pollo-fideos` · almuerzo, cena
 - Tostada de aguacate · `tostada-de-aguacate` · desayuno, snack
-- Waffles crujientes · `waffles` · desayuno
+
+### Entrada (3)
+
+- Alitas búfalo · `alitas-bufalo` · snack, cena
+- Huevos rellenos (deviled eggs) · `huevos-rellenos` · snack
+- Palomitas caseras · `palomitas-caseras` · snack
 
 ### Ensalada (3)
 
@@ -117,20 +147,27 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Ensalada Cobb · `ensalada-cobb` · almuerzo, cena
 - Ensalada de papa estilo americano · `ensalada-de-papa` · almuerzo, cena
 
-### Postre (13)
+### Guarnición (1)
+
+- Macarrones con queso · `mac-and-cheese` · almuerzo, cena
+
+### Pan (3)
+
+- Muffins de moras azules · `muffins-de-moras` · desayuno, snack
+- Pan de plátano · `pan-de-platano` · desayuno, snack
+- Rollos de canela · `rollos-de-canela` · desayuno, snack
+
+### Postre (10)
 
 - Bolitas energéticas de avena · `bolitas-de-avena` · snack
 - Brownies de chocolate · `brownies` · snack
 - Cheesecake estilo Nueva York · `cheesecake` · snack
 - Galletas con chispas de chocolate · `galletas-chispas-chocolate` · snack
-- Muffins de moras azules · `muffins-de-moras` · desayuno, snack
-- Pan de plátano · `pan-de-platano` · desayuno, snack
 - Pastel de zanahoria · `pastel-de-zanahoria` · snack
 - Pastel red velvet · `red-velvet` · snack
 - Pay de calabaza · `pay-de-calabaza` · snack
 - Pay de manzana · `pay-de-manzana` · snack
 - Pay de nuez (pecan pie) · `pay-de-nuez` · snack
-- Rollos de canela · `rollos-de-canela` · desayuno, snack
 - Yogur con granola y fruta · `yogur-con-granola` · desayuno, snack
 
 ### Bebida (3)
@@ -141,28 +178,21 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 ## Italiana (56)
 
-### Plato fuerte (44)
+### Plato fuerte (31)
 
-- Alcachofas a la romana · `carciofi-alla-romana` · almuerzo, cena
-- Arancini sicilianos · `arancini` · snack, cena
 - Berenjenas a la parmesana · `berenjenas-a-la-parmesana` · almuerzo, cena
-- Bruschetta de jitomate · `bruschetta` · snack
 - Bucatini a la amatriciana · `bucatini-amatriciana` · almuerzo, cena
-- Cacciucco (sopa de pescado de Livorno) · `cacciucco` · almuerzo
 - Cacio e pepe · `cacio-e-pepe` · almuerzo, cena
 - Calzone de jamón y ricotta · `calzone` · almuerzo, cena
-- Caponata siciliana · `caponata` · almuerzo, snack, cena
 - Espagueti a la boloñesa · `espagueti-bolonesa` · almuerzo, cena
 - Espagueti a la puttanesca · `spaghetti-puttanesca` · almuerzo, cena
 - Espagueti aglio, olio e peperoncino · `spaghetti-aglio-olio` · almuerzo, cena
 - Espagueti alle vongole · `spaghetti-vongole` · almuerzo, cena
 - Fettuccine Alfredo · `fettuccine-alfredo` · almuerzo, cena
-- Focaccia genovesa · `focaccia` · almuerzo, snack
 - Frittata de verduras · `frittata-de-verduras` · desayuno, cena
 - Gnocchi de papa con mantequilla y salvia · `gnocchi-de-papa` · almuerzo, cena
 - Involtini de berenjena · `involtini-de-berenjena` · almuerzo, cena
 - Lasaña de carne · `lasana` · almuerzo
-- Minestrone · `minestrone` · almuerzo, cena
 - Orecchiette con brócoli · `orecchiette-con-brocoli` · almuerzo, cena
 - Ossobuco a la milanesa · `ossobuco` · almuerzo
 - Pasta al horno (ziti al forno) · `pasta-al-horno` · almuerzo, cena
@@ -170,28 +200,47 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Pasta al pomodoro · `pasta-pomodoro` · almuerzo, cena
 - Pasta alla Norma · `pasta-alla-norma` · almuerzo, cena
 - Pasta carbonara · `pasta-carbonara` · almuerzo, cena
-- Pasta e fagioli · `pasta-e-fagioli` · almuerzo, cena
 - Penne all'arrabbiata · `penne-arrabbiata` · almuerzo, cena
-- Piadina romagnola · `piadina` · almuerzo, snack, cena
 - Pizza margherita · `pizza-margherita` · almuerzo, cena
 - Polenta cremosa con hongos · `polenta-con-hongos` · almuerzo, cena
 - Pollo a la cazadora (cacciatore) · `pollo-cacciatore` · almuerzo, cena
 - Pollo a la parmesana · `pollo-parmesana` · cena
 - Pollo alla diavola · `pollo-alla-diavola` · almuerzo, cena · sin foto
 - Porchetta · `porchetta` · almuerzo
-- Ribollita toscana · `ribollita` · almuerzo, cena
 - Risotto a la milanesa · `risotto-milanesa` · almuerzo, cena
 - Risotto de champiñones · `risotto-champinones` · cena
 - Saltimbocca a la romana · `saltimbocca` · almuerzo, cena
 - Scaloppine al limón · `scaloppine-al-limone` · almuerzo, cena
+
+### Sopa (6)
+
+- Cacciucco (sopa de pescado de Livorno) · `cacciucco` · almuerzo
+- Minestrone · `minestrone` · almuerzo, cena
+- Pasta e fagioli · `pasta-e-fagioli` · almuerzo, cena
+- Ribollita toscana · `ribollita` · almuerzo, cena
 - Sopa stracciatella · `stracciatella` · almuerzo, cena
 - Tortellini en caldo · `tortellini-en-brodo` · almuerzo, cena
+
+### Antojito (1)
+
+- Piadina romagnola · `piadina` · almuerzo, snack, cena
+
+### Entrada (5)
+
+- Alcachofas a la romana · `carciofi-alla-romana` · almuerzo, cena
+- Arancini sicilianos · `arancini` · snack, cena
+- Bruschetta de jitomate · `bruschetta` · snack
+- Caponata siciliana · `caponata` · almuerzo, snack, cena
 - Vitello tonnato · `vitello-tonnato` · almuerzo, cena
 
 ### Ensalada (2)
 
 - Ensalada caprese · `ensalada-caprese` · almuerzo, cena
 - Panzanella toscana · `panzanella` · almuerzo, cena
+
+### Pan (1)
+
+- Focaccia genovesa · `focaccia` · almuerzo, snack
 
 ### Postre (10)
 
@@ -206,51 +255,48 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Torta della nonna · `torta-della-nonna` · snack
 - Zabaglione con frutos rojos · `zabaglione` · snack
 
-## Mediterránea (5)
+## Mediterránea (9)
 
-### Plato fuerte (3)
+### Plato fuerte (2)
 
-- Crema de calabaza · `crema-de-calabaza` · almuerzo, cena
-- Hummus con verduras · `hummus-con-verduras` · snack
+- Moussaka griega · `moussaka` · almuerzo, cena
 - Shakshuka · `shakshuka` · desayuno, cena
 
-### Ensalada (2)
+### Sopa (1)
+
+- Crema de calabaza · `crema-de-calabaza` · almuerzo, cena
+
+### Antojito (1)
+
+- Falafel con salsa de tahini · `falafel` · almuerzo, snack, cena
+
+### Entrada (2)
+
+- Baba ganoush · `baba-ganoush` · snack, cena
+- Hummus con verduras · `hummus-con-verduras` · snack
+
+### Ensalada (3)
 
 - Ensalada de quinoa · `ensalada-de-quinoa` · almuerzo
 - Ensalada griega · `ensalada-griega` · almuerzo, cena
+- Tabulé libanés · `tabule` · almuerzo, cena
 
 ## Mexicana (180)
 
-### Plato fuerte (127)
+### Plato fuerte (63)
 
-- Aguachile de mango · `aguachile-de-mango` · almuerzo, snack
-- Aguachile negro de camarón · `aguachile-negro` · almuerzo, snack · sin foto
-- Aguachile rojo de camarón · `aguachile-rojo` · almuerzo, snack · sin foto
-- Aguachile verde de camarón · `aguachile` · almuerzo, snack
 - Alambre de res · `alambre-de-res` · almuerzo, cena
 - Albóndigas en chipotle · `albondigas-en-chipotle` · almuerzo, cena
 - Arroz a la tumbada · `arroz-a-la-tumbada` · almuerzo
-- Arroz rojo a la mexicana · `arroz-rojo` · almuerzo
-- Arroz verde · `arroz-verde` · almuerzo · sin foto
 - Bacalao a la vizcaína · `bacalao-a-la-vizcaina` · almuerzo, cena
 - Barbacoa de res en olla · `barbacoa-de-res` · desayuno, almuerzo
 - Birria de res · `birria` · almuerzo
 - Bistec a la mexicana · `bistec-a-la-mexicana` · almuerzo, cena
 - Bistec con nopales · `bistec-con-nopales` · almuerzo, cena
 - Bisteces encebollados · `bisteces-encebollados` · almuerzo, cena · sin foto
-- Burritos de chile colorado · `burritos-de-chile-colorado` · almuerzo, cena
-- Calabacitas a la mexicana · `calabacitas-a-la-mexicana` · almuerzo, cena
-- Caldo de camarón · `caldo-de-camaron` · almuerzo
-- Caldo de pollo · `caldo-de-pollo` · almuerzo, cena
-- Caldo de queso sonorense · `caldo-de-queso` · almuerzo, cena
-- Caldo de res · `caldo-de-res` · almuerzo
-- Caldo de siete mares · `caldo-de-siete-mares` · almuerzo
-- Caldo tlalpeño · `caldo-tlalpeno` · almuerzo
 - Camarones a la diabla · `camarones-a-la-diabla` · almuerzo, cena
 - Camarones al mojo de ajo · `camarones-al-mojo-de-ajo` · almuerzo, cena
-- Carne en su jugo · `carne-en-su-jugo` · almuerzo
 - Carnitas estilo Michoacán · `carnitas` · almuerzo, cena
-- Cemitas poblanas · `cemitas-poblanas` · almuerzo, cena
 - Chamorro de cerdo en adobo · `chamorro-en-adobo` · almuerzo · sin foto
 - Chicharrón en salsa verde · `chicharron-en-salsa-verde` · almuerzo
 - Chilaquiles rojos · `chilaquiles-rojos` · desayuno
@@ -259,11 +305,9 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Chiles rellenos de queso · `chiles-rellenos` · almuerzo, cena
 - Chilorio sinaloense · `chilorio` · desayuno, almuerzo, cena
 - Cochinita pibil · `cochinita-pibil` · almuerzo, cena
-- Cóctel de camarón · `coctel-de-camaron` · almuerzo, snack
 - Costillas de cerdo en chile pasilla · `costillas-en-salsa-pasilla` · almuerzo
 - Discada norteña · `discada-nortena` · almuerzo, cena
 - Ejotes con huevo · `ejotes-con-huevo` · desayuno, cena · sin foto
-- Elotes preparados · `elotes-preparados` · snack
 - Enchiladas de mole · `enchiladas-de-mole` · almuerzo, cena
 - Enchiladas placeras con pollo · `enchiladas-placeras` · almuerzo, cena · sin foto
 - Enchiladas potosinas · `enchiladas-potosinas` · almuerzo, cena
@@ -273,15 +317,6 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Enfrijoladas · `enfrijoladas` · desayuno, cena
 - Enmoladas de huevo · `enmoladas` · desayuno, cena
 - Entomatadas · `entomatadas` · desayuno, cena
-- Esquites · `esquites` · snack
-- Flautas de pollo · `flautas-de-pollo` · almuerzo, cena
-- Frijoles charros · `frijoles-charros` · almuerzo, cena
-- Frijoles de la olla · `frijoles-de-la-olla` · almuerzo, cena
-- Frijoles refritos · `frijoles-refritos` · desayuno, almuerzo, cena
-- Gorditas de chicharrón prensado · `gorditas-de-chicharron` · desayuno, almuerzo
-- Guacamole con totopos · `guacamole` · snack
-- Guajolotas (torta de tamal) · `guajolotas` · desayuno
-- Huaraches con bistec · `huaraches` · almuerzo, cena
 - Huevos a la mexicana · `huevos-a-la-mexicana` · desayuno
 - Huevos ahogados · `huevos-ahogados` · desayuno, cena
 - Huevos al albañil · `huevos-al-albanil` · desayuno · sin foto
@@ -292,18 +327,12 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Huevos tirados · `huevos-tirados` · desayuno, cena
 - Lomo de cerdo en salsa de ciruela · `lomo-en-salsa-de-ciruela` · almuerzo, cena · sin foto
 - Machaca con huevo · `machaca-con-huevo` · desayuno
-- Menudo rojo · `menudo` · desayuno, almuerzo
 - Milanesa de res · `milanesa-de-res` · almuerzo, cena
 - Mixiotes de pollo · `mixiotes-de-pollo` · almuerzo
 - Mole amarillo oaxaqueño · `mole-amarillo` · almuerzo
-- Mole de olla · `mole-de-olla` · almuerzo
 - Mole verde con pollo · `mole-verde` · almuerzo
-- Molletes · `molletes` · desayuno, cena
-- Pambazos · `pambazos` · almuerzo, cena
-- Panuchos yucatecos · `panuchos` · almuerzo, cena
 - Papadzules · `papadzules` · almuerzo, cena
 - Papas con chorizo · `papas-con-chorizo` · desayuno, almuerzo, cena
-- Pescadillas acapulqueñas · `pescadillas` · almuerzo, snack, cena · sin foto
 - Pescado a la veracruzana · `pescado-a-la-veracruzana` · almuerzo
 - Pescado empapelado · `pescado-empapelado` · almuerzo, cena
 - Pescado zarandeado · `pescado-zarandeado` · almuerzo
@@ -314,21 +343,50 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Pollo en pipián rojo · `pipian-rojo` · almuerzo · sin foto
 - Pollo en salsa de cacahuate · `pollo-en-salsa-de-cacahuate` · almuerzo, cena · sin foto
 - Pollo en salsa verde · `pollo-en-salsa-verde` · almuerzo, cena
+- Puerco en salsa verde con verdolagas · `puerco-en-chile-verde` · almuerzo, cena
+- Rajas poblanas con crema · `rajas-con-crema` · almuerzo, cena
+- Tinga de pollo · `tinga-de-pollo` · almuerzo, cena
+- Tortitas de camarón con nopales en chile guajillo · `tortitas-de-camaron` · almuerzo
+- Tortitas de papa con queso en caldillo · `tortitas-de-papa` · almuerzo, cena
+
+### Sopa (17)
+
+- Caldo de camarón · `caldo-de-camaron` · almuerzo
+- Caldo de pollo · `caldo-de-pollo` · almuerzo, cena
+- Caldo de queso sonorense · `caldo-de-queso` · almuerzo, cena
+- Caldo de res · `caldo-de-res` · almuerzo
+- Caldo de siete mares · `caldo-de-siete-mares` · almuerzo
+- Caldo tlalpeño · `caldo-tlalpeno` · almuerzo
+- Carne en su jugo · `carne-en-su-jugo` · almuerzo
+- Menudo rojo · `menudo` · desayuno, almuerzo
+- Mole de olla · `mole-de-olla` · almuerzo
 - Pozole blanco · `pozole-blanco` · almuerzo, cena
 - Pozole rojo · `pozole-rojo` · almuerzo, cena
 - Pozole verde · `pozole-verde` · almuerzo, cena
-- Puerco en salsa verde con verdolagas · `puerco-en-chile-verde` · almuerzo, cena
-- Quesadillas de flor de calabaza · `quesadillas-de-flor-de-calabaza` · desayuno, almuerzo, cena
-- Quesadillas de huitlacoche · `quesadillas-de-huitlacoche` · desayuno, almuerzo, cena
-- Quesadillas de queso Oaxaca · `quesadillas` · desayuno, snack, cena
-- Queso fundido con chorizo · `queso-fundido` · snack, cena
-- Rajas poblanas con crema · `rajas-con-crema` · almuerzo, cena
-- Sincronizadas · `sincronizadas` · desayuno, snack, cena
 - Sopa de fideo · `sopa-de-fideo` · almuerzo
 - Sopa de habas · `sopa-de-habas` · almuerzo, cena
 - Sopa de lima yucateca · `sopa-de-lima` · almuerzo, cena
 - Sopa de tortilla · `sopa-de-tortilla` · almuerzo, cena
 - Sopa tarasca · `sopa-tarasca` · almuerzo, cena
+
+### Antojito (34)
+
+- Burritos de chile colorado · `burritos-de-chile-colorado` · almuerzo, cena
+- Cemitas poblanas · `cemitas-poblanas` · almuerzo, cena
+- Elotes preparados · `elotes-preparados` · snack
+- Esquites · `esquites` · snack
+- Flautas de pollo · `flautas-de-pollo` · almuerzo, cena
+- Gorditas de chicharrón prensado · `gorditas-de-chicharron` · desayuno, almuerzo
+- Guajolotas (torta de tamal) · `guajolotas` · desayuno
+- Huaraches con bistec · `huaraches` · almuerzo, cena
+- Molletes · `molletes` · desayuno, cena
+- Pambazos · `pambazos` · almuerzo, cena
+- Panuchos yucatecos · `panuchos` · almuerzo, cena
+- Pescadillas acapulqueñas · `pescadillas` · almuerzo, snack, cena · sin foto
+- Quesadillas de flor de calabaza · `quesadillas-de-flor-de-calabaza` · desayuno, almuerzo, cena
+- Quesadillas de huitlacoche · `quesadillas-de-huitlacoche` · desayuno, almuerzo, cena
+- Quesadillas de queso Oaxaca · `quesadillas` · desayuno, snack, cena
+- Sincronizadas · `sincronizadas` · desayuno, snack, cena
 - Sopes · `sopes` · almuerzo, cena
 - Tacos al pastor · `tacos-al-pastor` · almuerzo, cena
 - Tacos árabes · `tacos-arabes` · almuerzo, cena
@@ -342,23 +400,47 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Tamales de rajas con queso · `tamales-de-rajas` · desayuno, cena
 - Tamales rojos de cerdo · `tamales-rojos` · desayuno, cena
 - Tamales verdes de pollo · `tamales-verdes` · desayuno, cena
-- Tinga de pollo · `tinga-de-pollo` · almuerzo, cena
 - Tlacoyos de frijol · `tlacoyos` · desayuno, almuerzo, snack
 - Tlayudas oaxaqueñas · `tlayudas` · almuerzo, cena
 - Tortas ahogadas · `tortas-ahogadas` · almuerzo
-- Tortitas de camarón con nopales en chile guajillo · `tortitas-de-camaron` · almuerzo
-- Tortitas de papa con queso en caldillo · `tortitas-de-papa` · almuerzo, cena
 - Tostadas de ceviche de pescado · `tostadas-de-ceviche` · almuerzo, snack
 - Tostadas de tinga de pollo · `tostadas-de-tinga` · almuerzo, cena
 
-### Ensalada (4)
+### Entrada (9)
+
+- Aguachile de mango · `aguachile-de-mango` · almuerzo, snack
+- Aguachile negro de camarón · `aguachile-negro` · almuerzo, snack · sin foto
+- Aguachile rojo de camarón · `aguachile-rojo` · almuerzo, snack · sin foto
+- Aguachile verde de camarón · `aguachile` · almuerzo, snack
+- Cóctel de camarón · `coctel-de-camaron` · almuerzo, snack
+- Fruta con chile y limón · `fruta-con-chile` · snack
+- Guacamole con totopos · `guacamole` · snack
+- Pico de gallo · `pico-de-gallo` · almuerzo, snack, cena
+- Queso fundido con chorizo · `queso-fundido` · snack, cena
+
+### Ensalada (2)
 
 - Ensalada de nopales · `ensalada-de-nopales` · almuerzo, cena
-- Fruta con chile y limón · `fruta-con-chile` · snack
-- Pico de gallo · `pico-de-gallo` · almuerzo, snack, cena
 - Salpicón de res · `salpicon-de-res` · almuerzo, cena
 
-### Postre (33)
+### Guarnición (6)
+
+- Arroz rojo a la mexicana · `arroz-rojo` · almuerzo
+- Arroz verde · `arroz-verde` · almuerzo · sin foto
+- Calabacitas a la mexicana · `calabacitas-a-la-mexicana` · almuerzo, cena
+- Frijoles charros · `frijoles-charros` · almuerzo, cena
+- Frijoles de la olla · `frijoles-de-la-olla` · almuerzo, cena
+- Frijoles refritos · `frijoles-refritos` · desayuno, almuerzo, cena
+
+### Pan (5)
+
+- Conchas · `conchas` · desayuno, snack
+- Empanadas de calabaza · `empanadas-de-calabaza` · desayuno, snack · sin foto
+- Pan de elote · `pan-de-elote` · desayuno, snack
+- Pan de muerto · `pan-de-muerto` · desayuno, snack
+- Rosca de Reyes · `rosca-de-reyes` · desayuno, snack
+
+### Postre (28)
 
 - Alegrías de amaranto · `alegrias-de-amaranto` · desayuno, snack
 - Arroz con leche · `arroz-con-leche` · snack
@@ -373,10 +455,8 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Chongos zamoranos · `chongos-zamoranos` · snack
 - Churros con azúcar y canela · `churros` · snack
 - Cocadas · `cocadas` · snack
-- Conchas · `conchas` · desayuno, snack
 - Crepas de cajeta · `crepas-de-cajeta` · desayuno, snack · sin foto
 - Dulces de tamarindo con chile · `dulces-de-tamarindo` · snack · sin foto
-- Empanadas de calabaza · `empanadas-de-calabaza` · desayuno, snack · sin foto
 - Flan napolitano · `flan-napolitano` · —
 - Fresas con crema · `fresas-con-crema` · snack
 - Gelatina de mosaico · `gelatina-de-mosaico` · snack
@@ -384,13 +464,10 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Jamoncillo de leche con nuez · `jamoncillo-de-leche` · snack · sin foto
 - Jericalla · `jericalla` · snack
 - Paletas de fresa con crema · `paletas-de-fresa-con-crema` · snack · sin foto
-- Pan de elote · `pan-de-elote` · desayuno, snack
-- Pan de muerto · `pan-de-muerto` · desayuno, snack
 - Pastel de tres leches · `pastel-tres-leches` · snack
 - Pay de limón · `pay-de-limon` · —
 - Plátanos fritos con crema · `platanos-fritos` · snack
 - Polvorones de nuez · `polvorones-de-nuez` · snack · sin foto
-- Rosca de Reyes · `rosca-de-reyes` · desayuno, snack
 - Tamales dulces de piña y pasas · `tamales-dulces` · desayuno, snack · sin foto
 - Torrejas en miel de piloncillo · `torrejas` · desayuno, snack
 
@@ -413,15 +490,25 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Ponche navideño · `ponche-navideno` · cena
 - Tepache de piña · `tepache` · almuerzo
 
-## Peruana (5)
+## Peruana (9)
 
 ### Plato fuerte (4)
 
 - Ají de gallina · `aji-de-gallina` · almuerzo
 - Arroz chaufa · `arroz-chaufa` · almuerzo, cena
-- Ceviche peruano · `ceviche-peruano` · almuerzo
 - Lomo saltado · `lomo-saltado` · almuerzo, cena
+- Pollo a la brasa al horno · `pollo-a-la-brasa` · almuerzo, cena
 
-### Ensalada (1)
+### Antojito (1)
+
+- Anticuchos de corazón · `anticuchos` · snack, cena
+
+### Entrada (3)
 
 - Causa limeña · `causa-limena` · almuerzo
+- Ceviche peruano · `ceviche-peruano` · almuerzo
+- Papa a la huancaína · `papa-a-la-huancaina` · almuerzo, snack
+
+### Postre (1)
+
+- Suspiro limeño · `suspiro-limeno` · snack

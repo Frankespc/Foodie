@@ -1,0 +1,73 @@
+{
+  "id": "anticuchos",
+  "cocina": "peruana",
+  "categoria": "Antojito",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 15,
+  "reposo": 240,
+  "es": {
+    "nombre": "Anticuchos de corazón",
+    "intro": "Brochetas peruanas de corazón de res marinado en ají panca, vinagre y comino, asadas a fuego alto. Se sirven con papa y choclo.",
+    "ingredientes": [
+      "800 g de corazón de res limpio",
+      "1/3 de taza de pasta de ají panca",
+      "1/2 taza de vinagre de vino tinto",
+      "4 dientes de ajo machacados",
+      "1 1/2 cucharadas de comino molido",
+      "2 cucharaditas de orégano seco",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "3 cucharadas de aceite",
+      "4 papas amarillas cocidas en rodajas gruesas",
+      "2 elotes cocidos en trozos",
+      "12 palillos de brocheta remojados"
+    ],
+    "pasos": [
+      "Quita al corazón la grasa, los nervios y la membrana exterior con un cuchillo afilado. Córtalo en trozos planos de 3 x 4 cm y 1 cm de grosor.",
+      "Mezcla la pasta de ají, el vinagre, el ajo, el comino, el orégano, la sal, la pimienta y 2 cucharadas de aceite. Cubre la carne con la marinada y refrigérala tapada al menos 4 horas, o toda la noche.",
+      "Ensarta 3 trozos en cada brocheta, atravesándolos por el centro para que queden planos. Guarda la marinada.",
+      "Calienta una parrilla o una plancha a fuego alto hasta que humee. Barniza las brochetas con la marinada mezclada con el aceite restante.",
+      "Ásalas 2 a 3 minutos por lado, barnizando otra vez al voltear, hasta que tengan marcas doradas y el centro siga apenas rosado. Si se cuecen de más, el corazón se pone duro.",
+      "Dora las papas y el elote en la misma parrilla 2 minutos por lado y sirve todo junto, recién hecho."
+    ],
+    "notas": "El corazón es muy magro: el punto está en fuego muy alto y poco tiempo. Se acompaña con una salsa de ají amarillo o rocoto. Puedes hacerlos con lomo de res o pollo si prefieres; el marinado es el mismo."
+  },
+  "en": {
+    "nombre": "Beef heart anticuchos",
+    "intro": "Peruvian skewers of beef heart marinated in aji panca, vinegar and cumin, grilled over high heat. Served with potato and corn.",
+    "ingredientes": [
+      "800 g cleaned beef heart",
+      "1/3 cup aji panca paste",
+      "1/2 cup red wine vinegar",
+      "4 garlic cloves, crushed",
+      "1 1/2 tablespoons ground cumin",
+      "2 teaspoons dried oregano",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "3 tablespoons oil",
+      "4 boiled yellow potatoes, thickly sliced",
+      "2 boiled corn cobs, in pieces",
+      "12 soaked skewers"
+    ],
+    "pasos": [
+      "Trim the fat, sinew and outer membrane from the heart with a sharp knife. Cut it into flat 3 x 4 cm pieces, 1 cm thick.",
+      "Mix the aji paste, vinegar, garlic, cumin, oregano, salt, pepper and 2 tablespoons of oil. Coat the meat with the marinade and refrigerate covered at least 4 hours, or overnight.",
+      "Thread 3 pieces onto each skewer, through the center so they lie flat. Save the marinade.",
+      "Heat a grill or griddle over high heat until it smokes. Brush the skewers with the marinade mixed with the remaining oil.",
+      "Grill them 2 to 3 minutes per side, brushing again when you flip, until they have golden marks and the center is still barely pink. Overcooked, heart turns tough.",
+      "Brown the potatoes and corn on the same grill 2 minutes per side and serve everything together, right away."
+    ],
+    "notas": "Heart is very lean: the secret is very high heat and little time. Serve with an aji amarillo or rocoto sauce. You can make them with beef tenderloin or chicken if you prefer; the marinade is the same."
+  },
+  "imagen": "data/recetario/fotos/anticuchos.webp",
+  "foto": {
+    "autor": "Ser Amantio di Nicolao",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Anticuchos_on_a_skewer,_Raices_Peruvian_Cuisine.jpg"
+  }
+}

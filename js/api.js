@@ -1,13 +1,13 @@
-import { t } from './i18n.js?v=276';
-import { state } from './state.js?v=276';
-import { showToast, normalizeText } from './utils.js?v=276';
-import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=276';
-import { searchWikilibros } from './wikilibros.js?v=276';
-import { prepareRecipe } from './pipeline.js?v=276';
-import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=276';
-import { ingredientsReady } from './ingredients.js?v=276';
-import { utensilsReady } from './utensils.js?v=276';
-import { measuresReady } from './measures.js?v=276';
+import { t } from './i18n.js?v=278';
+import { state } from './state.js?v=278';
+import { showToast, normalizeText } from './utils.js?v=278';
+import { buildWebPlan, countPlanIngredients, tokenize, wordForms } from './search.js?v=278';
+import { searchWikilibros } from './wikilibros.js?v=278';
+import { prepareRecipe } from './pipeline.js?v=278';
+import { headingKind, ING_HEADING_RE, STEP_HEADING_RE, SKIP_HEADING_RE, parseRecipeText, visibleTextOf, cleanStepLine, isJunkLine } from './recipe-text.js?v=278';
+import { ingredientsReady } from './ingredients.js?v=278';
+import { utensilsReady } from './utensils.js?v=278';
+import { measuresReady } from './measures.js?v=278';
 
 // Las recetas de fuera pasan por el organizador, el limpiador y el traductor
 // (pipeline.js), con los tres diccionarios ya cargados.
@@ -30,7 +30,9 @@ export function mapMealDbToRecipe(meal) {
   let categoria = 'Plato fuerte';
   if (catRaw.includes('dessert')) categoria = 'Postre';
   else if (catRaw.includes('drink') || catRaw.includes('beverage')) categoria = 'Bebida';
-  else if (catRaw.includes('side') || catRaw.includes('starter') || catRaw.includes('vegan') || catRaw.includes('vegetarian')) {
+  else if (catRaw.includes('side')) categoria = 'Guarnición';
+  else if (catRaw.includes('starter')) categoria = 'Entrada';
+  else if (catRaw.includes('vegan') || catRaw.includes('vegetarian')) {
     categoria = 'Ensalada';
   }
 
@@ -589,6 +591,11 @@ function guessCategory(recipeObj) {
   if (/(postre|dessert|pastel|tarta|cake|galleta|cookie|helado|brownie|flan|pie\b)/.test(text)) return 'Postre';
   if (/\b(?:bebidas?|drinks?|beverages?|smoothies?|licuados?|batidos?|aguas? frescas?|atole|champurrado|horchata|limonada|lemonade|milkshakes?)\b/.test(text)) return 'Bebida';
   if (/(ensalada|salad)/.test(text)) return 'Ensalada';
+  if (/\b(?:sopas?|caldos?|pozole|menudo|consome|soups?|broths?|chowder)\b/.test(text)) return 'Sopa';
+  if (/\b(?:tacos?|quesadillas?|tortas?|tamales?|sopes|burritos?|tostadas?|sandwich(?:es)?|sandwiches|burgers?|hamburguesas?|street food)\b/.test(text)) return 'Antojito';
+  if (/\b(?:entradas?|botanas?|aperitivos?|appetizers?|starters?|dips?)\b/.test(text)) return 'Entrada';
+  if (/\b(?:guarnicion(?:es)?|acompanamientos?|side dish(?:es)?|sides?)\b/.test(text)) return 'Guarnición';
+  if (/\b(?:pan|panes|breads?|focaccia|bollos?|muffins?|rolls?)\b/.test(text)) return 'Pan';
   return 'Plato fuerte';
 }
 

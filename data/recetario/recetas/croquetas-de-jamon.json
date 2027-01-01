@@ -1,0 +1,73 @@
+{
+  "id": "croquetas-de-jamon",
+  "cocina": "espanola",
+  "categoria": "Entrada",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 30,
+  "reposo": 240,
+  "es": {
+    "nombre": "Croquetas de jamón",
+    "intro": "Croquetas españolas de bechamel muy cremosa con jamón serrano, empanizadas y fritas hasta quedar crujientes. Por dentro casi líquidas.",
+    "ingredientes": [
+      "80 g de mantequilla",
+      "2 cucharadas de aceite de oliva",
+      "1/2 cebolla picada muy fina",
+      "100 g de jamón serrano en cubitos muy pequeños",
+      "1/2 taza de harina (80 g)",
+      "3 tazas de leche entera caliente",
+      "1/4 de cucharadita de nuez moscada",
+      "1/4 de cucharadita de sal",
+      "2 huevos batidos para empanizar",
+      "1/2 taza de harina para empanizar",
+      "1 1/2 tazas de pan molido",
+      "1 litro de aceite para freír"
+    ],
+    "pasos": [
+      "En una sartén amplia, derrite la mantequilla con el aceite a fuego medio-bajo y sofríe la cebolla 8 minutos, hasta que esté transparente. Añade el jamón y cocina 1 minuto.",
+      "Añade la harina y cocina 3 minutos, moviendo, sin que tome color: así la masa no sabe a harina cruda.",
+      "Vierte la leche caliente poco a poco, batiendo con varillas para que no queden grumos. Cocina a fuego bajo 12 a 15 minutos, moviendo sin parar, hasta que la masa se despegue de las paredes de la sartén. Añade la nuez moscada y la sal (el jamón ya es salado).",
+      "Extiende la masa en un refractario engrasado, cúbrela con plástico tocando la superficie para que no haga costra y refrigérala al menos 4 horas, mejor toda la noche, hasta que esté firme.",
+      "Con dos cucharas o las manos untadas de aceite, forma croquetas de 5 cm. Pásalas por harina, huevo y pan molido, cubriéndolas bien sin huecos; si se rompe la capa, revientan al freír.",
+      "Fríelas en tandas de 5 en aceite a 180 °C, 2 minutos, hasta que estén doradas. Escúrrelas sobre papel y sirve calientes."
+    ],
+    "notas": "La masa debe estar bien fría para poder formarlas; si se pega, refrigérala más. Se congelan empanizadas y crudas hasta 3 meses: fríelas sin descongelar, a 170 °C, 3 minutos. Se hacen igual con pollo cocido deshebrado."
+  },
+  "en": {
+    "nombre": "Ham croquettes",
+    "intro": "Spanish croquettes of very creamy béchamel with serrano ham, breaded and fried until crisp. Almost molten inside.",
+    "ingredientes": [
+      "80 g butter",
+      "2 tablespoons olive oil",
+      "1/2 onion, very finely chopped",
+      "100 g serrano ham, in very small cubes",
+      "1/2 cup flour (80 g)",
+      "3 cups hot whole milk",
+      "1/4 teaspoon nutmeg",
+      "1/4 teaspoon salt",
+      "2 beaten eggs for breading",
+      "1/2 cup flour for breading",
+      "1 1/2 cups breadcrumbs",
+      "1 liter oil for frying"
+    ],
+    "pasos": [
+      "In a wide skillet, melt the butter with the oil over medium-low heat and sauté the onion 8 minutes, until translucent. Add the ham and cook 1 minute.",
+      "Add the flour and cook 3 minutes, stirring, without coloring: that way the dough does not taste of raw flour.",
+      "Pour in the hot milk little by little, whisking so no lumps form. Cook over low heat 12 to 15 minutes, stirring constantly, until the dough pulls away from the sides of the pan. Add the nutmeg and salt (the ham is already salty).",
+      "Spread the dough in a greased dish, cover with plastic touching the surface so no skin forms and refrigerate at least 4 hours, ideally overnight, until firm.",
+      "With two spoons or oiled hands, shape 5 cm croquettes. Dredge them in flour, egg and breadcrumbs, covering well with no gaps; if the coating breaks, they burst when fried.",
+      "Fry in batches of 5 in oil at 180 °C, 2 minutes, until golden. Drain on paper and serve hot."
+    ],
+    "notas": "The dough must be well chilled to shape them; if it sticks, chill it longer. They freeze breaded and raw up to 3 months: fry from frozen at 170 °C, 3 minutes. They work the same with shredded cooked chicken."
+  },
+  "imagen": "data/recetario/fotos/croquetas-de-jamon.webp",
+  "foto": {
+    "autor": "La Cesta Bar Restaurante from Madrid, ES",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Croquetas_de_jam%C3%B3n_-_lacestabar.jpg"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "patatas-bravas",
+  "cocina": "espanola",
+  "categoria": "Entrada",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 40,
+  "es": {
+    "nombre": "Patatas bravas",
+    "intro": "La tapa madrileña: papas en dados fritas dos veces hasta quedar crujientes, con salsa brava picante de páprika ahumada.",
+    "ingredientes": [
+      "1 kg de papas blancas",
+      "1 litro de aceite para freír",
+      "1 cucharadita de sal para las papas",
+      "2 cucharadas de aceite de oliva",
+      "1/2 cebolla picada fina",
+      "2 dientes de ajo picados",
+      "1 cucharada de harina",
+      "1 cucharada de páprika ahumada",
+      "1/2 cucharadita de pimienta de cayena",
+      "1 taza de caldo de pollo",
+      "1 cucharadita de vinagre de jerez",
+      "1/2 cucharadita de sal para la salsa"
+    ],
+    "pasos": [
+      "Pela las papas y córtalas en dados irregulares de 3 cm. Enjuágalas en agua fría hasta que salga limpia y sécalas muy bien con un trapo: si están húmedas, no crujen y el aceite salpica.",
+      "Salsa: en una olla pequeña, calienta el aceite de oliva a fuego medio-bajo y sofríe la cebolla 6 minutos, hasta que esté suave. Añade el ajo 1 minuto.",
+      "Añade la harina, la páprika y la cayena y mueve 30 segundos, sin que se queme la páprika (amarga). Vierte el caldo poco a poco, batiendo, y cocina 8 minutos hasta que espese. Licúa con el vinagre y la sal hasta que esté tersa.",
+      "Primera fritura: calienta el aceite a 140 °C y fríe las papas en 2 tandas, 8 a 10 minutos, hasta que estén suaves por dentro pero sin color. Sácalas y déjalas reposar 10 minutos.",
+      "Segunda fritura: sube el aceite a 180 °C y fríe las papas otra vez 3 a 4 minutos, hasta que estén doradas y crujientes. Escúrrelas sobre papel y sálalas de inmediato.",
+      "Sirve las papas calientes con la salsa brava por encima o al lado."
+    ],
+    "notas": "La doble fritura es el secreto: la primera cuece, la segunda dora. Muchos bares añaden también alioli. La salsa se guarda 5 días en el refrigerador; ajusta la cayena a tu gusto."
+  },
+  "en": {
+    "nombre": "Patatas bravas",
+    "intro": "The Madrid tapa: diced potatoes fried twice until crisp, with a spicy smoked paprika brava sauce.",
+    "ingredientes": [
+      "1 kg white potatoes",
+      "1 liter oil for frying",
+      "1 teaspoon salt for the potatoes",
+      "2 tablespoons olive oil",
+      "1/2 onion, finely chopped",
+      "2 garlic cloves, chopped",
+      "1 tablespoon flour",
+      "1 tablespoon smoked paprika",
+      "1/2 teaspoon cayenne pepper",
+      "1 cup chicken broth",
+      "1 teaspoon sherry vinegar",
+      "1/2 teaspoon salt for the sauce"
+    ],
+    "pasos": [
+      "Peel the potatoes and cut them into irregular 3 cm chunks. Rinse in cold water until it runs clear and dry them very well with a towel: wet, they do not crisp and the oil spatters.",
+      "Sauce: in a small pot, heat the olive oil over medium-low heat and sauté the onion 6 minutes, until soft. Add the garlic 1 minute.",
+      "Add the flour, paprika and cayenne and stir 30 seconds, without burning the paprika (it turns bitter). Pour in the broth little by little, whisking, and cook 8 minutes until thick. Blend with the vinegar and salt until smooth.",
+      "First fry: heat the oil to 140 °C and fry the potatoes in 2 batches, 8 to 10 minutes, until tender inside but not colored. Remove and let them rest 10 minutes.",
+      "Second fry: raise the oil to 180 °C and fry the potatoes again 3 to 4 minutes, until golden and crisp. Drain on paper and salt them right away.",
+      "Serve the potatoes hot with the brava sauce on top or on the side."
+    ],
+    "notas": "Double frying is the secret: the first cooks, the second crisps. Many bars add aioli too. The sauce keeps 5 days in the fridge; adjust the cayenne to taste."
+  },
+  "imagen": "data/recetario/fotos/patatas-bravas.webp",
+  "foto": {
+    "autor": "Juan Emilio Prades Bel",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Patatas_bravas._Tapa_de_bar_(Espa%C3%B1a).jpg"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "tostones",
+  "cocina": "caribena",
+  "categoria": "Guarnición",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 15,
+  "es": {
+    "nombre": "Tostones",
+    "intro": "Plátano verde frito, aplastado y vuelto a freír hasta quedar crujiente. Guarnición del Caribe que acompaña arroces, carnes y pescados.",
+    "ingredientes": [
+      "3 plátanos machos verdes",
+      "2 tazas de aceite para freír",
+      "1 taza de agua",
+      "2 dientes de ajo machacados",
+      "1 cucharadita de sal para el agua",
+      "1/2 cucharadita de sal para servir"
+    ],
+    "pasos": [
+      "Pela los plátanos: corta las puntas, haz un corte a lo largo de la cáscara sin llegar a la pulpa y despréndela con el pulgar. Córtalos en rodajas de 2.5 cm.",
+      "Calienta el aceite en una sartén honda a 165 °C (un trozo de plátano burbujea de forma constante). Fríe las rodajas 2 a 3 minutos por lado, hasta que estén amarillo dorado y suaves por dentro, pero sin dorarse mucho.",
+      "Sácalas y, aún calientes, aplástalas con un plato o una tostonera hasta que tengan 1 cm de grosor. Si se quiebran, estaban poco fritas.",
+      "Mezcla el agua con el ajo y la sal. Remoja los tostones en el agua de ajo 3 minutos y sécalos muy bien con papel: le da sabor y los hace más crujientes.",
+      "Sube el aceite a 180 °C y fríe los tostones otra vez 1 a 2 minutos por lado, hasta que estén dorados y crujientes en las orillas.",
+      "Escúrrelos sobre papel, espolvorea la sal y sirve de inmediato."
+    ],
+    "notas": "El plátano debe estar verde y firme; con manchas negras sale dulce y no queda crujiente. Pierden lo crujiente en 20 minutos: fríelos justo al servir. Van muy bien con mojo de ajo o guacamole."
+  },
+  "en": {
+    "nombre": "Tostones",
+    "intro": "Green plantain fried, smashed and fried again until crisp. A Caribbean side for rice, meats and fish.",
+    "ingredientes": [
+      "3 green plantains",
+      "2 cups oil for frying",
+      "1 cup water",
+      "2 garlic cloves, crushed",
+      "1 teaspoon salt for the water",
+      "1/2 teaspoon salt to serve"
+    ],
+    "pasos": [
+      "Peel the plantains: trim the ends, slit the skin lengthwise without cutting the flesh and pry it off with your thumb. Cut into 2.5 cm rounds.",
+      "Heat the oil in a deep skillet to 165 °C (a piece of plantain bubbles steadily). Fry the rounds 2 to 3 minutes per side, until golden yellow and tender inside, without browning much.",
+      "Remove them and, while hot, smash them with a plate or tostonera to 1 cm thick. If they crack, they were underfried.",
+      "Mix the water with the garlic and salt. Soak the tostones in the garlic water 3 minutes and pat them very dry: it adds flavor and makes them crisper.",
+      "Raise the oil to 180 °C and fry the tostones again 1 to 2 minutes per side, until golden and crisp at the edges.",
+      "Drain on paper, sprinkle with salt and serve right away."
+    ],
+    "notas": "The plantain must be green and firm; with black spots it turns sweet and does not crisp. They lose their crunch in 20 minutes: fry them right before serving. They go very well with garlic mojo or guacamole."
+  },
+  "imagen": "data/recetario/fotos/tostones.webp",
+  "foto": {
+    "autor": "Arnold Gatilao from Fremont, CA, USA",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tostones_-_Arnold_Gatilao.jpg"
+  }
+}

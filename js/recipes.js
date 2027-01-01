@@ -1,15 +1,15 @@
-import { state } from './state.js?v=276';
-import { t } from './i18n.js?v=276';
-import { escapeHtml, normalizeText, showToast, thumbImgAttrs } from './utils.js?v=276';
-import { iconHtml, dishEmoji } from './icons.js?v=276';
-import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=276';
-import { setDraftRecipeImage, getFormMoments, setFormMoments } from './api.js?v=276';
-import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=276';
-import { switchTab, updateCatalogCountPill } from './navigation.js?v=276';
-import { searchRecipes } from './search.js?v=276';
-import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=276';
-import { renderHomeSections } from './home.js?v=276';
-import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=276';
+import { state } from './state.js?v=278';
+import { t } from './i18n.js?v=278';
+import { escapeHtml, normalizeText, showToast, thumbImgAttrs, RECIPE_TYPES, typeOf } from './utils.js?v=278';
+import { iconHtml, dishEmoji } from './icons.js?v=278';
+import { getAllRecipes, addRecipeToDB, getRecipeById, deleteRecipeFromDB } from './db.js?v=278';
+import { setDraftRecipeImage, getFormMoments, setFormMoments } from './api.js?v=278';
+import { getMissingIngredients, renderPantry, setPantryRecipes } from './pantry.js?v=278';
+import { switchTab, updateCatalogCountPill } from './navigation.js?v=278';
+import { searchRecipes } from './search.js?v=278';
+import { openRecipeDetail, openRecipeDetailObject } from './recipe-detail.js?v=278';
+import { renderHomeSections } from './home.js?v=278';
+import { closeNewRecipeSheet } from './new-recipe-sheet.js?v=278';
 
 export const POSTER_PLACEHOLDER_HTML = '<div class="poster-hero-placeholder"><svg width="64" height="64" viewBox="0 0 24 24"><path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"/><line x1="6" y1="17" x2="18" y2="17"/></svg></div>';
 
@@ -41,10 +41,7 @@ document.addEventListener('error', (e) => {
 }, true);
 
 function getCategoryGroupLabel(cat) {
-  if (cat === 'Ensalada') return t('group_salad');
-  if (cat === 'Postre') return t('group_dessert');
-  if (cat === 'Bebida') return t('group_drink');
-  return t('group_main');
+  return t('group_' + (RECIPE_TYPES.find((x) => x.key === cat) || RECIPE_TYPES[0]).id);
 }
 
 // Estado vacío según el caso: recetario sin recetas, categoría sin recetas o
@@ -67,7 +64,8 @@ function buildEmptyStateHtml(totalRecipes, query, rawQuery = '') {
     return card(t('empty_ready'), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
   }
   if (!query && state.currentFilter !== 'todas') {
-    const key = { 'Plato fuerte': 'empty_cat_main', 'Ensalada': 'empty_cat_salad', 'Postre': 'empty_cat_dessert', 'Bebida': 'empty_cat_drink' }[state.currentFilter] || 'no_recipes_title';
+    const type = RECIPE_TYPES.find((x) => x.key === state.currentFilter);
+    const key = type ? 'empty_cat_' + type.id : 'no_recipes_title';
     return card(t(key), '', `<button type="button" class="chip" data-action="show-all">${escapeHtml(t('btn_see_all'))}</button>`);
   }
   // Sin recetas tuyas de eso: a Buscar, donde están las de Foodie e internet.
@@ -210,6 +208,13 @@ export async function renderRecipes() {
 
   updateFilterUi();
   const inCategory = allRecipes.filter(passesFilter);
+  // En el menú de filtro solo los tipos de los que tienes recetas (y el
+  // que esté elegido, para poder quitarlo).
+  const typesYouHave = new Set(allRecipes.map((r) => typeOf(r).key));
+  document.querySelectorAll('#rec-filter-menu .filter-option[data-cat]').forEach((b) => {
+    const k = b.dataset.cat;
+    b.classList.toggle('hidden', k !== 'todas' && k !== state.currentFilter && !typesYouHave.has(k));
+  });
 
   let html = '';
   if (query) {
@@ -228,8 +233,8 @@ export async function renderRecipes() {
     }
   }
 
-  const groupsOrder = ['Plato fuerte', 'Ensalada', 'Postre', 'Bebida'];
-  const grouped = { 'Plato fuerte': [], 'Ensalada': [], 'Postre': [], 'Bebida': [] };
+  const groupsOrder = RECIPE_TYPES.map((x) => x.key);
+  const grouped = Object.fromEntries(groupsOrder.map((k) => [k, []]));
 
   // Dentro de cada grupo, primero las listas para cocinar (sin perder el
   // orden de más reciente a más antigua entre ellas).
@@ -278,11 +283,11 @@ export async function renderRecipes() {
 // Filtros del Recetario (botón de filtro del buscador): una categoría y,
 // aparte, «Listas para cocinar» (no falta nada en Groceries).
 function passesFilter(rec) {
-  if (state.currentFilter !== 'todas' && (rec.categoria || 'Plato fuerte') !== state.currentFilter) return false;
+  if (state.currentFilter !== 'todas' && typeOf(rec).key !== state.currentFilter) return false;
   return !state.readyOnly || getMissingIngredients(rec.ingredientes || []).length === 0;
 }
 
-const FILTER_LABEL = { 'Plato fuerte': 'filter_main', 'Ensalada': 'cat_salad', 'Postre': 'cat_dessert', 'Bebida': 'cat_drink' };
+const FILTER_LABEL = Object.fromEntries(RECIPE_TYPES.map((x) => [x.key, x.filter]));
 
 // Pinta el estado de los filtros: marcas del menú, punto del botón y las
 // pastillas de debajo del buscador (con ✕ para quitarlas).
