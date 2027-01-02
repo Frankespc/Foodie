@@ -2,31 +2,35 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**340 recetas** · 25 sin foto
+**352 recetas** · 25 sin foto
 
 - Mexicana: 180
 - Italiana: 56
 - Estadounidense: 48
+- Española: 11
 - Peruana: 9
-- Española: 9
-- China: 6
+- China: 7
+- India: 5
+- Japonesa: 5
 - Tailandesa: 4
 - Libanesa: 4
-- India: 4
-- Japonesa: 3
-- Argentina: 2
-- Colombiana: 2
+- Griega: 4
+- Colombiana: 3
+- Argentina: 3
+- Coreana: 3
 - Caribeña: 2
 - Vietnamita: 2
 - Mediterránea: 2
-- Griega: 2
-- Coreana: 1
 - Centroamericana: 1
 - Salvadoreña: 1
 - Cubana: 1
 - Tunecina: 1
 
-## Argentina (2)
+## Argentina (3)
+
+### Plato fuerte (1)
+
+- Bife de chorizo con chimichurri · `bife-con-chimichurri` · almuerzo, cena
 
 ### Antojito (1)
 
@@ -52,11 +56,12 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 - Gallo pinto · `gallo-pinto` · desayuno
 
-## China (6)
+## China (7)
 
-### Plato fuerte (4)
+### Plato fuerte (5)
 
 - Arroz frito con huevo y verduras · `arroz-frito-huevo` · cena
+- Mapo tofu · `mapo-tofu` · almuerzo, cena
 - Pollo agridulce · `pollo-agridulce` · almuerzo, cena
 - Pollo kung pao · `pollo-kung-pao` · cena
 - Tofu salteado con verduras · `tofu-salteado` · cena
@@ -69,21 +74,27 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 - Ensalada de pepino asiática · `ensalada-pepino-asiatica` · almuerzo, cena
 
-## Colombiana (2)
+## Colombiana (3)
 
-### Sopa (1)
+### Sopa (2)
 
+- Ajiaco santafereño · `ajiaco` · almuerzo
 - Sancocho de pollo · `sancocho` · almuerzo
 
 ### Antojito (1)
 
 - Arepas con queso · `arepas-con-queso` · desayuno, cena
 
-## Coreana (1)
+## Coreana (3)
 
-### Plato fuerte (1)
+### Plato fuerte (2)
 
 - Bibimbap de res · `bibimbap` · almuerzo, cena
+- Japchae (fideos coreanos salteados) · `japchae` · almuerzo, cena
+
+### Sopa (1)
+
+- Kimchi jjigae (guiso coreano de kimchi) · `kimchi-jjigae` · almuerzo, cena
 
 ## Cubana (1)
 
@@ -91,18 +102,20 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 - Ropa vieja · `ropa-vieja` · almuerzo, cena
 
-## Española (9)
+## Española (11)
 
-### Plato fuerte (4)
+### Plato fuerte (5)
 
 - Albóndigas en salsa · `albondigas-en-salsa` · almuerzo
 - Lentejas estofadas · `lentejas-estofadas` · almuerzo
 - Paella de pollo y mariscos · `paella-valenciana` · almuerzo
+- Pisto manchego con huevo frito · `pisto-manchego` · almuerzo, cena
 - Tortilla de patatas · `tortilla-de-patatas` · almuerzo, cena
 
-### Sopa (1)
+### Sopa (2)
 
 - Gazpacho andaluz · `gazpacho` · almuerzo
+- Salmorejo cordobés · `salmorejo` · almuerzo, cena
 
 ### Entrada (3)
 
@@ -112,7 +125,7 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 ### Postre (1)
 
-- Crema catalana · `crema-catalana` · —
+- Crema catalana · `crema-catalana` · snack
 
 ## Estadounidense (48)
 
@@ -191,20 +204,26 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Malteada de chocolate · `malteada-de-chocolate` · almuerzo, cena
 - Té helado dulce del sur · `te-helado` · almuerzo
 
-## Griega (2)
+## Griega (4)
 
-### Plato fuerte (1)
+### Plato fuerte (2)
 
 - Moussaka griega · `moussaka` · almuerzo, cena
+- Spanakopita (pay griego de espinaca y feta) · `spanakopita` · almuerzo, snack, cena
+
+### Antojito (1)
+
+- Souvlaki de cerdo con tzatziki · `souvlaki` · almuerzo, cena
 
 ### Ensalada (1)
 
 - Ensalada griega · `ensalada-griega` · almuerzo, cena
 
-## India (4)
+## India (5)
 
-### Plato fuerte (3)
+### Plato fuerte (4)
 
+- Aloo gobi (papa y coliflor con especias) · `aloo-gobi` · almuerzo, cena
 - Curry de garbanzos · `curry-de-garbanzos` · almuerzo, cena
 - Dal de lentejas rojas con tarka · `dal-de-lentejas` · almuerzo, cena
 - Pollo tikka masala · `pollo-tikka-masala` · almuerzo, cena
@@ -292,15 +311,17 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Torta della nonna · `torta-della-nonna` · snack
 - Zabaglione con frutos rojos · `zabaglione` · snack
 
-## Japonesa (3)
+## Japonesa (5)
 
-### Plato fuerte (1)
+### Plato fuerte (2)
 
 - Pollo teriyaki · `pollo-teriyaki` · cena
+- Tonkatsu (cerdo empanizado japonés) · `tonkatsu` · almuerzo, cena
 
-### Sopa (1)
+### Sopa (2)
 
 - Ramen de pollo casero · `sopa-ramen-pollo` · cena
+- Sopa de miso con tofu y wakame · `sopa-de-miso` · desayuno, almuerzo, cena
 
 ### Entrada (1)
 

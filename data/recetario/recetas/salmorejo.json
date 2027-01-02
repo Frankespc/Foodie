@@ -1,0 +1,67 @@
+{
+  "id": "salmorejo",
+  "cocina": "espanola",
+  "categoria": "Sopa",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 0,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/salmorejo.webp",
+  "foto": {
+    "autor": "P.Lechien",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Salmorejo_cordouan.JPG"
+  },
+  "es": {
+    "nombre": "Salmorejo cordobés",
+    "intro": "Crema fría y espesa de jitomate, pan, ajo y aceite de oliva, servida con huevo duro y jamón serrano: la sopa de verano de Córdoba.",
+    "ingredientes": [
+      "1 kg de jitomates guaje muy maduros",
+      "200 g de pan blanco del día anterior, sin corteza",
+      "1 diente de ajo sin el germen",
+      "150 ml de aceite de oliva extra virgen",
+      "1 cucharadita de sal",
+      "2 huevos",
+      "60 g de jamón serrano en tiras finas",
+      "1 cucharada de aceite de oliva para servir"
+    ],
+    "pasos": [
+      "Cuece los huevos: ponlos en agua fría, lleva a hervor y cuécelos 10 minutos. Pásalos a agua con hielo, pélalos y pícalos.",
+      "Lava los jitomates, quítales el rabo y córtalos en cuartos. Lícualos hasta que queden líquidos y pásalos por un colador fino, presionando con una cuchara, para quitar pieles y semillas.",
+      "Regresa el jitomate a la licuadora, añade el pan en trozos y déjalo remojar 10 minutos, hasta que se empape por completo.",
+      "Agrega el ajo y la sal y licúa 1 minuto a velocidad alta.",
+      "Con la licuadora en marcha a velocidad media, vierte el aceite en un hilo delgado durante 1 minuto. La crema se vuelve más clara, anaranjada y espesa, como una mayonesa ligera: debe cubrir la cuchara y quedarse marcada al pasar el dedo. Si queda muy espesa, añade 2 cucharadas de agua fría; si queda líquida, un poco más de pan.",
+      "Prueba y ajusta de sal. Refrigera al menos 2 horas: tiene que servirse muy frío.",
+      "Sirve en tazones con el huevo picado y el jamón por encima y un hilo de aceite."
+    ],
+    "notas": "Todo depende del jitomate: si no está muy maduro y rojo, el salmorejo sale pálido y ácido; en ese caso añade 1 cucharadita de azúcar. El ajo crudo se intensifica con las horas: usa medio diente si lo vas a guardar. Aguanta 3 días en el refrigerador. No lleva vinagre en la receta clásica."
+  },
+  "en": {
+    "nombre": "Salmorejo (Córdoba cold tomato soup)",
+    "intro": "Thick cold cream of tomato, bread, garlic and olive oil, served with hard-boiled egg and serrano ham: the summer soup of Córdoba.",
+    "ingredientes": [
+      "1 kg very ripe Roma tomatoes",
+      "200 g day-old white bread, crusts removed",
+      "1 garlic clove, germ removed",
+      "150 ml extra virgin olive oil",
+      "1 teaspoon salt",
+      "2 eggs",
+      "60 g serrano ham, in thin strips",
+      "1 tablespoon olive oil to serve"
+    ],
+    "pasos": [
+      "Boil the eggs: put them in cold water, bring to a boil and cook 10 minutes. Move them to ice water, peel and chop them.",
+      "Wash the tomatoes, remove the stems and quarter them. Blend until liquid and push through a fine sieve with a spoon to remove skins and seeds.",
+      "Return the tomato to the blender, add the bread in pieces and let it soak 10 minutes, until fully soaked.",
+      "Add the garlic and salt and blend 1 minute on high.",
+      "With the blender running on medium, pour in the oil in a thin stream over 1 minute. The cream turns paler, orange and thick, like a light mayonnaise: it should coat a spoon and hold a line when you run a finger through it. If too thick, add 2 tablespoons of cold water; if runny, a little more bread.",
+      "Taste and adjust the salt. Refrigerate at least 2 hours: it must be served very cold.",
+      "Serve in bowls topped with the chopped egg and ham and a drizzle of oil."
+    ],
+    "notas": "Everything depends on the tomatoes: if not very ripe and red, the salmorejo turns pale and sour; in that case add 1 teaspoon of sugar. Raw garlic gets stronger over time: use half a clove if storing it. It keeps 3 days in the fridge. The classic recipe has no vinegar."
+  }
+}

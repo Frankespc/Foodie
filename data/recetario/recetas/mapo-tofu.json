@@ -1,0 +1,78 @@
+{
+  "id": "mapo-tofu",
+  "cocina": "china",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/mapo-tofu.webp",
+  "foto": {
+    "autor": "Archon6812",
+    "licencia": "CC BY-SA 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg"
+  },
+  "es": {
+    "nombre": "Mapo tofu",
+    "intro": "Tofu suave en una salsa roja y picante de pasta de frijol fermentado con carne de cerdo y pimienta de Sichuan, que adormece un poco los labios.",
+    "ingredientes": [
+      "400 g de tofu suave en cubos de 2 cm",
+      "1 cucharadita de sal para el agua",
+      "2 cucharadas de aceite vegetal",
+      "150 g de carne molida de cerdo",
+      "2 cucharadas de doubanjiang",
+      "1 cucharadita de chile en hojuelas",
+      "3 dientes de ajo picados",
+      "1 cucharada de jengibre picado",
+      "1 taza de caldo de pollo",
+      "1 cucharada de salsa de soya",
+      "1 cucharadita de azúcar",
+      "1 cucharada de maicena disuelta en 2 cucharadas de agua",
+      "1 cucharadita de pimienta de Sichuan tostada y molida",
+      "2 cebollitas de cambray en rodajas",
+      "2 tazas de arroz blanco cocido para servir"
+    ],
+    "pasos": [
+      "Hierve agua con la sal en una olla, apaga el fuego, añade el tofu y déjalo 3 minutos. Escúrrelo con cuidado. Así se calienta, se sazona y se vuelve un poco más firme para que no se rompa en la salsa.",
+      "Calienta el aceite en un wok a fuego medio-alto y fríe la carne 3 a 4 minutos, separándola, hasta que esté dorada y crujiente en partes.",
+      "Baja a fuego medio, añade el doubanjiang y el chile en hojuelas y fríe 1 minuto moviendo, hasta que el aceite se tiña de rojo y huela intenso. Agrega el ajo y el jengibre y mueve 30 segundos.",
+      "Vierte el caldo, la soya y el azúcar y lleva a hervor. Desliza el tofu y empújalo con el dorso de la cuchara, sin revolver, para que se cubra de salsa sin romperse. Cuece a fuego suave 4 a 5 minutos para que tome sabor.",
+      "Remueve la maicena disuelta y añádela en dos o tres partes, empujando suavemente, hasta que la salsa espese y brille y se pegue al tofu.",
+      "Espolvorea la pimienta de Sichuan y la cebollita y sirve enseguida con arroz blanco."
+    ],
+    "notas": "La pimienta de Sichuan no pica: adormece y da un aroma cítrico; tuéstala 1 minuto en sartén seca antes de molerla. El doubanjiang es muy salado: prueba antes de añadir más soya. Para la versión vegetariana usa champiñones picados en vez de carne y caldo de verduras."
+  },
+  "en": {
+    "nombre": "Mapo tofu",
+    "intro": "Soft tofu in a red, spicy sauce of fermented bean paste with ground pork and Sichuan pepper, which numbs the lips a little.",
+    "ingredientes": [
+      "400 g soft tofu, in 2 cm cubes",
+      "1 teaspoon salt for the water",
+      "2 tablespoons vegetable oil",
+      "150 g ground pork",
+      "2 tablespoons doubanjiang",
+      "1 teaspoon chili flakes",
+      "3 garlic cloves, chopped",
+      "1 tablespoon chopped ginger",
+      "1 cup chicken broth",
+      "1 tablespoon soy sauce",
+      "1 teaspoon sugar",
+      "1 tablespoon cornstarch dissolved in 2 tablespoons water",
+      "1 teaspoon Sichuan peppercorns, toasted and ground",
+      "2 green onions, sliced",
+      "2 cups cooked white rice to serve"
+    ],
+    "pasos": [
+      "Boil water with the salt in a pot, turn off the heat, add the tofu and leave it 3 minutes. Drain it gently. This heats it, seasons it and firms it slightly so it does not break in the sauce.",
+      "Heat the oil in a wok over medium-high heat and fry the pork 3 to 4 minutes, breaking it up, until browned and crisp in places.",
+      "Lower to medium, add the doubanjiang and chili flakes and fry 1 minute stirring, until the oil turns red and smells intense. Add the garlic and ginger and stir 30 seconds.",
+      "Pour in the broth, soy sauce and sugar and bring to a boil. Slide in the tofu and push it with the back of the spoon, without stirring, so it gets coated without breaking. Simmer 4 to 5 minutes so it takes on flavor.",
+      "Stir the cornstarch slurry and add it in two or three parts, pushing gently, until the sauce thickens, turns glossy and clings to the tofu.",
+      "Sprinkle with the Sichuan pepper and green onion and serve at once with white rice."
+    ],
+    "notas": "Sichuan pepper is not hot: it numbs and gives a citrusy aroma; toast it 1 minute in a dry skillet before grinding. Doubanjiang is very salty: taste before adding more soy sauce. For a vegetarian version use chopped mushrooms instead of meat and vegetable broth."
+  }
+}

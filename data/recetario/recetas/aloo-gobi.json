@@ -1,0 +1,84 @@
+{
+  "id": "aloo-gobi",
+  "cocina": "india",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 30,
+  "imagen": "data/recetario/fotos/aloo-gobi.webp",
+  "foto": {
+    "autor": "Ifrasaifi12",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gobi-aloo_ki_sabji_by_me,_location_-_my_kitchen,_meerut,_state_-_Uttar_Pradesh,_0002.jpg"
+  },
+  "es": {
+    "nombre": "Aloo gobi (papa y coliflor con especias)",
+    "intro": "Papa y coliflor salteadas con comino, cúrcuma, jengibre y jitomate hasta quedar tiernas y doradas en las orillas: un clásico vegetariano del norte de la India.",
+    "ingredientes": [
+      "3 cucharadas de aceite vegetal",
+      "1 cucharadita de semillas de comino",
+      "1 cebolla picada",
+      "2 dientes de ajo picados",
+      "1 cucharada de jengibre rallado",
+      "1 chile serrano picado",
+      "1 cucharadita de cúrcuma",
+      "1 cucharadita de semillas de cilantro molidas",
+      "1/2 cucharadita de chile en polvo",
+      "2 jitomates picados",
+      "500 g de papa en cubos de 2 cm",
+      "1 coliflor mediana en floretes de 4 cm (unos 700 g)",
+      "1 cucharadita de sal",
+      "1/4 de taza de agua",
+      "1 cucharadita de garam masala",
+      "1 cucharada de jugo de limón",
+      "1/4 de taza de cilantro picado"
+    ],
+    "pasos": [
+      "Calienta el aceite en una sartén grande o cazuela con tapa a fuego medio-alto. Añade el comino y espera 20 a 30 segundos, hasta que chisporrotee y se oscurezca un tono.",
+      "Agrega la cebolla y sofríe 5 a 6 minutos, hasta que esté dorada clara. Añade el ajo, el jengibre y el chile y mueve 1 minuto.",
+      "Incorpora la cúrcuma, el cilantro molido y el chile en polvo y mueve 30 segundos. Agrega el jitomate y cocina 4 a 5 minutos, aplastando, hasta que se deshaga y el aceite se separe por los bordes.",
+      "Añade la papa y la sal y mezcla para cubrirla de especias. Tapa y cocina a fuego medio-bajo 8 minutos, moviendo una vez.",
+      "Agrega la coliflor y el agua, mezcla con cuidado, tapa y cocina 10 a 12 minutos, moviendo cada 4 minutos sin romper los floretes, hasta que un cuchillo entre en la papa y la coliflor casi sin resistencia.",
+      "Destapa, sube a fuego medio-alto y cocina 3 a 5 minutos sin mover mucho, hasta que se evapore el líquido y las verduras se doren en algunas orillas.",
+      "Espolvorea el garam masala, rocía el limón y mezcla. Sirve con el cilantro por encima, con pan naan o arroz."
+    ],
+    "notas": "No la tapes todo el tiempo ni le pongas mucha agua: la coliflor se vuelve puré. Con chícharos congelados (1 taza) en el último paso es aloo gobi matar. Aguanta 3 días en el refrigerador. Es vegana."
+  },
+  "en": {
+    "nombre": "Aloo gobi (spiced potato and cauliflower)",
+    "intro": "Potato and cauliflower cooked with cumin, turmeric, ginger and tomato until tender and browned at the edges: a vegetarian classic of northern India.",
+    "ingredientes": [
+      "3 tablespoons vegetable oil",
+      "1 teaspoon cumin seeds",
+      "1 onion, chopped",
+      "2 garlic cloves, chopped",
+      "1 tablespoon grated ginger",
+      "1 serrano chile, chopped",
+      "1 teaspoon turmeric",
+      "1 teaspoon ground coriander seeds",
+      "1/2 teaspoon chili powder",
+      "2 tomatoes, chopped",
+      "500 g potatoes, in 2 cm cubes",
+      "1 medium cauliflower, in 4 cm florets (about 700 g)",
+      "1 teaspoon salt",
+      "1/4 cup water",
+      "1 teaspoon garam masala",
+      "1 tablespoon lemon juice",
+      "1/4 cup chopped cilantro"
+    ],
+    "pasos": [
+      "Heat the oil in a large skillet or pan with a lid over medium-high heat. Add the cumin and wait 20 to 30 seconds, until it sizzles and darkens a shade.",
+      "Add the onion and cook 5 to 6 minutes, until light golden. Add the garlic, ginger and chile and stir 1 minute.",
+      "Stir in the turmeric, ground coriander and chili powder for 30 seconds. Add the tomato and cook 4 to 5 minutes, mashing, until it breaks down and the oil separates at the edges.",
+      "Add the potatoes and salt and stir to coat them in the spices. Cover and cook over medium-low heat 8 minutes, stirring once.",
+      "Add the cauliflower and water, stir gently, cover and cook 10 to 12 minutes, stirring every 4 minutes without breaking the florets, until a knife slides into the potato and cauliflower with almost no resistance.",
+      "Uncover, raise to medium-high and cook 3 to 5 minutes without stirring much, until the liquid evaporates and the vegetables brown at some edges.",
+      "Sprinkle the garam masala, drizzle the lemon juice and toss. Serve topped with cilantro, with naan or rice."
+    ],
+    "notas": "Do not keep it covered the whole time or add much water: the cauliflower turns to mush. With frozen peas (1 cup) in the last step it is aloo gobi matar. It keeps 3 days in the fridge. It is vegan."
+  }
+}

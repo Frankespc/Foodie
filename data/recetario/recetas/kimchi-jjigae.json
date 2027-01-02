@@ -1,0 +1,78 @@
+{
+  "id": "kimchi-jjigae",
+  "cocina": "coreana",
+  "categoria": "Sopa",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 40,
+  "imagen": "data/recetario/fotos/kimchi-jjigae.webp",
+  "foto": {
+    "autor": "miyagawa",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg"
+  },
+  "es": {
+    "nombre": "Kimchi jjigae (guiso coreano de kimchi)",
+    "intro": "Guiso picante y ácido de kimchi bien fermentado con panceta de cerdo y tofu, el plato casero más querido de Corea.",
+    "ingredientes": [
+      "2 tazas de kimchi bien fermentado, picado, con su jugo (unos 400 g)",
+      "1/4 de taza del jugo del kimchi",
+      "250 g de panceta en rebanadas de 1 cm",
+      "1 cucharada de aceite vegetal",
+      "1/2 cebolla en tiras",
+      "2 dientes de ajo picados",
+      "1 cucharada de gochugaru",
+      "1 cucharada de gochujang",
+      "1 cucharadita de azúcar",
+      "3 tazas de dashi o agua (750 ml)",
+      "1 cucharada de salsa de soya",
+      "300 g de tofu firme en rebanadas de 1.5 cm",
+      "2 cebollitas de cambray en trozos de 4 cm",
+      "1 cucharadita de aceite de ajonjolí",
+      "2 tazas de arroz blanco cocido para servir"
+    ],
+    "pasos": [
+      "Calienta el aceite en una olla mediana a fuego medio-alto y dora la panceta 4 a 5 minutos, moviendo, hasta que suelte su grasa y esté dorada por las orillas. Esa grasa es la que da cuerpo al caldo.",
+      "Añade el kimchi, la cebolla y el ajo y sofríe 5 a 7 minutos, moviendo, hasta que el kimchi se vea traslúcido y empiece a dorarse un poco en el fondo.",
+      "Agrega el gochugaru, el gochujang y el azúcar y mueve 1 minuto para que se tuesten en la grasa.",
+      "Vierte el dashi, el jugo del kimchi y la soya y lleva a hervor. Baja a fuego medio-bajo, tapa y cuece 20 a 25 minutos, hasta que el kimchi esté suave y el caldo se vea rojo e intenso.",
+      "Acomoda encima el tofu y la cebollita, tapa y cuece 5 minutos más, hasta que el tofu esté caliente por dentro. No lo revuelvas fuerte para que no se rompa.",
+      "Prueba: si el kimchi era poco ácido, añade 1 cucharadita de vinagre de arroz; si está muy ácido, otra pizca de azúcar. Termina con el aceite de ajonjolí y sirve hirviendo con arroz aparte."
+    ],
+    "notas": "El secreto es el kimchi viejo y ácido (de 3 semanas o más): con kimchi fresco el guiso queda plano. Si el tuyo está recién hecho, déjalo 1 día fuera del refrigerador para que fermente más. Se puede hacer con atún en lata en vez de cerdo. Aguanta 3 días en el refrigerador y mejora al día siguiente."
+  },
+  "en": {
+    "nombre": "Kimchi jjigae (Korean kimchi stew)",
+    "intro": "Spicy, sour stew of well-fermented kimchi with pork belly and tofu, Korea’s best-loved home dish.",
+    "ingredientes": [
+      "2 cups well-fermented kimchi, chopped, with its juice (about 400 g)",
+      "1/4 cup kimchi juice",
+      "250 g pork belly, in 1 cm slices",
+      "1 tablespoon vegetable oil",
+      "1/2 onion, in strips",
+      "2 garlic cloves, chopped",
+      "1 tablespoon gochugaru",
+      "1 tablespoon gochujang",
+      "1 teaspoon sugar",
+      "3 cups dashi or water (750 ml)",
+      "1 tablespoon soy sauce",
+      "300 g firm tofu, in 1.5 cm slices",
+      "2 green onions, in 4 cm pieces",
+      "1 teaspoon sesame oil",
+      "2 cups cooked white rice to serve"
+    ],
+    "pasos": [
+      "Heat the oil in a medium pot over medium-high heat and brown the pork belly 4 to 5 minutes, stirring, until it releases its fat and is golden at the edges. That fat is what gives the broth body.",
+      "Add the kimchi, onion and garlic and cook 5 to 7 minutes, stirring, until the kimchi looks translucent and starts to brown a little on the bottom.",
+      "Add the gochugaru, gochujang and sugar and stir 1 minute so they toast in the fat.",
+      "Pour in the dashi, kimchi juice and soy sauce and bring to a boil. Lower to medium-low, cover and cook 20 to 25 minutes, until the kimchi is soft and the broth looks deep red.",
+      "Lay the tofu and green onion on top, cover and cook 5 minutes more, until the tofu is hot inside. Do not stir hard so it does not break.",
+      "Taste: if the kimchi was not very sour, add 1 teaspoon of rice vinegar; if very sour, another pinch of sugar. Finish with the sesame oil and serve piping hot with rice on the side."
+    ],
+    "notas": "The secret is old, sour kimchi (3 weeks or more): with fresh kimchi the stew tastes flat. If yours is newly made, leave it out of the fridge 1 day to ferment further. It can be made with canned tuna instead of pork. It keeps 3 days in the fridge and improves the next day."
+  }
+}

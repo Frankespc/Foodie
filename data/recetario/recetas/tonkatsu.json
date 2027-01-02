@@ -1,0 +1,76 @@
+{
+  "id": "tonkatsu",
+  "cocina": "japonesa",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 20,
+  "imagen": "data/recetario/fotos/tonkatsu.webp",
+  "foto": {
+    "autor": "ayustety",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg"
+  },
+  "es": {
+    "nombre": "Tonkatsu (cerdo empanizado japonés)",
+    "intro": "Chuletas de cerdo gruesas empanizadas en panko y fritas hasta quedar muy crujientes, servidas con col en tiras finas y salsa tonkatsu casera.",
+    "ingredientes": [
+      "4 chuletas de cerdo sin hueso de 1.5 cm de grosor (unos 150 g cada una)",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "1/2 taza de harina de trigo",
+      "2 huevos",
+      "2 tazas de panko",
+      "1 litro de aceite vegetal para freír",
+      "1/4 de col verde en tiras muy finas",
+      "4 cucharadas de cátsup para la salsa",
+      "2 cucharadas de salsa inglesa para la salsa",
+      "1 cucharada de salsa de soya para la salsa",
+      "1 cucharada de azúcar para la salsa",
+      "2 tazas de arroz blanco cocido para servir",
+      "1 limón en gajos"
+    ],
+    "pasos": [
+      "Haz cortes de 1 cm en la grasa del borde de cada chuleta cada 3 cm, para que no se encojan ni se curven al freír. Golpéalas ligeramente con el dorso del cuchillo, vuelve a darles forma y sazónalas con la sal y la pimienta por ambos lados.",
+      "Prepara tres platos: la harina, los huevos batidos y el panko. Pasa cada chuleta por harina sacudiendo el exceso, luego por el huevo dejando escurrir, y al final por el panko presionando con la mano para que se pegue bien por todos lados. Déjalas en una rejilla 10 minutos para que el empanizado se asiente.",
+      "Mezcla la cátsup, la salsa inglesa, la soya y el azúcar hasta que el azúcar se disuelva. Pon la col en agua con hielo 5 minutos para que quede crujiente y escúrrela muy bien.",
+      "Calienta el aceite en una olla honda a 170 °C (unos 3 cm de profundidad). Fríe 2 chuletas a la vez 3 minutos por lado, sin moverlas el primer minuto, hasta que estén doradas parejas.",
+      "Sube el fuego para que el aceite llegue a 180 °C y fríe 1 minuto más por lado, hasta que estén doradas oscuras y muy crujientes. El centro debe llegar a 63 °C. Sácalas de pie sobre una rejilla 3 minutos: el calor termina de cocer el centro sin secarlo.",
+      "Corta cada chuleta en tiras de 2 cm con un cuchillo bien afilado, de un solo movimiento para no desprender el empanizado. Sirve con un montón de col, arroz, el limón y la salsa por encima o aparte."
+    ],
+    "notas": "El panko da una costra más ligera y crujiente que el pan molido normal: no lo sustituyas si puedes. Si el aceite está muy caliente, el empanizado se oscurece antes de que el cerdo se cueza. Con pechuga de pollo aplanada es chicken katsu (5 a 6 minutos en total). Sobrante, se recalienta en el horno a 200 °C 8 minutos."
+  },
+  "en": {
+    "nombre": "Tonkatsu (Japanese breaded pork cutlet)",
+    "intro": "Thick pork cutlets breaded in panko and fried until very crisp, served with finely shredded cabbage and homemade tonkatsu sauce.",
+    "ingredientes": [
+      "4 boneless pork chops 1.5 cm thick (about 150 g each)",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "1/2 cup all-purpose flour",
+      "2 eggs",
+      "2 cups panko",
+      "1 liter vegetable oil for frying",
+      "1/4 green cabbage, very finely shredded",
+      "4 tablespoons ketchup for the sauce",
+      "2 tablespoons Worcestershire sauce for the sauce",
+      "1 tablespoon soy sauce for the sauce",
+      "1 tablespoon sugar for the sauce",
+      "2 cups cooked white rice to serve",
+      "1 lemon, in wedges"
+    ],
+    "pasos": [
+      "Make 1 cm cuts into the fat along the edge of each chop every 3 cm, so they do not shrink or curl when frying. Tap them lightly with the back of the knife, reshape them and season with the salt and pepper on both sides.",
+      "Set up three plates: the flour, the beaten eggs and the panko. Dredge each chop in flour shaking off the excess, then in egg letting it drip, and finally in panko, pressing with your hand so it sticks well all over. Leave them on a rack 10 minutes so the coating sets.",
+      "Mix the ketchup, Worcestershire, soy sauce and sugar until the sugar dissolves. Put the cabbage in ice water 5 minutes so it turns crisp and drain it very well.",
+      "Heat the oil in a deep pot to 170 °C (about 3 cm deep). Fry 2 chops at a time 3 minutes per side, without moving them the first minute, until evenly golden.",
+      "Raise the heat so the oil reaches 180 °C and fry 1 minute more per side, until deep golden and very crisp. The center should reach 63 °C. Stand them on a rack 3 minutes: the heat finishes cooking the center without drying it.",
+      "Cut each chop into 2 cm strips with a very sharp knife, in one motion so the coating does not come off. Serve with a pile of cabbage, rice, the lemon and the sauce on top or on the side."
+    ],
+    "notas": "Panko gives a lighter, crisper crust than regular breadcrumbs: do not swap it if you can help it. If the oil is too hot, the coating darkens before the pork cooks. With flattened chicken breast it is chicken katsu (5 to 6 minutes total). Leftovers reheat in the oven at 200 °C for 8 minutes."
+  }
+}

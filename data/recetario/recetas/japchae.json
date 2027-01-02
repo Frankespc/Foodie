@@ -1,0 +1,88 @@
+{
+  "id": "japchae",
+  "cocina": "coreana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/japchae.webp",
+  "foto": {
+    "autor": "Appleby (Wikipedia en inglés)",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_japchae_2.jpg"
+  },
+  "es": {
+    "nombre": "Japchae (fideos coreanos salteados)",
+    "intro": "Fideos de camote brillantes y elásticos salteados con res, espinaca, hongos y verduras de colores en una salsa de soya, azúcar y aceite de ajonjolí.",
+    "ingredientes": [
+      "250 g de fideos de camote",
+      "200 g de filete de res en tiras delgadas",
+      "1 cucharada de salsa de soya para la res",
+      "1 cucharadita de azúcar para la res",
+      "1 diente de ajo rallado para la res",
+      "200 g de espinaca",
+      "1 cebolla en tiras",
+      "1 zanahoria en tiras finas",
+      "1 pimiento morrón rojo en tiras finas",
+      "150 g de champiñones en láminas",
+      "2 huevos",
+      "2 cucharadas de aceite vegetal",
+      "1/4 de taza de salsa de soya para la salsa",
+      "2 cucharadas de azúcar para la salsa",
+      "2 cucharadas de aceite de ajonjolí",
+      "2 dientes de ajo picados para la salsa",
+      "1/2 cucharadita de pimienta",
+      "1 cucharada de ajonjolí tostado",
+      "1/2 cucharadita de sal para las verduras"
+    ],
+    "pasos": [
+      "Mezcla la res con la soya, el azúcar y el ajo de la marinada. En otro tazón mezcla la soya, el azúcar, el aceite de ajonjolí, el ajo y la pimienta de la salsa.",
+      "Hierve los fideos en abundante agua 6 a 7 minutos, hasta que estén transparentes y elásticos al morderlos. Escúrrelos, enjuágalos con agua fría para quitar el almidón, y córtalos con tijeras 2 o 3 veces para que no queden larguísimos. Revuélvelos con 2 cucharadas de la salsa para que no se peguen.",
+      "Blanquea la espinaca 30 segundos en agua hirviendo, pásala a agua fría, exprímela en bola y sazónala con una pizca de sal.",
+      "Bate los huevos con una pizca de sal y cuájalos en una sartén antiadherente con unas gotas de aceite a fuego bajo, como una tortilla delgada, 1 minuto por lado. Enróllala y córtala en tiras finas.",
+      "Calienta el aceite en un wok a fuego alto y saltea por separado la cebolla con la zanahoria (2 minutos), el pimiento (1 minuto) y los champiñones (3 minutos), cada uno con una pizca de sal, hasta que estén tiernos pero crujientes. Después saltea la res 2 minutos, hasta que pierda el color rosado.",
+      "Pon los fideos en el wok con el resto de la salsa y saltea 2 a 3 minutos a fuego medio, hasta que absorban la salsa y se vean brillantes y color caramelo. Apaga el fuego, añade todas las verduras, la espinaca y la res y mezcla con las manos o dos cucharas. Prueba y ajusta con soya o azúcar.",
+      "Sirve con las tiras de huevo y el ajonjolí por encima. Se come caliente o a temperatura ambiente."
+    ],
+    "notas": "Los fideos de camote se endurecen en el refrigerador: recaliéntalos en el wok con 1 cucharada de agua hasta que vuelvan a estar elásticos. No los sustituyas por fideos de arroz, que se deshacen. Sin la res y con más hongos es vegetariano. Aguanta 3 días en el refrigerador."
+  },
+  "en": {
+    "nombre": "Japchae (Korean stir-fried noodles)",
+    "intro": "Glossy, chewy sweet potato noodles stir-fried with beef, spinach, mushrooms and colorful vegetables in a soy, sugar and sesame oil sauce.",
+    "ingredientes": [
+      "250 g sweet potato noodles",
+      "200 g beef tenderloin, in thin strips",
+      "1 tablespoon soy sauce for the beef",
+      "1 teaspoon sugar for the beef",
+      "1 garlic clove, grated, for the beef",
+      "200 g spinach",
+      "1 onion, in strips",
+      "1 carrot, in thin strips",
+      "1 red bell pepper, in thin strips",
+      "150 g mushrooms, sliced",
+      "2 eggs",
+      "2 tablespoons vegetable oil",
+      "1/4 cup soy sauce for the sauce",
+      "2 tablespoons sugar for the sauce",
+      "2 tablespoons sesame oil",
+      "2 garlic cloves, chopped, for the sauce",
+      "1/2 teaspoon pepper",
+      "1 tablespoon toasted sesame seeds",
+      "1/2 teaspoon salt for the vegetables"
+    ],
+    "pasos": [
+      "Mix the beef with the marinade soy sauce, sugar and garlic. In another bowl mix the sauce soy sauce, sugar, sesame oil, garlic and pepper.",
+      "Boil the noodles in plenty of water 6 to 7 minutes, until clear and chewy when bitten. Drain, rinse with cold water to remove the starch, and snip them with scissors 2 or 3 times so they are not too long. Toss them with 2 tablespoons of the sauce so they do not stick.",
+      "Blanch the spinach 30 seconds in boiling water, move it to cold water, squeeze it into a ball and season with a pinch of salt.",
+      "Beat the eggs with a pinch of salt and set them in a nonstick skillet with a few drops of oil over low heat, like a thin omelet, 1 minute per side. Roll it up and cut into thin strips.",
+      "Heat the oil in a wok over high heat and stir-fry separately the onion with the carrot (2 minutes), the bell pepper (1 minute) and the mushrooms (3 minutes), each with a pinch of salt, until tender but crisp. Then stir-fry the beef 2 minutes, until no longer pink.",
+      "Put the noodles in the wok with the rest of the sauce and stir-fry 2 to 3 minutes over medium heat, until they absorb the sauce and look glossy and caramel-colored. Turn off the heat, add all the vegetables, the spinach and the beef and toss with your hands or two spoons. Taste and adjust with soy sauce or sugar.",
+      "Serve topped with the egg strips and sesame seeds. Eat it hot or at room temperature."
+    ],
+    "notas": "Sweet potato noodles harden in the fridge: reheat them in the wok with 1 tablespoon of water until chewy again. Do not swap them for rice noodles, which fall apart. Without beef and with more mushrooms it is vegetarian. It keeps 3 days in the fridge."
+  }
+}
