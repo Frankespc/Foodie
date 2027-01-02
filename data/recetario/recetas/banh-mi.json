@@ -1,0 +1,91 @@
+{
+  "id": "banh-mi",
+  "cocina": "vietnamita",
+  "categoria": "Antojito",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 30,
+  "coccion": 10,
+  "reposo": 60,
+  "imagen": "data/recetario/fotos/banh-mi.webp",
+  "foto": {
+    "autor": "Stu Spivack",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC.jpg"
+  },
+  "es": {
+    "nombre": "Bánh mì de cerdo",
+    "intro": "El sándwich vietnamita: pan crujiente con cerdo marinado en hierba limón, encurtido rápido de zanahoria y rábano, pepino, cilantro, chile y mayonesa.",
+    "ingredientes": [
+      "2 zanahorias en tiras finas",
+      "1 rábano blanco (daikon) de 300 g en tiras finas",
+      "1/2 taza de vinagre de arroz",
+      "1/2 taza de agua",
+      "3 cucharadas de azúcar para el encurtido",
+      "1 cucharadita de sal",
+      "500 g de lomo de cerdo en rebanadas de 5 mm",
+      "2 cucharadas de salsa de pescado",
+      "1 cucharada de salsa de soya",
+      "1 cucharada de azúcar para el cerdo",
+      "2 dientes de ajo rallados",
+      "1 tallo de hierba limón picado muy fino",
+      "1 cucharada de aceite vegetal para el cerdo",
+      "1 cucharada de aceite vegetal para la sartén",
+      "4 panes baguette individuales de 20 cm",
+      "4 cucharadas de mayonesa",
+      "100 g de paté de hígado (opcional)",
+      "1 pepino en bastones largos",
+      "1 taza de ramitas de cilantro",
+      "1 chile jalapeño en rodajas finas",
+      "1 cucharada de salsa de soya para el pan"
+    ],
+    "pasos": [
+      "Para el encurtido, mezcla el vinagre, el agua, el azúcar y la sal hasta que se disuelvan. Añade la zanahoria y el rábano, aplástalos un poco para que queden sumergidos y deja al menos 1 hora a temperatura ambiente. Deben quedar agridulces y todavía crujientes.",
+      "Mezcla el cerdo con la salsa de pescado, la soya, el azúcar, el ajo, la hierba limón y el aceite y deja marinar al menos 30 minutos (o hasta 12 horas en el refrigerador).",
+      "Calienta el aceite de la sartén a fuego alto hasta que humee un poco. Cocina el cerdo en una sola capa, por tandas, 2 a 3 minutos por lado, hasta que esté dorado y caramelizado en las orillas y cocido por dentro. Si amontonas la carne, suelta jugo y se cuece en vez de dorarse.",
+      "Calienta los panes en el horno a 200 °C 4 a 5 minutos, hasta que la corteza cruja al apretarla. Ábrelos a lo largo sin separarlos del todo y quita un poco de miga si son muy gruesos.",
+      "Unta el interior con la mayonesa por un lado y el paté por el otro, si lo usas. Salpica unas gotas de salsa de soya.",
+      "Rellena con el cerdo, el pepino, el encurtido bien escurrido, el cilantro y el jalapeño. Aprieta el pan para cerrarlo y sirve enseguida, mientras el pan sigue crujiente."
+    ],
+    "notas": "El encurtido aguanta 2 semanas en un frasco en el refrigerador y mejora al segundo día. Si no hay daikon, usa solo zanahoria o rábanos rojos rebanados. El pan vietnamita es más ligero que la baguette francesa: un bolillo crujiente funciona muy bien. El cerdo se puede cambiar por pollo o tofu con la misma marinada."
+  },
+  "en": {
+    "nombre": "Pork bánh mì",
+    "intro": "The Vietnamese sandwich: crisp bread with lemongrass-marinated pork, quick-pickled carrot and radish, cucumber, cilantro, chile and mayonnaise.",
+    "ingredientes": [
+      "2 carrots, in thin strips",
+      "1 white radish (daikon) 300 g, in thin strips",
+      "1/2 cup rice vinegar",
+      "1/2 cup water",
+      "3 tablespoons sugar for the pickle",
+      "1 teaspoon salt",
+      "500 g pork loin, in 5 mm slices",
+      "2 tablespoons fish sauce",
+      "1 tablespoon soy sauce",
+      "1 tablespoon sugar for the pork",
+      "2 garlic cloves, grated",
+      "1 lemongrass stalk, very finely chopped",
+      "1 tablespoon vegetable oil for the pork",
+      "1 tablespoon vegetable oil for the pan",
+      "4 individual baguettes, 20 cm",
+      "4 tablespoons mayonnaise",
+      "100 g liver pâté (optional)",
+      "1 cucumber, in long sticks",
+      "1 cup cilantro sprigs",
+      "1 jalapeño, thinly sliced",
+      "1 tablespoon soy sauce for the bread"
+    ],
+    "pasos": [
+      "For the pickle, mix the vinegar, water, sugar and salt until dissolved. Add the carrot and radish, press them down so they stay submerged and leave at least 1 hour at room temperature. They should be sweet-sour and still crunchy.",
+      "Mix the pork with the fish sauce, soy sauce, sugar, garlic, lemongrass and oil and marinate at least 30 minutes (or up to 12 hours in the fridge).",
+      "Heat the pan oil over high heat until it smokes slightly. Cook the pork in a single layer, in batches, 2 to 3 minutes per side, until browned and caramelized at the edges and cooked through. If you crowd the meat, it releases juice and stews instead of browning.",
+      "Warm the baguettes in the oven at 200 °C for 4 to 5 minutes, until the crust crackles when squeezed. Split them lengthwise without cutting all the way and pull out some crumb if they are thick.",
+      "Spread the inside with mayonnaise on one side and pâté on the other, if using. Sprinkle a few drops of soy sauce.",
+      "Fill with the pork, cucumber, well-drained pickle, cilantro and jalapeño. Press the bread closed and serve at once, while the bread is still crisp."
+    ],
+    "notas": "The pickle keeps 2 weeks in a jar in the fridge and improves on day two. Without daikon, use only carrot or sliced red radishes. Vietnamese bread is lighter than a French baguette: a crusty bolillo works very well. The pork can be swapped for chicken or tofu with the same marinade."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "tom-kha-gai",
+  "cocina": "tailandesa",
+  "categoria": "Sopa",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/tom-kha-gai.webp",
+  "foto": {
+    "autor": "lydiajoy1",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Tom_kha_gai2.jpg"
+  },
+  "es": {
+    "nombre": "Tom kha gai (sopa tailandesa de pollo y coco)",
+    "intro": "Sopa cremosa de leche de coco perfumada con galanga, hierba limón y hojas de lima kafir, con pollo y hongos, equilibrada entre salado, ácido y un toque dulce.",
+    "ingredientes": [
+      "500 g de muslos de pollo sin hueso en tiras delgadas",
+      "2 latas de leche de coco (400 ml cada una)",
+      "1 taza de caldo de pollo",
+      "2 tallos de hierba limón",
+      "1 trozo de galanga de 5 cm en rodajas finas (unas 12)",
+      "6 hojas de lima kafir",
+      "150 g de champiñones o setas en láminas",
+      "2 chiles de árbol frescos, machacados",
+      "3 cucharadas de salsa de pescado",
+      "1 cucharadita de azúcar de palma",
+      "3 cucharadas de jugo de limón",
+      "1/4 de taza de cilantro picado"
+    ],
+    "pasos": [
+      "Prepara los aromáticos: corta la punta seca y la base dura de la hierba limón, quita la primera capa y corta los tallos en trozos de 5 cm; machácalos con el mango del cuchillo para que suelten el aroma. Rasga las hojas de lima kafir por la mitad quitando la vena central.",
+      "En una olla pon la leche de coco, el caldo, la hierba limón, la galanga y las hojas de lima. Calienta a fuego medio hasta que empiece a humear y apenas burbujee en las orillas; cuécelo así 5 minutos para que se perfume. No lo dejes hervir fuerte: la leche de coco se corta y queda granulosa.",
+      "Añade el pollo y cuece 6 a 8 minutos a fuego suave, moviendo de vez en cuando, hasta que las tiras estén blancas por dentro.",
+      "Agrega los champiñones y los chiles y cuece 3 minutos más, hasta que los hongos se ablanden.",
+      "Apaga el fuego y sazona con la salsa de pescado, el azúcar de palma y el jugo de limón. Prueba: debe saber salada, ácida y apenas dulce a la vez; ajusta con más salsa de pescado o más limón. El limón se añade fuera del fuego para que no se vuelva amargo.",
+      "Sirve en tazones con el cilantro por encima. Los trozos de hierba limón, galanga y hojas de lima dan sabor pero no se comen: apártalos al comer o retíralos antes de servir."
+    ],
+    "notas": "Si no encuentras galanga, usa jengibre en la misma cantidad: sabe distinto, más picante y menos cítrico. Sin hojas de lima kafir, usa la ralladura de 1 limón. Recalienta a fuego suave sin hervir; aguanta 3 días en el refrigerador. No se congela bien porque la leche de coco se separa."
+  },
+  "en": {
+    "nombre": "Tom kha gai (Thai chicken coconut soup)",
+    "intro": "Creamy coconut milk soup scented with galangal, lemongrass and makrut lime leaves, with chicken and mushrooms, balanced between salty, sour and a touch of sweet.",
+    "ingredientes": [
+      "500 g boneless chicken thighs, in thin strips",
+      "2 cans coconut milk (400 ml each)",
+      "1 cup chicken broth",
+      "2 lemongrass stalks",
+      "1 piece galangal 5 cm, thinly sliced (about 12 slices)",
+      "6 makrut lime leaves",
+      "150 g mushrooms, sliced",
+      "2 fresh chiles de árbol, bruised",
+      "3 tablespoons fish sauce",
+      "1 teaspoon palm sugar",
+      "3 tablespoons lime juice",
+      "1/4 cup chopped cilantro"
+    ],
+    "pasos": [
+      "Prepare the aromatics: trim the dry tip and hard base of the lemongrass, remove the first layer and cut the stalks into 5 cm pieces; bruise them with the back of the knife so they release their aroma. Tear the makrut lime leaves in half, removing the center vein.",
+      "In a pot combine the coconut milk, broth, lemongrass, galangal and lime leaves. Heat over medium heat until it steams and barely bubbles at the edges; cook it like that 5 minutes so it takes on the aroma. Do not let it boil hard: coconut milk splits and turns grainy.",
+      "Add the chicken and cook 6 to 8 minutes at a gentle simmer, stirring now and then, until the strips are white inside.",
+      "Add the mushrooms and chiles and cook 3 minutes more, until the mushrooms soften.",
+      "Turn off the heat and season with the fish sauce, palm sugar and lime juice. Taste: it should be salty, sour and just sweet at once; adjust with more fish sauce or lime. The lime goes in off the heat so it does not turn bitter.",
+      "Serve in bowls topped with cilantro. The lemongrass, galangal and lime leaf pieces give flavor but are not eaten: set them aside while eating or remove them before serving."
+    ],
+    "notas": "If you cannot find galangal, use ginger in the same amount: it tastes different, spicier and less citrusy. Without makrut lime leaves, use the zest of 1 lime. Reheat gently without boiling; it keeps 3 days in the fridge. It does not freeze well because the coconut milk separates."
+  }
+}

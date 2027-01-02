@@ -1,4 +1,4 @@
-import { t } from './i18n.js?v=278';
+import { t } from './i18n.js?v=280';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -48,6 +48,23 @@ export const RECIPE_TYPES = [
   { key: 'Postre', id: 'dessert', filter: 'cat_dessert' },
   { key: 'Bebida', id: 'drink', filter: 'cat_drink' },
 ];
+// País (o región) de origen de cada receta del recetario: data/recetario
+// guarda el id en «cocina»; Buscar agrupa los países por región en
+// data/categorias.json. Se muestra en la receta con su bandera.
+export const CUISINES = {
+  mexicana: ['🇲🇽', 'México', 'Mexico'], italiana: ['🇮🇹', 'Italia', 'Italy'], espanola: ['🇪🇸', 'España', 'Spain'],
+  peruana: ['🇵🇪', 'Perú', 'Peru'], americana: ['🇺🇸', 'Estados Unidos', 'United States'], argentina: ['🇦🇷', 'Argentina', 'Argentina'],
+  colombiana: ['🇨🇴', 'Colombia', 'Colombia'], cubana: ['🇨🇺', 'Cuba', 'Cuba'], salvadorena: ['🇸🇻', 'El Salvador', 'El Salvador'],
+  caribena: ['🌴', 'Caribe', 'Caribbean'], centroamericana: ['🌎', 'Centroamérica', 'Central America'],
+  japonesa: ['🇯🇵', 'Japón', 'Japan'], china: ['🇨🇳', 'China', 'China'], india: ['🇮🇳', 'India', 'India'],
+  coreana: ['🇰🇷', 'Corea', 'Korea'], tailandesa: ['🇹🇭', 'Tailandia', 'Thailand'], vietnamita: ['🇻🇳', 'Vietnam', 'Vietnam'],
+  griega: ['🇬🇷', 'Grecia', 'Greece'], libanesa: ['🇱🇧', 'Líbano', 'Lebanon'], tunecina: ['🇹🇳', 'Túnez', 'Tunisia'],
+  mediterranea: ['🫒', 'Mediterráneo', 'Mediterranean'], asiatica: ['🥢', 'Asia', 'Asia'],
+};
+export function cuisineLabel(id, lang) {
+  const c = CUISINES[id];
+  return c ? `${c[0]} ${lang === 'en' ? c[2] : c[1]}` : '';
+}
 export const typeOf = (rec) => RECIPE_TYPES.find((x) => x.key === rec?.categoria) || RECIPE_TYPES[0];
 
 export function normalizeText(str) {

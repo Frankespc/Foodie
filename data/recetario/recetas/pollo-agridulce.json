@@ -1,0 +1,86 @@
+{
+  "id": "pollo-agridulce",
+  "cocina": "china",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 25,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/pollo-agridulce.webp",
+  "foto": {
+    "autor": "PattayaPatrol",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:DFC_0882_A_colorful_plate_of_sweet_and_sour_chicken_with_bell_peppers_pineapple_chunks_and_scallions_served_in_a_white_oval_dish.jpg"
+  },
+  "es": {
+    "nombre": "Pollo agridulce",
+    "intro": "Trozos de pollo rebozados y crujientes, envueltos en una salsa brillante de vinagre, azúcar y cátsup con pimiento, cebolla y piña, al estilo de los restaurantes chinos.",
+    "ingredientes": [
+      "600 g de pechuga de pollo en cubos de 3 cm",
+      "1 huevo",
+      "1 cucharada de salsa de soya para el pollo",
+      "1/4 de cucharadita de sal",
+      "1/2 taza de maicena para el rebozado",
+      "1/4 de taza de harina de trigo",
+      "1 litro de aceite vegetal para freír",
+      "1 cucharada de aceite vegetal para saltear",
+      "1 pimiento morrón rojo en cuadros de 3 cm",
+      "1 pimiento morrón verde en cuadros de 3 cm",
+      "1 cebolla en cuadros de 3 cm",
+      "1 taza de piña en trozos",
+      "1/3 de taza de cátsup",
+      "1/4 de taza de vinagre de arroz",
+      "3 cucharadas de azúcar",
+      "1 cucharada de salsa de soya para la salsa",
+      "1/2 taza de agua",
+      "1 cucharada de maicena disuelta en 2 cucharadas de agua"
+    ],
+    "pasos": [
+      "Mezcla el pollo con el huevo, la soya y la sal y deja reposar 10 minutos. En un tazón aparte combina la maicena y la harina del rebozado.",
+      "Mezcla en un tazón la cátsup, el vinagre, el azúcar, la soya y la media taza de agua de la salsa. Ten aparte la maicena disuelta.",
+      "Calienta el aceite en una olla honda a 175 °C (un trocito de pan debe dorarse en 40 segundos). Escurre el pollo, pásalo por la mezcla de harinas sacudiendo el exceso y fríelo en 2 o 3 tandas 4 a 5 minutos, hasta que esté dorado claro y crujiente y a 74 °C por dentro. Escurre sobre una rejilla, no sobre papel, para que no se ablande por abajo.",
+      "Para que quede más crujiente, sube el aceite a 190 °C y fríe todo el pollo junto otra vez 1 minuto. Escúrrelo.",
+      "En un wok o sartén grande calienta la cucharada de aceite a fuego alto y saltea la cebolla y los pimientos 2 minutos, hasta que brillen y se ablanden por fuera pero sigan crujientes. Añade la piña y saltea 1 minuto más.",
+      "Vierte la mezcla de la salsa y lleva a hervor. Remueve la maicena disuelta y échala moviendo; en 30 a 60 segundos la salsa se vuelve espesa y brillante.",
+      "Apaga el fuego, añade el pollo y mezcla solo 20 a 30 segundos para cubrirlo. Sirve enseguida con arroz blanco: si espera en la salsa, el rebozado se ablanda."
+    ],
+    "notas": "El vinagre de arroz se puede sustituir por vinagre blanco con 1 cucharadita más de azúcar. La piña de lata sirve: usa 1/2 taza de su jugo en vez del agua y quita 1 cucharada de azúcar. Sobrante, se recalienta en el horno a 200 °C 8 minutos, no en el microondas."
+  },
+  "en": {
+    "nombre": "Sweet and sour chicken",
+    "intro": "Crisp battered chicken pieces coated in a glossy sauce of vinegar, sugar and ketchup with bell pepper, onion and pineapple, Chinese-restaurant style.",
+    "ingredientes": [
+      "600 g chicken breast, in 3 cm cubes",
+      "1 egg",
+      "1 tablespoon soy sauce for the chicken",
+      "1/4 teaspoon salt",
+      "1/2 cup cornstarch for the coating",
+      "1/4 cup all-purpose flour",
+      "1 liter vegetable oil for frying",
+      "1 tablespoon vegetable oil for stir-frying",
+      "1 red bell pepper, in 3 cm squares",
+      "1 green bell pepper, in 3 cm squares",
+      "1 onion, in 3 cm squares",
+      "1 cup pineapple chunks",
+      "1/3 cup ketchup",
+      "1/4 cup rice vinegar",
+      "3 tablespoons sugar",
+      "1 tablespoon soy sauce for the sauce",
+      "1/2 cup water",
+      "1 tablespoon cornstarch dissolved in 2 tablespoons water"
+    ],
+    "pasos": [
+      "Mix the chicken with the egg, soy sauce and salt and let it sit 10 minutes. In a separate bowl combine the cornstarch and flour for the coating.",
+      "In a bowl mix the ketchup, vinegar, sugar, soy sauce and the half cup of water for the sauce. Keep the dissolved cornstarch aside.",
+      "Heat the oil in a deep pot to 175 °C (a cube of bread should brown in 40 seconds). Drain the chicken, toss it in the flour mixture shaking off the excess and fry in 2 or 3 batches 4 to 5 minutes, until light golden and crisp and 74 °C inside. Drain on a rack, not on paper, so it does not go soft underneath.",
+      "For extra crunch, raise the oil to 190 °C and fry all the chicken together again for 1 minute. Drain.",
+      "In a wok or large skillet heat the tablespoon of oil over high heat and stir-fry the onion and peppers 2 minutes, until glossy and softened outside but still crisp. Add the pineapple and stir-fry 1 minute more.",
+      "Pour in the sauce mixture and bring to a boil. Stir the dissolved cornstarch and add it while stirring; in 30 to 60 seconds the sauce turns thick and glossy.",
+      "Turn off the heat, add the chicken and toss just 20 to 30 seconds to coat. Serve at once with white rice: if it waits in the sauce, the coating goes soft."
+    ],
+    "notas": "Rice vinegar can be swapped for white vinegar plus 1 extra teaspoon of sugar. Canned pineapple works: use 1/2 cup of its juice instead of the water and cut 1 tablespoon of sugar. Leftovers reheat in the oven at 200 °C for 8 minutes, not in the microwave."
+  }
+}

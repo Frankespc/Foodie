@@ -1,0 +1,82 @@
+{
+  "id": "gyozas",
+  "cocina": "japonesa",
+  "categoria": "Entrada",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 45,
+  "coccion": 15,
+  "imagen": "data/recetario/fotos/gyozas.webp",
+  "foto": {
+    "autor": "Enming Yan / 闫恩铭",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Gyoza_no_Antei_-_3.jpg"
+  },
+  "es": {
+    "nombre": "Gyozas de cerdo y col",
+    "intro": "Empanadillas japonesas doradas por abajo y tiernas por arriba, cocidas en la sartén con el método de dorar, vaporizar y volver a dorar.",
+    "ingredientes": [
+      "300 g de carne molida de cerdo (no muy magra)",
+      "250 g de col china picada muy fina",
+      "1/2 cucharadita de sal para la col",
+      "2 cebollitas de cambray picadas finas",
+      "2 dientes de ajo rallados",
+      "1 cucharada de jengibre rallado",
+      "1 cucharada de salsa de soya",
+      "1 cucharadita de aceite de ajonjolí",
+      "1 cucharadita de maicena",
+      "1/4 de cucharadita de pimienta blanca",
+      "30 discos para gyoza",
+      "2 cucharadas de aceite vegetal para la sartén",
+      "1/3 de taza de agua para el vapor (por tanda)",
+      "3 cucharadas de salsa de soya para la salsa",
+      "2 cucharadas de vinagre de arroz para la salsa",
+      "1/2 cucharadita de aceite de ajonjolí para la salsa"
+    ],
+    "pasos": [
+      "Mezcla la col china con la media cucharadita de sal y déjala reposar 10 minutos. Exprímela a puñados con fuerza sobre el fregadero hasta que no suelte más agua: si queda húmeda, el relleno se vuelve aguado y rompe la masa.",
+      "En un tazón junta el cerdo, la col exprimida, las cebollitas, el ajo, el jengibre, la soya, el aceite de ajonjolí, la maicena y la pimienta. Mezcla con la mano en una sola dirección durante 2 minutos, hasta que la pasta se vea pegajosa y se despegue en una sola pieza.",
+      "Pon un disco en la palma, coloca 1 cucharadita colmada de relleno en el centro y moja con el dedo la mitad del borde. Dobla por la mitad y cierra haciendo 5 o 6 pliegues en el lado de delante, presionando contra el de atrás. Apóyala en una charola enharinada para que quede de pie con la base plana.",
+      "Calienta 1 cucharada de aceite en una sartén antiadherente de 28 cm con tapa a fuego medio-alto. Acomoda 15 gyozas de pie, muy juntas en círculo, y dóralas sin moverlas 2 a 3 minutos, hasta que la base esté dorada oscura.",
+      "Vierte 1/3 de taza de agua de golpe (salpica: ten la tapa en la mano) y tapa enseguida. Baja a fuego medio y deja 5 a 6 minutos, hasta que casi toda el agua se evapore y la masa de arriba se vea translúcida.",
+      "Destapa y deja 1 a 2 minutos más, hasta que la sartén deje de chisporrotear y la base vuelva a crujir. Despega con una espátula y vuelca sobre un plato con la base dorada hacia arriba. Repite con el resto.",
+      "Mezcla la soya, el vinagre de arroz y el aceite de ajonjolí de la salsa y sírvela aparte para mojar."
+    ],
+    "notas": "Se congelan crudas: en una charola separadas 2 horas y luego en bolsa, hasta 3 meses. Se cuecen sin descongelar añadiendo 2 minutos más de vapor. Si se pegan a la sartén, faltó dejar que el agua se evaporara del todo antes de despegarlas."
+  },
+  "en": {
+    "nombre": "Pork and cabbage gyoza",
+    "intro": "Japanese dumplings golden underneath and tender on top, cooked in the pan with the fry, steam and fry-again method.",
+    "ingredientes": [
+      "300 g ground pork (not too lean)",
+      "250 g napa cabbage, very finely chopped",
+      "1/2 teaspoon salt for the cabbage",
+      "2 green onions, finely chopped",
+      "2 garlic cloves, grated",
+      "1 tablespoon grated ginger",
+      "1 tablespoon soy sauce",
+      "1 teaspoon sesame oil",
+      "1 teaspoon cornstarch",
+      "1/4 teaspoon white pepper",
+      "30 gyoza wrappers",
+      "2 tablespoons vegetable oil for the pan",
+      "1/3 cup water for steaming (per batch)",
+      "3 tablespoons soy sauce for the sauce",
+      "2 tablespoons rice vinegar for the sauce",
+      "1/2 teaspoon sesame oil for the sauce"
+    ],
+    "pasos": [
+      "Toss the napa cabbage with the half teaspoon of salt and let it sit 10 minutes. Squeeze it hard by handfuls over the sink until no more water comes out: if it stays wet, the filling turns watery and tears the wrappers.",
+      "In a bowl combine the pork, squeezed cabbage, green onions, garlic, ginger, soy sauce, sesame oil, cornstarch and pepper. Mix by hand in one direction for 2 minutes, until the paste looks sticky and comes away in one piece.",
+      "Hold a wrapper in your palm, put 1 heaped teaspoon of filling in the center and wet half the edge with a finger. Fold in half and seal with 5 or 6 pleats on the front side, pressing against the back. Set it on a floured tray so it stands with a flat base.",
+      "Heat 1 tablespoon of oil in a 28 cm nonstick skillet with a lid over medium-high heat. Arrange 15 gyoza standing up, tightly packed in a circle, and brown them without moving 2 to 3 minutes, until the bases are deep golden.",
+      "Pour in 1/3 cup of water all at once (it spatters: have the lid in hand) and cover at once. Lower to medium and cook 5 to 6 minutes, until nearly all the water has evaporated and the wrappers on top look translucent.",
+      "Uncover and cook 1 to 2 minutes more, until the pan stops sizzling and the bases are crisp again. Loosen with a spatula and flip onto a plate, golden side up. Repeat with the rest.",
+      "Mix the sauce soy sauce, rice vinegar and sesame oil and serve on the side for dipping."
+    ],
+    "notas": "They freeze raw: on a tray, apart, for 2 hours, then in a bag, up to 3 months. Cook from frozen with 2 extra minutes of steam. If they stick to the pan, the water had not fully evaporated before loosening them."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "naan-de-ajo",
+  "cocina": "india",
+  "categoria": "Pan",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 25,
+  "coccion": 20,
+  "reposo": 90,
+  "imagen": "data/recetario/fotos/naan-de-ajo.webp",
+  "foto": {
+    "autor": "ノボホショコロトソ",
+    "licencia": "CC BY 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Cheese_naan_and_Garlic_naan.jpg"
+  },
+  "es": {
+    "nombre": "Pan naan de ajo",
+    "intro": "Pan plano indio esponjoso con yogur, cocido en sartén muy caliente hasta que se infla con burbujas tostadas y barnizado con mantequilla de ajo y cilantro.",
+    "ingredientes": [
+      "2 1/4 tazas de harina de trigo (300 g) y un poco para extender",
+      "2 1/4 cucharaditas de levadura seca (7 g)",
+      "1 cucharadita de azúcar",
+      "1 cucharadita de sal",
+      "1/2 taza de agua tibia (120 ml, a unos 40 °C)",
+      "1/3 de taza de yogur natural a temperatura ambiente (80 g)",
+      "2 cucharadas de aceite vegetal",
+      "4 cucharadas de mantequilla derretida (60 g)",
+      "3 dientes de ajo picados muy finos",
+      "2 cucharadas de cilantro picado"
+    ],
+    "pasos": [
+      "Mezcla el agua tibia con el azúcar y la levadura y deja 5 a 10 minutos, hasta que haga espuma en la superficie. Si no espuma, la levadura no sirve o el agua estaba muy caliente: empieza de nuevo.",
+      "En un tazón grande combina la harina y la sal. Añade la levadura, el yogur y el aceite y mezcla hasta formar una masa pegajosa.",
+      "Amasa sobre la mesa ligeramente enharinada 8 a 10 minutos, hasta que esté lisa, elástica y apenas pegajosa. Agrega harina solo de cucharada en cucharada: demasiada harina hace un naan denso.",
+      "Pon la masa en un tazón engrasado, tapa con un trapo y deja levar en un lugar tibio 1 a 1 1/2 horas, hasta que doble su tamaño y al hundir un dedo el hueco tarde en rellenarse.",
+      "Mezcla la mantequilla derretida con el ajo y el cilantro. Desinfla la masa, divídela en 8 bolas y déjalas reposar tapadas 10 minutos. Extiende cada una en un óvalo de unos 5 mm de grueso y 20 cm de largo.",
+      "Calienta una sartén de hierro o antiadherente gruesa a fuego medio-alto hasta que una gota de agua chisporrotee y se evapore al instante. Coloca un naan sin aceite y cocina 1 a 2 minutos, hasta que salgan burbujas grandes arriba y la base tenga manchas doradas oscuras. No lo aplastes.",
+      "Voltéalo y cocina 1 minuto más, hasta que las burbujas se tuesten. Barnízalo enseguida con la mantequilla de ajo y guárdalo envuelto en un trapo limpio mientras haces el resto, para que siga suave."
+    ],
+    "notas": "Con yogur griego la masa queda más densa: mejor yogur natural normal. Si la sartén no está bien caliente, el naan queda pálido y duro; si humea mucho, se quema antes de inflarse. Se congelan cocidos, separados con papel, 2 meses; se recalientan en la sartén 30 segundos por lado."
+  },
+  "en": {
+    "nombre": "Garlic naan",
+    "intro": "Fluffy Indian flatbread with yogurt, cooked in a very hot skillet until it puffs with toasted bubbles and brushed with garlic and cilantro butter.",
+    "ingredientes": [
+      "2 1/4 cups all-purpose flour (300 g), plus a little for rolling",
+      "2 1/4 teaspoons dry yeast (7 g)",
+      "1 teaspoon sugar",
+      "1 teaspoon salt",
+      "1/2 cup warm water (120 ml, about 40 °C)",
+      "1/3 cup plain yogurt, at room temperature (80 g)",
+      "2 tablespoons vegetable oil",
+      "4 tablespoons melted butter (60 g)",
+      "3 garlic cloves, very finely chopped",
+      "2 tablespoons chopped cilantro"
+    ],
+    "pasos": [
+      "Mix the warm water with the sugar and yeast and leave 5 to 10 minutes, until foamy on top. If it does not foam, the yeast is dead or the water was too hot: start again.",
+      "In a large bowl combine the flour and salt. Add the yeast, yogurt and oil and mix into a sticky dough.",
+      "Knead on a lightly floured counter 8 to 10 minutes, until smooth, elastic and barely sticky. Add flour only a tablespoon at a time: too much flour makes a dense naan.",
+      "Put the dough in a greased bowl, cover with a towel and let it rise somewhere warm 1 to 1 1/2 hours, until doubled and a poked finger leaves a dent that fills back slowly.",
+      "Mix the melted butter with the garlic and cilantro. Punch down the dough, divide it into 8 balls and let them rest covered 10 minutes. Roll each into an oval about 5 mm thick and 20 cm long.",
+      "Heat a cast-iron or heavy nonstick skillet over medium-high heat until a drop of water sizzles and evaporates instantly. Add one naan with no oil and cook 1 to 2 minutes, until large bubbles rise on top and the base has dark golden spots. Do not press it.",
+      "Flip and cook 1 minute more, until the bubbles toast. Brush it right away with the garlic butter and keep it wrapped in a clean towel while you make the rest, so it stays soft."
+    ],
+    "notas": "Greek yogurt makes a denser dough: plain regular yogurt is better. If the skillet is not hot enough, the naan turns out pale and tough; if it smokes a lot, it burns before puffing. Cooked naan freezes, separated with paper, 2 months; reheat in the skillet 30 seconds per side."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "curry-verde-de-pollo",
+  "cocina": "tailandesa",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 25,
+  "imagen": "data/recetario/fotos/curry-verde-de-pollo.webp",
+  "foto": {
+    "autor": "Acabashi",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Thai_green_chicken_curry_at_Highgate_Cricket_Club,_Crouch_End,_London_3.jpg"
+  },
+  "es": {
+    "nombre": "Curry verde tailandés de pollo",
+    "intro": "Pollo y verduras en una salsa de leche de coco con pasta de curry verde, hojas de lima kafir y albahaca, picante y aromático.",
+    "ingredientes": [
+      "1 lata de leche de coco (400 ml), sin agitar",
+      "1 cucharada de aceite vegetal",
+      "3 cucharadas de pasta de curry verde",
+      "600 g de muslos de pollo sin hueso en trozos de 3 cm",
+      "1 taza de caldo de pollo",
+      "1 calabacita en medias lunas",
+      "1 pimiento morrón rojo en tiras",
+      "1 taza de ejotes en trozos de 4 cm",
+      "4 hojas de lima kafir",
+      "2 cucharadas de salsa de pescado",
+      "1 cucharada de azúcar de palma",
+      "1 taza de hojas de albahaca",
+      "1 chile de árbol fresco en rodajas (opcional)",
+      "2 tazas de arroz jazmín cocido para servir"
+    ],
+    "pasos": [
+      "Abre la lata de leche de coco sin agitarla y saca con una cuchara la crema espesa de arriba (unas 4 o 5 cucharadas); deja el resto líquido aparte.",
+      "Calienta el aceite en un wok u olla ancha a fuego medio, añade la crema de coco y muévela 2 a 3 minutos hasta que burbujee y empiece a soltar aceite por las orillas. Agrega la pasta de curry y sofríe 2 a 3 minutos, moviendo sin parar, hasta que huela intenso y el aceite se vea verde y separado. Este paso es el que da el sabor: no lo apresures.",
+      "Añade el pollo y muévelo 2 a 3 minutos para cubrirlo de la pasta, hasta que pierda el color crudo por fuera.",
+      "Vierte el resto de la leche de coco y el caldo, agrega las hojas de lima rasgadas y lleva a un hervor suave. Cuece 8 minutos a fuego medio-bajo, sin que hierva fuerte.",
+      "Añade los ejotes y cuece 3 minutos; agrega la calabacita y el pimiento y cuece 3 a 4 minutos más, hasta que estén tiernos pero firmes y el pollo esté cocido (74 °C).",
+      "Sazona con la salsa de pescado y el azúcar de palma, empezando con la mitad; prueba y añade el resto si hace falta. Debe ser picante, salado y ligeramente dulce. Las pastas de curry varían mucho de intensidad entre marcas.",
+      "Apaga el fuego, añade la albahaca y el chile y mezcla solo hasta que las hojas se marchiten. Sirve con arroz jazmín."
+    ],
+    "notas": "Empieza con 2 cucharadas de pasta si no te gusta muy picante. La salsa queda más ligera que un curry indio: es normal. Se puede hacer con camarón (añádelo en los últimos 3 minutos) o con tofu firme. Aguanta 3 días en el refrigerador; la albahaca se oscurece al guardar."
+  },
+  "en": {
+    "nombre": "Thai green chicken curry",
+    "intro": "Chicken and vegetables in a coconut milk sauce with green curry paste, makrut lime leaves and basil, spicy and fragrant.",
+    "ingredientes": [
+      "1 can coconut milk (400 ml), unshaken",
+      "1 tablespoon vegetable oil",
+      "3 tablespoons green curry paste",
+      "600 g boneless chicken thighs, in 3 cm pieces",
+      "1 cup chicken broth",
+      "1 zucchini, in half-moons",
+      "1 red bell pepper, in strips",
+      "1 cup green beans, in 4 cm pieces",
+      "4 makrut lime leaves",
+      "2 tablespoons fish sauce",
+      "1 tablespoon palm sugar",
+      "1 cup basil leaves",
+      "1 fresh chile de árbol, sliced (optional)",
+      "2 cups cooked jasmine rice to serve"
+    ],
+    "pasos": [
+      "Open the can of coconut milk without shaking it and spoon out the thick cream on top (about 4 or 5 tablespoons); set the thin liquid aside.",
+      "Heat the oil in a wok or wide pot over medium heat, add the coconut cream and stir 2 to 3 minutes until it bubbles and starts releasing oil at the edges. Add the curry paste and fry 2 to 3 minutes, stirring constantly, until it smells intense and the oil looks green and separated. This step is what gives the flavor: do not rush it.",
+      "Add the chicken and stir 2 to 3 minutes to coat it in the paste, until it loses its raw color outside.",
+      "Pour in the rest of the coconut milk and the broth, add the torn lime leaves and bring to a gentle boil. Cook 8 minutes over medium-low heat, without a hard boil.",
+      "Add the green beans and cook 3 minutes; add the zucchini and bell pepper and cook 3 to 4 minutes more, until tender but firm and the chicken is cooked (74 °C).",
+      "Season with the fish sauce and palm sugar, starting with half; taste and add the rest if needed. It should be spicy, salty and slightly sweet. Curry pastes vary a lot in strength between brands.",
+      "Turn off the heat, add the basil and chile and stir just until the leaves wilt. Serve with jasmine rice."
+    ],
+    "notas": "Start with 2 tablespoons of paste if you do not like it very spicy. The sauce is thinner than an Indian curry: that is normal. It works with shrimp (add in the last 3 minutes) or firm tofu. It keeps 3 days in the fridge; the basil darkens when stored."
+  }
+}

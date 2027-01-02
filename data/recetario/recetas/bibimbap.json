@@ -1,0 +1,97 @@
+{
+  "id": "bibimbap",
+  "cocina": "coreana",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 40,
+  "coccion": 30,
+  "reposo": 30,
+  "imagen": "data/recetario/fotos/bibimbap.webp",
+  "foto": {
+    "autor": "abex (a flickr user)",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg"
+  },
+  "es": {
+    "nombre": "Bibimbap de res",
+    "intro": "El tazón coreano de arroz con verduras sazonadas por separado, res marinada, huevo frito y salsa de gochujang, que se mezcla todo en la mesa.",
+    "ingredientes": [
+      "2 tazas de arroz de grano corto",
+      "2 1/2 tazas de agua para el arroz",
+      "300 g de filete de res en tiras delgadas",
+      "2 cucharadas de salsa de soya para la res",
+      "1 cucharada de azúcar para la res",
+      "1 cucharadita de aceite de ajonjolí para la res",
+      "1 diente de ajo rallado para la res",
+      "200 g de espinaca",
+      "200 g de germinado de soya",
+      "2 zanahorias en bastones finos",
+      "1 calabacita en bastones finos",
+      "150 g de champiñones rebanados",
+      "2 cucharadas de aceite de ajonjolí para las verduras",
+      "2 dientes de ajo picados para las verduras",
+      "1 cucharadita de sal para las verduras",
+      "2 cucharadas de aceite vegetal",
+      "4 huevos",
+      "4 cucharadas de gochujang",
+      "1 cucharada de azúcar para la salsa",
+      "1 cucharada de aceite de ajonjolí para la salsa",
+      "1 cucharada de vinagre de arroz",
+      "1 cucharada de agua para la salsa",
+      "1 cucharada de ajonjolí tostado"
+    ],
+    "pasos": [
+      "Lava el arroz frotándolo entre las manos hasta que el agua salga casi clara. Cuécelo con las 2 1/2 tazas de agua: hierve a fuego alto, tapa, baja al mínimo 15 minutos y deja reposar 10 minutos tapado sin abrir.",
+      "Mezcla la res con la soya, el azúcar, el aceite de ajonjolí y el ajo de la marinada y déjala 20 minutos mientras preparas las verduras.",
+      "Pon a hervir agua con una pizca de sal. Blanquea la espinaca 30 segundos, pásala a agua fría y exprímela en bola. Blanquea el germinado 2 minutos y escúrrelo. Aliña cada uno por separado con 1/2 cucharada de aceite de ajonjolí, un poco de ajo picado y una pizca de sal.",
+      "Calienta 1 cucharada de aceite vegetal en una sartén a fuego medio-alto y saltea por separado la zanahoria (2 minutos), la calabacita (2 minutos) y los champiñones (4 minutos, hasta que suelten su agua y se doren), cada uno con una pizca de sal y el resto del ajo. Deben quedar tiernos pero firmes.",
+      "En la misma sartén bien caliente saltea la res 2 a 3 minutos, en una sola capa, hasta que se dore y la marinada se reduzca a un glaseado.",
+      "Fríe los huevos en el aceite restante a fuego medio, 2 a 3 minutos, hasta que la clara esté cuajada y la yema siga líquida.",
+      "Mezcla el gochujang, el azúcar, el aceite de ajonjolí, el vinagre y el agua de la salsa hasta que quede lisa. Sirve el arroz en tazones, acomoda encima las verduras y la res en montones separados, el huevo al centro y el ajonjolí. Cada quien añade salsa al gusto y lo mezcla todo antes de comer."
+    ],
+    "notas": "Si tienes un tazón de barro (dolsot) o una sartén de hierro, calienta el arroz con aceite de ajonjolí 5 minutos antes de servir para que se forme una costra crujiente. La salsa pica: empieza con 1 cucharada por tazón. Las verduras aguantan 3 días en el refrigerador por separado."
+  },
+  "en": {
+    "nombre": "Beef bibimbap",
+    "intro": "The Korean bowl of rice with separately seasoned vegetables, marinated beef, a fried egg and gochujang sauce, all mixed together at the table.",
+    "ingredientes": [
+      "2 cups short-grain rice",
+      "2 1/2 cups water for the rice",
+      "300 g beef tenderloin, in thin strips",
+      "2 tablespoons soy sauce for the beef",
+      "1 tablespoon sugar for the beef",
+      "1 teaspoon sesame oil for the beef",
+      "1 garlic clove, grated, for the beef",
+      "200 g spinach",
+      "200 g soybean sprouts",
+      "2 carrots, in thin sticks",
+      "1 zucchini, in thin sticks",
+      "150 g mushrooms, sliced",
+      "2 tablespoons sesame oil for the vegetables",
+      "2 garlic cloves, chopped, for the vegetables",
+      "1 teaspoon salt for the vegetables",
+      "2 tablespoons vegetable oil",
+      "4 eggs",
+      "4 tablespoons gochujang",
+      "1 tablespoon sugar for the sauce",
+      "1 tablespoon sesame oil for the sauce",
+      "1 tablespoon rice vinegar",
+      "1 tablespoon water for the sauce",
+      "1 tablespoon toasted sesame seeds"
+    ],
+    "pasos": [
+      "Wash the rice, rubbing it between your hands, until the water runs nearly clear. Cook it with the 2 1/2 cups of water: boil over high heat, cover, lower to minimum for 15 minutes and let it rest 10 minutes covered without opening.",
+      "Mix the beef with the marinade soy sauce, sugar, sesame oil and garlic and leave it 20 minutes while you prepare the vegetables.",
+      "Bring water with a pinch of salt to a boil. Blanch the spinach 30 seconds, move it to cold water and squeeze it into a ball. Blanch the sprouts 2 minutes and drain. Dress each separately with 1/2 tablespoon of sesame oil, a little chopped garlic and a pinch of salt.",
+      "Heat 1 tablespoon of vegetable oil in a skillet over medium-high heat and sauté separately the carrot (2 minutes), the zucchini (2 minutes) and the mushrooms (4 minutes, until they release their water and brown), each with a pinch of salt and the rest of the garlic. They should be tender but firm.",
+      "In the same very hot skillet sauté the beef 2 to 3 minutes, in a single layer, until browned and the marinade reduces to a glaze.",
+      "Fry the eggs in the remaining oil over medium heat, 2 to 3 minutes, until the whites are set and the yolks still runny.",
+      "Mix the gochujang, sugar, sesame oil, vinegar and water for the sauce until smooth. Serve the rice in bowls, arrange the vegetables and beef on top in separate piles, the egg in the center and the sesame seeds. Everyone adds sauce to taste and mixes it all before eating."
+    ],
+    "notas": "If you have a stone bowl (dolsot) or a cast-iron skillet, heat the rice with sesame oil 5 minutes before serving so a crisp crust forms. The sauce is spicy: start with 1 tablespoon per bowl. The vegetables keep 3 days in the fridge, separately."
+  }
+}
