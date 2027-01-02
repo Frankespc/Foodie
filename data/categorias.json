@@ -23,7 +23,7 @@
         { "id": "pasta", "es": "Pasta", "en": "Pasta", "emoji": "🍝", "color": "#d4a017", "regla": { "ingredientes": ["pasta"] } },
         { "id": "arroz", "es": "Arroz", "en": "Rice", "emoji": "🍚", "color": "#8e8e93", "regla": { "ingredientes": ["arroz"] } },
         { "id": "huevo", "es": "Huevo", "en": "Eggs", "emoji": "🥚", "color": "#e5a000", "regla": { "ingredientes": ["huevo"] } },
-        { "id": "vegetariana", "es": "Vegetariana", "en": "Vegetarian", "emoji": "🥦", "color": "#3a9d5d", "regla": { "sinCatIngrediente": ["carnes", "pescados"], "sinIngredientes": ["caldo_pollo", "caldo_res", "salsa_pescado", "manteca_cerdo", "gelatina"], "sinCategoria": ["Postre", "Bebida"] } }
+        { "id": "vegetariana", "es": "Vegetariana", "en": "Vegetarian", "emoji": "🥦", "color": "#3a9d5d", "regla": { "sinCatIngrediente": ["carnes", "pescados"], "sinIngredientes": ["caldo_pollo", "caldo_res", "salsa_pescado", "manteca_cerdo", "gelatina", "dashi", "salsa_ostion", "salsa_inglesa", "gravy", "sebo", "grasa_pato"], "sinCategoria": ["Postre", "Bebida"] } }
       ]
     },
     {
