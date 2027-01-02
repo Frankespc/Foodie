@@ -2,19 +2,29 @@
 
 Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes de añadir una receta para no repetir platos.
 
-**328 recetas** · 25 sin foto
+**340 recetas** · 25 sin foto
 
 - Mexicana: 180
 - Italiana: 56
 - Estadounidense: 48
 - Peruana: 9
 - Española: 9
-- Mediterránea: 9
-- Asiática: 8
-- Caribeña: 3
+- China: 6
+- Tailandesa: 4
+- Libanesa: 4
+- India: 4
+- Japonesa: 3
 - Argentina: 2
 - Colombiana: 2
-- Centroamericana: 2
+- Caribeña: 2
+- Vietnamita: 2
+- Mediterránea: 2
+- Griega: 2
+- Coreana: 1
+- Centroamericana: 1
+- Salvadoreña: 1
+- Cubana: 1
+- Tunecina: 1
 
 ## Argentina (2)
 
@@ -26,45 +36,38 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 
 - Alfajores de maicena · `alfajores-de-maicena` · snack
 
-## Asiática (8)
+## Caribeña (2)
 
-### Plato fuerte (6)
-
-- Arroz frito con huevo y verduras · `arroz-frito-huevo` · cena
-- Curry de garbanzos · `curry-de-garbanzos` · almuerzo, cena
-- Pad thai · `pad-thai` · cena
-- Pollo kung pao · `pollo-kung-pao` · cena
-- Pollo teriyaki · `pollo-teriyaki` · cena
-- Tofu salteado con verduras · `tofu-salteado` · cena
-
-### Sopa (1)
-
-- Ramen de pollo casero · `sopa-ramen-pollo` · cena
-
-### Ensalada (1)
-
-- Ensalada de pepino asiática · `ensalada-pepino-asiatica` · almuerzo, cena
-
-## Caribeña (3)
-
-### Plato fuerte (2)
+### Plato fuerte (1)
 
 - Arroz con pollo · `arroz-con-pollo` · almuerzo, cena
-- Ropa vieja · `ropa-vieja` · almuerzo, cena
 
 ### Guarnición (1)
 
 - Tostones · `tostones` · almuerzo, snack, cena
 
-## Centroamericana (2)
-
-### Antojito (1)
-
-- Pupusas de queso y frijol · `pupusas` · cena
+## Centroamericana (1)
 
 ### Guarnición (1)
 
 - Gallo pinto · `gallo-pinto` · desayuno
+
+## China (6)
+
+### Plato fuerte (4)
+
+- Arroz frito con huevo y verduras · `arroz-frito-huevo` · cena
+- Pollo agridulce · `pollo-agridulce` · almuerzo, cena
+- Pollo kung pao · `pollo-kung-pao` · cena
+- Tofu salteado con verduras · `tofu-salteado` · cena
+
+### Entrada (1)
+
+- Rollitos primavera · `rollitos-primavera` · snack, cena
+
+### Ensalada (1)
+
+- Ensalada de pepino asiática · `ensalada-pepino-asiatica` · almuerzo, cena
 
 ## Colombiana (2)
 
@@ -75,6 +78,18 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 ### Antojito (1)
 
 - Arepas con queso · `arepas-con-queso` · desayuno, cena
+
+## Coreana (1)
+
+### Plato fuerte (1)
+
+- Bibimbap de res · `bibimbap` · almuerzo, cena
+
+## Cubana (1)
+
+### Plato fuerte (1)
+
+- Ropa vieja · `ropa-vieja` · almuerzo, cena
 
 ## Española (9)
 
@@ -176,6 +191,28 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Malteada de chocolate · `malteada-de-chocolate` · almuerzo, cena
 - Té helado dulce del sur · `te-helado` · almuerzo
 
+## Griega (2)
+
+### Plato fuerte (1)
+
+- Moussaka griega · `moussaka` · almuerzo, cena
+
+### Ensalada (1)
+
+- Ensalada griega · `ensalada-griega` · almuerzo, cena
+
+## India (4)
+
+### Plato fuerte (3)
+
+- Curry de garbanzos · `curry-de-garbanzos` · almuerzo, cena
+- Dal de lentejas rojas con tarka · `dal-de-lentejas` · almuerzo, cena
+- Pollo tikka masala · `pollo-tikka-masala` · almuerzo, cena
+
+### Pan (1)
+
+- Pan naan de ajo · `naan-de-ajo` · almuerzo, cena
+
 ## Italiana (56)
 
 ### Plato fuerte (31)
@@ -255,16 +292,21 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Torta della nonna · `torta-della-nonna` · snack
 - Zabaglione con frutos rojos · `zabaglione` · snack
 
-## Mediterránea (9)
+## Japonesa (3)
 
-### Plato fuerte (2)
+### Plato fuerte (1)
 
-- Moussaka griega · `moussaka` · almuerzo, cena
-- Shakshuka · `shakshuka` · desayuno, cena
+- Pollo teriyaki · `pollo-teriyaki` · cena
 
 ### Sopa (1)
 
-- Crema de calabaza · `crema-de-calabaza` · almuerzo, cena
+- Ramen de pollo casero · `sopa-ramen-pollo` · cena
+
+### Entrada (1)
+
+- Gyozas de cerdo y col · `gyozas` · snack, cena
+
+## Libanesa (4)
 
 ### Antojito (1)
 
@@ -275,11 +317,19 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 - Baba ganoush · `baba-ganoush` · snack, cena
 - Hummus con verduras · `hummus-con-verduras` · snack
 
-### Ensalada (3)
+### Ensalada (1)
+
+- Tabulé libanés · `tabule` · almuerzo, cena
+
+## Mediterránea (2)
+
+### Sopa (1)
+
+- Crema de calabaza · `crema-de-calabaza` · almuerzo, cena
+
+### Ensalada (1)
 
 - Ensalada de quinoa · `ensalada-de-quinoa` · almuerzo
-- Ensalada griega · `ensalada-griega` · almuerzo, cena
-- Tabulé libanés · `tabule` · almuerzo, cena
 
 ## Mexicana (180)
 
@@ -512,3 +562,40 @@ Generado por `tools/recetario-indice.mjs`. No editar a mano. Consúltalo antes d
 ### Postre (1)
 
 - Suspiro limeño · `suspiro-limeno` · snack
+
+## Salvadoreña (1)
+
+### Antojito (1)
+
+- Pupusas de queso y frijol · `pupusas` · cena
+
+## Tailandesa (4)
+
+### Plato fuerte (2)
+
+- Curry verde tailandés de pollo · `curry-verde-de-pollo` · almuerzo, cena
+- Pad thai · `pad-thai` · cena
+
+### Sopa (1)
+
+- Tom kha gai (sopa tailandesa de pollo y coco) · `tom-kha-gai` · almuerzo, cena
+
+### Postre (1)
+
+- Arroz glutinoso con mango · `arroz-con-mango` · snack
+
+## Tunecina (1)
+
+### Plato fuerte (1)
+
+- Shakshuka · `shakshuka` · desayuno, cena
+
+## Vietnamita (2)
+
+### Sopa (1)
+
+- Pho bo (sopa vietnamita de res) · `pho-bo` · desayuno, almuerzo, cena
+
+### Antojito (1)
+
+- Bánh mì de cerdo · `banh-mi` · almuerzo, cena

@@ -63,10 +63,10 @@
         { "id": "italiana", "es": "Italiana", "en": "Italian", "emoji": "🍕", "color": "#c0392b", "regla": { "cocina": ["italiana"] } },
         { "id": "espanola", "es": "Española", "en": "Spanish", "emoji": "🥘", "color": "#d35400", "regla": { "cocina": ["espanola"] } },
         { "id": "peruana", "es": "Peruana", "en": "Peruvian", "emoji": "🐠", "color": "#b03a2e", "regla": { "cocina": ["peruana"] } },
-        { "id": "asiatica", "es": "Asiática", "en": "Asian", "emoji": "🥢", "color": "#8e44ad", "regla": { "cocina": ["asiatica"] } },
+        { "id": "asiatica", "es": "Asiática", "en": "Asian", "emoji": "🥢", "color": "#8e44ad", "regla": { "cocina": ["asiatica", "japonesa", "china", "india", "coreana", "tailandesa", "vietnamita"] } },
         { "id": "americana", "es": "Americana", "en": "American", "emoji": "🍔", "color": "#2c3e50", "regla": { "cocina": ["americana"] } },
-        { "id": "latinoamericana", "es": "Latinoamericana", "en": "Latin American", "emoji": "🥑", "color": "#16a085", "regla": { "cocina": ["colombiana", "caribena", "argentina", "centroamericana"] } },
-        { "id": "mediterranea", "es": "Mediterránea", "en": "Mediterranean", "emoji": "🫒", "color": "#2471a3", "regla": { "cocina": ["mediterranea"] } }
+        { "id": "latinoamericana", "es": "Latinoamericana", "en": "Latin American", "emoji": "🥑", "color": "#16a085", "regla": { "cocina": ["colombiana", "caribena", "cubana", "argentina", "centroamericana", "salvadorena"] } },
+        { "id": "mediterranea", "es": "Mediterránea", "en": "Mediterranean", "emoji": "🫒", "color": "#2471a3", "regla": { "cocina": ["mediterranea", "griega", "libanesa", "tunecina"] } }
       ]
     }
   ]

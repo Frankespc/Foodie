@@ -1,0 +1,97 @@
+{
+  "id": "pollo-tikka-masala",
+  "cocina": "india",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 40,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/pollo-tikka-masala.webp",
+  "foto": {
+    "autor": "Michael Hays",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Chicken_tikka_masala.jpg"
+  },
+  "es": {
+    "nombre": "Pollo tikka masala",
+    "intro": "Trozos de pollo marinados en yogur y especias, asados hasta tener puntos tostados y terminados en una salsa cremosa de jitomate.",
+    "ingredientes": [
+      "800 g de muslos de pollo sin hueso ni piel, en trozos de 4 cm",
+      "1 taza de yogur natural sin azúcar",
+      "1 cucharada de jugo de limón",
+      "2 cucharaditas de garam masala para la marinada",
+      "1 cucharadita de cúrcuma",
+      "1 cucharadita de comino molido para la marinada",
+      "1 cucharadita de paprika para la marinada",
+      "2 dientes de ajo rallados para la marinada",
+      "1 cucharada de jengibre rallado para la marinada",
+      "1 cucharadita de sal para la marinada",
+      "2 cucharadas de mantequilla",
+      "1 cebolla picada fina",
+      "3 dientes de ajo picados para la salsa",
+      "1 cucharada de jengibre rallado para la salsa",
+      "2 cucharaditas de garam masala para la salsa",
+      "1 cucharadita de comino molido para la salsa",
+      "1 cucharadita de paprika para la salsa",
+      "1/2 cucharadita de chile en polvo",
+      "1 lata de tomate triturado (400 g)",
+      "3/4 de taza de crema para batir",
+      "1 cucharadita de azúcar",
+      "1 cucharadita de sal para la salsa",
+      "1/4 de taza de cilantro picado"
+    ],
+    "pasos": [
+      "Mezcla el yogur, el limón, las especias de la marinada, el ajo, el jengibre y la sal. Revuelve el pollo hasta cubrirlo bien, tapa y refrigera al menos 2 horas o toda la noche; con menos de 1 hora apenas toma sabor.",
+      "Precalienta el horno a 240 °C con la rejilla en la parte alta y forra una charola con papel aluminio. Extiende el pollo en una capa sin amontonar, dejando que escurra el exceso de marinada, y ásalo 12 a 15 minutos, hasta que tenga puntos tostados oscuros en las orillas. No tiene que estar cocido del todo: termina en la salsa.",
+      "Mientras, derrite la mantequilla en una olla ancha a fuego medio y sofríe la cebolla 8 a 10 minutos, moviendo, hasta que esté suave y dorada clara.",
+      "Añade el ajo y el jengibre y mueve 1 minuto, hasta que huelan. Agrega el garam masala, el comino, la paprika y el chile en polvo y mueve 30 segundos; si se pegan, echa una cucharada de agua para que no se quemen.",
+      "Vierte el tomate triturado con el azúcar y la sal y cuece a fuego medio-bajo 15 minutos, moviendo de vez en cuando, hasta que la salsa espese y la grasa empiece a brillar en la superficie. Si quieres una salsa lisa, lícuala en este punto.",
+      "Incorpora la crema y el pollo asado con sus jugos y cuece a fuego bajo 8 a 10 minutos, sin que hierva fuerte, hasta que el pollo esté cocido (74 °C en el centro) y la salsa cubra la cuchara. Prueba y ajusta de sal.",
+      "Espolvorea el cilantro y sirve con arroz basmati o pan naan."
+    ],
+    "notas": "Con pechuga queda más seca: reduce el tiempo de horno a 10 minutos. La crema puede ser leche de coco para una versión sin lácteos en la salsa. Aguanta 3 días en el refrigerador y mejora de un día para otro; se congela 3 meses."
+  },
+  "en": {
+    "nombre": "Chicken tikka masala",
+    "intro": "Chicken pieces marinated in yogurt and spices, roasted until charred in spots and finished in a creamy tomato sauce.",
+    "ingredientes": [
+      "800 g boneless skinless chicken thighs, in 4 cm pieces",
+      "1 cup plain unsweetened yogurt",
+      "1 tablespoon lemon juice",
+      "2 teaspoons garam masala for the marinade",
+      "1 teaspoon turmeric",
+      "1 teaspoon ground cumin for the marinade",
+      "1 teaspoon paprika for the marinade",
+      "2 garlic cloves, grated, for the marinade",
+      "1 tablespoon grated ginger for the marinade",
+      "1 teaspoon salt for the marinade",
+      "2 tablespoons butter",
+      "1 onion, finely chopped",
+      "3 garlic cloves, chopped, for the sauce",
+      "1 tablespoon grated ginger for the sauce",
+      "2 teaspoons garam masala for the sauce",
+      "1 teaspoon ground cumin for the sauce",
+      "1 teaspoon paprika for the sauce",
+      "1/2 teaspoon chili powder",
+      "1 can crushed tomatoes (400 g)",
+      "3/4 cup heavy cream",
+      "1 teaspoon sugar",
+      "1 teaspoon salt for the sauce",
+      "1/4 cup chopped cilantro"
+    ],
+    "pasos": [
+      "Mix the yogurt, lemon juice, marinade spices, garlic, ginger and salt. Toss the chicken until well coated, cover and refrigerate at least 2 hours or overnight; under 1 hour it barely takes on flavor.",
+      "Preheat the oven to 240 °C with the rack near the top and line a tray with foil. Spread the chicken in one layer without crowding, letting excess marinade drip off, and roast 12 to 15 minutes, until it has dark charred spots on the edges. It does not need to be fully cooked: it finishes in the sauce.",
+      "Meanwhile, melt the butter in a wide pot over medium heat and cook the onion 8 to 10 minutes, stirring, until soft and light golden.",
+      "Add the garlic and ginger and stir 1 minute, until fragrant. Add the garam masala, cumin, paprika and chili powder and stir 30 seconds; if they stick, add a tablespoon of water so they do not burn.",
+      "Pour in the crushed tomatoes with the sugar and salt and cook over medium-low heat 15 minutes, stirring now and then, until the sauce thickens and fat starts to shine on the surface. For a smooth sauce, blend it at this point.",
+      "Stir in the cream and the roasted chicken with its juices and cook over low heat 8 to 10 minutes, without a hard boil, until the chicken is cooked (74 °C in the center) and the sauce coats a spoon. Taste and adjust the salt.",
+      "Sprinkle with cilantro and serve with basmati rice or naan."
+    ],
+    "notas": "Breast turns out drier: cut the oven time to 10 minutes. The cream can be coconut milk for a dairy-free sauce. It keeps 3 days in the fridge and improves overnight; it freezes 3 months."
+  }
+}

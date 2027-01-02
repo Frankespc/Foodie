@@ -1,0 +1,80 @@
+{
+  "id": "dal-de-lentejas",
+  "cocina": "india",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 35,
+  "imagen": "data/recetario/fotos/dal-de-lentejas.webp",
+  "foto": {
+    "autor": "aimee rivers",
+    "licencia": "CC BY-SA 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Daal_after_Tadka_Pulse_Soup_India.jpg"
+  },
+  "es": {
+    "nombre": "Dal de lentejas rojas con tarka",
+    "intro": "Lentejas rojas cocidas hasta deshacerse con cúrcuma y terminadas con un aceite caliente de especias, ajo y jitomate: el guiso diario de la India.",
+    "ingredientes": [
+      "1 1/4 tazas de lentejas rojas (250 g)",
+      "4 tazas de agua (1 litro) y más si hace falta",
+      "1 cucharadita de cúrcuma",
+      "1 cucharadita de sal",
+      "2 cucharadas de ghee o aceite vegetal",
+      "1 cucharadita de semillas de comino",
+      "1/2 cucharadita de semillas de mostaza",
+      "1 cebolla picada fina",
+      "3 dientes de ajo picados finos",
+      "1 cucharada de jengibre rallado",
+      "1 jitomate picado",
+      "1/2 cucharadita de chile en polvo",
+      "1/2 cucharadita de garam masala",
+      "2 cucharadas de cilantro picado",
+      "1/2 limón en gajos"
+    ],
+    "pasos": [
+      "Enjuaga las lentejas en un colador bajo el chorro de agua, frotándolas con la mano, hasta que el agua salga casi transparente (unas 4 o 5 veces). Así no se forma tanta espuma ni quedan con sabor a polvo.",
+      "Ponlas en una olla con el litro de agua y la cúrcuma y lleva a hervor a fuego alto. Retira con una cuchara la espuma blanca que sube en los primeros minutos.",
+      "Baja a fuego medio-bajo, tapa dejando una rendija y cuece 20 a 25 minutos, moviendo cada 5 minutos para que no se peguen al fondo, hasta que las lentejas se deshagan y la textura sea de sopa espesa. Si se espesa demasiado, añade agua caliente de 1/4 de taza en 1/4 de taza. Sala al final.",
+      "Para la tarka, calienta el ghee en una sartén pequeña a fuego medio-alto. Echa las semillas de comino y de mostaza y espera 20 a 30 segundos, hasta que las de mostaza empiecen a saltar y el comino se oscurezca un tono.",
+      "Añade la cebolla y sofríe 6 a 8 minutos, hasta que esté dorada en las orillas. Agrega el ajo y el jengibre y mueve 1 minuto, sin que el ajo se dore de más, que amarga.",
+      "Incorpora el jitomate, el chile en polvo y el garam masala y cocina 3 a 4 minutos, aplastando con la cuchara, hasta que el jitomate se deshaga y el aceite se separe por los lados.",
+      "Vierte la tarka caliente sobre el dal (chisporrotea), mezcla y deja 2 minutos a fuego bajo. Sirve con el cilantro por encima, los gajos de limón y arroz basmati o pan naan."
+    ],
+    "notas": "Las lentejas rojas no necesitan remojo. El dal espesa mucho al enfriarse: al recalentar, afloja con agua caliente. Aguanta 4 días en el refrigerador y 3 meses congelado. Con aceite en vez de ghee es vegano."
+  },
+  "en": {
+    "nombre": "Red lentil dal with tarka",
+    "intro": "Red lentils simmered with turmeric until they fall apart, finished with a hot oil of spices, garlic and tomato: the everyday stew of India.",
+    "ingredientes": [
+      "1 1/4 cups red lentils (250 g)",
+      "4 cups water (1 liter), plus more if needed",
+      "1 teaspoon turmeric",
+      "1 teaspoon salt",
+      "2 tablespoons ghee or vegetable oil",
+      "1 teaspoon cumin seeds",
+      "1/2 teaspoon mustard seeds",
+      "1 onion, finely chopped",
+      "3 garlic cloves, finely chopped",
+      "1 tablespoon grated ginger",
+      "1 tomato, chopped",
+      "1/2 teaspoon chili powder",
+      "1/2 teaspoon garam masala",
+      "2 tablespoons chopped cilantro",
+      "1/2 lime, in wedges"
+    ],
+    "pasos": [
+      "Rinse the lentils in a strainer under running water, rubbing them with your hand, until the water runs nearly clear (about 4 or 5 times). That way less foam forms and they do not taste dusty.",
+      "Put them in a pot with the liter of water and the turmeric and bring to a boil over high heat. Skim off the white foam that rises in the first minutes.",
+      "Lower to medium-low, cover leaving a gap and cook 20 to 25 minutes, stirring every 5 minutes so they do not stick, until the lentils fall apart and the texture is like a thick soup. If it gets too thick, add hot water 1/4 cup at a time. Salt at the end.",
+      "For the tarka, heat the ghee in a small skillet over medium-high heat. Add the cumin and mustard seeds and wait 20 to 30 seconds, until the mustard seeds start to pop and the cumin darkens a shade.",
+      "Add the onion and cook 6 to 8 minutes, until golden at the edges. Add the garlic and ginger and stir 1 minute, without browning the garlic too much, which turns bitter.",
+      "Stir in the tomato, chili powder and garam masala and cook 3 to 4 minutes, mashing with the spoon, until the tomato breaks down and the oil separates at the sides.",
+      "Pour the hot tarka over the dal (it sizzles), stir and leave 2 minutes over low heat. Serve topped with cilantro, with the lime wedges and basmati rice or naan."
+    ],
+    "notas": "Red lentils need no soaking. Dal thickens a lot as it cools: loosen with hot water when reheating. It keeps 4 days in the fridge and 3 months frozen. With oil instead of ghee it is vegan."
+  }
+}

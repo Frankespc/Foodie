@@ -1,0 +1,95 @@
+{
+  "id": "pho-bo",
+  "cocina": "vietnamita",
+  "categoria": "Sopa",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 40,
+  "coccion": 360,
+  "imagen": "data/recetario/fotos/pho-bo.webp",
+  "foto": {
+    "autor": "Andy Li",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg"
+  },
+  "es": {
+    "nombre": "Pho bo (sopa vietnamita de res)",
+    "intro": "Caldo claro de huesos de res cocido por horas con cebolla y jengibre tatemados y especias, servido sobre fideos de arroz con res cruda en láminas que se cuece al verter el caldo hirviendo.",
+    "ingredientes": [
+      "2 kg de huesos de res con tuétano y de rodilla",
+      "500 g de pecho de res en un trozo",
+      "5 litros de agua",
+      "2 cebollas blancas partidas a la mitad, con piel",
+      "1 trozo de jengibre de 10 cm partido a lo largo",
+      "6 piezas de anís estrellado",
+      "1 rama de canela de 8 cm",
+      "4 clavos de olor",
+      "1 cucharada de semillas de cilantro",
+      "1/3 de taza de salsa de pescado",
+      "2 cucharadas de azúcar",
+      "2 cucharaditas de sal",
+      "400 g de fideos de arroz planos",
+      "250 g de filete de res en láminas muy finas",
+      "2 tazas de germinado de soya",
+      "1 taza de hojas de albahaca",
+      "1/2 taza de cilantro picado",
+      "3 cebollitas de cambray en rodajas",
+      "2 limones en gajos",
+      "2 chiles de árbol frescos en rodajas",
+      "2 cucharadas de salsa hoisin para servir",
+      "2 cucharadas de sriracha para servir"
+    ],
+    "pasos": [
+      "Pon los huesos y el pecho en una olla de al menos 8 litros, cúbrelos con agua fría y lleva a hervor fuerte 10 minutos. Escurre, tira esa agua y enjuaga huesos, carne y olla bajo el chorro, quitando la espuma pegada. Este blanqueado es lo que deja el caldo claro.",
+      "Mientras, tatema las cebollas y el jengibre directamente sobre la flama del fogón o en un comal muy caliente, girándolos, 8 a 10 minutos, hasta que estén negros en varias partes y huelan dulce. Enjuágalos y quita la piel más quemada.",
+      "Tuesta el anís, la canela, los clavos y las semillas de cilantro en una sartén seca a fuego medio 2 a 3 minutos, moviendo, hasta que huelan. Envuélvelos en una manta de cielo atada o ponlos en un colador de té.",
+      "Regresa los huesos y el pecho a la olla limpia con los 5 litros de agua, las cebollas, el jengibre, la salsa de pescado, el azúcar y la sal. Lleva a hervor, baja al mínimo para que solo tiemble la superficie y quita la espuma los primeros 20 minutos. Si hierve fuerte, el caldo se enturbia.",
+      "A los 90 minutos saca el pecho (debe estar tierno al pincharlo), pásalo a agua fría 10 minutos para que no se oscurezca y guárdalo. Añade la bolsa de especias y sigue cociendo el caldo 4 horas más a fuego mínimo; saca las especias a la hora de haberlas metido para que no dominen.",
+      "Cuela el caldo por un colador fino, quita la grasa de la superficie con un cucharón y pruébalo: ajusta con salsa de pescado (salado) y azúcar. Debe quedar unos 3 litros; mantenlo hirviendo.",
+      "Remoja los fideos en agua caliente 20 a 30 minutos y, justo antes de servir, sumérgelos en agua hirviendo 30 a 60 segundos y escúrrelos. Reparte en tazones grandes, acomoda encima el pecho rebanado fino y la res cruda en una sola capa, y vierte el caldo hirviendo encima para que la cueza. Sirve con el germinado, las hierbas, el limón, el chile y las salsas en la mesa."
+    ],
+    "notas": "Para cortar la res cruda muy fina, congélala 30 minutos antes. El caldo se congela muy bien hasta 3 meses; haz el doble. Si no tienes tiempo, en olla de presión el caldo tarda 90 minutos, aunque queda menos claro. La hoisin y la sriracha se ponen en el platito para mojar la carne, no en el caldo."
+  },
+  "en": {
+    "nombre": "Pho bo (Vietnamese beef noodle soup)",
+    "intro": "Clear beef bone broth simmered for hours with charred onion, ginger and spices, served over rice noodles with thin slices of raw beef that cook as the boiling broth is poured over.",
+    "ingredientes": [
+      "2 kg beef marrow and knuckle bones",
+      "500 g beef brisket, in one piece",
+      "5 liters water",
+      "2 white onions, halved, skin on",
+      "1 piece ginger 10 cm, halved lengthwise",
+      "6 star anise",
+      "1 cinnamon stick 8 cm",
+      "4 cloves",
+      "1 tablespoon coriander seeds",
+      "1/3 cup fish sauce",
+      "2 tablespoons sugar",
+      "2 teaspoons salt",
+      "400 g flat rice noodles",
+      "250 g beef tenderloin, in very thin slices",
+      "2 cups soybean sprouts",
+      "1 cup basil leaves",
+      "1/2 cup chopped cilantro",
+      "3 green onions, sliced",
+      "2 limes, in wedges",
+      "2 fresh chiles de árbol, sliced",
+      "2 tablespoons hoisin sauce to serve",
+      "2 tablespoons sriracha to serve"
+    ],
+    "pasos": [
+      "Put the bones and brisket in a pot of at least 8 liters, cover with cold water and boil hard 10 minutes. Drain, discard that water and rinse the bones, meat and pot under running water, removing the stuck-on scum. This blanching is what keeps the broth clear.",
+      "Meanwhile, char the onions and ginger directly over the stove flame or on a very hot griddle, turning, 8 to 10 minutes, until black in several spots and smelling sweet. Rinse them and remove the most burnt skin.",
+      "Toast the star anise, cinnamon, cloves and coriander seeds in a dry skillet over medium heat 2 to 3 minutes, stirring, until fragrant. Tie them in cheesecloth or put them in a tea strainer.",
+      "Return the bones and brisket to the clean pot with the 5 liters of water, the onions, ginger, fish sauce, sugar and salt. Bring to a boil, lower to minimum so the surface just trembles and skim the foam for the first 20 minutes. If it boils hard, the broth turns cloudy.",
+      "After 90 minutes remove the brisket (it should be tender when pierced), put it in cold water 10 minutes so it does not darken, and set aside. Add the spice bag and keep simmering the broth 4 hours more at minimum; remove the spices an hour after adding them so they do not dominate.",
+      "Strain the broth through a fine sieve, skim the fat off the surface with a ladle and taste: adjust with fish sauce (salt) and sugar. About 3 liters should remain; keep it boiling.",
+      "Soak the noodles in hot water 20 to 30 minutes and, just before serving, dip them in boiling water 30 to 60 seconds and drain. Divide among large bowls, top with thinly sliced brisket and the raw beef in a single layer, and pour the boiling broth over so it cooks it. Serve with the sprouts, herbs, lime, chile and sauces at the table."
+    ],
+    "notas": "To slice the raw beef very thin, freeze it 30 minutes first. The broth freezes very well up to 3 months; make double. Short on time, a pressure cooker makes the broth in 90 minutes, though it is less clear. Hoisin and sriracha go in a small dish for dipping the meat, not in the broth."
+  }
+}

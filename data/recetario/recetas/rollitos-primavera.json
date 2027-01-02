@@ -1,0 +1,81 @@
+{
+  "id": "rollitos-primavera",
+  "cocina": "china",
+  "categoria": "Entrada",
+  "momento": [
+    "snack",
+    "cena"
+  ],
+  "porciones": 6,
+  "prep": 45,
+  "coccion": 20,
+  "reposo": 20,
+  "imagen": "data/recetario/fotos/rollitos-primavera.webp",
+  "foto": {
+    "autor": "Hiroooooo",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Deep_Fried_Spring_Roll.jpg"
+  },
+  "es": {
+    "nombre": "Rollitos primavera",
+    "intro": "Rollitos crujientes rellenos de cerdo, col, zanahoria y germinado, fritos hasta quedar dorados como en los restaurantes chinos.",
+    "ingredientes": [
+      "150 g de carne molida de cerdo",
+      "1 cucharada de aceite vegetal para el relleno",
+      "2 dientes de ajo picados",
+      "1 cucharada de jengibre rallado",
+      "250 g de col china en tiras finas",
+      "2 zanahorias en tiras finas",
+      "1 taza de germinado de soya",
+      "3 cebollitas de cambray en tiras",
+      "2 cucharadas de salsa de soya",
+      "1 cucharadita de aceite de ajonjolí",
+      "1/2 cucharadita de azúcar",
+      "1/4 de cucharadita de pimienta blanca",
+      "12 hojas de masa para rollitos",
+      "1 cucharada de maicena disuelta en 2 cucharadas de agua para sellar",
+      "1 litro de aceite vegetal para freír"
+    ],
+    "pasos": [
+      "Calienta la cucharada de aceite en un wok o sartén grande a fuego alto y saltea el cerdo 3 a 4 minutos, separándolo con la cuchara, hasta que pierda el color rosado. Añade el ajo y el jengibre y mueve 30 segundos.",
+      "Agrega la col, la zanahoria y las cebollitas y saltea 2 a 3 minutos, solo hasta que la col se marchite un poco pero siga crujiente. Añade el germinado, la soya, el aceite de ajonjolí, el azúcar y la pimienta y mezcla 30 segundos.",
+      "Pasa el relleno a un colador sobre un tazón y déjalo enfriar por completo, unos 20 minutos, presionando de vez en cuando para sacar el líquido. Si está tibio o húmedo, rompe la masa y los rollitos revientan al freír.",
+      "Pon una hoja de masa con una punta hacia ti. Coloca 2 cucharadas colmadas de relleno en una línea de 10 cm cerca de esa punta, sin pasarte: con demasiado relleno pierden la forma.",
+      "Dobla la punta de abajo sobre el relleno y enrolla una vuelta apretando. Dobla los dos lados hacia el centro como un sobre y sigue enrollando bien apretado. Barniza la última punta con la maicena disuelta y presiona para sellar. Tapa los listos con un trapo húmedo.",
+      "Calienta el aceite en una olla honda a 180 °C. Fríe 3 o 4 rollitos a la vez 3 a 4 minutos, girándolos a la mitad, hasta que estén dorados parejos y crujientes. Escúrrelos de pie sobre una rejilla.",
+      "Sírvelos enseguida con salsa agridulce o salsa de soya con un chorrito de vinagre de arroz."
+    ],
+    "notas": "Se congelan crudos: separados en una charola 2 horas y luego en bolsa, hasta 3 meses; se fríen sin descongelar a 170 °C 6 a 7 minutos. Para una versión vegetariana, sustituye el cerdo por 150 g de champiñones picados. En la freidora de aire, barnizados con aceite, 200 °C 10 a 12 minutos."
+  },
+  "en": {
+    "nombre": "Spring rolls",
+    "intro": "Crisp rolls filled with pork, cabbage, carrot and bean sprouts, fried until golden like in Chinese restaurants.",
+    "ingredientes": [
+      "150 g ground pork",
+      "1 tablespoon vegetable oil for the filling",
+      "2 garlic cloves, chopped",
+      "1 tablespoon grated ginger",
+      "250 g napa cabbage, in thin strips",
+      "2 carrots, in thin strips",
+      "1 cup soybean sprouts",
+      "3 green onions, in strips",
+      "2 tablespoons soy sauce",
+      "1 teaspoon sesame oil",
+      "1/2 teaspoon sugar",
+      "1/4 teaspoon white pepper",
+      "12 spring roll wrappers",
+      "1 tablespoon cornstarch dissolved in 2 tablespoons water for sealing",
+      "1 liter vegetable oil for frying"
+    ],
+    "pasos": [
+      "Heat the tablespoon of oil in a wok or large skillet over high heat and stir-fry the pork 3 to 4 minutes, breaking it up with the spoon, until no longer pink. Add the garlic and ginger and stir 30 seconds.",
+      "Add the cabbage, carrot and green onions and stir-fry 2 to 3 minutes, just until the cabbage wilts a little but stays crisp. Add the sprouts, soy sauce, sesame oil, sugar and pepper and toss 30 seconds.",
+      "Move the filling to a strainer over a bowl and let it cool completely, about 20 minutes, pressing now and then to release the liquid. If it is warm or wet, it tears the wrapper and the rolls burst when frying.",
+      "Lay a wrapper with one corner pointing toward you. Place 2 heaped tablespoons of filling in a 10 cm line near that corner, no more: overfilled rolls lose their shape.",
+      "Fold the bottom corner over the filling and roll one turn, tightly. Fold both sides toward the center like an envelope and keep rolling tightly. Brush the last corner with the cornstarch slurry and press to seal. Cover finished ones with a damp towel.",
+      "Heat the oil in a deep pot to 180 °C. Fry 3 or 4 rolls at a time 3 to 4 minutes, turning halfway, until evenly golden and crisp. Drain them upright on a rack.",
+      "Serve at once with sweet and sour sauce or soy sauce with a splash of rice vinegar."
+    ],
+    "notas": "They freeze raw: apart on a tray for 2 hours, then in a bag, up to 3 months; fry from frozen at 170 °C for 6 to 7 minutes. For a vegetarian version, replace the pork with 150 g chopped mushrooms. In an air fryer, brushed with oil, 200 °C for 10 to 12 minutes."
+  }
+}

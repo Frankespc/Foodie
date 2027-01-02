@@ -58,7 +58,7 @@ console.log(`✓ ${entries.length} recetas; índice de ${(readFileSync(OUT).leng
 
 // Listado legible (data/recetario/LISTADO.md): todas las recetas por cocina
 // y tipo, para consultar antes de añadir una nueva y no repetir platos.
-const COCINAS = { americana: 'Estadounidense', argentina: 'Argentina', asiatica: 'Asiática', caribena: 'Caribeña', centroamericana: 'Centroamericana', colombiana: 'Colombiana', espanola: 'Española', italiana: 'Italiana', mediterranea: 'Mediterránea', mexicana: 'Mexicana', peruana: 'Peruana' };
+const COCINAS = { americana: 'Estadounidense', argentina: 'Argentina', asiatica: 'Asiática', caribena: 'Caribeña', centroamericana: 'Centroamericana', china: 'China', colombiana: 'Colombiana', coreana: 'Coreana', cubana: 'Cubana', espanola: 'Española', griega: 'Griega', india: 'India', italiana: 'Italiana', japonesa: 'Japonesa', libanesa: 'Libanesa', mediterranea: 'Mediterránea', mexicana: 'Mexicana', peruana: 'Peruana', salvadorena: 'Salvadoreña', tailandesa: 'Tailandesa', tunecina: 'Tunecina', vietnamita: 'Vietnamita' };
 const MOM = { desayuno: 'desayuno', comida: 'almuerzo', snack: 'snack', cena: 'cena' };
 const porCocina = {};
 for (const e of entries) (porCocina[e.cocina] ||= []).push(e);

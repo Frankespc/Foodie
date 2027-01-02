@@ -1,6 +1,6 @@
-import { state } from './state.js?v=278';
-import { getAllRecipes, putRecipeToDB } from './db.js?v=278';
-import { normalizeText } from './utils.js?v=278';
+import { state } from './state.js?v=280';
+import { getAllRecipes, putRecipeToDB } from './db.js?v=280';
+import { normalizeText } from './utils.js?v=280';
 
 // =========================================================
 // RECETARIO DE FOODIE: recetas propias en español e inglés. Se ven en Buscar
@@ -14,7 +14,7 @@ import { normalizeText } from './utils.js?v=278';
 //   pasos, notas), solo al abrirla. Queda en la caché de la app.
 // =========================================================
 
-const V = '?v=278';
+const V = '?v=280';
 const INDEX_URL = new URL('../data/recetario/indice.json' + V, import.meta.url);
 const recipeUrl = (id) => new URL(`../data/recetario/recetas/${encodeURIComponent(id)}.json${V}`, import.meta.url);
 
