@@ -629,13 +629,31 @@
 .home-deck-dots {
   display: flex;
   justify-content: center;
-  gap: 4px;
-  margin-top: 2px;
+  gap: 0;
+  /* el área táctil crece 22 px pero los puntos quedan donde estaban */
+  margin: -9px 0 -11px;
 }
 
+.home-deck-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-deck-stack > .home-cook-card {
+    transition: opacity 0.25s ease;
+  }
+}
+
+/* Cada punto se ve pequeño pero se toca en 26 × 44 px (Apple pide 44 de alto). */
 .home-deck-dot {
-  width: 22px;
-  height: 22px;
+  width: 26px;
+  height: 44px;
+  -webkit-tap-highlight-color: transparent;
   padding: 0;
   border: none;
   background: none;
