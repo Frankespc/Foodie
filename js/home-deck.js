@@ -6,12 +6,17 @@
 const SWIPE_DISTANCE = 70; // px de arrastre para pasar de carta
 const DRAG_START = 12; // px de lado antes de empezar a arrastrar (un toque tiembla)
 const PEEK = 2; // cartas que asoman detrás
+const FLICK_SPEED = 0.45; // px/ms: un deslizamiento rápido pasa aunque sea corto
+const FLICK_MIN = 24; // px mínimos para un deslizamiento rápido
+// Con «Reducir movimiento» las cartas cambian con un fundido, sin viajar de lado.
+const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 
 export function initHomeDeck(deck) {
   if (!deck) return;
   const stack = deck.querySelector('.home-deck-stack');
   const cards = [...deck.querySelectorAll('.home-cook-card')];
   const dots = [...deck.querySelectorAll('.home-deck-dot')];
+  const status = deck.querySelector('.home-deck-status');
   if (!stack || !cards.length) return;
   let index = 0;
 
@@ -29,7 +34,7 @@ export function initHomeDeck(deck) {
       let transform;
       let opacity = 1;
       if (isPrev(k)) {
-        transform = 'translateX(-115%) rotate(-10deg)';
+        transform = reduceMotion?.matches ? 'none' : 'translateX(-115%) rotate(-10deg)';
         opacity = 0;
       } else if (k === 0) {
         transform = `translateX(${dragX}px) rotate(${dragX / 22}deg)`;
@@ -53,12 +58,21 @@ export function initHomeDeck(deck) {
       card.setAttribute('aria-hidden', k === 0 ? 'false' : 'true');
       card.tabIndex = k === 0 ? 0 : -1;
     });
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === index);
+      if (i === index) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
   }
 
   function go(to) {
     index = ((to % n) + n) % n;
     layout();
+    // Solo se anuncia la carta en la que se queda, no el arrastre.
+    if (status) {
+      const title = cards[index].querySelector('.home-cook-title')?.textContent.trim() || '';
+      status.textContent = `${dots[index]?.getAttribute('aria-label') || ''}: ${title}`;
+    }
   }
 
   // Arrastre horizontal: el vertical lo deja al navegador (touch-action: pan-y).
@@ -68,6 +82,10 @@ export function initHomeDeck(deck) {
   let tracking = false;
   let dragging = false;
   let justDragged = false;
+  // Últimas posiciones del dedo, para medir la velocidad al soltar.
+  let lastX = 0;
+  let lastT = 0;
+  let speed = 0;
 
   stack.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -79,6 +97,9 @@ export function initHomeDeck(deck) {
     startX = e.clientX;
     startY = e.clientY;
     dx = 0;
+    lastX = e.clientX;
+    lastT = e.timeStamp;
+    speed = 0;
   });
   stack.addEventListener('pointermove', (e) => {
     if (!tracking) return;
@@ -90,6 +111,13 @@ export function initHomeDeck(deck) {
       dragging = true;
       deck.classList.add('dragging');
       stack.setPointerCapture?.(e.pointerId);
+    }
+    const dt = e.timeStamp - lastT;
+    if (dt > 0) {
+      // Media suave: un solo evento brusco no decide.
+      speed = speed * 0.4 + ((e.clientX - lastX) / dt) * 0.6;
+      lastX = e.clientX;
+      lastT = e.timeStamp;
     }
     // Con una sola carta no hay a dónde ir: cuesta más.
     dx = n === 1 ? mx / 3 : mx;
@@ -103,8 +131,10 @@ export function initHomeDeck(deck) {
     deck.classList.remove('dragging');
     justDragged = true;
     setTimeout(() => { justDragged = false; }, 50);
-    if (n > 1 && dx < -SWIPE_DISTANCE) go(index + 1);
-    else if (n > 1 && dx > SWIPE_DISTANCE) go(index - 1);
+    // Si el dedo se quedó quieto antes de soltar, ya no cuenta como rápido.
+    const flick = performance.now() - lastT < 100 && Math.abs(speed) > FLICK_SPEED && Math.abs(dx) > FLICK_MIN;
+    if (n > 1 && (dx < -SWIPE_DISTANCE || (flick && speed < 0))) go(index + 1);
+    else if (n > 1 && (dx > SWIPE_DISTANCE || (flick && speed > 0))) go(index - 1);
     else layout();
   };
   stack.addEventListener('pointerup', end);
@@ -115,6 +145,7 @@ export function initHomeDeck(deck) {
   }, true);
 
   dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
+  reduceMotion?.addEventListener?.('change', () => layout());
   deck.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight') go(index + 1);
     if (e.key === 'ArrowLeft') go(index - 1);

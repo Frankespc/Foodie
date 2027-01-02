@@ -1,4 +1,4 @@
-import { state } from './state.js?v=281';
+import { state } from './state.js?v=282';
 
 export const I18N = {
   es: {
@@ -186,6 +186,7 @@ export const I18N = {
     greet_evening: 'Buenas noches',
     greet_question: '¿Qué cocinamos hoy?',
     home_today: 'Hoy toca',
+    deck_pos: (i, n) => `Receta ${i} de ${n}`,
     home_have: 'Con lo que tienes',
     photo_credit: 'Foto',
     photo_author_unknown: 'Autor sin nombre',
@@ -541,6 +542,7 @@ export const I18N = {
     greet_evening: 'Good evening',
     greet_question: 'What are we cooking today?',
     home_today: "Today's pick",
+    deck_pos: (i, n) => `Recipe ${i} of ${n}`,
     home_have: 'With what you have',
     photo_credit: 'Photo',
     photo_author_unknown: 'Unnamed author',

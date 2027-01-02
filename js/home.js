@@ -1,13 +1,13 @@
-import { state } from './state.js?v=281';
-import { t } from './i18n.js?v=281';
-import { getProfile } from './profile.js?v=281';
-import { escapeHtml } from './utils.js?v=281';
-import { iconHtml, dishEmoji } from './icons.js?v=281';
-import { getAllRecipes } from './db.js?v=281';
-import { getMissingIngredients } from './pantry.js?v=281';
-import { buildUnifiedRecipeRowHtml } from './recipes.js?v=281';
-import { initHomeDeck } from './home-deck.js?v=281';
-import { rankForNow, mealNow } from './suggest.js?v=281';
+import { state } from './state.js?v=282';
+import { t } from './i18n.js?v=282';
+import { getProfile } from './profile.js?v=282';
+import { escapeHtml } from './utils.js?v=282';
+import { iconHtml, dishEmoji } from './icons.js?v=282';
+import { getAllRecipes } from './db.js?v=282';
+import { getMissingIngredients } from './pantry.js?v=282';
+import { buildUnifiedRecipeRowHtml } from './recipes.js?v=282';
+import { initHomeDeck } from './home-deck.js?v=282';
+import { rankForNow, mealNow } from './suggest.js?v=282';
 
 // =========================================================
 // HOME: saludo, "Con lo que tienes" y "Recientes"
@@ -169,7 +169,8 @@ export async function renderHomeSections(recipes) {
         <div class="home-deck-stack">
           ${today.map(buildHomeCookCardHtml).join('')}
         </div>
-        ${today.length > 1 ? `<div class="home-deck-dots">${today.map((r, i) => `<button type="button" class="home-deck-dot" aria-label="${i + 1}"></button>`).join('')}</div>` : ''}
+        ${today.length > 1 ? `<div class="home-deck-dots">${today.map((r, i) => `<button type="button" class="home-deck-dot" aria-label="${escapeHtml(t('deck_pos', i + 1, today.length))}"></button>`).join('')}</div>
+        <p class="home-deck-status" aria-live="polite"></p>` : ''}
       </div>
     </section>
     <div class="home-chips-slot"></div>
