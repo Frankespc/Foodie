@@ -59,7 +59,7 @@
     {"id":"maduro","tipo":"estado","varia":true,"es":"maduro","en":"ripe"},
     {"id":"sin_sal","tipo":"estado","es":"sin sal","en":"unsalted"},
     {"id":"con_sal","tipo":"estado","es":"con sal","en":"salted"},
-    {"id":"sin_hueso","tipo":"estado","es":"sin hueso","en":"boneless","segun":{"frutas":"sin_hueso_fruta","salsas":"sin_hueso_fruta","frutos_secos":"sin_hueso_fruta"},"es_alt":{"deshuesado":[],"deshuesada":[],"deshuesados":[],"deshuesadas":[]}},
+    {"id":"sin_hueso","tipo":"estado","es":"sin hueso","en":"boneless","segun":{"frutas":"sin_hueso_fruta","salsas":"sin_hueso_fruta","conservas":"sin_hueso_fruta","frutos_secos":"sin_hueso_fruta"},"es_alt":{"deshuesado":[],"deshuesada":[],"deshuesados":[],"deshuesadas":[]}},
     {"id":"sin_hueso_fruta","tipo":"estado","es":"sin hueso","en":"pitted","es_alt":{"deshuesado":[],"deshuesada":[],"deshuesados":[],"deshuesadas":[]},"en_alt":{"stoned":[]}},
     {"id":"sin_piel","tipo":"estado","es":"sin piel","en":"skinless","en_alt":{"skinned":[]}},
     {"id":"entero","tipo":"estado","varia":true,"es":"entero","en":"whole","en_alt":{"full fat":[],"full-fat":[]}},
