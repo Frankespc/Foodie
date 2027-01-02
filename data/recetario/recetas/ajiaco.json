@@ -1,0 +1,81 @@
+{
+  "id": "ajiaco",
+  "cocina": "colombiana",
+  "categoria": "Sopa",
+  "momento": [
+    "comida"
+  ],
+  "porciones": 6,
+  "prep": 30,
+  "coccion": 90,
+  "imagen": "data/recetario/fotos/ajiaco.webp",
+  "foto": {
+    "autor": "jeison Rodriguez Sandoval",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Ajiaco-santafere%C3%B1o.colombia.jpg"
+  },
+  "es": {
+    "nombre": "Ajiaco santafereño",
+    "intro": "Sopa espesa de Bogotá con tres tipos de papa, pollo, mazorca y guascas, que se sirve con crema, alcaparras y aguacate.",
+    "ingredientes": [
+      "1 kg de pechuga de pollo con hueso",
+      "2.5 litros de agua",
+      "3 elotes en trozos de 5 cm",
+      "1 cebolla blanca partida a la mitad",
+      "4 cebollitas de cambray enteras",
+      "3 dientes de ajo machacados",
+      "1 manojo pequeño de cilantro atado",
+      "1 1/2 cucharaditas de sal",
+      "1/2 cucharadita de pimienta",
+      "700 g de papa blanca pelada en rodajas de 1 cm",
+      "700 g de papa amarilla pelada en rodajas de 1 cm",
+      "700 g de papa criolla (o papa cambray amarilla) pelada",
+      "1/4 de taza de guascas secas",
+      "1 taza de crema espesa",
+      "1/2 taza de alcaparras escurridas",
+      "2 aguacates en rebanadas"
+    ],
+    "pasos": [
+      "En una olla grande pon el pollo, el agua, los elotes, la cebolla, las cebollitas, el ajo, el cilantro y la sal. Lleva a hervor a fuego alto, quita la espuma, baja a fuego medio y cuece 30 minutos, hasta que el pollo esté cocido.",
+      "Saca el pollo y déjalo enfriar. Retira y desecha la cebolla, las cebollitas y el cilantro; deja los elotes en el caldo.",
+      "Añade la papa blanca y cuece 15 minutos a fuego medio. Agrega la papa amarilla y la mitad de la papa criolla y cuece 30 minutos más, moviendo de vez en cuando desde el fondo para que no se pegue.",
+      "Mientras, deshebra el pollo en tiras y desecha piel y huesos.",
+      "Cuando la papa criolla se haya deshecho y el caldo esté espeso y amarillo, añade el resto de la papa criolla, la mitad de las guascas y la pimienta. Cuece 15 minutos, hasta que esas papas estén tiernas. El ajiaco debe quedar cremoso, nunca un caldo: si está aguado, aplasta algunas papas contra la pared de la olla.",
+      "Regresa el pollo a la olla con el resto de las guascas y cuece 5 minutos. Prueba y ajusta de sal.",
+      "Sirve en platos hondos con un trozo de elote en cada uno. La crema, las alcaparras y el aguacate se ponen en la mesa para que cada quien los añada."
+    ],
+    "notas": "La papa criolla es la que espesa y da el color: fuera de Colombia se consigue congelada en tiendas latinas; la papa cambray amarilla es el sustituto más cercano. Sin guascas el sabor cambia mucho: se venden secas en frasco. Aguanta 3 días en el refrigerador; espesa al enfriar, así que se afloja con caldo."
+  },
+  "en": {
+    "nombre": "Ajiaco santafereño (Bogotá chicken and potato soup)",
+    "intro": "Thick soup from Bogotá with three kinds of potato, chicken, corn and guascas, served with cream, capers and avocado.",
+    "ingredientes": [
+      "1 kg bone-in chicken breast",
+      "2.5 liters water",
+      "3 ears of corn, in 5 cm pieces",
+      "1 white onion, halved",
+      "4 whole green onions",
+      "3 garlic cloves, crushed",
+      "1 small bunch cilantro, tied",
+      "1 1/2 teaspoons salt",
+      "1/2 teaspoon pepper",
+      "700 g white potatoes, peeled, in 1 cm slices",
+      "700 g yellow potatoes, peeled, in 1 cm slices",
+      "700 g papa criolla (or small yellow potatoes), peeled",
+      "1/4 cup dried guascas",
+      "1 cup heavy cream",
+      "1/2 cup capers, drained",
+      "2 avocados, sliced"
+    ],
+    "pasos": [
+      "In a large pot combine the chicken, water, corn, onion, green onions, garlic, cilantro and salt. Bring to a boil over high heat, skim, lower to medium and cook 30 minutes, until the chicken is cooked.",
+      "Remove the chicken and let it cool. Remove and discard the onion, green onions and cilantro; leave the corn in the broth.",
+      "Add the white potatoes and cook 15 minutes over medium heat. Add the yellow potatoes and half the papa criolla and cook 30 minutes more, stirring from the bottom now and then so it does not stick.",
+      "Meanwhile, shred the chicken and discard skin and bones.",
+      "When the papa criolla has dissolved and the broth is thick and yellow, add the rest of the papa criolla, half the guascas and the pepper. Cook 15 minutes, until those potatoes are tender. Ajiaco should be creamy, never a broth: if it is thin, mash some potatoes against the side of the pot.",
+      "Return the chicken to the pot with the rest of the guascas and cook 5 minutes. Taste and adjust the salt.",
+      "Serve in bowls with a piece of corn in each. The cream, capers and avocado go on the table for everyone to add."
+    ],
+    "notas": "Papa criolla is what thickens and colors it: outside Colombia it is sold frozen in Latin stores; small yellow potatoes are the closest swap. Without guascas the flavor changes a lot: they are sold dried in jars. It keeps 3 days in the fridge; it thickens as it cools, so loosen with broth."
+  }
+}

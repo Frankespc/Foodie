@@ -1,0 +1,57 @@
+{
+  "id": "sopa-de-miso",
+  "cocina": "japonesa",
+  "categoria": "Sopa",
+  "momento": [
+    "desayuno",
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 10,
+  "coccion": 10,
+  "imagen": "data/recetario/fotos/sopa-de-miso.webp",
+  "foto": {
+    "autor": "Ocdp",
+    "licencia": "CC0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg"
+  },
+  "es": {
+    "nombre": "Sopa de miso con tofu y wakame",
+    "intro": "La sopa diaria de Japón: caldo dashi con miso disuelto, cubos de tofu suave, alga wakame y cebollita, lista en 15 minutos.",
+    "ingredientes": [
+      "4 tazas de dashi (1 litro)",
+      "4 cucharadas de pasta de miso (unos 70 g)",
+      "200 g de tofu suave en cubos de 1.5 cm",
+      "2 cucharaditas de alga wakame seca",
+      "2 cebollitas de cambray en rodajas finas"
+    ],
+    "pasos": [
+      "Pon la wakame en un tazón con agua fría 5 minutos, hasta que se hidrate y crezca unas 5 veces. Escúrrela y, si los trozos son grandes, córtalos en pedazos de 2 cm.",
+      "Calienta el dashi en una olla a fuego medio hasta que hierva suavemente.",
+      "Baja el fuego al mínimo. Pon el miso en un cucharón o un colador pequeño, sumérgelo en el caldo y disuélvelo con palillos o una cuchara hasta que no queden grumos. Así se reparte parejo y no quedan bolas de miso.",
+      "Añade el tofu y la wakame y calienta 1 a 2 minutos, sin que vuelva a hervir: al hervir, el miso pierde aroma y se vuelve granuloso. La sopa debe humear y apenas moverse.",
+      "Prueba: si está suave, añade miso de media cucharada en media cucharada; cada marca es distinta de salada. Sirve en tazones con la cebollita por encima."
+    ],
+    "notas": "La regla japonesa es alrededor de 1 cucharada de miso por cada taza de dashi. El dashi instantáneo en polvo sirve: 1 cucharadita por litro de agua, o según el paquete. No la recalientes hirviendo; se guarda 2 días en el refrigerador y se calienta a fuego bajo."
+  },
+  "en": {
+    "nombre": "Miso soup with tofu and wakame",
+    "intro": "Japan’s everyday soup: dashi broth with dissolved miso, soft tofu cubes, wakame seaweed and green onion, ready in 15 minutes.",
+    "ingredientes": [
+      "4 cups dashi (1 liter)",
+      "4 tablespoons miso paste (about 70 g)",
+      "200 g soft tofu, in 1.5 cm cubes",
+      "2 teaspoons dried wakame seaweed",
+      "2 green onions, thinly sliced"
+    ],
+    "pasos": [
+      "Put the wakame in a bowl of cold water 5 minutes, until rehydrated and about 5 times larger. Drain it and, if the pieces are large, cut them into 2 cm bits.",
+      "Heat the dashi in a pot over medium heat until it simmers gently.",
+      "Lower the heat to minimum. Put the miso in a ladle or small strainer, dip it in the broth and dissolve it with chopsticks or a spoon until no lumps remain. That way it spreads evenly with no lumps.",
+      "Add the tofu and wakame and heat 1 to 2 minutes, without boiling again: when it boils, miso loses aroma and turns grainy. The soup should steam and barely move.",
+      "Taste: if it is mild, add miso half a tablespoon at a time; every brand is saltier or milder. Serve in bowls topped with green onion."
+    ],
+    "notas": "The Japanese rule is about 1 tablespoon of miso per cup of dashi. Instant dashi powder works: 1 teaspoon per liter of water, or as the package says. Do not reheat it at a boil; it keeps 2 days in the fridge and warms over low heat."
+  }
+}

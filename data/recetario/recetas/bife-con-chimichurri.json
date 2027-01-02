@@ -1,0 +1,71 @@
+{
+  "id": "bife-con-chimichurri",
+  "cocina": "argentina",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 15,
+  "coccion": 20,
+  "reposo": 120,
+  "imagen": "data/recetario/fotos/bife-con-chimichurri.webp",
+  "foto": {
+    "autor": "Dominic Lockyer",
+    "licencia": "CC BY 2.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Steak_with_Chimichurri_Sauce_(13316517035).jpg"
+  },
+  "es": {
+    "nombre": "Bife de chorizo con chimichurri",
+    "intro": "Cortes gruesos de res asados a fuego fuerte hasta tener costra, servidos con chimichurri de perejil, orégano, ajo, ají y vinagre, como en las parrillas argentinas.",
+    "ingredientes": [
+      "2 bifes gruesos (corte New York) de 3 cm, unos 400 g cada uno",
+      "2 cucharaditas de sal gruesa",
+      "1/2 taza de perejil picado fino",
+      "2 cucharadas de orégano seco",
+      "4 dientes de ajo picados muy finos",
+      "1 cucharadita de chile en hojuelas",
+      "1 cucharadita de paprika",
+      "1/2 cucharadita de sal para el chimichurri",
+      "1/4 de taza de vinagre de vino tinto",
+      "1/4 de taza de agua caliente",
+      "1/2 taza de aceite de oliva"
+    ],
+    "pasos": [
+      "Prepara el chimichurri al menos 2 horas antes: mezcla el orégano, el chile, la paprika y la sal con el agua caliente y deja 5 minutos para que las especias se hidraten. Añade el ajo, el perejil y el vinagre y, al final, el aceite. Tapa y deja reposar a temperatura ambiente.",
+      "Saca la carne del refrigerador 40 minutos antes para que no esté fría en el centro. Sécala con papel y sala con la sal gruesa por ambos lados justo antes de cocinar.",
+      "Calienta una parrilla con brasas fuertes, una plancha o una sartén de hierro a fuego alto hasta que humee. Pon los bifes y no los muevas 5 a 6 minutos, hasta que se despeguen solos y tengan una costra dorada oscura.",
+      "Voltéalos y cocina 5 a 6 minutos más para término medio (55 a 57 °C en el centro). Para tres cuartos, 2 minutos más por lado (60 a 63 °C). Dóralos también de lado, sobre la grasa, 1 minuto.",
+      "Pásalos a una tabla y déjalos reposar 5 minutos sin cubrir: los jugos se reparten y no se escapan al cortar.",
+      "Corta en rebanadas de 1.5 cm contra la fibra y sirve con el chimichurri por encima o aparte."
+    ],
+    "notas": "El aceite puede ser de girasol si lo prefieres más suave. El chimichurri mejora de un día para otro y aguanta 2 semanas en un frasco en el refrigerador, cubierto de aceite. Si lo haces en licuadora se vuelve pasta: va picado a cuchillo. También sirve para vacío, entraña, chorizos y pollo. El bife de lomo o la arrachera funcionan con el mismo método, ajustando el tiempo al grosor."
+  },
+  "en": {
+    "nombre": "Strip steak with chimichurri",
+    "intro": "Thick beef steaks seared over high heat until crusted, served with chimichurri of parsley, oregano, garlic, chile and vinegar, as in Argentine grills.",
+    "ingredientes": [
+      "2 New York strip steaks 3 cm thick, about 400 g each",
+      "2 teaspoons coarse salt",
+      "1/2 cup finely chopped parsley",
+      "2 tablespoons dried oregano",
+      "4 garlic cloves, very finely chopped",
+      "1 teaspoon chili flakes",
+      "1 teaspoon paprika",
+      "1/2 teaspoon salt for the chimichurri",
+      "1/4 cup red wine vinegar",
+      "1/4 cup hot water",
+      "1/2 cup olive oil"
+    ],
+    "pasos": [
+      "Make the chimichurri at least 2 hours ahead: mix the oregano, chili, paprika and salt with the hot water and leave 5 minutes so the spices hydrate. Add the garlic, parsley and vinegar and, last, the oil. Cover and let it rest at room temperature.",
+      "Take the meat out of the fridge 40 minutes ahead so the center is not cold. Pat dry with paper and salt both sides with the coarse salt just before cooking.",
+      "Heat a grill with hot coals, a griddle or a cast-iron skillet over high heat until it smokes. Add the steaks and do not move them for 5 to 6 minutes, until they release on their own with a deep golden crust.",
+      "Flip and cook 5 to 6 minutes more for medium-rare (55 to 57 °C in the center). For medium, 2 more minutes per side (60 to 63 °C). Also sear the fat edge for 1 minute.",
+      "Move them to a board and rest 5 minutes uncovered: the juices redistribute and do not run out when sliced.",
+      "Slice 1.5 cm thick against the grain and serve with the chimichurri on top or on the side."
+    ],
+    "notas": "The oil can be sunflower for a milder taste. Chimichurri improves overnight and keeps 2 weeks in a jar in the fridge, covered in oil. Made in a blender it turns into a paste: chop it by knife. It also suits flank, skirt steak, sausages and chicken. Ribeye or skirt steak work with the same method, adjusting the time to the thickness."
+  }
+}

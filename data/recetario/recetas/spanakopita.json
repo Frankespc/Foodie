@@ -1,0 +1,80 @@
+{
+  "id": "spanakopita",
+  "cocina": "griega",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "snack",
+    "cena"
+  ],
+  "porciones": 8,
+  "prep": 40,
+  "coccion": 45,
+  "reposo": 15,
+  "imagen": "data/recetario/fotos/spanakopita.webp",
+  "foto": {
+    "autor": "Tanya Bakogiannis",
+    "licencia": "CC BY 3.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Spanikopita_Greek_dish.jpg"
+  },
+  "es": {
+    "nombre": "Spanakopita (pay griego de espinaca y feta)",
+    "intro": "Capas crujientes de masa filo con mantequilla rellenas de espinaca, queso feta, cebollita y eneldo, horneadas hasta quedar doradas.",
+    "ingredientes": [
+      "1 kg de espinaca fresca",
+      "1 cucharada de aceite de oliva para la espinaca",
+      "1 cebolla picada fina",
+      "4 cebollitas de cambray picadas",
+      "2 dientes de ajo picados",
+      "250 g de queso feta desmoronado",
+      "3 huevos",
+      "1/3 de taza de eneldo fresco picado",
+      "1/4 de taza de perejil picado",
+      "1/2 cucharadita de nuez moscada",
+      "1/2 cucharadita de pimienta",
+      "1/4 de cucharadita de sal",
+      "12 hojas de masa filo descongeladas",
+      "1/2 taza de mantequilla derretida (115 g) mezclada con 2 cucharadas de aceite de oliva"
+    ],
+    "pasos": [
+      "Saltea la espinaca por tandas en una olla grande sin agua a fuego medio-alto, 2 a 3 minutos por tanda, hasta que se marchite. Pásala a un colador, déjala enfriar y exprímela a puñados con mucha fuerza hasta sacarle toda el agua; después pícala. Si queda húmeda, la masa de abajo se empapa.",
+      "Calienta el aceite en una sartén a fuego medio y sofríe la cebolla 6 minutos, hasta que esté suave. Añade las cebollitas y el ajo 1 minuto más y deja enfriar.",
+      "En un tazón bate los huevos y mezcla la espinaca, la cebolla, el feta, el eneldo, el perejil, la nuez moscada, la pimienta y la sal. Prueba antes de añadir más sal: el feta ya es salado.",
+      "Precalienta el horno a 190 °C y barniza con mantequilla un molde de 23 x 33 cm. Mantén la filo tapada con un trapo húmedo mientras trabajas, porque se seca y se rompe en minutos.",
+      "Coloca 6 hojas de filo una por una en el molde, barnizando cada una con la mantequilla y dejando que sobresalgan por los bordes. Extiende el relleno parejo. Cubre con las otras 6 hojas, barnizando cada una, y dobla hacia dentro las orillas que sobresalen, barnizándolas también.",
+      "Con un cuchillo afilado marca 8 porciones cortando solo las capas de arriba, sin llegar al relleno, para que después no se desmorone al servir. Salpica la superficie con unas gotas de agua para que no se enrosque.",
+      "Hornea 45 a 50 minutos, hasta que la superficie esté dorada intensa y crujiente y, al levantar una esquina, la base también se vea dorada. Deja reposar 15 minutos antes de cortar por las marcas."
+    ],
+    "notas": "Con espinaca congelada usa 600 g descongelada y muy bien exprimida. Se puede armar el día anterior y hornear directamente del refrigerador con 10 minutos más. Aguanta 3 días; recaliéntala en el horno a 180 °C 10 minutos para que vuelva a crujir, nunca en el microondas."
+  },
+  "en": {
+    "nombre": "Spanakopita (Greek spinach and feta pie)",
+    "intro": "Crisp buttered layers of phyllo filled with spinach, feta, green onion and dill, baked until golden.",
+    "ingredientes": [
+      "1 kg fresh spinach",
+      "1 tablespoon olive oil for the spinach",
+      "1 onion, finely chopped",
+      "4 green onions, chopped",
+      "2 garlic cloves, chopped",
+      "250 g feta cheese, crumbled",
+      "3 eggs",
+      "1/3 cup chopped fresh dill",
+      "1/4 cup chopped parsley",
+      "1/2 teaspoon nutmeg",
+      "1/2 teaspoon pepper",
+      "1/4 teaspoon salt",
+      "12 sheets phyllo dough, thawed",
+      "1/2 cup melted butter (115 g) mixed with 2 tablespoons olive oil"
+    ],
+    "pasos": [
+      "Wilt the spinach in batches in a large pot with no water over medium-high heat, 2 to 3 minutes per batch. Move it to a strainer, let it cool and squeeze it very hard by handfuls until all the water is out; then chop it. If it stays wet, the bottom pastry goes soggy.",
+      "Heat the oil in a skillet over medium heat and cook the onion 6 minutes, until soft. Add the green onions and garlic 1 minute more and let cool.",
+      "In a bowl beat the eggs and mix in the spinach, onion, feta, dill, parsley, nutmeg, pepper and salt. Taste before adding more salt: feta is already salty.",
+      "Preheat the oven to 190 °C and butter a 23 x 33 cm baking dish. Keep the phyllo covered with a damp towel while you work, because it dries and cracks within minutes.",
+      "Lay 6 phyllo sheets one at a time in the dish, brushing each with the butter and letting them hang over the edges. Spread the filling evenly. Cover with the other 6 sheets, brushing each, and fold the overhanging edges inward, brushing them too.",
+      "With a sharp knife score 8 portions cutting only the top layers, without reaching the filling, so it does not crumble when served. Sprinkle the top with a few drops of water so it does not curl.",
+      "Bake 45 to 50 minutes, until the top is deep golden and crisp and, lifting a corner, the base looks golden too. Let it rest 15 minutes before cutting along the marks."
+    ],
+    "notas": "With frozen spinach use 600 g, thawed and squeezed very well. It can be assembled the day before and baked straight from the fridge with 10 extra minutes. It keeps 3 days; reheat in the oven at 180 °C for 10 minutes so it crisps again, never in the microwave."
+  }
+}

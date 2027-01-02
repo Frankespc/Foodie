@@ -2,7 +2,9 @@
   "id": "crema-catalana",
   "cocina": "espanola",
   "categoria": "Postre",
-  "momento": [],
+  "momento": [
+    "snack"
+  ],
   "porciones": 6,
   "prep": 15,
   "coccion": 15,

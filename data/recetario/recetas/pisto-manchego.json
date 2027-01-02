@@ -1,0 +1,76 @@
+{
+  "id": "pisto-manchego",
+  "cocina": "espanola",
+  "categoria": "Plato fuerte",
+  "momento": [
+    "comida",
+    "cena"
+  ],
+  "porciones": 4,
+  "prep": 20,
+  "coccion": 60,
+  "imagen": "data/recetario/fotos/pisto-manchego.webp",
+  "foto": {
+    "autor": "El Mono Español",
+    "licencia": "CC BY-SA 4.0",
+    "fuente": "https://commons.wikimedia.org/wiki/File:Pisto_con_huevos.jpg"
+  },
+  "es": {
+    "nombre": "Pisto manchego con huevo frito",
+    "intro": "Verduras de huerta cocinadas despacio en aceite de oliva hasta quedar melosas, con tomate, y coronadas con un huevo frito: el clásico de La Mancha.",
+    "ingredientes": [
+      "1/3 de taza de aceite de oliva (80 ml)",
+      "2 cebollas picadas en cubos de 1 cm",
+      "1 pimiento verde en cubos de 1 cm",
+      "1 pimiento morrón rojo en cubos de 1 cm",
+      "2 calabacitas en cubos de 1.5 cm",
+      "1 kg de jitomates maduros",
+      "1 cucharadita de azúcar",
+      "1 cucharadita de sal",
+      "1/2 cucharadita de pimienta",
+      "4 huevos",
+      "1/2 taza de aceite de oliva para freír los huevos",
+      "1 pizca de sal para los huevos",
+      "4 rebanadas de pan rústico"
+    ],
+    "pasos": [
+      "Haz una cruz en la base de los jitomates, escáldalos 30 segundos en agua hirviendo y pásalos a agua fría. Pélalos, quítales las semillas y pícalos en cubos pequeños.",
+      "Calienta el aceite en una cazuela ancha a fuego medio-bajo y cocina la cebolla 10 minutos, moviendo de vez en cuando, hasta que esté blanda y transparente, sin dorarse.",
+      "Añade los pimientos y cocina 10 minutos más, hasta que estén tiernos. El orden importa: cada verdura necesita un tiempo distinto y si entran todas juntas quedan cocidas en su agua y sin sabor.",
+      "Agrega la calabacita con la mitad de la sal y cocina 8 minutos, moviendo con cuidado, hasta que esté tierna pero mantenga su forma.",
+      "Incorpora el tomate, el azúcar, el resto de la sal y la pimienta. Cocina a fuego bajo sin tapar 25 a 30 minutos, moviendo cada 5 minutos, hasta que el tomate se haya reducido, no quede líquido suelto y el aceite brille en los bordes. Prueba y ajusta.",
+      "Calienta el aceite para los huevos en una sartén pequeña a fuego medio-alto hasta que esté bien caliente. Fríe los huevos uno a uno 1 a 2 minutos, bañando la clara con el aceite con una cuchara, hasta que esté cuajada y con puntilla dorada y la yema siga líquida. Sálalos.",
+      "Sirve el pisto en platos hondos con un huevo encima y el pan para mojar la yema."
+    ],
+    "notas": "El pisto es mejor al día siguiente: aguanta 4 días en el refrigerador y 3 meses congelado (sin el huevo). En La Mancha tradicional no lleva berenjena; si la añades, cuécela con la calabacita. Con jitomate triturado de lata (800 g) la reducción tarda 20 minutos."
+  },
+  "en": {
+    "nombre": "Pisto manchego with fried egg",
+    "intro": "Garden vegetables cooked slowly in olive oil until silky, with tomato, topped with a fried egg: the classic of La Mancha.",
+    "ingredientes": [
+      "1/3 cup olive oil (80 ml)",
+      "2 onions, in 1 cm dice",
+      "1 green bell pepper, in 1 cm dice",
+      "1 red bell pepper, in 1 cm dice",
+      "2 zucchini, in 1.5 cm dice",
+      "1 kg ripe tomatoes",
+      "1 teaspoon sugar",
+      "1 teaspoon salt",
+      "1/2 teaspoon pepper",
+      "4 eggs",
+      "1/2 cup olive oil for frying the eggs",
+      "1 pinch salt for the eggs",
+      "4 slices rustic bread"
+    ],
+    "pasos": [
+      "Cut a cross in the base of the tomatoes, blanch them 30 seconds in boiling water and move them to cold water. Peel, seed and cut them into small dice.",
+      "Heat the oil in a wide pan over medium-low heat and cook the onion 10 minutes, stirring now and then, until soft and translucent, without browning.",
+      "Add the peppers and cook 10 minutes more, until tender. The order matters: each vegetable needs a different time, and if they all go in together they stew in their water and lose flavor.",
+      "Add the zucchini with half the salt and cook 8 minutes, stirring gently, until tender but holding its shape.",
+      "Stir in the tomato, sugar, the rest of the salt and the pepper. Cook over low heat uncovered 25 to 30 minutes, stirring every 5 minutes, until the tomato has reduced, no loose liquid remains and oil shines at the edges. Taste and adjust.",
+      "Heat the oil for the eggs in a small skillet over medium-high heat until very hot. Fry the eggs one at a time 1 to 2 minutes, basting the white with oil using a spoon, until set with golden lacy edges and the yolk still runny. Salt them.",
+      "Serve the pisto in shallow bowls with an egg on top and the bread to dip into the yolk."
+    ],
+    "notas": "Pisto is better the next day: it keeps 4 days in the fridge and 3 months frozen (without the egg). Traditional La Mancha pisto has no eggplant; if you add it, cook it with the zucchini. With canned crushed tomatoes (800 g) the reduction takes 20 minutes."
+  }
+}
